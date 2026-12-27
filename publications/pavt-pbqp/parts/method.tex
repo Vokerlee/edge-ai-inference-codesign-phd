@@ -88,17 +88,35 @@ is the control.
 The pass manager first repeats the sequence R0, R1, R1, R0 and cleanup
 until the graph stops changing. The second loop prepends RN to that
 sequence. The two R1 calls in one iteration are separate invocations.
-R0 removes an isolated vertex and records a minimum. If $i$ has only
-one neighbor $j$, R1 adds the following message to $c_j(b)$ for each
-$b\in D_j$.
+Each exact reduction records how to restore the removed vertex.
+For an isolated vertex, R0 adds its minimum cost to a constant
+and stores a minimizing choice. For a leaf $i$ with neighbor $j$,
+R1 adds a different amount to each entry $c_j(b)$,
 \begin{equation}
  m_{i\to j}(b)=\min_{a\in D_i}\big[c_i(a)+C_{ij}(a,b)\big].
+ \label{eq:leaf}
 \end{equation}
-Store a minimizing $a$ for every $b$ with finite message. Recovery
-uses the recorded value after $j$ has been assigned. With two neighbors,
-R2 produces a table indexed by both neighbors and adds it to their
-existing interaction, creating an edge if necessary. LLVM implements
-R2~\cite{llvm}. The inspected CUDA pass sequence omits it.
+For each finite minimum, store a minimizing $a$ indexed by $b$.
+In Fig.~\ref{fig:reduce}(a), the two minima are
+$\min(1+6,4+1)=5$ and $\min(1+1,4+3)=2$. The updated costs at
+$j$ are $(1+5,3+2)=(6,5)$. R0 now chooses $x_j=2$ and recovery
+returns $x_i=1$. The order of recovery matters because the choice
+at $i$ depends on $x_j$.
+
+\input{figures/reductions}
+
+For two neighbors $j,k$, the minimizing choice can depend on both
+$b\in D_j$ and $d\in D_k$. R2 adds the table
+\begin{equation}
+ M_{jk}(b,d)=\min_{a\in D_i}
+ \big[c_i(a)+C_{ij}(a,b)+C_{ik}(a,d)\big]
+ \label{eq:two}
+\end{equation}
+to their existing edge, creating it if needed. In
+Fig.~\ref{fig:reduce}(b), for instance,
+$M_{jk}(1,2)=\min(1+6+4,4+1+1)=6$.
+Each entry accounts for precisely the factors removed with $i$.
+LLVM implements R2~\cite{llvm}. The inspected CUDA pass sequence omits it.
 
 RN commits a heuristic choice. In the inspected implementation the
 terminal reduction stage also invokes RN. The separate exhaustive

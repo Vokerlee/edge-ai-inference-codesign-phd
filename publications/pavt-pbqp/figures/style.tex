@@ -1,0 +1,22 @@
+% All diagrams use the same print-safe vocabulary. Shape and line style
+% carry the meaning even when printed without colour.
+\definecolor{ink}{HTML}{213849}
+\definecolor{focus}{HTML}{006660}
+\definecolor{soft}{HTML}{EDF2F5}
+\tikzset{
+    pbqp/.style={
+        font=\small, text=ink, draw=ink, line width=.65pt,
+        >=Stealth, every node/.style={align=center,inner sep=2pt}
+    },
+    vertex/.style={
+        draw=ink, fill=white, rounded corners=2pt,
+        minimum width=22mm, minimum height=9mm, inner sep=4pt
+    },
+    pb value/.style={vertex,fill=soft},
+    selected/.style={vertex,draw=focus,line width=1pt,fill=focus!6},
+    pb edge/.style={draw=ink,line width=.75pt},
+    pb flow/.style={->,draw=focus,line width=.9pt},
+    heading/.style={font=\small\bfseries},
+    detail/.style={font=\footnotesize},
+    cutoff/.style={vertex,dashed,fill=soft}
+}
