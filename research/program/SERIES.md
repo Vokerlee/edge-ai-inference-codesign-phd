@@ -171,9 +171,8 @@ and [reuse](history/V5.md#v5-026) fix [records](history/V1.md#v1-046).
 [certificate](METHODS.md#certifying-choices-for-the-family) and
 [causality](METHODS.md#when-one-graph-can-represent-another-in-a-device-comparison).
 
-**Defense impact.** [Pairing](history/V3.md#v3-030) passes [transfer](history/V4.md#v4-036).
+**Defense impact.** [Service](history/V3.md#v3-030), [rank](history/V4.md#v4-036) and [codes](history/V2.md#v2-202) join.
 
 **Limit.** Conservative schedules overprice resources. Archives guided design.
 
-**Reopen when.** The [producer and consumer](derivations/producer-order-decision.md)
-fix a legal order and a binding shortage survives software.
+**Reopen when.** [Order](derivations/producer-order-decision.md) prevents a software bypass.

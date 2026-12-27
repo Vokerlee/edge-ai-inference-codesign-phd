@@ -7,6 +7,15 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+### Can a final code require two independent returns?
+
+[The receiver theorem](../results.md#when-final-codes-identify-a-row)
+forces the affine operator on a tied residual graph. This makes
+a matrix lower bound relevant even if only clipped answers matter.
+[Cold execution](../applications.md#cold-residual-finish) beats
+the bound on independent tiles. A dense graph, altered tie rule
+or unrestricted routing must be assessed separately.
+
 ### Which numerical target deserves an interface?
 
 [Common normalization](../results.md#when-rounded-attention-must-keep-the-entire-value-prefix)
