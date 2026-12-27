@@ -89,6 +89,13 @@ Use the [batched control](https://github.com/Vokerlee/tensor-inference-experimen
 for the 1.09 and 1.45 export ratios. They refer to a fixed mixed codebook
 and include writing the file. They do not measure switch optimization.
 
+## Combining proposals
+
+- [Location and scheduling](https://github.com/Vokerlee/tensor-inference-experiments/tree/da1ba71040143b690a024a9fbea2b4955875ea38/reports/statistics/2026-12-27-pbqp-order) distinguishes cyclic order from a fixed spatial effect. [Allocation checks](https://github.com/Vokerlee/tensor-inference-experiments/tree/da1ba71040143b690a024a9fbea2b4955875ea38/reports/statistics/2026-12-27-pbqp-components) certify 66 small capacity problems, not the nine-choice problems.
+- Check every term in the [integer bound](parts/recombination.tex) and [implementation](https://github.com/Vokerlee/tensor-inference-experiments/tree/da1ba71040143b690a024a9fbea2b4955875ea38/reports/statistics/2026-12-27-pbqp-squares). A guide alone never certifies the original integer minimum. Tie handling must retain the initial incumbent or the first strictly better optimum.
+- Treat the [198-row comparison](parts/order-controls.tex) as saved-table throughput. All six external checks timed out with feasible solutions. For layer-at-a-time timing include the guide. Never infer whole-export speed from the two solver timers.
+- [Image errors](https://github.com/Vokerlee/tensor-inference-experiments/tree/da1ba71040143b690a024a9fbea2b4955875ea38/reports/statistics/2026-12-27-pbqp-rotations) compare each method on its own forward trajectory. The TAEF1 calibration digest can change across hosts. Keep the negative TAESD3 result visible.
+
 ## Publication checks
 
 - R1 missing table, R2.15, R3.4–6. Build in a clean checkout. Fail on

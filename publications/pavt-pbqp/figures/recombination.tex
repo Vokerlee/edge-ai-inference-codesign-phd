@@ -1,0 +1,26 @@
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[pbqp]
+        \foreach \x/\i/\costs in {0/1/{1,0},3.8/2/{0,0},7.6/3/{0,0},11.4/4/{0,1}}{
+            \node[vertex,minimum width=18mm] (v\i) at (\x,0) {$x_{\i}$\\$(\costs)$};
+        }
+        \draw[pb edge] (v1) -- node[above] {$4[x_1\ne x_2]$} (v2);
+        \draw[pb edge] (v2) -- node[above] {$[x_2=x_3]$} (v3);
+        \draw[pb edge] (v3) -- node[above] {$4[x_3\ne x_4]$} (v4);
+        \node[pb value,minimum width=30mm] (a) at (1.7,-1.7)
+            {$(0,0,0,0)$\\cost $2$};
+        \node[pb value,minimum width=30mm] (b) at (9.7,-1.7)
+            {$(1,1,1,1)$\\cost $2$};
+        \node[selected,minimum width=30mm] (m) at (5.7,-1.7)
+            {$(1,1,0,0)$\\cost $0$};
+        \draw[pb flow] (a) -- (m);
+        \draw[pb flow] (b) -- (m);
+    \end{tikzpicture}
+    \caption{Why reconsider several positions at once? Each vertex
+    lists the costs for choices 0 and 1. Brackets equal one when
+    the condition holds and zero otherwise. Changing a single bit
+    of either outer plan incurs a penalty of four on an outer edge.
+    Taking the first pair from the right plan and the last pair from
+    the left plan satisfies every term. Costs are illustrative.}
+    \label{fig:trapped}
+\end{figure}

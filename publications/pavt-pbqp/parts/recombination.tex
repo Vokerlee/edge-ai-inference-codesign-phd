@@ -1,0 +1,136 @@
+\section{Combining proposals without changing the reader}
+\label{sec:orders}
+
+In Eq.~\eqref{eq:extension} the last group of four has no remaining
+weights to absorb its rounding error. To test whether the same
+effect is visible across spatial positions, we rotated the nine taps,
+keeping the scales and layer inputs fixed. For each order we tested
+which positions would benefit from a four-bit replacement under the
+same limit on their number. The last position attracted the most
+replacements in all nine orders on both models~\cite{records}.
+The companion describes the constraint and the experiment.
+
+This observation suggests varying the order while keeping the
+codebook fixed. Use the vectors from Eq.~\eqref{eq:ball} throughout. For each
+output channel compute nine complete rows by cyclically shifting
+the starting position of feedback. Restore the original spatial
+order. At each position, choose one of the nine proposed vectors
+of 64 integers. The file stores only the resulting codes. The
+decoder need not know which traversal produced them.
+
+Let $d_i(a)$ be the change at position $i$ relative to traversal
+zero when using proposal $a$. Set $d_i(0)=0$. Substituting these
+changes into Eq.~\eqref{eq:tap-pbqp} gives the unary and pair
+tables for up to $9^9$ possible rows. We round each entry to the
+nearest multiple of $10^{-12}$ and use the resulting integer
+counts as costs. Every assignment sums 45 entries, so the rounding
+error per row is bounded by $22.5\cdot10^{-12}$ in the loss units.
+
+We first try each complete row. From each start, visit positions
+in order and take the best strict single-position improvement until
+none remains. We keep the lowest cost found as an upper bound.
+Even multiple starts can miss a better combination
+(Fig.~\ref{fig:trapped}).
+
+\input{figures/recombination}
+
+\subsection{An exact integer bound from an approximate factorization}
+
+The integer PBQP contains interactions between different
+positions. It has no entries for two alternatives at the same
+position, since they cannot be chosen together. Yet their inner
+products are available from the convolution. We use them to
+construct a triangular factor that guides the search.
+
+Stack $d_i(a)^\mathsf{T}$ for $a=1,\ldots,8$ in a matrix $D$
+with eight rows per position. Compute an upper triangular factor
+$V$ and a vector $q$ from
+\begin{equation}
+ VV^\mathsf{T}=10^{12}(DHD^\mathsf{T}+\eta I),
+ \qquad Vq=10^{12}Df .
+ \label{eq:guide}
+\end{equation}
+Here $H$ and $f$ are evaluated at traversal zero as in
+Eq.~\eqref{eq:field}. To handle coincident alternatives set
+$\eta$ to $10^{-8}$ times the largest diagonal of $DHD^\mathsf{T}$,
+with a floor of $10^{-18}$. Multiply $V$ and $q$ by the same
+power of two (at most $2^{10}$), round to integers and denote the resulting rows by
+$v_i(a)^\mathsf{T}$ and the vector by $p$. Set $v_i(0)=0$ and let
+$s$ be the square of the multiplier.
+
+A search on the rounded factor alone would change the problem.
+For the integer costs of Eq.~\eqref{eq:cost}, define remainders
+\begin{align}
+ r_i(a)&=s c_i(a)-2p^\mathsf{T}v_i(a)-\|v_i(a)\|^2,\\
+ r_{ij}(a,b)&=s C_{ij}(a,b)-2v_i(a)^\mathsf{T}v_j(b).
+\end{align}
+Expanding the square proves the identity
+\begin{equation}
+ s\cost(x)=\Big\|p+\sum_i v_i(x_i)\Big\|^2-\|p\|^2
+       +\sum_i r_i(x_i)+\sum_{i<j}r_{ij}(x_i,x_j).
+ \label{eq:restore}
+\end{equation}
+It holds for any integer approximation in Eq.~\eqref{eq:guide}.
+We cap each absolute integer component at $5\cdot10^6$ and each
+scaled table entry at $10^{15}$ by limiting the multiplier. These
+checks keep the sums within signed 64-bit range.
+
+\paragraph{Lower bound.}
+Subtract each remainder table's minimum from every entry and add
+it to the constant $-\|p\|^2$. After assigning $k$ positions, keep
+this constant, all adjusted terms with fixed arguments and the
+first $8k$ squared components of the sum vector. Triangular support
+prevents later choices from affecting these components, as in
+sphere decoding~\cite{sphere}. All omitted terms are nonnegative.
+The bound therefore increases or stays fixed along a path and
+becomes the exact scaled cost at a leaf. Skip a branch when it
+cannot improve the incumbent. The integer remainders preserve
+the objective even if the numerical guide is inaccurate. A poor
+guide can still force exhaustive search.
+
+\subsection{Checks on complete decoder fits}
+
+We compared the bound with a search that uses only the integer
+cost tables. This baseline projects each pair table's row and
+column minima onto its endpoints~\cite{projection}. At a prefix
+it adds costs from fixed positions to the remaining unary costs.
+The sum of their minima bounds the suffix because the remaining
+pair costs are nonnegative. Both solvers use the same incumbent
+and visit choices in the same order. For the residual bound, if
+two options have identical costs for every possible neighbor,
+the earlier one suffices. We check that the returned cost equals
+the sum of the original entries.
+
+\begin{table}[H]
+ \centering
+ \caption{One paired traversal of each decoder. Seconds for
+ 2,112 problems per model on four CPU workers. Each bound includes
+ its own preparation. Common proposal generation is separate.}
+ \label{tab:bound}
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ Decoder and CPU & Proposals & Projection & Residual & Of which guide\\
+ \midrule
+ TAESD3, Xeon 6975P-C & 9.30 & 63.83 & 3.31 & 0.39\\
+ TAEF1, EPYC 7763 & 12.03 & 83.99 & 2.77 & 0.60\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+At each layer, we randomly ordered the two searches and checked
+all 64 output channels before advancing. Across the 4,224 problems,
+every selected label and objective agreed (Table~\ref{tab:bound}).
+On TAESD3 the number of visited prefixes fell from 5.93 billion
+to 182 million. On TAEF1 it fell from 5.54 billion to 90 million.
+These counts explain part of the change in time, since processing
+a prefix also differs between methods.
+
+In a separate experiment on Xeon 6975P-C hosts, we reloaded and
+evaluated each file on the same 200 test photographs. On TAEF1,
+recombination reduced photo MSE by 4.38\% relative to the original
+order, 1.16\% relative to selecting a complete proposal per row and
+2.73\% relative to the best of nine descent results per row. On
+TAESD3 it increased photo MSE by 0.26\% relative to the original
+order (paired 95\% interval from $-0.10$ to $0.61$\%). Exact search
+has a local guarantee only. The companion gives the individual
+errors and additional controls.

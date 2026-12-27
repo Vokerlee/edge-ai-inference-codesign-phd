@@ -1,0 +1,91 @@
+\section{How the traversal experiment arose}
+\label{sec:budget}
+
+The question was where to spend extra bits in a file of fixed
+length. A spatial position in one output channel, called a tap,
+uses 64 weights. Each group of four is represented by a twelve-bit
+index into the integer vectors of absolute sum at most eight.
+Consequently a tap needs 24 weight bytes. Its weight step is a
+positive binary16 value. The grid for nine taps already requires
+all steps to be multiples of one base by integers from one to seven.
+This allows exact expansion into a byte for integer convolution.
+
+\subsection{Reusing scale bits}
+
+Count each step in units of $2^{-24}$ and take the greatest common
+divisor of the nine integer counts. Its ratios are integers at most
+seven because the original base divides this common divisor in
+the same units. We verify the binary16 representation of the new
+base. Save one base per channel, then four bits per tap. Three bits
+specify the multiplier and the fourth selects a four-bit alternative
+with 64 signed integers in $[-8,7]$. The largest expanded magnitude
+is $7\cdot8=56$.
+
+The original 64 channels require $64\cdot9\cdot2=1\,152$ scale
+bytes. The new form requires $64\cdot2+64\cdot9/2=416$ bytes.
+Each replacement consumes $32-24=8$ additional bytes. We may
+therefore replace at most 92 of 576 taps per layer. Store the two
+streams in row order and fill unused space with zeros.
+
+\subsection{Choosing replacements}
+
+For each tap try all seven multipliers, holding every other tap
+at its initial value. Starting with the nearest four-bit codes,
+visit the 64 coordinates once in each direction and minimize the
+conditional quadratic at each step. Retain the best resulting
+four-bit tap. These are heuristic proposals. Binary choices between
+the original and proposed taps have the same pairwise objective
+as the two-codebook choices in the main text.
+
+For output channel $r$, let $F_r(k)$ be the minimum cost of a
+pattern with exactly $k$ changes. Evaluate all 512 patterns per
+channel. With independent channel costs and a shared upper limit
+$b$ on the number of changes, the minimum for $r$ channels is
+\begin{equation}
+ D_0(b)=0,\qquad
+ D_r(b)=\min_{0\leq k\leq\min(9,b)}
+       \{D_{r-1}(b-k)+F_r(k)\}.
+\end{equation}
+Conditioning on the count in the last channel proves the recurrence.
+The desired result is $D_{64}(92)$. Allowing unused bytes matters.
+In the first TAEF1 fit only three of 33 convolutions spent the
+entire allowance~\cite{records}.
+
+A safe shortcut follows from the upper limit. Among optimal sets
+choose one of minimum cardinality. Every selected change must
+have a strictly negative marginal cost. Otherwise removing it
+would improve the cost or retain it with fewer changes. Write
+$u_i$ for the unary cost of change $i$ and $w_{ij}$ for the cost
+of taking both $i$ and $j$. For any set, the marginal is bounded
+from below by $u_i+\sum_{j\ne i}\min(0,w_{ij})$. Thus a nonnegative
+bound excludes $i$. When some choices are fixed, replace their
+terms by the actual contributions. If the total count of the
+individual channel minima fits, no cross-channel search is needed.
+
+This screened search examined 31,100 and 15,472 subsets of the
+1,081,344 available per decoder on TAESD3 and TAEF1. The count
+recurrence was needed on 14 and four layers respectively. A
+reverse recurrence enumerating all row patterns and an independent
+CP-SAT solve using the row minima confirmed every rounded integer
+minimum across 66 layers. Median planning times across 31 rounds
+with four EPYC 7763 workers were 1.13 and 0.49~ms per decoder.
+Generating the proposals takes much longer.
+
+\subsection{Location or traversal order?}
+
+On the 82 unused records remaining in the first FLUX shard, this
+allocation reduced mean image error by 8.36\% relative to ranking
+changes by individual improvements. It did not establish an
+advantage over switching between codebooks. Of 1,275 changes,
+350 went to the final corner and only 74 to the center.
+The corner was also last in feedback order.
+
+To separate the two explanations, fix the layer inputs, target and
+steps on the original trajectory. Rotate all nine spatial positions
+before triangular factorization. Undo the rotation before proposing
+four-bit changes. Only the original order advances the decoder.
+Over the nine rotations, the last rank received 6,216 of 21,016
+changes on TAESD3 and 3,309 of 13,000 on TAEF1. For both models
+it had the largest total within each rotation. The spatial center
+received fewer changes than a typical corner even after averaging
+over ranks. The results implicate both order and location.

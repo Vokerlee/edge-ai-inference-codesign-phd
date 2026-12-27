@@ -1,0 +1,79 @@
+\section{Controls for combining traversal orders}
+\label{sec:tablecontrols}
+
+The table-only comparison uses the original signed integer costs
+of three separately fitted decoders per model. The first selects
+one intact proposal per row. The second keeps the best descent
+solution after trying every start. The third solves for the best
+combination exactly. Each uses its own preceding outputs. Within
+each of 33 layers, take output channel $23l\bmod 64$, where $l$
+starts at zero. This supplies 99 problems per decoder~\cite{records}.
+
+In addition to projecting pair minima, try balancing an incident
+pair and its endpoint. For each option transfer half the difference
+between its minimum incident cost and its unary cost, rounding
+toward zero. Subtract the transfer from that pair conditional on
+the option and add it to the unary. Apply six passes before projection.
+
+A second control partitions the nine positions into triples with
+assignments $a,b,c$. Group the terms as
+$h(a,b)+f(a,c)+g(b,c)$, dividing costs involving only $c$ equally
+between $f$ and $g$ to within one integer unit. For fixed $a,b$,
+the sum of the separate minima over $c$ gives a lower bound. If
+needed, require agreement on the first entry of $c$, then the
+second, then the third. We also tested a transfer depending only
+on $c$ to balance $f$ and $g$ at the descent incumbent. This
+transfer cancels at each complete assignment.
+
+\begin{table}[H]
+ \centering
+ \caption{Time in seconds for 99 saved problems per model. Median
+ of seven shuffled rounds after one warm-up. TAESD3 ran on a Xeon
+ 8370C and TAEF1 on an EPYC 9V45.}
+ \begin{tabular}{@{}lrrr@{}}
+ \toprule
+ Bound & Workers & TAESD3 & TAEF1\\
+ \midrule
+ Project pair minima & 4 & 4.823 & 2.393\\
+ Balance then project & 4 & 4.277 & 1.970\\
+ Split triples & 4 & 2.710 & 1.344\\
+ Split with transfer & 4 & 2.712 & 1.409\\
+ Split with transfer & 1 & 6.026 & 3.387\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Every assignment matched the original search. On the first,
+middle and last sampled layers of the exact trajectory in each
+model we also ran OR-Tools CP-SAT with one worker and five seconds
+per problem. Impose one Boolean per alternative, exactly one per
+position, and Boolean pair indicators whose row and column sums
+equal the respective endpoint indicators. All six runs produced
+feasible solutions without certifying a minimum in that time.
+We give no speed ratio against these incomplete solves.
+
+\begin{table}[H]
+ \centering
+ \caption{MSE multiplied by $10^6$ on 200 BSDS500 photographs.
+ All files use the same magnitude budget and 524,108 bytes.
+ Both hosts were Xeon 6975P-C.}
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ & \multicolumn{2}{c}{TAESD3} & \multicolumn{2}{c}{TAEF1}\\
+ \cmidrule(lr){2-3}\cmidrule(l){4-5}
+ Rule & Photo & FP32 & Photo & FP32\\
+ \midrule
+ Original order & 2626 & 828 & 2977 & 2154\\
+ Intact proposal & 2629 & 785 & 2880 & 2030\\
+ Best descent & 2645 & 774 & 2926 & 2083\\
+ Exact combination & 2632 & 789 & 2846 & 1989\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The error relative to FP32 rose by 1.92\% for TAESD3 against
+descent but fell by 4.53\% for TAEF1. These image comparisons
+describe one fitted file per rule on a previously used test set.
+They do not measure solver time. The TAEF1 file in the paired
+bound check was exported on a different CPU and has a different
+digest.
