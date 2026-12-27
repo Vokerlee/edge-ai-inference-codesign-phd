@@ -1,26 +1,24 @@
 \begin{abstract}
-A compiler or inference runtime can face many discrete optimization
-problems that differ only in their resource limits. Solving each
-problem separately repeats work. We study this effect in partitioned
-Boolean quadratic programming (PBQP) for activation precision
-selection, with companion studies of register allocation and tensor
-layouts. We group convolution inputs by spatial resolution and share
-a feasible upper bound across assignments with equal total activation
-volume. Independent workers solve different volume targets. For each
-of two pretrained image decoders, exhaustive enumeration of all
-$2^{30}$ assignments confirmed the minima at all 382 attainable
-volumes. At four CPU threads, sharing bounds reduced the time to
-compute the full curve by factors of 7.27 and 7.05 relative to
-solving the count partitions separately. Increasing the worker count
-from one to four with bound sharing alone gave factors of 1.39 and
-1.36. A screened local search ran faster but missed six minima for
-one decoder. On 24 Kodak images, allowing precision exchanges across
-resolutions reduced mean squared output error when two thirds of the
-activation elements used four bits. A simpler additive model achieved
-lower error under the same constraint. These results distinguish the
-cost of certifying the optimization objective from the accuracy of
-the objective as a predictor of application
-behavior.
+A parallel solver for partitioned Boolean quadratic programming (PBQP)
+can spend most of its time constructing and searching tables of
+choices that cannot occur in an optimal solution. We study this
+problem in activation precision selection and register allocation
+for neural network inference. For convolution inputs of equal size,
+we bound the change in predicted output error when their precisions
+are exchanged. A strict improvement for every setting of the other
+inputs eliminates the losing combination at every storage budget.
+On two pretrained image decoders this test reduced $2^{30}$ assignments
+to 31,680 and 24,960 candidates. Exhaustive enumeration confirmed
+all 382 budget minima for each decoder. A parallel traversal of the
+remaining candidates computed the complete curves in 95 and 88
+microseconds on four CPU threads, including filtering and table
+construction after calibration. The corresponding speedups over
+one thread were 1.72 and 1.57. For register allocation, we verified
+optimal costs for 20 graphs captured while compiling 13 XNNPACK
+matrix multiplication kernels. Alternating register changes and
+shared-blocker exchanges increased the number of optimal assignments
+from 17 to 19 in graph replay. These results concern solver time
+and objective quality. Neither alone establishes faster inference.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Partitioned Boolean quadratic programming,

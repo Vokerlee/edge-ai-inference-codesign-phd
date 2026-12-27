@@ -7,15 +7,15 @@ in the computation. A further difficulty arises when the objective
 is estimated. A smaller predicted error in an image decoder need not
 produce a more accurate image.
 
-We study when several subproblems can share information during
-parallel search. For local register changes the question is whether
-individually feasible edits can be committed together. For activation
-precision the question is which assignments can share a bound despite
-requiring different numbers of low-precision operations.
-Both lead to an application question. Does the resulting assignment
-improve the output or execution time under a fixed resource budget?
-We treat feasibility, objective value, search time and application
-performance as separate measurements.
+We ask which choices can be eliminated before parallel search and
+which changes must be considered together. For convolution inputs
+that consume the same volume, we show when a precision exchange is
+profitable under every assignment of the other inputs. For compiler
+registers, we derive a checkable bound on the best attainable cost
+and examine exchanges that cross the boundary of a single clique.
+Tensor layouts provide a control where a simple chain algorithm
+suffices. We report feasibility, objective value, search time and
+application performance separately.
 
 \subsection{The optimization problem}
 

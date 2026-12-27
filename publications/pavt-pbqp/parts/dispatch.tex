@@ -1,6 +1,12 @@
 \section{When can device execution repay preparation?}
 \label{sec:dispatch}
 
+The following experiment uses the original unfiltered search as
+a controlled workload for studying how the representation of work
+affects offloading. The filtered CPU solver in
+Section~\ref{sec:exchange} provides a separate, stronger target
+for any end-to-end speed claim.
+
 The sequential search improves its incumbent as it explores a budget.
 Workers processing different parts of a single budget concurrently may
 see an older incumbent. To measure this tradeoff we freeze one feasible
