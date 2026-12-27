@@ -65,17 +65,7 @@ the unscaled patch products across output channels and applies the
 scales during search. The expansion is exact for these fixed inputs.
 Later nonlinearities can alter the error at the decoder output.
 
-\paragraph{Why do choices interact?}
-Take one patch and two groups with unit scales. In each group only
-the first input is one and all others are zero. Suppose the target
-is eight. For illustration, restrict each group to two codes,
-$(2,1,1,1)$ and $(6,0,0,0)$. Choosing the first code twice gives
-an output of four, while choosing the second twice gives twelve.
-Both incur squared error 16. Choosing different codes gives eight
-and zero error. Each group in isolation is equally close to four.
-Only the interaction distinguishes the four assignments.
-
-\subsection{Conditional search and parallel work}
+\subsection{Revisiting one group with the others fixed}
 
 Holding every other group fixed reduces Eq.~\eqref{eq:local-loss}
 to a four-variable quadratic. With three coordinates fixed, the
@@ -110,3 +100,61 @@ to interacting groups would require the correction in
 Eq.~\eqref{eq:cross}. In real arithmetic each update minimizes the
 cost for one group and cannot increase the row error. A finite
 sequence of these updates has no guarantee of global optimality.
+
+\subsection{Allowing the remaining groups to compensate}
+\label{sec:feedback}
+
+Instead of fixing the other weights to their current codes, we now
+fix only the groups already visited. Let the remaining weights take
+real values while choosing the next code. This changes which
+four-variable quadratic we solve.
+
+Write $w_0$ for the original weights and $b_0=Y^\mathsf{T}t/P$.
+To keep the continuous solution close to the trained row, add
+$\lambda\|w-w_0\|^2$ to Eq.~\eqref{eq:local-loss}, using $\lambda$
+equal to one percent of the mean diagonal of $H$, as in the
+damping rule of GPTQ~\cite{gptq}. For a nonzero patch matrix,
+$\lambda>0$. Compute an upper triangular $U$ with positive diagonal
+by reversing the coordinate order before and after Cholesky
+factorization. Solve for $a$ using
+\begin{equation}
+ UU^\mathsf{T}=H+\lambda I,\qquad Ua=b_0+\lambda w_0 .
+ \label{eq:reverse}
+\end{equation}
+Expanding $\|U^\mathsf{T}w-a\|^2$ recovers the regularized loss up
+to a constant. The same $U$ serves all output channels.
+
+Let $F$ be the fixed prefix and $B$ the next four coordinates with
+shared step $s$. Define $r_B=a_B-U_{F,B}^\mathsf{T}w_F$.
+Because $U^\mathsf{T}$ is lower triangular, later weights cannot
+alter any residual through $B$. They can cancel all remaining
+residuals if allowed real values, since their triangular system
+has positive diagonal. The next code therefore minimizes
+\begin{equation}
+ \|s U_{B,B}^\mathsf{T} z-r_B\|^2 .
+ \label{eq:extension}
+\end{equation}
+We update the remaining target and proceed in the stored order.
+The discrete suffix may fail to realize the continuous minimum.
+At the end we keep the better of this row and the initial row under
+the original undamped loss. This is a feasible heuristic for the
+row, with an exact conditional problem at each step.
+
+\paragraph{One search for both families.}
+A prefix with at most one nonzero entry permits any next integer
+from $-7$ to 7. After two nonzeros, a prefix still inside the dense
+box permits only $-3$ through 3. If an earlier magnitude exceeds
+three and both slots are occupied, the only continuation is zero.
+These rules generate every distinct feasible vector once before pruning
+(Fig.~\ref{fig:bound}).
+
+\input{figures/bound}
+
+Each chosen coordinate fixes one more squared residual in
+Eq.~\eqref{eq:extension}. Try the integer nearest its zero first,
+then move outwards on each side. Once the accumulated error strictly
+exceeds the best complete error, all farther choices on that side
+can be skipped. This follows from monotonicity on each side of a
+quadratic minimum and nonnegativity of the remaining squares.
+Equality is retained for lexicographic ties. The bound preserves
+the best four-vector but gives no worst-case reduction in work.

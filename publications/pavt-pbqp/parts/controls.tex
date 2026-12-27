@@ -60,7 +60,7 @@ the decreases were 37.29\% (36.74--37.87) and 20.13\% (19.31--20.97).
 Each comparison favored the mixed format on every test image.
 Both models used the same images, so the two samples are paired
 across models. At fixed mixed format, search reduced MSE from its
-initial value by 44.01\% and 29.56\%, respectively~\cite{codes}.
+initial value by 44.01\% and 29.56\%, respectively~\cite{records}.
 
 The wider dense control was more faithful on every image.
 The source photograph gives a different ordering even at equal
@@ -76,7 +76,7 @@ a fixed family to a fresh family decision at every update. The fixed
 variant may still change both positions within the two-slot family.
 Against this control, allowing family switches changed mean MSE by
 $+0.16\%$ on TAESD3 (95\% interval $-0.37$ to $+0.75\%$) and
-$-1.04\%$ on TAEF1 ($-1.66$ to $-0.42\%$)~\cite{coupling}.
+$-1.04\%$ on TAEF1 ($-1.66$ to $-0.42\%$)~\cite{records}.
 The ability to encode either family at initialization accounts for
 most of the advantage over uniform formats.
 
@@ -87,7 +87,7 @@ statistics. Even with fixed inputs on the EPYC host, comparing
 a native build to one with contraction disabled changed 690 of
 1,105,920 integer entries along the native calibration path.
 Recalibrating each path separately gave MSEs of 972.77 and 972.43
-in units of $10^{-6}$~\cite{prefix}. Repeating the timing configuration
+in units of $10^{-6}$~\cite{records}. Repeating the timing configuration
 reproduced all 30 layer hashes. On this host the fitted mixed
 codes still reduced MSE by 15.92\% against dense three-bit codes.
 
@@ -98,7 +98,7 @@ through the eight calibration inputs three times, randomizing the
 order of implementations in each round after three warm-ups.
 Every implementation uses channels-last tensors. Table~\ref{tab:run}
 reports medians. The two hosts were assigned independently, so each
-comparison is within a column~\cite{packet}.
+comparison is within a column~\cite{records}.
 
 \begin{table}[htbp]
  \centering
@@ -151,7 +151,7 @@ addition it fits the last convolution to its original target minus
 the change in the shortcut. That correction by itself raised
 the mixed file's mean source error on TAESD3 by 2.27\% and lowered
 it on TAEF1 by 6.34\% compared with matching each convolution in
-isolation~\cite{bias}. We therefore tested two alternatives.
+isolation~\cite{records}. We therefore tested two alternatives.
 
 \paragraph{Correct after fitting or eliminate before fitting.}
 For a single output channel, let $Y$ contain $P$ input patches,
@@ -188,7 +188,7 @@ Table~\ref{tab:native} reports all native images. The calibration
 set and the $128\times128$ crop rule were unchanged. At native
 resolution an image has 24 times as many pixels. Resizing and
 cropping also change content, so this is not a test of resolution
-alone~\cite{kodak,sizes}.
+alone~\cite{kodak,records}.
 
 \begin{table}[htbp]
  \centering

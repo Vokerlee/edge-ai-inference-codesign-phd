@@ -6,10 +6,17 @@ order in the conference form, title page, running head and metadata.
 ## Start here
 
 The [English submission abstract](submission-en.txt) and [manuscript](article.tex) lead with
-the complete 524,108-byte decoder files. The [companion](evidence.tex) preserves
-the earlier controls and device analysis separately.
+the 524,108-byte decoder files and parallel code selection. The
+[companion](evidence.tex) preserves the earlier controls and device analysis.
 
-- [Complete files](https://github.com/Vokerlee/tensor-inference-experiments/tree/b39869ea84a73db225c54a1e506856217b4fb94b/reports/statistics/2026-12-27-pbqp-packet) compare the same 35 convolutions and the same reader at identical bytes. The [runtime section](parts/runtime.tex) explains the storage decision.
+1. [Which code should be selected?](parts/quartet.tex) The [triangular bound](figures/bound.tex) prunes a prefix when later entries cannot repair its error. The [matched measurements](https://github.com/Vokerlee/tensor-inference-experiments/tree/76aed1965875e12ebde96ae2ca2849fb0ca5c64d/reports/statistics/2026-12-27-pbqp-tree) cover 608,256 decisions. Keep preparation and execution times separate.
+2. [Which output should be preserved?](parts/runtime.tex) The [feedback comparison](https://github.com/Vokerlee/tensor-inference-experiments/tree/76aed1965875e12ebde96ae2ca2849fb0ca5c64d/reports/statistics/2026-12-27-pbqp-feedback) isolates code geometry and remaining real weights. A sparse alternative wins on TAESD3 source MSE.
+3. [How is the file executed?](parts/expansion.tex) The [integer expansion study](https://github.com/Vokerlee/tensor-inference-experiments/tree/76aed1965875e12ebde96ae2ca2849fb0ca5c64d/reports/statistics/2026-12-27-pbqp-grid) distinguishes file length, resident weights and unpacking cost.
+4. [What if the budget is shared?](parts/profiles.tex) The activation problem has an exact solver for an approximate objective.
+
+## Supporting results
+
+- [Complete files](https://github.com/Vokerlee/tensor-inference-experiments/tree/b39869ea84a73db225c54a1e506856217b4fb94b/reports/statistics/2026-12-27-pbqp-packet) compare the same 35 convolutions and the same reader at identical bytes. The [earlier calibration](parts/expansion.tex) uses independent steps.
 - [Transfer without retuning](https://github.com/Vokerlee/tensor-inference-experiments/tree/8a625f44fe8f1a9ed69278b4fbda3f1d2eb11114/reports/statistics/2026-12-27-pbqp-native-size) tests both files at native Kodak sizes. [Shortcut and bias controls](https://github.com/Vokerlee/tensor-inference-experiments/tree/8a625f44fe8f1a9ed69278b4fbda3f1d2eb11114/reports/statistics/2026-12-27-pbqp-target) isolate the effect of optimizing the codes after correcting mean error.
 - [Single budget](https://github.com/Vokerlee/tensor-inference-experiments/tree/b39869ea84a73db225c54a1e506856217b4fb94b/reports/statistics/2026-12-27-pbqp-single) and [full curves](parts/profiles.tex) distinguish the cost of one request from a complete sweep.
 - [Four-weight representation and search](parts/quartet.tex) · [matched test](parts/weight-results.tex) · [per-image results](https://github.com/Vokerlee/tensor-inference-experiments/tree/fa7ec477a43aa1c04f843a15774b0867518ffb93/reports/statistics/2026-12-27-pbqp-quartet).

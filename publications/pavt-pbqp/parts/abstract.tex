@@ -1,25 +1,27 @@
 \begin{abstract}
-We study how to distribute an image decoder within a 512 KiB parameter
-budget. We encode four weights in twelve bits, choosing between four
-small integers and two larger integers with their positions. We
-formulate the joint choice of codes as partitioned Boolean quadratic
-programming (PBQP) and fit output channels in parallel. Minimizing
-over the last integer reduces each conditional search from 3,751 to
-433 trials. On 30 TAESD3 layers, four CPU threads reproduced the
-exhaustive conditional updates 2.69 times faster. With the same
-reduced search, four threads were 2.43 times faster than one.
+An image decoder can produce previews from the latent tensors of a
+generative model. We study how to preserve its outputs when
+distributing the decoder in a compact file. Each twelve-bit index
+represents four small integers or two larger integers and their
+positions. We select the indices by partitioned Boolean quadratic
+programming (PBQP). Allowing the remaining weights to compensate for
+earlier choices gives a triangular least-squares problem. Its partial
+residuals let parallel workers discard groups of codes without
+changing the best current choice.
 
-Each complete TAESD3 or TAEF1 decoder requires 524,108 bytes for
-weights and metadata, down from 4,917,772 bytes for FP32 parameters.
-At equal file size, the mixed codes reduced mean squared
-reconstruction error on 200 BSDS500 photographs by 24.8\% and 23.2\%,
-respectively, versus fitted three-bit weights, and by 4.1\% and 15.3\%
-versus fitted sparse four-bit weights. Both advantages persisted on 24
-full-resolution Kodak photographs.
+Across 608,256 decisions in TAESD3 and TAEF1, the bounded search
+reproduced every exhaustive decision. On four CPU threads it
+accelerated code selection by factors of 10.12 and 8.18, respectively,
+versus exhaustive search and 4.23 and 3.62 versus analytical
+elimination of the last integer. Each decoder file occupied 524,108
+bytes instead of 4,917,772 bytes for FP32 parameters.
 
-For activation precision, grouping assignments by storage savings
-accelerated exact search across 3,103 budgets on TAESANA by a factor
-of 65.1 relative to our direct four-thread search after calibration.
+On 200 BSDS500 photographs, our files reduced mean squared deviation
+from the original decoder by 55.4\% and 36.9\% versus scalar three-bit
+feedback and 38.5\% and 22.6\% versus sparse four-bit feedback at
+equal storage. For TAESD3, the sparse alternative better reconstructed
+the source photographs. We also evaluate parallel selection of
+activation precision under a shared storage budget.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Partitioned Boolean quadratic programming, parallel search, weight quantization, structured pruning, mixed precision.

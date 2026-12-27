@@ -7,6 +7,11 @@ saves space but introduces rounding errors. In a sum of products,
 these errors can reinforce or cancel each other. Thus minimizing
 the error of each coefficient in isolation can yield a poor image.
 
+A compact decoder can display previews when a generative model
+produces a latent tensor rather than an RGB image~\cite{taef1}.
+We ask how much of a trained decoder's behavior can be preserved
+when its parameters are distributed in a small fixed-size file.
+
 We consider two storage decisions. For weights, the budget is fixed
 within each group of four coefficients. For activations, the budget
 is shared across layers. Assigning more bits to one tensor requires
@@ -15,8 +20,11 @@ different scales.
 
 We exploit this structure to distribute search across CPU threads.
 In the first problem, four weights share a twelve-bit index. We construct a set of dense and sparse alternatives and derive
-a conditional update that avoids enumerating every code. Output
-channels can be processed independently. In the second problem,
+two ways to select a code. One revisits groups while holding other
+codes fixed. The other accounts for how weights yet to be rounded
+can compensate for an earlier decision. We show how to prune the
+second search using residuals that no later weight can change.
+Independent output channels give parallel work. In the second problem,
 we assign an activation precision to every selected convolution.
 We group assignments by the number of bits saved, bound their costs
 and distribute independent budgets among workers.
@@ -44,13 +52,15 @@ and test the resulting approximation against the complete decoder.
 
 Layer reconstruction and structured pruning have been combined in
 SparseGPT~\cite{sparsegpt}. QuantEase~\cite{quantease} uses coordinate
-descent for discrete weight choices. QuIP\#~\cite{quip} applies
-structured vector codebooks after a change of basis. Here each
+descent for discrete weight choices. GPTQ~\cite{gptq} compensates for
+scalar rounding errors through the remaining weights.
+QuIP\#~\cite{quip} uses block feedback and structured vector codes
+after a change of basis. Here each
 four-coordinate update can switch between dense and two-position codes
-in the original channel order at a fixed index size. The conditional
-minimum follows from the geometry of this particular set of codes.
-Our comparison isolates the code set and the update rule on the
-same pretrained filters.
+in the original channel order at a fixed index size. The quadratic within each group uses
+the four-coordinate metric induced by the remaining patches.
+We isolate the choice of alphabet, feedback and search in the same
+two pretrained decoders.
 
 There are several ways to expose parallelism in discrete search.
 ParLS-PBO~\cite{parls} shares feasible solutions among search threads.
