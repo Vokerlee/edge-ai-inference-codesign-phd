@@ -25,10 +25,13 @@ publishing correspondence.
 
 The [representation and conditional minimum](parts/quartet.tex)
 give the permitted values, coupling, tie rule and boundary of the
-optimality guarantee. The [evaluation](parts/weight-results.tex)
-separates three matched storage controls from a larger reference
-and distinguishes source reconstruction from fidelity to the dense
-decoder. [Per-image outcomes, summed gains and losses and all layer
+optimality guarantee. The [matched search](parts/weight-results.tex) must return the same
+integer vectors on all 608,256 decisions. [Timing records](https://github.com/Vokerlee/tensor-inference-experiments/tree/76aed1965875e12ebde96ae2ca2849fb0ca5c64d/reports/statistics/2026-12-27-pbqp-tree)
+separate native search and process costs. Match the file hashes to the
+[feedback study](https://github.com/Vokerlee/tensor-inference-experiments/tree/76aed1965875e12ebde96ae2ca2849fb0ca5c64d/reports/statistics/2026-12-27-pbqp-feedback) before transferring quality results.
+The [complete files](parts/runtime.tex) use one scale per row after
+exact expansion. The two-slot control wins on TAESD3 source error.
+The [older controls](parts/controls.tex) retain the wider reference. [Per-image outcomes, summed gains and losses and all layer
 checks](https://github.com/Vokerlee/tensor-inference-experiments/tree/fa7ec477a43aa1c04f843a15774b0867518ffb93/reports/statistics/2026-12-27-pbqp-quartet)
 include the wider competitor that wins on both models.
 
@@ -42,7 +45,7 @@ table when comparing implementation storage.
 
 The [complete files](https://github.com/Vokerlee/tensor-inference-experiments/tree/b39869ea84a73db225c54a1e506856217b4fb94b/reports/statistics/2026-12-27-pbqp-packet) add three interior
 convolutions and store the two boundary filters in binary16. Use
-[35-layer results](parts/runtime.tex) for a storage decision. Keep source
+[independent-step 35-layer results](parts/expansion.tex) for a storage decision. Keep source
 MSE separate from FP32 deviation. The [single-query experiment](https://github.com/Vokerlee/tensor-inference-experiments/tree/b39869ea84a73db225c54a1e506856217b4fb94b/reports/statistics/2026-12-27-pbqp-single)
 uses an external optimizer and includes index construction. Neither
 a complete-curve gain nor a timeout measures single-query speedup.

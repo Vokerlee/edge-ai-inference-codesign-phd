@@ -67,7 +67,7 @@ all of their assignments may still require inspection.
 \subsection{Matched comparison and independent check}
 
 We generated two objectives for each of four pretrained
-decoders~\cite{taesd,profiles}. Two decoders also appear in the filter
+decoders~\cite{taesd,records}. Two decoders also appear in the filter
 study. The binary problem uses four and eight
 bits. The ternary problem also permits six. Each uses the same eight
 calibration images and the same all-eight-bit reference for isolated
@@ -128,7 +128,7 @@ separate CP-SAT decision test timed out after eight seconds.
 \paragraph{When only one budget is required.}
 A device with a fixed storage limit needs one plan. We rebuilt
 each index for a single query at a quarter, half and three quarters
-of the maximum saving on each of the eight graphs~\cite{single}.
+of the maximum saving on each of the eight graphs~\cite{records}.
 For ternary TAESANA at the middle budget the median fell from
 12.51 to 8.52~ms on one EPYC 7763 thread over 21 paired rounds.
 The ratio was 1.46 (95\% interval 1.46--1.47). Index construction
@@ -145,7 +145,7 @@ and the preprocessing. We infer no time ratio from a timeout.
 
 \paragraph{What does the fitted objective predict?}
 At six bits per element on average, we evaluated the ternary plans
-on all 100 BSDS500 validation images~\cite{bsds,profiles}. The
+on all 100 BSDS500 validation images~\cite{bsds,records}. The
 decrease in mean squared output error relative to uniform six-bit
 activations ranged from 27.6\% to 65.1\%. However, dropping the
 interaction terms and solving the resulting knapsack problem gave

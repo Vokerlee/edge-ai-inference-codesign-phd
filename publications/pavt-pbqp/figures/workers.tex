@@ -1,8 +1,8 @@
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \begin{tikzpicture}[pbqp]
         \node[pb value] (gram) at (0,0)
-            {Shared matrix\\$Y^\mathsf{T}Y/P$\\$576\times576$};
+            {Shared factor\\$U$\\$576\times576$};
         \foreach \y/\id/\lo/\hi in {1.5/0/0/15,.5/1/16/31,-.5/2/32/47,-1.5/3/48/63}{
             \node[vertex,minimum width=43mm,minimum height=7mm]
                 (t\id) at (5.0,\y) {Thread \id:\quad rows $\lo$--$\hi$};
@@ -25,8 +25,8 @@
         \draw[pb flow] (dots) -- (last);
     \end{tikzpicture}
     \caption{Parallel work for one convolution. Threads read the same
-    patch products and own disjoint rows. Within each row a group
-    update changes the field used by later groups. Arrows below show
-    execution order in the first sweep, not the edges of the cost graph.}
+    triangular factor and own disjoint rows. Within each row a group
+    choice changes the target for later groups. Arrows below show
+    execution order of one pass.}
     \label{fig:workers}
 \end{figure}

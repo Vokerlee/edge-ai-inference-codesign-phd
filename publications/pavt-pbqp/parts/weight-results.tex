@@ -1,124 +1,108 @@
-\subsection{Implementation and comparisons}
+\section{Experiments on complete decoder files}
 \label{sec:setting}
 
-We use pretrained image autoencoders~\cite{taesd}. An encoder maps
-an input image to a latent tensor. We hold that tensor fixed when
-comparing the original decoder to each compressed decoder. In
-TAESD3 and TAEF1 we modify the three $3\times3$ convolutions in
-each of ten residual branches. Each convolution has 64 input and
-64 output channels. One output channel has $9\cdot64=576$ weights
-and gives a graph with 144 vertices. The 30 layers therefore
-produce 1,920 row problems per decoder. Figure~\ref{fig:workers}
-shows the four-thread schedule. Biases and all other layers stay
-unchanged.
+\subsection{Data and calibration}
+
+TAESD3 and TAEF1 are pretrained image decoders with 35 convolutions
+each~\cite{taesd}. They map a tensor with 16 channels to an RGB image
+eight times larger in each spatial dimension. We pack the 30
+convolutions in ten residual branches and three convolutions
+after upsampling. Each has 64 input and output channels and a
+$3\times3$ kernel. An output channel has 576 weights, giving
+144 vertices with 3,751 labels each. Per decoder this gives
+$33\cdot64=2\,112$ row problems and 304,128 group decisions in one
+pass. Figure~\ref{fig:workers} shows the parallel schedule.
 
 \input{figures/workers}
 
-Each convolution input is rounded using its peak magnitude per
-image. The first input in a branch uses signed eight-bit codes
-from $-127$ to 127. After rectification we use the range 0 to 255.
-For each output channel and kernel tap the 64 weights share a
-binary16 scale. With $p$ their maximum absolute value, we try
-$4p/n$ for integers $n=6,\ldots,37$, with a minimum step of
-$2^{-24}$. We choose the scale and nearest codes minimizing the
-sum of squared weight errors. All code sets use this initialization.
+We fit the weights with eight OpenCV sample images~\cite{opencv}.
+The decoder receives the outputs of the corresponding original
+encoder. We advance through layers in execution order. Each layer
+is fitted using the current compressed inputs and original targets.
+We round inputs per image using the peak magnitude. Signed inputs
+use integers from $-127$ to 127. After a rectifier we use 0 to 255.
+Biases retain their original FP32 values. For each output channel
+and spatial offset, called a tap, 64 input coefficients share one
+binary16 step. For a peak weight magnitude $p$ try $4p/n$ for
+$n=6,\ldots,37$, with minimum step $2^{-24}$. Start from the
+step and codes with the smallest squared weight error.
 
-We then use eight OpenCV sample images~\cite{opencv} to fit the codes
-in layer order with fixed scales. Each subsequent layer receives
-the activations produced by the preceding compressed layers.
-We alternate forward and reverse order of groups for up to six
-sweeps per row, stopping at an unchanged sweep. We accumulate inner products
-in binary64 and use C++ with OpenMP
-for the conditional updates. The PyTorch
-replay decodes each packed layer, checks equality to the planned
-weights and executes floating-point convolutions. Timings for the
-search concern offline preparation.
-
-The dense control uses all eight signed values from $-4$ to 3
-at each position. The sparse control permits only the two-slot
-family. The mixed format and both controls pack two twelve-bit
-indices into three bytes. Each requires 414,720 bytes for indices
-and 34,560 bytes for scales. The FP32 weights alone occupy
-4,423,680 bytes. A wider control simulates four dense integers
-from $-7$ to 7, with a nominal size of 587,520 bytes including
-scales. All byte counts concern the selected filters. They exclude
-unmodified tensors and the shared decoding procedure.
-
-\subsection{Evaluation on complete decoders}
-
-We first used 100 BSDS500 validation images for development on
-TAESD3. We then applied the same rules to TAESD3 and TAEF1 on
-all 200 images in the BSDS500 test split~\cite{bsds}. This split
-was separate from calibration and validation. We resize and
-center-crop each RGB image to $128\times128$ pixels. Each pair of
-decoders receives the same latent input from its corresponding
-encoder. We clip outputs to $[0,1]$ before calculating mean squared
-error (MSE) across pixels, color channels and images.
-
-We compare both to the original FP32 output and to the source
-photograph. The two references can give different rankings because
-even the FP32 decoder reconstructs the photograph imperfectly.
-We use percentile intervals from 5,000 paired resamples of the
-images for a fixed calibration. When only the 30 residual filters
-were compressed, the mixed code reduced MSE against FP32 by
-15.4\% and 19.9\% relative to fitted three-bit weights on TAESD3
-and TAEF1. Larger dense four-bit filters were more faithful on
-every image~\cite{codes}. We give the detailed controls in the
-companion and evaluate a complete file below.
-
-\paragraph{Can all 144 updates be applied at once?}
-We computed each group's best change with the other groups fixed
-at their initial codes. We then evaluated all 144 changes together
-using Eq.~\eqref{eq:local-loss}. The joint change increased the loss
-in all 1,920 rows of each decoder~\cite{coupling}. In contrast, the sequential
-updates always used the latest field from Eq.~\eqref{eq:field}.
-
-Even a monotone decrease within each layer can leave large errors
-in the network. With only one sweep per layer, the last TAEF1
-convolution received inputs already distorted by earlier layers.
-Its local MSE fell from roughly 60,620 to 15,740, still far above
-the 0.107 obtained when all layers had up to six sweeps. Clipping
-the decoder outputs to $[0,1]$ gave test MSEs of 0.261 and 0.00277,
-respectively. The local errors concern unbounded internal values.
-The test errors concern displayed pixel intensities.
-
-
-\subsection{Which part of the saving comes from parallelism?}
-
-We compare two C++ updates on all 30 TAESD3 layers. Both maintain
-the same fields, reuse the same prefix sums and break ties in
-lexicographic order. The first enumerates the last coordinate.
-The second minimizes it analytically. We disable floating-point
-contraction in both builds for this comparison. All three timed
-configurations in Table~\ref{tab:prefix} returned identical codes
-and update counts for every layer in every round.
-
-\begin{table}[htbp]
+The dense control stores four three-bit signed integers from
+$-4$ to 3. The two-slot control uses only the sparse family in
+Fig.~\ref{fig:quartet}. Each format uses two twelve-bit indices
+per three bytes. The two boundary convolutions use binary16 weights
+converted to FP32 at load time. Table~\ref{tab:file} gives the
+complete file length for any format. The original FP32 parameters
+occupy 4,917,772 bytes. The 512 KiB limit is an illustrative
+distribution budget. The decoder also needs code and working memory.
+\begin{table}[H]
  \centering
- \caption{Median of eleven sums over 30 layer jobs on an AMD EPYC
- 7763. The last column includes packing the request, process startup,
- data transfer through pipes and reading the solution. Neither column
- includes collecting calibration statistics or running inference.}
- \label{tab:prefix}
- \begin{tabular}{@{}lrrr@{}}
+ \caption{File layout for either model. Entries include all 35 convolutions.
+ The illustrative 512 KiB limit applies to storage, not working memory.}
+ \label{tab:file}
+ \begin{tabular}{@{}llr@{}}
  \toprule
- Update & Threads & Search, s & With process overhead, s\\
+ Field & Calculation & Bytes\\
  \midrule
- Enumerate all labels & 4 & 3.664 & 4.200\\
- Conditional & 1 & 3.297 & 3.821\\
- Conditional & 4 & 1.357 & 1.900\\
+ Header & Version, model, alphabet, length and checksum & 64\\
+ Indices & $33\cdot64\cdot9\cdot16\cdot12/8$ & 456,192\\
+ Steps & $33\cdot64\cdot9\cdot2$ & 38,016\\
+ Boundary weights & $(16+3)\cdot64\cdot9\cdot2$ & 21,888\\
+ Biases & $(31\cdot64+3)\cdot4$ & 7,948\\
+ \midrule
+ Total & All decoder parameters and metadata & 524,108\\
  \bottomrule
  \end{tabular}
 \end{table}
 
-For each layer we randomized the order of configurations in one
-warm-up and eleven measured rounds~\cite{prefix}. Summing the same
-round over layers gives paired times. At four threads the median
-ratio for enumeration over conditional search was 2.69 (95\%
-bootstrap interval 2.67--2.75). For conditional search alone the
-ratio for one thread over four was 2.43 (2.41--2.45). Both ratios
-share the same denominator and describe different comparisons.
-With process overhead the corresponding ratios were 2.20 and 2.01.
-The initialization, inner products and verification also cost time.
-On an Intel Xeon 6975P-C, a separate TAESD3 evaluation spent
-1.02~s on mixed search within 9.64~s of layer fitting and checking.
+\subsection{How much work does pruning remove?}
+
+We compare a scan of all 3,751 labels, the conditional method
+with 433 trials and the triangular search in Eq.~\eqref{eq:extension}.
+All use the same forward feedback, FP64 inputs and lexicographic
+tie rule. We compile the C++ solvers with floating-point contraction
+disabled and distribute rows across OpenMP workers. An instrumented
+pass counts attempted prefix extensions. In the 33 layers, each group
+required on average 31.94 such attempts on TAESD3 and 34.69 on
+TAEF1. A prefix is cheaper than an entire code, so we measure
+execution time directly.
+
+\begin{table}[H]
+ \centering
+ \caption{Time to select all 304,128 codes, in milliseconds.
+ Each number is the median of eleven sums over 33 layers.
+ The last two columns include process startup and data transfer
+ through pipes. Neither measurement includes calibration or inference.}
+ \label{tab:selection}
+ \begin{tabular}{@{}lrrrrr@{}}
+ \toprule
+ & & \multicolumn{2}{c}{Search} & \multicolumn{2}{c}{With process costs}\\
+ \cmidrule(lr){3-4}\cmidrule(l){5-6}
+ Method & Threads & TAESD3 & TAEF1 & TAESD3 & TAEF1\\
+ \midrule
+ All labels & 4 & 736.59 & 708.20 & 1194.25 & 1300.88\\
+ Last integer & 4 & 309.44 & 310.54 & 766.34 & 908.53\\
+ Prefix bounds & 1 & 173.58 & 181.17 & 605.71 & 755.73\\
+ Prefix bounds & 4 & 72.76 & 85.75 & 529.95 & 677.99\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+We tested TAESD3 on a Xeon Platinum 8573C and TAEF1 on an
+EPYC 7763. Each layer had one warm-up and eleven rounds with
+shuffled method order~\cite{records}. All methods produced identical
+integer vectors on all 608,256 decisions across both models.
+Table~\ref{tab:selection} separates computation from process costs.
+For each decoder we divided times within a round and took the
+median ratio. At four threads, pruning accelerated search by
+10.12 and 8.18 relative to enumeration, or 4.23 and 3.62 relative
+to eliminating the last integer. With pruning fixed, using four
+threads instead of one gave factors of 2.39 and 2.12.
+The respective 95\% intervals from 5,000 paired resamples for
+this parallel gain were 2.38--2.39 and 2.09--2.15.
+
+Including process costs reduced the gain over enumeration to
+2.24 and 1.91. Computing the shared factors and transformed
+targets once added 630 and 640~ms outside both timers. Preparing
+patch statistics, choosing steps and checking files also take
+time. These ratios characterize the solver and its interface.

@@ -1,138 +1,72 @@
-\subsection{Executing the packed filters}
-\label{sec:packet}
+\subsection{Using the same file with standard integer convolutions}
 
-The preceding tests use floating-point convolutions with
-rounded weights and activations. To test the packed representation itself, we
-implemented a separate CPU path (Fig.~\ref{fig:runtime}). A shared
-table of $3\,751$ four-byte vectors takes 15,004 bytes. The common implementation
-used for comparing all formats
-reserves $4\,096$ entries, or 16,384 bytes. At each invocation
-we unpack only the current layer. Its buffer contains
-36,864 integer weight bytes, 576 integer sums and 576 floating-point
-scales, or 41,472 bytes. This is temporary storage in addition to the file, the lookup table
-and the activations.
+A tap has its own weight step, but the tested oneDNN convolution
+uses only one weight step per output channel. Rounding a second
+time can change the coefficients selected by the solver. We
+therefore constrain the nine steps before fitting. Write them
+as $\alpha m_t$ with a common positive base $\alpha$ and small
+positive integers $m_t$. If $v_{tk}$ is a code at tap $t$, input
+channel $k$, the library stores $m_t v_{tk}$ in a byte and applies
+$\alpha$ after accumulation. We require $|m_t v_{tk}|\le63$ so
+even the sum of two products with unsigned bytes fits in a signed
+16-bit intermediate. We verify exact equality of the expanded
+weights. The companion gives the grid search and a necessary and
+sufficient test for exact expansion.
 
-\input{figures/runtime}
+The 33 resident byte arrays contain 1,216,512 coefficients before
+library packing. A second reader can expand one layer at a time
+when less memory is available. These paths preserve the same
+weights but can differ in summation order. Both compute dense
+convolutions even when a group has only two stored positions.
 
-Let $a_k$ denote the unsigned activation byte at channel $k$, $z$
-the byte representing zero, and $s_x$ the activation step. For a
-fixed output channel and kernel tap $t$, let $v_{tk}$ denote the
-signed weight code and $s_t$ its step. The contribution at that tap is
-\begin{equation}
- s_xs_t\left(\sum_{k=1}^{64}a_k v_{tk}
-         -z\sum_{k=1}^{64}v_{tk}\right).
- \label{eq:byteproduct}
-\end{equation}
-Each tap covers the same spatial offset in all 64 input channels.
-Signed inputs use $z=128$, rectified inputs use $z=0$, and padding
-uses $z$ in both cases. In the AVX2 implementation every
-two-product sum has magnitude at most $2\cdot255\cdot7=3\,570$,
-so the pair instruction cannot saturate. The remaining sums fit
-in signed 32-bit integers. We accumulate the
-nine scaled contributions into the bias using fused FP32 operations.
+\subsection{Which output should be preserved?}
 
-
-\subsection{Can an entire decoder fit in a 512 KiB weight file?}
-
-The 30-layer experiment isolates the residual branches. A user
-distributing the decoder also needs the other five convolutions.
-We fitted the three $64$-channel convolutions after upsampling with
-the same rules, using unsigned inputs after rectification. We stored
-the first and last filters in binary16, converting them to FP32 at
-load time. Table~\ref{tab:file} accounts for all decoder parameters.
-The format assumes a reader that knows the architecture and generates
-the code table. It contains no encoder or runtime code.
+We first used 100 BSDS500 validation images for development on
+TAESD3. We compare the same methods on all 200 BSDS500 test
+images~\cite{bsds}, resized and center-cropped to $128\times128$.
+The test set was reused across comparisons. For a fixed latent
+input we measure the MSE of each clipped RGB reconstruction against
+two references. The FP32 decoder measures fidelity to the original
+program. The photograph measures the quality of reconstruction.
+These criteria can disagree because the original decoder has
+reconstruction errors of its own.
 
 \begin{table}[H]
  \centering
- \caption{File layout for either model. Entries include all 35 convolutions.
- The illustrative 512 KiB limit applies to storage, not working memory.}
- \label{tab:file}
- \begin{tabular}{@{}llr@{}}
+ \caption{Complete 524,108-byte files. Each column gives MSE
+ multiplied by $10^6$ against the indicated reference. The best
+ value in each column is bold.}
+ \label{tab:feedback}
+ \begin{tabular}{@{}llrrrr@{}}
  \toprule
- Field & Calculation & Bytes\\
+ && \multicolumn{2}{c}{TAESD3} & \multicolumn{2}{c}{TAEF1}\\
+ \cmidrule(lr){3-4}\cmidrule(l){5-6}
+ Format & Search & FP32 & Photo & FP32 & Photo\\
  \midrule
- Header & Version, model, alphabet, length and checksum & 64\\
- Indices & $33\cdot64\cdot9\cdot16\cdot12/8$ & 456,192\\
- Steps & $33\cdot64\cdot9\cdot2$ & 38,016\\
- Boundary weights & $(16+3)\cdot64\cdot9\cdot2$ & 21,888\\
- Biases & $(31\cdot64+3)\cdot4$ & 7,948\\
- \midrule
- Total & Original FP32 tensors occupy 4,917,772 bytes & 524,108\\
+ Dense & Scalar feedback & 1987 & 3420 & 3659 & 4371\\
+ Dense & Group feedback & 2085 & 3512 & 3617 & 4332\\
+ Two slots & Group feedback & 1440 & \textbf{2564} & 2982 & 3662\\
+ Mixed & Six sweeps & 1319 & 2708 & 3030 & 3682\\
+ Mixed & Group feedback & \textbf{886} & 2627 & \textbf{2308} & \textbf{3112}\\
  \bottomrule
  \end{tabular}
 \end{table}
 
-A fresh process loaded and executed the files before reading the
-original checkpoints~\cite{file}. We repeated the 200-image test
-at this new operating point. For distribution, the main question
-is how well a file reconstructs the source photographs. We therefore
-report that error separately from fidelity to the uncompressed
-model (Table~\ref{tab:replay}). This is a second comparison on
-the same images, not an independent sample.
+The scalar control uses one coordinate at a time in
+Eq.~\eqref{eq:extension}. Group feedback uses four. These adapt the
+feedback principles of GPTQ and BlockLDLQ~\cite{gptq,quip} to the
+same layer targets, input order and file constraints. Six sweeps
+means up to six alternating passes with all other codes fixed
+at each update. We fitted the files separately from the timing
+experiment and verified that the two mixed feedback files
+matched the timed outputs byte for byte~\cite{records}.
 
-\begin{table}[H]
- \centering
- \caption{Complete decoders. Both errors are MSE multiplied by $10^6$.
- Time is the median in milliseconds per image after loading the file.}
- \label{tab:replay}
- \begin{tabular}{@{}llrrr@{}}
- \toprule
- Model & Weights & Source error & FP32 error & Time\\
- \midrule
- TAESD3 & Original & 2877 & 0 & 36.51\\
- & Dense 3-bit & 3627 & 2487 & 18.32\\
- & Sparse 4-bit & 2844 & 2053 & 18.34\\
- & Mixed before fitting & 5545 & 4599 & ---\\
- & Mixed fitted & \textbf{2728} & \textbf{1327} & 18.35\\
- \midrule
- TAEF1 & Original & 2768 & 0 & 46.73\\
- & Dense 3-bit & 4851 & 4226 & 26.90\\
- & Sparse 4-bit & 4403 & 3800 & 26.92\\
- & Mixed before fitting & 8167 & 7439 & ---\\
- & Mixed fitted & \textbf{3728} & \textbf{3076} & 26.86\\
- \bottomrule
- \end{tabular}
-\end{table}
-
-At equal file length the fitted mixed format gave the lowest
-errors (bold). Relative to dense three-bit weights, source MSE
-decreased by 24.8\% (95\% interval 22.3--27.6) on TAESD3 and
-23.2\% (22.0--24.4) on TAEF1. Against the two-slot control the
-reductions were 4.1\% (3.2--5.1) and 15.3\% (14.7--16.0).
-Fitting was important even within the mixed format. It reduced
-source MSE by 50.8\% and 54.4\% relative to weight-only initialization.
-Compared with the original FP32 network the source MSE decreased
-by 5.2\% for TAESD3 but increased by 34.7\% for TAEF1.
-
-On one CPU thread we timed the complete decoder at batch size one,
-including unpacking and activation rounding. After three warm-ups,
-24 rounds cycled through the eight calibration inputs with shuffled
-execution order. TAESD3 ran on an EPYC 9V45 and TAEF1 on a Xeon
-6975P-C. All three fitted formats used the same AVX-512 byte dot
-products. Paired time ratios between uniform and mixed formats
-were within 0.4\% of one. The reduction relative to FP32 reflects
-the integer implementation, while the improvement at equal bytes
-comes from the code choices. On the earlier 30-layer problem
-oneDNN with larger eight-bit weights was faster and more faithful
-than our packed path~\cite{packet}. The companion gives that comparison.
-
-\paragraph{Transfer to larger images.}
-We repeated fitting on the eight original calibration images
-and kept the resulting files fixed for all 24 Kodak photographs
-at both $128\times128$ and native size~\cite{kodak,sizes}.
-At $768\times512$ or $512\times768$, the mixed format reduced
-source MSE by 27.6\% and 24.9\% relative to dense codes and by
-4.6\% and 13.4\% relative to two-slot codes, in the same model
-order. It beat the dense control on all 24 images for both models.
-The companion includes a case where an alternative calibration
-improves most images but loses on the mean.
-
-\paragraph{Could correcting the bias replace the search?}
-For each layer with a bias, subtract the mean error measured after
-rounding, following the principle of bias correction~\cite{nagel}.
-We applied this step to the mixed format both with and without
-discrete reconstruction. With correction in both cases, fitting
-the codes reduced source MSE on the 200 BSDS500 images by 35.0\%
-on TAESD3 and 48.2\% on TAEF1~\cite{bias}. Thus a mean adjustment
-alone left a substantial part of the error.
+Mixed feedback reduced FP32 error relative to scalar dense feedback
+by 55.4\% and 36.9\% (Table~\ref{tab:feedback}). With group feedback
+for both methods it reduced FP32 error relative to the two-slot
+format by 38.5\% and 22.6\%. It won on every photograph in these
+four paired comparisons. Against the photographs themselves, it
+raised error by 2.46\% on TAESD3 and lowered it by 15.02\% on TAEF1
+relative to two slots. The 95\% intervals from 5,000 paired image
+resamples were 1.74--3.14\% for the increase and 14.32--15.74\%
+for the decrease. We therefore report both criteria.

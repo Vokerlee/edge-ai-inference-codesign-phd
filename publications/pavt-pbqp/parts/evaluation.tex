@@ -1,34 +1,24 @@
 \section{Discussion and conclusion}
 
-The two applications illustrate different uses of structure in PBQP.
-For compressed filters the interaction of two codes depends on just
-four coordinates at each endpoint. Eliminating the last integer
-choice makes an entire group cheap enough to reconsider repeatedly.
-In the two tested decoders, fitting positions and values together
-preserved the floating-point outputs more closely than either
-fixed format at the same size. On complete decoder files, the mixed format also reduced
-reconstruction error against the source photographs at a fixed
-524,108 bytes. It reduced neither the number of arithmetic operations
-nor the latency consistently relative to the other two codes.
-A mixture of dense and sparse quartets does not make the entire
-layer eligible for a structured sparse instruction.
+The two uses of PBQP place the approximation in different parts
+of the computation. A convolution with fixed inputs gives an exact
+quadratic. Allowing future weights to compensate for the current
+choice gives a tractable heuristic for selecting its codes. We can
+prune this four-coordinate search without changing its solution.
+The dominant cost then moves to factor preparation and communication.
+The mixed representation improved fidelity within a fixed storage
+budget. Inference still uses dense operations. Its speed depends
+on how the file is expanded.
 
-For activation precision, grouping assignments by storage savings
-made exact search faster on the largest problems. The smallest
-problem sizes did not consistently repay the index construction.
-Despite independent verification of every reported minimum, an
-additive predictor gave better measured results at the tested
-budget. The accuracy of the objective can limit the value of
-further search.
+For activation precision we can instead verify the optimum of
+the fitted objective. Grouping by savings reduced search time on
+large problems, but an additive predictor gave better decoder
+outputs at the tested budget. Improving search cannot repair
+an inaccurate model of simultaneous rounding.
 
-In both problems we distributed independent tasks on the CPU.
-A device implementation must also account for the work required
-to expose these tasks. In a separate binary activation search on
-TAESD, replacing explicit work tables by indexed factors reduced
-the input buffer from 4,274,312 to 61,816 bytes~\cite{dispatch}.
-This measurement concerns the representation. We have no device
-timings from which to infer a GPU speedup. On the two CPUs tested with a wide integer
-kernel, the decoder remained faster than FP32 when unpacking
-the indices on each call. The principal use case is a fixed distribution budget
-where reconstruction quality matters. A faster library path may be
-preferable when storage is less constrained.
+All reported search times are CPU measurements. The companion
+separates the original CUDA prototype and the cost of preparing
+its inputs from the measurements here. Both decoder checkpoints
+share a topology. The results apply to the tested files, images
+and processors. They do not establish an advantage on arbitrary
+network graphs or a GPU speedup.

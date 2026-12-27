@@ -1,0 +1,24 @@
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[pbqp]
+        \node[pb value,minimum width=30mm] (start) at (0,0)
+            {Target\\$(4,1,1,1)$};
+        \node[vertex] (wide) at (4.55,1.35) {$(4,1)$\\slots full};
+        \node[vertex] (small) at (4.55,0) {$(3,1)$\\dense};
+        \node[vertex] (cut) at (4.55,-1.35) {$(2)$\\cost $4$};
+        \node[vertex] (a) at (9.65,1.35) {$(4,1,0,0)$\\cost $2$};
+        \node[selected] (b) at (9.65,0) {$(3,1,1,1)$\\cost $1$};
+        \node (c) at (9.65,-1.35) {Skip every suffix};
+        \draw[pb flow] (start.east) -- (wide.west);
+        \draw[pb flow] (start.east) -- (small.west);
+        \draw[pb flow] (start.east) -- (cut.west);
+        \draw[pb flow] (wide) -- node[above=1pt] {zeros} (a);
+        \draw[pb flow] (small) -- node[above=1pt] {two ones} (b);
+        \draw[pb flow,dashed] (cut) -- node[above=1pt] {$4>1$} (c);
+    \end{tikzpicture}
+    \caption{Three branches of the same four-weight decision for
+    $s=1$ and $U_{B,B}=I$. Starting with the closest integer 4
+    forces a sparse solution. Starting with 3 gives a better dense
+    one. Starting with 2 already costs more than that complete answer.}
+    \label{fig:bound}
+\end{figure}
