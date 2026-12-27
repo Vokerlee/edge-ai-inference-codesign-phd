@@ -8,6 +8,29 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## BF16 memory step
+
+[Fixed test](https://github.com/Vokerlee/tensor-inference-experiments/blob/0458d0fa555f4051c330d31649178d1d7220b849/data/side-record-20261227/README.md) · [Report](https://github.com/Vokerlee/tensor-inference-experiments/blob/50d0c0ce4a6943cbdbd9bf554b4cb1baf67bd926/reports/statistics/2026-12-27-side-record/README.md) · [Output](https://github.com/Vokerlee/tensor-inference-experiments/blob/50d0c0ce4a6943cbdbd9bf554b4cb1baf67bd926/reports/statistics/2026-12-27-side-record/side-record.json) ·
+[Theorem](results.md#when-four-bits-cannot-meet-the-lane-budget) · [Earlier compiler](#ordered-projection-registers)
+
+Of 34,302 signed BF16 words in range, the eight shifts give
+445 profiles. A finite check uses those profiles, including
+the missing quarter steps above 64. It enumerates translated
+images independently of the interval proof. Of 216 normalized
+maps below 21 states, 196 have a single reply meeting every
+admissible mask. For the other 20 two replies suffice. This
+forces at least 56 visits for 112 channels.
+
+The 21-state program needs 42 visits and the 15-state control
+uses 56. Adding 208 new channels then requires one or two
+256-lane issues respectively in the worst case. Separated
+weights permit 15 states at 42 visits with independent output
+coefficients. In all three cases 4,096 generated integer entries
+matched direct products. The same run verified the signed
+bounds for the [packed INT4 stream](results.md#period-and-deadline-at-a-join).
+These are logical record sizes and exact arithmetic checks.
+They exclude the physical cost of the live early products.
+
 ## Ordered projection registers
 
 [Prediction](https://github.com/Vokerlee/tensor-inference-experiments/blob/4019002e8ea72276dca2f23b76ccd1c5168dde2d/data/ordered-join-20261227/README.md) · [Report](https://github.com/Vokerlee/tensor-inference-experiments/blob/028e46e212ba77efbf3592668f5bc1788c7c876b/reports/statistics/2026-12-27-ordered-join/README.md) · [Output](https://github.com/Vokerlee/tensor-inference-experiments/blob/028e46e212ba77efbf3592668f5bc1788c7c876b/reports/statistics/2026-12-27-ordered-join/ordered-join.json) ·

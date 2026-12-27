@@ -144,13 +144,10 @@ need timely ports. The suffix cannot hold partial sums.
 [Placement](history/V3.md#v3-021) depends on [readers](history/V3.md#v3-022),
 [aggregation](history/V5.md#v5-027), [fusion](history/V2.md#v2-194)
 and [timing](history/V1.md#v1-047).
-[Independent](history/V5.md#v5-028) and [grouped](history/V2.md#v2-195)
-repairs have [service](history/V5.md#v5-029) and [coverage](history/V4.md#v4-030)
-limits. [Scale](history/V3.md#v3-023),
-[refill](history/V5.md#v5-030) and [full cost](history/V1.md#v1-048)
-separate accuracy from benefit. [Joins](history/V2.md#v2-196)
-separate information from input readiness.
-[Locality](history/V4.md#v4-032) prices [reads](history/V3.md#v3-025).
+[Early work](derivations/early-matrix-work.md) trades
+[repair](history/V2.md#v2-195) for [service](history/V5.md#v5-029).
+[Joins](history/V2.md#v2-196) constrain reads.
+[BF16](history/V3.md#v3-026) tests the memory step.
 
 [Orders](history/V1.md#v1-045) constrain [replay](history/V2.md#v2-192).
 [Retiming](history/V4.md#v4-027) needs
