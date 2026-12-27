@@ -7,6 +7,30 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When padded issues reverse the product decision
+
+[Derivation](../notes/core/when-padding-pays-for-an-early-filter-issue.pdf) · [TeX](../notes/core/when-padding-pays-for-an-early-filter-issue.tex) ·
+[Scalar baseline](#when-earlier-frames-cannot-buy-earlier-products)
+
+Take two outputs of a three-tap temporal filter, C channels,
+two missing planes, q independent possible scales and K products
+summed into each matrix result. The ordinary optimum is the
+larger of ceil(4C/K) and 1 + ceil(3C/K). The first counts
+products. Killing one output direction gives the second.
+
+One issue can precede both the frames and the scale at that
+total in exactly two regimes. At three issues require
+q(3C−K) ≤ C. At four issues put g = 3C−2K and require both
+3g ≤ C and 2qg ≤ C. No second issue can move. A common early
+direction alone cannot reduce the late product rank. The
+positive cases exploit idle lanes. In the four-issue case
+a basis on channel triples attains the result.
+
+The comparison allows arbitrary filter transforms and channel
+mixing, one output direction per issue and exact unbounded
+arithmetic. Segmenting the reduction changes the machine.
+A shorter late part has value only on an exposed path.
+
 ## When earlier frames cannot buy earlier products
 
 [Derivation](../notes/core/the-cost-of-moving-filter-products-before-a-frame.pdf) · [TeX](../notes/core/the-cost-of-moving-filter-products-before-a-frame.tex)

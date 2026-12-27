@@ -146,7 +146,7 @@ need timely ports. The suffix cannot hold partial sums.
 and [timing](history/V1.md#v1-047).
 [Early work](derivations/early-matrix-work.md) trades
 [repair](history/V2.md#v2-195) for [service](history/V5.md#v5-029).
-[Joins](history/V2.md#v2-196) and [filters](history/V2.md#v2-198) differ.
+[Filters](history/V2.md#v2-198) change with [padding](history/V4.md#v4-033).
 [BF16](history/V3.md#v3-026) tests the memory step.
 
 [Orders](history/V1.md#v1-045) constrain [replay](history/V2.md#v2-192).

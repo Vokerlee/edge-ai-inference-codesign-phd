@@ -1,0 +1,263 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\im}{\operatorname{im}}
+\title{When padding pays for an early filter issue\\
+\large An exact decision against arbitrary channel mixing}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Two frames have arrived. Two more and a common scale are
+still missing. At minimum scalar work a pair of three-tap
+outputs admits no early product. A matrix array instead charges
+for groups of products with a shared output. We characterize
+exactly when this changes the decision. In one range the
+optimum uses a filter transform that couples three channels.
+
+\section{Model and result}
+
+There are $C$ channels. For reply $t\in\{1,\ldots,q\}$ write
+$x_i$ for the column of $C$ activation codes from plane $i$.
+The target at one output channel is
+\[
+ A=w_0^\top x_0+w_1^\top x_1+w_2^\top x_2,\qquad
+ B=w_0^\top x_1+w_1^\top x_2+w_2^\top x_3 .
+\]
+Every tap vector $w_i$ is arbitrary. The responses of each raw
+coordinate in planes zero and one are independent modulo
+constant functions across the $q$ replies. The two late planes
+vary independently and nontrivially. All variations have a
+common Cartesian domain for all replies. Identical codes feed
+both outputs. For example, the four round-to-nearest-even maps
+with divisors $1,2,4,8$ have this independence on a domain
+including $0,1,2,4,6$.
+
+An issue forms one scalar sum of at most $K$ products at each
+output channel. Each product pairs an arbitrary input function
+with a linear form in the filter. The same schedule can be used
+for a whole panel of independent output channels. Each issue's
+sum contributes along one direction in the two-output plane.
+Early sums depend only on raw planes zero and one, with fixed
+filter forms. Late sums and all decoding directions may depend
+on the reply. Intermediate widths and linear transforms are
+free. The model excludes independent partial sums within one
+issue, mixing output channels and choosing data-dependent
+directions beyond the reply.
+
+\begin{theorem}\label{main}
+Let $n$ be the minimum all-late issue count. Subject to at most
+$n$ total issues for each reply, the maximum number of common
+early issues is one if the test in the last column passes,
+and zero otherwise.
+\[
+\begin{array}{lll}
+\toprule
+\text{Lane capacity}& n &\text{Test for one early issue}\\
+\midrule
+ K\ge3C&2&\text{never}\\
+ 3C/2\le K<3C&3&q(3C-K)\le C\\
+ C\le K<3C/2&4&3g\le C\ \text{and}\ 2qg\le C,\quad g=3C-2K\\
+ K<C&\lceil4C/K\rceil&\text{never}\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+For $K=256,C=96$, up to three independent replies permit
+one early issue. Four do not. At $C=128$ only a known scale
+does. At $C=192$ the four-issue rule admits a known scale
+but rejects two. The intervals depend on the shape, even
+with the same number of missing planes.
+
+\section{Converse}
+
+\paragraph{Two lower bounds on ordinary work.}
+View the coefficient of the filter as a vector-valued
+function of inputs. Its rank here is the dimension of the span of
+its differences. One issue has rank at most $K$. The joint
+coefficient $(x_0,x_1,x_2\,;\,x_1,x_2,x_3)$ has rank $4C$.
+Annihilating any one output direction by a nonzero linear
+combination of $A,B$ leaves rank $3C$ by the triangular shift.
+Thus $nK\ge4C$ and $(n-1)K\ge3C$. These give the middle
+column, with constructions below.
+
+\paragraph{A common early direction cannot reduce late scalar rank.}
+Fix one reply. Suppose a single early sum, of any width, is
+followed by late products. Write $G=\R^{3C}$ for the space of
+filter forms and $E_i\subset G$ for its $i$th tap block.
+Let $M\subseteq G\oplus G$ be the span of the late rank-one
+output and filter pairs. We claim $\dim M\ge4C$.
+
+If the early direction is parallel to $B$ alone, projection
+onto $A$ fills $G$ while varying plane three gives $C$
+independent vectors in the kernel. Otherwise take coordinates
+$(B+\alpha A,A)$ with the first killing the early direction.
+The first projection again fills $G$. Choose generators of
+$M$ whose first projections form a basis. Their second
+projections are scalar multiples of their first. Hence
+\[
+ M=\{(u,Du+v):u\in G,\ v\in U\}
+\]
+for a diagonalizable map $D$ and a subspace $U\subset G$.
+Varying plane three gives $D E_2\subseteq U$. Varying plane
+two gives $E_2\subseteq\im D+U$. In the direct sum
+$G=\ker D\oplus\im D$, projection of $U$ onto $\ker D$
+therefore contains $E_2\cap\ker D$. Also $U\cap\im D$
+contains $D E_2$. Their dimensions sum to at least
+$\dim E_2=C$. This proves the claim.
+
+\paragraph{How many issues could move?}
+The two late planes always require both output directions.
+If $K<2C$ even two late issues are impossible. Kill one of
+them so that the surviving projection uses $B$ with nonzero
+coefficient. The last two planes alone have rank $2C$ there.
+This leaves at most one possible move when $n\le4$.
+For $n=4$ the preceding claim requires $3K\ge4C$, equivalent
+to $3g\le C$. For $K<C$ one move fails by the same claim.
+If $e\ge2$ issues moved, the late saving in scalar products
+would be at least $s=4C-(n-e)K>(e-1)K$. The
+\href{the-cost-of-moving-filter-products-before-a-frame.pdf}{pair bound}
+requires at least $2s>eK$ early products even at a known
+scale. This excludes every larger move.
+
+\paragraph{Which filter directions must the early sum cover?}
+Let $T$ denote its scalar result. In a program of length
+$n=3$ or $4$ with one early issue the late directions must
+be pairwise distinct up to scaling. Killing two at once would
+leave at most $n-2$ issues for rank $3C$. At least $n-2$
+of the late directions can each be killed by a different
+projection $\lambda A+B$. For each of these projections
+the early coefficient $\rho$ is nonzero and the residual
+\[
+ \lambda A+B-\rho T
+\]
+has rank at most $(n-2)K$. Thus there is a space of filters
+of dimension at least $g_n=3C-(n-2)K$ for which the residual
+is constant in the inputs. Varying the last two planes forces
+$w_2=w_1=0$. On that space the map $w_0\mapsto T(w_0,0,0)$,
+modulo constants, has image
+\[
+ \rho^{-1}w_0^\top(\lambda x_0+x_1).
+\]
+For a given reply the two distinct $\lambda$ values, when
+needed, produce independent subspaces by comparing the
+coefficients of $x_0$ and $x_1$. Across replies the scalar
+functions are independent by hypothesis. All these subspaces
+must fit the same $C$-dimensional domain of the early map.
+This gives $(n-2)qg_n\le C$.
+
+\section{Constructions}
+
+\paragraph{Ordinary programs.}
+Two direct issues suffice for $K\ge3C$. Four evaluation
+products per channel give four issues for $K\ge C$.
+For $K<C$ use $n$ distinct evaluation points. Assign each
+channel four consecutive points in cyclic order, advancing
+by four after every channel. Each channel has an invertible
+four-point basis and no issue receives more than
+$\lceil4C/n\rceil\le K$ terms.
+The three-issue ordinary program is the neutral pair below.
+If $C$ is odd, use the four scalar evaluation terms
+at $-1,0,1,\infty$ for the singleton. Their four output
+directions are the same projective set as
+$(-1,1),(0,1),(1,1),(1,0)$. Split the last direction as
+$(1,1)-(0,1)$, repeating that product in two issues.
+Each of the three directions uses at most two products,
+which fits $\lceil3C/2\rceil$ after accounting for the pairs.
+
+\paragraph{One early issue out of three.}
+Write $h=3C-K$. Assign each reply $h$ distinct channels,
+disjoint across replies. In the early sum include
+$(w_0+w_1)x_1$ on each assigned channel, using its assigned
+reply. Subtract the whole sum from both targets. For the
+realized reply, each of its $h$ channels now requires two
+terms per residual:
+\[
+ A-(w_0+w_1)x_1=w_0(x_0-x_1)+w_2x_2,\qquad
+ B-(w_0+w_1)x_1=w_1(x_2-x_1)+w_2x_3 .
+\]
+Every other channel requires at most three terms per
+residual, absorbing a different response by subtracting
+it in the two affected tap coefficients. Thus the two late
+issues each fit $3C-h=K$ terms.
+
+\paragraph{Templates for three late issues.}
+Use directions $(c,1)$ for $c=-1,0,1$ in coordinates
+$(A,B)$. Write $A'$ for $A$ minus the early sum, or $A$
+if there is none. For a small group of channels it suffices
+to place the pair of filter coefficients in the space
+\[
+ M=\{(Su+v,u): u\in G,\ v\in U\}.
+\]
+Here $G$ is restricted to that group. Use $e_{ij}$ for the
+unit filter form at tap $i$ on channel $j$. Always set
+$S e_{1j}=e_{2j}$, $S e_{2j}=0$. On a neutral channel set
+$S e_{0j}=e_{1j}$. Its tap-zero coefficient in $A'$ may be
+arbitrary when $e_{0j}\in U$.
+
+For each $c$, a basis of $R_c=(S-cI)^{-1}U$ gives admissible
+product forms $(cw,w)$ for $w\in R_c$. The notation denotes
+a preimage. Any relation among the three groups forces the
+three contributing vectors to be proportional to a common
+vector in $\bigcap_c R_c=U\cap S^{-1}U$. If this intersection
+is zero and the dimensions sum to $\dim M$, the products
+form a basis. Expanding in it gives the required input
+functions.
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+ & Neutral pair $a,b$ & Triple $a,b,d$\\
+\midrule
+$S e_{0a}$ & $e_{1a}$ & $e_{1a}+e_{0a}$\\
+$S e_{0b}$ & $e_{1b}$ & $e_{1b}-e_{0b}$\\
+Basis of $U$ & $e_{0a},e_{0b},e_{1a}+e_{2b}$
+              & $e_{0d}, e_{1a},e_{1d}+e_{2b}$\\
+$\dim R_{-1},\dim R_0,\dim R_1$ & $3,3,3$ & $4,4,4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In each column the three displayed generators of $U$ and
+their images under $S$ are independent. In the pair $S\pm I$
+are invertible. In the triple each has a one-dimensional
+kernel and its image contains $U$. In both templates
+$\dim(U\cap\im S)=1$ and $\dim\ker S$ is the group size.
+These facts verify the table and the basis test.
+
+\paragraph{One early issue out of four.}
+Assign $g$ positive and $g$ negative channels to each reply,
+all disjoint. With the assigned codes take $w_0(x_0-x_1)$
+on positive channels and $w_0(x_0+x_1)$ on negative channels
+into a single early sum contributing to $A$. For the realized
+reply take $g$ triples, each with a positive, negative and
+one other channel. Exactly the indicated $S$ applies.
+The third channel is neutral even when the early sum uses
+a different reply on it. The remaining $C-3g=2(3K-4C)$
+channels form neutral pairs. Each late direction therefore
+costs $4g+3(C-3g)/2=K$ products. The early sum costs
+$2qg\le C$ products. This completes the construction.
+
+\paragraph{Scope.}
+The \href{https://arxiv.org/abs/1910.13367v2}{bilinear filtering framework}
+counts scalar terms. The
+\href{the-cost-of-moving-filter-products-before-a-frame.pdf}{release-time law}
+prices missing operands at that level. Here the shared
+direction within each issue is additional structure.
+The table is a compiler comparison in exact arithmetic.
+It permits arbitrary preparation cost and transformed
+width. It does not establish a hardware speedup.
+\end{document}
