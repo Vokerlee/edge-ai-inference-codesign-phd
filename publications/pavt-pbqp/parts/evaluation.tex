@@ -1,21 +1,22 @@
 \section{Conclusion}
 
-A solver can use information that the PBQP tables omit. Inner
-products between mutually exclusive alternatives yield a triangular
-bound, and integer corrections preserve the objective. Against
-the fixed-loop split search, this bound more than halved total
-fitting time in both runs. A separate test with dominated labels
-removed retained the advantage. Independent traversal orders
-also allow parallel factorization.
+Inner products between mutually exclusive alternatives yield
+a triangular search bound. Integer corrections preserve the
+PBQP objective. Relative to the fixed-loop split search, this
+method more than halved fitting time for both decoders.
+The advantage persisted in a separate test with dominated
+labels removed. All timings measure CPU work.
 
-Most sampled channel problems were already solved by local
-changes. A few required changes at up to eight of nine positions
-to improve on the returned solution. Exact search resolves these
-cases. It cannot certify lower image error after subsequent
-nonlinear layers and refitting. For the same 125 images, different
-fits and execution hosts reversed the ranking of exact and
-two-position search. The application therefore
-requires a separate output check.
+Most sampled problems were solved by local changes. Others
+required changing up to eight of nine positions to improve the
+local solution. Exact search resolves these cases, but cannot
+guarantee smaller output errors after nonlinear layers and
+refitting. In our final test, matching the calibration inputs
+to the generator improved the selected preview. Adding exact
+candidates did not change which file was deployed.
 
-All reported timings measure CPU work. The companion covers
-the CUDA prototype and the limits of generalizing these results.
+\paragraph{Reproducibility.}
+A standalone script in the experiment archive~\cite{records}
+recomputes the headline counts, paired timing ratios, image
+errors and deployment decision from the stored records.
+The companion describes how to repeat the measurements.

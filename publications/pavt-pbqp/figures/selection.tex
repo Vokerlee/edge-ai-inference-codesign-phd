@@ -1,0 +1,34 @@
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[pbqp]
+        \node[heading] at (-4.2,0.82) {Selection on 8 inputs};
+        \node[heading] at (4.2,0.82) {Test on 120 images};
+        \foreach \row/\name/\loss in {
+            1/Generator single/939.2,2/Generator exact/948.3,
+            3/Photos exact/1007.3,4/Photos pair/1035.2,5/Photos single/1080.6}{
+            \node[vertex,minimum width=54mm,minimum height=7mm]
+                (l\row) at (-4.2,{-0.83*\row}) {\name\quad \loss};
+        }
+        \node[selected,minimum width=54mm,minimum height=7mm]
+            (l0) at (-4.2,0) {Generator pair\quad 913.4};
+        \foreach \row/\name/\loss in {
+            0/Generator single/1307.5,1/Generator exact/1336.7,
+            3/Photos exact/1392.7,4/Photos pair/1423.3,5/Photos single/1516.3}{
+            \node[vertex,minimum width=54mm,minimum height=7mm]
+                (r\row) at (4.2,{-0.83*\row}) {\name\quad \loss};
+        }
+        \node[selected,minimum width=54mm,minimum height=7mm]
+            (r2) at (4.2,-1.66) {Generator pair\quad 1344.3};
+        \foreach \i/\j in {1/0,2/1,3/3,4/4,5/5}
+            \draw[pb edge,->] (l\i.east) -- (r\j.west);
+        \draw[pb flow,line width=1.2pt,preaction={draw=white,line width=3pt}]
+            (l0.east) -- (r2.west);
+    \end{tikzpicture}
+    \caption{One file per arrow, ordered from least to greatest
+    mean squared error within each column. The left column uses
+    the FP32 decoder as the reference. The right uses published
+    RGB images on other inputs. Each label names the calibration
+    source and search method. Values are in units of $10^{-6}$.
+    The highlighted file was chosen before the test.}
+    \label{fig:unlabeled}
+\end{figure}

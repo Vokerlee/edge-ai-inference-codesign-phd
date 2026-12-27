@@ -283,3 +283,48 @@ eight inputs on the fourth shard. Average the test MSE over
 windows before taking the ratio. The excess was 0.62\% on
 average, but reached 14.06\% for one window~\cite{records}.
 The windows overlap. They give a sensitivity check on the rule.
+
+\subsection{Testing a fixed choice on previously unused inputs}
+
+We froze the selection rule before opening the fifth shard.
+On a Xeon 8573C, we fitted TAEF1 with the two calibration
+sources and three search methods. For selection we passed only
+the first eight latent tensors to the original FP32 decoder
+and the six integer readers. We chose the file with the least
+mean squared deviation from FP32. We repeated the decision after
+excluding both exact files. A separate process reproduced all
+48 deviations and the selected file hash~\cite{records}.
+
+We then decoded the reference images for the next 120 records.
+The 128 identifiers and the hashes of both images and latent
+tensors are distinct and disjoint from the four earlier shards.
+Figure~\ref{fig:unlabeled} compares the two rankings. Each
+generator-calibrated file beat all three photo-calibrated files
+on both measurements. The best generator file changed.
+
+\input{figures/selection}
+
+Both candidate lists selected pair descent with generator crops.
+Relative to the same algorithm with photo calibration, its image
+MSE fell by 5.55\% (99\% interval 1.44 to 10.28\%, 91 wins and
+29 losses). Relative to exact search and single-position descent
+with generator calibration, the gains were $-0.57$\%
+($-3.60$ to 1.73\%) and $-2.81$\% ($-6.95$ to 0.45\%).
+The other two planned comparisons, with the local-only choice
+and generator-calibrated pair descent, used the selected file
+itself and tied on every input. We used 20,000 paired resamples
+of the 120 images and five 99\% intervals. They condition on
+the selected weights and validation inputs.
+
+Single-position descent also beat pair descent on the test inputs
+when both used generator calibration and the target was FP32
+(1127.1 versus 1154.0 in the same units). A change of reference
+alone cannot explain the reversal. The full FP32 decoder had
+an image MSE of 1050.2, lower than any compressed file.
+
+Each file required 23.7 to 26.4~s to prepare with four threads
+in this run. Scoring the six files and FP32 on eight inputs took
+a further 23.18~s including initial packing and excluding file
+loading. Each method was fitted once. Adding the two exact files
+cost extra fitting time without changing the decision. Only one
+file is needed after selection.
