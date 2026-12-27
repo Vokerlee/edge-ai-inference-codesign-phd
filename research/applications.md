@@ -8,6 +8,20 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Dense reblocking
+
+[Theorem](results.md#dense-filtering-widths) ·
+[Prediction](https://github.com/Vokerlee/tensor-inference-experiments/blob/1fe6bf65fc6566b8b80bdb8c794dfb388cc6abcd/data/dense-operands-20261227/README.md) ·
+[Report](https://github.com/Vokerlee/tensor-inference-experiments/blob/77044b5aa124f591b42347ff1c3a8ca899882440/reports/statistics/2026-12-27-dense-operands/README.md) · [Witnesses](https://github.com/Vokerlee/tensor-inference-experiments/blob/77044b5aa124f591b42347ff1c3a8ca899882440/reports/statistics/2026-12-27-dense-operands/dense-operands.json)
+
+All five SDXL development and five SD 1.5 transfer layers
+have more than 65 admissible byte directions. None can
+span any of the five critical rectangle spaces. One layer
+has 91 choices but rank 42 of 49 on a 5×5 output. Every
+transfer filter accepts the same signed second row for
+the paired alternative. The transfer changes weights within
+the same decoder design. It does not measure chip time.
+
 ## Paired spatial service
 
 [Theorem](results.md#two-returns-before-an-exact-division) ·

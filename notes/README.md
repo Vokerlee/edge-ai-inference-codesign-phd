@@ -104,6 +104,7 @@ Step 126 prices the joint ambiguity of a Winograd inverse after binary truncatio
 Step 127 compares the allowed quantizers on trained filters and orders the edge bits.
 Step 128 prices how many product directions the matrix unit can expose.
 Step 129 moves an exact division across the return and tests the resulting state.
+Step 130 asks whether larger dense windows can bypass the issue bound.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -321,6 +322,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 127. [Choosing integer convolution precision before inputs arrive](core/choosing-integer-convolution-precision-before-inputs-arrive.pdf) · [TeX](core/choosing-integer-convolution-precision-before-inputs-arrive.tex) | A sharp spatial error envelope converts word budgets to a precision choice. Four edge pairs deliver the carry fields without restricting corners. |
 | 128. [How many independent returns does a convolution need?](core/how-many-independent-returns-does-a-convolution-need.pdf) · [TeX](core/how-many-independent-returns-does-a-convolution-need.tex) | At equal multiplication capacity one spatial direction requires ten or eleven issues, two need eight. Batching and shared pixels have different bounds. |
 | 129. [Exchanging return bits for memory before an exact division](core/exchanging-return-bits-for-memory-before-an-exact-division.pdf) · [TeX](core/exchanging-return-bits-for-memory-before-an-exact-division.tex) | A later packet can replace persistent state if the first packet anticipates it. A trained row range removes the state entirely. |
+| 130. [Certifying dense filtering widths from trained kernels](core/certifying-dense-filtering-widths-from-trained-kernels.pdf) · [TeX](core/certifying-dense-filtering-widths-from-trained-kernels.tex) | A finite span certificate rules out cheaper ordinary minimal rectangles even when the transform can depend on the trained layer. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

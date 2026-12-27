@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V4** · [Originality](ASSESSMENT.md#v4). When does an operand limit exclude reblocking a dense spatial graph?
-- **Known.** [Paired service](../applications.md#paired-spatial-service) meets its interval on independent tiles. A larger dense transform can win in unrestricted arithmetic.
-- **Next.** Derive a width obstruction for arbitrary minimal filters and test what changes when the compiler knows trained coefficients. Separate a universal weight bound from an activation bound.
-- **Stop.** A bound on conventional transforms does not exclude higher product counts, nonlinear digit packing or retraining.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can equality only at a nonlinear graph output force the exact matrix operator?
+- **Known.** [The dense certificate](../results.md#dense-filtering-widths) assumes exact integer spatial responses. A quantizing receiver could hide discrepancies.
+- **Next.** Derive an operator test from actual rounding cells, including an input-dependent skip and a saturating receiver. Check for an explicit escape if boundaries cannot be reached.
+- **Stop.** A sufficient condition that fails does not establish a cheaper algorithm. Avoid generalizing exact code equality to perceptual quality.
 
 ## Questions for the defense
 
@@ -18,7 +18,7 @@
 | [V1 · Contribution](ASSESSMENT.md#v1) | Spatial directions separate issue counts. | Test the entire path. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Late sums change exact width. | Test an actual inverse. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Paired path meets a modeled interval. | Test independent transfer. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Joint inverse bits are sharp. | Compare odd reduction. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Trained byte ranks exclude minimal grids. | Price nonminimal maps. |
 | [V5 · Application](ASSESSMENT.md#v5) | Trained filters separate formats. | Price a common schedule. |
 
 ## Route through the work

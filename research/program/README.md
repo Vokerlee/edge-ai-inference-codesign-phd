@@ -35,6 +35,8 @@ requires ten or eleven ordinary issues versus eight split for
 one patch. For a dense strip the obstruction weakens.
 [Early division](../applications.md#paired-spatial-service) eliminates
 persistent state on all five layers under a specific row choice.
+[A trained rank test](../results.md#dense-filtering-widths) excludes
+strictly cheaper ordinary minimal rectangles on two decoders.
 
 [The scheduling result](../results.md#matrix-returns-under-row-releases)
 takes the release times of completed codes from the graph.

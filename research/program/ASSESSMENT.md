@@ -120,10 +120,9 @@ paths can lose numerically.
 
 **Answer.** [Matched filters](history/V4.md#v4-028) defeat
 structural tests. [Private operands](history/V4.md#v4-029)
-give a directional price despite interaction. Retiming has
-a classical control. [FP4](../results.md#scale-storage-and-access)
+price directions. [FP4](../results.md#scale-storage-and-access)
 and [scales](../results.md#late-activation-scale)
-distinguish arithmetic from access assumptions.
+separate arithmetic and access.
 
 **Basis.** [Score proof](../results.md#score-observations),
 [static caching](../../literature/papers/2016-wang-sequential-coding.md),
@@ -146,11 +145,12 @@ spans to global bit rates, simultaneously on a tree.
 [Padding](history/V4.md#v4-033) changes filter choice.
 [Variable sums](history/V4.md#v4-034) price lanes and accumulation
 beyond fixed types and consistent normalization.
-[Binary division](history/V4.md#v4-035) prices a joint return.
+[Division](history/V4.md#v4-035) prices a return.
+[Trained rank](history/V4.md#v4-036) excludes larger minimal grids.
 
-**Missing.** Test an odd modulus.
+**Missing.** Nonminimal alternatives.
 
-**Reviewed through.** [V4-035](history/V4.md#v4-035).
+**Reviewed through.** [V4-036](history/V4.md#v4-036).
 
 ## V5
 

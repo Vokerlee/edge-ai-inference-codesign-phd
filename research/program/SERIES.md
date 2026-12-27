@@ -147,7 +147,7 @@ and [timing](history/V1.md#v1-047).
 [Early work](derivations/early-matrix-work.md) trades
 [repair](history/V2.md#v2-195) for [service](history/V5.md#v5-029).
 [Filters](history/V2.md#v2-198) change with [padding](history/V4.md#v4-033).
-[Cache](history/V3.md#v3-027) excludes a move.
+[Cache](history/V3.md#v3-027) binds.
 [Returns](history/V1.md#v1-050) depend on [scale](history/V5.md#v5-034).
 [Replay](history/V3.md#v3-028) challenges [fusion](history/V2.md#v2-199).
 [Mixing](history/V2.md#v2-200) prices [sums](history/V1.md#v1-052).
@@ -155,7 +155,8 @@ and [timing](history/V1.md#v1-047).
 [Reduction](history/V5.md#v5-024), [skip](history/V5.md#v5-025)
 and [reuse](history/V5.md#v5-026) fix [records](history/V1.md#v1-046).
 [Variable](history/V4.md#v4-034) and [late](history/V2.md#v2-201) sums differ.
-[Inverse](history/V4.md#v4-035) on [filters](history/V5.md#v5-035) prices [directions](history/V1.md#v1-053).
+[Inverse](history/V4.md#v4-035), [filters](history/V5.md#v5-035),
+[directions](history/V1.md#v1-053).
 
 **Basis.** [Coupled errors](history/V2.md#v2-171),
 [service](history/V2.md#v2-184),
@@ -170,10 +171,9 @@ and [reuse](history/V5.md#v5-026) fix [records](history/V1.md#v1-046).
 [certificate](METHODS.md#certifying-choices-for-the-family) and
 [causality](METHODS.md#when-one-graph-can-represent-another-in-a-device-comparison).
 
-**Defense impact.** [Pairing](history/V3.md#v3-030) removes state.
+**Defense impact.** [Pairing](history/V3.md#v3-030) passes [transfer](history/V4.md#v4-036).
 
-**Limit.** Known programs, reservations and safe masks can
-overstate necessary resources. Archived trials guided design.
+**Limit.** Conservative schedules overprice resources. Archives guided design.
 
 **Reopen when.** The [producer and consumer](derivations/producer-order-decision.md)
 fix a legal order and a binding shortage survives software.

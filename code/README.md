@@ -4,6 +4,11 @@
 
 [Research map](../research/README.md) · [Related experiments](../research/applications.md) · [Theory](../notes/README.md#core) · [Find notes by report](../research/evidence.md)
 
+[Trained filter certificates](https://github.com/Vokerlee/tensor-inference-experiments/blob/77044b5aa124f591b42347ff1c3a8ca899882440/reports/statistics/2026-12-27-dense-operands/README.md)
+test whether known weights allow cheaper dense minimal filtering.
+The [service model](../research/applications.md#paired-spatial-service)
+prices the separate paired path from coded patches to signed outputs.
+
 [Scale prediction](https://github.com/Vokerlee/tensor-inference-experiments/blob/7e2cca992886a125cf553cf2d1d8cfbd63a1939d/reports/statistics/2026-12-26-mobile-scale/README.md) checks
 [MobileNetV2](../research/applications.md#mobile-scale).
 The precision contract is fixed. A serial producer can erase

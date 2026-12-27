@@ -29,6 +29,8 @@ expose both the benefit and the operand limit.
 issue counts on independent tiles even with joint encoding.
 [Early division](applications.md#paired-spatial-service) removes the state
 on those five layers and prices the complete integer schedule.
+[Dense reblocking](applications.md#dense-reblocking) fails the byte
+rank test even with transform selection from trained weights.
 
 [Matrix return count](results.md#matrix-returns-under-row-releases)
 has a sharp value under arbitrary row releases. The same
