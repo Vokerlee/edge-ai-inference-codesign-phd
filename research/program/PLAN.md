@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can a shared filter eliminate repeated padding across a group of rows under a native integer weight port?
-- **Known.** [Paired programs](../applications.md#cache-and-issue-compatibility) need a compatible release boundary and can expand weights. The archived temporal case is closed.
-- **Next.** Replace the pair by an arbitrary group of outputs with common weights. Compare independent row padding, optimal software and segmented accumulation. Price activation width and any added reads.
-- **Stop.** A lost-lane count alone cannot justify new hardware. Demand a group construction, a converse and a clear test against reordering.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can the native-weight batch program serve an actual wide image projection after paying for reordering, scales and returns?
+- **Known.** [Row releases](../results.md#matrix-returns-under-row-releases) price a second sum. Short-Dot covers the static count. [Paired retiming](../applications.md#cache-and-issue-compatibility) is excluded in the captured video.
+- **Next.** Compare complete operand and result schedules for a reused projection. Allow full software reuse, row packing, narrow differences and a split reduction.
+- **Stop.** Require a graph-scale effect or an actionable exclusion. No chip claim from a single matrix count.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Late work forces a memory step. | Check physical storage. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Releases price a second result. | Check the physical path. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Release time changes filter rank costs. | Price padded issues. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Paired programs pass, Wan excluded. | Test service independently. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Padding changes the optimal filter. | Determine the cost in bits. |

@@ -7,6 +7,14 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+### Can software replace a second accumulator output?
+
+[The scheduling result](../results.md#matrix-returns-under-row-releases)
+takes the release times of completed codes from the graph.
+It gives both the best finish time over all admissible linear
+return paths and the cost of the fastest full batch in operand
+width and storage. Check repeated weight service separately.
+
 ### Which matrix work can proceed before the activation scale?
 
 [Read the complete argument](derivations/early-matrix-work.md)

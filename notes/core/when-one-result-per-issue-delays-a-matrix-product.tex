@@ -1,0 +1,304 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\pos}[1]{[#1]_+}
+\newtheorem{lemma}{Lemma}
+\newcommand{\spn}{\operatorname{span}}
+\title{When one result per issue delays a matrix product\\
+\large Optimal scheduling with row releases and native weights}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A matrix unit has $K$ product lanes per output channel.
+Rows of length $K+r$ ordinarily need two issues each.
+Coding several rows together can fill the unused lanes.
+We ask which releases make this possible and when a second
+partial sum per issue would improve the best schedule.
+The converse allows arbitrary nonlinear preparation of all
+available activations. It does not impose batches.
+
+\section{Interface and main decision}
+
+Compute $Y=XW$ on $m$ rows of $X$ and one output panel.
+The common inner dimension is $P=K+r$ with $1\le r\le K$.
+Assume $H=K/r$ is an integer. Row $i$ arrives at integer
+time $R_i$ with $R_1\le\cdots\le R_m$. Each row contains
+independent codes, each varying over all integers from $-M$
+to $M$, $M\ge1$. The release is when its required codes and
+scale are settled. An earlier raw tensor need not have this
+property. More generally the lower bound requires independent
+variation of unreleased entries conditional on all earlier
+observations.
+
+Each unit slot starting at time $t$ accepts at most $K$
+native weight rows. Each lane multiplies one such row by a
+scalar function of inputs released through $t$. The sum
+contributes to the $m$ output rows along a fixed vector
+$d\in\R^m$, common to the lanes. Weight addresses, directions
+and times are fixed independently of data. We allow repeated
+addresses, arbitrary output mixing across rows, and free exact
+linear decoding. The proposal and bounds treat the output
+channels in parallel, with no mixing between them. The
+weights vary independently. In particular, if arbitrary
+integer weights can occupy the entire symmetric port range,
+any linear transform mapping the full grid to that same
+integer range has only zero or signed coordinate forms.
+Unit inputs force integral coefficients and the corner test
+bounds their absolute sum by one.
+
+The split alternative allows two independently returned sums
+of disjoint lanes. Both machines have $K$ lanes in total.
+All weights and released rows can be addressed freely.
+No time is charged for changing weights, preparing differences,
+receiving partial sums or routing them. The comparison isolates
+the issue resource. Use additional port constraints before
+making any device recommendation.
+
+\begin{theorem}\label{time}
+One return per issue has minimum finish time $F_m$, where
+$F_0$ is any time at most $R_1$ and
+\[
+ F_j=\min_{1\le b\le\min(j,H)}
+        \bigl(\max(F_{j-b},R_j)+b+1\bigr).
+\]
+Two returns have minimum finish time
+\[
+ T=\max_{1\le i\le m}
+ \left(R_i + m-i+1+\left\lceil\frac{m-i+1}{H}\right\rceil\right).
+\]
+Both results hold with activation magnitude at most $2M$
+in the constructions. Even unbounded magnitudes do not
+improve either time.
+\end{theorem}
+
+\paragraph{Example.}
+Take $P=320$, $K=256$ and $H=4$. Four ready rows finish
+in five slots on either machine. With releases $0,1,2,3$,
+the split unit still finishes at five. The best single
+return finishes at seven. Two consecutive pairs suffice.
+Independent padding would take eight. Thus joint coding,
+independent padding and splitting the return give three
+different answers on the same input dimensions.
+
+\section{Two constructions and the static control}
+
+With two returns, concatenate the products in row order and
+place them backwards from $T$, $K$ at a time. At most one
+row boundary occurs inside any issue. Every suffix fits from
+its release by the definition of $T$, and the suffix work
+is necessary by varying every weight and every input.
+
+For a ready batch of $b\le H$ rows, assign $r$ distinct
+columns to each of $b+1$ disjoint groups $G_0,\ldots,G_b$.
+Put any leftover columns into $G_0$. For $j>0$ the anchor
+of each column in $G_j$ is its value in row $j$. For $G_0$
+the anchor is zero. Compute one common sum of anchors times
+weights, then one sum per row of differences from the
+anchors times weights. The common sum uses $br\le K$ lanes.
+The row sums each omit $G_j$ and use $P-r=K$ lanes.
+Adding the common result to each row recovers the answer.
+This realizes the recurrence.
+
+The static $b=H$ construction is a specialization of
+\href{https://arxiv.org/pdf/1704.05181}{Dutta, Cadambe and
+Grover, Short-Dot}, Theorem 1, Remark 1 and Algorithm 1.
+Use all $b+1$ workers, the $b$ identity columns extended by
+a zero row and a final column of ones. It is the release
+converse and the port requirements below that distinguish
+the present question. The static short-row count by itself
+is already available.
+
+\section{Why arbitrary coding cannot improve the recurrence}
+
+Read the slots backwards from a proposed integer finish $D$.
+A row with release $R$ can affect only the first $D-R$ slots
+in this order. A set of $d$ such rows requires their $d$
+coordinate directions to lie in the following intersection:
+\[
+ \bigcap_{p=1}^P \spn\{d_j:\text{slot }j
+                   \text{ can use weight row }p\}.
+\]
+Indeed, vary an input at column $p$ alone and compare
+coefficients of the independent weight $p$. Slots outside
+the allowed window cannot help. This requirement also holds
+after projecting away any span already available from a
+shorter window.
+
+\begin{lemma}\label{charge}
+In a list of $z$ slots, possibly projected, let $\rho$ be
+the rank of their directions. If the intersection contains
+a subspace of dimension $d$, then $d\le H(z-\rho)$.
+\end{lemma}
+\begin{proof}
+Write the direction matrix as $D_0$ with one column per
+slot. Let $B$ have columns forming a basis of $\ker D_0$
+and choose coefficient columns $A$ lifting a basis of the
+required subspace through $D_0$. Then $[A\ B]$ has rank
+$d+z-\rho$. Pick this many independent rows.
+
+For a weight index $p$, let $O_p$ be the slots omitting it.
+A lift avoiding these slots differs from $A$ by columns
+in the kernel. Thus on $O_p$ the columns of $A$ lie in
+the column span of $B$ restricted to $O_p$. At most
+$z-\rho$ chosen rows can belong to $O_p$. Each chosen
+row belongs to at least $r$ omission sets. Hence
+\[
+ r(d+z-\rho)\le P(z-\rho).
+\]
+Subtract $r(z-\rho)$ and use $K/r=H$.
+\end{proof}
+
+\paragraph{Reverse grouping test.}
+Let $t_i=D-R_{m-i+1}$, the available slots for the
+$i$th row in reverse order. A nonpositive $t_1$ is
+infeasible. Suppose the test has grouped $s$ rows in $k$
+batches. Take the next batch of size
+\[
+ b=\min\{H,\ m-s,\ t_{s+1}-s-k-1\}.
+\]
+If $b\le0$, reject. A completed grouping uses $s+k$ slots
+for its first $s$ reverse rows. Each group fits even its
+most restrictive release, so success gives a valid schedule.
+
+\paragraph{Necessity.}
+Assume an arbitrary program fits. Fill idle slots with zero
+directions. Write $\rho(z)$ for the rank of the first $z$
+columns and $c(z)=z-\rho(z)$. Keep a checkpoint at the most
+recent nonfinal batch shorter than $H$. If it covered $s_0$
+rows in $k_0$ batches, let $z_0$ be the window used to size
+that batch. Maintain
+\[
+ \rho(z_0)\le s_0,\qquad c(z_0)\ge k_0.
+\]
+Initially all four quantities are zero. Since all subsequent
+batches so far are full, $s=s_0+(k-k_0)H$.
+
+Set $z=t_{s+1}$. All first $s+1$ row directions are required
+in this window. Project away the span of the first $z_0$
+slots. At least $s+1-s_0$ dimensions remain. Apply
+Lemma~\ref{charge} to the intervening slots. Their projected
+rank is $\rho(z)-\rho(z_0)$, so
+\[
+ H(c(z)-c(z_0))\ge s+1-s_0=(k-k_0)H+1 .
+\]
+Consequently $c(z)\ge k+1$ and $\rho(z)\ge s+1$.
+Thus $z\ge s+k+2$ and the test cannot reject. When the
+next batch is short and nonfinal, $s+b=z-k-1\ge\rho(z)$,
+so it supplies the new checkpoint. The argument applies
+even to equal releases. A feasible program always gives a
+grouped schedule by this test. Ordering its batches by
+release yields the recurrence in Theorem~\ref{time}.
+
+\section{How much can the second return buy?}
+
+\begin{theorem}
+For every release vector, $0\le F_m-T\le H-1$. For each
+$H$ the upper bound is attained for some finite stream.
+\end{theorem}
+\begin{proof}
+At $D=T+H-1$, after $s=kH$ rows we have
+$t_{s+1}\ge s+1+k+1+H-1=s+k+H+1$.
+The test can take another full batch or finish.
+For tightness let $H\ge2$ and set the reverse windows at
+$D=T$ to $t_i=i+\lceil i/H\rceil$ by choosing releases
+backwards. A common time shift can keep all releases
+nonnegative. At $T+H-2$ the uncapped next batch size is
+\[
+ H-1+\lfloor s/H\rfloor-k .
+\]
+It starts below $H$ and never increases. As long as the test
+continues, $s\le k(H-1)$, so eventually it rejects. Take a
+stream longer than that finite prefix. For $H=1$ the two
+times always agree.
+\end{proof}
+
+A deadline between $T$ and $F_m$ can justify considering
+a second return. The gain is bounded independently of stream
+length. A sustained throughput claim needs repeated independent
+deadlines or costs missing from this isolated comparison.
+
+\section{The port and buffer price of a full batch}
+
+Let $m=H\ge2$ and all $m$ rows be ready. At $m+1$ issues,
+every weight occurs exactly $m$ times in distinct issues.
+Every issue omits $r$ weights. Removing any one direction
+leaves a basis, because some weight is absent there and
+needs rank $m$ on the others. If $D_0$ is the direction
+matrix, its one-dimensional kernel has generator $h$ with
+no zero entry. Choose a right inverse with rows $a_i$ and
+put $v_i=a_i/h_i$.
+
+For a column of activations $x$ whose weight is omitted
+in issue $j$, the coefficient sent in issue $i\ne j$ is
+forced to be
+\[
+ h_i(v_i-v_j)x .
+\]
+This follows by setting component $j$ of a lift to zero.
+The $m+1$ points $v_i$ are affinely independent since the
+right inverse and $h$ form an invertible matrix. In
+particular, the $m$ edges from any vertex form a basis.
+Every issue therefore depends on every row, although the
+particular input coordinates can differ.
+
+\begin{theorem}
+For a full batch at $m+1$ issues with integer activation
+operands, at least $m(m-1)r$ lanes across the batch must
+support magnitude $2M$ or larger. At least one issue needs
+$(m-1)r$ such lanes. The anchor construction attains both
+counts and never exceeds magnitude $2M$.
+\end{theorem}
+\begin{proof}
+Each forced linear form has integer coefficients by testing
+unit inputs. If an edge uses two or more coordinates its
+worst absolute value is at least $2M$. For each coordinate
+at most one undirected edge is parallel to it, by affine
+independence. Thus at most $m$ of the $\binom{m+1}{2}$
+edges can use just one coordinate. Each edge occurs in
+both orientations, $r$ times each. For the simultaneous
+bound some vertex has at most one single-coordinate edge
+by the average degree. In the construction all common
+products use one coordinate and each private issue uses
+$r$ raw values and $(m-1)r$ differences.
+\end{proof}
+
+\paragraph{Cold input port.}
+Suppose each slot reads at most $K$ original codes, with no
+prefetch, no weight feedback and no code initially retained.
+At full throughput each code can be read only once.
+The first issue has $K$ distinct weights. Its activation
+forms must each use one input coordinate, since the columns
+are independent. All edges from this first vertex must
+therefore be coordinate edges, along different axes.
+Each first input value is required again by at least one
+other incident difference in its column. Holding future
+reads fixed, the future activation operands distinguish
+all $(2M+1)^K$ first-read tuples. At least that many states
+are needed between the first and second issues, counting
+all input-dependent state available to the encoder.
+Keeping the $K$ anchors attains this information bound.
+The output unit additionally retains a common panel result.
+
+\paragraph{Boundaries.}
+For a partial last group the same construction works with
+spare lanes, but the full-batch width proof uses saturation.
+A sign or headroom bit may already be available after
+quantization. A scalar count cannot determine which row
+permutations the banks can stream, how long weight replacement
+takes, or when the vector stage can consume the answers.
+Nonlinear encoding of the weights, known low-dimensional
+activation sets and independent partial outputs change
+the comparison.
+\end{document}

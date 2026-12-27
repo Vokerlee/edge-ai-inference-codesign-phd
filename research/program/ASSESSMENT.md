@@ -14,7 +14,9 @@ are reported in the conversation unless saving is explicitly requested.
 
 ## V1
 
-**Answer.** [Side memory](history/V1.md#v1-049) has an exact price
+**Answer.** [Matrix returns](history/V1.md#v1-050) have an exact
+time value under releases and force width at saturation.
+[Side memory](history/V1.md#v1-049) has an exact price
 after partial products even with joint coding.
 [All panels](history/V1.md#v1-048) share preload.
 [Unknown queries](history/V1.md#v1-047) impose a
@@ -37,9 +39,9 @@ admit a packing criterion and a code.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Combine record and deadline minima.
+**Missing.** Identify the exposed resource.
 
-**Reviewed through.** [V1-049](history/V1.md#v1-049).
+**Reviewed through.** [V1-050](history/V1.md#v1-050).
 
 ## V2
 
