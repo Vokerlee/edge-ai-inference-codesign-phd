@@ -55,10 +55,12 @@ Two properties of the application determine which work can be
 removed. Equal-sized activations can exchange precision without
 changing the encoded volume. Bounding the effect of this exchange
 eliminated enough assignments to make direct parallel traversal
-faster than indexed search and screened descent on both decoder
-instances. After this reduction, a device implementation would
+faster than indexed search and screened descent on the two initial
+decoders. With larger domains, bounding whole profiles of storage
+savings reduced the work of exact search. Four-thread time ratios
+ranged from 0.94 to 65.14 across the eight further problems. After this reduction, a device implementation would
 have to compete with a complete CPU curve in under 0.1~ms on
-the measured EPYC host.
+the two initial problems.
 
 In register allocation, checking only direct neighbors overlooked
 two opportunities. A chain can change several assignments without

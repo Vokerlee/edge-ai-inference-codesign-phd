@@ -1,0 +1,135 @@
+\section{Solving a smaller problem before choosing the precisions}
+\label{sec:profiles}
+
+\subsection{The cost of a storage profile}
+
+Adding a six-bit option to four and eight bits permits a pair of
+six-bit inputs to replace one four-bit and one eight-bit input of
+equal size. The exchange rule extends by including the change in
+the mutual cost and maximizing the sum of the two incident changes
+over each external vertex. Even after elimination, the largest
+decoder below retains $1.29\cdot 10^{13}$ combinations. Many of
+these combinations save exactly the same number of bits within
+each group. We exploit this equivalence a second time.
+
+Coarse-to-fine label search and indexed bounds have been studied in
+graphical inference~\cite{zach,sun}. Here we partition labels by the
+quantity in the resource constraint. This preserves the attainable
+budgets while allowing a relaxation of the objective. Let $A_g(t)$
+contain all surviving assignments in group $g$ that save $t$ units.
+A unit is the bit difference between adjacent widths multiplied by
+the greatest common divisor of the input element counts. A profile
+$\mathbf t$ selects one saving $t_g$ per group, with $\sum_g t_g=B$.
+For local assignment $a$, let $F_g(a)$ include every cost within
+group $g$. Let $H_{gh}(a,b)$ sum all interactions across groups $g,h$.
+Define
+\begin{align}
+ m_g(t)&=\min_{a\in A_g(t)} F_g(a), &
+ m_{gh}(t,u)&=\min_{\substack{a\in A_g(t)\\ b\in A_h(u)}}H_{gh}(a,b),
+ \label{eq:profile-tables}\\
+ L(\mathbf t)&=\sum_g m_g(t_g)+\sum_{g<h}m_{gh}(t_g,t_h).
+ \label{eq:profile}
+\end{align}
+Each minimum is taken over a nonempty domain. Its minimizer may
+differ from those of the other terms incident to the same group.
+Consequently $L$ bounds the cost of every plan in the profile from
+below. Treating $L$ as an achievable cost could discard the optimum.
+
+\paragraph{Exact refinement.}
+Each worker solves a separate budget, starting with an infinite
+upper bound. It searches the smaller tables using a bound indexed
+by the remaining saving. For each partial assignment, a dynamic
+program minimizes the remaining unary costs at that saving after
+row and column projection. It also retains the mutual interaction
+of the final two groups. Other unassigned interactions have
+nonnegative residuals and can be omitted from this bound.
+At a complete profile the worker restores the individual assignments
+in decreasing order of input size. For an edge whose first fixed
+endpoint is $a$, the bound changes in two steps,
+\begin{equation}
+ m_{gh}(t,u)
+ \ \leq\ \min_{b'\in A_h(u)}H_{gh}(a,b')
+ \ \leq\ H_{gh}(a,b).
+ \label{eq:refinement}
+\end{equation}
+The selected unary cost likewise replaces its minimum. These
+increments use the original tables, since projection preserves the
+sum on a complete profile. Every increment is nonnegative, regardless
+of the signs of the original costs. At a leaf the sum is exact.
+Only a leaf can improve the upper bound. Thus pruning a branch
+strictly above that bound preserves every optimum. Ties are resolved
+in lexicographic order. If the bounds are loose, all profiles and
+all of their assignments may still require inspection.
+
+\subsection{Matched comparison and independent check}
+
+We generated two objectives for each of four additional pretrained
+decoders~\cite{taesd,profiles}. The binary problem uses four and eight
+bits. The ternary problem also permits six. Each uses the same eight
+calibration images and the same all-eight-bit reference for isolated
+changes. The largest model, TAESANA, has 48 inputs in six groups
+with relative volumes $1,2,4,16,64,256$. To isolate the effect of
+the profile bound, both solvers use the same exchange filter, signed
+integer tables and remaining-volume search. The baseline applies
+that search directly to individual assignments.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Median planning time on AMD EPYC 9V45 in milliseconds.
+ The last column compares the two algorithms at four threads using
+ paired ratios. The input is the calibrated integer objective.}
+ \label{tab:profiles}
+ \begin{tabular}{lrrrrrr}
+ \toprule
+ & & & Baseline & \multicolumn{2}{c}{Profile} & \\
+ \cmidrule(lr){5-6}
+ Decoder & Widths & Budgets & 4 threads & 1 thread & 4 threads & Ratio\\
+ \midrule
+ TAESD3 & 2 & 382 & 0.087 & 0.111 & 0.093 & 0.94\\
+        & 3 & 763 & 0.856 & 0.736 & 0.614 & 1.39\\
+ TAEF1  & 2 & 382 & 0.104 & 0.125 & 0.104 & 1.00\\
+        & 3 & 763 & 0.812 & 0.733 & 0.589 & 1.38\\
+ TAEQI2\_1 & 2 & 112 & 0.068 & 0.074 & 0.068 & 1.01\\
+           & 3 & 223 & 0.756 & 0.566 & 0.493 & 1.52\\
+ TAESANA & 2 & 1,552 & 5.094 & 1.432 & 0.819 & 6.15\\
+         & 3 & 3,103 & 593.345 & 15.625 & 9.145 & 65.14\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Table~\ref{tab:profiles} includes filtering, table construction,
+indexing and search. Each round randomizes the four combinations
+of algorithm and thread count. After one warm-up, we used 31 rounds
+for each graph except ternary TAESANA, which used 15. For this
+graph the number of inspected options fell from 237,639,817 to
+1,138,707 across the two levels. At four threads the median time
+ratio was 65.14 (95\% paired bootstrap interval 64.10--66.87).
+The new solver alone gained a factor of 1.58 (1.56--1.75) from
+four threads over one. The ratios describe different comparisons
+and cannot be multiplied to explain the four-thread result.
+Binary TAESD3 illustrates the indexing overhead, with a ratio
+of 0.94 (0.91--0.97).
+
+A separate implementation rescored the 7,280 reported plans and
+checked for strict improvements. It enumerated every local domain
+before applying exchange tests, and visited every volume profile
+without the solver's dynamic program. Of 17,332,693 profiles on
+ternary TAESANA only 8,213 needed refinement against the supplied
+costs. Raising the middle cost by one integer unit on each graph
+produced eight detectable counterexamples. These checks cover
+the integer objective, including nine control points at which a
+separate CP-SAT decision test timed out after eight seconds.
+
+\paragraph{What does the fitted objective predict?}
+At six bits per element on average, we evaluated the ternary plans
+on all 100 BSDS500 validation images~\cite{bsds,profiles}. The
+decrease in mean squared output error relative to uniform six-bit
+activations ranged from 27.6\% to 65.1\%. However, dropping the
+interaction terms and solving the resulting knapsack problem gave
+lower measured error on every model. The relative increases for
+the joint plan over this control were 16.7\%, 41.0\%, 73.6\% and
+60.3\% in table order. Error is measured against each floating-point
+reconstruction after clipping, including the alpha channel for
+TAEQI2\_1. Capturing isolated perturbations at eight bits does not
+ensure that their superposition predicts the effect of simultaneous
+rounding in a nonlinear decoder.

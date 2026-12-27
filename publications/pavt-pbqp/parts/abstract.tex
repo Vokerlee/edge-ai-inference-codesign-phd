@@ -1,24 +1,24 @@
 \begin{abstract}
-A parallel solver for partitioned Boolean quadratic programming (PBQP)
-can spend most of its time constructing and searching tables of
-choices that cannot occur in an optimal solution. We study this
-problem in activation precision selection and register allocation
-for neural network inference. For convolution inputs of equal size,
-we bound the change in predicted output error when their precisions
-are exchanged. A strict improvement for every setting of the other
-inputs eliminates the losing combination at every storage budget.
-On two pretrained image decoders this test reduced $2^{30}$ assignments
-to 31,680 and 24,960 candidates. Exhaustive enumeration confirmed
-all 382 budget minima for each decoder. A parallel traversal of the
-remaining candidates computed the complete curves in 95 and 88
-microseconds on four CPU threads, including filtering and table
-construction after calibration. The corresponding speedups over
-one thread were 1.72 and 1.57. For register allocation, we verified
-optimal costs for 20 graphs captured while compiling 13 XNNPACK
-matrix multiplication kernels. Alternating register changes and
-shared-blocker exchanges increased the number of optimal assignments
-from 17 to 19 in graph replay. These results concern solver time
-and objective quality. Neither alone establishes faster inference.
+Selecting an activation precision for every convolution in a neural
+network requires trading storage against output error. Interactions
+between precision choices make this decision a budget-constrained
+partitioned Boolean quadratic programming (PBQP) problem. We present
+a parallel algorithm that computes the minimum predicted error for
+every attainable storage budget. It groups assignments by the number
+of bits saved and bounds their costs before selecting individual
+precisions. Only groups that can match or improve a feasible solution
+require detailed search. An independent verifier confirmed all 7,280
+minima of eight integer objectives derived from four pretrained image
+decoders. On the largest graph, with 48 inputs and three precision
+choices, the algorithm computed 3,103 solutions in 9.145~ms after
+calibration, compared with 593.345~ms for our single-level exact search
+on the same four CPU threads. The paired median speedup was 65.14.
+For the new algorithm alone, increasing the thread count from one
+to four gave a speedup of 1.58. On a small binary graph the additional index increased
+runtime. At equal activation volume, a simpler additive predictor
+produced lower measured output error on all four decoders. This
+distinction between solver performance and application quality also
+guides our evaluation of register allocation in LLVM.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Partitioned Boolean quadratic programming,

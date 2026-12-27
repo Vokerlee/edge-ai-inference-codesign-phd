@@ -5,7 +5,9 @@ order in the conference form, title page, running head and metadata.
 
 ## Start here
 
-The [English submission abstract](submission-en.txt) uses two verified results.
+The [English submission abstract](submission-en.txt) reports the profile search and its limits.
+
+- [Storage profiles](parts/profiles.tex) give a bound for each allocation of the budget among groups. [Parallel solver](https://github.com/Vokerlee/tensor-inference-experiments/tree/283ee60be04ddd4a60d6e40e46509a4a4dc92d26/reports/statistics/2026-12-27-pbqp-profiles), [independent verification](https://github.com/Vokerlee/tensor-inference-experiments/tree/283ee60be04ddd4a60d6e40e46509a4a4dc92d26/reports/statistics/2026-12-27-pbqp-envelope) and [held-out comparison with additive selection](https://github.com/Vokerlee/tensor-inference-experiments/tree/283ee60be04ddd4a60d6e40e46509a4a4dc92d26/reports/statistics/2026-12-27-pbqp-uniform).
 
 - [Precision exchanges](parts/exchanges.tex) filter equal-volume assignments before parallel traversal. [Runs and complete plans](https://github.com/Vokerlee/tensor-inference-experiments/tree/84a8caa61bcf40c03970a526e696f0c16c1b1482/reports/statistics/2026-12-27-pbqp-domains).
 - [Register exchanges](parts/applications.tex) recover two additional exact solutions on captured LLVM graphs. [Archived graphs and standalone checker](https://github.com/Vokerlee/tensor-inference-experiments/tree/ea8740e2a532d7544ea1fe82b943e67362dd711f/reports/statistics/2026-12-27-pbqp-registers).
