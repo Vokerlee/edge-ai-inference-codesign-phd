@@ -1,0 +1,187 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\tp}{\mathsf T}
+\title{Choosing integer convolution precision before inputs arrive\\
+\large A spatial error envelope and an ordered binary return}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Consider an image decoder with trained weights, a bounded
+activation domain and several exact integer implementations.
+A choice of operator representation can force a different grid
+of admissible activations. We first price this restriction in
+the original output units. Then we give an ordered return that
+preserves the direct result without reserving any corner bits.
+
+\section{An exact objective with a declared input domain}
+
+For one real output before bias write $y=\sum_i w_i x_i$
+with independent $x_i\in[-1,1]$. One patch of a convolution
+has this form. A common activation amplitude has been removed.
+The integer path replaces $w_i$ by decoded weight $t_i$ and
+$x_i$ by $R_D(x_i)=\operatorname{round}(D x_i)/D$, with
+integer $D\ge1$ and rounding to nearest. The final product
+is accumulated and decoded exactly. Let $e_i=|w_i-t_i|$.
+
+\begin{theorem}\label{envelope}
+The worst absolute error is
+\begin{equation}\label{error}
+ \sup_{x\in[-1,1]^m}\left|\sum_i w_i x_i-\sum_i t_i R_D(x_i)\right|
+ =\sum_i e_i+\frac{1}{2D}\sum_i (|t_i|-e_i)_+ .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For one coordinate the largest absolute discrepancy on a
+rounding cell is attained or approached at an endpoint.
+At $x=1$ the error magnitude is $e_i$. At a positive
+threshold $x=(j+1/2)/D$ the two one-sided errors are
+$(w_i-t_i)x\pm t_i/(2D)$. Their larger magnitude is
+$e_i x+|t_i|/(2D)$, maximized at $x=1-1/(2D)$.
+The negative thresholds give the opposite signs. Choose the
+sign and side separately at each coordinate to approach all
+suprema with the same sign. The triangle inequality gives
+the reverse bound.
+\end{proof}
+
+The law is exact for one patch and the maximum over output
+coordinates. A single patch may witness one coordinate. It
+does not describe summed squared error across overlapping
+patches or a layer following a nonlinearity. A dynamic scale
+computed as the peak of exactly this same patch constrains
+the domain further. A known amplitude, or a peak fixed by
+another site in a larger tensor, permits the stated box.
+
+For output filter $j$ and weight format $g$ divide~\eqref{error}
+by $\sum_i|w_{ji}|>0$ to obtain $a_{jg}+b_{jg}/D$.
+Let $L_{jg}$ be the largest allowed input code for the chosen
+implementation. If $D$ is common but each output can choose
+its own weight format, the optimal worst relative-to-range
+error is
+\[
+  \min_D\ \max_j\ \min_{g:\,D\le L_{jg}}(a_{jg}+b_{jg}/D).
+\]
+An empty choice has infinite cost. The inner choices are
+independent because the resources have already been fixed in
+$L_{jg}$. For a given active menu a larger $D$ cannot hurt.
+Only the distinct upper endpoints of the allowed intervals
+need be tested. A shared table or a limit on the number of
+formats can invalidate this separation.
+
+\section{Geometry of the feasible formats}
+
+Use the
+\href{the-binary-return-cost-of-an-integer-winograd-inverse.pdf}{integer $F(2,3)$ basis}
+with $b=16$. Write $g_{kij}$ for the integer spatial kernel of
+one output with input channel $k$. The activation codes have
+magnitude at most $D$. Put
+\[
+ S=\sum_{kij}|g_{kij}|,\qquad
+ w_{rt,k}=(Wg_kW^\tp)_{rt},\qquad
+ u_{rt,k}=w_{rt,k}/d_{rt},
+\]
+where $d_{rt}$ is the greatest common divisor of the nonzero
+magnitudes in the plane, or one for a zero plane.
+The integer factor is restored on the product before recovery.
+Let $U=\max_{rt}\sum_k|u_{rt,k}|$.
+Direct convolution with a signed 16-bit spatial result requires
+$DS\le32767$. Every transformed path studied here also requires
+$4D\le127$ and $\max_{rt,k}|u_{rt,k}|\le127$ for signed bytes.
+Leaving all transformed products individually exact after a
+signed 16-bit return requires
+\[
+                     4D U\le32767 .
+\]
+This bound is sharp. A maximizing pair of rows of $B$ gives
+four signed data positions in each channel. Choose their signs
+to match the corresponding reduced filter coefficient.
+The spatial and transformed maxima need not occur at the
+same input, but both must be safe.
+
+An inverse using the shared carry fields removes this last
+test. Using the corner sign positions additionally requires
+$4D\sum_k|g_{kij}|\le16383$ at every spatial corner.
+The next ordering dispenses with the corner constraint.
+
+\section{Each bit is final at its own edge pair}
+
+Use zero-based indices for the four transform coordinates.
+The middle rows of $B$ and of $W$ agree modulo two.
+For an endpoint row and the two middle columns of the
+product tile, the two complete integer products therefore
+agree modulo two. The same holds after interchanging axes.
+This statement uses the restored products if a weight divisor
+was extracted. One parity per pair is available for reuse.
+
+For clarity recall the high record. With $P=R+2^{16}Q$,
+$0\le R_{ij}<2^{16}$, define $a=(2,1,1,0)^\tp$,
+$f=(-1,0,-1,-1)^\tp$ and
+\[
+ \alpha=a^\tp Q a\bmod4,\qquad
+ \beta=f^\tp Q a\bmod2,\qquad
+ \gamma=a^\tp Q f\bmod2 .
+\]
+After the four interior products process these pairs in order.
+Corners may be interleaved since they update no field.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Product pair & Replace bit zero of & Information now final\\
+\midrule
+$(0,1),(0,2)$ & $(0,2)$ & low bit of $\alpha$\\
+$(1,0),(2,0)$ & $(2,0)$ & high bit of $\alpha$\\
+$(3,1),(3,2)$ & $(3,2)$ & $\beta$\\
+$(1,3),(2,3)$ & $(2,3)$ & $\gamma$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed, every edge contribution to $\alpha$ is even and only
+edges on row or column zero affect it. Among the last two
+pairs only row three affects $\beta$. Both words of a pair
+can be issued together if their field updates reach the
+second word before transmission. The consumer restores its
+original parity from the first word. The
+\href{the-binary-return-cost-of-an-integer-winograd-inverse.pdf}{binary inverse}
+then reconstructs each output.
+This order needs no rewriting of earlier packets. It does
+need four live bits per unfinished tile and output channel,
+access to high products or wraps and a final decoder.
+A complete matrix schedule must provide those resources.
+
+\section{Decision on trained coefficients}
+
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/7f11a2f1bd879218ed0b162b5d375f97ec567b88/reports/statistics/2026-12-27-winograd-carry/README.md}{pinned test}
+uses all five $128\to128$ spatial convolutions in the three
+last SDXL decoder residual units. Its independent boundary
+loop checks~\eqref{error} on each selected filter. At four-bit
+weights with peak magnitude seven, ordinary signed transformed
+returns permit respective $D$ values of $3,5,4,5,3$.
+The ordered return gives $13,15,16,16,14$, matching direct
+integer convolution and a single odd modulus.
+
+With independently optimized weight peaks up to 127, direct
+convolution gives a smaller worst bound on every layer.
+On the three second convolutions even unlimited result width
+does not improve the ordered path within the same transformed
+operand family. Thus a change to the return alone cannot solve
+the operand restriction. The wider range is useful when the
+integer target is already fixed. A separate service comparison
+is needed before selecting hardware. The test uses trained
+filters and constructed inputs, without measuring model quality.
+\end{document}

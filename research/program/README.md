@@ -25,6 +25,8 @@ selects ordinary peak coding with the sum and wider accumulation.
 can change the exact word requirement when readers differ.
 [Integer Winograd](../results.md#binary-returns-for-an-integer-winograd-inverse)
 already supplies a joint reader. Four shared bits suffice.
+[Five SDXL layers](../applications.md#binary-returns-on-trained-spatial-filters)
+preserve direct four-bit weight choices but can lose with free precision.
 
 ### Can software replace a second accumulator output?
 

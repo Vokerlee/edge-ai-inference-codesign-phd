@@ -7,6 +7,24 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Precision under a constrained convolution return
+
+[Proof](../notes/core/choosing-integer-convolution-precision-before-inputs-arrive.pdf) · [TeX](../notes/core/choosing-integer-convolution-precision-before-inputs-arrive.tex) ·
+[Trained comparison](applications.md#binary-returns-on-trained-spatial-filters)
+
+For independent inputs in the unit box let e be the absolute
+error of one weight and t its decoded value. With nearest
+activation coding at maximum D, its contribution to the sharp
+worst absolute output error is e plus max(|t|−e, 0)/(2D).
+The last rounding boundary and the endpoint witness this
+choice. Select one D across all outputs and optimize weight
+formats within each filter. Only format limits need testing.
+
+On the binary path order the interior, then pairs on row zero,
+column zero, row three and column three. Each pair repeats one
+parity and finalizes one carry bit. No earlier word needs revision.
+Restoring common weight divisors precedes the parity test.
+
 ## Binary returns for an integer Winograd inverse
 
 [Proof](../notes/core/the-binary-return-cost-of-an-integer-winograd-inverse.pdf) · [TeX](../notes/core/the-binary-return-cost-of-an-integer-winograd-inverse.tex) ·

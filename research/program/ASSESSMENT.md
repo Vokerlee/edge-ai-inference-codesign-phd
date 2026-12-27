@@ -178,8 +178,9 @@ and [software](ARCHITECTURE.md#tests-that-could-change-the-design).
 [Overlap](history/V5.md#v5-031) hides gains.
 [Packing](history/V5.md#v5-032) can hide a port or
 [storage](history/V5.md#v5-033).
-[Row grouping](history/V5.md#v5-034) survives at ten sites.
+[Grouping](history/V5.md#v5-034) survives at ten sites.
+[Carry fields](history/V5.md#v5-035) recover five trained layers.
 
 **Missing.** Independent service evidence.
 
-**Reviewed through.** [V5-034](history/V5.md#v5-034).
+**Reviewed through.** [V5-035](history/V5.md#v5-035).
