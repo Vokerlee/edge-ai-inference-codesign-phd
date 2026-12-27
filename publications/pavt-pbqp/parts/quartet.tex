@@ -29,14 +29,24 @@ the two indexing rules simple.
 
 \subsection{From a convolution to a pairwise cost}
 
-Fix an output channel. Stack the calibration patches of its rounded
-input as rows of a matrix $Y$. Let $Y_g$ contain the four columns
-corresponding to group $g$. Let $t$ be the original pre-activation
-output for this channel, excluding the unchanged bias. At a residual
-addition we also subtract the change in the skip input from $t$.
-This makes the error in the sum, before rectification, the quantity
-being minimized. For $P$ patches define $A_g=s_gY_g$. The mean
-squared error is
+Fix one output channel and stack the $P$ calibration patches of the
+rounded input as rows of $Y$. Let $Y_g$ contain the four columns
+for group $g$. Write $w$ for the concatenation of the scaled codes
+$s_g z_g$. We want the product $Yw$ to reproduce the original
+convolution output $y$ before adding its bias $b$.
+
+The target changes at the end of a residual branch
+(Fig.~\ref{fig:skip}). The network adds a copy of the input, called
+a shortcut, to the branch output. Let the original shortcut be $r$
+and its current value be $r+d$. The new sum is
+$u=Yw+b+r+d$. To recover the original $y+b+r$, the product must
+approximate $y-d$. For instance, if the original product and
+shortcut were 3 and 5, a shortcut of 6 calls for a product of 2.
+
+\input{figures/residual}
+
+Set $t=y-d$ at this addition and $t=y$ elsewhere. With
+$A_g=s_gY_g$, the mean squared error (MSE) is
 \begin{equation}
  L(x)=P^{-1}\left\|\sum_g A_g z_g-t\right\|_2^2 .
  \label{eq:local-loss}
@@ -80,8 +90,7 @@ prefixes. For two stored positions it examines $6\cdot15$ prefixes,
 since only the first value needs enumeration. A complete conditional
 update needs 433 trials instead of 3,751.
 
-To implement this update, concatenate the scaled codes into $w$,
-set $H=Y^\mathsf{T}Y/P$ and maintain the vector
+To implement this update, set $H=Y^\mathsf{T}Y/P$ and maintain the vector
 $f=Hw-Y^\mathsf{T}t/P$. For a change $\Delta w_g$ to group $g$,
 the exact change to Eq.~\eqref{eq:local-loss} is
 \begin{equation}
@@ -91,8 +100,8 @@ the exact change to Eq.~\eqref{eq:local-loss} is
  \label{eq:field}
 \end{equation}
 Here $H_{:,g}$ contains the four columns of group $g$.
-Update $f$ only after choosing the new code for the group. This propagates its effect to all other groups without
-reconstructing the output patches.
+Update $f$ only after choosing the new code for the group. This propagates
+its effect to all other groups without reconstructing the output patches.
 
 Each worker fits an independent output channel. Within a channel
 it updates groups in sequence, maintaining the linear field of

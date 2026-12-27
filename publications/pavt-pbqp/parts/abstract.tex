@@ -1,26 +1,25 @@
 \begin{abstract}
-An image decoder with a fixed storage budget must preserve
-reconstruction quality while compressing its weights. We use
-partitioned Boolean quadratic programming (PBQP) to select a
-twelve-bit code for each group of four weights. The code represents
-either four small integers or two larger integers and their positions.
-We fit output channels in parallel and reduce each conditional update
-from 3,751 labels to 433 trials.
+We study how to distribute an image decoder within a 512 KiB parameter
+budget. We encode four weights in twelve bits, choosing between four
+small integers and two larger integers with their positions. We
+formulate the joint choice of codes as partitioned Boolean quadratic
+programming (PBQP) and fit output channels in parallel. Minimizing
+over the last integer reduces each conditional search from 3,751 to
+433 trials. On 30 TAESD3 layers, four CPU threads reproduced the
+exhaustive conditional updates 2.69 times faster. With the same
+reduced search, four threads were 2.43 times faster than one.
 
-For both TAESD3 and TAEF1 we reduced the complete decoder weights from
-4,917,772 FP32 bytes to a 524,108-byte file that loads without the
-original checkpoint. On 200 BSDS500 photographs, the mixed code
-reduced mean squared reconstruction error by 24.8\% and 23.2\%,
-respectively, relative to fitted dense three-bit weights in files of
-identical size. Against fitted sparse four-bit weights the reductions
-were 4.1\% and 15.3\%. All three formats used the same integer kernels
-and had similar decoding times.
+Each complete TAESD3 or TAEF1 decoder requires 524,108 bytes for
+weights and metadata, down from 4,917,772 bytes for FP32 parameters.
+At equal file size, the mixed codes reduced mean squared
+reconstruction error on 200 BSDS500 photographs by 24.8\% and 23.2\%,
+respectively, versus fitted three-bit weights, and by 4.1\% and 15.3\%
+versus fitted sparse four-bit weights. Both advantages persisted on 24
+full-resolution Kodak photographs.
 
-For activation storage, we group precision assignments by the number
-of bits saved. On 48 TAESANA convolution inputs, the solver found
-independently verified minima of the fitted objective for 3,103
-budgets. On four CPU threads the median paired speedup over our direct
-exact search was 65.1-fold for the full curve after calibration.
+For activation precision, grouping assignments by storage savings
+accelerated exact search across 3,103 budgets on TAESANA by a factor
+of 65.1 relative to our direct four-thread search after calibration.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Partitioned Boolean quadratic programming, parallel search, weight quantization, structured pruning, mixed precision.

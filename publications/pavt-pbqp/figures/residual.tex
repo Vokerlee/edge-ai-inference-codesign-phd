@@ -1,0 +1,24 @@
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[pbqp]
+        \node[vertex] (x) at (0,0) {Block input\\$r+d$};
+        \node[pb value,minimum width=38mm] (branch) at (4.35,0)
+            {Three convolutions\\last output $Yw+b$};
+        \node[vertex,circle,minimum size=8mm,inner sep=0pt] (sum) at (8,0) {$+$};
+        \node[vertex] (out) at (11,0) {Rectifier\\$\max(0,u)$};
+        \draw[pb flow] (x) -- (branch);
+        \draw[pb flow] (branch) -- (sum);
+        \draw[pb flow] (sum) -- node[above=1pt] {$u$} (out);
+        \draw[pb flow] (x.north) -- (0,1.30) --
+            node[above=1pt] {Shortcut carries $r+d$} (8,1.30) -- (sum.north);
+        \node[selected,minimum height=7mm] (goal) at (4.35,-1.45)
+            {Target $y-d$};
+        \draw[pb flow,dashed] (goal) -- (branch);
+        \node[anchor=west] at (6.25,-1.45) {During fitting only};
+    \end{tikzpicture}
+    \caption{One residual addition. Solid arrows carry data during inference.
+    The dashed arrow gives the target for the bias-free product during
+    fitting. If the shortcut is too large by $d$, the product should
+    decrease by $d$ to preserve the sum.}
+    \label{fig:skip}
+\end{figure}
