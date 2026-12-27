@@ -14,7 +14,8 @@ are reported in the conversation unless saving is explicitly requested.
 
 ## V1
 
-**Answer.** [A shared sum](history/V1.md#v1-052) beats one observation.
+**Answer.** [Spatial directions](history/V1.md#v1-053) separate equal product budgets.
+[A sum](history/V1.md#v1-052) beats one observation.
 [Unresolved maxima](history/V1.md#v1-051) fix a packet alphabet.
 [Releases](history/V1.md#v1-050) price a second return.
 [Joint coding](history/V1.md#v1-049) prices side memory.
@@ -42,7 +43,7 @@ and [grouped findings](SERIES.md#information).
 
 **Missing.** Test a complete path.
 
-**Reviewed through.** [V1-052](history/V1.md#v1-052).
+**Reviewed through.** [V1-053](history/V1.md#v1-053).
 
 ## V2
 

@@ -102,6 +102,7 @@ Step 124 allows arbitrary decoding and shows what a shared reduction buys.
 Step 125 retains the exact dot product across different late reductions.
 Step 126 prices the joint ambiguity of a Winograd inverse after binary truncation.
 Step 127 compares the allowed quantizers on trained filters and orders the edge bits.
+Step 128 prices how many product directions the matrix unit can expose.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -317,6 +318,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 125. [When late group sums replace accumulator bits](core/when-late-group-sums-replace-accumulator-bits.pdf) · [TeX](core/when-late-group-sums-replace-accumulator-bits.tex) | The available grouping can be unknown at issue. A residue pays the largest individual deviation. Exact nonwrapping rows can pay for the common coarsening. |
 | 126. [The binary return cost of an integer Winograd inverse](core/the-binary-return-cost-of-an-integer-winograd-inverse.pdf) · [TeX](core/the-binary-return-cost-of-an-integer-winograd-inverse.tex) | Four shared bits resolve all binary divisions on a two-dimensional tile. Nine legal four-bit cases force that width. The corner words can carry the record. |
 | 127. [Choosing integer convolution precision before inputs arrive](core/choosing-integer-convolution-precision-before-inputs-arrive.pdf) · [TeX](core/choosing-integer-convolution-precision-before-inputs-arrive.tex) | A sharp spatial error envelope converts word budgets to a precision choice. Four edge pairs deliver the carry fields without restricting corners. |
+| 128. [How many independent returns does a convolution need?](core/how-many-independent-returns-does-a-convolution-need.pdf) · [TeX](core/how-many-independent-returns-does-a-convolution-need.tex) | At equal multiplication capacity one spatial direction requires ten or eleven issues, two need eight. Batching and shared pixels have different bounds. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

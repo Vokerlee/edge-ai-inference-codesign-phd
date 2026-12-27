@@ -213,8 +213,9 @@ histories may share a representation.
 needs time. [Release](history/V1.md#v1-050) and [size](history/V5.md#v5-034)
 price [issues](history/V2.md#v2-196).
 [Packing](history/V5.md#v5-033) can absorb a [step](history/V3.md#v3-026).
-[Filters](history/V2.md#v2-198) depend on [padding](history/V4.md#v4-033)
-and [bits](history/V4.md#v4-035) on [filters](history/V5.md#v5-035).
+[Padding](history/V4.md#v4-033) and [carry bits](history/V4.md#v4-035)
+limit [split returns](history/V1.md#v1-053).
+
 [Fusion](history/V2.md#v2-199) changes [returns](history/V1.md#v1-051).
 [Replay](history/V3.md#v3-028) favors [local scales](history/V2.md#v2-200).
 [Integer rows](history/V4.md#v4-034) price a [sum](history/V1.md#v1-052).
