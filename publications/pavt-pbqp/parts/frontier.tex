@@ -1,0 +1,216 @@
+\section{Exact search at a specified activation volume}
+\label{sec:frontier}
+
+\subsection{Which precision assignments are interchangeable?}
+
+Requiring one four-bit convolution input in every residual block
+prevents two equally sized inputs in different blocks from exchanging
+their widths. This restriction is unnecessary if the resource of
+interest is the total number of encoded activation bits. We therefore
+consider a stream in which each of the 30 convolution inputs in the
+residual branches is encoded once. Scale metadata, buffer lifetimes
+and data reuse are outside this model. A fixed volume does not imply
+fixed latency or peak storage.
+
+We use Eq.~\eqref{eq:rgb} with an eight-bit anchor at all 30 inputs.
+For each input we record the change caused by switching that input
+alone to four bits. This requires 31 plans and the reference.
+The resulting score has 30 linear and 435 pairwise coefficients.
+We round each coefficient to the nearest multiple of $10^{-12}$ and
+use signed 64-bit integers. Omitting the common anchor constant, the
+rounding perturbation of a score is at most $465\cdot10^{-12}/2$.
+All exactness statements refer to this integer problem.
+
+Let $s\in\{0,1,2,3\}$ index the spatial resolutions in increasing
+order. Their groups contain $9,9,9,3$ convolution inputs, respectively.
+All have 64 channels. Doubling both spatial dimensions multiplies
+the number of elements by four. Thus saving four bits per element on
+one input at resolution $s$ saves $4^s$ units, where a unit is four
+times the number of elements at the lowest resolution, in bits.
+For a subset $A_s$ of inputs assigned four bits let $k_s=|A_s|$.
+The total savings are
+\begin{equation}
+ B=k_0+4k_1+16k_2+64k_3 .
+ \label{eq:volume}
+\end{equation}
+Every integer from 0 to 381 occurs. Each additional resolution shifts
+the attainable interval by multiples of its unit weight, with no gaps
+between adjacent intervals. The best cost at each exact $B$ yields the
+best cost for savings of at least $B$ by taking suffix minima.
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[font=\small,>=Stealth]
+  \foreach \x/\n/\a/\b in {0/1/3/7,2.4/4/3/2,4.8/16/3/3,7.2/64/1/1}{
+   \node at (\x,1.15) {weight $\n$};
+   \node[draw,minimum width=14mm,minimum height=6mm] at (\x,0.43) {$\a$};
+   \node[draw,minimum width=14mm,minimum height=6mm] at (\x,-0.43) {$\b$};
+  }
+  \node[anchor=east] at (-0.9,0.43) {Counts I};
+  \node[anchor=east] at (-0.9,-0.43) {Counts II};
+  \draw (7.9,0.43) -- (8.6,0.43) -- (8.6,-0.43) -- (7.9,-0.43);
+  \draw[->] (8.6,0) -- (9.3,0);
+  \node[anchor=west] at (9.35,0) {$B=127$};
+ \end{tikzpicture}
+ \caption{Two partitions of the same volume. Changing four additional
+ inputs at the first resolution permits one fewer change at the second.
+ An upper bound from either partition applies to both.}
+ \label{fig:exchange}
+\end{figure}
+
+\subsection{Sharing one bound among alternative partitions}
+
+For a fixed count tuple $k$, each resolution is a PBQP vertex whose
+domain consists of the subsets of size $k_s$. Sum the linear and
+within-resolution terms into a unary table $U_s(A_s)$. The interaction
+$W_{st}(A_s,A_t)$ sums all pair terms between selected inputs in
+resolutions $s$ and $t$. Each term appears exactly once. The unrestricted
+subset tables have $512,512,512,8$ options, respectively. Their entries
+are reused across the $10^3\cdot4=4\,000$ count tuples.
+
+We first project pair costs onto unary costs, a standard operation in
+weighted constraint satisfaction~\cite{projection}. Subtract the minimum
+of each row of $W_{st}$ from that row and add it to the corresponding
+entry of $U_s$. Repeat for columns and $U_t$. Denote the resulting
+tables by $\bar U$ and $\bar W$. Every complete assignment has the same
+score as before, and $\bar W_{st}\geq0$ entrywise.
+
+For each tuple and resolution define
+$m_s(k_s)=\min_{|A|=k_s}\bar U_s(A)$. For a partial choice on a set
+$F$ of resolutions define
+\begin{equation}
+ L(k,F)=\sum_{s\notin F}m_s(k_s)
+ +\sum_{s\in F}\bar U_s(A_s)
+ +\sum_{\substack{s,t\in F\\s<t}}\bar W_{st}(A_s,A_t).
+ \label{eq:partial}
+\end{equation}
+The selected subsets on $F$ are implicit in $L$.
+
+\paragraph{Pruning rule.}
+Suppose an assignment saving $B$ units has cost $H_B$. For \emph{any}
+tuple satisfying Eq.~\eqref{eq:volume}, one may discard all completions
+of a partial choice if $L(k,F)>H_B$.
+
+\paragraph{Proof.}
+Adding resolution $t$ replaces its minimum by a value at least as large
+and introduces nonnegative interactions with the assigned resolutions.
+Consequently the bound never decreases. At a complete choice it equals
+the objective. Since $H_B$ is attainable in the union of the domains
+at $B$, a discarded completion cannot minimize over that union.
+The strict comparison retains ties. \hfill$\square$
+
+One worker owns each active budget and processes tuples by increasing
+$L(k,\varnothing)$. The first tuple supplies a feasible assignment by
+independent unary minimization. An optional initialization improves it
+by cyclic single-vertex changes until no strict decrease occurs.
+The search assigns resolutions in order $3,0,1,2$, starting with the
+smallest domain. Within a domain, options are ordered by projected unary
+cost. Excess from this term alone excludes the remaining suffix. Excess
+after adding the interactions excludes only the current option.
+Figure~\ref{fig:exchange} illustrates why a worker can reuse an incumbent
+even when the two tuples have disjoint domains. Workers need no shared
+incumbent across different budgets. The worst case still visits all
+$2^{30}$ complete assignments.
+
+\subsection{Cost of certifying the entire budget curve}
+
+We compare separate exact search for each tuple with the shared
+search. The two methods use the same projected costs and traversal.
+We also compare cyclic descent on each tuple and the same descent with
+the tuple bound. For the latter, discarding a tuple cannot remove an
+improving result of descent because its lower bound already exceeds
+the best feasible cost. All comparisons use the same calibrated
+inputs~\cite{frontier}.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Median milliseconds to obtain all 382 costs on one AMD EPYC
+ 9V45 host. Column headings give the number of CPU threads.}
+ \label{tab:frontier}
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ & \multicolumn{2}{c}{TAESD} & \multicolumn{2}{c}{TAESDXL} \\
+ \cmidrule(lr){2-3}\cmidrule(l){4-5}
+ Algorithm & 1 & 4 & 1 & 4\\
+ \midrule
+ Exact, separate & 17.106 & 11.585 & 15.123 & 9.868\\
+ Exact, shared & 2.206 & 1.585 & 1.909 & 1.398\\
+ Exact, shared without initial descent & 1.969 & 1.537 & 1.698 & 1.358\\
+ Descent, separate & 4.320 & 2.200 & 4.510 & 2.207\\
+ Descent, shared & 1.389 & 1.131 & 1.294 & 1.095\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Table~\ref{tab:frontier} includes folding, projection, indexing and
+search. Timing begins with the integer site coefficients and ends when
+the curve is available, before workspace destruction. It excludes
+network calibration. We used GCC 13.3 with optimization level 3,
+native instructions and dynamic OpenMP scheduling by budget. One
+warmup preceded 31 rounds in shuffled order. Within each round we
+divided the separate time by the shared time at four threads. The
+median ratios were 7.27 and 7.05. The respective 95\% bootstrap
+intervals were $[7.15,7.37]$ and $[7.03,7.11]$, from 5\,000 resamples
+of rounds. These intervals describe variation within this host session.
+Changing from one to four workers for shared search alone yielded
+median ratios of 1.39 and 1.36.
+
+Sharing reduced the number of visited tuples from 4\,000 to 542 and
+509. An independent traversal of all $2^{30}$ assignments per decoder
+confirmed all exact scores and tie choices. Screened descent was faster,
+but missed six minima for TAESD, with a maximum excess of
+$4.582643\cdot10^{-6}$ in unscaled score units. It matched every
+minimum for TAESDXL. A knapsack solution ignoring pair interactions
+missed 231 and 211 minima, respectively. The 382 points of each curve
+share one fitted response matrix. They provide no independent evidence
+about the quality of the fit on unseen images.
+
+\subsection{Do volume exchanges improve decoder outputs?}
+
+We froze the cost tables and evaluated the two budgets corresponding
+to one and two thirds of activation elements at four bits. We used
+all 24 Kodak images~\cite{kodak} with the same $128\times128$ input
+transform and an FP32 decoder reference. The images were evaluated
+in batches of six on an AMD EPYC 9V74 CPU with two PyTorch threads.
+The fixed policy requires the same fraction of four-bit inputs at each
+resolution. The global policy permits any exchange consistent with
+Eq.~\eqref{eq:volume}. For each policy we compare the full predictor
+with an additive control. The latter sorts single-input costs within
+each resolution for the fixed policy and solves a knapsack problem for
+the global policy. Table~\ref{tab:kodak} shows the measured results.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Mean squared output error on Kodak multiplied by $10^6$.
+ The column headings give the total savings $B$.}
+ \label{tab:kodak}
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ & \multicolumn{2}{c}{TAESD} & \multicolumn{2}{c}{TAESDXL} \\
+ \cmidrule(lr){2-3}\cmidrule(l){4-5}
+ Decision rule & 127 & 254 & 127 & 254 \\
+ \midrule
+ Fixed, additive & 315.29 & 710.27 & 479.70 & 1041.28\\
+ Global, additive & 315.29 & 483.70 & 479.70 & 563.38\\
+ Fixed, pairwise & 323.00 & 710.27 & 502.85 & 1041.28\\
+ Global, pairwise & 323.00 & 484.30 & 502.85 & 593.38\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+At $B=127$ neither method changes its assignment when exchanges
+are allowed. At $B=254$ the global pairwise plans allocate four bits
+to all three inputs at the highest resolution. Only eleven of the
+thirty inputs now require four bits, compared with twenty under fixed
+fractions. For the pairwise predictor, the mean error decreases by
+31.8\% on TAESD and 43.0\% on TAESDXL. The global choice improves
+23 of 24 images on TAESD and all 24 on TAESDXL. Paired resampling of the
+images gives 95\% intervals of $[26.9,36.1]\%$ and $[38.8,46.7]\%$
+for the relative decrease in the mean, using 5\,000 bootstrap samples.
+
+The additive control obtains a lower mean error in all four global
+comparisons. For these budgets screened descent also returns the exact
+pairwise assignments. Thus the useful application change is the ability
+to exchange bits across resolutions. The search results establish the
+cost of certifying the fitted objective. They give no evidence that
+pair interactions improve this particular predictor.

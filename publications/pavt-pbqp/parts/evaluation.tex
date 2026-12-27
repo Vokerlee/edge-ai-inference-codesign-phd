@@ -1,4 +1,4 @@
-\section{How to evaluate the parallel solver}
+\section{Limits of comparison with the CUDA prototype}
 
 The pilots above provide application controls. The following comparison
 is a proposed experiment. No result in the preceding tables is a timing
@@ -50,15 +50,18 @@ cannot establish portability across processors.
 
 \section{Conclusion}
 
-A solver can reduce its objective and still select a poor execution
-plan. The batch test identifies one cause that the optimizer can
-control, namely interactions among simultaneous edits. The decoder
-experiments exhibit another cause, a mismatch between the objective
-and the application. In the precision experiment, the exhaustive
-minimum itself gives a poor plan at the higher payload. For layouts,
-the best constant policy leaves little room for more search. The
-register experiment identifies concrete kernels for testing a revised
-allocator, with opposite rankings even within one kernel family.
-The next comparison must connect the proposed parallel search to
-measured application outcomes and include the cost of obtaining its
-inputs.
+For a fixed volume of encoded activations, the number of inputs at
+each width can vary across resolutions. Sharing a bound across these
+choices reduces the work of exact search. On two decoder graphs the
+reduction in work accounts for a larger timing improvement than
+increasing the worker count. When a certificate is optional, applying
+the same screening to local descent gives a faster alternative with
+a measurable risk of missing an optimum.
+
+The decoder results also identify a limit of solver comparisons.
+The global budget improves the available plans even with an additive
+predictor, which yields lower mean output error here. A fixed layout
+performs close to the exact chain plan. In register allocation, the
+two native allocators exchange their ranking across kernels. Each
+application therefore requires a control that isolates the benefit of
+the representation from that of the optimization algorithm.

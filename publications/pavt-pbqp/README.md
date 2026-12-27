@@ -5,11 +5,11 @@ order in the conference form, title page, running head and metadata.
 
 ## Start here
 
-The [English submission abstract](submission-en.txt) uses the later
-[resolution-budget comparison](https://github.com/Vokerlee/tensor-inference-experiments/tree/011e4731af8858680a9a0a0a4792fb55fd77a3da/reports/statistics/2026-12-27-pbqp-stages).
-The manuscript below still describes the initial pilots. Compare
-exact group against exact block on the same host for the percentages.
-Row counts measure pruning. Complete timings include table preparation.
+The [English submission abstract](submission-en.txt) and
+[volume search](parts/frontier.tex) report the same CPU results.
+The [full curves](https://github.com/Vokerlee/tensor-inference-experiments/tree/ef31e29fc87535de94853a30a158bad749141e62/reports/statistics/2026-12-27-pbqp-frontier)
+and [paired Kodak evaluation](https://github.com/Vokerlee/tensor-inference-experiments/tree/228001e89080e39e0623884a664ea643ebf4a8bb/reports/statistics/2026-12-27-pbqp-kodak)
+are separate measurements of search cost and application behavior.
 
 1. [Manuscript abstract](parts/abstract.tex) and [problem](parts/problem.tex)
    introduce one objective and three applications.
@@ -18,7 +18,7 @@ Row counts measure pruning. Complete timings include table preparation.
 3. [Application evidence](parts/applications.tex) and the [pinned experiment
    group](https://github.com/Vokerlee/tensor-inference-experiments/tree/d95ca0f589a3ea4e332dd4bff0cd3a530149226c/reports/statistics/2026-12-27-pbqp-applications)
    record the CPU pilots, including the negative decoder result.
-4. [Evaluation](parts/evaluation.tex) separates pending parallel comparisons
+4. [Evaluation](parts/evaluation.tex) separates pending GPU comparisons
    from observations. [Evidence checklist](checks.md) defines the release gates.
 
 ## Scope of this revision
