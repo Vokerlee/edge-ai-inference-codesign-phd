@@ -24,6 +24,7 @@ to expose these tasks. In a separate binary activation search on
 TAESD, replacing explicit work tables by indexed factors reduced
 the input buffer from 4,274,312 to 61,816 bytes~\cite{dispatch}.
 This measurement concerns the representation. We have no device
-timings from which to infer a GPU speedup. A next step is to
-measure decoding and convolution together, including the cost
-of reading the indices on the target processor.
+timings from which to infer a GPU speedup. On the two CPUs tested with a wide integer
+kernel, the decoder remained faster than FP32 when unpacking
+the indices on each call. The advantage over a larger integer
+format is the smaller filter representation.

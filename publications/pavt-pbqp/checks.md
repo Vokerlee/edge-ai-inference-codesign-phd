@@ -32,6 +32,14 @@ decoder. [Per-image outcomes, summed gains and losses and all layer
 checks](https://github.com/Vokerlee/tensor-inference-experiments/tree/fa7ec477a43aa1c04f843a15774b0867518ffb93/reports/statistics/2026-12-27-pbqp-quartet)
 include the wider competitor that wins on both models.
 
+[Coupled and independent decisions](https://github.com/Vokerlee/tensor-inference-experiments/tree/4e0330d44c76a50c6866e7cb092f3819260a1afc/reports/statistics/2026-12-27-pbqp-coupling)
+test the dependency claim separately from code choice. The
+[deployment check](parts/runtime.tex) and [host records](https://github.com/Vokerlee/tensor-inference-experiments/tree/4e0330d44c76a50c6866e7cb092f3819260a1afc/reports/statistics/2026-12-27-pbqp-runtime)
+keep packed, cached, emulated and oneDNN claims separate. One pilot
+was rejected on accuracy. The oneDNN control wins on fidelity and
+time with higher nominal filter storage. Include the shared lookup
+table when comparing implementation storage.
+
 ## Reading the evidence as a reviewer
 
 | Question | Where to check it | Boundary |

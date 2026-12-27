@@ -27,7 +27,8 @@ We then use eight OpenCV sample images~\cite{opencv} to fit the codes
 in layer order with fixed scales. Each subsequent layer receives
 the activations produced by the preceding compressed layers.
 We alternate forward and reverse order of groups for up to six
-sweeps per row, stopping at an unchanged sweep. We accumulate inner products in binary64 and use C++ with OpenMP
+sweeps per row, stopping at an unchanged sweep. We accumulate inner products
+in binary64 and use C++ with OpenMP
 for the conditional updates. The PyTorch
 replay decodes each packed layer, checks equality to the planned
 weights and executes floating-point convolutions. Timings for the
@@ -106,6 +107,33 @@ decoder's reconstruction error. These measurements assess output
 fidelity on encoded photographs. They do not measure perceived
 quality of images generated from text.
 
+\paragraph{Does choosing the family again matter?}
+We repeated fitting on the same initial scales and codes, comparing
+a fixed family to a fresh family decision at every update. The fixed
+variant may still change both positions within the two-slot family.
+Against this control, allowing family switches changed mean MSE by
+$+0.16\%$ on TAESD3 (95\% interval $-0.37$ to $+0.75\%$) and
+$-1.04\%$ on TAEF1 ($-1.66$ to $-0.42\%$)~\cite{coupling}.
+The ability to encode either family at initialization accounts for
+most of the advantage over uniform formats.
+
+\paragraph{Can all 144 updates be applied at once?}
+We computed each group's best change with the other groups fixed
+at their initial codes. We then evaluated all 144 changes together
+using Eq.~\eqref{eq:local-loss}. The joint change increased the loss
+in all 1,920 rows of each decoder. In contrast, the sequential
+updates always used the latest field from Eq.~\eqref{eq:field}.
+
+Even a monotone decrease within each layer can leave large errors
+in the network. With only one sweep per layer, the last TAEF1
+convolution received inputs already distorted by earlier layers.
+Its local MSE fell from roughly 60,620 to 15,740, still far above
+the 0.107 obtained when all layers had up to six sweeps. Clipping
+the decoder outputs to $[0,1]$ gave test MSEs of 0.261 and 0.00277,
+respectively. The local errors concern unbounded internal values.
+The test errors concern displayed pixel intensities.
+
+
 \subsection{Which part of the saving comes from parallelism?}
 
 We compare two C++ updates on all 30 TAESD3 layers. Both maintain
@@ -119,7 +147,7 @@ and update counts for every layer in every round.
 \begin{table}[htbp]
  \centering
  \caption{Median of eleven sums over 30 layer jobs on an AMD EPYC
- 7763. The second time includes packing the request, process startup,
+ 7763. The last column includes packing the request, process startup,
  data transfer through pipes and reading the solution. Neither column
  includes collecting calibration statistics or running inference.}
  \label{tab:prefix}

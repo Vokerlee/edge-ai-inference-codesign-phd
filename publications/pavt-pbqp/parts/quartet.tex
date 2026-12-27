@@ -80,6 +80,20 @@ prefixes. For two stored positions it examines $6\cdot15$ prefixes,
 since only the first value needs enumeration. A complete conditional
 update needs 433 trials instead of 3,751.
 
+To implement this update, concatenate the scaled codes into $w$,
+set $H=Y^\mathsf{T}Y/P$ and maintain the vector
+$f=Hw-Y^\mathsf{T}t/P$. For a change $\Delta w_g$ to group $g$,
+the exact change to Eq.~\eqref{eq:local-loss} is
+\begin{equation}
+ \Delta L=2 f_g^\mathsf{T}\Delta w_g+
+ \Delta w_g^\mathsf{T}H_{gg}\Delta w_g,\qquad
+ f\ \leftarrow\ f+H_{:,g}\Delta w_g .
+ \label{eq:field}
+\end{equation}
+Here $H_{:,g}$ contains the four columns of group $g$.
+Update $f$ only after choosing the new code for the group. This propagates its effect to all other groups without
+reconstructing the output patches.
+
 Each worker fits an independent output channel. Within a channel
 it updates groups in sequence, maintaining the linear field of
 the remaining quadratic after every change. Simultaneous changes

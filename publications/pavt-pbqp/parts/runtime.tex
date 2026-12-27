@@ -1,0 +1,85 @@
+\subsection{Executing the packed filters}
+\label{sec:packet}
+
+The preceding tests use floating-point convolutions to isolate
+the choice of codes. To test the packed representation itself, we
+implemented a separate CPU path (Fig.~\ref{fig:runtime}). A shared
+table of $3\,751$ four-byte vectors takes 15,004 bytes. For each
+invocation we unpack only the current layer. Its buffer contains
+36,864 integer weight bytes, 576 integer sums and 576 floating-point
+scales, or 41,472 bytes. The cached control keeps all 30 such buffers,
+which together require 1,244,160 bytes. These counts exclude
+activations and unchanged parameters.
+
+\input{figures/runtime}
+
+Let $a_k$ denote the unsigned activation byte at channel $k$, $z$
+the byte representing zero, and $s_x$ the activation step. For a
+fixed output channel and kernel tap $t$, let $v_{tk}$ denote the
+signed weight code and $s_t$ its step. The contribution at that tap is
+\begin{equation}
+ s_xs_t\left(\sum_{k=1}^{64}a_k v_{tk}
+         -z\sum_{k=1}^{64}v_{tk}\right).
+ \label{eq:byteproduct}
+\end{equation}
+Each tap covers the same spatial offset in all 64 input channels.
+Signed inputs use $z=128$, rectified inputs use $z=0$, and padding
+uses $z$ in both cases. In the AVX2 implementation every
+two-product sum has magnitude at most $2\cdot255\cdot7=3\,570$,
+so the pair instruction cannot saturate. The remaining sums fit
+in signed 32-bit integers. We accumulate the
+nine scaled contributions into the bias using fused FP32 operations.
+
+
+\paragraph{Decoder latency.}
+We timed the complete decoder, including dynamic input rounding
+and unpacking, on one CPU thread with batch size one. We cycled
+through the eight calibration inputs three times, randomizing the
+order of implementations in each round after three warm-ups.
+Every implementation uses channels-last tensors. Table~\ref{tab:run}
+reports medians. The two hosts were assigned independently, so each
+comparison is within a column~\cite{packet}.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Time per decoded image in milliseconds. Each packed path
+ reads the indices on every call. The cached path keeps all 30
+ expanded layers. The wide kernel uses AVX-512 byte dot products
+ and processes eight positions and 16 output channels together.}
+ \label{tab:run}
+ \begin{tabular}{@{}lrr@{}}
+ \toprule
+ & TAESD3 & TAEF1\\
+ Path & EPYC 9V74 & Xeon 8573C\\
+ \midrule
+ Original FP32 & 83.10 & 55.85\\
+ Mixed codes, FP32 emulation & 92.88 & 82.37\\
+ Packed, AVX2 & 67.75 & 66.22\\
+ Packed, wide & 39.85 & 35.96\\
+ Cached, wide & 37.99 & 33.64\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The median paired FP32-to-wide ratios were 2.08 (95\% interval
+2.08--2.09) and 1.55 (1.53--1.56). The intervals resample rounds
+on a fixed host. AVX2 was slower than FP32 on the Xeon.
+All integer paths agreed bit for bit on the first calibration
+image and the first four test images. Against direct FP64 convolution
+of rounded operands, the largest absolute discrepancy in 30 layer
+checks per decoder was below $5\cdot10^{-6}$. The packed decoders
+gave test MSEs of 981 and 2,766 in units of $10^{-6}$ relative to
+the original outputs. These timings include a change of arithmetic
+and blocking. They cannot be attributed to the offline search.
+
+\paragraph{Comparison with an optimized integer library.}
+We also tested oneDNN through PyTorch using signed eight-bit weights
+with one FP32 scale per output channel. Both paths use the same
+dynamic input quantizer and return FP32 outputs. In these separate
+paired runs oneDNN took 32.50~ms against 38.04~ms for packed TAESD3
+on a Xeon 8573C and 18.62~ms against 23.03~ms for packed TAEF1 on an
+EPYC 9V45. Its test MSEs were also lower, 52 versus 985 and 234
+versus 2,775 in units of $10^{-6}$. The mixed format instead saves
+storage. Its 449,280 bytes plus the shared table total 464,284 bytes,
+58.3\% below the 1,113,600 bytes for byte weights and scales before
+library packing. These figures concern filter storage, not peak memory.

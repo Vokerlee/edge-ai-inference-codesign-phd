@@ -1,15 +1,20 @@
 \section{Introduction}
 
-A compact image decoder must store the weights of each convolution
-and deliver its input activations. These two costs lead to different
-decisions. A group of weights may need one large coefficient or
-several small ones. An activation tensor may need additional bits
-that would be better spent on another input of the same size.
-Choosing each format separately ignores how the errors combine.
+An image decoder turns a compact numerical representation into an
+image. Its convolutions combine learned coefficients (weights) with
+intermediate values (activations). Storing either with fewer bits
+saves space but introduces rounding errors. In a sum of products,
+these errors can reinforce or cancel each other. Thus minimizing
+the error of each coefficient in isolation can yield a poor image.
 
-We study how to exploit the structure of these interactions in
-parallel search. In the first problem, four weights share a twelve-bit
-index. We construct a set of dense and sparse alternatives and derive
+We consider two storage decisions. For weights, the budget is fixed
+within each group of four coefficients. For activations, the budget
+is shared across layers. Assigning more bits to one tensor requires
+using fewer elsewhere. Both problems involve interactions, but at
+different scales.
+
+We exploit this structure to distribute search across CPU threads.
+In the first problem, four weights share a twelve-bit index. We construct a set of dense and sparse alternatives and derive
 a conditional update that avoids enumerating every code. Output
 channels can be processed independently. In the second problem,
 we assign an activation precision to every selected convolution.
