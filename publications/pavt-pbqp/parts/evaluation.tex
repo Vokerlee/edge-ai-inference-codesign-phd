@@ -68,7 +68,10 @@ a spill, and a single spill can release a register for multiple
 values. Clique prices and feasible witnesses distinguish rounds
 where further optimization is possible from those already solved
 optimally. Nineteen of the twenty recorded graphs reached the
-verified minimum under the combined moves.
+verified minimum under the combined moves. The compiled example
+required changing live ranges before allocation to remove the hot
+spill sites. Its effect on the decoder depended on how convolution
+inputs reached the matrix multiplication kernel.
 
 A smaller model cost still needs an application check. An additive
 predictor yielded lower mean output error in the reported global
