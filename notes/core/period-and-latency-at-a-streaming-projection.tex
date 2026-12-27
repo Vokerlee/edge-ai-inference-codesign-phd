@@ -1,0 +1,237 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\RNE}{\operatorname{RNE}}
+\title{How much period must a streaming projection spend on latency?\\
+\large A sharp deadline frontier and a single-port implementation}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Consider an online join that receives a block of inputs, then
+a second block and a common quantizer choice. A matrix engine
+may use time between arrivals to prepare products. The design
+question is whether the next arrival can be accepted without
+missing the present output deadline. A second question is
+whether two logical result reads justify a second memory port.
+
+\section{An adversarial stream}
+
+At times $iP$, for integer periods $P$, a batch of $N$ packets
+receives a common reply and its late data. Its early data were
+available one period before. One packet produces one output
+panel at one position. Use the
+\href{the-cost-of-a-late-branch-in-a-quantized-projection.pdf}{native issue model}:
+one issue per tick, $K$ scalar lanes with the original weight
+directions, exact linear combination of returns, and no
+cross-packet products. The schedule can use earlier replies.
+It cannot branch on hidden values. All $r$ replies remain
+possible independently of the past. Assume independent digit
+functions modulo constants on a legal early product domain
+and the ordered, same-sign digits of the
+\href{two-adjacent-reads-for-a-late-quantizer.pdf}{register construction}.
+Every late coordinate can vary under each reply.
+
+Write $a,b$ for the early and late channel counts,
+$m=\lceil(a+b)/K\rceil$, $c=a+b-(m-1)K$ and $k=\min(a,K)$.
+Take $m\ge2$ and $\lceil b/K\rceil=m-1$. Thus at most one
+issue per packet can be saved after the reply, even with
+advance knowledge. Saving it needs at least $c$ early omissions.
+Measure the deadline $D=mN-s$ in ticks from the reply
+through the last issue, $0\le s\le N$. A common pipeline
+return time is additional. Start with resident weights and
+separate the issue limit from other service below.
+
+\section{A frontier allowing unequal effort across packets}
+
+For $e$ early issues on one packet define
+\[
+  F(e)=\min\{r,\lfloor ek/c\rfloor\},\qquad
+  F_1(e)=\min\{r,e\lfloor k/c\rfloor\}.
+\]
+The second expression restricts each reply to at most one
+unmodified early issue result for that packet. The first
+allows any linear decoder of issue results.
+
+\begin{theorem}\label{period}
+For $G=F$ or $F_1$ define the integer minimum
+\[
+  E_G(s)=\min\left\{\sum_{j=1}^N e_j:
+           e_j\ge0,\quad\sum_{j=1}^N G(e_j)\ge rs\right\}.
+\]
+The minimum sustainable period meeting the deadline on
+every batch is
+\[
+                       P_G(s)=mN-s+E_G(s).
+\]
+For $F$, at most two adjacent early registers per packet
+suffice. The result allows arbitrary assignments of early
+budgets to packets, even if they change with past replies.
+\end{theorem}
+\begin{proof}
+A packet with $e$ early issues can save a late issue for
+at most $F(e)$ replies by counting omissions. With one
+native result, each register can serve at most $\lfloor
+k/c\rfloor$ such replies. The bounds are attainable on
+\emph{any} chosen subset of the specified size. Use the
+ordered construction on that subset, or disjoint groups
+for single reads. Wait for other replies.
+
+Every reply must save at least $s$ issues across the batch.
+Conversely list the $r$ replies cyclically $s$ times and
+distribute the list consecutively over the packets, giving
+each at most $G(e_j)$ entries. No packet gets the same
+reply twice. Thus the sum condition suffices, without
+forcing identical early work on every packet. Reserve the
+first $mN-s$ ticks for current late work and the rest for
+the next early program.
+
+For necessity choose after every early program a reply with
+the least number $z$ of packets able to save one issue.
+The deadline requires $z\ge s$. This batch has already used
+at least $E_G(z)$ early issues and needs at least $mN-z$
+further issues. Deleting a single early issue removes capacity
+for at most $r$ replies, so $E_G(z)-E_G(z-1)\ge1$ for $z>0$.
+Consequently the total per batch is at least $P_G(s)$.
+Over arbitrarily many batches the one initial period of
+preparation cannot hide an average shortfall.
+\end{proof}
+
+Since $E_G(s)\ge s$, this method cannot improve the raw
+sustainable rate of an otherwise fully occupied engine.
+Its use is to meet a tighter deadline at a fixed arrival rate
+that leaves room for preparation.
+
+\paragraph{Example.}
+Set $K=256$, $a=96$, $b=224$ and $r=4$. Here $m=2$, $c=64$.
+For zero through three issues $F$ takes values $0,1,3,4$.
+Up to $2N$ early issues, pair them on distinct packets
+and use a possible singleton. This reaches $\lfloor3E/2\rfloor$
+for total budget $E$. Between $2N$ and $3N$ the maximum is
+$E+N$, attained by upgrading pairs to triples. These are
+upper bounds since $F(e)\le3e/2$ and $F(e)\le e+1$. Thus
+\[
+ E_F(s)=\max\{\lceil8s/3\rceil,4s-N\},\qquad
+ E_{F_1}(s)=4s .
+\]
+At $s=N$ the period is $4N$ with coding and $5N$ with only
+one native result per packet. Waiting needs period $2N$ but
+misses this deadline. A lower bound on native reads does
+\emph{not} imply a lower bound on physical ports.
+
+\section{One physical read for the tight deadline}
+
+We now realize the $4N$ period with one 32-bit result word
+read per output lane and packet. Use symmetric INT4 shifts
+$f_t(x)=\RNE(x/2^t)$ for $|x|\le7$, $t=0,1,2,3$, with ties to
+even. In contrast with the
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/028e46e212ba77efbf3592668f5bc1788c7c876b/reports/statistics/2026-12-27-ordered-join/README.md}{generic ordered implementation},
+make shift 1 the sum of the two predicted coarse digits.
+This different assignment exploits the dyadic steps.
+
+\paragraph{A ternary side record.}
+Let $\delta=f_1-f_2-f_3$. For $0\le x/2\le3.5$, the sum
+$f_2+f_3$ jumps by one at 1, 2 and 3 in units of $x/2$.
+Away from ties it is the floor in those units. At a jump
+it equals either neighboring value. Since $f_1$ rounds
+to nearest and the functions are odd, $|\delta|\le1$.
+Split the ready channels into three sets of 32. In addition
+to one full product for $f_0$, issue two products with the
+following digits. All functions use the same original scalar.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Set & $p$ & $q$ & Reply requiring correction & Correction\\
+\midrule
+1 & $f_2$ & $f_3$ & 1 & $\delta$\\
+2 & $f_1-f_3$ & $f_3$ & 2 & $-\delta$\\
+3 & $f_2$ & $f_1-f_2$ & 3 & $-\delta$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Reply 0 takes its own full result. Replies 1, 2 and 3 take
+the sum of the two products, the first product and the second
+product respectively. Substitution shows that only the stated
+set needs correction. Store two bits per early scalar until
+the reply. After selecting that set, concatenate its 32
+corrections with the 224 late digits. One issue suffices.
+Reply 0 pads the unused lanes with zero.
+
+\paragraph{A lossless word layout.}
+Denote the two products by $A$ and $B$. The bounds
+$|f_2|\le2$, $|f_3|\le1$, $|f_1-f_3|\le3$ and
+$|f_1-f_2|\le2$ follow directly from the three rounding
+intervals. With signed byte weights of magnitude at most 128,
+each output satisfies
+\[
+ |A|\le128\cdot32(2+3+2)=28672,\qquad
+ |B|\le128\cdot32(1+1+2)=16384.
+\]
+Both fit signed 16-bit fields. Store them in one word and
+the shift-zero result in a separate word. Add only after
+sign extension. For 128 outputs this is 1024 bytes per
+packet plus 24 bytes of side information. Keeping just the
+original 96 BF16 values instead would cost 192 bytes.
+This method spends storage to shorten the tail.
+
+\section{Conditions for a physical implementation}
+
+With an initiation interval of one, use the following cyclic
+schedule through the same matrix engine.
+\begin{enumerate}
+\item In the first $N$ ticks issue one late row per tick.
+The common reply and byte operands must be available in time.
+A 256-byte argument port can carry 224 bytes and the 24-byte
+side record. Select and unpack at most 32 ternary corrections.
+\item During the next $3N$ ticks issue the three early products
+of each next packet consecutively. A 192-byte BF16 row can be
+read once and held while forming all digits. Allow a local
+converter with the required throughput, a row latch and a
+side-record write. The next early input must be available
+by its scheduled use.
+\item Delay the memory phases by the constant matrix pipeline
+latency. At early returns write the shift-zero result and
+hold $A$ for one tick before writing the packed pair with
+$B$. At late returns read the selected word and combine it
+with the returning product. One vector memory access per
+tick suffices. Read and write phases are disjoint. Provide
+a separate consumer accepting one output vector per tick.
+\end{enumerate}
+
+The output path needs selection, sign extension and up to two
+vector additions. Charge their pipeline delay after the final
+issue. A 2 MiB result store admits at most 2048 packets with
+this layout before any other use. The argument store must also
+accommodate the actual input lifetimes. Independent ingress,
+conversion service and weight access are requirements.
+For instance a resident weight selector can supply one
+96-channel early view and three late views each combining
+a common 224-channel region with a different 32-channel
+group. These are 320 distinct W8 rows, or 40 KiB per
+128-output panel. Physical duplication or refilling a fixed
+256-row array has a separate cost. A mandatory serial refill
+after the reply violates the tight deadline.
+
+\paragraph{A rejection test.}
+If the 224 late values per packet first become available
+as BF16 at the reply, a sole 128-value converter takes at least
+$\lceil224N/128\rceil$ ticks. The $N$-tick issue horizon
+then fails even with arbitrary precomputation of the old
+branch. Likewise a fully occupied device at period $2N$
+cannot make this trade. The proposal is a register layout
+and a conditional scheduling rule. It does not justify
+a second result port, extra weight storage on a particular
+device, or a claim about accuracy relative to floating-point
+inference.
+\end{document}

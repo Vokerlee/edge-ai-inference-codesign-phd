@@ -7,6 +7,29 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Period and deadline at a join
+
+[Proof](../notes/core/period-and-latency-at-a-streaming-projection.pdf) · [TeX](../notes/core/period-and-latency-at-a-streaming-projection.tex) ·
+[Generic register checks](applications.md#ordered-projection-registers)
+
+In each period a common reply and new activations arrive.
+Early work on the next batch competes with the current outputs.
+When at most one issue per packet can move, the exact period
+is the late deadline plus the minimum preparation covering each
+reply sufficiently often. The proof permits different early work
+on each packet and an adversarial reply in each period.
+
+For the INT4 split 96 + 224, the tight deadline of N late ticks
+per N packets requires a period of 4N. Limiting each packet to
+one native result requires 5N. Waiting needs 2N but misses the
+deadline. Two native sums fit in one word per output under a
+different assignment using a ternary correction. One physical
+read therefore suffices at 4N. The note charges the extra live
+state and specifies the required weight views. If the late
+branch first needs conversion of 224 BF16 values per packet
+at 128 per tick, the tight deadline is impossible. The earlier
+program check does not validate this changed assignment.
+
 ## Two reads for ordered quantizers
 
 [Proof](../notes/core/two-adjacent-reads-for-a-late-quantizer.pdf) · [TeX](../notes/core/two-adjacent-reads-for-a-late-quantizer.tex) ·
