@@ -8,6 +8,34 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Choosing the normalization target
+
+[Fixed predictions](https://github.com/Vokerlee/tensor-inference-experiments/blob/9299b7565322c4fbb7d94e45a8fc942db4b03403/data/score-phase-20261227/README.md) ·
+[Controls](https://github.com/Vokerlee/tensor-inference-experiments/blob/8c9be1401923b376105aa9129d486c5418674720/reports/statistics/2026-12-27-score-phase/README.md) · [Data](https://github.com/Vokerlee/tensor-inference-experiments/blob/8c9be1401923b376105aa9129d486c5418674720/reports/statistics/2026-12-27-score-phase/score-phase.json) ·
+[Packet bound](results.md#when-one-possible-maximum-step-changes-a-packet)
+
+Five rows in 128 words survived 1,351,680 coefficient comparisons
+including every possible expiration. Histograms matched the final
+integer rule on 64 constructed streams. Online rescaling of
+earlier rounded sums changed all 64.
+
+That exactness does not select a useful rule. Reconstruct a score
+grid from 288 stored DINOv3 probability rows at each of two
+resolutions of one image. At zero grid offset the relative
+Frobenius errors against the original normalized product with
+values were as follows.
+
+| Resolution | Grid alone | Final integer rule | Local integer rule with exact block alignment |
+|---|---:|---:|---:|
+| 256 | 0.166% | 0.642% | 0.375% |
+| 512 | 0.158% | 1.941% | 0.393% |
+
+Both offsets at both resolutions place coefficient rounding
+above grid error. Keep the exact packet limit. Reopen the choice
+of arithmetic and price alignment. The sampled head has width
+64, the packet construction uses 40. Only the numerical rule
+transfers. Neither original logits nor task accuracy are known.
+
 ## Grouped rows in a latent denoiser
 
 [Fixed test](https://github.com/Vokerlee/tensor-inference-experiments/blob/1c96a7ecb8812ce972ce2eb1edf665773443609a/data/sd15-grouped-rows-20261227/README.md) · [Ledger](https://github.com/Vokerlee/tensor-inference-experiments/blob/bb1d6d414d9bdbeb288700d63c54acf50f7671cf/reports/statistics/2026-12-27-sd15-grouped/README.md) · [Counts](https://github.com/Vokerlee/tensor-inference-experiments/blob/bb1d6d414d9bdbeb288700d63c54acf50f7671cf/reports/statistics/2026-12-27-sd15-grouped/sd15-grouped.json) ·

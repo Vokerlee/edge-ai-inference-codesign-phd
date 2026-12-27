@@ -107,10 +107,11 @@ needs no guard in its control.
 [Join](history/V3.md#v3-025) and [BF16 step](history/V3.md#v3-026)
 passed. [Cache](history/V3.md#v3-027) and
 [service](history/V3.md#v3-024) limit gains.
+[Exact transfer](history/V3.md#v3-028) can lose numerically.
 
 **Missing.** Independent validation of an execution advantage.
 
-**Reviewed through.** [V3-027](history/V3.md#v3-027).
+**Reviewed through.** [V3-028](history/V3.md#v3-028).
 
 ## V4
 
