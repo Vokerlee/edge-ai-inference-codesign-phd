@@ -56,6 +56,7 @@ when packets are required.
 
 [Repair](history/V2.md#v2-195) and [issues](history/V2.md#v2-196)
 constrain [memory](history/V2.md#v2-197).
+[Overlap](history/V2.md#v2-198) can forbid early work.
 
 **Basis.** [Approximation](../results.md#distortion-under-limited-early-memory),
 [scale choice](../results.md#scale-choice-across-a-stream-boundary),
@@ -70,9 +71,9 @@ constrain [memory](history/V2.md#v2-197).
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Price physical storage.
+**Missing.** Price padded issues.
 
-**Reviewed through.** [V2-197](history/V2.md#v2-197).
+**Reviewed through.** [V2-198](history/V2.md#v2-198).
 
 ## V3
 

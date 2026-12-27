@@ -1,0 +1,252 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\pos}[1]{[#1]_+}
+\title{The cost of moving filter products before a frame\\
+\large A sharp trade for two outputs and a rigidity result for video tiles}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A causal filter can use previous frames again. Does this also let a
+processor complete some of the next tile's multiplications early?
+At minimum product count the answer changes abruptly between
+one missing frame and two. The obstruction persists with the
+scale known, exact arithmetic and unrestricted linear mixing of
+channels. We give the full trade for a pair of temporal outputs.
+
+\section{Information and allowed programs}
+
+At one output channel take $C$ input channels, $r\ge2$ filter
+taps and two consecutive outputs
+\[
+ y_j=\sum_{i=0}^{r-1}\sum_{c=1}^C W_{ic} f_t(x_{i+j,c}),
+ \qquad j=0,1 .
+\]
+The first $a$ planes are available. The final $b=r+1-a$ and
+the reply $t\in\{1,\ldots,q\}$ arrive later. For every reply the
+same Cartesian product of coordinate domains is possible.
+The functions $f_1,\ldots,f_q$ are linearly independent modulo
+constant functions on the early domain and each varies on the
+late domain. Only the relevant condition is used if a part is
+empty. One example is rounding $x/2^{t-1}$ to nearest even
+on integers including $0,1,2,4,6$ for four replies. Subtract
+the zero profile and eliminate in order of increasing input.
+An independent maximum on another branch can select the reply.
+A scale determined by the visible prefix alone need not satisfy
+these assumptions.
+
+Each paid product multiplies a scalar input function by a
+fixed linear form in the arbitrary filter $W$. Its contribution
+to the output is a fixed vector times the product. Early input
+functions can use the entire prefix and are shared across
+replies. Their weight forms are fixed before the decision.
+The output vectors may depend on the reply. Late products may
+use the entire input and the reply. Linear decoding is free.
+This counts scalar multiplications involving the filter,
+allowing nonlinear preparation of the input. It excludes data
+dependent decoding beyond $t$, precomputed tables of products
+for one fixed filter, and further multiplications between
+partial answers and data.
+
+\section{Sharp trade for a pair}
+
+Let $D=(r+1)C$. For each reply $L_t$ bounds the number
+of late products. Write $s_t=\max(0,D-L_t)$ for the requested
+saving relative to doing all work late. Budgets are nonnegative
+integers. Let $E$ count early products once across all replies.
+
+\begin{theorem}\label{pair}
+The following are necessary and sufficient. The last column
+gives the least $E$ when all replies are feasible.
+\[
+\begin{array}{lll}
+\toprule
+\text{Availability}&\text{Condition for every }t&E_{\min}\\
+\midrule
+ b\le1 & L_t\ge b C & \sum_t s_t\\[2pt]
+ b\ge2,\ a\le1 & s_t=0 &0\\[2pt]
+ b\ge2,\ a\ge2 & s_t\le (a-1)C &
+ \displaystyle\sum_t\left(s_t+\left\lceil s_t/(a-1)\right\rceil\right)\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+\paragraph{Coefficient space.}
+Use a matrix with two rows and $r$ blocks of $C$ columns
+to express the dependence on $W$. The space of possible
+coefficient differences spans
+\[
+ H=\left\{\begin{pmatrix}u_0&u_1&\cdots&u_{r-1}\\
+ u_1&u_2&\cdots&u_r\end{pmatrix}:u_i\in\R^C\right\},
+ \qquad \dim H=D .
+\]
+Each product uses a rank-one matrix. Thus $D$ products are
+necessary. They suffice. In each channel the sequences
+$(1,z,\ldots,z^r)$ at $r$ distinct real points, together with
+$(0,\ldots,0,1)$ at infinity, are a basis. Each gives a
+rank-one matrix. Expand the input sequence in that basis and
+multiply each coordinate by the associated filter form. The
+$D$ products can all be late.
+
+\paragraph{Which functions must be available early?}
+For a fixed reply let $M$ be the span of its late rank-one
+matrices, $S=M\cap H$, $w=D-\dim S$ and $d=\dim M-\dim S$.
+Differences in the final $b$ planes imply that $S$ contains the
+entire suffix subspace $H_B$ of dimension $bC$. Thus
+\[
+ L_t\ge bC,\qquad w\le aC,\qquad w\ge D-L_t+d .
+\]
+The annihilator $B$ of $S$ in the dual of $H$ has dimension
+$w$. Every $\ell\in B$ is supported on prefix positions and
+extends to a functional vanishing on $M$, since it vanishes
+on $M\cap H$. Applying the extension to the coefficient
+identity leaves only early products on the program side.
+On the target side it gives
+$\sum_{i<a,c}\ell_{ic}f_t(x_{ic})$.
+A basis of $B$ gives $w$ independent functions modulo
+constants. These lists also remain independent across replies.
+Vary one early coordinate at a time and use independence of
+the scalar responses. Hence $E\ge\sum_t w_t$ even if the
+program shares nonlinear input functions across replies.
+
+\paragraph{The price of a broken shift.}
+Suppose $b\ge2$. We show $w\le ad$. For $a=0$ this already
+holds. Write a matrix as two rows $(u;v)$ indexed from $0$
+to $r-1$. The map
+\[
+ \Delta(u;v)=(v_i-u_{i+1})_{i=0}^{r-2}
+\]
+has kernel $H$. Its image on $M$ has dimension $d$. Split
+the rank-one generators of $M$ into those with $u=0$ and the
+others. Let $d_\infty$ be the dimension of the defect image
+of the span of the former.
+
+For $\ell\in B$, the functional $\ell(u)$ on $M$ factors
+through $\Delta$, because it vanishes on $S$. It vanishes
+on the first group automatically. Making $\ell(u)$ zero on
+all of $M$ therefore costs at most $d-d_\infty$ linear
+conditions on $\ell$. On each generator of the second group
+$v$ is a scalar multiple of $u$. This also forces $\ell(v)=0$
+on that group. On the first group, the entries of $v$ through
+$r-2$ occur directly in the defect. Since $a-1\le r-2$,
+at most $d_\infty$ further conditions force $\ell(v)=0$ there.
+The right shift of the surviving $\ell$ by one plane thus
+belongs to $B$.
+
+Each shift is injective on the prefix. Repeating the restriction
+on the surviving subspace costs at most $d$ dimensions per
+shift. After $a$ shifts no nonzero vector can be supported on
+the prefix. This proves $w\le ad$. For $s_t>0$ we obtain
+$s_t+d\le w\le ad$ and $s_t\le(1-1/a)w\le(a-1)C$ when
+$a\ge2$. The case $a\le1$ permits no saving.
+
+\paragraph{Attainment.}
+With only the final plane missing, the finite coordinates of
+the basis expansion ignore that plane. Move any $s_t$ such
+products before the decision for each reply. With every
+plane ready even the infinity products can move.
+
+For $b\ge2$, $a\ge2$, distribute each $s_t$ over as few
+channels as possible with capacity $a-1$ per channel.
+To save $l$ products on a chosen channel, split the taps into
+the first $l$ and the remaining $r-l$. The first filter
+uses planes $0,\ldots,l$ and costs $l+1$ early products.
+The other uses planes $l,\ldots,r$ and costs $r-l+1$ late
+products. Add the two outputs componentwise. Leave every
+unused channel intact. Prepare the indicated early products
+separately for each reply. This meets the bound.
+
+\section{Arbitrary rectangular video tiles at minimum work}
+
+Consider a dense valid filter on a rectangular grid of unit
+stride. For each axis $j$, let $m_j$ be the number of outputs,
+$r_j$ the number of taps and $n_j=m_j+r_j-1$. The temporal
+axis is $j=0$ with $r_0,m_0\ge2$. Put
+$Q=C\prod_{j>0}n_j$ and $D'=n_0Q$. A plane now contains
+$Q$ input coordinates. Fix a single known reply. The
+coefficient space consists of matrices
+\[
+ A_{\alpha,(\beta,c)}=u_{\alpha+\beta,c},
+ \quad 0\le\alpha_j<m_j,\quad 0\le\beta_j<r_j .
+\]
+Its dimension is $D'$. Tensor products of the preceding
+evaluation bases attain $D'$ rank-one terms, since powers
+factor across the output and tap indices. An infinity point
+selects the final entry on that axis.
+
+\begin{theorem}\label{tile}
+With a total of $D'$ products, the maximum number that can
+depend only on the prefix equals $D'$ when $b=0$, $D'-Q$
+when $b=1$ and zero when $b\ge2$. This includes algorithms
+whose output vectors are not required to separate across axes.
+\end{theorem}
+\begin{proof}
+The first two cases follow from the product basis and the
+dimension of the suffix. At equality every product matrix
+must belong to the coefficient space and the matrices form
+a basis. Flatten a nonzero rank-one member as an array of
+temporal planes $u_i\in\R^Q$. Compare consecutive temporal
+rows of its output factor, each row containing all spatial
+output entries. If the first row is nonzero, the first
+temporal tap block of the filter factor must be nonzero.
+Indeed, a first nonzero tap at a positive index would give
+the same entries as the preceding zero tap at output time
+one. Equality on overlapping time indices now makes each
+output row the same scalar multiple $z$ of the preceding
+one and each tap block $z$ times the preceding tap block.
+This follows by equating their outer products, starting at
+row and tap zero. Hence $u_i=z^i u_0$. If the first row
+is zero, the first nonzero row forces every tap except the
+last to vanish by the same overlap. That row must then be
+last as well. Only $u_{n_0-1}$ survives.
+
+The input function of an early term is its dual coordinate
+in this basis. Its functional $\ell$ must ignore the final
+$b$ planes. For $b\ge2$ the right shift of $\ell$ vanishes
+on every infinity term and evaluates to $z\ell$ on each
+finite term. It therefore vanishes on every other basis
+member and must be proportional to $\ell$ itself. The right
+shift is nilpotent and injective on this prefix, a
+contradiction.
+\end{proof}
+
+\paragraph{A decision that changes with the release time.}
+For two outputs of a three-tap temporal filter, one missing
+plane permits $3C$ early products at total work $4C$ with
+advance scale knowledge. Two missing planes require $2C$
+early products to remove just $C$ late ones. With four
+independent possible scales this costs $8C$ early. For a
+$2\times2\times2$ output tile with a $3\times3\times3$
+kernel the minimum is $64C$. Two missing temporal planes
+prevent any early product at that count, even with arbitrary
+mixing across space and channels. The pair trade away from
+the minimum is proved only in one temporal dimension.
+
+\paragraph{Scope and sources.}
+\href{https://arxiv.org/abs/1910.13367v2}{Ju and Solomonik}
+give the classical bilinear rank and evaluation framework.
+The \href{window-dependent-quantization-and-minimal-filtering.pdf}{window analysis}
+prices incompatible codes at overlapping positions.
+The \href{the-cost-of-a-late-branch-in-a-quantized-projection.pdf}{late-branch bound}
+counts issues with native channel directions. Here the exact
+same codes feed every consumer and the filter transform is
+free. The distinction is the release time of the operands.
+Reblocking changes the coefficient space. Quantization after
+a transform changes the target. An implementation must still
+price transformed widths, issue padding, buffering and data
+movement. The results are neither a cycle bound for a padded
+array nor a claim about a fixed trained filter.
+\end{document}

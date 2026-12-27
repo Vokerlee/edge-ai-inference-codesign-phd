@@ -217,6 +217,7 @@ if the [full path](history/V3.md#v3-024) exposes the saving.
 [Joins](history/V2.md#v2-196) constrain native issues.
 [Ordered digits](history/V4.md#v4-032) allow a [tested decoder](history/V3.md#v3-025).
 [Packing](history/V5.md#v5-033) can absorb a width increase.
+[Frames](history/V2.md#v2-198) can forbid retiming.
 [Products](history/V1.md#v1-049) and [lanes](history/V2.md#v2-197)
 price [retained bits](history/V3.md#v3-026).
 

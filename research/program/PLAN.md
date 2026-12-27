@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can a graph transformation change the value of knowing a scale early under the same numerical target?
-- **Known.** [The memory step](../results.md#when-four-bits-cannot-meet-the-lane-budget) concerns logical information. [Physical packing](../results.md#when-side-data-fit-the-result-allocation) can absorb the bits. The weight stream remains a constraint.
-- **Next.** Return to causal video convolution. Use an existing cache geometry, compare direct and transformed operands and check whether an early matrix issue can replace a late one without increasing total work.
-- **Stop.** Compare exact targets, transformed widths and all useful compiler schedules. Do not turn a count on an isolated packet into a device claim.
+- **Focus V4** · [Originality](ASSESSMENT.md#v4). Can issue padding change the filter decision even against a compiler that mixes channels?
+- **Known.** [Filtering](../results.md#when-earlier-frames-cannot-buy-earlier-products) separates one missing plane from two at minimum scalar work. This does not price the shared output of a matrix issue.
+- **Next.** Derive an issue comparator that includes direct, transformed and mixed algorithms. Apply it to the archived causal video geometry with transformed widths and release times.
+- **Stop.** A shape does not establish a deadline. Test reblocking and equal numerical targets before recommending hardware.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Late work forces a memory step. | Check physical storage. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Separate optima can conflict. | Test mixed outputs. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Release time changes filter rank costs. | Price padded issues. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | BF16 step survived a converse audit. | Test service independently. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Locality and native range hold together. | Check register assumptions. |
 | [V5 · Application](ASSESSMENT.md#v5) | Packing absorbs a logical deficit. | Locate a real exposed path. |
