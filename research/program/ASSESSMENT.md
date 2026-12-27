@@ -137,10 +137,12 @@ spans to global bit rates, simultaneously on a tree.
 [Local decoding](history/V4.md#v4-032) gives prior read counts
 in one case. The general construction controls signed operands
 and the issue versus read trade.
+[Filter directions](history/V4.md#v4-033) characterize padding
+even under unrestricted channel mixing.
 
-**Missing.** Test the cost of the register access model.
+**Missing.** Test transformed ports.
 
-**Reviewed through.** [V4-032](history/V4.md#v4-032).
+**Reviewed through.** [V4-033](history/V4.md#v4-033).
 
 ## V5
 

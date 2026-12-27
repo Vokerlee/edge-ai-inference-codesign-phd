@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V4** · [Originality](ASSESSMENT.md#v4). Can issue padding change the filter decision even against a compiler that mixes channels?
-- **Known.** [Filtering](../results.md#when-earlier-frames-cannot-buy-earlier-products) separates one missing plane from two at minimum scalar work. This does not price the shared output of a matrix issue.
-- **Next.** Derive an issue comparator that includes direct, transformed and mixed algorithms. Apply it to the archived causal video geometry with transformed widths and release times.
-- **Stop.** A shape does not establish a deadline. Test reblocking and equal numerical targets before recommending hardware.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can a compiler implement the channel transforms at the predicted count, and does a captured video path qualify?
+- **Known.** [Minimum scalar work](../results.md#when-earlier-frames-cannot-buy-earlier-products) forbids the move. [Issue packing](../results.md#when-padded-issues-reverse-the-product-decision) permits it in two exact intervals.
+- **Next.** Independently verify the compiler bases, operand widths and exposed cache geometry. Price the late replies from other channels, including wrong guesses.
+- **Stop.** If the geometry is excluded, reject this application. Do not select another video to obtain a positive count.
 
 ## Questions for the defense
 
@@ -18,7 +18,7 @@
 | [V1 · Contribution](ASSESSMENT.md#v1) | Late work forces a memory step. | Check physical storage. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Release time changes filter rank costs. | Price padded issues. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | BF16 step survived a converse audit. | Test service independently. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Locality and native range hold together. | Check register assumptions. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Padding changes the optimal filter. | Determine the cost in bits. |
 | [V5 · Application](ASSESSMENT.md#v5) | Packing absorbs a logical deficit. | Locate a real exposed path. |
 
 ## Route through the work

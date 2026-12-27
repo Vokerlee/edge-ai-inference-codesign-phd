@@ -18,6 +18,8 @@ Two logical register reads can fit one physical access.
 [Video filtering](results.md#when-earlier-frames-cannot-buy-earlier-products)
 can prohibit early work even with known scales. A frame in the
 cache does not imply a product can be moved at minimum work.
+[Padded matrix issues](results.md#when-padded-issues-reverse-the-product-decision)
+reverse this decision in two precise ranges.
 
 [At a join](results.md#the-price-of-a-late-branch) a branch
 can delay both a scale and a matrix operand. Price them separately
