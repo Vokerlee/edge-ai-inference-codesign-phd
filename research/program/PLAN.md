@@ -8,7 +8,7 @@
 
 - **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can an ordinary return match paired service on a full 4×4 output block by spending extra products?
 - **Known.** [The complete case](derivations/spatial-decision.md) works on sufficiently isolated requests. Coarse blocks used in sparse image editing fail that sufficient test. Larger minimal transforms and general ordinary programs are different competitors.
-- **Next.** Seek an ordinary shared-direction construction at or below 32 issues for 16 outputs, or an obstruction that survives nonminimal arithmetic. Include the effects of batching and alignment before claiming a device advantage.
+- **Next.** Seek an ordinary shared-direction construction at or below 32 issues for 16 outputs, or an obstruction that survives nonminimal arithmetic. Use [joint architecture and mapping comparisons](RESEARCH.md#joint-architecture-and-mapping-comparisons) before claiming a device advantage.
 - **Stop.** [One projection](derivations/spatial-decision.md#why-one-projection-cannot-settle-the-full-block) certifies at most 30 per block. A tie removes the issue-count rationale. Failed search is inconclusive.
 
 ## Questions for the defense
@@ -20,6 +20,15 @@
 | [V3 · Prediction](ASSESSMENT.md#v3) | Transfer holds on new weights. | Test service independently. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Trained byte ranks exclude minimal grids. | Price nonminimal maps. |
 | [V5 · Application](ASSESSMENT.md#v5) | Coarse blocks fail the mask test. | Justify deployment. |
+
+## From a fixed issue count to a device choice
+
+Keep the 32-issue comparison as a reference at the original width.
+For each candidate geometry derive its own paired deadline and
+ordinary competitor. Test the first channel or storage boundary
+where the decision could reverse. If retuning the ordinary tile
+closes the gap, withdraw the need for the extra capability there.
+Keep the fixed-width theorem within its original scope.
 
 ## Route through the work
 
