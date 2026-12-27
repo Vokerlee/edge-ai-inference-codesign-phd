@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can the minimum side memory and the minimum late work be reached by the same program?
-- **Known.** [The memory law](../results.md#memory-after-early-products) allows all late channels. [The period test](../results.md#period-and-deadline-at-a-join) permits a larger record. The ternary case attains both.
-- **Next.** Price a hard cap on corrected coordinates and check the BF16 input grid explicitly. Seek a matching code and a lower bound against all legal linear decoders.
-- **Stop.** A logical count alone cannot establish that the corrections fit the matrix lanes.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can the 15-to-21 step be reproduced independently on the BF16 grid with legal integer operands and output maps?
+- **Known.** [The joint optimum](../results.md#when-four-bits-cannot-meet-the-lane-budget) changes at fixed work. [The memory law](../results.md#memory-after-early-products) allows all late channels.
+- **Next.** Check the converse obstruction, both code paths and the separated-weight escape. Price the record together with the live partial products before recommending a physical change.
+- **Stop.** One wrong output or cheaper legal program requires revisiting the proof. A successful arithmetic test cannot alone justify hardware.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Early work has an exact residual price. | Price the late work. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Missing channels and unknown scales have distinct prices. | Test shared resources. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Late work forces a memory step. | Check physical storage. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Separate optima can conflict. | Test mixed outputs. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Projection and join match direct arithmetic. | Test service independently. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Locality and native range hold together. | Check register assumptions. |
 | [V5 · Application](ASSESSMENT.md#v5) | Period and latency differ. | Validate the bottleneck. |

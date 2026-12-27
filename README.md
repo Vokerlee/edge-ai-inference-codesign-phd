@@ -7,6 +7,17 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+### Can minimum memory and minimum work coexist?
+
+[The exact 15-to-21 step](notes/core/a-memory-step-for-integer-corrections.pdf)
+shows how a deadline changes the required record. In the BF16
+example with eight shifts and five early products, a four-bit
+field is sufficient with 56 correction lanes. With only 48 lanes,
+even joint packing at four bits per channel fails. A five-bit
+program uses 42 lanes. The result depends on how stored products
+can be mixed. It survives independent output scaling for one
+dense family but disappears with disjoint weight directions.
+
 ### What must survive until the scale is chosen?
 
 [The exact side-memory law](notes/core/the-information-left-after-early-products.pdf)

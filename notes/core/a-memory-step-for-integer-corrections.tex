@@ -1,0 +1,329 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\im}{\operatorname{im}}
+\newtheorem{lemma}{Lemma}
+\title{When one more bit saves a matrix issue\\
+\large An exact memory step with three remaining response dimensions}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+The smallest activation record may require visiting too many
+channels after a scale decision. We exhibit a range where the
+separate optima for memory and matrix work cannot coexist.
+The next attainable alphabet has exactly 21 states per channel,
+up from 15. The difference is visible even with joint encoding.
+The proof includes the gaps in the BF16 input grid at eight shifts.
+
+\section{Decision and result}
+
+There are $a$ ready channels at one position and a common
+unknown shift $t=0,\ldots,p-1$, with $p\ge7$. For one scalar
+$|x|\le M=2^{p-1}-1$, set $f_t(x)=\RNE(x/2^t)$, with ties
+to even. Write $F(x)$ for the column of all $p$ digits.
+The scalar domain is symmetric. It must include the profiles
+specified below. Each reply allows independent variation of
+all ready channels over this domain.
+
+The weight vectors $w_j$ of the ready channels are linearly
+independent. Return their exact contributions
+$\sum_j w_j f_t(x_j)$ before output rescaling. Other, later
+channels already occupy part of the last matrix issue.
+At most $L<a$ lanes remain for corrections from the ready
+channels. We keep $p-3$ early native products and an additional
+joint record $S$. The late program adds the correction product
+to a scalar linear combination of early products. The same
+combining coefficients apply across the output panel. Equivalently,
+by independence, for each channel $j$ we need
+\[
+  F(x_j)=A g_j(x_j)+r_j(S),\qquad A\in\R^{p\times(p-3)}.
+\]
+Column $i$ of $A$ multiplies early product $\sum_j w_j g_{ji}(x_j)$.
+The early functions and joint record are unrestricted for necessity.
+Each $r_j$ is integer-valued with support in a fixed set of
+replies $J_j$. Each reply occurs in at most $L$ sets.
+The record can be decoded arbitrarily to produce the corrections.
+The decoder $A$ and masks cannot depend on the input.
+All issued operands in the construction are signed digits of
+magnitude at most $M$. Accumulation is exact.
+
+\begin{theorem}\label{step}
+Put $m=\lfloor p/3\rfloor$. The minimum number of states of
+the joint side record is
+\[
+ \begin{array}{c|l}
+ \text{condition}&\text{minimum}\\ \hline
+ pL<3a&\text{infeasible}\\
+ pL\ge3a,\quad mL<a&21^a\\
+ mL\ge a&15^a .
+ \end{array}
+\]
+The middle regime is empty when $3$ divides $p$. The record
+does not include the early products themselves.
+\end{theorem}
+
+\paragraph{Example.}
+With $p=8$, $a=112$, $K=256$ lanes and 208 unseen channels,
+the last issue has room for 48 corrections. Five early products
+then require $21^{112}$ side states. Even 448 jointly coded bits
+cannot suffice. The construction below needs only 42 corrections
+per reply. Allowing 56 instead drops the minimum to $15^{112}$
+but $208+56>256$. A uniform five-bit side field can therefore
+remove a late issue under the stated contract.
+
+\section{The profile geometry used by the converse}
+
+Use the triangular coordinates of the
+\href{the-information-left-after-early-products.pdf}{side-memory law}:
+\[
+    y_i=f_i-\sum_{t>i} f_t,\qquad
+    F=Ty,\qquad (Ty)_i=y_i+\sum_{j>i}2^{j-i-1}y_j .
+\]
+For nonnegative inputs $y$ is binary. For negative inputs it
+is the negative of a binary vector. We need the following
+nonnegative profiles and their negatives.
+\begin{enumerate}
+\item All binary vectors with $y_{p-1}=0$.
+\item Those with $y_{p-1}=1$, $y_0=y_1$ and at least one
+zero among $y_2,\ldots,y_{p-2}$.
+\end{enumerate}
+BF16 at $p=8$ suffices. For the first set, take
+$n=\sum_{i=1}^{p-1}2^{i-1}y_i$ and use $n+1/4$ or $n+3/4$
+according to $y_0$, with $n\le63$. For the second set use
+$n+1/2$, with $64\le n\le126$. Rounding this tie gives the
+extra bit $y_0$ equal to the parity of $n$. These inputs are
+representable even though all quarter steps above 64 are not.
+The two sets include the zero vector and every unit vector.
+
+Choose any rank-three real map $P$ with $PA=0$. Define
+$v_i=(PT)_{:i}$ and write $P_t$ for column $t$ of $P$. Then
+\[
+        PF=Pr_j,\qquad P_t=v_t-\sum_{i<t}v_i .
+\]
+In particular every $P_{J_j}$ must span three dimensions, so
+$pL\ge3a$. At least one channel omits the last reply because
+$L<a$. Thus the first $p-1$ columns of $P$ span three
+dimensions and so do the first $p-1$ columns $v_i$. The record
+must determine $PF(x_j)$ for every channel simultaneously.
+If its single-channel image has size $H$, this costs at least
+$H^a$ states.
+
+\begin{lemma}\label{small}
+Normalize any three independent vectors among the first
+$p-1$ vectors $v_i$ to the coordinate vectors in $\R^3$.
+Then $H\ge15$. If $H<21$, all other vectors among those
+first $p-1$ are zero except possibly one equal to $(-1,-1,-1)$.
+\end{lemma}
+\begin{proof}
+The first profile set gives the cube $C=\{0,1\}^3$ and its
+negative, hence 15 images. An extra vector $w$ also gives
+$w+C$ and its negative. A nonintegral coordinate gives eight
+new points. A coordinate at least one or at most minus two
+in an integer vector gives four points beyond the cube in
+one direction and four more in the opposite direction.
+For $w$ with one or two entries $-1$ and the rest zero,
+$w+C$ has three points of mixed signs. Their negatives give
+three more, for a total of 21. Two copies of $(-1,-1,-1)$
+would also exceed the bound by using their sum.
+\end{proof}
+
+\section{Why a small alphabet forces a long correction}
+
+Assume $H<21$ and $mL<a$. In the preceding normalization
+the first $p-1$ columns of $P$ are integral. The final $v_{p-1}$
+is integral as well. Use the profile with just its last bit
+set on a channel omitting the last reply. Then $v_{p-1}$
+is an integer combination of the earlier columns of $P$.
+Consequently we may reduce all columns modulo two.
+The three normalized unit vectors must be recoverable on
+every channel, so each $P_{J_j}$ still spans three dimensions
+over the two-element field. This step uses integer corrections.
+
+Mark each nonzero $v_i$ among the first $p-1$. Modulo two
+the columns $P_t$ are prefix sums of the marks. There are
+three or four marks by Lemma~\ref{small}. In either case
+the first three are independent. If there is a fourth, all
+four sum to zero. Thus on the first $p-1$ positions the
+nonzero columns form three intervals of independent constant
+directions. Every channel must visit each interval or use
+the final position. An interval of length $l$ therefore
+satisfies $(l+1)L\ge a$. Since $mL<a$, all intervals have
+length at least $m\ge2$.
+
+In particular no two marks are consecutive. With the last
+bit set, all choices on the marked positions are therefore
+possible. Copy the chosen value of $y_0$ or $y_1$ to the
+other if necessary and leave an unmarked interior bit zero.
+There is such a bit among positions $2,\ldots,p-2$ because
+they cannot all be marked. The second profile set now gives
+the entire earlier cube translated by $v_{p-1}$. The same
+argument as in Lemma~\ref{small} applies to this last vector.
+If the negative all-ones vector was already present, the
+translated profiles can include it together with the last
+vector, so a second copy is again excluded.
+
+Over all $p$ positions there are consequently still just
+three nonzero interval directions. One interval has length
+at most $m$. Every channel must now visit it, contradicting
+$mL<a$. This proves the 21-state lower bound without assuming
+all high BF16 profiles exist.
+
+\section{Programs attaining both bounds}
+
+We specify the columns $v_i$, then use $P=(PT)T^{-1}$.
+All omitted columns $v_i$ are zero. Choose three pivot
+positions at the first three nonzero columns. For each
+channel store the value $z=PF(x)$ and choose a triple $J$
+with $\det P_J=\pm1$. Use $r_J=P_J^{-1}z$ and zero elsewhere.
+Then $F-r$ belongs to the common kernel of $P$. Issue its
+$p-3$ nonpivot coordinates as native products. The same
+linear solve on the returned products supplies the remaining
+coordinates before adding the corrections.
+
+\paragraph{Fifteen states.}
+Partition the replies into three consecutive intervals of
+length at least $m$. At their starts put $v_i$ equal to
+the three unit vectors in order. The record is three bits
+of $y$ with a common sign, hence 15 possible values including
+zero. Choose one position per interval on each channel,
+rotating through the positions. Each is used at most
+$\lceil a/m\rceil$ times. The chosen submatrix is triangular
+with diagonal entries $\pm1$.
+
+\paragraph{Twenty-one states.}
+Partition into four consecutive intervals of lengths differing
+by at most one. Give the first interval the shortest length.
+The last three intervals have length at least two for $p\ge7$.
+At their four starts use
+\[
+              v=(e_1,e_2,e_3,-e_2)
+\]
+in order, where $e_i$ are unit vectors in three dimensions.
+For nonnegative inputs $z$ ranges in
+$\{0,1\}\times\{-1,0,1\}\times\{0,1\}$. This set and its
+negative have $12+12-3=21$ members. The available columns
+of $P$ are
+\[
+\begin{array}{c|cc}
+ & \text{first} & \text{later}\\ \hline
+ A &(1,0,0)&(-1,0,0)\\
+ B &(-1,1,0)&(-1,-1,0)\\
+ C &(-1,-1,1)&(-1,-1,-1)\\
+ D &(-1,-2,-1)&(-1,0,-1).
+\end{array}
+\]
+Pick three different intervals for every channel. When the first of $C$ is used together with $D$, avoid
+the first position of $D$ and also the first of $B$ if present. Substituting in the table gives determinant
+$\pm1$ for every remaining triple.
+
+To see that the assignments fit, let interval $i$ have length
+$n_i$. Choose integer usage counts $b_i\le n_i L$ summing to
+$3a$. This is possible since $pL\ge3a$, and each bound is
+less than $a$ since $n_i\le m$ and $mL<a$. Omit interval $i$
+on $a-b_i$ channels, partitioning the channels by the interval
+omitted. In $C$ fill the later positions first, leaving at
+most $L$ channels using its first position. In each of $B,D$,
+the channels conflicting with this choice all fit on later
+positions, whose capacity is at least $L$. Fill the other
+positions arbitrarily within their capacities.
+
+\paragraph{Operand range.}
+All entries of $P_J$ have magnitude at most two and $|z_i|\le1$.
+Cofactors are bounded by eight, so every correction is an
+integer of magnitude at most 24. Position zero is a pivot.
+Every nonpivot digit is therefore bounded by $2^{p-2}$,
+and $2^{p-2}+24\le M$ for $p\ge7$. A predicted pivot
+may be wider, but is obtained by adding signed products.
+
+\paragraph{Concrete masks at eight shifts.}
+Number replies from zero. For 112 channels, use each triple
+in the following list on 14 channels:
+\[
+ \{0,2,4\},\ \{1,3,5\},\ \{0,2,6\},\ \{1,3,7\},\
+ \{0,4,7\},\ \{1,5,6\},\ \{3,4,7\},\ \{2,5,6\}.
+\]
+Each reply reads three groups, hence 42 corrections. One can
+pad each group of fourteen five-bit fields to nine bytes and
+read 27 bytes along with 208 byte operands. The required
+weight selection, five retained products, linear solve and
+bank arrangement are separate costs.
+
+\section{Can independent output coefficients evade the step?}
+
+Now allow every early product to be multiplied by an arbitrary
+fixed diagonal matrix for each reply. Keep the same native
+corrections and fixed supports. A dense change of output basis
+is a separate operation. Let $n$ be the number of outputs.
+
+\begin{theorem}
+If $4a-pL>L$, the common-decoder lower bound still holds for
+any $a$ distinct columns of a Walsh matrix of order $n=2^d$.
+It also holds for generic real weights of those dimensions.
+For disjoint coordinate columns, 15 states per channel suffice
+at every feasible lane cap with diagonal decoding.
+\end{theorem}
+\begin{proof}
+Let $S_t$ contain the at most $L$ channels corrected at $t$
+and $V_t$ be their weight span. Vary only channel $j$. For
+each reply omitting it, project modulo $V_t$. Its weight
+survives and the independent target digit must be generated
+by the $p-3$ early functions of this channel. Thus $|J_j|\ge3$.
+At least $4a-pL$ channels have exactly three corrections.
+On each such channel the differences of $g_j$ from its
+value at zero span all $p-3$ coordinates. Hence for every
+diagonal multiplier $D$ used at $t$,
+\[
+                 D w_j \in V_t + \operatorname{span}\{w_j\}.
+\]
+Indeed changes of the late product are confined to $V_t$,
+and one can isolate each early coefficient by linear
+combinations of the input differences.
+
+Index the Walsh basis by binary strings with columns
+$w_b(s)=(-1)^{b\cdot s}$. Expand the diagonal of $D$ in this
+basis. A nonconstant term with index $h\ne0$ contributes
+a nonzero coefficient at $b\mathbin{\oplus}h$ for every
+column $b$ above, since entrywise multiplication adds indices
+by exclusive or. These shifted indices are distinct and
+different from their respective original indices. All must
+belong to $S_t$, impossible for more than $L$ columns.
+Thus every $D$ is scalar.
+
+For each choice of full channels and $S_t$, the displayed
+inclusions are linear constraints on the diagonal, with
+polynomial coefficients in the weights by testing augmented
+minors against the independent columns. Their rank reaches
+$n-1$ at the Walsh example and cannot exceed it since scalars
+always work. Outside the zero sets of finitely many nonzero
+minors all choices retain this rank. This generic statement
+does not certify a particular rounded checkpoint.
+
+Finally give each channel three distinct replies by distributing
+$3a$ consecutive cyclic labels in triples. Each label occurs at
+most $\lceil3a/p\rceil$ times. For each channel separately
+put its three marks at exactly these labels and use the
+15-state construction. Its pivot matrix is triangular. Even
+if zero is not a pivot, its uncorrected digit is a legal
+operand. Disjoint output coordinates permit the different
+decoders. With arbitrary dense output maps one could also
+isolate channels by a left inverse and then restore the
+weight basis. The latter is extra matrix work.
+\end{proof}
+At $a=112$, $p=8$, $L=48$ at least 64 channels force the
+diagonal test. The step thus survives a lane-wise vector
+unit for the stated dense family, yet disappears for separated
+weights of exactly the same shape.
+\end{document}

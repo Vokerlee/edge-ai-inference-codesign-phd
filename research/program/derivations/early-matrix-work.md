@@ -151,6 +151,17 @@ component bound with signed inputs and at most one addition
 between neighboring registers at reply time. Its limiting cost
 may instead be producing those inputs or storing the sums.
 
+## When a smaller activation record takes more work
+
+[Side memory](../../results.md#memory-after-early-products) can fall
+after each early product. This law allows unrestricted late visits.
+[Limiting the corrections](../../results.md#when-four-bits-cannot-meet-the-lane-budget)
+can force 21 states in place of 15. To apply the test, establish
+the scalar grid, independent weight directions, combining maps
+and which addresses are allowed to depend on the reply. A vector
+unit can defeat a scalar-decoder converse on separated channels.
+Dense Walsh columns give a case where this shortcut fails.
+
 ## When arrivals impose a deadline
 
 [The stream bound](../../results.md#period-and-deadline-at-a-join)
