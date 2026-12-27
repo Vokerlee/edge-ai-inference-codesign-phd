@@ -9,7 +9,7 @@
 - **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can an ordinary return match paired service on a full 4×4 output block by spending extra products?
 - **Known.** [The complete case](derivations/spatial-decision.md) works on sufficiently isolated requests. Coarse blocks used in sparse image editing fail that sufficient test. Larger minimal transforms and general ordinary programs are different competitors.
 - **Next.** Seek an ordinary shared-direction construction at or below 32 issues for 16 outputs, or an obstruction that survives nonminimal arithmetic. Include the effects of batching and alignment before claiming a device advantage.
-- **Stop.** A tie withdraws the issue-count rationale for that domain. A failed search is inconclusive. No new model survey or simulator build.
+- **Stop.** [One projection](derivations/spatial-decision.md#why-one-projection-cannot-settle-the-full-block) certifies at most 30 per block. A tie removes the issue-count rationale. Failed search is inconclusive.
 
 ## Questions for the defense
 

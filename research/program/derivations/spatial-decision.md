@@ -95,6 +95,34 @@ workload as a counterexample to identifying low changed area
 with the needed isolation. A negative test says nothing about
 the actual speed of SIGE.
 
+## Why one projection cannot settle the full block
+
+Take a 4×4 output and a 3×3 filter, with the same full-tap
+input channel and two activation features per ordinary issue.
+The translated window matrix has 16 rows and nine columns.
+The input space has dimension 36. If a projection erases k
+independent spatial directions, the projected dimension r
+satisfies both r ≤ 36 and r ≤ 9(16−k). A count based only on
+these k erased issues and the surviving dimension therefore
+cannot yield a lower bound greater than
+
+    k + ceil(min(36, 9(16−k))/2) ≤ 30.
+
+For k ≤ 12 the expression is k+18. Above 12 the lost column
+capacity outweighs every additional erased direction. With
+B independent blocks the same ceiling is 30B by replacing
+36 and 16 by 36B and 16B. Even granting the best projected
+dimension, this route cannot prove a strict separation from
+32B paired issues.
+
+The ceiling concerns this proof step. Dependent directions
+may erase more than k issues. Several projections may impose
+incompatible constraints on one program, as in the
+[single-patch proof](../../../notes/core/how-many-independent-returns-does-a-convolution-need.pdf).
+Either effect, a bound on legal operands, or a constructive
+ordinary program can change the decision. A search over
+single projections without an additional constraint cannot.
+
 ## Decision
 
 Retain the architecture as a derived conditional example.
