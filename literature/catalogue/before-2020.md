@@ -141,6 +141,7 @@
 | 2008 | [Violator Spaces: Structure and Algorithms](../papers/2008-gartner-violator-spaces.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2008 | [Evaluation of measurement data — Guide to the expression of uncertainty in measurement](../papers/2008-jcgm-uncertainty-propagation.md) | [13](../topics/13-end-to-end-quality.md) |
 | 2008 | [Flow-Based Propagators for the SEQUENCE and Related Global Constraints](../papers/2008-maher-sequence-flow.md) | [03](../topics/03-im2col-and-convolution-mapping.md) |
+| 2008 | [An Algorithm to Compute the Nearest Point in the Lattice A_n^*](../papers/2008-mckilliam-projected-grid.md) | [13](../topics/13-end-to-end-quality.md) |
 | 2009 | [Cardinality Constrained and Multicriteria (Multi)cut Problems](../papers/2009-bentz-cardinality-multicut.md) | [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2009 | [How to Tackle Integer Weighted Automata Positivity](../papers/2009-boichut-integer-weighted-positivity.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2009 | [Additive Edge Labelings](../papers/2009-dickenstein-additive-edge-labelings.md) | [03](../topics/03-im2col-and-convolution-mapping.md) |

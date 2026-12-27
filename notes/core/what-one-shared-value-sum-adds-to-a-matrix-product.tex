@@ -1,0 +1,283 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\E}{\mathbb E}
+\title{What one shared value sum adds to a matrix product\\
+\large An exact single-return obstruction and a two-choice encoder}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A row of probabilities multiplies a matrix of values.
+The machine may keep just the resulting dot product per column,
+or return one additional sum shared by all queries of this
+matrix. Does the latter change which accuracies are possible,
+even with unrestricted nonlinear decoding of the first return?
+We give an integer obstruction, then two ways to cross it.
+The cheaper encoder compares two choices before issuing a
+single product. The reduction of the values is charged separately.
+
+\section{One observation, even with arbitrary postprocessing}
+
+Write $h=n-1$ where $n\ge2$ is the row length.
+Let $H$ be a positive integer. The row $p$ has nonnegative
+entries with $\sum_i p_i=1$. The target on one value column
+$v\in\{-H,\ldots,H\}^n$ is $p^Tv$. Uniform error is measured
+as a fraction of the full value range $2H$. With several columns
+use the largest coordinate error. A single column suffices for
+a lower bound.
+
+A row encoder sees $p$ but not $v$. It chooses any signed integer
+vector $c$ with $|c_i|\le H$. Its decoder is given $p$, the codes
+and the exact integer $c^Tv$. It can use any deterministic function
+of these observations. It has no other information about $v$.
+In particular, we allow an arbitrary scale and do not require
+preserving constant inputs.
+
+\begin{theorem}\label{one}
+If $H\ge h$, the best worst-case error of this single observation is
+\begin{equation}\label{onevalue}
+              \frac{h}{2(2H+h)} .
+\end{equation}
+This holds even if the accumulator has unlimited width.
+\end{theorem}
+
+\begin{proof}
+Let $P$ be the largest probability. Use the nearest integers to
+$Hp_i/P$ and return $(P/H)c^Tv$. One leader is exact. Every
+other weight error is bounded both by $P/(2H)$ and by its original
+weight, since zero was available. Thus the normalized error
+is at most $\tfrac12\min(hP/(2H),1-P)$, maximized at
+$P=2H/(2H+h)$.
+
+For necessity take $p=(2H,1,\ldots,1)/(2H+h)$ and number the
+leader zero. For \emph{every} proposed $c$ we construct an
+integer $v$ with
+\[
+ c^Tv=0,\qquad 2Hv_0+\sum_{i=1}^{h}v_i\ge Hh .
+\]
+The two legal columns $v,-v$ then produce the identical
+observation with opposite targets. This forces~\eqref{onevalue}
+regardless of the decoder.
+
+Reverse the sign of all codes if necessary so $c_0=m\ge0$.
+Let $k$ tails have nonzero codes. Among their magnitudes
+$a_i=|c_i|$, choose a subset $S$ with
+\begin{equation}\label{subset}
+ J=\sum_{i\in S}a_i\le H,\qquad 2J-|S|\ge k .
+\end{equation}
+Take a longest initial segment in descending order whose sum
+fits. If all fit then each contributes at least one to the
+second inequality. Otherwise let $a$ be the first rejected
+magnitude. The segment is nonempty and contains an entry at
+least $a$. Hence $2J-|S|\ge J+a-1\ge H\ge k$.
+
+Set $v_0=J$, give zero-code tails value $H$, selected tails
+value $-m\,\operatorname{sign}(c_i)$ and remaining tails zero.
+The dot product vanishes. The target numerator is at least
+$2HJ+(h-k)H-m|S|\ge Hh$ by~\eqref{subset}.
+\end{proof}
+
+The normalized-code control in
+\href{how-lane-and-accumulator-limits-control-normalized-products.pdf}{the bounded row analysis}
+divides by the integer sum. Theorem~\ref{one} grants the decoder
+more freedom. At $n=128$, $H=127$, its sharp error is $1/6$,
+smaller than the best sum-normalized guarantee.
+
+\section{A shared measurement changes the attainable error}
+
+Suppose a panel of $n$ values per column is shared by many
+queries. In addition to $c^Tv$ supply the column sum $s=\one^Tv$
+once per panel. Here $\one$ is the all-ones vector.
+Use the decoder
+\begin{equation}\label{read}
+ \widehat y=\frac{n c^Tv+(H-D)s}{nH},
+ \qquad D=\one^Tc,\qquad c_i\in\{0,\ldots,H\}.
+\end{equation}
+The same formula computes the column mean plus $c^T/H$
+applied to values centered by that mean. Keeping the original
+integers avoids widening a centered operand. This operation
+is affine in the weighting vector, and even $c=0$ is legal.
+
+Put $x=Hp$, $L=I-\one\one^T/n$ and $z=L(x-c)$. The exact
+worst error over $v$ for these codes is
+\begin{equation}\label{err}
+ \frac{\norm z_1}{2H}
+     =\frac{1}{H}\max_{S\subseteq\{0,\ldots,h\}}\sum_{i\in S}z_i.
+\end{equation}
+Indeed, use the signs of $z$ times $H$ for the column and note
+that $z$ sums to zero. Effective weights can be negative.
+The guarantee concerns the final weighted sum, not a probability
+vector that must remain nonnegative for another consumer.
+
+\begin{theorem}\label{proj}
+For decoder~\eqref{read} at fixed unit $1/H$, if
+$H\ge a=\fl{n/2}$, the optimal worst-case error is
+\[
+                      \frac{a(n-a)}{2nH}.
+\]
+\end{theorem}
+
+\begin{proof}
+First minimize $\norm{L(x-c)}_2$ over all integer $c$.
+Equivalently minimize $\norm{x+\lambda\one-c}_2$ over
+$c$ and a common shift $\lambda$. An integer change in
+$\lambda$ just translates all codes, so take
+$-1/2\le\lambda<1/2$ and round to nearest with half ties
+upward. A minimizing shift exists by continuity of the
+distance to the integer grid and periodicity. The resulting
+codes are floors or ceilings in $[0,H]$. Sorting fractions and
+checking prefix increments suffices. This projection search
+is classical.
+
+For any set $S$ of size $k$, the integer move $c+\one_S$
+cannot improve the unrestricted minimum. Expanding the squared
+norm gives
+\[
+  2\sum_{i\in S}z_i \le \norm{L\one_S}_2^2=\frac{k(n-k)}n .
+\]
+The upper bound follows from~\eqref{err}.
+
+For a matching example assign to the $x_i$ the fractional
+parts $(i+\delta)/n$ for $0\le i<n$, with $\delta=0$ for
+odd $n$ and $1/2$ for even $n$. These fractions sum to $a$.
+Add $H-a$ to the first coordinate. Whatever integers are
+subtracted, sorted centered residuals are separated by at least
+$1/n$. The sum of the largest $a$ is at least
+$a(n-a)/(2n)$. The mean of the top group exceeds that of
+the bottom by at least $1/2$ by averaging the index gaps.
+The centered total is zero. Apply~\eqref{err}.
+\end{proof}
+
+\section{Two choices without sorting}
+
+Let $f_i=x_i-\fl{x_i}$. Form the candidates
+\[
+ c_i^{(0)}=\fl{x_i},\qquad
+ c_i^{(1)}=\fl{x_i}+\one_{\{f_i\ge1/2\}} .
+\]
+Select the smaller error in~\eqref{err} using $p$ alone.
+Only the chosen vector enters the matrix.
+
+\begin{theorem}\label{cheap}
+The two choices give error at most $9n/(64H)$.
+This supremum is sharp if $8$ divides $n$ and $H\ge3n/8$.
+\end{theorem}
+
+\begin{proof}
+Use a uniformly random coordinate to express coordinate averages.
+Let $A$ denote the lower half of fractions and $B$ the upper
+half. Put $t=2f-\one_B$, so $0\le t\le1$. Twice the two
+uncentered residuals, up to additive constants, are
+$Y_0=t+\one_B$ and $Y_1=t+\one_A$. Write
+$V_j=\E[(Y_j-\E Y_j)_+]$. By~\eqref{err} the
+chosen error is $n\min(V_0,V_1)/(2H)$.
+
+Write $a_0=\Pr(A)$, $b=\Pr(B)$, $u=\E[t\one_A]$,
+$v'=\E[t\one_B]$ and $\mu=u+v'$. Swapping the groups
+interchanges the two quantities. Reflecting $t$ to $1-t$
+interchanges them up to a sign and a constant, which also
+preserves the minimum because centered positive and negative
+parts have the same expectation. Thus $b\le1/2$ and $\mu\le1/2$
+may be assumed.
+
+Replace $t$ in each group by a mixture of its endpoints
+preserving the group mean. By convexity this can only increase
+each $V_j$. The resulting endpoint formulas give
+\[
+ V_0\le(a_0-u)(\mu+b),\qquad
+ V_1\le
+ \begin{cases}
+ u(1+b-\mu), & \mu\ge b,\\
+ (b-v')(\mu+a_0), & \mu\le b .
+ \end{cases}
+\]
+For example $\E Y_0=\mu+b\le1$, so only the atom at
+zero contributes to the centered negative part after replacement.
+For $V_1$ use the positive part when its mean is at least one.
+
+For $r,s\ge0$ and positive $w,l$,
+$\min(rw,sl)\le(r+s)wl/(w+l)\le(r+s)(w+l)/4$,
+also true by continuity at zero. In the first case above this
+bounds the smaller error by $(1-b)(1+2b)/4$. In the second it
+gives $(1-\mu)(1+2\mu)/4$. Both are at most $9/32$.
+The encoder can even select the smaller of the two endpoint
+bounds using just group counts and sums.
+
+For sharpness take proportions $3/8,1/8,3/8,1/8$ of the
+fractions equal respectively to
+\[
+ \eta/2,\quad(1-3\eta)/2,\quad
+ (1+\eta)/2,\quad1-3\eta/2
+\]
+for small positive $\eta$. Their sum is $3n/8$. Add the
+remaining integer part $H-3n/8$ to one entry. As $\eta$
+decreases to zero, both $V_j$ tend to $9/32$.
+\end{proof}
+
+\section{What must be paid for}
+
+Take $n=128$, $H=127$, one signed byte per coefficient and value.
+All errors below are worst-case fractions of the value range.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Observation and decoder & Error or supremum\\
+\midrule
+Single product, arbitrary decoder & $1/6\approx16.67\%$\\
+Shared sum, two choices in~\eqref{read} & $18/127\approx14.17\%$\\
+Shared sum, optimal codes for~\eqref{read} & $16/127\approx12.60\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Neither shared-sum result is a converse for arbitrary
+two-observation decoders.
+
+Both shared-sum encoders use $D\le H+n-1=254$. Thus any partial
+dot product is bounded by $254\cdot127=32258$ and fits signed
+16 bits. The shared sum is bounded by 16,256 and fits signed
+15 bits. Since $|H-D|\le127$, the numerator in~\eqref{read}
+fits signed 24 bits. Its first term uses a shift by seven and the
+second a signed scalar times the stored sum. The final divisor
+is constant. Exact results here precede the final quotient rounding.
+
+For a panel with $w$ value columns and $r$ queries, a streaming
+sum needs $(n-1)w$ additions and storage for $w$ sums.
+Alternatively issue an all-ones row on the same matrix engine.
+That costs one extra row per panel, a fraction $1/r$ of the
+original matrix row count when rows occupy separate issues.
+Every corrected row still requires a coefficient sum or equivalent
+residue count, a read of the shared vector, and $w$ final scalar
+multiply-adds before division. Two choices also require obtaining
+the fractional information. The stored vector may be shared only
+for identical value sets. A changing mask needs a different
+schedule. With one query the extra row can double the issue count.
+
+\paragraph{Scope and attribution.}
+\href{https://arxiv.org/html/2411.10958v6}{SageAttention2}
+already describes centering values and restoring the mean.
+\href{https://arxiv.org/html/2609.15810v2}{VC-Attention}
+restores block means with quantized masses.
+\href{https://arxiv.org/pdf/0801.1364}{McKilliam, Clarkson and Quinn}
+give the projected-lattice search for the Euclidean metric.
+The comparison here concerns attainability with integer values,
+a range-normalized worst error and the restricted two-choice rule.
+Cross-query codes decoded jointly, extra value lookups, preprocessed
+values carrying more information and prior restrictions on $v$
+are outside the one-observation converse. A gain in worst accuracy
+does not establish a faster complete attention path.
+\end{document}

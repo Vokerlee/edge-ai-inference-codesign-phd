@@ -857,6 +857,8 @@ Additional comparator: [thushara2020backwardaccuracy](../papers/2020-thushara-fo
 
 - [`sakr2017analytical`](../papers/2017-sakr-analytical-precision.md): Analytical classification-mismatch bounds use explicit noise/linearization assumptions and an estimation pass; they do not establish pointwise deterministic precision order.
 
+- [McKilliam, Clarkson and Quinn](../papers/2008-mckilliam-projected-grid.md) give the projected Euclidean grid control when a common correction is available.
+
 - [`mckilliam2014firstkind`](../papers/2014-mckilliam-voronoi-first-kind.md): Structured closest-lattice decoding is an established comparison; preserve rank, basis, feasible-code and source-domain assumptions.
 
 - [`chen2026gptqbabai`](../papers/2026-chen-gptq-babai-geometry.md): Reconstruction geometry and algorithmic equivalence already exist; finite-source comparisons need their own quantifiers and matched code domains.
