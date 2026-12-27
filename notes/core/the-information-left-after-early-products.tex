@@ -1,0 +1,237 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\spanof}{\operatorname{span}}
+\newtheorem{lemma}{Lemma}
+\title{How much information is left after early products?\\
+\large A sharp side-memory law for dyadic activation scales}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A matrix engine may already have returned partial products
+before a vector reduction chooses the scale. Counting every
+possible rounding profile then overprices the information
+that still has to be kept. Counting only its dimension can
+underprice it. We determine the smallest remaining alphabet,
+including for a single record compressed jointly over channels.
+The amount of time needed to use that record is a separate
+constraint.
+
+\section{An exact interface}
+
+One packet has $a$ available input channels. Write $w_j\in\R^n$
+for their original weight vectors and assume these vectors
+are independent. For a common reply $t=0,\ldots,p-1$ the
+contribution to be returned is
+\[
+  Y_t(x)=\sum_{j=1}^a w_j f_t(x_j),\qquad
+  f_t(z)=\RNE(z/2^t),\quad |z|\le M=2^{p-1}-1,\quad p\ge3.
+\]
+Rounding is to nearest with ties to even. For each reply the
+tested early inputs can vary independently. Use a scalar domain
+containing zero, both endpoints and a point of each sign in
+every open half-unit interval of magnitudes from zero to $M$.
+This holds for BF16 through $p=7$ and FP16 through $p=10$.
+The assumption needs separate treatment for BF16 at $p=8$.
+
+Store $e$ native early products, each of the form
+$G_i(x)=\sum_j w_j g_{ij}(x_j)$. The local functions are
+arbitrary for necessity. A single additional record $S(x)$
+may encode all channels jointly. Require
+\[
+           Y_t(x)=\sum_{i=1}^{e} A_{ti}G_i(x)+R_t(S(x)).
+\]
+The $A_{ti}$ are fixed linear maps on output vectors. They
+may even mix output coordinates. The functions $R_t$ are
+unrestricted. In particular late matrix work can implement
+them. The record cannot select different $A_{ti}$, and the
+late decoder cannot extract extra bits by applying nonlinear
+functions to the early products. Late operands independent
+of these inputs can be fixed and their contributions removed.
+
+\begin{theorem}\label{price}
+Let $0\le e\le p$ and $h=p-e$. The minimum number of
+additional record states is $L_p(h)^a$, where
+\[
+ L_p(h)=
+ \begin{cases}
+  2^{h+1}-1,& 0\le h<p,\\
+  2^{p+1}-3,& h=p .
+ \end{cases}
+\]
+Attainment permits all $a$ channels in one issue and enough
+late service to evaluate one full product when necessary.
+The converse does not require either freedom.
+\end{theorem}
+
+For example, the price per channel at four shifts is
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Native products already available & 0 & 1 & 2 & 3 & 4\\
+Additional states & 29 & 15 & 7 & 3 & 1\\
+Individual fixed-width bits & 5 & 4 & 3 & 2 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Joint packing may still save padding bits. The theorem concerns
+the number of distinguishable states. It excludes the products'
+own storage.
+
+\section{The shape of the profile set}
+
+Write $F(z)=(f_0(z),\ldots,f_{p-1}(z))^\top$. The triangular
+integer change of coordinates
+\[
+    y_i=f_i-\sum_{t>i} f_t,\qquad
+    f_i=y_i+\sum_{j>i}2^{j-i-1}y_j
+\]
+is invertible. Write $F=Ty$ for the second map.
+\begin{lemma}
+The possible $y$ are exactly the binary vectors except the
+all-ones vector, and their negatives.
+\end{lemma}
+\begin{proof}
+For $0<z<M$ away from half-unit boundaries, write
+$z=n+\theta$ with $n$ an integer and $0<\theta<1$.
+Take $y_0$ to be the indicator of $\theta>1/2$ and let
+$y_1,\ldots,y_{p-1}$ be the bits of $n$, least significant
+first. Indeed $f_0=n+y_0$, and for $i\ge1$ rounding the
+quotient adds the bit $y_i$ to $\lfloor n/2^i\rfloor$.
+This gives the displayed inverse. At a positive boundary only
+one coordinate can be tied, since the nonzero integer
+thresholds of different shifts have distinct powers of two
+dividing them. Rounding picks a neighboring profile.
+At $M$ the first coarser digit rounds up because $M$ is
+three modulo four. This supplies $y_0=0$ with all other
+bits one. The excluded all-ones vector would require
+$f_0=M+1$. Negation supplies the other sign.
+\end{proof}
+
+After an arbitrary rank-$h$ linear observation of $F$, choose
+$h$ independent image columns of $T$. When $h<p$, activate
+just those bits. The two opposite binary cubes meet only at
+zero and give $2^{h+1}-1$ distinguishable images. At full
+rank the two extreme corners are absent. This proves the
+single-channel count. Applying it to channels independently
+is not sufficient for a joint lower bound because the early
+output maps may mix channels.
+
+\section{Why simultaneous compression cannot do better}
+
+The following separation argument also applies to other
+finite response sets. It uses the classical independent
+representative criterion \cite{intersection}.
+
+\begin{lemma}\label{separate}
+Let $V_j$ be coordinate blocks in a direct sum $V$, of
+dimensions $p_j$, each with a specified basis. In a block
+choose an input $v_j$ and perturb it by an arbitrary
+function $g_j(v_j)$ with values in a fixed subspace
+$U_j\subset V$ of dimension at most $p_j-h_j$.
+There are $h_j$ basis vectors in each block such that
+\[
+              (v_j)_j\longmapsto
+              \sum_j \bigl(v_j-g_j(v_j)\bigr)
+\]
+is injective on the product of the selected coordinate
+subspaces. The perturbations may leave their own blocks.
+\end{lemma}
+
+\begin{proof}
+Use induction on the number of blocks. Set $U=\sum_j U_j$.
+For a set $B$ of blocks put $V_B=\bigoplus_{j\in B}V_j$,
+$h(B)=\sum_{j\in B}h_j$ and
+$\rho(B)=\dim(V_B+U)-\dim U$. Choose $B$ maximizing
+$h(B)-\rho(B)$, choosing the empty set if the maximum is zero.
+The empty set has deficit zero. The full set has nonpositive
+deficit by the dimension bound, so $B$ is proper for a
+nonempty problem.
+
+For every set $D$ outside $B$,
+\[
+              \rho(B\cup D)-\rho(B)\ge h(D).
+\]
+In the quotient by $V_B+U$, this is precisely the rank test
+for choosing $h_j$ independent basis images per outside block.
+For clarity, repeat each block's list $h_j$ times. Every
+subfamily spans at least its list count. If a proper nonempty
+subfamily is tight, solve it first and apply the same test to
+the remaining lists modulo its span. Otherwise choose a
+nonzero member of one list and quotient by its line.
+All remaining subfamilies had one dimension to spare.
+This proves the test by induction.
+
+Projection onto that quotient distinguishes every choice
+of outside coordinates on the selected subspaces regardless
+of the inside choices. With outside inputs fixed, their
+contributions cancel in a collision. For the inside problem
+project onto $V_B$ along the other coordinate blocks. This
+cannot increase the dimensions of the perturbation spaces.
+Induction selects the inside basis vectors, distinguishing
+the remaining inputs. The empty problem is immediate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{price}]
+Stack the replies, then use a left inverse of the matrix
+with columns $w_j$ on each reply. This gives independent
+blocks $F(x_j)$ with the columns of $T$ as bases. Each
+channel's early contribution lies in a fixed subspace of
+dimension at most $e$, even after the output maps, because
+it has only $e$ scalar coefficients $g_{ij}(x_j)$.
+Restrict to one representative scalar per profile and
+extend the functions arbitrarily away from these points.
+Lemma~\ref{separate} gives a product of coordinate subspaces
+on which the residual is injective. The profile lemma supplies
+$L_p(h)$ choices in each, all simultaneously legal.
+The joint record must distinguish their product.
+
+Conversely, evaluate the first $e$ shifts as early products.
+Keep the remaining $h$ coordinates of $y$ on each channel.
+The inverse triangular map recovers every coarser digit
+using just these coordinates. For $e>0$ the two opposite
+$h$-cubes are both complete. At $e=0$ store the actual
+punctured profile. This attains the stated count.
+\end{proof}
+
+\section{What changes in a design decision}
+
+At $e=p-1$ the last unmatched information is exactly ternary.
+For the \href{period-and-latency-at-a-streaming-projection.pdf}{streaming INT4 example},
+the stored difference $f_1-f_2-f_3$ is precisely $y_1$.
+Its alphabet is optimal under the assumptions above, including
+against a joint code. The packet also meets a late issue cap.
+In general retaining the coarsest digits need not meet such
+a cap. The theorem allows the late decoder to visit every
+channel. A fixed number of late lanes introduces an additional
+constraint on where a correction may occur.
+
+Independence of the weight vectors matters. If two weights
+coincide, summing their profiles can discard the order of the
+two inputs. A wider response can be unavoidable when a bypass
+also requests the original values. Finally, nonlinear access to
+an unrestricted real early product could carry an entire
+finite code by itself. That interface is explicitly excluded.
+
+\begin{thebibliography}{1}
+\bibitem{intersection}
+A. Schrijver, \href{https://page.math.tu-berlin.de/~felsner/Lehre/SemMatS/Literatur/1-A.3.b.pdf}{Matroid intersection},
+Chapter 41. Apply the intersection theorem to linear independence
+and a partition into lists with quotas. The elementary argument
+above proves the needed specialization. See also the
+\href{speculating-on-the-scale-of-a-matrix-input.pdf}{four-shift count}.
+\end{thebibliography}
+\end{document}

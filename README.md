@@ -7,6 +7,16 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+### What must survive until the scale is chosen?
+
+[The exact side-memory law](notes/core/the-information-left-after-early-products.pdf)
+prices a joint record after part of the matrix computation.
+At INT4, retaining zero through four native products changes
+the minimum additional states per channel from 29 to 15, 7,
+3 and 1. This includes arbitrary linear mixing of output
+coordinates under independent weight directions. The products
+also occupy space. Check the late work before choosing a code.
+
 ### When does knowing the scale earlier matter?
 
 [At a join](notes/core/the-cost-of-a-late-branch-in-a-quantized-projection.pdf)

@@ -7,6 +7,30 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Memory after early products
+
+[Proof](../notes/core/the-information-left-after-early-products.pdf) · [TeX](../notes/core/the-information-left-after-early-products.tex) ·
+[Streaming consequence](#period-and-deadline-at-a-join)
+
+For p dyadic shifts, subtract the sum of all coarser digits
+from each digit. This turns the exact profiles into a binary
+cube and its negative, each missing its extreme outer corner.
+The proof gives the required scalar domain, which includes
+BF16 for p up to seven. With e native early products, 0 < e ≤ p,
+the joint side record needs exactly
+
+    (2^(p − e + 1) − 1)^a states for a independent channels.
+
+With no early work the base is 2^(p + 1) − 3. The lower bound
+allows arbitrary joint encoding, functions on individual inputs
+and linear mixing of the early products across output coordinates.
+The key is a direct-sum lemma selecting a whole product of
+distinguishable coordinate subspaces. Independent weight vectors
+are necessary for the stated reduction. The bound is attained
+with full late access. Its side memory excludes the early sums.
+For INT4 the price of retaining three native products is one
+ternary symbol per channel, attained in the streaming program.
+
 ## Period and deadline at a join
 
 [Proof](../notes/core/period-and-latency-at-a-streaming-projection.pdf) · [TeX](../notes/core/period-and-latency-at-a-streaming-projection.tex) ·
