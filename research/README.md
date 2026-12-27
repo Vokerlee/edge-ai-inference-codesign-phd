@@ -25,6 +25,8 @@ can permit exact recovery despite wrapped partials.
 uses a joint carry record to preserve the direct integer result.
 [Five trained layers](applications.md#binary-returns-on-trained-spatial-filters)
 expose both the benefit and the operand limit.
+[Spatial directions](results.md#spatial-directions-per-issue) separate
+issue counts on independent tiles even with joint encoding.
 
 [Matrix return count](results.md#matrix-returns-under-row-releases)
 has a sharp value under arbitrary row releases. The same

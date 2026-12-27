@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can two returns per issue yield a complete feasible schedule for an exact convolution, with every alternative charged fairly?
-- **Known.** [Trained filters](../applications.md#binary-returns-on-trained-spatial-filters) admit the same four-bit operands with binary, odd and direct products. The binary path needs a specific edge order.
-- **Next.** Price activation transformation, loading, live state, bank reads, inverse and delivery. Compete with packed direct and early decoding. Distinguish shared demand for a split path from the reason for choosing an arithmetic.
-- **Stop.** A logical word count without an exposed bottleneck cannot justify a device. Reject a unique binary advantage if an equally priced route ties.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Does the split schedule actually serve the entire spatial path at the predicted interval?
+- **Known.** [Independent tiles](../results.md#spatial-directions-per-issue) separate issue counts. [Trained filters](../applications.md#binary-returns-on-trained-spatial-filters) admit the same spatial target under three arithmetic choices.
+- **Next.** Check a full port and lifetime trace from activation input and weight loading through inverse and drain. Include negative controls with a shared port, a busy consumer and overlapping patches.
+- **Stop.** A tied odd or early path rules out an argument for a unique binary implementation. Do not extrapolate independent-tile bounds to overlapping inputs.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | A shared sum beats isolated returns. | Test a complete path. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Spatial directions separate issue counts. | Test the entire path. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Late sums change exact width. | Test an actual inverse. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Narrow fixed units lose on transfer. | Validate a full path. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint inverse bits are sharp. | Compare odd reduction. |

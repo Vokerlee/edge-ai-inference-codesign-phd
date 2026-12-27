@@ -30,6 +30,10 @@ preserve direct four-bit weight choices but can lose with free precision.
 
 ### Can software replace a second accumulator output?
 
+[Spatial correlation](../results.md#spatial-directions-per-issue)
+requires ten or eleven ordinary issues versus eight split for
+one patch. For a dense strip the obstruction weakens.
+
 [The scheduling result](../results.md#matrix-returns-under-row-releases)
 takes the release times of completed codes from the graph.
 It gives both the best finish time over all admissible linear

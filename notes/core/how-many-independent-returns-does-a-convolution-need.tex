@@ -1,0 +1,237 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\spn}{\operatorname{span}}
+\title{How many independent returns does a convolution need?\\
+\large A separation at equal multiplication capacity}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A matrix unit can add all products in a lane or return two
+partial sums. Both choices can perform the same number of
+multiplications. Which exact spatial correlations distinguish
+these interfaces, even if the compiler may redesign the
+transforms and mix independent patches?
+
+\section{What one issue buys}
+
+Fix $C\ge1$ input channels and one arbitrary filter $w$
+with $3\times3$ taps per channel. All problems below share
+this filter. For an input $d$ the vector of valid spatial
+outputs is $M_d w$, where the row at position $(i,j)$
+contains the patch $d_{c,i+a,j+b}$ indexed by channel $c$
+and taps $0\le a,b\le2$. Stack rows for multiple problems.
+All output channels of an array may run the same program in
+parallel. There is no mixing between output channels.
+
+An ordinary issue contributes a fixed vector $u_i$ in the
+spatial output space $Y$ times one scalar
+\[
+             \sum_{j=1}^{2C} z_{ij}(d)\,\ell_{ij}(w).
+\]
+The filter forms $\ell_{ij}$ are linear. The activation
+features $z_{ij}$ need not be linear. The directions and
+filter forms are fixed independently of both operands.
+The consumer adds the contributions with no further access
+to the filter. A split issue can use two independent
+directions, each with $C$ products. We count issues over
+the reals with exact arithmetic. Operand domains spanning
+their spaces suffice if the program is an exact linear
+identity in the weights on these domains.
+
+Let $S=\{M_d\}$ for real $d$, and
+$L_i=\spn\{\ell_{ij}\}$. For any exact ordinary program
+\begin{equation}\label{space}
+       S\ \subseteq\ \sum_{i=1}^{I} u_i\otimes L_i,
+       \qquad \dim L_i\le 2C .
+\end{equation}
+Every input entry occurs somewhere in $M_d$, so $\dim S$
+is the input dimension. Projecting $Y$ can erase issues
+without erasing the corresponding number of independent
+input coordinates. This is the source of the separation.
+
+\section{Multiple patches and overlapping windows}
+
+\begin{theorem}\label{batch}
+For $t$ independent $4\times4$ patches each giving four
+outputs, the split optimum is $8t$. Every ordinary program,
+including one mixing the patches, requires at least
+$t+\lceil15t/2\rceil$ issues. For $t$ independent rectangles
+of outputs of shape $H\times W$ with $H,W\ge2$, a general
+ordinary lower bound is
+\begin{equation}\label{dense}
+  I\ \ge\
+  \left\lceil\frac{t}{2}
+    \big((H+2)(W+2)+(H-1)(W-1)\big)\right\rceil .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The directions must span $Y$ because even one filter with
+a single unit tap can copy arbitrary output coordinates.
+Select $k=t(H-1)(W-1)$ directions whose restrictions to the
+output positions excluding the last row and column of each
+rectangle are independent. Project out their span $U$.
+The positions selected give coordinates on $U$.
+
+Suppose $M_d$ vanishes after projection. Every column is
+in $U$. In each channel the selected positions for tap
+$(0,0)$ determine the whole column. They also determine
+every other column. Indeed, advancing either tap index by
+one uses only positions of the preceding full column to
+fill the selected positions of the new column. Iterate to
+reach $(2,2)$. Thus the kernel on $S$ has dimension at
+most $Ck$. The projected space has dimension at least
+$Ct(H+2)(W+2)-Ck$. The $I-k$ surviving issues supply at
+most $2C(I-k)$ dimensions. Rearrangement gives~\eqref{dense}.
+
+For two by two outputs, the unprojected dimension $16Ct$
+already forces $8t$ issues of either kind. Pair the sixteen
+$C$-term plane products of the
+\href{the-binary-return-cost-of-an-integer-winograd-inverse.pdf}{two-axis $F(2,3)$ identity}
+in each patch to meet this bound with split issues.
+\end{proof}
+
+The distinction is material. For a $2\times4$ output strip
+the lower bound is fourteen ordinary issues. Two separate
+split tiles take sixteen. The bound cannot exclude a cheaper
+ordinary program using shared inputs. Replacing the strip
+by two independent patches would incorrectly give seventeen.
+
+\section{A stronger obstruction on one patch}
+
+\begin{theorem}\label{small}
+For one independent patch the minimum ordinary issue count
+is ten or eleven.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{batch} gives nine. Assume nine suffice.
+Identify an output functional with a polynomial in
+$\PP_{11}$, the space of forms homogeneous of degree one
+in each of two variable pairs $(x_0,x_1)$ and $(y_0,y_1)$.
+Define $\PP_{ab}$ similarly. Coordinates are monomials in
+order of increasing exponents of $x_1,y_1$. Thus
+$Y=\PP_{11}^*$ and a filter in one channel belongs to
+$\PP_{22}$. A patch channel $D\in\PP_{33}^*$ acts on an
+output functional $f$ and filter $w$ by $D(fw)$.
+This identity follows by adding the tap and output indices.
+
+\paragraph{Counting directions.}
+Contracting by a nonzero $f$ has rank $9C$ on $S$, since
+multiplication by $f$ is injective on $\PP_{22}$.
+At most four issues can therefore lie in one hyperplane.
+No two directions are proportional. Projecting out a single
+nonzero direction leaves rank at least $15C$ by the kernel
+argument in Theorem~\ref{batch}, reflecting the patch so a
+nonzero coordinate is first. Seven remaining issues cannot
+supply this rank. A zero direction is also impossible.
+
+For a pair of directions let $f,g$ span the annihilator of
+their plane. The projected rank is
+\[
+ C\,\dim\big(f\PP_{22}+g\PP_{22}\big)
+  =\begin{cases}
+     14C &\text{if $f,g$ are relatively prime},\\
+     12C &\text{if they share a factor}.
+    \end{cases}
+\]
+Indeed, common multiples are multiples of the least common
+multiple. The remaining factors have degrees $(1,1)$ in
+the first case and $(2,1)$ or $(1,2)$ in the second, giving
+intersection dimensions four and six. Call the former pair
+ordinary and the latter exceptional.
+
+An exceptional plane contains at most three directions by
+the $12C$ bound. Through a given direction there are at
+most two such planes. A common factor in $x$ makes the
+annihilator all products of that factor with linear forms
+in $y$. Its annihilating plane consists of rank-one tensors
+with a fixed first factor, together with zero. A nonzero
+rank-one tensor determines that factor up to scaling.
+Interchanging $x,y$ gives the other possibility.
+Consequently any direction has at most four exceptional
+partners.
+
+\paragraph{Using equality in a projection.}
+Fix an issue $k$. For any ordinary pair $i,j$ avoiding $k$,
+the other seven issues exactly exhaust $14C$. Their projected
+spaces lie in the projected $S$ and each has dimension $2C$.
+In particular $u_k$ survives. Choose $f_0,f_1$ annihilating
+the pair with $f_0(u_k)=0$ and $f_1(u_k)=1$, writing
+$f(u)$ for the natural pairing and taking $f_0\ne0$.
+For any $\ell\in L_k$ and channel $c$, there exists a
+patch channel $D$ such that
+\[
+           D(f_0 w)=0,\qquad D(f_1 w)=\ell_c(w)
+           \quad (w\in\PP_{22}) .
+\]
+Thus $\ell_c(f_0 h)=D(f_1 f_0 h)=0$ for every $h\in\PP_{11}$.
+
+These $f_0$ span the whole annihilator of $u_k$.
+For any $r$ outside the line of $u_k$, choose $u_i$ outside
+$\spn(u_k,r)$. At least five directions lie outside the
+hyperplane $\spn(u_k,r,u_i)$. At most four are exceptional
+partners of $i$, leaving an ordinary $j$. For this pair
+$f_0(r)\ne0$, proving the span assertion.
+The symmetric form $(p,h)\mapsto\ell_c(ph)$ therefore
+vanishes on a hyperplane in either argument. It is a scalar
+multiple of $p(u_k)h(u_k)$. Products of two elements of
+$\PP_{11}$ span $\PP_{22}$, so $\ell_c$ has at most one
+degree of freedom. This forces $\dim L_k\le C$, contradicting
+the required $2C$.
+
+\paragraph{An eleven-issue construction.}
+For two adjacent horizontal outputs $A,B$ of the filter
+$(w_0,w_1,w_2)$ applied to $x_0,\ldots,x_3$, split off
+\[
+  U=w_1(x_1+x_2),\quad
+  A-U=w_0x_0+(w_2-w_1)x_2,\quad
+  B-U=(w_0-w_1)x_1+w_2x_3 .
+\]
+Apply these identities at each row and vertical tap.
+For each residual, treat its two terms in each channel as
+$2C$ channels of a vertical $F(2,3)$ computation. Four issues
+per residual now suffice. The common term has $C$ channels.
+Applying the same three-term decomposition vertically costs
+three issues, giving eleven in total.
+\end{proof}
+
+\section{Which hardware inference is justified?}
+
+With activation and filter code maxima sixteen and seven,
+the eleven-issue construction uses at most $64$ and $42$
+in magnitude after both transforms, within signed bytes.
+The two-axis split construction uses at most $64$ and $63$.
+Both have exact wide-accumulator implementations. The
+\href{choosing-integer-convolution-precision-before-inputs-arrive.pdf}{ordered binary return}
+also permits a narrower interface for the split computation
+under its signed output constraint.
+
+The classical
+\href{https://arxiv.org/abs/1910.13367v2}{bilinear filtering framework}
+counts scalar products. Here the restriction is how many
+independent spatial directions those products may serve.
+The \href{when-one-result-per-issue-delays-a-matrix-product.pdf}{row grouping bound}
+for unrelated matrix rows cannot be substituted for a
+convolution whose filter entries recur across spatial positions.
+Neither theorem limits programs specialized to one fixed
+weight tensor, bit packing with nonlinear decoding, or
+arbitrary modular transforms. The count excludes loading,
+conversion and delivery. A machine that exposes two partials
+directly to an inverse is already split for this comparison.
+\end{document}

@@ -7,6 +7,26 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Spatial directions per issue
+
+[Proof](../notes/core/how-many-independent-returns-does-a-convolution-need.pdf) · [TeX](../notes/core/how-many-independent-returns-does-a-convolution-need.tex) ·
+[Integer returns](#precision-under-a-constrained-convolution-return)
+
+Fix one shared arbitrary 3×3 filter with C channels and independent
+4×4 inputs. An issue supplies 2C products to one fixed spatial
+direction, or C each to two. With exact linear filter forms and
+linear output combinations, the latter needs eight issues per
+patch. One direction needs ten or eleven on an isolated patch.
+The construction shares the middle tap of two adjacent outputs.
+The obstruction uses the span of coefficient maps after erasing
+selected output directions.
+
+Jointly mixing t independent patches still requires at least
+t + ceil(15t/2) ordinary issues. Shared pixels change the space.
+For a dense 2×4 strip the corresponding bound is fourteen, below
+the sixteen issues of two split tiles. This does not certify a
+gain for dense inference or for arbitrary modular decoding.
+
 ## Precision under a constrained convolution return
 
 [Proof](../notes/core/choosing-integer-convolution-precision-before-inputs-arrive.pdf) · [TeX](../notes/core/choosing-integer-convolution-precision-before-inputs-arrive.tex) ·
