@@ -148,7 +148,8 @@ and [timing](history/V1.md#v1-047).
 [repair](history/V2.md#v2-195) for [service](history/V5.md#v5-029).
 [Filters](history/V2.md#v2-198) change with [padding](history/V4.md#v4-033).
 [Cache](history/V3.md#v3-027) excludes a move.
-[Releases](history/V1.md#v1-050) and [graph size](history/V5.md#v5-034) matter.
+[Releases](history/V1.md#v1-050) price [returns](history/V5.md#v5-034).
+[Fusion](history/V2.md#v2-199) can retain values.
 
 [Orders](history/V1.md#v1-045) constrain [replay](history/V2.md#v2-192).
 [Retiming](history/V4.md#v4-027) needs

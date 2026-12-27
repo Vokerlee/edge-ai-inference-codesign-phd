@@ -1,0 +1,242 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\pt}{\mathsf T}
+\title{What rounding before normalization keeps alive\\
+\large Exact streaming state for a fused matrix and vector graph}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A fused attention engine can avoid writing a matrix of
+scores. It may still have to remember the values that the
+scores will select. We exhibit a numerical contract where even
+a receiver with three levels per output component can force
+retention of every prefix value. The keys, queries and their
+products in this example are fixed and public.
+
+\section{The operation at the cut}
+
+A fixed query has integer scores $s_i$ for the keys and value
+vectors $v_i\in\{-B,\ldots,B\}^d$, with $B\ge2$ an integer.
+For the maximum $m$ of the \emph{complete} score row require
+\[
+ Y=\frac{\sum_i c_{m-s_i}v_i}{\sum_i c_{m-s_i}} .
+\]
+Here $c_0=Q>0$, all $c_j$ are integers in $[0,Q]$,
+$c_{L-1}>0$ and $c_j=0$ for $j\ge L$. The denominator uses
+the same codes. For example $c_j$ can be a rounded scaled
+exponential on a score lattice. This target differs from
+rounding fully normalized probabilities, rounding each tile
+at its own maximum or using an unrounded online exponential.
+
+A prefix has length $n$ and a fixed known maximum $a$.
+No prior key or value can be read again outside the retained
+state. Two prefixes can share a state only if each legal
+common suffix gives equal answers. Conversely their function
+of the suffix suffices as a state at that cut. The encoder
+is arbitrary and deterministic. State counts exclude the
+given $a$ and $n$. An implementation must store them if needed.
+
+\section{Exact state and a matching updater}
+
+Group prefix scores by gap $j=a-s_i$. For $0\le j<L$ write
+$n_j$ for the count and $u_j$ for the vector sum of values.
+Items at larger gaps are dead. When a suffix raises the
+maximum by $h$, the prefix contributes
+\[
+ D_h=\sum_{j=0}^{L-1} c_{h+j} n_j,\qquad
+ N_h=\sum_{j=0}^{L-1} c_{h+j} u_j .
+\]
+The right edge of the code thus determines which earlier
+scores may still influence the result.
+
+\begin{theorem}\label{classes}
+Suppose a single additional token can have score $a+h$
+for every $0\le h<L$ and arbitrary value. For exact $Y$
+two prefixes are equivalent precisely when all their
+$(n_j,u_j)$ agree. If all live gaps and a dead gap can be
+chosen independently, the exact number of states is
+\[
+ \mathcal N(n)=
+ \sum_{\substack{n_0\ge1,\ n_1,\ldots,n_{L-1}\ge0\\
+                  \sum_j n_j\le n}}
+          \prod_{j=0}^{L-1}(2Bn_j+1)^d .
+\]
+\end{theorem}
+\begin{proof}
+A suffix with value $v$ gives $(N_h+Qv)/(D_h+Q)$.
+Varying one component of $v$ identifies the denominator
+from the slope, then the numerator. In the matrix
+$(c_{h+j})_{h,j=0}^{L-1}$ the anti-diagonal is nonzero
+and everything beyond it vanishes. Reversing the columns
+therefore gives an invertible triangular system. This
+recovers every count and sum. Conversely those statistics
+give the prefix terms for every suffix. Every integer between
+$-Bn_j$ and $Bn_j$ is a sum of $n_j$ allowed coordinates,
+independently across components and buckets. The remaining
+tokens may use the dead gap.
+\end{proof}
+
+A circular table implements the update. Advance the origin
+when the maximum rises, forget expired slots and add the
+incoming vector and one count in its current slot if live.
+A table of $L$ buckets is sufficient. It need not use the
+minimum fixed-length $\lceil\log_2\mathcal N(n)\rceil$ bits.
+The formula counts distinguishable states, without charging
+for ranking or unranking them.
+
+\paragraph{Why the exponential behaves differently.}
+For a real exponential $c_j=\lambda^j$ with $0<\lambda<1$,
+the response factors as $\lambda^h\lambda^j$. A numerator
+and denominator at the current maximum suffice with exact
+real operations. This is the rank-one instance of a
+\href{https://sps.ewi.tudelft.nl/pubs/dewildeveen98kluwer.pdf\#page=71}{past-to-future map}.
+Finite support can make the rank $L$ even with binary weights.
+A real rank comparison alone does not count bits. Theorem
+\ref{classes} uses accessible continuations and counts the
+integer images, including all nonlinear encoders.
+
+\section{A coarse observer can still distinguish the states}
+
+Return only three intervals per component, separated by the
+thresholds $-1$ and $1$. A fixed tie rule at each threshold
+is allowed. Suppose $c_{L-1}=1$ and $Q\le2B+1$.
+Let $D_*$ bound $D_h$ over both prefixes and all probes.
+
+\begin{theorem}\label{coarse}
+The equivalence of Theorem~\ref{classes} still holds for this
+observer when the suffix can supply $k$ tokens at score $a+h$
+and one token at $a+h-(L-1)$ for any tested $h$, with
+arbitrary values and
+\[
+ (kQ+1)(B-1)\ \ge\ D_*(B+1),\qquad k\ge1 .
+\]
+\end{theorem}
+\begin{proof}
+If the tables differ, some $(D_h,N_h)$ differ. For some
+component and $\tau\in\{-1,1\}$ the integer differences
+$N_h-\tau D_h$ in that component are unequal across the two
+prefixes. The suffix adds an integer of the form
+\[
+       Q\sum_{\ell=1}^k (v_\ell-\tau)+(v_{k+1}-\tau).
+\]
+Its possible values contain every integer between
+$-(kQ+1)(B-1)$ and $(kQ+1)(B-1)$. The final coordinate
+fills gaps between multiples of $Q$ because $Q\le2B+1$.
+The stated inequality allows bringing either prefix to a
+tie, with the other strictly across the decision boundary.
+Choose the tied side according to the fixed tie rule.
+Division by a positive denominator preserves this distinction.
+Sufficiency follows from the same table.
+\end{proof}
+
+One threshold alone need not reveal the counts. At zero the
+denominator drops out of the sign. Exact coarse answers also
+differ from a promise to tolerate perturbations near a tie.
+
+\section{Many queries with one shared value matrix}
+
+Fix all prefix scores and the prefix maximum of each query.
+Let $J$ have one column per token and one row per live
+query-gap pair, with a one for membership and zeros elsewhere.
+A token may be live for several queries. For a scalar component
+the joint table is $Jv$. If each query has the separating
+suffixes above, even if they cannot be chosen simultaneously,
+the exact state count at this cut is
+\[
+ \left|\{Jv:v\in\{-B,\ldots,B\}^n\}\right|^d .
+\]
+Indeed a difference in any one row table suffices to select
+a probe. Equal tables give equal continuations. For rank
+$s$ this count lies between $(2B+1)^{sd}$ and
+$\min((2B+1)^{nd},(2Bn+1)^{sd})$. Vary $s$ independent
+columns for the lower bound. Keep $s$ independent rows or
+the original values for the upper bound. These are storage
+statements with the score pattern available to the decoder.
+They do not license multiplying one query's memory by the
+number of queries.
+
+\paragraph{A seven-coordinate witness.}
+Set $d=40$, $B=Q=127$ and
+$c_j=\operatorname{round}(127\,2^{-j/8})$ with ties to even.
+Then $L=64$ and $c_{63}=1$. Use 63 distinct sign vectors
+$\sigma_i\in\{-1,1\}^6$. In the first seven coordinates take
+\[
+ q_i=(\sigma_i,1),\qquad k_{j,g}=(32\sigma_j,-g),
+ \qquad 0\le g<64 .
+\]
+Pad the rest with zeros. Integer dot products give a common
+maximum $a=192$. Each query sees its own 64 gaps exactly
+once. Every other group is lower by at least 64 and dead.
+Thus $J$ is a permutation matrix. A suffix key
+$(32\sigma_i,h)$ can advance the selected maximum by $h$.
+The last probe uses $(32\sigma_i,h-63)$. All coordinates
+fit signed bytes. These are feasible scores of one low-rank
+matrix product. The example allows independent values,
+not an arbitrary independent score matrix.
+
+There are $4{,}032$ prefix tokens. The remaining 64 tokens
+of a 4,096-token row fit the coarse probe with $k=63$.
+Indeed $D_*\le8\cdot127+56\cdot64$, since all gaps from
+eight on have code at most 64. The inequality in
+Theorem~\ref{coarse} holds. Consequently the engine must
+distinguish
+\[
+               255^{4032\cdot40}
+\]
+prefix value matrices even for the three-level receiver.
+Storing the signed value matrix is already close to the bit
+bound. A resident copy available for replay counts as such
+storage. This argument forces no second copy. The dimensions
+match one image attention head in the
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/bb1d6d414d9bdbeb288700d63c54acf50f7671cf/reports/statistics/2026-12-27-sd15-grouped/README.md}{denoiser ledger}.
+The score and value data are constructed, with no assertion
+that these patterns occur in trained activations.
+
+\section{A margin version and its limits}
+
+Fix one live token in each of $L$ gaps per query with disjoint
+supports as above. Choose values on a grid with minimum
+spacing $s$. For two different tables pick a differing
+component and the smallest differing gap $j$ in that query.
+Advance by $h=L-1-j$. Smaller gaps agree and larger ones
+expire. With one probe token the two real normalized answers
+differ by at least
+\[
+ \frac{s\,c_{L-1}}{Q+\sum_{a=0}^{L-1}c_a}.
+\]
+Unused suffix positions can be dead when the domain permits.
+For a uniform absolute error strictly below half this number,
+all grid tables remain distinguishable. This lower bound
+weakens with the code scale and the number of live gaps.
+It does not imply the three-level bit price at typical network
+tolerances.
+
+\paragraph{Comparison boundary.}
+\href{https://arxiv.org/abs/2205.14135}{FlashAttention}
+uses the online exponential identity.
+\href{https://ijcai.org/proceedings/2026/0167.pdf}{QFlash}
+and \href{https://arxiv.org/abs/2609.09721}{EFQ-Softmax}
+supply different integer or block-scaled numerical contracts.
+The \href{observable-interactions-across-an-accelerator-cut.pdf}{placement bound}
+asks which operands cross between sites. Here all pairs
+can arrive together. The final row reference still differs
+from the reference available when a token arrives. A compiler
+can instead retain values, revisit scores or declare an
+approximate contract. Any claim of saved memory must price
+the selected alternative.
+\end{document}

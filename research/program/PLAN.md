@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). When does a fused nonlinear receiver replace matrix traffic with a large live state?
-- **Known.** [SD 1.5](../applications.md#grouped-rows-in-a-latent-denoiser) limits row grouping. Its score products nearly saturate the return bound only if every score crosses. A fused array need not expose those scores.
-- **Next.** Price the surviving response after normalization and integer rounding. Compare exact online rescaling, delayed rounding, retained inputs and replays under a common target.
-- **Stop.** A bound that assumes the full score matrix survives fusion cannot justify hardware. Require a realizable continuation and identify when early rounding changes the answer.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the array return exactly the unresolved information to a later consumer instead of sending every score as a full word?
+- **Known.** [Fusing normalization](../results.md#when-rounded-attention-must-keep-the-entire-value-prefix) can retain all values under final-maximum rounding. [The denoiser](../applications.md#grouped-rows-in-a-latent-denoiser) exposes a narrow head with many score outputs.
+- **Next.** Compare an immediate message with seeing the final maximum first. Include legal query-key witnesses, packet headers and a constructive route.
+- **Stop.** A transfer bound without the actual observer or an unpacker is insufficient. Test bypass by replay and local fusion before an architectural claim.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Releases price a second result. | Check the physical path. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Release time changes filter rank costs. | Price padded issues. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Rounding can retain all values. | Compare other placements. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Paired programs pass, Wan excluded. | Test service independently. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Padding changes the optimal filter. | Determine the cost in bits. |
 | [V5 · Application](ASSESSMENT.md#v5) | Denoiser limits grouped issue gains. | Test a fused receiver. |

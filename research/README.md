@@ -4,6 +4,10 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Rounding before normalization](results.md#when-rounded-attention-must-keep-the-entire-value-prefix)
+can require the whole shared value prefix after score fusion,
+even when the consumer has three output levels.
+
 [Matrix return count](results.md#matrix-returns-under-row-releases)
 has a sharp value under arbitrary row releases. The same
 geometry can favor one sum or require two to meet a deadline.
