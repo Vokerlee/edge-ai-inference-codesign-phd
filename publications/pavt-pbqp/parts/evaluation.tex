@@ -1,21 +1,21 @@
 \section{Conclusion}
 
-For a fixed decoder size, the choice of representable weights
-affected image quality more than refining the choice between
-two flexible codebooks. In our generated previews, joint selection
-improved on independent switches. The comparison with a single
-choice per channel was inconclusive. A second use of the file
-budget, upgrading selected positions to four bits, gave similar
-results for exact selection and a greedy method. The compressed preview still
-lost quality relative to FP32. Both decoders share a topology.
+Quantization offers several possible weight vectors for the
+same position of a convolution. Keeping their inner products
+alongside the PBQP tables enabled an exact lower bound based
+on a rounded triangular factor. The integer corrections made
+the optimum independent of the quality of that factor. Relative
+to the faster table-only search, the new bound more than halved
+the total time to prepare both decoder files.
 
-The triangular bound preserves each four-weight decision and
-reduces the cost of finding it. Forming the quadratic still takes
-enough time to limit the benefit to the exporter. Reusing the
-products of overlapping windows reduced this cost without changing
-the files on the two tested hosts. A second bound uses the geometry of the proposed weights
-to accelerate exact search over their combinations. The integer
-correction separates the numerical quality of the factorization
-from the correctness of the result. All timings measure CPU work.
-The companion covers the CUDA prototype and the cost of preparing
-its inputs.
+The exact choice among nine proposals improved TAEF1 preview
+MSE over nine-start descent on one held-out shard. It also
+cost more to compute. Gains from choosing between two codebooks
+varied with calibration, and the two tested decoders share a
+topology. We claim optimality only for a fixed channel objective.
+Neither the complete network nor the perceptual quality of an
+image is optimized exactly.
+
+All reported timings measure CPU work. The companion covers
+the CUDA prototype, its input preparation and the limits of
+generalizing the CPU measurements.

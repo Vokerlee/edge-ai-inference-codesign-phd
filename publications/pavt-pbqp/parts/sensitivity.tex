@@ -1,0 +1,156 @@
+\section{Sensitivity to calibration and numerical guidance}
+
+\subsection{Confirmation on 250 generated images}
+\label{sec:confirmation}
+
+Before loading the complete second shard, we fixed the files
+and five comparisons. All 250 input IDs, latent hashes and image
+hashes were unique and absent from the first shard. For each
+comparison we compute one minus the ratio of mean MSE values
+against the published images. We resampled the same image indices
+for both methods 20,000 times and report percentile intervals at
+99\% per comparison, a Bonferroni adjustment for five contrasts.
+These intervals are conditional on the fitted files.
+
+\begin{table}[H]
+ \centering
+ \caption{TAEF1 on the complete second shard. Image and FP32
+ MSE are multiplied by $10^6$. Higher structural similarity
+ (SSIM) is better~\cite{ssim}. The last column gives median
+ time to decode one latent tensor in milliseconds.}
+ \label{tab:confirm}
+ \begin{tabular}{@{}lrrrrr@{}}
+ \toprule
+ File & Bytes & Image & FP32 & SSIM & Time\\
+ \midrule
+ Original FP32 & 4,917,772 & 1069 & 0 & .917 & 859.7\\
+ Dense three-bit & 524,108 & 3279 & 3337 & .848 & 606.7\\
+ Two four-bit slots & 524,108 & 2069 & 1986 & .846 & 607.4\\
+ Mixed & 524,108 & 1667 & 1510 & .870 & 603.6\\
+ Magnitude budget & 524,108 & 1604 & 1435 & .876 & 608.6\\
+ One choice per channel & 524,108 & 1542 & 1367 & .882 & 605.9\\
+ Independent switches & 524,108 & 1568 & 1399 & .882 & 606.3\\
+ Joint switches & 524,108 & 1524 & 1343 & .884 & 609.4\\
+ Guarded upgrades & 524,108 & 1515 & 1341 & .880 & 608.7\\
+ Greedy upgrades & 524,108 & 1497 & 1316 & .884 & 607.6\\
+ Joint upgrades & 524,108 & 1497 & 1321 & .885 & 606.4\\
+ Dense INT4 per channel & 642,380 & 1591 & 1447 & .876 & 603.7\\
+ Dense INT4 per tap & 676,172 & 1394 & 1203 & .888 & 607.8\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Joint switching reduced image MSE by 4.97\% against the magnitude
+budget (interval 3.37--6.61\%) and 2.77\% against independent
+switches (0.47--5.53\%). The gain over one choice per channel
+was 1.15\% ($-0.92$ to $3.05$\%). Joint upgrades improved on a
+guarded ranking by 1.20\% ($-0.96$ to $3.68$\%) and on greedy
+recomputation of marginal gains by only 0.003\% ($-1.80$ to
+$1.89$\%). The last three comparisons are inconclusive.
+
+For context, joint switching outperformed dense three-bit weights
+on 244 of 250 images. It also outperformed two four-bit slots
+on 244 images. The respective reductions in mean image MSE were
+53.52\% and 26.32\% (Table~\ref{tab:confirm}). These comparisons
+change the available vectors as well as their selection. The two
+dense INT4 files use integers from $-8$ to 7, with one step per
+channel or per tap. Per-tap INT4 outperformed every smaller file.
+
+Four EPYC 7763 threads decoded one input at a time with resident
+weights. We shuffled method order per image after three warm-ups.
+The original file size counts only FP32 parameters. The other
+sizes include metadata. Timing excludes generation and file
+loading. The published image is a numerical reference and does
+not measure human preference.
+
+\subsection{Which differences survive a new calibration?}
+The choice of eight photographs can change many stored codes.
+We used seed 20261227 to draw 64 distinct BSDS500 training
+images from sorted filenames, without replacement, and split
+them into eight sets of eight. Each set yielded seven TAEF1
+files of 524,108 bytes. All hashes for a given rule were distinct.
+Take alternate records from the 64-input development test starting
+at the first entry. Each file was tested on the same 32 latent
+tensors, separate from the complete second shard~\cite{records}.
+
+For each of 10,000 bootstrap draws, resample eight fitting sets
+and 32 images independently with replacement. Keep the same
+Cartesian product of indices for every rule. This accounts for
+the repeated use of each file and each image. These descriptive
+intervals use only eight fitting sets. They do not measure
+uncertainty across models or families of generators.
+
+\begin{table}[H]
+ \centering
+ \caption{TAEF1 sensitivity to fitting inputs. MSE is measured
+ against published RGB and multiplied by $10^6$. Gain compares
+ the joint mean with the indicated control. A win means a lower
+ mean for the joint file on one set of calibration inputs.}
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ Rule & MSE & Gain & 95\% interval & Wins of 8\\
+ \midrule
+ Dense three-bit & 2894 & 46.68\% & 37.20 to 57.78\% & 8\\
+ Two four-bit slots & 1967 & 21.52\% & 18.49 to 24.76\% & 8\\
+ Magnitude budget & 1603 & 3.74\% & 0.42 to 7.21\% & 6\\
+ One choice per channel & 1545 & 0.14\% & $-4.32$ to 4.62\% & 5\\
+ Independent switches & 1549 & 0.36\% & $-2.95$ to 3.25\% & 5\\
+ Single-switch descent & 1498 & $-3.04$\% & $-7.61$ to 0.38\% & 1\\
+ Joint switches & 1543 & --- & --- & ---\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+At the inputs encountered by single-switch descent we evaluated
+the exact 512 patterns on both grids. The mean relative reduction
+of the sum of row losses, averaging the 264 layer comparisons
+equally, was 0.673\%. Each difference exceeded $10^{-12}$ in
+absolute loss units. Final image scores use each rule's own
+downstream fits. This comparison alone cannot isolate nonlinear
+propagation from changes in calibration or in the error target.
+
+\subsection{What does the embedding contribute?}
+
+Using the same 33 sampled rows per model from the paired search
+experiment, change the guide while holding the integer problem fixed.
+The physical guide uses the inner products of alternatives at the
+same position. For a table-only control let $A$ be the symmetric
+matrix with zero diagonal blocks and off-diagonal blocks equal to
+half the interaction tables restricted to nonzero labels.
+For $\gamma=\max(1,-1.25\lambda_{\min}(A))$, factor $A+\gamma I$.
+Subtract $\gamma$ from each unary cost before halving it to form
+the linear coefficient. This preserves the objective in real
+arithmetic because the square of a Boolean indicator equals the
+indicator. Rounding this alternative factor requires the same
+remainder calculation as the physical factor.
+
+For the coarse guide, divide the archive's integer vectors and
+center by a common power of two sufficient to bring all magnitudes
+to at most 127. Round and multiply back by that power. This tests
+the effect of lower resolution. Computation still uses 64-bit
+integers.
+
+\begin{table}[H]
+ \centering
+ \caption{Prefixes visited by the same recursive solver on 33 rows
+ per decoder with exact correction. All four settings reproduce
+ every archived label.}
+ \begin{tabular}{@{}lrr@{}}
+ \toprule
+ Guide & TAESD3 & TAEF1\\
+ \midrule
+ Physical & 2,304,546 & 1,069,067\\
+ Physical, keep duplicates & 3,077,722 & 1,908,559\\
+ Coarse physical & 94,838,341 & 66,164,539\\
+ Diagonal completion & 1,281,162,455 & 1,226,529,467\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+This specific table-only completion produced a weaker bound.
+Other completions might preserve more information. With the
+physical guide and no correction, five solutions per model
+changed only to another optimum. At coarse precision, omitting
+the corrections caused strict losses on 14 TAESD3 and 11 TAEF1
+rows. We scored each candidate against the original integer
+table. These differences concern local costs, not image errors.
