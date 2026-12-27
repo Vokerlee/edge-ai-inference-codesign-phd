@@ -1,0 +1,222 @@
+\section{How far can local improvements go?}
+
+\subsection{Exhaustive verification}
+
+We used all 198 records from the three trajectories of
+Section~\ref{sec:tablecontrols} and the 66 records with stored
+triangular guides. Use the original costs before any
+reparameterization. Partition each assignment into triples $a$,
+$b$ and $c$. Each triple has $9^3=729$ states. Store interactions
+between different triples in matrices $P(a,b)$, $Q(a,c)$ and
+$R(b,c)$. Add the costs internal to $a$ and $b$ to $P$ and those
+internal to $c$ to $Q$. Then
+\begin{equation}
+ \cost(x)=P(a,b)+Q(a,c)+R(b,c).
+\end{equation}
+Every unary and every pair term occurs exactly once. A separate
+implementation examined all $729^3$ sums for each record,
+including duplicate alternatives, without any pruning. Four
+workers partitioned the first index. For a three-label restriction
+of one problem per source and decoder, a direct loop verified all
+counts. The exhaustive minimum agreed with the recorded integer
+cost on every full problem, including the six time-limited
+external checks~\cite{records}.
+
+Deduplicate by the 2,997 integer entries, independently of the
+recorded solutions. Of 226 distinct tables, 147 had a unique
+minimizer. On the 30 tables where descent from all nine starts
+missed the minimum, between 1 and 6,924 of the $387\,420\,489$
+label vectors improved on the best descent solution (median 31.5).
+This is a count of label vectors. Some labels encode the same
+weights.
+
+\subsection{Witnesses for two-position descent}
+
+From each single-position local minimum, evaluate all replacements
+of one pair of positions including either current label. Apply
+the best strict improvement and repeat. Keep the best endpoint of
+the nine runs. For each distinct table where the resulting vector
+$x$ is suboptimal, compute
+\begin{equation}
+ h(x)=\min_{\cost(y)<\cost(x)}
+      \sum_{i=1}^{9}\mathbf{1}[x_i\ne y_i].
+\end{equation}
+Here $\mathbf{1}$ is the indicator of its condition.
+A second complete scan found all strict improvements and verified
+their costs by direct summation. The observed minima were
+$3,4,5,5,6,7,7,7,8$. The two examples in the main paper use
+the endpoints of this range.
+
+For the three-site example, the fitted trajectory is exact
+recombination on TAESD3, zero-based layer 17, output 7. The
+two-position incumbent has labels 033002201. Its unique improvement
+at distance three is 038008211. To compute the graph in the main
+paper, hold the other six labels at their incumbent values.
+Let $\Delta(S)$ be the cost change after applying the replacements
+in set $S$. Use $\Delta(\{i\})$ on each vertex and
+$\Delta(\{i,j\})-\Delta(\{i\})-\Delta(\{j\})$ on each edge.
+The resulting binary graph is exact because each term in the
+original objective involves at most two sites.
+
+\begin{table}[H]
+ \centering
+ \caption{Cost changes from the two-position solution on TAESD3.
+ One unit corresponds to $10^{-12}$ in the loss.}
+ \begin{tabular}{@{}lrrr@{}}
+ \toprule
+ Moves & Individual sum & Edge correction & Net change\\
+ \midrule
+ $A,B$ & $1\,287\,441\,305$ & $-939\,483\,102$ & $347\,958\,203$\\
+ $A,C$ & $1\,215\,594\,878$ & $-228\,169\,546$ & $987\,425\,332$\\
+ $B,C$ & $1\,397\,020\,767$ & $-891\,906\,407$ & $505\,114\,360$\\
+ $A,B,C$ & $1\,950\,028\,475$ & $-2\,059\,559\,055$ & $-109\,530\,580$\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The closest improvement need not be the best. This example has
+666 improving vectors at distances three through nine. For TAEF1,
+zero-based layer 18, output 30 in the residual archive, only three
+label vectors improved on 444445444. All were at distance eight.
+Changing to 506100400 lowered the integer objective from
+$-1\,074\,888$ to $-2\,281\,207$. The negative costs measure
+changes relative to a fixed row. They do not represent negative
+squared errors.
+
+\subsection{Does completing the search improve previews?}
+
+For TAEF1 we fixed four comparisons before loading the third
+shard~\cite{teacher,records}. Its 250 identifiers, latent hashes
+and image hashes were unique and absent from both earlier shards.
+Each method fitted its own layers in sequence, starting from
+the same model and eight photographs. We then decoded the same
+latent tensors with each file. All five files occupy 524,108 bytes.
+The fits for this test ran on a Xeon 6975P-C. Their hashes differ
+from the EPYC timing experiment.
+
+\begin{table}[H]
+ \centering
+ \caption{TAEF1 on the third shard. Mean squared error (MSE)
+ against the published image is multiplied by $10^6$. Gain is
+ one minus the ratio of exact to control mean error. Wins count
+ images with strictly lower error under exact recombination.}
+ \label{tab:third}
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ Control & MSE & Gain & 98.75\% interval & Wins of 250\\
+ \midrule
+ One fixed order & 1495 & 8.95\% & 7.53--10.49\% & 232\\
+ Best intact row & 1515 & 10.16\% & 7.87--12.71\% & 210\\
+ Nine-start descent & 1454 & 6.37\% & 4.74--8.14\% & 215\\
+ Joint codebook switches & 1430 & 4.83\% & 3.51--6.19\% & 198\\
+ Exact recombination & 1361 & --- & --- & ---\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+We used 20,000 paired bootstrap resamples of the images and
+a Bonferroni adjustment for four contrasts (Table~\ref{tab:third}).
+These intervals describe the fitted files. The reference measures
+pixel fidelity to published images, including compression artifacts.
+It cannot establish a perceptual preference.
+
+On the inputs encountered by descent, exact recombination reduced
+the integer objective in 218 of 2,112 rows. The sum of layer
+means decreased by less than 0.02\%. This quantity weights all
+layers equally and only measures the immediate effect of
+substitution. Refitting later layers and propagating errors to
+the output can change the final effect.
+
+Dense four-bit weights with one scale per kernel position gave
+lower MSE (1230) at 676,172 bytes. FP32 gave 1037.
+On the separate set of 200 test photos, exact recombination
+improved on the fixed order by 4.38\% for TAEF1 but increased
+error by 0.26\% for TAESD3 (95\% interval for the increase
+$[-0.10,\,0.61]\%$). This limits the evidence for transfer.
+
+\subsection{A stronger local method on a complete decoder}
+
+On an EPYC 7763, refit TAEF1 using the same eight OpenCV images
+and evaluate the same third-shard records as in the main experiment.
+The exact and single-position file digests agree with those in
+the repeated EPYC timing study. We verified all $36\cdot81$ choices
+for one channel per layer by direct substitution. On the layer
+inputs encountered by two-position descent, pair updates improved
+on single changes in 190 rows. Exact search improved on the pair
+method in 98 of 2,112 rows.
+
+\begin{table}[H]
+ \centering
+ \caption{TAEF1 on the reused third shard. Median times over three
+ shuffled fitting rounds after one warm-up. Selection includes the
+ bound. Errors are MSE multiplied by $10^6$.}
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ Rule & Selection, s & Complete fit, s & Image & FP32\\
+ \midrule
+ Single position & 0.013 & 29.121 & 1527.7 & 1360.5\\
+ Two positions & 0.038 & 29.097 & 1421.8 & 1239.2\\
+ Exact & 2.753 & 31.902 & 1369.9 & 1188.4\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Exact recombination reduced mean image MSE by 10.33\% relative
+to single-position descent and 3.65\% relative to two-position
+descent. Against the latter it improved 181 images and worsened
+69, with a paired 95\% interval of 2.64--4.77\% for the reduction
+from 5,000 resamples. These are exploratory comparisons on the
+same 250 images. The change in files across hosts prevents
+attributing any difference between runs to the CPU alone.
+
+We also refitted the order policies on the eight disjoint BSDS500
+training sets used for the dictionary sensitivity check. On a
+Xeon 8370C each policy produced eight distinct files. On the same
+32 development inputs, exact recombination improved on the single
+order, the best intact proposal and single-position descent in
+seven, six and seven fits, respectively. Relative to single-position
+descent, the average reduction in aggregate MSE was 2.33\%, with
+a two-way bootstrap interval of $[-0.69,\,5.82]\%$. This sensitivity
+experiment did not include two-position descent.
+
+\subsection{Confirmation under two sources of calibration inputs}
+
+We froze a further four comparisons before loading the fourth
+shard, again using TAEF1. All 250 identifiers, latent hashes
+and image hashes were unique and absent from the preceding 750
+records. One calibration used the original eight OpenCV photos.
+The other used the central $16\times16$ spatial crop of each
+of the eight pilot generator tensors from shard zero. The decoder
+received the same input dimensions in both cases. We fitted six
+files of 524,108 bytes on an EPYC 9V45. No published RGB targets
+were used for fitting.
+
+\begin{table}[H]
+ \centering
+ \caption{Fourth-shard MSE against the published images in units
+ of $10^{-6}$. Positive gain would favor the exact solution over
+ the control on the same calibration set. The four 98.75\% intervals
+ use 20,000 paired resamples of the 250 images.}
+ \begin{tabular}{@{}llrrrr@{}}
+ \toprule
+ Input & Rule & MSE & Gain & Interval (\%) & Wins of 250\\
+ \midrule
+ Photos & Single & 1480 & $-1.00$\% & $-2.59$ to $0.49$ & 120\\
+ & Pair & 1417 & $-5.50$\% & $-7.63$ to $-3.72$ & 64\\
+ & Exact & 1495 & --- & --- & ---\\
+ Generator & Single & 1308 & $-2.22$\% & $-3.86$ to $-0.37$ & 111\\
+ & Pair & 1315 & $-1.70$\% & $-2.93$ to $-0.21$ & 100\\
+ & Exact & 1337 & --- & --- & ---\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Relative to photo calibration, the generator crops reduced
+image MSE by 11.63\%, 7.21\% and 10.56\% for single-position,
+two-position and exact fitting, respectively. These additional
+comparisons change both the source and content of the examples.
+They concern one set of eight inputs per source. In each of the
+two primary comparisons with pairwise descent, the exact file
+had higher mean error. The original third- and fourth-shard tests
+changed the evaluation images and the host that fitted the weights.
+The final files differed even with the same photo calibration.
