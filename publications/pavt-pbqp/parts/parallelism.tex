@@ -50,3 +50,59 @@ The reader expanded and packed 33 convolutions on first use.
 For four fitting policies on each decoder all PNG pixels agreed
 with the checked integer implementation on this fixture~\cite{records}.
 The storage budget excludes this working memory.
+
+\subsection{Can label elimination close the timing gap?}
+
+The original split search uses fixed loops of length nine.
+We implemented a second version that iterates over the surviving
+labels at each position. This permits a stronger table-based
+control. At position $i$, consider replacing label $a$ by $b$.
+For the current neighboring domains $D_j$ define
+\begin{equation}
+ \delta_i(a,b)=c_i(a)-c_i(b)
+ +\sum_{j\in N(i)}\min_{t\in D_j}
+       \big(C_{ij}(a,t)-C_{ij}(b,t)\big).
+\end{equation}
+Here $N(i)$ contains the neighbors of $i$, and the edge table
+is transposed when its stored order is reversed. For any choice
+of the other labels, the cost decrease from the replacement is
+at least $\delta_i(a,b)$. A strictly positive bound excludes $a$
+from every minimum. This is Goldstein's elimination
+criterion~\cite{goldstein}. A zero bound alone does not establish
+strict dominance. For identical unary and incident entries we
+retain the lower label index.
+
+Remove eligible labels one at a time until a pass removes none.
+Then form the three lists of permitted triples. To isolate
+elimination, the unreduced control uses the same variable loops
+with all labels available. All three methods use four workers
+and the same nine starting assignments.
+
+\begin{table}[H]
+ \centering
+ \caption{Median seconds over five shuffled rounds after one
+ warm-up. Search includes setup. Total includes writing the file.
+ Each decoder used one host, a Xeon 8573C for TAESD3 and an
+ EPYC 9V74 for TAEF1.}
+ \label{tab:elimination}
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ & \multicolumn{2}{c}{TAESD3} & \multicolumn{2}{c}{TAEF1}\\
+ \cmidrule(lr){2-3}\cmidrule(l){4-5}
+ Algorithm & Search & Total & Search & Total\\
+ \midrule
+ Split & 84.25 & 101.64 & 97.43 & 124.71\\
+ Split after elimination & 66.36 & 83.76 & 71.63 & 98.34\\
+ Residual & 3.52 & 21.06 & 2.44 & 29.41\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The assignment and file hashes agreed over all 18 fits per
+decoder~\cite{records}. Elimination reduced the cost of splitting
+(Table~\ref{tab:elimination}). Relative to reduced splitting,
+the median paired ratios of total times were $3.98\times$ and
+$3.34\times$. The primary comparison in the paper retains the
+original fixed loops. The machines and loop structures changed
+between experiments, so only within-experiment ratios isolate
+an algorithmic difference.

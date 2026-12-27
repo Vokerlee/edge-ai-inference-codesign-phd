@@ -211,10 +211,10 @@ crops from the eight pilot generator tensors.
 \end{table}
 
 The ranking changed between the Xeon 6975P-C and EPYC 9V45
-studies (Table~\ref{tab:cohorts}). The images and the fitted
-weights both changed. On the third shard a separate EPYC 7763
+studies (Table~\ref{tab:cohorts}). Both images and weights changed. On the
+same 125 fourth-shard images, the pair and exact methods also
+exchanged ranks across hosts (see the companion). On the third shard a separate EPYC 7763
 refit reduced image MSE by 3.65\% against two-position descent,
 taking 31.90 instead of 29.10~s to prepare the file. On the
 fourth shard, changing to generator crops reduced error for all
-three methods. Exactness for one channel cannot guarantee lower
-error after propagation and refitting.
+three methods.

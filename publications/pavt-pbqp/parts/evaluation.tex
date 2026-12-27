@@ -3,16 +3,18 @@
 A solver can use information that the PBQP tables omit. Inner
 products between mutually exclusive alternatives yield a triangular
 bound, and integer corrections preserve the objective. Against
-the split-triple search, this bound more than halved total fitting
-time in the two measured decoder runs. Independent traversal
-orders also allow parallel factorization.
+the fixed-loop split search, this bound more than halved total
+fitting time in both runs. A separate test with dominated labels
+removed retained the advantage. Independent traversal orders
+also allow parallel factorization.
 
 Most sampled channel problems were already solved by local
 changes. A few required changes at up to eight of nine positions
 to improve on the returned solution. Exact search resolves these
 cases. It cannot certify lower image error after subsequent
-nonlinear layers and refitting. Even on the same architecture,
-the ranking changed across tests. The application therefore
+nonlinear layers and refitting. For the same 125 images, different
+fits and execution hosts reversed the ranking of exact and
+two-position search. The application therefore
 requires a separate output check.
 
 All reported timings measure CPU work. The companion covers
