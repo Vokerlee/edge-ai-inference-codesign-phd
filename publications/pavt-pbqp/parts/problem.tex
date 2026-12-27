@@ -10,7 +10,9 @@ produce a more accurate image.
 We ask which choices can be eliminated before parallel search and
 which changes must be considered together. For convolution inputs
 that consume the same volume, we show when a precision exchange is
-profitable under every assignment of the other inputs. For compiler
+profitable under every assignment of the other inputs. When many combinations survive, we bound entire
+sets of assignments with the same storage savings and refine only
+those that remain competitive. For compiler
 registers, we derive a checkable bound on the best attainable cost
 and examine exchanges that cross the boundary of a single clique.
 Tensor layouts provide a control where a simple chain algorithm
