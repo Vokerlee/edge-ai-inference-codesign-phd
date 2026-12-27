@@ -1,5 +1,12 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Adjacent independent rows](../papers/2016-vaddi-adjacent-rows.md)
+already give balanced coverage for ideal interpolation.
+[Explicit decoding](../papers/2017-vaddi-decoding.md) and
+[locality](../papers/2019-natarajan-locally-decodable.md)
+price the number of reads. For a late scale also check the
+integer range of every early operand and every correction.
+
 [Deterministic communication](../papers/2022-pitassi-deterministic-rectangles.md) supplies a stronger transfer control than a fixed hint. Permit a dialogue and check what the side computing the answer already knows.
 
 [Zhang, Yang and Guang](../papers/2026-zhang-asymmetric-function-compression.md) give the comparison when one encoder sees only the early operand and another sees both. Separate unrestricted coding from routing to fixed local banks.
