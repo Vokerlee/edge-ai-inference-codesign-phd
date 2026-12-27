@@ -1,0 +1,145 @@
+\section{Controls on the 30 residual convolutions}
+\label{sec:control}
+
+These measurements precede the complete 35-layer file. They cover
+only the residual convolutions in TAESD3 and TAEF1. The remaining
+five convolutions retain their original parameters. The cached
+control expands all 30 layers into 1,244,160 bytes of coefficients,
+sums and scales before timing. The packed path expands only the
+current layer. The indices and scales for these layers occupy 449,280
+bytes and their shared decoding table takes 15,004 bytes.
+
+\subsection{Code families and arithmetic}
+
+The three fixed-size alphabets store 414,720 index bytes and
+34,560 scale bytes for the 30 selected layers. For the larger
+dense control the corresponding total is 587,520 bytes. Search
+runs for at most six sweeps with fixed per-tap steps. Each run uses
+the same eight calibration images, followed by 200 BSDS500 test
+photographs~\cite{bsds}.
+
+The primary reference is the original FP32 decoder. A second
+reference is the source image, which the FP32 decoder itself
+reconstructs imperfectly. Structural similarity (SSIM)~\cite{ssim} uses valid
+$11\times11$ Gaussian windows of standard deviation 1.5, constants
+$0.01^2$ and $0.03^2$ and an average over the three channels.
+We report paired percentile intervals from 5,000 resamples of
+the image indices. These intervals describe variation among
+images with a fixed calibration set.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Decoder fidelity on 200 test images. The first two numeric
+ columns give MSE multiplied by $10^6$ before and after the search.
+ SSIM is measured after search. The last column changes the reference
+ from the FP32 output to the source photograph.}
+ \label{tab:codes}
+ \begin{tabular}{@{}llrrrr@{}}
+ \toprule
+ Model & Code & Initial & Fitted & SSIM & Source MSE $\times10^6$\\
+ \midrule
+ TAESD3 & Dense 3-bit & 2338 & 1164 & .910 & 2649\\
+        & Sparse 4-bit & 4256 & 1571 & .881 & 2601\\
+        & Mixed & 1759 & \textbf{985} & \textbf{.923} & 2618\\
+        & Dense 4-bit (larger) & 1027 & 586 & .952 & 2718\\
+ \midrule
+ TAEF1  & Dense 3-bit & 6246 & 3448 & .753 & 4065\\
+        & Sparse 4-bit & 5042 & 3459 & .757 & 4062\\
+        & Mixed & 3922 & \textbf{2763} & \textbf{.796} & 3436\\
+        & Dense 4-bit (larger) & 3051 & 2205 & .830 & 2989\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+At equal storage the mixed format has the lowest mean deviation
+from FP32 on both decoders (Table~\ref{tab:codes}, bold entries).
+Against fitted dense three-bit codes the MSE decreases were
+15.39\% (95\% interval 14.81--16.00) and 19.89\% (19.14--20.65)
+on TAESD3 and TAEF1, respectively. Against fitted two-slot codes
+the decreases were 37.29\% (36.74--37.87) and 20.13\% (19.31--20.97).
+Each comparison favored the mixed format on every test image.
+Both models used the same images, so the two samples are paired
+across models. At fixed mixed format, search reduced MSE from its
+initial value by 44.01\% and 29.56\%, respectively~\cite{codes}.
+
+The wider dense control was more faithful on every image.
+The source photograph gives a different ordering even at equal
+storage. On TAESD3 the sparse code had slightly lower source MSE
+than the mixed code. Compression can offset part of the original
+decoder's reconstruction error. These measurements assess output
+fidelity on encoded photographs. They do not measure perceived
+quality of images generated from text.
+
+\paragraph{Does choosing the family again matter?}
+We repeated fitting on the same initial scales and codes, comparing
+a fixed family to a fresh family decision at every update. The fixed
+variant may still change both positions within the two-slot family.
+Against this control, allowing family switches changed mean MSE by
+$+0.16\%$ on TAESD3 (95\% interval $-0.37$ to $+0.75\%$) and
+$-1.04\%$ on TAEF1 ($-1.66$ to $-0.42\%$)~\cite{coupling}.
+The ability to encode either family at initialization accounts for
+most of the advantage over uniform formats.
+
+\paragraph{Sensitivity to arithmetic.}
+Equality in the timing test holds for identical solver inputs.
+Repeating calibration on another processor can change the input
+statistics. Even with fixed inputs on the EPYC host, comparing
+a native build to one with contraction disabled changed 690 of
+1,105,920 integer entries along the native calibration path.
+Recalibrating each path separately gave MSEs of 972.77 and 972.43
+in units of $10^{-6}$~\cite{prefix}. Repeating the timing configuration
+reproduced all 30 layer hashes. On this host the fitted mixed
+codes still reduced MSE by 15.92\% against dense three-bit codes.
+
+\subsection{Decoder latency}
+We timed the complete decoder, including dynamic input rounding
+and unpacking, on one CPU thread with batch size one. We cycled
+through the eight calibration inputs three times, randomizing the
+order of implementations in each round after three warm-ups.
+Every implementation uses channels-last tensors. Table~\ref{tab:run}
+reports medians. The two hosts were assigned independently, so each
+comparison is within a column~\cite{packet}.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Time per decoded image in milliseconds. Each packed path
+ reads the indices on every call. The cached path keeps all 30
+ expanded layers. The wide kernel uses AVX-512 byte dot products
+ and processes eight positions and 16 output channels together.}
+ \label{tab:run}
+ \begin{tabular}{@{}lrr@{}}
+ \toprule
+ & TAESD3 & TAEF1\\
+ Path & EPYC 9V74 & Xeon 8573C\\
+ \midrule
+ Original FP32 & 83.10 & 55.85\\
+ Mixed codes, FP32 emulation & 92.88 & 82.37\\
+ Packed, AVX2 & 67.75 & 66.22\\
+ Packed, wide & 39.85 & 35.96\\
+ Cached, wide & 37.99 & 33.64\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The median paired FP32-to-wide ratios were 2.08 (95\% interval
+2.08--2.09) and 1.55 (1.53--1.56). The intervals resample rounds
+on a fixed host. AVX2 was slower than FP32 on the Xeon.
+All integer paths agreed bit for bit on the first calibration
+image and the first four test images. Against direct FP64 convolution
+of rounded operands, the largest absolute discrepancy in 30 layer
+checks per decoder was below $5\cdot10^{-6}$. The packed decoders
+gave test MSEs of 981 and 2,766 in units of $10^{-6}$ relative to
+the original outputs. These timings include a change of arithmetic
+and blocking. They cannot be attributed to the offline search.
+
+\paragraph{Comparison with an optimized integer library.}
+We also tested oneDNN through PyTorch using signed eight-bit weights
+with one FP32 scale per output channel. Both paths use the same
+dynamic input quantizer and return FP32 outputs. In these separate
+paired runs oneDNN took 32.50~ms against 38.04~ms for packed TAESD3
+on a Xeon 8573C and 18.62~ms against 23.03~ms for packed TAEF1 on an
+EPYC 9V45. Its test MSEs were also lower, 52 versus 985 and 234
+versus 2,775 in units of $10^{-6}$. The mixed format instead saves
+storage. Its 449,280 bytes plus the shared table total 464,284 bytes,
+58.3\% below the 1,113,600 bytes for byte weights and scales before
+library packing. These figures concern filter storage, not peak memory.

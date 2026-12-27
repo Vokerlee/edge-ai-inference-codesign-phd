@@ -1,15 +1,16 @@
 \subsection{Executing the packed filters}
 \label{sec:packet}
 
-The preceding tests use floating-point convolutions to isolate
-the choice of codes. To test the packed representation itself, we
+The preceding tests use floating-point convolutions with
+rounded weights and activations. To test the packed representation itself, we
 implemented a separate CPU path (Fig.~\ref{fig:runtime}). A shared
-table of $3\,751$ four-byte vectors takes 15,004 bytes. For each
-invocation we unpack only the current layer. Its buffer contains
+table of $3\,751$ four-byte vectors takes 15,004 bytes. The common implementation
+used for comparing all formats
+reserves $4\,096$ entries, or 16,384 bytes. At each invocation
+we unpack only the current layer. Its buffer contains
 36,864 integer weight bytes, 576 integer sums and 576 floating-point
-scales, or 41,472 bytes. The cached control keeps all 30 such buffers,
-which together require 1,244,160 bytes. These counts exclude
-activations and unchanged parameters.
+scales, or 41,472 bytes. This is temporary storage in addition to the file, the lookup table
+and the activations.
 
 \input{figures/runtime}
 
@@ -31,55 +32,87 @@ in signed 32-bit integers. We accumulate the
 nine scaled contributions into the bias using fused FP32 operations.
 
 
-\paragraph{Decoder latency.}
-We timed the complete decoder, including dynamic input rounding
-and unpacking, on one CPU thread with batch size one. We cycled
-through the eight calibration inputs three times, randomizing the
-order of implementations in each round after three warm-ups.
-Every implementation uses channels-last tensors. Table~\ref{tab:run}
-reports medians. The two hosts were assigned independently, so each
-comparison is within a column~\cite{packet}.
+\subsection{Can an entire decoder fit in a 512 KiB weight file?}
 
-\begin{table}[htbp]
+The 30-layer experiment isolates the residual branches. A user
+distributing the decoder also needs the other five convolutions.
+We fitted the three $64$-channel convolutions after upsampling with
+the same rules, using unsigned inputs after rectification. We stored
+the first and last filters in binary16, converting them to FP32 at
+load time. Table~\ref{tab:file} accounts for all decoder parameters.
+The format assumes a reader that knows the architecture and generates
+the code table. It contains no encoder or runtime code.
+
+\begin{table}[H]
  \centering
- \caption{Time per decoded image in milliseconds. Each packed path
- reads the indices on every call. The cached path keeps all 30
- expanded layers. The wide kernel uses AVX-512 byte dot products
- and processes eight positions and 16 output channels together.}
- \label{tab:run}
- \begin{tabular}{@{}lrr@{}}
+ \caption{File layout for either model. Entries include all 35 convolutions.
+ The illustrative 512 KiB limit applies to storage, not working memory.}
+ \label{tab:file}
+ \begin{tabular}{@{}llr@{}}
  \toprule
- & TAESD3 & TAEF1\\
- Path & EPYC 9V74 & Xeon 8573C\\
+ Field & Calculation & Bytes\\
  \midrule
- Original FP32 & 83.10 & 55.85\\
- Mixed codes, FP32 emulation & 92.88 & 82.37\\
- Packed, AVX2 & 67.75 & 66.22\\
- Packed, wide & 39.85 & 35.96\\
- Cached, wide & 37.99 & 33.64\\
+ Header & Version, model, alphabet, length and checksum & 64\\
+ Indices & $33\cdot64\cdot9\cdot16\cdot12/8$ & 456,192\\
+ Steps & $33\cdot64\cdot9\cdot2$ & 38,016\\
+ Boundary weights & $(16+3)\cdot64\cdot9\cdot2$ & 21,888\\
+ Biases & $(31\cdot64+3)\cdot4$ & 7,948\\
+ \midrule
+ Total & Original FP32 tensors occupy 4,917,772 bytes & 524,108\\
  \bottomrule
  \end{tabular}
 \end{table}
 
-The median paired FP32-to-wide ratios were 2.08 (95\% interval
-2.08--2.09) and 1.55 (1.53--1.56). The intervals resample rounds
-on a fixed host. AVX2 was slower than FP32 on the Xeon.
-All integer paths agreed bit for bit on the first calibration
-image and the first four test images. Against direct FP64 convolution
-of rounded operands, the largest absolute discrepancy in 30 layer
-checks per decoder was below $5\cdot10^{-6}$. The packed decoders
-gave test MSEs of 981 and 2,766 in units of $10^{-6}$ relative to
-the original outputs. These timings include a change of arithmetic
-and blocking. They cannot be attributed to the offline search.
+A fresh process loaded and executed the files before reading the
+original checkpoints~\cite{file}. We repeated the 200-image test
+at this new operating point. For distribution, the main question
+is how well a file reconstructs the source photographs. We therefore
+report that error separately from fidelity to the uncompressed
+model (Table~\ref{tab:replay}). This is a second comparison on
+the same images, not an independent sample.
 
-\paragraph{Comparison with an optimized integer library.}
-We also tested oneDNN through PyTorch using signed eight-bit weights
-with one FP32 scale per output channel. Both paths use the same
-dynamic input quantizer and return FP32 outputs. In these separate
-paired runs oneDNN took 32.50~ms against 38.04~ms for packed TAESD3
-on a Xeon 8573C and 18.62~ms against 23.03~ms for packed TAEF1 on an
-EPYC 9V45. Its test MSEs were also lower, 52 versus 985 and 234
-versus 2,775 in units of $10^{-6}$. The mixed format instead saves
-storage. Its 449,280 bytes plus the shared table total 464,284 bytes,
-58.3\% below the 1,113,600 bytes for byte weights and scales before
-library packing. These figures concern filter storage, not peak memory.
+\begin{table}[H]
+ \centering
+ \caption{Complete decoders. Both errors are MSE multiplied by $10^6$.
+ Time is the median in milliseconds per image after loading the file.}
+ \label{tab:replay}
+ \begin{tabular}{@{}llrrr@{}}
+ \toprule
+ Model & Weights & Source error & FP32 error & Time\\
+ \midrule
+ TAESD3 & Original & 2877 & 0 & 36.51\\
+ & Dense 3-bit & 3627 & 2487 & 18.32\\
+ & Sparse 4-bit & 2844 & 2053 & 18.34\\
+ & Mixed before fitting & 5545 & 4599 & ---\\
+ & Mixed fitted & \textbf{2728} & \textbf{1327} & 18.35\\
+ \midrule
+ TAEF1 & Original & 2768 & 0 & 46.73\\
+ & Dense 3-bit & 4851 & 4226 & 26.90\\
+ & Sparse 4-bit & 4403 & 3800 & 26.92\\
+ & Mixed before fitting & 8167 & 7439 & ---\\
+ & Mixed fitted & \textbf{3728} & \textbf{3076} & 26.86\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+At equal file length the fitted mixed format gave the lowest
+errors (bold). Relative to dense three-bit weights, source MSE
+decreased by 24.8\% (95\% interval 22.3--27.6) on TAESD3 and
+23.2\% (22.0--24.4) on TAEF1. Against the two-slot control the
+reductions were 4.1\% (3.2--5.1) and 15.3\% (14.7--16.0).
+Fitting was important even within the mixed format. It reduced
+source MSE by 50.8\% and 54.4\% relative to weight-only initialization.
+Compared with the original FP32 network the source MSE decreased
+by 5.2\% for TAESD3 but increased by 34.7\% for TAEF1.
+
+On one CPU thread we timed the complete decoder at batch size one,
+including unpacking and activation rounding. After three warm-ups,
+24 rounds cycled through the eight calibration inputs with shuffled
+execution order. TAESD3 ran on an EPYC 9V45 and TAEF1 on a Xeon
+6975P-C. All three fitted formats used the same AVX-512 byte dot
+products. Paired time ratios between uniform and mixed formats
+were within 0.4\% of one. The reduction relative to FP32 reflects
+the integer implementation, while the improvement at equal bytes
+comes from the code choices. On the earlier 30-layer problem
+oneDNN with larger eight-bit weights was faster and more faithful
+than our packed path~\cite{packet}. The companion gives that comparison.

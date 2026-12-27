@@ -78,7 +78,7 @@ integer tables and remaining-volume search. The baseline applies
 that search directly to individual assignments. Both methods use
 one worker per active budget, with workers reused across budgets.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
  \centering
  \caption{Median planning time on AMD EPYC 9V45 in milliseconds.
  The last column compares the two algorithms at four threads using
@@ -124,6 +124,24 @@ costs. Raising the middle cost by one integer unit on each graph
 produced eight detectable counterexamples. These checks cover
 the integer objective, including nine control points at which a
 separate CP-SAT decision test timed out after eight seconds.
+
+\paragraph{When only one budget is required.}
+A device with a fixed storage limit needs one plan. We rebuilt
+each index for a single query at a quarter, half and three quarters
+of the maximum saving on each of the eight graphs~\cite{single}.
+For ternary TAESANA at the middle budget the median fell from
+12.51 to 8.52~ms on one EPYC 7763 thread over 21 paired rounds.
+The ratio was 1.46 (95\% interval 1.46--1.47). Index construction
+now dominates. The full-curve gain in Table~\ref{tab:profiles}
+cannot be assumed for this use case.
+
+As a separate optimization control, OR-Tools CP-SAT received
+the same surviving group assignments, with no supplied solution.
+Using one worker and four seconds per query, it certified 20
+of the 24 minima. Three runs returned feasible solutions without
+proof and one returned no solution within the limit. These runs
+differ from the preceding decision tests in both the question
+and the preprocessing. We infer no time ratio from a timeout.
 
 \paragraph{What does the fitted objective predict?}
 At six bits per element on average, we evaluated the ternary plans

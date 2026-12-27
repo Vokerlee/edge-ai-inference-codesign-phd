@@ -6,9 +6,11 @@ order in the conference form, title page, running head and metadata.
 ## Start here
 
 The [English submission abstract](submission-en.txt) and [manuscript](article.tex) lead with
-the fixed-size filter comparison. The [companion](evidence.tex) preserves
+the complete 524,108-byte decoder files. The [companion](evidence.tex) preserves
 the earlier controls and device analysis separately.
 
+- [Complete files](https://github.com/Vokerlee/tensor-inference-experiments/tree/b39869ea84a73db225c54a1e506856217b4fb94b/reports/statistics/2026-12-27-pbqp-packet) compare the same 35 convolutions and the same reader at identical bytes. The [runtime section](parts/runtime.tex) explains the storage decision.
+- [Single budget](https://github.com/Vokerlee/tensor-inference-experiments/tree/b39869ea84a73db225c54a1e506856217b4fb94b/reports/statistics/2026-12-27-pbqp-single) and [full curves](parts/profiles.tex) distinguish the cost of one request from a complete sweep.
 - [Four-weight representation and search](parts/quartet.tex) · [matched test](parts/weight-results.tex) · [per-image results](https://github.com/Vokerlee/tensor-inference-experiments/tree/fa7ec477a43aa1c04f843a15774b0867518ffb93/reports/statistics/2026-12-27-pbqp-quartet).
 - [Matched timing and arithmetic controls](https://github.com/Vokerlee/tensor-inference-experiments/tree/9a9a820ba3d8fe9c53acc65a21d899d226ea9ac5/reports/statistics/2026-12-27-pbqp-prefix) verify identical work separately from numerical drift under a changed calibration environment.
 - [What needs to be optimized jointly?](https://github.com/Vokerlee/tensor-inference-experiments/tree/4e0330d44c76a50c6866e7cb092f3819260a1afc/reports/statistics/2026-12-27-pbqp-coupling) contrasts the full update with a fixed family for each group and with simultaneous independent proposals.
