@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Does the exact one-message code preserve the useful output at realistic score concentrations?
-- **Known.** [Packet capacity](../results.md#when-one-possible-maximum-step-changes-a-packet) is tight at the integer target. [Fusion](../results.md#when-rounded-attention-must-keep-the-entire-value-prefix) changes the live state. Neither establishes approximation quality.
-- **Next.** Verify packing and the distinguishing suffixes independently. Use the existing archived probability and value pairs once. Compare to the unrounded receiver, separate error sources and include the strongest equal-format control.
-- **Stop.** A passing round trip alone does not justify the target. Reconsider the numerical rule on failure without searching other inputs.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). When do locally rounded matrix blocks preserve a normalized result for an unknown mixture?
+- **Known.** [Receiver replay](../applications.md#choosing-the-normalization-target) favors local scales with exact alignment. The [exact global rule](../results.md#when-one-possible-maximum-step-changes-a-packet) pays for distinguishable responses even when the application can tolerate errors.
+- **Next.** Separate within-block distortion and the cost of representing relative masses. Derive a sharp composition test and a hardware choice from the same graph.
+- **Stop.** A generic triangle bound alone cannot select a format. Require matching witnesses or a separating decision under a finite budget.
 
 ## Questions for the defense
 
@@ -17,7 +17,7 @@
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | The future maximum prices a packet. | Check useful precision. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Rounding can retain all values. | Compare other placements. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Paired programs pass, Wan excluded. | Test service independently. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Exact packets lose numerically. | Predict an alternative. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Padding changes the optimal filter. | Determine the cost in bits. |
 | [V5 · Application](ASSESSMENT.md#v5) | Denoiser limits grouped issue gains. | Test a fused receiver. |
 
