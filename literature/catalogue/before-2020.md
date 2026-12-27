@@ -279,6 +279,7 @@
 | 2016 | [A Tutorial on the Operational Validation of Simulation Models](../papers/2016-sargent-operational-validation.md) | [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2016 | [Unified LMI-based design of Delta-Sigma modulators](../papers/2016-tariq-weighted-noise-shaping.md) | [04](../topics/04-dynamic-activation-quantization.md) · [08](../topics/08-accumulation-and-block-scaling.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2016 | [The Complexity of Finite-Valued CSPs](../papers/2016-thapper-finite-valued-csp.md) | [12](../topics/12-adaptive-execution-control.md) |
+| 2016 | [Optimal Scalar Linear Index Codes for One-Sided Neighboring Side-Information Problems](../papers/2016-vaddi-adjacent-rows.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2016 | [Information-Theoretic Caching: Sequential Coding for Computing](../papers/2016-wang-sequential-coding.md) | [12](../topics/12-adaptive-execution-control.md) · [Related](../related.md) |
 | 2016 | [Nonnegative Rank vs. Binary Rank](../papers/2016-watson-nonnegative-binary-rank.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2016 | [The Exact Rate-Memory Tradeoff for Caching with Uncoded Prefetching](../papers/2016-yu-uncoded-prefetching.md) | [15](../topics/15-accelerator-memory-and-execution.md) · [Related](../related.md) |
@@ -307,6 +308,7 @@
 | 2017 | [Analytical Guarantees on Numerical Precision of Deep Neural Networks](../papers/2017-sakr-analytical-precision.md) | [13](../topics/13-end-to-end-quality.md) |
 | 2017 | [Closed Problems in Approximate Computing](../papers/2017-sampson-approximate-research.md) | [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2017 | [Why Pay More When You Can Pay Less: A Joint Learning Framework for Active Feature Acquisition and Classification](../papers/2017-shim-active-feature-acquisition.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
+| 2017 | [Low-Complexity Decoding for Symmetric, Neighboring and Consecutive Side-information Index Coding Problems](../papers/2017-vaddi-decoding.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2017 | [ApproxQA: A Unified Quality Assurance Framework for Approximate Computing](../papers/2017-wang-approxqa.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2017 | [Instruction Driven Cross-Layer CNN Accelerator with Winograd Transformation on FPGA](../papers/2017-yu-instruction-winograd.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2018 | [SnaPEA: Predictive Early Activation for Reducing Computation in Deep Convolutional Neural Networks](../papers/2018-akhlaghi-snapea.md) | [02](../topics/02-matrix-multiplier-architectures.md) · [04](../topics/04-dynamic-activation-quantization.md) · [12](../topics/12-adaptive-execution-control.md) |
@@ -376,6 +378,7 @@
 | 2019 | [Invariant and Equivariant Graph Networks](../papers/2019-maron-invariant-equivariant-networks.md) | [13](../topics/13-end-to-end-quality.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2019 | [Efficient Winograd Convolution via Integer Arithmetic](../papers/2019-meng-integer-winograd.md) | [10](../topics/10-fast-matrix-multiplication.md) |
 | 2019 | [Data-Free Quantization Through Weight Equalization and Bias Correction](../papers/2019-nagel-data-free-quantization.md) | [04](../topics/04-dynamic-activation-quantization.md) · [12](../topics/12-adaptive-execution-control.md) · [13](../topics/13-end-to-end-quality.md) |
+| 2019 | [Locally Decodable Index Codes](../papers/2019-natarajan-locally-decodable.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2019 | [Deep Reuse: Streamline CNN Inference On the Fly via Coarse-Grained Computation Reuse](../papers/2019-ning-deep-reuse.md) | [03](../topics/03-im2col-and-convolution-mapping.md) · [09](../topics/09-adaptive-low-rank-computation.md) · [12](../topics/12-adaptive-execution-control.md) |
 | 2019 | [Timeloop: A Systematic Approach to DNN Accelerator Evaluation](../papers/2019-parashar-timeloop.md) | [01](../topics/01-inference-energy.md) · [02](../topics/02-matrix-multiplier-architectures.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2019 | [Accumulation Bit-Width Scaling for Ultra-Low Precision Training of Deep Networks](../papers/2019-sakr-accumulation-width.md) | [08](../topics/08-accumulation-and-block-scaling.md) |
