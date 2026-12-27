@@ -7,6 +7,7 @@
 [A sharp memory step](results.md#when-four-bits-cannot-meet-the-lane-budget)
 links remaining information to correction lanes. The minimum
 alphabet for one budget can be impossible at the other.
+[The finite program](applications.md#bf16-memory-step) checks both directions.
 
 [A repeated deadline](results.md#period-and-deadline-at-a-join)
 can justify early work even when it cannot increase throughput.

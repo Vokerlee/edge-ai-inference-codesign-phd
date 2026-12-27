@@ -32,7 +32,8 @@ product cannot reduce the price for 112 distinct Walsh
 columns at 128 outputs. Disjoint coordinate columns admit
 15 states with that same freedom. A dense change of basis
 can also bypass the restriction at extra matrix cost.
-The five-bit implementation is a logical side record.
+[Independent checks](applications.md#bf16-memory-step) include the
+separated control. The five-bit implementation is a logical side record.
 Physical storage, access and accuracy relative to floating
 point are separate questions.
 

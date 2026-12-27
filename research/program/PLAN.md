@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can the 15-to-21 step be reproduced independently on the BF16 grid with legal integer operands and output maps?
-- **Known.** [The joint optimum](../results.md#when-four-bits-cannot-meet-the-lane-budget) changes at fixed work. [The memory law](../results.md#memory-after-early-products) allows all late channels.
-- **Next.** Check the converse obstruction, both code paths and the separated-weight escape. Price the record together with the live partial products before recommending a physical change.
-- **Stop.** One wrong output or cheaper legal program requires revisiting the proof. A successful arithmetic test cannot alone justify hardware.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Does the side-record requirement force a physical change when product words and argument traffic can be repacked?
+- **Known.** [The memory step](../results.md#when-four-bits-cannot-meet-the-lane-budget) and [independent program](../applications.md#bf16-memory-step) separate 15 and 21 states. The latter saves a late issue in one deployment.
+- **Next.** Compare complete live storage and simultaneous accesses. Let software use spare result bits and native layouts. Seek a real reason to change a chip or retain a compiler-only result.
+- **Stop.** A logical field width or an isolated issue count cannot justify a physical extension.
 
 ## Questions for the defense
 
@@ -17,7 +17,7 @@
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Late work forces a memory step. | Check physical storage. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Separate optima can conflict. | Test mixed outputs. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Projection and join match direct arithmetic. | Test service independently. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | BF16 step survived a converse audit. | Test service independently. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Locality and native range hold together. | Check register assumptions. |
 | [V5 · Application](ASSESSMENT.md#v5) | Period and latency differ. | Validate the bottleneck. |
 
