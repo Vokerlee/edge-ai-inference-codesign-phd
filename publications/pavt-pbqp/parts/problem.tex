@@ -28,9 +28,11 @@ second search using residuals that no later weight can change.
 Independent output channels give parallel work. To reduce the cost
 of constructing the graph, we reuse products shared by overlapping
 windows and correct for missing pixels along image boundaries.
-For nine spatial positions in a filter we also solve a smaller
-pairwise problem. It decides which codes to allow at each position
-without adding bytes to the file.
+We then reconsider nine spatial positions together. A position
+can change its codebook or use weights obtained in a different
+rounding order. For this second problem we show how to use
+an approximate factorization to solve the integer cost tables
+exactly. All choices preserve the decoder file length.
 
 In a separate experiment on activations, we assign a precision to
 every selected convolution.
@@ -68,7 +70,10 @@ four-coordinate update can switch between dense and two-position codes
 in the original channel order at a fixed index size. The quadratic within each group uses
 the four-coordinate metric induced by the remaining patches.
 We isolate the choice of alphabet, feedback and search in the same
-two pretrained decoders.
+two pretrained decoders. Chen et al.~\cite{mpq} retain alternatives
+through message passing in language model quantization. We obtain
+alternative vectors by rotating spatial positions and search
+their combinations under a fixed scale grid.
 
 There are several ways to expose parallelism in discrete search.
 ParLS-PBO~\cite{parls} shares feasible solutions among search threads.

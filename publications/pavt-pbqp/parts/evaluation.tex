@@ -11,6 +11,9 @@ The triangular bound preserves each four-weight decision and
 reduces the cost of finding it. Forming the quadratic still takes
 enough time to limit the benefit to the exporter. Reusing the
 products of overlapping windows reduced this cost without changing
-the files on the two tested hosts. All timings measure CPU work.
+the files on the two tested hosts. A second bound uses the geometry of the proposed weights
+to accelerate exact search over their combinations. The integer
+correction separates the numerical quality of the factorization
+from the correctness of the result. All timings measure CPU work.
 The companion covers the CUDA prototype and the cost of preparing
 its inputs.
