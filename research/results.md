@@ -7,6 +7,28 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When rounded attention must keep the entire value prefix
+
+[Proof](../notes/core/what-rounding-before-normalization-keeps-alive.pdf) · [TeX](../notes/core/what-rounding-before-normalization-keeps-alive.tex) ·
+[Graph dimensions](applications.md#grouped-rows-in-a-latent-denoiser)
+
+Compute rounded weights relative to the final score maximum.
+Use the same integer weights in the numerator and denominator.
+A count and value sum for each live score gap suffice. Future
+maxima recover a triangular system of responses. Each such
+table is a distinct state when the suffix can supply the
+separating probes. Two thresholds still suffice under the
+proved range and suffix-length conditions.
+
+With fixed public scores, stack the query-gap membership maps
+before counting images of the shared value matrix. A seven-axis
+dot product can give each of 63 queries its own 64 live tokens.
+The last 64 keys and values then distinguish every one of
+the 255^(4032 × 40) prefixes even at three receiver levels.
+Keeping a resident value copy meets this storage obligation.
+The witness models a head dimension, not trained activations.
+A separate margin bound applies away from exact decisions.
+
 ## Matrix returns under row releases
 
 [Proof and construction](../notes/core/when-one-result-per-issue-delays-a-matrix-product.pdf) · [TeX](../notes/core/when-one-result-per-issue-delays-a-matrix-product.tex) ·

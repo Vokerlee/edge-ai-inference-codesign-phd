@@ -45,10 +45,10 @@ and [grouped findings](SERIES.md#information).
 
 ## V2
 
-**Answer.** The receiver and the legal continuations determine
-which inputs must remain distinct. The schedule determines which
-answers must coexist, which can be recovered and when. [One program](../results.md#storage-and-traffic-in-one-program)
-attains the bound for a live source under its stated conditions.
+**Answer.** The consumer and legal continuations fix which
+responses must coexist. [One program](../results.md#storage-and-traffic-in-one-program)
+attains the bound for a live source.
+
 [Final interactions](history/V2.md#v2-193) price the output.
 [After fusion](history/V2.md#v2-194), direct and hidden directions
 price normalization and pooling even when only sums survive.
@@ -59,6 +59,7 @@ when packets are required.
 [Repair](history/V2.md#v2-195) and [issues](history/V2.md#v2-196)
 constrain [memory](history/V2.md#v2-197).
 [Overlap](history/V2.md#v2-198) can forbid early work.
+[Fused rounding](history/V2.md#v2-199) can retain all values.
 
 **Basis.** [Approximation](../results.md#distortion-under-limited-early-memory),
 [scale choice](../results.md#scale-choice-across-a-stream-boundary),
@@ -73,9 +74,9 @@ constrain [memory](history/V2.md#v2-197).
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Price padded issues.
+**Missing.** Price the opposite cut.
 
-**Reviewed through.** [V2-198](history/V2.md#v2-198).
+**Reviewed through.** [V2-199](history/V2.md#v2-199).
 
 ## V3
 
