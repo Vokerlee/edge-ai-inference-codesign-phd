@@ -85,6 +85,7 @@ tests whether the weights can be supplied within that budget.
 Step 108 prices every output panel together and determines
 when a local saving should be rejected as a design rationale.
 Steps 109–110 extend the control to two banks and both neighboring layers.
+Step 111 counts late channels separately from the reply they reveal.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -283,6 +284,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 108. [What remains after all output panels?](core/what-remains-after-all-output-panels.pdf) · [TeX](core/what-remains-after-all-output-panels.tex) | Derive the cold projection optimum with ordinary preload, arbitrary panel order and repeated weight loads. A one-panel advantage can vanish or dilute as the output grows. |
 | 109. [When double buffering eliminates the value of scale speculation](core/when-double-buffering-eliminates-scale-speculation.pdf) · [TeX](core/when-double-buffering-eliminates-scale-speculation.tex) | A continuous two-bank schedule with no early products reaches the last required slab bound. Use it to reject extra addressing under overlap. |
 | 110. [A cold path from producer to classifier](core/a-cold-path-from-producer-to-classifier.pdf) · [TeX](core/a-cold-path-from-producer-to-classifier.tex) | A two-bank schedule prices the two reductions and row conversion. It gives a bound for rejecting a dedicated early path. |
+| 111. [What does a late branch cost in a quantized projection?](core/the-cost-of-a-late-branch-in-a-quantized-projection.pdf) · [TeX](core/the-cost-of-a-late-branch-in-a-quantized-projection.tex) | A bounded interpolation code attains the native-weight issue bound for arbitrary signed bit widths. Decide when learning the scale early changes the optimum. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

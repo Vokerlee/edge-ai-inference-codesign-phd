@@ -32,6 +32,24 @@ readers and the next matrix operation determine which resources
 are actually free. An identical projection can justify opposite
 choices when these neighbors change.
 
+## If the decision also brings new operands
+
+Use the [join theorem](../../results.md#the-price-of-a-late-branch).
+Test what the compiler already knows first. For example, the
+tensor-wide maximum absolute value of a tensor concatenated
+with maxima of its own subsets is known from that tensor if
+padding cannot increase it. There is no information problem
+to solve on that branch. A separate branch with a free maximum
+can give the opposite answer at the same projection width.
+
+Count distinct ready coordinates, then the channels still
+needed in every late program. The proof gives the minimum
+number of early issues and a compiler construction across
+signed bit widths. It separates the price of scale uncertainty
+from the wait for the late operand. When a scale is predictable
+from the input or the late work is fully hidden, do not infer
+a hardware opportunity from the count.
+
 ## How to apply the method
 
 1. **Fix the observation.** Specify the conversion including ties,

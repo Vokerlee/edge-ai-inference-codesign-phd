@@ -147,7 +147,8 @@ and [timing](history/V1.md#v1-047).
 repairs have [service](history/V5.md#v5-029) and [coverage](history/V4.md#v4-030)
 limits. [Scale](history/V3.md#v3-023),
 [refill](history/V5.md#v5-030) and [full cost](history/V1.md#v1-048)
-separate accuracy from benefit.
+separate accuracy from benefit. [Joins](history/V2.md#v2-196)
+separate information from input readiness.
 
 [Orders](history/V1.md#v1-045) constrain [replay](history/V2.md#v2-192).
 [Retiming](history/V4.md#v4-027) needs
