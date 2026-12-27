@@ -1,0 +1,183 @@
+\section{Application measurements}
+
+We use three different sources of pairwise costs. A compiler can forbid
+overlapping allocations. A runtime can measure the cost of changing
+tensor layout. A calibration procedure can estimate interactions from
+output errors. The last two cases expose different risks in translating a
+smaller objective into an application benefit. Inputs, programs and
+per-case results are linked in the experiment archive~\cite{data}.
+
+\subsection{Register allocation in matrix multiplication kernels}
+
+A virtual register denotes a value that the compiler must place in a
+physical register or spill. Two simultaneously live values may be
+forbidden from using overlapping physical registers. LLVM represents
+these restrictions by infinite pairwise costs. Option zero denotes
+spilling. Spilling may create new live ranges, so solving one graph
+can initiate another allocation round~\cite{llvm}.
+
+We selected all 13 FP32 minimum--maximum FMA3 broadcast C kernels in
+the pinned XNNPACK matrix multiplication directory~\cite{xnn}. Handwritten
+assembly bypasses compiler allocation and is excluded. Clang 18.1.3
+produced one optimized intermediate representation per kernel. From
+the same input, LLVM 18.1.3 generated Haswell code with its built-in
+Greedy and PBQP allocators. Both versions passed the machine verifier.
+We checked one complete $M\times N$ output tile with inner dimension
+$K=128$ for each kernel. Small integer-valued FP32 inputs, packed
+weights and biases made the arithmetic exactly representable. Both
+allocators matched the reference on all 13 checks.
+
+On an AMD EPYC 9V74, each round timed a compiled loop of 1,000 calls
+per allocator in randomized order. We discarded three warmup rounds
+and recorded 21 paired rounds. Table~\ref{tab:tiles} reports the entire
+family. The counts are static spill and reload annotations throughout
+the assembly, including paths not taken by the full tile. A lower
+count does not imply less traffic on the executed path.
+
+\begin{table}[htbp]
+ \centering
+ \caption{XNNPACK full tiles. Times are median microseconds per
+ 1,000 calls. Each count pair gives spill sites followed by reload sites.}
+ \label{tab:tiles}
+ \begin{tabular}{@{}crrrr@{}}
+ \toprule
+ $M\times N$ & Greedy sites & PBQP sites & Greedy time & PBQP time\\
+ \midrule
+ $1\times8$   & 0/0 & 0/0 & 98.55 & 98.23\\
+ $4\times8$   & 0/0 & 0/0 & 147.50 & 147.00\\
+ $5\times8$   & 10/12 & 4/11 & 154.80 & 154.72\\
+ $6\times8$   & 12/16 & 13/23 & 155.80 & 156.79\\
+ $7\times8$   & 22/29 & 26/38 & 166.85 & 169.78\\
+ $8\times8$   & 32/33 & 42/59 & 188.59 & 196.93\\
+ $10\times8$  & 42/45 & 53/74 & 225.16 & 250.34\\
+ \midrule
+ $1\times16$  & 0/0 & 0/0 & 120.23 & 120.21\\
+ $2\times16$  & 0/0 & 0/0 & 138.25 & 138.54\\
+ $3\times16$  & 0/0 & 0/0 & 145.74 & 145.57\\
+ $4\times16$  & 0/0 & 0/0 & 161.09 & 161.15\\
+ $5\times16$  & 5/9 & 2/7 & 209.36 & 209.09\\
+ $6\times16$  & 19/23 & 18/35 & 524.55 & 389.89\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The median decreases by about 135 microseconds at $6\times16$ and
+increases by about 25 microseconds at $10\times8$ when moving from
+Greedy to PBQP. The former kernel has more static reload sites under
+PBQP. A causal explanation requires a trace of its hot path. These
+measurements concern execution of the compiled kernels. The CUDA solver
+was not involved in code generation.
+
+\subsection{Format changes in an image decoder}
+
+TAESD and TAESDXL reconstruct RGB images from latent tensors~\cite{taesd}.
+For each decoder we treat its twenty top-level stages as a chain.
+A residual block keeps its internal branches. A stage can use contiguous
+batch--channel--height--width (NCHW) storage or place channels last.
+Weights are prepared in advance. The input and final output are NCHW.
+For each stage, we measure computation including materialization of its
+output in the selected format. Separate edge terms price changes between
+formats. On this chain a forward dynamic program retains the least prefix
+cost for each final format. A backward pass retrieves an optimal plan for
+the measured tables. This is the exact control for local search.
+
+We use FP32, batch size one and one PyTorch 2.11 CPU thread on an Intel
+Xeon Platinum 8573C. One image supplies the profiles, with three warmups
+and 21 timed samples per cost. On nine other images, we time distinct
+plans in shuffled order for 63 rounds following six warmups. We reject
+a plan if its maximum absolute deviation from the original output exceeds
+$10^{-4}$ in this pilot. All deviations were below $1.3\times10^{-5}$.
+This numerical check does not measure perceptual quality.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Median decoder latency in milliseconds. Independent selection
+ minimizes stage times. Local descent and the exact chain algorithm chose
+ the same plan in both cases.}
+ \label{tab:layout}
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ Decoder & NCHW & Channels last & Independent & Local and exact\\
+ \midrule
+ TAESD & 69.959 & 59.909 & 59.968 & 59.611\\
+ TAESDXL & 70.902 & 58.722 & 58.597 & 58.772\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Table~\ref{tab:layout} shows why comparison with NCHW alone would
+overstate the benefit of search. The optimized plan keeps only the
+first stage in NCHW. Relative to channels last throughout, the sign
+of the measured difference changes across the two decoders. The model
+predicted savings of only 83 and 98 nanoseconds respectively. These
+margins do not justify a claim of faster inference.
+
+\subsection{Activation precision at a fixed data volume}
+
+In each decoder ten residual blocks contain three convolutions each.
+The three inputs in a block have equal dimensions. Assigning eight
+bits to one input and four to each other input fixes the payload at
+16 bits per triple of corresponding elements. Exchanging the roles
+of four and eight bits gives a second budget of 20 bits. The three
+choices in either case place the exceptional width first, second or
+last. We leave weights and bypass paths in FP32. We simulate activation
+codes with a peak scale per image and convolution input, nearest-even
+rounding, a symmetric range at the first input and unsigned ranges
+after rectification. Payload excludes metadata. No traffic or integer
+execution speed is inferred from this simulation.
+
+The reference is the clipped FP32 decoder output for the same latent
+tensor. The anchor puts the exceptional width first in every block.
+Let $e$ be its signed RGB error and $d_i(a)$ the change from its output
+when only block $i$ switches to placement $a$. The anchor placement
+has zero change. Let $\langle u,v\rangle$ denote the mean elementwise
+product over all calibration pixels, channels and images, and set
+$\|u\|^2=\langle u,u\rangle$. Approximating the complete output change
+by the sum of isolated changes gives the score
+\begin{align}
+ \widehat L(x)&=\Big\|e+\sum_i d_i(x_i)\Big\|^2,\label{eq:rgb}\\
+ c_i(a)&=\|d_i(a)\|^2+2\langle e,d_i(a)\rangle,\qquad
+ C_{ij}(a,b)=2\langle d_i(a),d_j(b)\rangle.\nonumber
+\end{align}
+Expansion gives Eq.~\eqref{eq:cost} plus the constant $\|e\|^2$.
+The expansion is exact for the approximation. A change to an early
+block can alter later rectification and scale selection, so the sum
+of isolated changes can mispredict the measured output.
+
+Eight OpenCV sample images~\cite{opencv} supply calibration inputs.
+Ten others supply held-out errors. We center-fit RGB images to
+$128\times128$ and use the matching pretrained encoder. The same images
+serve both models. Each budget requires the anchor and twenty single
+changes per image in addition to the FP32 reference. Independent selection
+drops the pair terms. Direct search visits blocks once in order and tests
+both alternatives at each block on the actual decoder, using the same
+21 configurations per image. Additional runs to evaluate selected plans
+do not guide selection.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Held-out RGB mean squared error multiplied by $10^6$.
+ Joint denotes the minimum of Eq.~\eqref{eq:rgb}. Last denotes the
+ constant placement of the exceptional width at the third input.}
+ \label{tab:rgb}
+ \begin{tabular}{@{}lrrrrr@{}}
+ \toprule
+ Decoder & Bits & Independent & Joint & Direct & Last\\
+ \midrule
+ TAESD & 16 & 739 & 739 & 739 & 2664\\
+ TAESDXL & 16 & 1221 & 1221 & 1221 & 4196\\
+ TAESD & 20 & 604 & 2336 & 558 & 374\\
+ TAESDXL & 20 & 785 & 3509 & 764 & 728\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+From the independent plan, steepest descent testing changes of one
+or two blocks attained the minimum found by enumerating all $3^{10}$
+assignments in each of the four cases. At 16 bits no edit was needed.
+At 20 bits four successive two-block changes were accepted in each
+decoder. Yet Table~\ref{tab:rgb} shows a loss against direct search
+at that budget. The error appears even on calibration images. For
+TAESD at 20 bits, placing four bits last throughout predicts a mean
+squared error of 0.07312 and gives 0.000614 on execution. More exhaustive
+optimization of this particular score cannot correct that ranking.
