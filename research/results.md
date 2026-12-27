@@ -7,6 +7,30 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Two reads for ordered quantizers
+
+[Proof](../notes/core/two-adjacent-reads-for-a-late-quantizer.pdf) · [TeX](../notes/core/two-adjacent-reads-for-a-late-quantizer.tex) ·
+[Prior codes](../literature/topics/12-adaptive-execution-control.md)
+
+For the [first issue saved](#the-price-of-a-late-branch),
+suppose every possible reply needs c early omissions, and one
+issue has k distinct ready lanes. A connected component of n
+replies sharing register reads needs at least u = ceil(nc/k)
+early products and n + u − 1 reads across the replies. Optimize
+over partitions within the available early budget. The bound
+is exact for independent digit functions, native registers
+and fixed read sets.
+
+Store one product per path vertex. A reply takes one product
+or adds two neighbors. A spanning tree per channel chooses
+which replies match on that channel. Monotonicity of the digits
+makes every issued operand and every remaining difference fit,
+even when the scale steps are nonuniform. With k = 96, c = 64
+and four replies, three products and five total reads suffice.
+A one-read port without an extra cycle needs four products.
+An adder, extra read and operand synthesis have to be priced
+before selecting an implementation.
+
 ## The price of a late branch
 
 [Proof](../notes/core/the-cost-of-a-late-branch-in-a-quantized-projection.pdf) · [TeX](../notes/core/the-cost-of-a-late-branch-in-a-quantized-projection.tex)

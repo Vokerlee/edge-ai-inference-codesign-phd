@@ -17,6 +17,10 @@ the missing information has a price. At 320 input channels,
 moving the split from 256 + 64 to 96 + 224 makes one target
 cost three early issues instead of one. The code keeps both
 predictions and corrections in the original signed digit range.
+[Two adjacent registers](notes/core/two-adjacent-reads-for-a-late-quantizer.pdf)
+suffice for the optimal total reads with ordered digits, including
+nonuniform steps. Their predictions can be wider than one digit.
+Only the issued operands and corrections must fit.
 
 ### What can a compiler remove?
 

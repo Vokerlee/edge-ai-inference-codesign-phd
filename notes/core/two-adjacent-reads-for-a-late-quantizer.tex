@@ -1,0 +1,249 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newtheorem{lemma}{Lemma}
+\newcommand{\cost}{\mathcal L}
+\title{Two adjacent reads suffice for a late quantizer\\
+\large An exact trade between early matrix issues and result reads}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A compiler can prepare several partial products before it knows
+the activation scale. A dense decoder could consume the entire
+result file just to choose one prediction. We derive the optimal
+total number of reads at any issue budget. A program attaining it
+only needs a single register or two adjacent registers added
+together. It also keeps every matrix input and correction within
+the original signed range. This holds for ordered digits even
+when the steps are not powers of two.
+
+\section{Choosing which channels to omit}
+
+Use the \href{the-cost-of-a-late-branch-in-a-quantized-projection.pdf}{native projection model}.
+At one position and output panel, $a$ scalar channels are ready
+before a reply. The rest arrive with the reply. Each matrix issue
+has $K$ lanes. Each lane applies a function of one channel and
+multiplies by that channel's fixed nonzero weight vector.
+Let $k=\min(a,K)$. Consider saving the first late issue for
+each of $r$ possible replies. With $d$ total channels and
+$m=\lceil d/K\rceil$, there are $(m-1)K$ late lanes, so at
+least $c=d-(m-1)K$ ready channels must be omitted for each
+reply. Assume $1\le c\le k$.
+
+For an early scalar $x$, the required integer digits
+$f_1(x),\ldots,f_r(x)$ have a common sign (zeros allowed)
+and nonincreasing absolute values, bounded by $M$. A common
+reply order works for every channel. For example, take nearest
+rounding at increasing positive steps with symmetric saturation.
+Only the lower bounds need linear independence modulo constants
+of these functions on independent early inputs for every reply,
+and independent dependence on each late input. Distinct shifts
+of the signed power-of-two quantizer satisfy the scalar test.
+
+Store the vector returned by each early issue in its own
+register. A reply reads a fixed subset of those registers and
+may combine them and the late issues linearly. No free new
+registers or mixing across stored results before the reads.
+Charge one read per selected vector. The total $\cost$ sums
+the read counts over the $r$ possible replies. A uniform
+reply gives mean $\cost/r$. Only one reply executes. The
+budget $E$ caps the number of early issues.
+
+\section{Optimal locality at any budget}
+
+Write $u(n)=\lceil nc/k\rceil$ for $n\ge1$.
+\begin{theorem}\label{reads}
+Feasibility requires and suffices that $E\ge u(r)$.
+For feasible $E$ the minimum total is
+\[
+  \cost_*(E)=r+\min_{\substack{n_1+\cdots+n_h=r,\ n_i\ge1\\
+                             \sum_i u(n_i)\le E}}
+                    \ \sum_{i=1}^{h}\bigl(u(n_i)-1\bigr).
+\]
+There is an optimum using at most two adjacent reads per
+reply. The minimum worst count is one precisely when
+\[
+                  E\ \ge\ \left\lceil
+                   \frac{r}{\lfloor k/c\rfloor}\right\rceil ,
+\]
+and two otherwise. All constructions use signed matrix operands
+in $[-M,M]$ in both phases.
+\end{theorem}
+
+\paragraph{Lower bound.}
+Make a bipartite graph on replies and used early registers,
+with an edge for each read. A component containing $n$ replies
+must contain at least $u(n)$ registers. Indeed each omitted
+channel needs an independent scalar function for each reply
+omitting it. Repetitions within an issue still multiply by the
+same vector and give only one such function. Each register
+therefore accounts for at most $k$ of the $nc$ omissions.
+The component needs at least $n+u(n)-1$ edges by connectivity.
+Summing gives the displayed minimization and the issue bound.
+A single register can serve at most $\lfloor k/c\rfloor$
+one-read replies. This count is attainable by assigning each
+of them a disjoint set of $c$ channels in that register.
+The other digits are corrected by differences of same-sign
+digits. It remains to attain the component bound.
+
+\section{A graph for one component}
+
+Take $n$ replies and $u=u(n)$ early issues. Use a central
+vertex 0, path vertices $1,\ldots,u$, a link between every
+consecutive pair and spokes from 0 to selected vertices.
+Parallel spokes are allowed. There are $n$ edges. In order
+of increasing $i$, first list all spokes at $i$, then the
+link to $i+1$ if present. Assign the $n$ replies in this order.
+
+\begin{lemma}\label{trees}
+Such a connected graph and $k$ spanning trees with repetitions
+can be constructed so that each edge belongs to at least $c$
+trees. More generally this is possible for $n\ge u\ge1$ and
+$nc\le uk$. With $nc\ge uk$ one can instead require at most
+$c$ occurrences per edge, where $0\le c\le k$.
+\end{lemma}
+\begin{proof}
+For $n=u$ take the path with one spoke at its start and repeat
+the tree $k$ times. For $n\ge2u$, solve the same inequality
+at $(n-u,u,k-c,c)$. Add one spoke at every vertex other than
+0 and use exactly those new spokes as a tree $c$ times. Keep
+the previous trees. The recursion permits zero repetitions.
+
+If $u<n<2u$, set $s=n-u$. Solve $(n,s,k,k-c)$ with the
+inequality reversed. This call has $n>2s$, so its graph has
+a spoke at every path vertex. List its $u+1$ spokes by their
+endpoints $i_0\le\cdots\le i_u$. Build a graph on path
+vertices $1,\ldots,u$ by the following edge correspondence.
+\begin{itemize}
+\item The first and last spokes become spokes at 1 and $u$.
+The interior spoke with index $j$ becomes the link $j$ to $j+1$.
+\item An old link $l$ to $l+1$ becomes a spoke at the unique
+$j$ with $i_{j-1}\le l<i_j$.
+\end{itemize}
+Take the complementary edge sets of the previous trees.
+
+To check the last step, associate to a vertex potential its
+oriented edge differences, with potential zero at the center.
+These edge vectors form a space of dimension equal to the
+number of path vertices. A set of that many edges determines
+the potentials precisely when it is a spanning tree.
+The two spaces in the correspondence are orthogonal with
+suitable edge signs. Indeed for old potentials $x_i$ and new
+potentials $v_j$, put $v_0=v_{u+1}=0$. Their inner product is
+\[
+  \sum_{j=0}^{u}x_{i_j}(v_{j+1}-v_j)
+  +\sum_{j=1}^u v_j
+      \sum_{l=i_{j-1}}^{i_j-1}(x_{l+1}-x_l)=0.
+\]
+Their dimensions add to $n$. Bases are complementary since
+the complement of a space written as $(x,Ax)$ in basis order
+is $(-A^\top y,y)$. Thus the new trees have the required
+coverage. Recursion terminates because the call with $s$
+next reduces the edge count.
+\end{proof}
+
+\section{From trees to signed matrix inputs}
+
+Assign one tree to each of $k$ ready channels. For that scalar,
+choose $u$ integer values $p_i$ by matching the desired digits
+on its tree edges. The predicted digit on any edge is
+\[
+   \widehat f_{\rm spoke(i)}=p_i,\qquad
+   \widehat f_{\rm link(i)}=p_i+p_{i+1}.
+\]
+Each connected interval of tree links has one tree spoke.
+Set its value directly and propagate in both directions
+by $p_{i+1}=f_{\rm link(i)}-p_i$ or its reverse.
+
+\begin{lemma}
+Every $p_i$ and every residual $f_t-\widehat f_t$ lies in
+$[-M,M]$. The predicted link digit itself need not lie there.
+\end{lemma}
+\begin{proof}
+Each $p_i$ is an alternating sum along a spoke followed by
+a path of links in increasing or decreasing label order.
+The residual on a missing spoke is the alternating sum from
+one spoke to the other, including the intervening links.
+For a missing link, the two endpoints lie in different tree
+intervals. Its residual joins the two paths back to their
+respective spokes with that link in the middle. It again
+alternates in label order. Two parallel spokes give just a
+difference. Any alternating sum of a monotone sequence of
+one sign lies between minus and plus the largest magnitude,
+as follows by pairing adjacent terms.
+\end{proof}
+
+\begin{proof}[Attainment in Theorem~\ref{reads}]
+Issue the $u$ sums $\sum_j w_j p_i(x_j)$ over the chosen
+channels and store them in path order. A spoke reads one sum,
+a link adds two adjacent sums. Across all $n$ replies this
+costs $n+u-1$ reads. Every reply matches at least $c$ channels
+by tree coverage. Omit $c$ of them. Use late lanes for the
+remaining signed residuals, untouched ready channels and new
+operands. Concatenate the register blocks for an optimal
+partition. In particular a single block attains the minimum
+issue count. When single reads suffice the lower total $r$
+is attainable by the disjoint grouping above.
+\end{proof}
+
+\section{What the device would have to provide}
+
+For $K=256$, $a=96$, $d=320$ and four replies we have
+$k=96$, $c=64$. Three issues suffice and two cannot.
+Partition the four replies into a singleton and a triple.
+In the triple use a spoke, a link and a spoke. Match two
+edges per channel by omitting each edge on a different group
+of 32 channels. The singleton has its own register. Five
+reads in total are optimal since four would force a fourth
+issue. A single block on four replies would use six.
+Alternating register banks by parity suffices for simultaneous
+reads of the adjacent pair. The returned sums can need wider
+accumulators. No claim about adder latency, switching, energy,
+or the cost of constructing the local digits is implied.
+
+\paragraph{What ordinary linear coding gives.}
+The adjacent independent rows construction \cite{air} already
+gives balanced coverage over a field. Give successive channels
+successive runs of $u$ cyclic labels among $n$. Each label
+appears at least $\lfloor ku/n\rfloor$ times. Invertibility
+alone does not control signed range. For example, stack the
+row $(1,1,1)$ under the three identity rows. Any three rows
+are a basis over every field. If all four digits equal $M$
+and the first three are matched, the fourth residual is
+$-2M$. Such a scalar is possible under saturation. This is
+a failure of the implication, not of all changes of basis.
+
+Receiver read sets and locality are established concerns
+\cite{decoding,locality}. At $k=r$, $c=r-1$, $r\ge2$,
+$E=r-1$, no proper partition fits and the total is $2(r-1)$,
+also the total of the scalar directed-cycle example in
+\cite{locality}. Here the omitted coordinates are compiler
+choices, side information costs matrix lanes, and the proof
+must control integer operands even when the real-valued
+interpolation would fit. The stated optimum concerns this
+combination of constraints.
+
+\begin{thebibliography}{3}
+\bibitem{air} M. B. Vaddi and B. S. Rajan.
+\href{https://arxiv.org/abs/1605.08998}{One-sided neighboring side information},
+2016, Section II.
+\bibitem{decoding} M. B. Vaddi and B. S. Rajan.
+\href{https://arxiv.org/abs/1705.03192}{Low-complexity decoding},
+2017, decoding cases and examples.
+\bibitem{locality} L. Natarajan et al.
+\href{https://arxiv.org/abs/1910.08745}{Locally decodable index codes},
+2019, Section IV-B.
+\end{thebibliography}
+\end{document}
