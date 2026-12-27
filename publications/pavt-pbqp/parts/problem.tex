@@ -7,10 +7,12 @@ in the computation. A further difficulty arises when the objective
 is estimated. A smaller predicted error in an image decoder need not
 produce a more accurate image.
 
-We study how to improve a feasible assignment while retaining a way
-to reject harmful changes. The first question concerns the optimizer.
-Which changes can be evaluated independently and applied together?
-The second concerns the application. Does the resulting assignment
+We study when several subproblems can share information during
+parallel search. For local register changes the question is whether
+individually feasible edits can be committed together. For activation
+precision the question is which assignments can share a bound despite
+requiring different numbers of low-precision operations.
+Both lead to an application question. Does the resulting assignment
 improve the output or execution time under a fixed resource budget?
 We treat feasibility, objective value, search time and application
 performance as separate measurements.
@@ -62,8 +64,8 @@ and test the resulting approximation against the complete decoder.
 There are several ways to expose parallelism in discrete search.
 ParLS-PBO~\cite{parls} shares feasible solutions among search threads.
 CHILS~\cite{chils} focuses concurrent work on differences between
-solutions to a weighted independent-set problem. Here workers evaluate
-changes to a common assignment. Their gains can interact even if they
+solutions to a weighted independent-set problem. We examine changes to a common assignment
+and a second schedule that partitions the work by resource volume. Their gains can interact even if they
 change disjoint sets of vertices. For register allocation, LLVM's
 learned eviction advisor~\cite{mlgo} operates inside Greedy, while
 VeriLocc~\cite{verilocc} verifies generated register assignments for GPU
