@@ -1,18 +1,11 @@
 \section{Choosing activation widths under a shared budget}
 \label{sec:activation}
 
-\subsection{From individual rounding errors to a decoder objective}
-
-In the weight problem an exact local error is available because the
-inputs to the convolution are fixed. To choose bit widths across
-several convolutions we instead approximate the final error. We
-keep the weights in floating point for this separate experiment.
-Each vertex represents one input in a residual branch. The choices
-are four and eight bits, or four, six and eight bits. A plan must
-save exactly $B$ bits relative to the all-eight-bit plan, in units
-of the smallest attainable nonzero saving on a single input. Each input is counted once. This measures encoded
-volume without scale metadata. It does not specify memory traffic
-or peak storage.
+We kept the weights in floating point and assigned each residual
+branch input a width from $\{4,8\}$ or $\{4,6,8\}$ bits. Relative
+to uniform eight-bit activations, a plan must save exactly $B$
+units of encoded volume. One unit is the smallest positive saving
+on a single input. Count each input once and exclude scale metadata.
 
 Let $e$ be the signed difference between the clipped output of the
 eight-bit plan and the clipped FP32 output. Let $d_i(a)$ be the
@@ -29,12 +22,9 @@ $\|e\|^2$. Nonlinearities and subsequent changes of scale can make
 the sum of isolated changes inaccurate. We round each coefficient
 to a multiple of $10^{-12}$ and solve for signed integer costs.
 
-The companion gives the exact solver. We group inputs by size,
-then collect assignments with the same saving. Replacing each
-cost by its minimum over such a set yields a lower bound, even
-if different terms attain their minima at different assignments.
-A worker can skip all assignments within a set whose bound exceeds
-the cost of a feasible plan at that budget.
+Group equal-sized inputs and collect assignments with the same
+saving. The sum of separate cost minima bounds each set from
+below. Skip sets whose bound exceeds a feasible cost at that budget.
 
 For TAESANA with 48 inputs and three widths, we solved 3,103
 distinct budgets on an EPYC 9V45~\cite{profiles}. Across 15 shuffled
@@ -44,11 +34,9 @@ gave a factor of 1.58 over one for the grouped search. These times
 exclude calibration. A separate enumerator checked all 7,280 plans
 across the eight graphs in the companion.
 
-The exact minimum of Eq.~\eqref{eq:rgb} after rounding the costs
-can be a poor predictor of actual error. At an average of six bits
+At an average of six bits
 per element, all four tested decoders improved on uniform six-bit
 activations on 100 validation images. In every case, however,
 omitting the pair costs gave still lower measured error. The
-pair terms in Eq.~\eqref{eq:rgb} describe sums of isolated output
-changes. In contrast, the interactions in Eq.~\eqref{eq:tap-pbqp}
-describe a linear operation with known inputs.
+pair terms describe sums of isolated output changes. They lack
+the fixed-input guarantee of Eq.~\eqref{eq:tap-pbqp}.

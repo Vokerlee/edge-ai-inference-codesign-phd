@@ -1,21 +1,19 @@
 \section{Conclusion}
 
-Quantization offers several possible weight vectors for the
-same position of a convolution. Keeping their inner products
-alongside the PBQP tables enabled an exact lower bound based
-on a rounded triangular factor. The integer corrections made
-the optimum independent of the quality of that factor. Relative
-to the faster table-only search, the new bound more than halved
-the total time to prepare both decoder files.
+A solver can use information that the PBQP tables omit. Inner
+products between mutually exclusive alternatives yield a triangular
+bound, and integer corrections preserve the objective. Against
+the split-triple search, this bound more than halved total fitting
+time in the two measured decoder runs. Independent traversal
+orders also allow parallel factorization.
 
-The exact choice among nine proposals improved TAEF1 preview
-MSE over nine-start descent on one held-out shard. It also
-cost more to compute. Gains from choosing between two codebooks
-varied with calibration, and the two tested decoders share a
-topology. We claim optimality only for a fixed channel objective.
-Neither the complete network nor the perceptual quality of an
-image is optimized exactly.
+Most sampled channel problems were already solved by local
+changes. A few required changes at up to eight of nine positions
+to improve on the returned solution. Exact search resolves these
+cases. It cannot certify lower image error after subsequent
+nonlinear layers and refitting. Even on the same architecture,
+the ranking changed across tests. The application therefore
+requires a separate output check.
 
 All reported timings measure CPU work. The companion covers
-the CUDA prototype, its input preparation and the limits of
-generalizing the CPU measurements.
+the CUDA prototype and the limits of generalizing these results.

@@ -1,24 +1,28 @@
 \begin{abstract}
 A compact image decoder turns the latent output of a generative model
-into a preview. When convolution weights are quantized, rounding
-errors at different filter positions can reinforce or cancel each
-other. We generate candidate weight vectors by varying the rounding
-order and choose a combination for each output channel by partitioned
-Boolean quadratic programming (PBQP).
+into a preview. Quantizing its convolution weights introduces rounding
+errors that can reinforce or cancel each other. We generate candidate
+weight vectors by varying the rounding order and combine them by
+partitioned Boolean quadratic programming (PBQP).
 
-Our parallel solver uses the geometry of the proposed vectors to bound
-the cost of each partial assignment. Integer corrections preserve the
-original objective even when the underlying factorization is
-approximate. On four CPU threads, this bound reduced median file
+Although the objective contains only individual and pairwise costs,
+improving a solution can require changing more than two decisions.
+Exhaustive enumeration confirmed this in nine of 226 distinct problems
+from two decoders. In one case, every improvement required changing
+eight of nine positions.
+
+Our solver bounds the cost of partial assignments using the geometry
+of the proposed vectors. Integer corrections preserve the original
+objective. On four CPU threads, this approach reduced median file
 preparation time from 76.6 to 34.4 seconds for TAESD3 and from 72.8 to
-33.0 seconds for TAEF1 relative to the faster of two exact table-based
-searches. All three methods produced identical files for each decoder.
+33.0 seconds for TAEF1 compared with an exact search over groups of
+three positions. The files were identical.
 
-On 250 held-out FLUX.1-schnell inputs, a 524,108-byte TAEF1 decoder
-reduced mean squared error against the published images by 6.37\%
-relative to local search from nine starting points at the same file
-size. The exact method improved 215 of the 250 previews. Its
-optimality guarantee applies to each channel at fixed inputs.
+For a 524,108-byte TAEF1 decoder, exact channel selection reduced mean
+squared image error by 6.37\% against single-position descent on 250
+FLUX.1-schnell inputs. On a separate fit and 250 further inputs it
+increased error by 1.00\%. Exact channel optimization therefore needs
+a separate check on the deployed decoder.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Partitioned Boolean quadratic programming, parallel search, weight quantization, structured pruning, mixed precision.

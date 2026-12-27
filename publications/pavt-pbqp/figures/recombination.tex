@@ -1,26 +1,32 @@
 \begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[pbqp]
-        \foreach \x/\i/\costs in {0/1/{1,0},3.8/2/{0,0},7.6/3/{0,0},11.4/4/{0,1}}{
-            \node[vertex,minimum width=18mm] (v\i) at (\x,0) {$x_{\i}$\\$(\costs)$};
+        \node[heading] at (3.15,1.20) {(a) Three changes in TAESD3};
+        \node[vertex] (a) at (0,0) {$A:\ 3\to8$\\$+553.0$};
+        \node[vertex] (b) at (6.3,0) {$B:\ 2\to8$\\$+734.4$};
+        \node[vertex] (c) at (3.15,-2.35) {$C:\ 0\to1$\\$+662.6$};
+        \draw[pb edge] (a) -- node[fill=white] {$-939.5$} (b);
+        \draw[pb edge] (a) -- node[fill=white] {$-228.2$} (c);
+        \draw[pb edge] (b) -- node[fill=white] {$-891.9$} (c);
+        \node[heading] at (10.9,1.20) {(b) Eight changes in TAEF1};
+        \foreach \x/\y/\old/\new in {0/0/4/5,1/0/4/0,2/0/4/6,
+                                    0/1/4/1,1/1/4/0,2/1/5/0,
+                                    1/2/4/0,2/2/4/0}{
+            \node[selected,minimum width=14mm,minimum height=8mm]
+                at ({9.3+1.6*\x},{-1.10*\y}) {$\old\to\new$};
         }
-        \draw[pb edge] (v1) -- node[above] {$4[x_1\ne x_2]$} (v2);
-        \draw[pb edge] (v2) -- node[above] {$[x_2=x_3]$} (v3);
-        \draw[pb edge] (v3) -- node[above] {$4[x_3\ne x_4]$} (v4);
-        \node[pb value,minimum width=30mm] (a) at (1.7,-1.7)
-            {$(0,0,0,0)$\\cost $2$};
-        \node[pb value,minimum width=30mm] (b) at (9.7,-1.7)
-            {$(1,1,1,1)$\\cost $2$};
-        \node[selected,minimum width=30mm] (m) at (5.7,-1.7)
-            {$(1,1,0,0)$\\cost $0$};
-        \draw[pb flow] (a) -- (m);
-        \draw[pb flow] (b) -- (m);
+        \node[vertex,minimum width=14mm,minimum height=8mm]
+            at (9.3,-2.2) {$4$};
+        \node[detail] at (3.15,-3.35)
+            {Total change $-109.5$};
+        \node[detail] at (10.9,-3.35)
+            {Only the lower left label stays fixed};
     \end{tikzpicture}
-    \caption{Why reconsider several positions at once? Each vertex
-    lists the costs for choices 0 and 1. Brackets equal one when
-    the condition holds and zero otherwise. Changing a single bit
-    of either outer plan incurs a penalty of four on an outer edge.
-    Taking the first pair from the right plan and the last pair from
-    the left plan satisfies every term. Costs are illustrative.}
+    \caption{Two measured cases where two-position descent stopped early.
+    Arrows show old and new traversal labels, numbered 0 to 8.
+    (a) Vertex costs are individual changes in loss at positions 2, 5
+    and 7 in row-major order starting at 0. Edges correct for simultaneous
+    changes. Values are rounded in units of $10^{-6}$.
+    (b) One minimizing assignment on a different $3\times3$ filter.}
     \label{fig:trapped}
 \end{figure}
