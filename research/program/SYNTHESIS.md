@@ -211,7 +211,7 @@ histories may share a representation.
 **Conclusion.** [Final interactions](history/V2.md#v2-193) survive
 [fusion](history/V2.md#v2-194) when the remaining directions are
 visible. [Moving work](derivations/early-matrix-work.md) needs exposed time.
-[Releases](history/V1.md#v1-050) price returns.
+[Releases](history/V1.md#v1-050) and [size](history/V5.md#v5-034) matter.
 [Joins](history/V2.md#v2-196) constrain native issues.
 [Packing](history/V5.md#v5-033) can absorb a [memory step](history/V3.md#v3-026).
 [Filtering](history/V2.md#v2-198) changes with [padding](history/V4.md#v4-033).

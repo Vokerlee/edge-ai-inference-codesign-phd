@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can the native-weight batch program serve an actual wide image projection after paying for reordering, scales and returns?
-- **Known.** [Row releases](../results.md#matrix-returns-under-row-releases) price a second sum. Short-Dot covers the static count. [Paired retiming](../applications.md#cache-and-issue-compatibility) is excluded in the captured video.
-- **Next.** Compare complete operand and result schedules for a reused projection. Allow full software reuse, row packing, narrow differences and a split reduction.
-- **Stop.** Require a graph-scale effect or an actionable exclusion. No chip claim from a single matrix count.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). When does a fused nonlinear receiver replace matrix traffic with a large live state?
+- **Known.** [SD 1.5](../applications.md#grouped-rows-in-a-latent-denoiser) limits row grouping. Its score products nearly saturate the return bound only if every score crosses. A fused array need not expose those scores.
+- **Next.** Price the surviving response after normalization and integer rounding. Compare exact online rescaling, delayed rounding, retained inputs and replays under a common target.
+- **Stop.** A bound that assumes the full score matrix survives fusion cannot justify hardware. Require a realizable continuation and identify when early rounding changes the answer.
 
 ## Questions for the defense
 
@@ -19,7 +19,7 @@
 | [V2 · Unity](ASSESSMENT.md#v2) | Release time changes filter rank costs. | Price padded issues. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Paired programs pass, Wan excluded. | Test service independently. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Padding changes the optimal filter. | Determine the cost in bits. |
-| [V5 · Application](ASSESSMENT.md#v5) | Packing absorbs a logical deficit. | Locate a real exposed path. |
+| [V5 · Application](ASSESSMENT.md#v5) | Denoiser limits grouped issue gains. | Test a fused receiver. |
 
 ## Route through the work
 

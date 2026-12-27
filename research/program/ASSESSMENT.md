@@ -168,18 +168,15 @@ can change the hardware decision.
 [precision proposal](derivations/graph-to-precision-design.md)
 and [software](ARCHITECTURE.md#tests-that-could-change-the-design).
 
-[Return](../applications.md#volume-return-path),
-[queues](../applications.md#interleaved-returns) and
-[reassociation](../results.md#reassociating-the-receiver) separate
-static preparation from service at mixed lengths.
-
-[Reductions](history/V5.md#v5-024) can reverse the ranking.
-[Bias service](history/V5.md#v5-029) can remove a hardware need.
+[Return](../applications.md#volume-return-path) and
+[queues](../applications.md#interleaved-returns) limit service.
+[Bias](history/V5.md#v5-029) can remove a hardware need.
 
 [Overlap](history/V5.md#v5-031) hides gains.
 [Packing](history/V5.md#v5-032) can hide a port or
 [storage](history/V5.md#v5-033).
+[Row grouping](history/V5.md#v5-034) survives at ten sites.
 
 **Missing.** Independent service evidence.
 
-**Reviewed through.** [V5-033](history/V5.md#v5-033).
+**Reviewed through.** [V5-034](history/V5.md#v5-034).

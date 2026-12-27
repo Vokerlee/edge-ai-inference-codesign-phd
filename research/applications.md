@@ -8,6 +8,34 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Grouped rows in a latent denoiser
+
+[Fixed test](https://github.com/Vokerlee/tensor-inference-experiments/blob/1c96a7ecb8812ce972ce2eb1edf665773443609a/data/sd15-grouped-rows-20261227/README.md) · [Ledger](https://github.com/Vokerlee/tensor-inference-experiments/blob/bb1d6d414d9bdbeb288700d63c54acf50f7671cf/reports/statistics/2026-12-27-sd15-grouped/README.md) · [Counts](https://github.com/Vokerlee/tensor-inference-experiments/blob/bb1d6d414d9bdbeb288700d63c54acf50f7671cf/reports/statistics/2026-12-27-sd15-grouped/sd15-grouped.json) ·
+[Release theorem](results.md#matrix-returns-under-row-releases)
+
+All 282 matrix weights in the SD 1.5 UNet directory are accounted
+for. One 64 × 64 latent invocation including attention uses
+20,716,123 padded issues in the proposed integer model.
+Under arbitrary signed codes bounded by 63, four rows of width
+320 share one anchor packet. Each completed integer output
+can take its own row scale. The full byte range can require
+a difference of 254, which forces a format check or fallback.
+
+For 4,096 rows the 320-to-2560 expansion costs 125,450 slots
+including staging and serialized weight loads versus 163,840
+padded issues. At 1,024 rows the 640-to-5120 counterpart costs
+128,010 versus 122,880. The different decisions were predicted.
+Only ten sites qualify under that charge. Their total margin
+is 1.1488% of the matrix reference, or 1.2058% after granting
+each ordinary product a free choice of orientation. Retain the
+compiler option. These counts do not support a dedicated unit.
+
+With free orientation the score products take 5,721,424 issues
+for at least 5,720,964 returns if every score crosses a 128-word
+interface. A fused consumer changes this requirement. All times
+are conditional on the specified ports. No end-to-end inference
+quality or measured device latency follows from the directory.
+
 ## Cache and issue compatibility
 
 [Prediction](https://github.com/Vokerlee/tensor-inference-experiments/blob/660cd228293f8b8434354adcfa8885e273cb2672/data/temporal-issue-20261227/README.md) · [Report](https://github.com/Vokerlee/tensor-inference-experiments/blob/8b85196b218abf1c1b88ac847c0d347330d7fa2f/reports/statistics/2026-12-27-temporal-issue/README.md) · [Output](https://github.com/Vokerlee/tensor-inference-experiments/blob/8b85196b218abf1c1b88ac847c0d347330d7fa2f/reports/statistics/2026-12-27-temporal-issue/temporal-issue.json) ·

@@ -13,7 +13,8 @@ derivation collections remain reference material, not required startup reading.
 takes the release times of completed codes from the graph.
 It gives both the best finish time over all admissible linear
 return paths and the cost of the fastest full batch in operand
-width and storage. Check repeated weight service separately.
+width and storage. [The denoiser](../applications.md#grouped-rows-in-a-latent-denoiser)
+checks repeated weight service and the graph denominator.
 
 ### Which matrix work can proceed before the activation scale?
 
