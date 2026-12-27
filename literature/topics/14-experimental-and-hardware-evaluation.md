@@ -1,5 +1,11 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+[VeriLocc](../papers/2025-jin-verilocc.md) separates proposal and verification.
+Compare concurrency across feasible solutions in [ParLS-PBO](../papers/2024-chen-parls-pbo.md)
+and [CHILS](../papers/2025-grossmann-chils.md) with parallel evaluation
+of local edits to a single assignment. Count attempts and time to the same
+verified objective.
+
 [LLVM register allocation](../papers/2025-llvm-pbqp-register-allocation.md)
 separates the cost of a PBQP assignment from the time to find it,
 the cost of subsequent allocation rounds and performance of emitted code.
