@@ -23,6 +23,8 @@ then beats every isolated product even under arbitrary decoding.
 selects ordinary peak coding with the sum and wider accumulation.
 [Late grouping](../results.md#late-sums-and-exact-accumulator-width)
 can change the exact word requirement when readers differ.
+[Integer Winograd](../results.md#binary-returns-for-an-integer-winograd-inverse)
+already supplies a joint reader. Four shared bits suffice.
 
 ### Can software replace a second accumulator output?
 

@@ -144,10 +144,11 @@ spans to global bit rates, simultaneously on a tree.
 [Padding](history/V4.md#v4-033) changes filter choice.
 [Variable sums](history/V4.md#v4-034) price lanes and accumulation
 beyond fixed types and consistent normalization.
+[Binary division](history/V4.md#v4-035) prices a joint return.
 
-**Missing.** Price a side statistic.
+**Missing.** Test an odd modulus.
 
-**Reviewed through.** [V4-034](history/V4.md#v4-034).
+**Reviewed through.** [V4-035](history/V4.md#v4-035).
 
 ## V5
 

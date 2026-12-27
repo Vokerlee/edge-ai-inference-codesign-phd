@@ -154,7 +154,8 @@ and [timing](history/V1.md#v1-047).
 [Width](history/V4.md#v4-028) limits [retiming](history/V4.md#v4-027).
 [Reduction](history/V5.md#v5-024), [skip](history/V5.md#v5-025)
 and [reuse](history/V5.md#v5-026) fix [records](history/V1.md#v1-046).
-[Variable sums](history/V4.md#v4-034) and [late sums](history/V2.md#v2-201) differ.
+[Variable](history/V4.md#v4-034) and [late](history/V2.md#v2-201) sums differ.
+[Inverse](history/V4.md#v4-035) needs carries.
 
 **Basis.** [Coupled errors](history/V2.md#v2-171),
 [service](history/V2.md#v2-184),

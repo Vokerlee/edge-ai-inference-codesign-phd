@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V4** · [Originality](ASSESSMENT.md#v4). Can an existing inverse transform supply the information needed for narrow exact returns?
-- **Known.** [Late sums](../results.md#late-sums-and-exact-accumulator-width) demonstrate a width difference, but supplying the grouped sums can erase it. Convolution already has a linear receiver.
-- **Next.** For integer Winograd and direct convolution at matched output precision, identify exactly what survives binary truncation. Compare joint and independent products, odd moduli and direct output accumulation.
-- **Stop.** A generic residue argument alone cannot justify a change. Require a reconstruction with explicit extra bits and a case that disproves a cheaper return.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Does exact binary compression preserve a useful activation range on a trained convolution where ordinary independent words would fail?
+- **Known.** [The carry law](../results.md#binary-returns-for-an-integer-winograd-inverse) separates legal signed four-bit inputs. [The narrow attention test](../applications.md#shared-value-sum-and-signed-partials) warns against selecting a path by worst-case precision alone.
+- **Next.** Freeze filters and controls. Verify the finite theorem independently. Use the actual weight norms to compare guaranteed input ranges at matched arithmetic, including odd reduction and im2col.
+- **Stop.** If the ordinary words suffice, retain only the conditional result. No search for favorable panels. A benefit in range still needs a scheduling argument.
 
 ## Questions for the defense
 
@@ -18,7 +18,7 @@
 | [V1 · Contribution](ASSESSMENT.md#v1) | A shared sum beats isolated returns. | Test a complete path. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Late sums change exact width. | Test an actual inverse. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Narrow fixed units lose on transfer. | Validate a full path. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Bounded row and lattice controls. | Test a competing data path. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Joint inverse bits are sharp. | Compare odd reduction. |
 | [V5 · Application](ASSESSMENT.md#v5) | Denoiser limits grouped issue gains. | Test a fused receiver. |
 
 ## Route through the work

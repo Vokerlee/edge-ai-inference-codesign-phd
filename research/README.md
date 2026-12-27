@@ -21,6 +21,8 @@ beats the best uniform error of an arbitrarily decoded single return.
 preserve the bound and reject a fixed narrow substitution.
 [Late group sums](results.md#late-sums-and-exact-accumulator-width)
 can permit exact recovery despite wrapped partials.
+[Winograd](results.md#binary-returns-for-an-integer-winograd-inverse)
+uses a joint carry record to preserve the direct integer result.
 
 [Matrix return count](results.md#matrix-returns-under-row-releases)
 has a sharp value under arbitrary row releases. The same

@@ -1,0 +1,280 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tp}{\mathsf T}
+\newcommand{\tensor}{\otimes}
+\title{The binary return cost of an integer Winograd inverse\\
+\large Four shared bits for a two-dimensional tile}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A matrix stage returns transformed integer products to a
+vector stage. Keeping only the low bits of every product is
+exact for direct integer convolution if the signed output fits.
+This argument fails for an inverse with exact divisions by two.
+We count the remaining ambiguity, construct a binary return,
+and give bounded four-bit inputs that force the same extra
+word size. The count concerns a cut between products and the
+inverse. Performing the whole inverse before the cut is a
+different machine.
+
+\section{An integer product contract}
+
+Use the
+\href{../others/convolution/integer-winograd-reconstruction.pdf}{endpoint-factored}
+$F(2,3)$ algorithm, with one spatial axis written first. A
+four-entry input $d$ and a three-entry filter $g$ transform by
+\[
+ B=\begin{bmatrix}1&0&-1&0\\0&1&1&0\\0&-1&1&0\\0&1&0&-1\end{bmatrix},
+ \qquad
+ W=\begin{bmatrix}1&0&0\\1&1&1\\1&-1&1\\0&0&1\end{bmatrix},
+ \qquad
+ A=\begin{bmatrix}2&1&1&0\\0&1&-1&-2\end{bmatrix}.
+\]
+Index rows from zero. The output is $A((Bd)\odot(Wg))/2$,
+where $\odot$ is coordinatewise multiplication. Expansion
+gives the two valid cross-correlations of length three. In two
+axes and with $K$ channels, let
+\begin{equation}\label{base}
+ P=\sum_{k=1}^K(Bd_k B^\tp)\odot(Wg_k W^\tp),\qquad
+ Y=A P A^\tp/4 .
+\end{equation}
+Here each $d_k$ is $4\times4$, each $g_k$ is $3\times3$,
+$P$ is the $4\times4$ product tile for one output channel and
+$Y$ is the desired $2\times2$ spatial output.
+The $s$-axis version uses the tensor power of each map.
+
+Let $M=2^b$ with $b\ge s$. Keep $R=P\bmod M$ entrywise using
+representatives in $[0,M-1]$. Write $P=R+M Q$ with signed integer
+high parts $Q$. The task is to deliver $Y\bmod M$ in addition
+to $R$. A signed output is then exact if its full range fits.
+The decoder has no input or filter data, or other side information.
+
+\section{What the low words do not determine}
+
+\begin{theorem}\label{carry}
+For unrestricted integer tiles, at every legal $R$ the number
+of distinguishable output residues is
+\[
+        2^{\,s2^{s-1}} .
+\]
+Thus $s2^{s-1}$ extra bits are necessary and sufficient jointly.
+Independent returns restricted to low binary prefixes of each
+product instead need $2s4^{s-1}$ extra bits in total.
+\end{theorem}
+
+\begin{proof}
+Every change $P\mapsto P+MZ$, for integer tensor $Z$, is
+realizable at fixed low words. In fact fix the one-dimensional
+kernel $(1,1,-1)^\tp$. Its transformed entries are signs.
+The image of $B$ consists exactly of integer vectors whose two
+middle entries have equal parity. Solve for $d_1,d_2$ by half
+their difference and sum and then solve for $d_0,d_3$.
+The signed map therefore contains every even vector.
+In $s$ axes the corresponding one-channel map contains every
+multiple of $2^s$ by taking tensor products of preimages of
+twice each unit vector. Add such a channel to any realization.
+No finite magnitude bound is used in this step.
+
+Let $u=(1,1)^\tp$ and $e=(0,1)^\tp$. These are an integer
+basis of the output space. The columns of $A$ are
+$2u-2e,u,u-2e,-2e$. Their integer span has basis $u,2e$.
+For any subset $S$ of the $s$ axes let $E_S$ be the tensor with
+factor $e$ on $S$ and $u$ elsewhere. The $E_S$ form an integer
+basis with integer inverse. A change $MZ$ of the products
+changes the output by an arbitrary integer combination of
+\[
+          M\,2^{|S|-s} E_S .
+\]
+Modulo $M$, direction $S$ has $2^{s-|S|}$ possibilities.
+Multiplying the counts and using
+$\sum_S(s-|S|)=s2^{s-1}$ proves the joint statement.
+
+An individual product with $k$ middle indices has an inverse
+column with some entry $\pm 2^{-k}$ and no larger denominator.
+To eliminate ambiguity by independent low bits requires $b+k$
+bits at that coordinate. A change by $2^{b+k-1}$ there alone
+for $k\ge1$ forces the extra bit. Each axis is a middle index
+at $2\cdot4^{s-1}$ coordinates, giving the stated total.
+\end{proof}
+
+\section{A four-bit running record}
+
+In two dimensions let $a=(2,1,1,0)^\tp$ and
+$f=(-1,0,-1,-1)^\tp$, so $A=u a^\tp+2e f^\tp$.
+Keep just
+\begin{equation}\label{record}
+ \alpha=a^\tp Q a\bmod4,\qquad
+ \beta=f^\tp Q a\bmod2,\qquad
+ \gamma=a^\tp Q f\bmod2 .
+\end{equation}
+For $i,j\in\{0,1\}$ return
+\begin{equation}\label{recover}
+ Y_{ij}\equiv (A R A^\tp)_{ij}/4
+      +\frac M4(\alpha+2i\beta+2j\gamma)\pmod M .
+\end{equation}
+The first numerator is divisible by four because the original
+one is and $4\mid M$. Expanding $A Q A^\tp$ proves the formula.
+The remaining term $4e(f^\tp Q f)e^\tp$ vanishes modulo four.
+In particular corner products do not update the record.
+For a completed product at $(r,t)$, add its signed high part
+times $(a_ra_t,f_ra_t,a_rf_t)$ to the three fields with the
+indicated moduli. Only edge parity and the two low bits of an
+interior high part are required. The order of these updates
+does not matter.
+
+Alternatively, on adding a product $z$ to an unsigned low
+partial $r$, let $h=\fl{(r+z)/M}$ and retain $r+z-Mh$.
+The wrap contributions $h$ telescope to the same $Q$.
+This permits online updates but does not make them free.
+A parallel engine must deliver the signed wraps or compute
+the high parts at the end of each reduction. A device that
+already lost all wraps cannot implement~\eqref{record} later.
+
+\section{Why the bits can fit the original payload}
+
+Suppose the input and filter magnitudes are bounded by $D$ and
+$G$ respectively, with a shared integer scale over the group.
+If $9KDG< M/2$, the direct output fits signed $b$ bits.
+Each corner product has magnitude at most $4KDG<M/4$.
+Its signed value fits $b-1$ bits. Transmit the twelve
+non-corners first, then use one high bit of each corner word
+for~\eqref{record}. Sign extension of the remaining bits
+restores the full low word. Thus exactly $16b$ transmitted
+bits suffice, with no side packet and no increase of the
+largest return word. A binary inverse using unsigned residues
+can accumulate its four numerators modulo $4M$ before dividing.
+These inverse partials can require $b+2$ bits.
+
+There is also a range-independent packing argument.
+In one axis the product lattice has the same parity constraint
+as $B$ because the two middle entries of $Wg$ agree modulo two.
+The sign kernel in Theorem~\ref{carry} attains that lattice.
+In $s$ axes take its tensor power. To see the reverse inclusion
+for arbitrary inputs and filters, expand each in separable
+integer unit tensors and use bilinearity. An integer basis in
+one axis consists of the two endpoints, the sum of the two
+middle unit vectors and twice the second middle vector. Its
+index is two. The tensor basis therefore has index
+$2^{s4^{s-1}}$, by multiplying the diagonal factors of a
+triangular basis. It contains $M\Z^{4^s}$.
+The exact bit count for jointly reporting \emph{both} $R$
+and the output residue in the unrestricted domain is consequently
+\[
+      b4^s-s4^{s-1}+s2^{s-1}.
+\]
+For two axes this is $16b-4$. One explicit code keeps all
+corner words, one parity per edge pair and one low bit shared
+across the four interior entries. Their sum is divisible by
+four, so one more interior bit is redundant. These eight freed
+positions accommodate the four shared bits in
+\eqref{record}, leaving four spare. This representation entails
+cross-coordinate packing. The corner route avoids that expense.
+
+\section{A finite signed four-bit witness}
+
+Take $s=2$, $K=64$, $D=G=7$ and $b=16$. The direct
+bound is 28,224. Transformed operands fit signed bytes:
+$|Bd_kB^\tp|\le28$, $|Wg_kW^\tp|\le63$ entrywise.
+The corner, edge and interior dot products are bounded
+respectively by 12,544, 37,632 and 112,896.
+
+\begin{theorem}\label{finite}
+Even on this bounded domain the extra information needed
+given all low 16-bit words is exactly four fixed bits.
+Returning independent low binary prefixes requires exactly
+15 bits per corner, 17 per edge and 18 per interior coordinate.
+\end{theorem}
+
+\begin{proof}
+A constant input vector gives $B(1,1,1,1)^\tp=(0,2,0,0)^\tp$.
+Alternating signs $(1,-1,1,-1)$ instead isolate index 2
+with the same value. In two axes choose the tensor product of
+these patterns times a magnitude $a\le7$. At the chosen pair
+of middle indices the transformed filter can take any integer
+$z$ from $-63$ to $63$: distribute its magnitude over the
+nine taps with signs matching that transform row.
+The only product is $4az$. Across channels realize
+$P=\pm M$ at just one such position using
+\[
+        16384=37\cdot7\cdot63+1\cdot63+1\cdot4 .
+\]
+Pad unused channels by zero. The zero tile and these eight
+signed choices have identical low words. Their outputs are
+zero and the eight distinct signed $M/4$ patterns of the
+two-axis sum and difference transform. Nine choices need
+four bits, attained by~\eqref{record}.
+
+For independent interior words, $+M$ and $-M$ also agree
+in their low 17 bits. To isolate one endpoint use input
+$(1,-1,-1,-1)$ and kernel $(1,-1,0)$. Their transformed
+product is twice the first coordinate vector. Reversal
+isolates the other endpoint up to sign. Pair this construction
+with a middle input pattern on the other axis. The result
+has the form $4az$ on just one edge, where $|z|\le21$ is
+a signed sum of three taps, obtained using the endpoint
+kernel times a three-entry filter on the other axis. Use
+\[
+             8192=55\cdot7\cdot21+5\cdot21+1\cdot2
+\]
+to get edge values $\pm32768$ indistinguishable in 16 bits.
+Pair two endpoint constructions and use
+$2048=41\cdot7\cdot7+5\cdot7+1\cdot4$ for corner values
+$\pm8192$ indistinguishable in 14 bits. Each pair changes
+the spatial result. The magnitude bounds give the matching
+independent widths.
+\end{proof}
+
+\section{Competing paths}
+
+For one tile and output channel the independent path takes
+$4\cdot15+8\cdot17+4\cdot18=268$ bits.
+The corner packet takes 256 bits. On a segmented array this
+can decide whether two 16-bit returns fit a 32-bit lane.
+Logical bit totals alone do not price that decision.
+
+\begin{itemize}
+\item Direct implicit im2col uses 36 length-$K$ products for
+four outputs and needs no inverse guard bits. At $K=64$ and
+a reduction width of 256, each output takes three padded
+issues if processed separately. Winograd has 16 products, but
+a single-return array can still need 16 issues before any
+transform costs. Packed service must be demonstrated.
+\item An odd modulus $M-1$ makes four invertible and its
+balanced residue range covers every output satisfying the
+stated direct bound. This strong single-modulus control also
+fits $b$ bits. It needs a different modular reduction, such as
+end-around carry. It need not repeat the products.
+\item Computing the inverse at the sender may return just
+four spatial words. It moves the wide inverse, live partials
+and routing ahead of the interface. An earlier return of
+wide products may also fit when the port is underused.
+\end{itemize}
+
+\paragraph{Basis.}
+\href{https://arxiv.org/abs/1509.09308v2}{Lavin and Gray}
+give the convolution transform. The integer scaling follows the
+\href{../others/convolution/integer-winograd-reconstruction.pdf}{earlier range calculation}.
+\href{https://arxiv.org/pdf/2007.12216v1}{Liu and Mattina}
+use residue arithmetic with invertible transform denominators.
+The binary case counts the remaining ambiguities when the
+denominator is not invertible. This is a result on information
+and representation. It gives no measured speed or energy and
+assumes no independent clipping of transformed coordinates.
+\end{document}

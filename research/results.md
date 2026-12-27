@@ -7,6 +7,33 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Binary returns for an integer Winograd inverse
+
+[Proof](../notes/core/the-binary-return-cost-of-an-integer-winograd-inverse.pdf) · [TeX](../notes/core/the-binary-return-cost-of-an-integer-winograd-inverse.tex) ·
+[Integer basis](../notes/others/convolution/integer-winograd-reconstruction.pdf) ·
+[Odd modulus control](../literature/papers/2020-liu-residue-winograd.md)
+
+In s axes of F(2,3), retain b low bits of every endpoint-factored
+product, b at least s. The output modulo 2 to the power b
+needs exactly s times 2 to the power s−1 additional joint bits
+for unrestricted integer inputs. Each axis contributes a sum
+and a difference. Counting their independent high parts in the
+inverse image gives the sharp cost.
+
+For a 2 × 2 tile one two-bit field and two parity fields suffice.
+With 64 input channels and signed magnitudes through seven,
+nine different spatial answers share the same 16-bit product
+residues. Independent low prefixes need 15 bits per corner,
+17 per edge and 18 per interior product. Four spare corner bits
+carry the joint record in sixteen 16-bit words. The matrix must
+still expose high parts or signed wraps to the encoder.
+
+A single odd modulus also fits 16 bits and needs a different
+reduction. Direct convolution avoids the inverse. Moving the
+inverse before the return may avoid these products altogether.
+A useful design requires a physical comparison under the same
+weights, input range and matrix resources.
+
 ## Late sums and exact accumulator width
 
 [Proof](../notes/core/when-late-group-sums-replace-accumulator-bits.pdf) · [TeX](../notes/core/when-late-group-sums-replace-accumulator-bits.tex) ·
