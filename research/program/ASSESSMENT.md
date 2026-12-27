@@ -134,11 +134,13 @@ survives arbitrary prediction menus and reassignment.
 [Interface widths](history/V4.md#v4-031) match classical gradient
 spans to global bit rates, simultaneously on a tree.
 
-**Missing.** [Comparison](derivations/early-matrix-work.md#what-survives-comparison-with-established-methods)
-separates past-scale prediction and sequential coding from
-local matrix issues. Challenge the allowed lane operations.
+[Local decoding](history/V4.md#v4-032) gives prior read counts
+in one case. The general construction controls signed operands
+and the issue versus read trade.
 
-**Reviewed through.** [V4-031](history/V4.md#v4-031).
+**Missing.** Test the cost of the register access model.
+
+**Reviewed through.** [V4-032](history/V4.md#v4-032).
 
 ## V5
 

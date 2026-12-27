@@ -138,6 +138,19 @@ the corresponding result. A better program under the same
 rules would contradict the proof. A machine performing free
 mixed-channel processing would instead change the model.
 
+### Could ordinary interpolation already do this?
+
+[Known codes](../../../literature/topics/12-adaptive-execution-control.md)
+give enough independent rows to distribute matches over channels.
+For a directed cycle the total reads of a scalar construction
+even match our single-deficit case. Treat both as established
+controls. Field independence does not in itself bound the
+correction digit. The [register construction](../../results.md#two-reads-for-ordered-quantizers)
+uses ordered digits and a tree per channel to realize the
+component bound with signed inputs and at most one addition
+between neighboring registers at reply time. Its limiting cost
+may instead be producing those inputs or storing the sums.
+
 ## What to decide from the evidence
 
 [MobileNetV2](../../applications.md#mobile-scale) tests arithmetic

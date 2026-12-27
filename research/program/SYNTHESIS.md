@@ -212,13 +212,11 @@ histories may share a representation.
 [fusion](history/V2.md#v2-194) when the remaining directions are
 visible. [Placement](history/V3.md#v3-021) can
 [lose its advantage](history/V3.md#v3-022).
-[Joint reads](history/V5.md#v5-027) and [queries](history/V1.md#v1-047)
-change the optimum. [Coverage](history/V4.md#v4-030),
-[routes](history/V5.md#v5-028) and [service](history/V5.md#v5-029)
-price early products. [Grouped scales](history/V2.md#v2-195)
-change repair rank at fixed information.
-[Issues](history/V3.md#v3-023), [joins](history/V2.md#v2-196) and [refills](history/V5.md#v5-030)
-share [one window](history/V1.md#v1-048) bounded by the [suffix](history/V3.md#v3-024).
+[Early work](derivations/early-matrix-work.md) survives only
+if the [full path](history/V3.md#v3-024) exposes the saving.
+[Joins](history/V2.md#v2-196) constrain native issues.
+[Ordered digits](history/V4.md#v4-032) suffice for a two-read decoder.
+
 [All widths](history/V4.md#v4-031) are jointly attainable for
 real responses on a communication tree without feedback.
 
