@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). What is the least information a stream must keep when part of the projection has already been computed?
-- **Known.** [Periodic execution](../results.md#period-and-deadline-at-a-join) can use a ternary side record. [The earlier program](../applications.md#ordered-projection-registers) checks native reads, not this changed encoding.
-- **Next.** Seek a converse pricing retained data and work together. Compare with the full activation code and test whether a smaller sufficient record changes the design.
-- **Stop.** A cheaper representation must permit the required late matrix operations. Drop any inference from symbolic state count alone.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can the minimum side memory and the minimum late work be reached by the same program?
+- **Known.** [The memory law](../results.md#memory-after-early-products) allows all late channels. [The period test](../results.md#period-and-deadline-at-a-join) permits a larger record. The ternary case attains both.
+- **Next.** Price a hard cap on corrected coordinates and check the BF16 input grid explicitly. Seek a matching code and a lower bound against all legal linear decoders.
+- **Stop.** A logical count alone cannot establish that the corrections fit the matrix lanes.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Ordinary execution can be optimal. | Derive the complementary case. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Early work has an exact residual price. | Price the late work. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Missing channels and unknown scales have distinct prices. | Test shared resources. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Projection and join match direct arithmetic. | Test service independently. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Locality and native range hold together. | Check register assumptions. |

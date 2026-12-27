@@ -14,9 +14,9 @@ are reported in the conversation unless saving is explicitly requested.
 
 ## V1
 
-**Answer.** [All panels](history/V1.md#v1-048) share a preload
-opportunity. A selective write can help but its relative value
-can vanish as the projection widens.
+**Answer.** [Side memory](history/V1.md#v1-049) has an exact price
+after partial products even with joint coding.
+[All panels](history/V1.md#v1-048) share preload.
 [Unknown queries](history/V1.md#v1-047) impose a
 price before exchange that can disappear after pairing.
 [Two orders](history/V1.md#v1-045) jointly set auxiliary traffic
@@ -37,9 +37,9 @@ admit a packing criterion and a code.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Validate material leverage after legal overlap and preload.
+**Missing.** Combine record and deadline minima.
 
-**Reviewed through.** [V1-048](history/V1.md#v1-048).
+**Reviewed through.** [V1-049](history/V1.md#v1-049).
 
 ## V2
 
