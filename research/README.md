@@ -27,6 +27,8 @@ uses a joint carry record to preserve the direct integer result.
 expose both the benefit and the operand limit.
 [Spatial directions](results.md#spatial-directions-per-issue) separate
 issue counts on independent tiles even with joint encoding.
+[Early division](applications.md#paired-spatial-service) removes the state
+on those five layers and prices the complete integer schedule.
 
 [Matrix return count](results.md#matrix-returns-under-row-releases)
 has a sharp value under arbitrary row releases. The same

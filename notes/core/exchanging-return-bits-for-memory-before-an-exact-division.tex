@@ -1,0 +1,185 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tp}{\mathsf T}
+\title{Exchanging return bits for memory before an exact division\\
+\large A sharp causal bound and a paired spatial inverse}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Two matrix reductions feed a vector operation that takes
+an exact difference, shifts right and retains a binary word.
+A high bit lost before the shift can change the answer.
+We price the information that has to survive at the sender,
+then identify a filter-dependent reason why a real deployment
+can omit it entirely.
+
+\section{Two returns, one delayed input}
+
+Let $M=2^b$, $q=2^k$, $1\le k\le b$. In phase one the
+producer sees an integer vector $r$ of length $n$. In phase
+two it sees $s$ of the same length, with $r\equiv s\bmod q$
+coordinatewise. All pairs satisfying this promise are allowed.
+The consumer needs the two vectors
+\begin{equation}\label{goal}
+        r\bmod M,\qquad (r-s)/q\bmod M .
+\end{equation}
+For $q=2$ these determine and are determined by the half
+sum and half difference modulo $M$. The producer sends
+$nb+u$ bits, retains at most $m$ bits and sends $nb+v$ bits
+after $s$ arrives. Here $u,v$ are nonnegative integers. Only
+the retained state and $s$ are available to the second
+encoder. Reading the first packet back would be another
+information path. The decoder sees both packets.
+
+\begin{theorem}\label{state}
+The minimum worst-case retained width for exact recovery is
+\[
+                        m_{\min}=[nk-u-v]_+ .
+\]
+This holds even with arbitrary joint coding across coordinates.
+\end{theorem}
+
+\begin{proof}
+Reduce both vectors modulo $qM$. Fix the first packet.
+For a fixed $r$ producing it, the $M^n$ possible vectors $s$
+give distinct answers. For different residue classes of $r$
+modulo $q$, the answer sets are disjoint because $q$ divides
+$M$. Thus this packet can occur for at most $2^v$ classes,
+by the size of the second packet. Within one class choose
+one common legal $s$. Distinct $r$ in the class give different
+second answers. They must have different retained states if
+the first packet agrees. Hence at most $2^{v+m}$ first
+vectors give the fixed packet. Counting all first vectors
+gives
+\[
+              (qM)^n\le 2^{nb+u}2^{v+m}.
+\]
+
+For achievability allocate the extra bits across coordinates
+until $nk$ bits are used or both allowances are exhausted.
+For one coordinate let $a$ and $d$ be the assigned extras
+in the first and second packets with $a+d\le k$.
+Take representatives in $[0,qM)$ and write
+\[
+       z=\left\lfloor r/(M2^{a+d})\right\rfloor,\quad
+       r'=r-zM2^{a+d},\qquad s'=s-zM2^{a+d}\pmod{qM}.
+\]
+The common shift preserves~\eqref{goal}. Send $r'$ without
+its lowest $d$ bits in the first $b+a$ bits. Retain the
+$k-a-d$ bits of $z$. On receiving $s$, send the lowest
+$d$ bits and the upper $b$ bits starting at bit $k$ of $s'$.
+These are $b+d$ bits. Because $r'\equiv s'\bmod q$, the
+receiver fills the omitted bits on both sides. Unused
+capacity can be padded. Summing proves the claim.
+\end{proof}
+
+A wider later packet can therefore eliminate an earlier
+storage requirement even without feedback. The first encoder
+must anticipate this opportunity by omitting low bits.
+Simply allocating more bits to the second packet after
+truncating the first cannot undo an ambiguous shift.
+
+\section{Where the promise occurs}
+
+For one output channel of the
+\href{the-binary-return-cost-of-an-integer-winograd-inverse.pdf}{integer $F(2,3)$ transform},
+let $P$ denote the four by four product tile, using indices
+zero through three. Let
+$H=\left[\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right]$.
+Take the interior submatrix $P_*$ on indices one and two.
+The two row pairs produce
+\[
+         \begin{bmatrix}r^\tp\\s^\tp\end{bmatrix}
+             =P_* H/2,\qquad
+         Y_* = H P_* H/4 .
+\]
+The full spatial result is $Y_*$ plus the four edge-pair
+contributions and the signed corners. Each edge pair uses
+a sum and a difference divided by two along its middle axis.
+These divisions and the interior divisions are exact. Indeed,
+the middle rows of each one-dimensional input transform
+agree modulo two and so do the middle rows of its weight
+transform. This proves pair divisibility. For the interior,
+each coefficient of a data and weight product factors along
+the two axes. Applying $H$ to the corresponding signed
+product pair on each axis gives two factors divisible by two.
+Hence $Y_*$ is integral and $r\equiv s\bmod 2$.
+
+The full promised domain is realizable on this cut.
+In both axes take filter $(1,1,-1)$, using its outer
+product. Its middle transform signs are $1,-1$.
+Choose the inner two by two input $D$ freely and copy the
+third position to the first and the second to the fourth
+along both axes. Both endpoint input transforms vanish.
+The middle product is $HDH$ and $Y_*=D$. Any pair of
+same-parity rows follows by choosing $D$ as the desired
+integer half sums and differences. This argument requires
+unrestricted inputs. It uses no numerical clipping.
+
+\paragraph{Architecture consequence.}
+Give the producer only the two row issues and no extra
+message through other pairs. With $b=16$, each row emits
+two 16-bit integers. Theorem~\ref{state} gives exactly two
+persistent bits per unfinished tile and channel. Emit the
+low words of $r$. Fold their next bits by exclusive-or into
+the top transmitted bits of $s$ after dropping its parity.
+Computing the row values modulo $2M$ requires only the
+initial products modulo $4M$. Edges and corners need no
+persistent state. A sweep of 256 tiles and 128 output
+channels holds 8192 bytes at the boundary. This count is
+sharp for independently arbitrary row pairs on that bus.
+It need not be sharp for correlated filters, wider temporary
+wires or a fused producer that can revisit a prior packet.
+The \href{choosing-integer-convolution-precision-before-inputs-arrive.pdf}{four-bit order}
+instead keeps the original product representation until
+the consumer. Moving the first division changes the cut.
+
+\section{A spatial range test can remove all retained bits}
+
+If $s$ fits a signed $b$-bit word, transmit
+$\lfloor r/2\rfloor\bmod M$ first and $s\bmod M$ second.
+Recover the omitted bit of $r$ from $s$ and sign-extend $s$.
+This gives both operands modulo $2M$ without retained state.
+The opposite choice works when $r$ fits.
+
+Let $G_{cij}$ be the transformed filter in channel $c$ and
+$D_{\max}$ the spatial activation code bound. For middle
+row $i$ the exact maximum magnitude for either entry after
+the first division is
+\[
+       R_i=2D_{\max}\sum_c\max(|G_{ci1}|,|G_{ci2}|).
+\]
+For the horizontal half sum the coefficients at the two
+middle positions are $(G_{ci1}-G_{ci2})/2$ and
+$(G_{ci1}+G_{ci2})/2$. Their absolute values sum to the
+displayed maximum per channel. The half difference swaps
+the coefficients. Two independent vertical positions enter
+with equal magnitudes. Setting all spatial codes by the
+coefficient signs attains the bound. Thus $R_i<M/2$
+certifies the corresponding signed row. Failure of this
+test does not rule out a different code.
+
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/a60b436a94d25e3735a212535feb725bab702b4f/reports/statistics/2026-12-27-paired-spatial/README.md}{fixed five-layer test}
+finds $R_2\le27680$ for the horizontal first inverse on
+all 640 filters. The first-row choice fails on explicit
+patches in every layer. The same second-row choice removes
+the full state store. The companion schedule serves one
+patch per eight ticks after startup under specified ports.
+A single shared source and sink instead needs at least
+twelve ticks with the same traffic. These are model ticks for a fixed integer target.
+\end{document}
