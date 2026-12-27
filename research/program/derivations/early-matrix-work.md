@@ -142,10 +142,8 @@ dedicated MobileNetV2 extension.
 
 [Double buffering](../../results.md#when-ordinary-overlap-is-optimal)
 already removes the advantage at 140 early ticks if both ports
-can operate concurrently. This is an analytical control. The
-next discriminator is whether that service is legal. Freeze the
-ports, simultaneous consumers and the observable result first.
-If the ordinary program covers the useful window, retain the
-compiler method and drop the proposed hardware advantage for
-that class. If a gap survives, test its predicted sign on an
-independent service trace before investing in a simulator.
+can operate concurrently. [Adding the producer and classifier](../../results.md#a-cold-path-through-the-classifier)
+removes the external window. Two separate deficits now bound
+the whole gain. Close the dedicated hardware proposal for this
+cold control. Neither result measures the ports of a device.
+Moving to resident weights requires a different comparison.

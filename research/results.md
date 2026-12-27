@@ -7,6 +7,28 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## A cold path through the classifier
+
+[Proof](../notes/core/a-cold-path-from-producer-to-classifier.pdf) · [TeX](../notes/core/a-cold-path-from-producer-to-classifier.tex) ·
+[Shape and separate arithmetic test](applications.md#mobile-scale)
+
+The working window follows from the graph. Use one loader,
+two weight banks, one matrix port and an explicit conversion
+stream. The fixed ordinary order pays for a barrier only when
+the prior pass, release delay, conversion lead and next pass
+together exceed the duration of the first two incoming fills.
+For the cold 960 → 320 → 1280 → 1000 deployment in the note,
+the maximum possible saving over that order is
+
+    max(0, producer delay − 61) + max(0, pooling delay − 206) ticks.
+
+With both terms zero, ordinary execution meets the last mandatory
+weight bound over all orders. With positive terms the expression
+is only a ceiling. Even at delays of 256 ticks each the ceiling
+is below 2.6%. Stop the dedicated selector proposal for this
+control. The dense W8 traffic, simultaneous ports and delays
+are assumptions. The image check does not establish them.
+
 ## When ordinary overlap is optimal
 
 [Proof](../notes/core/when-double-buffering-eliminates-scale-speculation.pdf) · [TeX](../notes/core/when-double-buffering-eliminates-scale-speculation.tex)
