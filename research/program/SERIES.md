@@ -173,7 +173,7 @@ and [reuse](history/V5.md#v5-026) fix [records](history/V1.md#v1-046).
 [certificate](METHODS.md#certifying-choices-for-the-family) and
 [causality](METHODS.md#when-one-graph-can-represent-another-in-a-device-comparison).
 
-**Defense impact.** [Packing](history/V5.md#v5-033) weakens the hardware claim.
+**Defense impact.** [Narrow](history/V3.md#v3-029) loses.
 
 **Limit.** Known programs, reservations and safe masks can
 overstate necessary resources. Archived trials guided design.

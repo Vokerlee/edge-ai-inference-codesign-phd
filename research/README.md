@@ -17,6 +17,8 @@ turn local rounding into a global scale design.
 price the operand and the accumulator separately.
 [A shared value sum](results.md#one-more-observation-of-the-value-matrix)
 beats the best uniform error of an arbitrarily decoded single return.
+[Finite checks](applications.md#shared-value-sum-and-signed-partials)
+preserve the bound and reject a fixed narrow substitution.
 
 [Matrix return count](results.md#matrix-returns-under-row-releases)
 has a sharp value under arbitrary row releases. The same

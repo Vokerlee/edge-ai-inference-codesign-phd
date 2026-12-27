@@ -218,14 +218,13 @@ visible. [Moving work](derivations/early-matrix-work.md) needs exposed time.
 [Fusion](history/V2.md#v2-199) changes [returns](history/V1.md#v1-051).
 [Replay](history/V3.md#v3-028) favors [local scales](history/V2.md#v2-200).
 [Integer rows](history/V4.md#v4-034) price a [sum](history/V1.md#v1-052).
+[Width](history/V3.md#v3-029) still binds.
 
-[All widths](history/V4.md#v4-031) are jointly attainable for
-real responses on a communication tree without feedback.
-
-[Spatial order](history/V1.md#v1-045), [replay](history/V2.md#v2-192)
-and [reuse](history/V5.md#v5-026) determine what to retain.
+[Tree widths](history/V4.md#v4-031) coexist without feedback for real outputs.
+[Order](history/V1.md#v1-045), [replay](history/V2.md#v2-192)
+and [reuse](history/V5.md#v5-026) fix retention.
 [One schedule](../results.md#one-schedule-for-every-storage-cut)
-can attain every cut with a live source.
+can attain all cuts with a live source.
 
 **Basis.** [In-place consumption](../../notes/supporting/reuse-between-matrix-and-vector-stages.tex)
 gives the ordering test and the
