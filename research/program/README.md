@@ -17,6 +17,8 @@ challenges that exact target. [Approximate mixing](../results.md#scale-labels-fo
 gives an inverse design from the admissible output error.
 [Integer rows](../results.md#normalized-products-with-bounded-integer-rows)
 separate the lane cap from the sum budget.
+[One shared sum](../results.md#one-more-observation-of-the-value-matrix)
+then beats every isolated product even under arbitrary decoding.
 
 ### Can software replace a second accumulator output?
 

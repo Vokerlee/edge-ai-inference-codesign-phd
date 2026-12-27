@@ -98,6 +98,7 @@ Step 120 moves normalization into the stream and prices the surviving state.
 Step 121 moves values to the receiver and gives the optimal single packet.
 Step 122 prices the scales when accuracy permits changing the arithmetic.
 Step 123 derives the integer shape precision at a given lane and accumulator width.
+Step 124 allows arbitrary decoding and shows what a shared reduction buys.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -309,6 +310,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 121. [What one more score level costs at the matrix port](core/what-one-more-score-level-costs-at-the-matrix-port.pdf) · [TeX](core/what-one-more-score-level-costs-at-the-matrix-port.tex) | A later value receiver needs the remaining response alphabet. One possible maximum increment changes a packet from six query rows to five. |
 | 122. [When local precision survives global normalization](core/when-local-precision-survives-global-normalization.pdf) · [TeX](core/when-local-precision-survives-global-normalization.tex) | Signed shape errors determine relative gain limits. Cycles give the least number of scale symbols for arbitrary mixtures. |
 | 123. [How lane and accumulator limits control normalized products](core/how-lane-and-accumulator-limits-control-normalized-products.pdf) · [TeX](core/how-lane-and-accumulator-limits-control-normalized-products.tex) | A peak threshold selects the integer sum. Matching lower bounds distinguish lane width, sum budget and the strongest fixed total. |
+| 124. [What one shared value sum adds to a matrix product](core/what-one-shared-value-sum-adds-to-a-matrix-product.pdf) · [TeX](core/what-one-shared-value-sum-adds-to-a-matrix-product.tex) | An integer collision defeats every single-product decoder. One reusable sum changes the attainable error even with only two rounding choices. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

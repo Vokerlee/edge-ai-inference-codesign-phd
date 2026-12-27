@@ -15,6 +15,8 @@ preserves the bound but reopens the numerical choice.
 turn local rounding into a global scale design.
 [Integer row limits](results.md#normalized-products-with-bounded-integer-rows)
 price the operand and the accumulator separately.
+[A shared value sum](results.md#one-more-observation-of-the-value-matrix)
+beats the best uniform error of an arbitrarily decoded single return.
 
 [Matrix return count](results.md#matrix-returns-under-row-releases)
 has a sharp value under arbitrary row releases. The same

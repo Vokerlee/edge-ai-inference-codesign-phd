@@ -14,7 +14,8 @@ are reported in the conversation unless saving is explicitly requested.
 
 ## V1
 
-**Answer.** [Unresolved maxima](history/V1.md#v1-051) fix a packet alphabet.
+**Answer.** [A shared sum](history/V1.md#v1-052) beats one observation.
+[Unresolved maxima](history/V1.md#v1-051) fix a packet alphabet.
 [Releases](history/V1.md#v1-050) price a second return.
 [Joint coding](history/V1.md#v1-049) prices side memory.
 
@@ -39,9 +40,9 @@ admit a packing criterion and a code.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Test useful precision.
+**Missing.** Test a complete path.
 
-**Reviewed through.** [V1-051](history/V1.md#v1-051).
+**Reviewed through.** [V1-052](history/V1.md#v1-052).
 
 ## V2
 

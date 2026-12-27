@@ -148,15 +148,16 @@ and [timing](history/V1.md#v1-047).
 [repair](history/V2.md#v2-195) for [service](history/V5.md#v5-029).
 [Filters](history/V2.md#v2-198) change with [padding](history/V4.md#v4-033).
 [Cache](history/V3.md#v3-027) excludes a move.
-[Returns](history/V1.md#v1-050) depend on [scale](history/V5.md#v5-034).
-[Fusion](history/V2.md#v2-199), [packets](history/V1.md#v1-051),
-[replay](history/V3.md#v3-028) and [mixing](history/V2.md#v2-200).
+[Returns](history/V1.md#v1-050) and [scale](history/V5.md#v5-034).
+[Fusion](history/V2.md#v2-199) and [returns](history/V1.md#v1-051)
+face [replay](history/V3.md#v3-028).
+[Mixing](history/V2.md#v2-200) and [sums](history/V1.md#v1-052).
 
 [Order](history/V1.md#v1-045), [replay](history/V2.md#v2-192)
 and [width](history/V4.md#v4-028) limit [retiming](history/V4.md#v4-027).
 [Reduction](history/V5.md#v5-024), [skip](history/V5.md#v5-025)
 and [reuse](history/V5.md#v5-026) fix [records](history/V1.md#v1-046).
-[Residual](history/V3.md#v3-020) vs [tap](history/V3.md#v3-019).
+[Paths](history/V3.md#v3-020).
 [Variable sums](history/V4.md#v4-034) price lanes.
 
 **Basis.** [Coupled errors](history/V2.md#v2-171),

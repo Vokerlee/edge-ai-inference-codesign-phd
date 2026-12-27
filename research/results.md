@@ -7,6 +7,35 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## One more observation of the value matrix
+
+[Proof](../notes/core/what-one-shared-value-sum-adds-to-a-matrix-product.pdf) · [TeX](../notes/core/what-one-shared-value-sum-adds-to-a-matrix-product.tex) ·
+[Sum-normalized control](#normalized-products-with-bounded-integer-rows) ·
+[Projection search](../literature/papers/2008-mckilliam-projected-grid.md)
+
+A probability row of length n supplies signed integer codes.
+Only their dot product with an unknown integer value column
+is observed. Both integer magnitudes are bounded by H.
+For H at least n−1 the best worst-case error over the full
+value range is (n−1)/(2(2H+n−1)), even with arbitrary
+nonlinear decoding. A peak-scaled row attains the limit.
+For any proposed row, two opposite integer columns give
+the same dot product on a hard probability input.
+
+Add one column sum shared across queries. A fixed scale
+and mean restoration project out common coefficient error.
+For n=128 and H=127 the single-product limit is 16.67%.
+The projected scheme reaches 12.60% with a sorted search.
+Selecting between floors and nearest integers by group
+counts and sums alone gives 14.17%. The chosen codes need
+16 signed accumulation bits plus a 24-bit correction stage.
+
+Centering and the Euclidean search have direct precedents.
+The result distinguishes information available at the decoder.
+It assumes a common value panel and independent row decoding.
+New reductions, selection and correction are paid operations.
+A smaller uniform bound is not a prediction of mean task quality.
+
 ## Normalized products with bounded integer rows
 
 [Proof](../notes/core/how-lane-and-accumulator-limits-control-normalized-products.pdf) · [TeX](../notes/core/how-lane-and-accumulator-limits-control-normalized-products.tex) ·

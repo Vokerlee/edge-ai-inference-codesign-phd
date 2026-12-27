@@ -6,19 +6,19 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can a shared value statistic change the best accuracy possible at the same matrix precision?
-- **Known.** [The capped row](../results.md#normalized-products-with-bounded-integer-rows) limits every encoder that exposes only one normalized integer product. Multiple queries reuse the same value matrix.
-- **Next.** Price one shared reduction. Compare against all single-product encoders, identify any classical lattice step and charge both accumulation paths.
-- **Stop.** A tighter approximation with an unpriced extra product cannot support an architectural choice. Require a strict distinction and specify the graph condition.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can the proposed choice be implemented with integer statistics and can independent arithmetic reproduce the three accuracy limits?
+- **Known.** [A shared sum](../results.md#one-more-observation-of-the-value-matrix) separates receiver classes. [Scale labels](../results.md#scale-labels-for-normalized-mixtures) limit how local results compose.
+- **Next.** Return to the application objection. Check the decoder with exact finite controls and compare quality and required work against an ordinary maximum-scaled operand. Require a decision that could reject the new path.
+- **Stop.** A passing formula check cannot establish application merit. If the construction trades typical error for a worst-case bound, identify the necessary change before considering hardware.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | The future maximum prices a packet. | Check useful precision. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Signed shapes set scale precision. | Price the integer shape. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | A shared sum beats isolated returns. | Test a complete path. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Signed shapes set scale precision. | Connect to final arithmetic. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Exact packets lose numerically. | Predict an alternative. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Variable sums beat fixed types. | Price a side statistic. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Bounded row and lattice controls. | Test a competing data path. |
 | [V5 · Application](ASSESSMENT.md#v5) | Denoiser limits grouped issue gains. | Test a fused receiver. |
 
 ## Route through the work
