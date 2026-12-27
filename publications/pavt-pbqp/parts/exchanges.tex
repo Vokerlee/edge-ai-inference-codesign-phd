@@ -1,0 +1,113 @@
+\section{Eliminating precision choices before parallel search}
+\label{sec:exchange}
+
+The previous algorithm builds every pair table before deciding which
+parts of it to search. At one resolution, two inputs consume the same
+number of bits when assigned the same precision. We can therefore test
+an exchange before constructing the tables. The idea is related to
+eliminating choices by comparing their costs in every surrounding
+configuration~\cite{goldstein}. Here the comparison must preserve
+the volume constraint simultaneously for an entire set of budgets.
+
+\subsection{An exchange test valid at every volume}
+
+Let $x_i=1$ indicate four bits at input $i$ and $x_i=0$ eight bits.
+Write the integer objective as $\sum_i u_i x_i+\sum_{i<j} w_{ij}x_ix_j$,
+where $u_i$ is a single change and $w_{ij}=w_{ji}$ is the interaction
+between two changes. For inputs $i,j$ of equal size, switch
+$(x_i,x_j)=(1,0)$ to $(0,1)$. Their mutual term vanishes in both
+plans. The change in objective and its upper bound are
+\begin{align}
+ \Delta_{ij}(x)&=u_j-u_i+\sum_{t\ne i,j}(w_{jt}-w_{it})x_t,\\
+ U_{ij}&=u_j-u_i+\sum_{t\ne i,j}\max(0,w_{jt}-w_{it}).
+ \label{eq:dom}
+\end{align}
+Each summand in the second line bounds its counterpart in the first
+because $x_t$ is binary. If $U_{ij}<0$, every plan containing $(1,0)$
+has a cheaper feasible alternative with exactly the same volume.
+It follows that every minimizer satisfies $x_i\leq x_j$. Keeping
+equality cases of the bound preserves all ties. This argument requires
+that the exchange preserve the other constraints. It need not hold
+for a cap on peak memory or a fixed choice per residual block.
+
+For a group of inputs, a mask records which inputs use four bits.
+Store the implications of each selected bit as another mask. The
+union of these requirements must be contained in the selected mask.
+A stronger test substitutes the actual bits within the group into
+$\Delta_{ij}$ and bounds only terms outside the group. In either
+case a deleted mask cannot belong to any optimal assignment. A
+cheaper witness need not survive subsequent deletions for this
+argument to hold.
+
+\subsection{A smaller parallel workload}
+
+Form tables only on the remaining masks. For group sizes $m_s$ after
+filtering, the pair tables now have $\sum_{s<t}m_sm_t$ entries and
+there are $\prod_s m_s$ complete assignments. Each worker receives
+a disjoint set of pairs of masks for the first two groups, loops over
+the remaining two groups, and updates a private table of best
+assignments indexed by $B$. The final reduction selects the cheapest
+entry at each index, breaking ties by the original mask order. Every
+surviving tuple is visited once, so no search bound or synchronization
+between workers is required during traversal.
+
+Table~\ref{tab:survivors} shows why direct traversal becomes feasible.
+The unfiltered problem has 798,720 pair entries and $2^{30}$ tuples.
+An independent enumeration of the latter confirmed both the optimum
+and the selected mask at every volume in every exact run~\cite{exchange}.
+\begin{table}[htbp]
+ \centering
+ \caption{Domain sizes and surviving work for the two decoder objectives.}
+ \label{tab:survivors}
+ \begin{tabular}{llrrr}
+ \toprule
+ Decoder & Bound & Group sizes & Pair entries & Tuples\\
+ \midrule
+ TAESD & Eq.~\eqref{eq:dom} & $40,\,18,\,11,\,4$ & 1,634 & 31,680\\
+       & Local bits fixed & $23,\,16,\,11,\,4$ & 997 & 16,192\\
+ TAESDXL & Eq.~\eqref{eq:dom} & $26,\,24,\,10,\,4$ & 1,364 & 24,960\\
+       & Local bits fixed & $19,\,18,\,10,\,4$ & 900 & 13,680\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+First, on an Intel Xeon 6975P-C, we held the indexed exact solver
+fixed and added the unconditional exchange test. The median ratios of
+unfiltered to filtered time were 10.54 and 10.48 at four threads.
+In a separate experiment on an AMD EPYC 7763, we compared direct
+traversal to search after filtering. Table~\ref{tab:direct} includes
+filtering, table construction, indexing when used, search and mask
+recovery. Timing starts with the integer coefficients available.
+Calibration, checking the answers and running the decoder are excluded.
+Both experiments used 31 randomized rounds after a warm-up. Ratios
+are paired within a host. Intervals are percentile intervals from
+5,000 bootstrap resamples of the paired median ratio.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Median time in microseconds for 382 budgets on the EPYC host.
+ The first three rows fix local bits when computing the bound.}
+ \label{tab:direct}
+ \begin{tabular}{lrrrr}
+ \toprule
+ & \multicolumn{2}{c}{TAESD} & \multicolumn{2}{c}{TAESDXL}\\
+ \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ Algorithm & 1 thread & 4 threads & 1 thread & 4 threads\\
+ \midrule
+ Indexed exact, no descent & 394.5 & 354.4 & 384.1 & 354.9\\
+ Screened descent & 361.2 & 317.9 & 345.3 & 324.6\\
+ Direct, local bits fixed & 128.3 & 94.1 & 119.3 & 92.2\\
+ Direct, Eq.~\eqref{eq:dom} & 163.3 & 94.8 & 139.7 & 88.3\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+With local bits fixed, direct traversal at four threads took less time
+than indexed exact search by factors of 3.77 and 3.90. This comparison
+includes compiling unconditional implications into bit masks for
+the direct method. Screened descent still missed six minima for TAESD.
+With the unconditional bound, going from one to four threads gave
+factors of 1.72 (95\% interval 1.67--1.76) and 1.57 (1.50--1.65).
+A smaller surviving product did not consistently reduce total time.
+When no implication holds, direct traversal can still cost $2^{30}$
+visits. The surviving product is observable before committing to it.

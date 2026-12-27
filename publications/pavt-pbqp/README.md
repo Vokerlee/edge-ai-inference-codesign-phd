@@ -1,12 +1,16 @@
-# Parallel PBQP Solving for Register Allocation and Neural Network Inference
+# Application-Specific Reductions for Parallel PBQP Search in Neural Network Inference
 
 **Ivan Shumakov, Roman Glaz** · PCT 2027 · Working manuscript. Preserve this
 order in the conference form, title page, running head and metadata.
 
 ## Start here
 
-The [English submission abstract](submission-en.txt) and
-[volume search](parts/frontier.tex) report the same CPU results.
+The [English submission abstract](submission-en.txt) uses two verified results.
+
+- [Precision exchanges](parts/exchanges.tex) filter equal-volume assignments before parallel traversal. [Runs and complete plans](https://github.com/Vokerlee/tensor-inference-experiments/tree/84a8caa61bcf40c03970a526e696f0c16c1b1482/reports/statistics/2026-12-27-pbqp-domains).
+- [Register exchanges](parts/applications.tex) recover two additional exact solutions on captured LLVM graphs. [Archived graphs and standalone checker](https://github.com/Vokerlee/tensor-inference-experiments/tree/ea8740e2a532d7544ea1fe82b943e67362dd711f/reports/statistics/2026-12-27-pbqp-registers).
+
+[Indexed volume search](parts/frontier.tex) provides the earlier comparison.
 The [full curves](https://github.com/Vokerlee/tensor-inference-experiments/tree/ef31e29fc87535de94853a30a158bad749141e62/reports/statistics/2026-12-27-pbqp-frontier)
 and [paired Kodak evaluation](https://github.com/Vokerlee/tensor-inference-experiments/tree/228001e89080e39e0623884a664ea643ebf4a8bb/reports/statistics/2026-12-27-pbqp-kodak)
 are separate measurements of search cost and application behavior.
@@ -29,9 +33,7 @@ are separate measurements of search cost and application behavior.
 The old register datasets supply no observations. The starting points are
 the [solver implementation](https://github.com/Zararest/GPU/tree/00da1448c06d542bdb48e007cc2b026c4e8c2e40/PBQP)
 and the [compiler branch](https://github.com/Vokerlee/llvm-project-experiments/tree/pavt-2027-pbqp).
-The compiler pilot in this revision uses LLVM 18.1.3. Never attribute those
-timings to a different toolchain or to the CUDA solver. A single measured
-host per workload does not establish hardware portability.
+The timing pilot uses LLVM 18.1.3. The captured allocation graphs use an assertion-enabled LLVM 24 development build. Neither experiment measures GPU execution.
 
 ## Rebuild and update
 

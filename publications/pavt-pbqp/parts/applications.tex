@@ -68,6 +68,87 @@ PBQP. A causal explanation requires a trace of its hot path. These
 measurements concern execution of the compiled kernels. The CUDA solver
 was not involved in code generation.
 
+\subsection{How far can the register objective improve?}
+
+We recaptured the same 13 kernels with an assertion-enabled LLVM 24
+development backend. We retained each graph before destructive
+reductions and each assignment before spill rewriting. This gave
+20 allocation rounds~\cite{regcert}. A second allocation round of
+one function need not describe the same live ranges as the first.
+We evaluate changes against the original graph of each round.
+
+Across these graphs, the 9,177 edges contained 2,106,494 cost entries.
+Pooling identical tables within each graph left 49,980 entries.
+LLVM already shares tables. This count therefore measures possible
+reuse relative to copying a table per edge. A structural elimination
+test repeatedly removed a vertex of minimum degree up to two, joining
+its two neighbors when needed. It removed 92, 21 and 27 vertices
+at degrees zero, one and two, respectively. Of 1,286 vertices,
+1,146 remained. This diagnostic explains why a pass sequence restricted
+to low degrees can leave substantial work.
+
+\paragraph{Certificate.}
+All captured edge costs were zero or positive infinity. Represent
+each option by a separate vertex $(i,a)$ in a conflict graph. Connect
+two options from distinct domains if the corresponding cost is
+infinite. In any clique $K$ at most one option can be selected.
+Assign a nonnegative integer price $p_K$ to each of a collection of
+such cliques. Then a lower bound on the objective is
+\begin{equation}
+ L(p)=\sum_i\min_{a\in D_i}
+ \left(c_i(a)+\sum_{K\ni(i,a)}p_K\right)-\sum_K p_K .
+ \label{eq:prices}
+\end{equation}
+Indeed, for any feasible assignment the added cost of each clique
+is at most its price. Taking independent minima can only lower this
+adjusted cost. Equality follows if each selected option minimizes
+its adjusted cost and every positive-price clique has a selected
+member. We used a linear relaxation to propose prices and an integer
+program to find assignments satisfying these equality conditions
+where the LLVM assignment fell short. A separate checker verified
+all conflicts, prices and assignments with integer arithmetic.
+The costs are LLVM's printed values rounded to millionths.
+The certificates concern these recorded problems.
+
+\paragraph{Exchanges across cliques.}
+Of 518 register choices for spilled values, none was free and 488
+had a single blocker. Attempting to reassign only the direct blockers
+without introducing new spills changed no code. Optimally reassigning
+one selected clique at a time with the exterior fixed also failed to
+improve the score. We then tested two wider moves in replay. In the
+first, a value requests a cheaper register and each blocker is offered
+the released register. We propagate these changes until no conflict
+remains, rejecting ambiguous replacements. In the second, a holder
+can be spilled if doing so releases a register for compatible
+requesters. We tested one or two such requesters and accepted only
+jointly feasible cost decreases. A sweep selects the best improvement
+and stops if none exists.
+
+Table~\ref{tab:regcert} lists every round where the original cost
+exceeded the verified minimum. In the other 17 rounds the original
+assignment already attained the bound. Chains closed two gaps.
+In the first round of the $6\times16$ kernel, displacing two holders
+enabled four requests. Subsequent chains reduced the cost by a
+further two units. The remaining gap was 0.40720. These moves were
+developed on the captured graphs. Changing a spill decision can
+alter later rounds, so the results measure opportunity within each
+graph and do not predict the speed of the resulting code.
+\begin{table}[htbp]
+ \centering
+ \caption{All suboptimal native allocations. Rounds start at zero.
+ Costs are rounded here to three decimal places.}
+ \label{tab:regcert}
+ \begin{tabular}{lrrrrr}
+ \toprule
+ Kernel, round & LLVM & Chains & Displacement & Both & Minimum\\
+ \midrule
+ $10\times8$, 2 & 9 & 5 & 9 & 5 & 5\\
+ $6\times16$, 0 & 118.678 & 118.678 & 101.380 & 99.380 & 98.973\\
+ $8\times8$, 1 & 15 & 5 & 15 & 5 & 5\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
 \subsection{Format changes in an image decoder}
 
 TAESD and TAESDXL reconstruct RGB images from latent tensors~\cite{taesd}.

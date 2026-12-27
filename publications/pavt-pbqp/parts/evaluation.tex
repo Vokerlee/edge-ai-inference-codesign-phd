@@ -51,20 +51,26 @@ cannot establish portability across processors.
 
 \section{Conclusion}
 
-For a fixed volume of encoded activations, the number of inputs at
-each width can vary across resolutions. Sharing a bound across these
-choices reduces the work of exact search. On two decoder graphs the
-reduction in work accounts for a larger timing improvement than
-increasing the worker count. When a certificate is optional, applying
-the same screening to local descent gives a faster alternative that
-misses some optima. In the serialized offload scenario, duplicating
-cost tables exhausts the time budget during preparation alone.
-The indexed representation removes that particular obstacle.
+Two properties of the application determine which work can be
+removed. Equal-sized activations can exchange precision without
+changing the encoded volume. Bounding the effect of this exchange
+eliminated enough assignments to make direct parallel traversal
+faster than indexed search and screened descent on both decoder
+instances. After this reduction, a device implementation would
+have to compete with a complete CPU curve in under 0.1~ms on
+the measured EPYC host.
 
-The decoder results also identify a limit of solver comparisons.
-The global budget improves the available plans even with an additive
-predictor, which yields lower mean output error here. A fixed layout
-performs close to the exact chain plan. In register allocation, the
-two native allocators exchange their ranking across kernels. Each
-application therefore requires a control that isolates the benefit of
-the representation from that of the optimization algorithm.
+In register allocation, checking only direct neighbors overlooked
+two opportunities. A chain can change several assignments without
+a spill, and a single spill can release a register for multiple
+values. Clique prices and feasible witnesses distinguish rounds
+where further optimization is possible from those already solved
+optimally. Nineteen of the twenty recorded graphs reached the
+verified minimum under the combined moves.
+
+A smaller model cost still needs an application check. An additive
+predictor yielded lower mean output error in the reported global
+budget comparison. A fixed layout performed close to the exact
+chain plan. The native allocators exchanged their timing rank across
+kernels. These observations limit the conclusions to search cost
+and recorded objectives unless the changed plan itself is executed.
