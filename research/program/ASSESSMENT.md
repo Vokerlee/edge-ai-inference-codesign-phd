@@ -102,11 +102,12 @@ within a block. [LTX](../applications.md#trained-filter-control)
 needs no guard in its control.
 
 [Join](history/V3.md#v3-025) and [BF16 step](history/V3.md#v3-026)
-passed. [Cold service](history/V3.md#v3-024) limits gains.
+passed. [Cache](history/V3.md#v3-027) and
+[service](history/V3.md#v3-024) limit gains.
 
 **Missing.** Independent validation of an execution advantage.
 
-**Reviewed through.** [V3-026](history/V3.md#v3-026).
+**Reviewed through.** [V3-027](history/V3.md#v3-027).
 
 ## V4
 

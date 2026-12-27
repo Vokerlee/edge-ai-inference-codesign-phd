@@ -8,6 +8,25 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Cache and issue compatibility
+
+[Prediction](https://github.com/Vokerlee/tensor-inference-experiments/blob/660cd228293f8b8434354adcfa8885e273cb2672/data/temporal-issue-20261227/README.md) · [Report](https://github.com/Vokerlee/tensor-inference-experiments/blob/8b85196b218abf1c1b88ac847c0d347330d7fa2f/reports/statistics/2026-12-27-temporal-issue/README.md) · [Output](https://github.com/Vokerlee/tensor-inference-experiments/blob/8b85196b218abf1c1b88ac847c0d347330d7fa2f/reports/statistics/2026-12-27-temporal-issue/temporal-issue.json) ·
+[Issue condition](results.md#when-padded-issues-reverse-the-product-decision)
+
+Rational expansion against direct taps verified ordinary programs
+on 700 small cases and every one of 218 selected replies.
+A split of the early weight sums fits eight signed bits in the
+three-issue construction. The four-issue templates as emitted
+need up to ten bits by the independent-coefficient bound.
+
+Of 100 calls in a prior Wan decode, 19 dense temporal calls
+combine two cached planes with a new pair. All have at least
+256 channels. No call admits a move at either port width even
+with known scale, testing zero, one and two spatial transforms.
+The exceptional 48-channel layer has no pair. This excludes the
+targeted factorization on these calls. Avoid inferring use from
+channel counts alone.
+
 ## BF16 memory step
 
 [Fixed test](https://github.com/Vokerlee/tensor-inference-experiments/blob/0458d0fa555f4051c330d31649178d1d7220b849/data/side-record-20261227/README.md) · [Report](https://github.com/Vokerlee/tensor-inference-experiments/blob/50d0c0ce4a6943cbdbd9bf554b4cb1baf67bd926/reports/statistics/2026-12-27-side-record/README.md) · [Output](https://github.com/Vokerlee/tensor-inference-experiments/blob/50d0c0ce4a6943cbdbd9bf554b4cb1baf67bd926/reports/statistics/2026-12-27-side-record/side-record.json) ·
