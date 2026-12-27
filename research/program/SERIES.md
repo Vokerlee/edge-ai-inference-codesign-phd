@@ -158,7 +158,8 @@ can improve [mixing](history/V2.md#v2-200) yet lose on
 one complete constructive comparison. The compiler can remove
 persistent carries on trained rows. The paired issue count
 beats a class bound for sufficiently isolated requests, while
-coarse blocks cannot pass the same test.
+coarse blocks cannot pass the same test. One projection alone
+can certify at most 30 issues per 4×4 block.
 
 **Basis.** [Coupled errors](history/V2.md#v2-171),
 [service](history/V2.md#v2-184),
