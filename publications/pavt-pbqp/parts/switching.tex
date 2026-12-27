@@ -1,0 +1,90 @@
+\subsection{Can each kernel position use a different codebook?}
+\label{sec:taps}
+
+The two-slot format uses 1,350 labels. To control for this
+difference we increased its range to $-12,\ldots,12$, giving
+$6\cdot25^2=3\,750$ labels. We also tested a codebook that shares
+a magnitude budget across the four entries,
+\begin{equation}
+ \mathcal B=\{z\in\mathbb Z^4:\ \textstyle\sum_i |z_i|\le8\}.
+ \label{eq:ball}
+\end{equation}
+For $j$ nonzero entries, choose their positions, signs and
+$j$ strictly increasing partial sums of magnitudes from 1 to 8.
+This gives $\sum_{j=0}^4\binom4j2^j\binom8j=3\,649$ vectors.
+On the same 64 inputs, fitting all formats again on an EPYC 7763,
+the mixed code reduced image MSE by 9.90\% against the wider
+two-slot alternative. The budget in Eq.~\eqref{eq:ball} yielded
+1.94\% lower mean error than the mixed code, with a paired
+95\% interval of $[-1.91,\,5.25]\%$~\cite{records}.
+
+To choose between the two flexible codebooks we use the sign
+bit of each strictly positive step. A positive stored value selects
+the mixed codebook and a negative one selects $\mathcal B$.
+Its magnitude gives the step. The reader needs no additional bytes.
+Each of the nine positions of a kernel can thus select a codebook
+for its 64 coefficients, or 16 indices.
+
+For each output channel, each codebook defines one grid of steps. On a given grid we generate two candidate rows by group
+feedback at identical steps. Let $w$ be the row from the codebook
+that defined the grid. For position $i$, let $d_i$ be the change
+when substituting that part of the other row, zero elsewhere.
+Exclude a change if the integer expansion would exceed magnitude 63.
+Let $x_i\in\{0,1\}$ indicate the substitution. Using the field
+$f$ in Eq.~\eqref{eq:field}, the change in loss is
+\begin{equation}
+ \Delta L=\sum_i(2d_i^\mathsf{T}f+d_i^\mathsf{T}Hd_i)x_i+
+       2\sum_{i<j}d_i^\mathsf{T}Hd_j\,x_ix_j .
+ \label{eq:tap-pbqp}
+\end{equation}
+This follows by replacing $w$ by $w+\sum_i x_i d_i$ in the
+squared residual. We score all 512 patterns on each grid and take
+the better feasible minimum. This solves the projected PBQP
+exactly for the two proposals on each grid. It does not search
+all sequences of twelve-bit codes.
+
+\begin{table}[H]
+ \centering
+ \caption{TAEF1 on 96 previously unused generated inputs.
+ Image MSE is multiplied by $10^6$. Wins count inputs on which joint
+ selection had lower MSE than the indicated compressed alternative.}
+ \label{tab:taps}
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ Format & MSE & SSIM & Median ms & Wins\\
+ \midrule
+ Original FP32 & 1189 & .912 & 926.3 & ---\\
+ Dense & 3204 & .836 & 671.2 & 96\\
+ Two slots & 2138 & .832 & 666.2 & 96\\
+ Mixed & 1723 & .862 & 671.9 & 83\\
+ Magnitude budget & 1678 & .867 & 667.2 & 82\\
+ One choice per channel & 1596 & .873 & 668.0 & 57\\
+ Independent switches & 1618 & .873 & 669.3 & 60\\
+ Joint switches & 1578 & .877 & 670.4 & ---\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+We tested the rule on 96 evenly spaced entries among the remaining
+178 records of the same shard. The comparison uses four threads
+on an EPYC 7763 and the timing procedure in Sect.~\ref{sec:flux}.
+The fixed files matched their counterparts from the 64-input
+control on the same CPU type. Of 2,112 rows, 592 used both
+codebooks. Joint selection reduced image MSE by 50.75\% against
+dense codes, 26.19\% against two slots and 5.92\% against the
+best fixed codebook (Table~\ref{tab:taps}).
+
+To isolate the pair terms, independent switches take all favorable
+unary changes, evaluate their combination and revert to the
+anchor if necessary on each grid. Both methods propagate their
+own outputs to later layers. On the joint trajectory with inputs fixed at
+each layer, the exact pattern search improved 911 of 2,112 row
+losses over independent switches by more than $10^{-12}$.
+We checked the selected losses by direct convolution.
+Joint selection reduced image MSE by 2.42\% against this control (95\% interval 0.82--4.25\%).
+Against selecting the better anchor alone the reduction was 1.10\%
+($-0.77$ to $2.71$\%). We cannot establish an improvement over
+channel selection on this sample. Summed fitting times for the
+33 layers in this run were 17.9~s for the magnitude budget,
+20.5~s for channel selection and 24.3~s for joint switches.
+These times include checks and separate solver processes.

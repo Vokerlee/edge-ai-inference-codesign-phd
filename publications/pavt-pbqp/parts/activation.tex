@@ -10,7 +10,7 @@ keep the weights in floating point for this separate experiment.
 Each vertex represents one input in a residual branch. The choices
 are four and eight bits, or four, six and eight bits. A plan must
 save exactly $B$ bits relative to the all-eight-bit plan, in units
-specified below. Each input is counted once. This measures encoded
+of the smallest attainable nonzero saving on a single input. Each input is counted once. This measures encoded
 volume without scale metadata. It does not specify memory traffic
 or peak storage.
 
@@ -29,43 +29,26 @@ $\|e\|^2$. Nonlinearities and subsequent changes of scale can make
 the sum of isolated changes inaccurate. We round each coefficient
 to a multiple of $10^{-12}$ and solve for signed integer costs.
 
-For example, TAESD3 has $9,9,9,3$ such inputs at four resolutions.
-Each has 64 channels. Doubling both spatial dimensions quadruples
-the number of elements. When only four and eight bits are allowed,
-let $k_s$ count the four-bit inputs at resolution $s$ in increasing
-order. In units of the saving at the smallest resolution,
-\begin{equation}
- B=k_0+4k_1+16k_2+64k_3 .
- \label{eq:volume}
-\end{equation}
-Several count tuples can have the same saving, as in
-Fig.~\ref{fig:exchange}. A feasible solution from any such tuple
-bounds the optimum for all tuples at this budget.
+The companion gives the exact solver. We group inputs by size,
+then collect assignments with the same saving. Replacing each
+cost by its minimum over such a set yields a lower bound, even
+if different terms attain their minima at different assignments.
+A worker can skip all assignments within a set whose bound exceeds
+the cost of a feasible plan at that budget.
 
-\input{figures/volume}
+For TAESANA with 48 inputs and three widths, we solved 3,103
+distinct budgets on an EPYC 9V45~\cite{profiles}. Across 15 shuffled
+rounds, the four-thread median fell from 593.345 to 9.145~ms
+relative to direct search after the same eliminations. Four workers
+gave a factor of 1.58 over one for the grouped search. These times
+exclude calibration. A separate enumerator checked all 7,280 plans
+across the eight graphs in the companion.
 
-\subsection{Discarding choices without losing an optimum}
-
-The following test adapts dominance elimination~\cite{goldstein}
-to a volume constraint. Let $x_i=1$ indicate four bits at input $i$ and $x_i=0$ eight bits.
-Write the integer objective as $\sum_i u_i x_i+\sum_{i<j} w_{ij}x_ix_j$,
-where $u_i$ is a single change and $w_{ij}=w_{ji}$ is the interaction
-between two changes. For inputs $i,j$ of equal size, switch
-$(x_i,x_j)=(1,0)$ to $(0,1)$. Their mutual term vanishes in both
-plans. The change in objective and its upper bound are
-\begin{align}
- \Delta_{ij}(x)&=u_j-u_i+\sum_{t\ne i,j}(w_{jt}-w_{it})x_t,\\
- U_{ij}&=u_j-u_i+\sum_{t\ne i,j}\max(0,w_{jt}-w_{it}).
- \label{eq:dom}
-\end{align}
-Each summand in the second line bounds its counterpart in the first
-because $x_t$ is binary. If $U_{ij}<0$, every plan containing $(1,0)$
-has a cheaper feasible alternative with exactly the same volume.
-It follows that every minimizer satisfies $x_i\leq x_j$. Keeping
-equality cases of the bound preserves all ties. This argument requires
-that the exchange preserve the other constraints. It need not hold
-for a cap on peak memory or a fixed choice per residual block.
-
-We apply the same reasoning to a complete assignment within a
-group. Contributions from that group are then known. Only the
-remaining incident terms require upper bounds.
+The exact minimum of Eq.~\eqref{eq:rgb} after rounding the costs
+can be a poor predictor of actual error. At an average of six bits
+per element, all four tested decoders improved on uniform six-bit
+activations on 100 validation images. In every case, however,
+omitting the pair costs gave still lower measured error. The
+pair terms in Eq.~\eqref{eq:rgb} describe sums of isolated output
+changes. In contrast, the interactions in Eq.~\eqref{eq:tap-pbqp}
+describe a linear operation with known inputs.

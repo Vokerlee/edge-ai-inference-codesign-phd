@@ -1,15 +1,16 @@
 \section{Conclusion}
 
-For a fixed decoder file size, the choice of codes determines
-preview quality. The triangular bound makes that choice cheaper
-without changing the result of an exhaustive four-weight decision.
-On generated FLUX.1 inputs the mixed codes reduced image error
-at similar decoding times. The compressed preview still lost
-quality relative to FP32. Both tested decoders share a topology.
+For a fixed decoder size, the choice of representable weights
+affected image quality more than refining the choice between
+two flexible codebooks. In our generated previews, joint selection
+improved on independent switches. The comparison with a single
+choice per channel was inconclusive. The compressed preview still
+lost quality relative to FP32. Both decoders share a topology.
 
-The two problems have different limits. For weights, the local
-objective is exact and the sequence of decisions is heuristic.
-For activation widths, the verified optimum of a fitted objective
-can give worse outputs than a simpler predictor. All timings
-measure CPU work. The companion covers the CUDA prototype and
-the costs of preparing its inputs.
+The triangular bound preserves each four-weight decision and
+reduces the cost of finding it. Forming the quadratic still takes
+enough time to limit the benefit to the exporter. Reusing the
+products of overlapping windows reduced this cost without changing
+the files on the two tested hosts. All timings measure CPU work.
+The companion covers the CUDA prototype and the cost of preparing
+its inputs.

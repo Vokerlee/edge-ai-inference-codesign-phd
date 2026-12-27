@@ -68,7 +68,7 @@ in the centered calibration comparison.
 | Can a different compiler choice matter? | [Register certificate](parts/registers.tex), [full replay](parts/schedule.tex) | Graph moves and instruction scheduling are distinct interventions. One scheduling trigger among 13 shapes. |
 | Was CUDA faster? | [Prototype source](parts/prototype.tex) and [input buffers](parts/dispatch.tex) | No GPU acceleration result. Device launch, traffic, shared memory and hardware diversity require separate measurements if making that claim. |
 
-## Generated inputs in the abstract
+## Generated inputs and matched export
 
 Check [all eleven compressed files](https://github.com/Vokerlee/tensor-inference-experiments/tree/97dd1a21eb3de16ea0d27edfd8ac80d4ba35d18a/reports/statistics/2026-12-27-pbqp-generated), not just the three group-feedback rows.
 Use the published RGB image as reference for 41.2% and 14.8%.
@@ -78,6 +78,16 @@ The 64 scored items are separate and have no role in fitting.
 Their timing excludes generation. Report the FP32 quality gap,
 the largest refinement error and the calibration hash difference.
 A cross-CPU export can yield different files.
+
+Keep the [wider alphabet control](https://github.com/Vokerlee/tensor-inference-experiments/tree/612bd79548e510d75cc5f1e6dd3c6a6fb07a6aab/reports/statistics/2026-12-27-pbqp-alphabet)
+on the first 64 inputs separate from the [switch comparison](https://github.com/Vokerlee/tensor-inference-experiments/tree/612bd79548e510d75cc5f1e6dd3c6a6fb07a6aab/reports/statistics/2026-12-27-pbqp-taps)
+on the next 96. Check the 50.75%, 26.19%, 5.92% and 2.42% reductions
+against dense, two-slot, magnitude and independent controls respectively.
+The 1.10% reduction against one choice per channel is inconclusive.
+All refer to the ratio of mean errors against the published image.
+Use the [batched control](https://github.com/Vokerlee/tensor-inference-experiments/tree/612bd79548e510d75cc5f1e6dd3c6a6fb07a6aab/reports/statistics/2026-12-27-pbqp-batching)
+for the 1.09 and 1.45 export ratios. They refer to a fixed mixed codebook
+and include writing the file. They do not measure switch optimization.
 
 ## Publication checks
 
