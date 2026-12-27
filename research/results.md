@@ -7,6 +7,29 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When side data fit the result allocation
+
+[Derivation](../notes/core/packing-answers-before-a-common-reply.pdf) · [TeX](../notes/core/packing-answers-before-a-common-reply.tex) ·
+[Logical step](#when-four-bits-cannot-meet-the-lane-budget)
+
+A block with one future reply can store a stream per reply.
+When the total length fits the ordinary writes and no selected
+bundle exceeds one row, bounded queues absorb alignment.
+With a separate unpredictable reply per packet, the same
+layout can straddle rows. Cyclic word banks give a second
+sufficient design.
+
+The 48-lane implementation trades five early products and
+five vector additions for eight prepared forecasts and all
+their corrections in exactly five 128-word rows. This uses
+a different code from the [42-lane check](applications.md#bf16-memory-step).
+The logical five-bit threshold alone does not force a new
+activation store. One preloaded late bank still leaves at least
+24 missing rows for some reply. The 42-lane code meets that
+row bound with selective placement. The five-addition code
+needs at least 26. Equal side alphabets can have different
+service costs. No measured latency follows.
+
 ## When four bits cannot meet the lane budget
 
 [Theorem and construction](../notes/core/a-memory-step-for-integer-corrections.pdf) · [TeX](../notes/core/a-memory-step-for-integer-corrections.tex) ·
