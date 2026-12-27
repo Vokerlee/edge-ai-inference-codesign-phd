@@ -89,6 +89,18 @@ Use the [batched control](https://github.com/Vokerlee/tensor-inference-experimen
 for the 1.09 and 1.45 export ratios. They refer to a fixed mixed codebook
 and include writing the file. They do not measure switch optimization.
 
+## Primary application evidence for the abstract
+
+[The complete second shard](https://github.com/Vokerlee/tensor-inference-experiments/tree/401bdd9acec7a424fcf69ec8c5c1d321bb79c7e6/reports/statistics/2026-12-27-pbqp-confirmation) has
+250 new records. Check all three overlap keys. The primary metric
+compares with the published image, not with FP32. Keep the 53.52%
+and 26.32% descriptive gains against fixed formats distinct from
+the 2.77% gain against independent switches. The latter has a
+99% paired interval of 0.47–5.53%. Report the unresolved comparison
+with choosing one codebook per channel, both near ties against
+upgrade controls, and the higher accuracy of larger per-tap INT4.
+Do not present the smaller file as a working-memory bound.
+
 ## Combining proposals
 
 - [Location and scheduling](https://github.com/Vokerlee/tensor-inference-experiments/tree/da1ba71040143b690a024a9fbea2b4955875ea38/reports/statistics/2026-12-27-pbqp-order) distinguishes cyclic order from a fixed spatial effect. [Allocation checks](https://github.com/Vokerlee/tensor-inference-experiments/tree/da1ba71040143b690a024a9fbea2b4955875ea38/reports/statistics/2026-12-27-pbqp-components) certify 66 small capacity problems, not the nine-choice problems.

@@ -9,6 +9,8 @@ The [English submission abstract](submission-en.txt) and [manuscript](article.te
 the 524,108-byte decoder files and parallel code selection. The
 [companion](evidence.tex) preserves the earlier controls and device analysis.
 
+**Main application test.** [The complete second shard](https://github.com/Vokerlee/tensor-inference-experiments/tree/401bdd9acec7a424fcf69ec8c5c1d321bb79c7e6/reports/statistics/2026-12-27-pbqp-confirmation) contains 250 disjoint FLUX.1 examples. The 53.5% and 26.3% gains in the abstract change the code sets. The 2.77% comparison keeps the two available codebooks fixed. An exact choice of upgrades did not establish a gain over sequential greedy. See [the earlier development sets](parts/development.tex) separately.
+
 1. [Which code should be selected?](parts/quartet.tex) The [triangular bound](figures/bound.tex) prunes a prefix when later entries cannot repair its error. The [matched measurements](https://github.com/Vokerlee/tensor-inference-experiments/tree/76aed1965875e12ebde96ae2ca2849fb0ca5c64d/reports/statistics/2026-12-27-pbqp-tree) cover 608,256 decisions. Keep preparation and execution times separate.
 2. [Which output should be preserved?](parts/runtime.tex) The [feedback comparison](https://github.com/Vokerlee/tensor-inference-experiments/tree/76aed1965875e12ebde96ae2ca2849fb0ca5c64d/reports/statistics/2026-12-27-pbqp-feedback) isolates code geometry and remaining real weights. A sparse alternative wins on TAESD3 source MSE.
 3. [How is the file executed?](parts/expansion.tex) The [integer expansion study](https://github.com/Vokerlee/tensor-inference-experiments/tree/76aed1965875e12ebde96ae2ca2849fb0ca5c64d/reports/statistics/2026-12-27-pbqp-grid) distinguishes file length, resident weights and unpacking cost.
