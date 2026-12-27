@@ -30,6 +30,14 @@ where the decision could reverse. If retuning the ordinary tile
 closes the gap, withdraw the need for the extra capability there.
 Keep the fixed-width theorem within its original scope.
 
+## Transfer after a negative result
+
+Use [the same design rule](RESEARCH.md#derive-a-replacement-after-a-rejection)
+to decide which assumption failed, what can change in software and
+what hardware capability would still be needed. Preserve the rejected
+case. Test a new design on an independently justified contract.
+A second example is useful when it tests a prediction of the method.
+
 ## Route through the work
 
 1. **Foundation, V1–V2.** Establish the mathematical claim, assumptions, construction and counterexample. Compare the nearest method under V4 as soon as the claim is precise.
