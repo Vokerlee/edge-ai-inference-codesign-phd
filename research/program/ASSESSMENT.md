@@ -171,8 +171,9 @@ static preparation from service at mixed lengths.
 [Bias service](history/V5.md#v5-029) can remove a hardware need.
 
 [Overlap](history/V5.md#v5-031) hides gains.
-[Packing](history/V5.md#v5-032) can eliminate a port.
+[Packing](history/V5.md#v5-032) can hide a port or
+[storage](history/V5.md#v5-033).
 
 **Missing.** Independent service evidence.
 
-**Reviewed through.** [V5-032](history/V5.md#v5-032).
+**Reviewed through.** [V5-033](history/V5.md#v5-033).

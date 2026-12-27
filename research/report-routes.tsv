@@ -1,4 +1,4 @@
-# 028e46e212ba77efbf3592668f5bc1788c7c876b
+# 50d0c0ce4a6943cbdbd9bf554b4cb1baf67bd926
 reports/2026-11-23-decoder-feedback.md	precision/case-formats-1.md
 reports/2026-11-23-paired-precision.md	precision/case-scaling-1.md
 reports/2026-11-23-spatial-feedback.md	precision/case-rounding-1.md
@@ -176,3 +176,4 @@ reports/statistics/2026-12-26-mobile-scale	schedule/application-mobile.md
 reports/statistics/2026-12-26-taesd-receiver	memory/foundation-windows.md
 reports/statistics/2026-12-26-taesd-shared-input	memory/foundation-windows.md
 reports/statistics/2026-12-27-ordered-join	schedule/foundation-all.md
+reports/statistics/2026-12-27-side-record	schedule/foundation-all.md

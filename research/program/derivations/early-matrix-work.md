@@ -173,6 +173,17 @@ views also check the packing of partial sums before buying
 another read port. Two adjacent reads are a logical count.
 One word per output can sometimes supply both.
 
+## Does the logical record require new memory?
+
+[Complete bundle packing](../../results.md#when-side-data-fit-the-result-allocation)
+can place the answers for every scale and all correction digits
+in the original five product rows. The timing includes alignment
+queues. Check whether the graph shares one reply over packets.
+A different decision per row changes the required address support.
+This layout cannot supply missing weights. For one late bank,
+count the uncached rows across all replies before claiming a
+shorter tail.
+
 ## What to decide from the evidence
 
 [MobileNetV2](../../applications.md#mobile-scale) tests arithmetic

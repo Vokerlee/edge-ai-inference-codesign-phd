@@ -1,0 +1,241 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newtheorem{lemma}{Lemma}
+\title{Can a wider correction record fit the existing result store?\\
+\large Packing complete answers before a common scale decision}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A bound on side information does not specify which physical
+memory must contain it. When a batch shares one reply, a
+compiler can stream all prepared answers into the same allocation
+as the original partial products, including the corrections.
+We give a general service test, construct a different 21-state
+code for that test, then identify a remaining bottleneck at the
+weight input.
+
+\section{A layout controlled by the scope of the reply}
+
+A batch has $N$ packets. Every $e$ ticks the preparer finishes
+one packet, containing $r$ literal bundles of lengths $s_t$ words,
+one per possible reply. Only the selected bundle will be used.
+A single memory port reads or writes a complete row of $W$
+words per tick. The write and read phases are disjoint.
+Assume
+\[
+           0<s_t\le W,\qquad \sum_t s_t=eW .
+\]
+Unused space can be padded to reach equality when $e\le r$.
+The service model permits alignment buffers and internal
+packing. The row port is the charged resource.
+
+\begin{theorem}\label{pack}
+If $W$ divides $N$, a common reply permits $eN$ aligned
+writes at one row per tick and delivery of one selected packet
+per tick after the reply, with $eN$ rows total. Delay the
+first write by $r-1$ ticks after the first packet is ready.
+Fewer than $r$ incomplete rows and at most $e+r-1$ queued
+complete rows suffice for packing. The read buffer needs at
+most two rows. For arbitrary $N$, padding the final row of
+each stream costs at most $r-1$ more rows.
+\end{theorem}
+\begin{proof}
+Allocate one contiguous stream per reply. Append packet
+bundles to their respective streams. After $j$ packets the
+number of complete rows is
+\[
+   B_j=\sum_t\left\lfloor j s_t/W\right\rfloor,\qquad
+   ej-(r-1)\le B_j\le ej .
+\]
+The lower bound covers all writes before the next packet
+after the initial delay. At packet arrival the number of
+rows waiting is at most
+$ej-\max(0,e(j-1)-(r-1))\le e+r-1$.
+At the end $B_N=eN$ for the divisible case. For any $N$,
+rounding up the individual stream lengths gives at most
+$eN+r-1$ rows. For a common reply, use just its stream.
+Whenever fewer than $s_t$ words are buffered, read one more
+row, then consume $s_t$. After consumption fewer than $W$
+words remain. A synchronous read adds the initial port latency
+with one request per tick.
+\end{proof}
+
+This is an upper bound allowing elastic packing and separate
+stream bases. If individual replies arrive without lookahead,
+the same layout can require two different rows for a straddling
+bundle. With $W$ independently addressed one-word banks, an
+alternative layout concatenates the $r$ bundles within each
+packet and distributes consecutive words cyclically. A bundle
+spans at most two rows and never repeats a bank. A split read
+and rotation can then serve any individual reply in one access.
+These are different sufficient implementations. Failure of
+one stream layout is no lower bound for all possible encoders.
+
+\section{A code designed for a vector adder}
+
+Take the \href{a-memory-step-for-integer-corrections.pdf}{eight-shift contract}
+with 112 ready BF16 channels, 208 new byte channels and one
+256-lane late issue per position. There are 128 outputs and
+signed byte weights, including $-128$. The previous
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/50d0c0ce4a6943cbdbd9bf554b4cb1baf67bd926/reports/statistics/2026-12-27-side-record/README.md}{finite audit}
+checks a 42-correction construction. Here we may spend up
+to 48 corrections to simplify the circuit.
+
+For $|x|\le127$ put $f_i=\operatorname{RNE}(x/2^i)$,
+$i=0,\ldots,7$, using ties to even. The coordinates
+$y_i=f_i-\sum_{j>i} f_j$ are binary up to a common sign.
+Use the three-coordinate record
+\[
+ z=(y_0-y_3,\ y_2-y_5,\ y_5)
+  =(f_0-f_1-f_2-2f_3,\ f_2-f_3-f_4-2f_5,\ f_5-f_6-f_7).
+\]
+Its first entry has three possibilities independent of the
+other two on the full lower cube. The last two are an invertible
+change of two bits with common sign, giving seven choices.
+These 21 states occur on the low BF16 grid alone. The code
+meets the minimum for the 48-lane cap.
+
+Divide the 112 old channels into seven groups of 16. Assign
+the following triples of replies, one per group:
+\[
+  026,\quad 036,\quad 045,\quad 136,\quad 137,\quad
+  145,\quad 247 .
+\]
+For a triple $J$, solve for a correction $d$ supported on
+$J$ whose three expressions above give $z$. The determinant
+of each three-column system is $\pm1$. To check magnitudes,
+write $z=(u,v,w)$. The last selected position is 5, 6 or 7.
+Its digit is $w,-w,-w$ respectively. For groups containing
+position 5, the digit at 4 is $-v-2w=-(y_2+y_5)$.
+In groups containing 3 its digit is $-v$. In group 026
+the digit at 2 is $v$. In group 247 the digits at 2 and
+4 are $-u$ and $-u-v$. The digit at 0 or 1, when present,
+is obtained from the first equation and has magnitude at
+most three. Thus three signed bits suffice at each of the
+three selected positions. This expansion trades extra stored
+bits for direct access to the selected digits.
+
+Form five native products on digits $f_i-d_i$ for
+$i=1,3,4,6,7$. These digits fit signed INT8. Write $H_i$
+for each corresponding partial output vector. Linearity
+and the three zero relations on $f-d$ give the rest:
+\[
+ H_5=H_6+H_7,\qquad
+ H_2=H_3+2H_5+H_4,\qquad
+ H_0=H_1+H_2+2H_3.
+\]
+Use return order $6,7,3,4,1$. Counting the first return
+at tick zero, one vector addition per tick suffices at
+ticks one through five. Form $H_5$, then $H_3+2H_5$,
+then $H_2$, then $H_1+H_2$, then $H_0$. This uses a
+one-bit shift at one input and one-cycle forwarding.
+The next packet's first return can coincide with tick five.
+A late issue uses the selected corrections together with
+the 208 new digits. Add its return to $H_t$ for exact
+integer equality.
+
+\section{The complete row allocation}
+
+For reply $t$ let $m_t$ bound the true digit magnitude,
+$n_t$ count the selected corrections and $d_t^*$ bound
+one correction. Then $|H_t|$ per output is at most
+$128(112m_t+n_t d_t^*)$. The following signed field widths
+$b_t$ cover both signs.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Reply &0&1&2&3&4&5&6&7\\
+\midrule
+$m_t$ &127&64&32&16&8&4&2&1\\
+$n_t$ &48&48&32&48&48&32&48&32\\
+$d_t^*$ &3&3&1&1&2&1&1&1\\
+$b_t$ &22&21&20&19&18&17&17&16\\
+$s_t$ in 32-bit words &93&89&85&81&77&73&73&69\\
+\bottomrule
+\end{tabular}
+\end{center}
+Pack 128 predictions in $4b_t$ words and up to 48
+three-bit corrections in five words. Pad unused bits.
+The eight lengths sum to 640 words, exactly five rows of
+128 words. Theorem~\ref{pack} applies. At most 20 row
+equivalents cover the incomplete and queued rows, or 10 KiB
+outside the main allocation. This space, the packer and
+local latches are real implementation costs.
+
+\paragraph{Schedule.}
+Let $\lambda$ ticks elapse from issue to the start of the
+return tick. The first early issue starts at time zero.
+The first complete packet is ready at $\lambda+6$.
+Writes may start at $\lambda+13$ and finish at
+$\lambda+13+5N$ for $128\mid N$. A reply then starts the
+read phase. The issue stream needs one unpacked bundle and
+208 fresh bytes per tick. It takes $N$ further issues, plus
+the initial read and unpack latency. The selected forecasts
+must be held until their products return, requiring up to
+$\min(N,\lambda)$ vectors for a synchronous issue stream
+with immediate handoff at return. Allow a pipeline register
+at the adder input and one final vector addition per packet.
+
+Thus $6N+\lambda+13$ plus read and unpack startup is a
+sufficient repetition period with these disjoint phases
+if the early input is available when the previous late issues
+end. Final addition may trail the issue window. Shift that
+addition one tick relative to the register returns to leave
+room for the preceding packet and use the same adder as for
+preparation. Also provide a digit producer accepting one
+112-element BF16 row every five ticks, storage for corrections
+until packing, and an independent output sink. The presented
+service is conditional on those throughputs. The result store
+alone takes $2560N$ bytes. At 2 MiB it fits at most 768
+packets in whole groups of 128, before other uses.
+
+\section{A bottleneck that packing does not remove}
+
+Suppose the late issue reads original weights only. Even
+allowing arbitrary preload into one late bank, at most
+$H=48$ ready rows fit beside the 208 new rows. Each ready
+channel needs a correction under at least three shifts by
+independence of the eight digit functions and the five
+early inputs. Hence at least one reply needs
+\[
+             \left\lceil 3(112-H)/8\right\rceil=24
+\]
+uncached ready rows. Evicting a compulsory new row to cache
+one more ready row cannot improve this bound, since the
+compulsory row then costs one for every reply. A 256-byte
+loader needs at least 12 ticks for the missing W8 rows.
+This counts first use on one panel. It assumes no other
+accessible copy or preloaded alternative view.
+
+The 42-lane construction in the
+\href{a-memory-step-for-integer-corrections.pdf}{memory-step proof}
+reaches this row bound with individual placement. Cache six
+of the fourteen channels in each of eight groups. Each
+reply requires three groups, each missing eight rows. In
+contrast, the five-addition construction uses two of the
+first five replies on every ready channel. With 64 uncached
+rows this forces at least $\lceil128/5\rceil=26$ missing rows
+for some reply. The two codes are optimal for the same
+logical alphabet and can have different preload costs.
+
+\paragraph{Decision.}
+Do not buy a separate five-bit store solely from the logical
+threshold. A shared reply permits ordinary row addressing.
+For one active weight bank, include post-reply loading even
+with ideal weight placement. With resident selectable views,
+account for the storage and the selection path instead.
+None of these service bounds measures hardware execution.
+\end{document}

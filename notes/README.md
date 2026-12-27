@@ -90,6 +90,7 @@ Step 112 derives a bounded two-register decoder and its exact read price.
 Step 113 separates logical reads, physical words and the period of a stream.
 Step 114 proves how many record states remain after early products.
 Step 115 determines when a late lane cap forces a larger alphabet.
+Step 116 tests whether that alphabet requires a physical extension.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -293,6 +294,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 113. [Period and latency at a streaming projection](core/period-and-latency-at-a-streaming-projection.pdf) · [TeX](core/period-and-latency-at-a-streaming-projection.tex) | Derive the sustainable period under a late deadline. A ternary record and packed partials can remove the need for another read port. |
 | 114. [The information left after early products](core/the-information-left-after-early-products.pdf) · [TeX](core/the-information-left-after-early-products.tex) | A change of basis and a direct-sum argument give an exact memory law even with joint encoding and output mixing. |
 | 115. [When one more bit saves a matrix issue](core/a-memory-step-for-integer-corrections.pdf) · [TeX](core/a-memory-step-for-integer-corrections.tex) | A cap on corrected coordinates forces 21 rather than 15 states per channel. A dense weight family withstands independent output scaling. Separated weights escape. |
+| 116. [Packing answers before a common reply](core/packing-answers-before-a-common-reply.pdf) · [TeX](core/packing-answers-before-a-common-reply.tex) | A length test gives an ordinary streaming layout. A five-addition code fits the old allocation but a weight bank still needs a refill. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

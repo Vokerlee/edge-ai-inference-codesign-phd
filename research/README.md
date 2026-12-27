@@ -8,6 +8,8 @@
 links remaining information to correction lanes. The minimum
 alphabet for one budget can be impossible at the other.
 [The finite program](applications.md#bf16-memory-step) checks both directions.
+[Physical packing](results.md#when-side-data-fit-the-result-allocation)
+can absorb the increase while weight access stays limiting.
 
 [A repeated deadline](results.md#period-and-deadline-at-a-join)
 can justify early work even when it cannot increase throughput.

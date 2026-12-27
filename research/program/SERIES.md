@@ -170,7 +170,7 @@ and [reuse](history/V5.md#v5-026) determine which
 [certificate](METHODS.md#certifying-choices-for-the-family) and
 [causality](METHODS.md#when-one-graph-can-represent-another-in-a-device-comparison).
 
-**Defense impact.** [Cold](history/V3.md#v3-024) and [streaming](history/V5.md#v5-032) differ.
+**Defense impact.** [Packing](history/V5.md#v5-033) weakens the hardware claim.
 
 **Limit.** Known programs, reservations and safe masks can
 overstate necessary resources. Archived trials guided design.

@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Does the side-record requirement force a physical change when product words and argument traffic can be repacked?
-- **Known.** [The memory step](../results.md#when-four-bits-cannot-meet-the-lane-budget) and [independent program](../applications.md#bf16-memory-step) separate 15 and 21 states. The latter saves a late issue in one deployment.
-- **Next.** Compare complete live storage and simultaneous accesses. Let software use spare result bits and native layouts. Seek a real reason to change a chip or retain a compiler-only result.
-- **Stop.** A logical field width or an isolated issue count cannot justify a physical extension.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can a graph transformation change the value of knowing a scale early under the same numerical target?
+- **Known.** [The memory step](../results.md#when-four-bits-cannot-meet-the-lane-budget) concerns logical information. [Physical packing](../results.md#when-side-data-fit-the-result-allocation) can absorb the bits. The weight stream remains a constraint.
+- **Next.** Return to causal video convolution. Use an existing cache geometry, compare direct and transformed operands and check whether an early matrix issue can replace a late one without increasing total work.
+- **Stop.** Compare exact targets, transformed widths and all useful compiler schedules. Do not turn a count on an isolated packet into a device claim.
 
 ## Questions for the defense
 
@@ -19,7 +19,7 @@
 | [V2 · Unity](ASSESSMENT.md#v2) | Separate optima can conflict. | Test mixed outputs. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | BF16 step survived a converse audit. | Test service independently. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Locality and native range hold together. | Check register assumptions. |
-| [V5 · Application](ASSESSMENT.md#v5) | Period and latency differ. | Validate the bottleneck. |
+| [V5 · Application](ASSESSMENT.md#v5) | Packing absorbs a logical deficit. | Locate a real exposed path. |
 
 ## Route through the work
 
