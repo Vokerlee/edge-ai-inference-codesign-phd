@@ -328,3 +328,48 @@ a further 23.18~s including initial packing and excluding file
 loading. Each method was fitted once. Adding the two exact files
 cost extra fitting time without changing the decision. Only one
 file is needed after selection.
+
+\subsection{How much does one image influence a comparison?}
+
+For image $i$, let $b_i$ and $a_i$ be the baseline and candidate
+MSE, respectively. Split their difference into a saving and a loss.
+Write $[t]_+=\max(t,0)$. The total saving $S$, total loss $L$ and
+relative gain $g$ are
+\begin{equation}
+ S=\sum_i[b_i-a_i]_+,\qquad L=\sum_i[a_i-b_i]_+,\qquad
+ g=\frac{S-L}{\sum_i b_i}.
+\end{equation}
+Count wins where $a_i<b_i$. Recompute $g$ after dropping
+each image in turn from both sums and the denominator. Keep
+the chosen files fixed throughout.
+
+\begin{table}[H]
+ \centering
+ \caption{Sums of image MSE differences and gain after omitting
+ one test image. Both sums use the original MSE units. There
+ were no ties. Shards 2--4 each contribute 250 images and shard
+ 5 contributes 120. On shard 4 both fits use photo calibration.
+ On shard 5 the candidate is the selected generator pair file.}
+ \label{tab:influence}
+ \begin{tabular}{@{}llrrrr@{}}
+ \toprule
+ Shard & Candidate vs control & Wins & $S$ & $L$ & Omit one, \%\\
+ \midrule
+ 2 & Joint vs dense & 244 & 0.440134 & 0.001401 & 52.09 to 54.10\\
+ 2 & Joint vs two slots & 244 & 0.137648 & 0.001548 & 26.05 to 26.52\\
+ 2 & Joint vs independent & 148 & 0.019855 & 0.008995 & 2.28 to 2.93\\
+ 3 & Exact vs single & 215 & 0.025474 & 0.002326 & 6.13 to 6.53\\
+ 4 & Exact vs pair & 64 & 0.003658 & 0.023151 & $-5.68$ to $-5.16$\\
+ 5 & Selected vs photo pair & 91 & 0.015417 & 0.005938 & 5.01 to 6.52\\
+ 5 & Selected vs generator exact & 67 & 0.004070 & 0.004982 & $-1.02$ to $-0.05$\\
+ 5 & Selected vs generator single & 50 & 0.003332 & 0.007746 & $-3.17$ to $-1.87$\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The selected file beat generator exact on 67 of 120 images
+(Table~\ref{tab:influence}). The combined loss on the other 53
+outweighed these savings. Removing any one image preserved the
+sign in each displayed comparison~\cite{records}. These ranges
+describe sensitivity to one observation. They do not replace
+confidence intervals or address a change of calibration data.
