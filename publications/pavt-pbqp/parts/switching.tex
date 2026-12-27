@@ -63,65 +63,27 @@ describes the remaining 82 records, which tested a different use
 of the same bytes. It packs redundant scale information more
 compactly and upgrades up to 92 taps per layer to four bits.
 
-\subsection{Confirmation on 250 generated images}
-\label{sec:confirmation}
+\paragraph{Which gains persist?}
+On the complete second shard of 250 previously unused records,
+joint switching reduced image MSE by 53.52\% relative to dense
+three-bit weights and by 26.32\% relative to two four-bit slots
+at equal file size. Both comparisons change the codebook. With
+the same two codebooks available, the gain over independent
+switching was 2.77\% (paired 99\% interval 0.47--5.53\%).
+A simpler rule selecting the better grid per channel remained
+competitive. With the alternative use of spare bits, exact and
+greedy upgrades differed by only 0.003\% in image MSE.
+The companion gives all five planned contrasts and their controls.
 
-Before loading the complete second shard, we fixed the files
-and five comparisons. All 250 input IDs, latent hashes and image
-hashes were unique and absent from the first shard. For each
-comparison we compute one minus the ratio of mean MSE values
-against the published images. We resampled the same image indices
-for both methods 20,000 times and report percentile intervals at
-99\% per comparison, a Bonferroni adjustment for five contrasts.
-These intervals are conditional on the fitted files.
-
-\begin{table}[H]
- \centering
- \caption{TAEF1 on the complete second shard. Image and FP32
- MSE are multiplied by $10^6$. Higher structural similarity
- (SSIM) is better~\cite{ssim}. The last column gives median
- time to decode one latent tensor in milliseconds.}
- \label{tab:confirm}
- \begin{tabular}{@{}lrrrrr@{}}
- \toprule
- File & Bytes & Image & FP32 & SSIM & Time\\
- \midrule
- Original FP32 & 4,917,772 & 1069 & 0 & .917 & 859.7\\
- Dense three-bit & 524,108 & 3279 & 3337 & .848 & 606.7\\
- Two four-bit slots & 524,108 & 2069 & 1986 & .846 & 607.4\\
- Mixed & 524,108 & 1667 & 1510 & .870 & 603.6\\
- Magnitude budget & 524,108 & 1604 & 1435 & .876 & 608.6\\
- One choice per channel & 524,108 & 1542 & 1367 & .882 & 605.9\\
- Independent switches & 524,108 & 1568 & 1399 & .882 & 606.3\\
- Joint switches & 524,108 & 1524 & 1343 & .884 & 609.4\\
- Guarded upgrades & 524,108 & 1515 & 1341 & .880 & 608.7\\
- Greedy upgrades & 524,108 & 1497 & 1316 & .884 & 607.6\\
- Joint upgrades & 524,108 & 1497 & 1321 & .885 & 606.4\\
- Dense INT4 per channel & 642,380 & 1591 & 1447 & .876 & 603.7\\
- Dense INT4 per tap & 676,172 & 1394 & 1203 & .888 & 607.8\\
- \bottomrule
- \end{tabular}
-\end{table}
-
-Joint switching reduced image MSE by 4.97\% against the magnitude
-budget (interval 3.37--6.61\%) and 2.77\% against independent
-switches (0.47--5.53\%). The gain over one choice per channel
-was 1.15\% ($-0.92$ to $3.05$\%). Joint upgrades improved on a
-guarded ranking by 1.20\% ($-0.96$ to $3.68$\%) and on greedy
-recomputation of marginal gains by only 0.003\% ($-1.80$ to
-$1.89$\%). The last three comparisons are inconclusive.
-
-For context, joint switching outperformed dense three-bit weights
-on 244 of 250 images. It also outperformed two four-bit slots
-on 244 images. The respective reductions in mean image MSE were
-53.52\% and 26.32\% (Table~\ref{tab:confirm}). These comparisons
-change the available vectors as well as their selection. The two
-dense INT4 files use integers from $-8$ to 7, with one step per
-channel or per tap. Per-tap INT4 outperformed every smaller file.
-
-Four EPYC 7763 threads decoded one input at a time with resident
-weights. We shuffled method order per image after three warm-ups.
-The original file size counts only FP32 parameters. The other
-sizes include metadata. Timing excludes generation and file
-loading. The published image is a numerical reference and does
-not measure human preference.
+\paragraph{Sensitivity to refitting.}
+On one EPYC 9V74 we refitted seven rules on eight disjoint sets
+of eight BSDS500 training photos and scored each file on the same
+32 development inputs. Joint switching beat dense and two-slot
+codes on all eight fits. It beat independent switching on five,
+with an average gain of 0.36\% in aggregate MSE. A further control
+made the best strictly improving single switch or reversal until
+none remained. On the layer inputs reached by this descent rule,
+joint selection lowered the local calibration loss in all
+$8\cdot33=264$ comparisons. Yet the jointly fitted files had
+lower image MSE in only one of eight fits. The earlier 2.77\%
+reduction is conditional on the original calibration.

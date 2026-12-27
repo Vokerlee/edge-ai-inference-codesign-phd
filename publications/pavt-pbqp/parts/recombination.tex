@@ -101,36 +101,110 @@ two options have identical costs for every possible neighbor,
 the earlier one suffices. We check that the returned cost equals
 the sum of the original entries.
 
+\paragraph{Why keep the remainders?}
+We saved one row per model and layer. On these 66 problems,
+dropping the corrections in Eq.~\eqref{eq:restore} changed ten
+assignments, all ties in the original objective. We then reduced
+the precision of the guide to signed magnitudes of at most 127
+with one power-of-two scale per row. The uncorrected search now
+lost 25 optima. Restoring the corrections recovered every original
+assignment, at the cost of more visited prefixes. The companion
+compares alternative guides on these same tables.
+
+\subsection{How much time does the complete writer save?}
+
+A stronger table-only bound splits the nine positions into triples.
+For two fixed triples, we can minimize their interactions with
+the third independently. This relaxation permits two different
+assignments of the last triple. To tighten it, require agreement
+on progressively more positions until all three agree. The
+companion gives the cost decomposition and its checks.
+
+For each decoder, use one AMD EPYC 7763 host. Begin with the
+original model and eight encoded photographs. In each trial
+refit all 33 filters, write the file and stop the timer. Reload
+it and check equality on the calibration inputs. Include all
+proposals and bound construction. Randomize method order within
+each round and discard one warm-up round. Every exact method
+reproduced the same 2,112 decisions and identical file bytes
+per model in all six rounds~\cite{records}.
+
 \begin{table}[H]
  \centering
- \caption{One paired traversal of each decoder. Seconds for
- 2,112 problems per model on four CPU workers. Each bound includes
- its own preparation. Common proposal generation is separate.}
+ \caption{Median of five measured rounds in seconds. Search is
+ part of the total. Only the search worker count varies in the
+ residual comparison. The rest of the writer uses up to four threads.}
  \label{tab:bound}
- \begin{tabular}{@{}lrrrr@{}}
+ \begin{tabular}{@{}lrrrrr@{}}
  \toprule
- Decoder and CPU & Proposals & Projection & Residual & Of which guide\\
+ & & \multicolumn{2}{c}{TAESD3} & \multicolumn{2}{c}{TAEF1}\\
+ Method & Workers & Search & Total & Search & Total\\
  \midrule
- TAESD3, Xeon 6975P-C & 9.30 & 63.83 & 3.31 & 0.39\\
- TAEF1, EPYC 7763 & 12.03 & 83.99 & 2.77 & 0.60\\
+ Projection & 4 & 89.73 & 119.50 & 83.86 & 114.09\\
+ Split triples & 4 & 46.68 & 76.56 & 42.47 & 72.79\\
+ Residual & 1 & 9.06 & 38.72 & 5.08 & 35.19\\
+ Residual & 4 & 4.63 & 34.38 & 2.76 & 32.97\\
+ Descent only & 4 & 0.014 & 29.47 & 0.016 & 30.16\\
  \bottomrule
  \end{tabular}
 \end{table}
 
-At each layer, we randomly ordered the two searches and checked
-all 64 output channels before advancing. Across the 4,224 problems,
-every selected label and objective agreed (Table~\ref{tab:bound}).
-On TAESD3 the number of visited prefixes fell from 5.93 billion
-to 182 million. On TAEF1 it fell from 5.54 billion to 90 million.
-These counts explain part of the change in time, since processing
-a prefix also differs between methods.
+Relative to splitting, the median paired speedups of the entire
+writer were $2.23\times$ and $2.21\times$. Compared with
+projection they were $3.47\times$ and $3.46\times$. Adding
+three workers to the residual search accelerated this stage by
+$1.96\times$ and $1.84\times$, but the entire writer by only
+$1.13\times$ and $1.08\times$. Generating proposals alone took
+about 12 seconds per model. Descent stopped earlier and produced
+different files (Table~\ref{tab:bound}).
 
-In a separate experiment on Xeon 6975P-C hosts, we reloaded and
-evaluated each file on the same 200 test photographs. On TAEF1,
-recombination reduced photo MSE by 4.38\% relative to the original
-order, 1.16\% relative to selecting a complete proposal per row and
-2.73\% relative to the best of nine descent results per row. On
-TAESD3 it increased photo MSE by 0.26\% relative to the original
-order (paired 95\% interval from $-0.10$ to $0.61$\%). Exact search
-has a local guarantee only. The companion gives the individual
-errors and additional controls.
+\subsection{Does completing the search improve previews?}
+
+For TAEF1 we fixed four comparisons before loading the third
+shard~\cite{teacher,records}. Its 250 identifiers, latent hashes
+and image hashes were unique and absent from both earlier shards.
+Each method fitted its own layers in sequence, starting from
+the same model and eight photographs. We then decoded the same
+latent tensors with each file. All five files occupy 524,108 bytes.
+The fits for this test ran on a Xeon 6975P-C. Their hashes differ
+from the EPYC timing experiment.
+
+\begin{table}[H]
+ \centering
+ \caption{TAEF1 on the third shard. Mean squared error (MSE)
+ against the published image is multiplied by $10^6$. Gain is
+ one minus the ratio of exact to control mean error. Wins count
+ images with strictly lower error under exact recombination.}
+ \label{tab:third}
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ Control & MSE & Gain & 98.75\% interval & Wins of 250\\
+ \midrule
+ One fixed order & 1495 & 8.95\% & 7.53--10.49\% & 232\\
+ Best intact row & 1515 & 10.16\% & 7.87--12.71\% & 210\\
+ Nine-start descent & 1454 & 6.37\% & 4.74--8.14\% & 215\\
+ Joint codebook switches & 1430 & 4.83\% & 3.51--6.19\% & 198\\
+ Exact recombination & 1361 & --- & --- & ---\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+We used 20,000 paired bootstrap resamples of the images and
+a Bonferroni adjustment for four contrasts (Table~\ref{tab:third}).
+These intervals describe the fitted files. The reference measures
+pixel fidelity to published images, including compression artifacts.
+It cannot establish a perceptual preference.
+
+On the inputs encountered by descent, exact recombination reduced
+the integer objective in 218 of 2,112 rows. The sum of layer
+means decreased by less than 0.02\%. This quantity weights all
+layers equally and only measures the immediate effect of
+substitution. Refitting later layers and propagating errors to
+the output can change the final effect.
+
+Dense four-bit weights with one scale per kernel position gave
+lower MSE (1230) at 676,172 bytes. FP32 gave 1037.
+On the separate set of 200 test photos, exact recombination
+improved on the fixed order by 4.38\% for TAEF1 but increased
+error by 0.26\% for TAESD3 (95\% interval for the increase
+$[-0.10,\,0.61]\%$). This limits the evidence for transfer.
