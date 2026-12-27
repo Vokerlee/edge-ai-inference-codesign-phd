@@ -8,6 +8,8 @@
 has a sharp value under arbitrary row releases. The same
 geometry can favor one sum or require two to meet a deadline.
 A full batch also forces activation headroom and live storage.
+[An entire denoiser matrix graph](applications.md#grouped-rows-in-a-latent-denoiser)
+limits the payoff even where a projection benefits.
 
 [A sharp memory step](results.md#when-four-bits-cannot-meet-the-lane-budget)
 links remaining information to correction lanes. The minimum
