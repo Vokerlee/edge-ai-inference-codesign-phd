@@ -148,9 +148,9 @@ and [timing](history/V1.md#v1-047).
 [repair](history/V2.md#v2-195) for [service](history/V5.md#v5-029).
 [Filters](history/V2.md#v2-198) change with [padding](history/V4.md#v4-033).
 [Cache](history/V3.md#v3-027) excludes a move.
-[Releases](history/V1.md#v1-050) price [returns](history/V5.md#v5-034).
-[Fusion](history/V2.md#v2-199) and [packets](history/V1.md#v1-051)
-preserve a [costly target](history/V3.md#v3-028).
+[Returns](history/V1.md#v1-050) depend on [scale](history/V5.md#v5-034).
+[Fusion](history/V2.md#v2-199), [packets](history/V1.md#v1-051),
+[replay](history/V3.md#v3-028) and [mixing](history/V2.md#v2-200).
 
 [Orders](history/V1.md#v1-045) constrain [replay](history/V2.md#v2-192).
 [Retiming](history/V4.md#v4-027) needs
@@ -158,7 +158,7 @@ preserve a [costly target](history/V3.md#v3-028).
 [Reductions](history/V5.md#v5-024), [skips](history/V5.md#v5-025)
 and [reuse](history/V5.md#v5-026) determine which
 [record](history/V1.md#v1-046) suffices.
-[Residual](history/V3.md#v3-020) and [tap](history/V3.md#v3-019) differ.
+[Residual](history/V3.md#v3-020) vs [tap](history/V3.md#v3-019).
 
 **Basis.** [Coupled errors](history/V2.md#v2-171),
 [service](history/V2.md#v2-184),

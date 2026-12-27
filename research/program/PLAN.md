@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). When do locally rounded matrix blocks preserve a normalized result for an unknown mixture?
-- **Known.** [Receiver replay](../applications.md#choosing-the-normalization-target) favors local scales with exact alignment. The [exact global rule](../results.md#when-one-possible-maximum-step-changes-a-packet) pays for distinguishable responses even when the application can tolerate errors.
-- **Next.** Separate within-block distortion and the cost of representing relative masses. Derive a sharp composition test and a hardware choice from the same graph.
-- **Stop.** A generic triangle bound alone cannot select a format. Require matching witnesses or a separating decision under a finite budget.
+- **Focus V4** · [Originality](ASSESSMENT.md#v4). How accurately can a normalized matrix input be represented when each integer lane has a cap but the total can change?
+- **Known.** [Mixture limits](../results.md#scale-labels-for-normalized-mixtures) price masses at fixed shapes. A pure block forces the local error even with perfect alignment.
+- **Next.** Compare a fixed denominator with the best bounded numerators. Require a matching adversarial shape and a constructive encoder, or identify where a familiar quantizer already attains the limit.
+- **Stop.** A new rounding heuristic or a bound for one empirical distribution would leave the hardware requirement unresolved.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | The future maximum prices a packet. | Check useful precision. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Rounding can retain all values. | Compare other placements. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Signed shapes set scale precision. | Price the integer shape. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Exact packets lose numerically. | Predict an alternative. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Padding changes the optimal filter. | Determine the cost in bits. |
 | [V5 · Application](ASSESSMENT.md#v5) | Denoiser limits grouped issue gains. | Test a fused receiver. |

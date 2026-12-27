@@ -1,0 +1,284 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\TV}{\operatorname{TV}}
+\title{When local precision survives global normalization\\
+\large From receiver error to the minimum number of scale symbols}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A matrix unit produces nonnegative weights in blocks. A second
+unit multiplies them by values and divides by the total mass.
+Quantizing every block to the same local accuracy may still give
+the wrong answer about the width of the link. We give an exact
+test for a format that must work for arbitrary mixtures. In an
+example with two kinds of blocks, each kind alone admits eight
+scale symbols. Together they need nine even when the decoder
+knows the kind. The proof constructs a code and a failing
+input for any smaller alphabet.
+
+\section{Which error must the graph preserve?}
+
+A nonempty block of type $i$ has true weights $M_i p_i$ and
+decoded weights $M_i b_i q_i$. The mass $M_i$ and gain $b_i$
+are positive. The two shapes $p_i,q_i$ are probability vectors
+on the same finite set of positions. Zero coordinates are allowed.
+The shapes may differ because small coefficients round to zero.
+Both paths use their own denominator. In the exact path let
+$\lambda_i$ be the fraction of total mass carried by block $i$.
+The two distributions over all positions, with blocks kept
+disjoint, are
+\[
+ P_{ik}=\lambda_i p_{ik},\qquad
+ Q_{ik}=\frac{\lambda_i b_i}{s}q_{ik},\qquad
+ s=\sum_i\lambda_i b_i .
+\]
+An index may denote a particular instance rather than a unique
+shape. Multiple occurrences may carry different gains.
+
+For values $v_{ik}\in[0,1]$ the maximum absolute difference
+between the two normalized sums is
+\begin{equation}\label{tv}
+ \TV(P,Q)=\max_A (Q(A)-P(A))
+   =\frac{1}{2s}\sum_i\lambda_i\norm{b_i q_i-s p_i}_1 .
+\end{equation}
+Indeed, put one on the positive coordinates of $Q-P$ and zero
+elsewhere. For vectors in any norm with diameter at most $D$,
+the error is at most $D\TV(P,Q)$. Split $Q-P$ into positive and
+negative parts and divide both by their common mass. The two
+resulting averages lie in the same convex hull. Two extremal values
+attain the bound when independently assignable. A later
+$L$-Lipschitz map multiplies this bound by at most $L$.
+
+The contract ranges over all mixtures $\lambda$ on any finite
+collection of instances. Unbounded repetition of any two
+instances suffices for the converse. With fixed masses, ratios of
+integer repetition counts approximate every positive mixture
+ratio. For a strict violation a finite number of copies suffices.
+A graph with a fixed token count or coupled values can have a
+smaller error. All arithmetic after the block description is exact
+in this contract.
+
+\section{An exact test on two blocks}
+
+For a desired error $0\le\eps<1$, first check each pure shape
+$e_i=\TV(p_i,q_i)\le\eps$. Consider a pair $i,j$ and two subsets
+of positions $A,B$ in those blocks. Set
+\[
+ p=p_i(A),\quad q=q_i(A),\quad
+ p'=p_j(B),\quad q'=q_j(B),\qquad r=b_i/b_j.
+\]
+Write $d=\eps+p-q$, $d'=\eps+p'-q'$, $x=q-p'-\eps$,
+$y=q'-p-\eps$. The pure checks ensure $d,d'\ge0$.
+
+\begin{theorem}\label{pair}
+Every mixture meets the error target if and only if the pure
+checks pass and every ordered pair satisfies
+\begin{equation}\label{root}
+        r x+y\ \le\ 2\sqrt{r d d'}
+\end{equation}
+for every pair of subsets. It suffices to test prefixes, including
+the empty and complete prefixes, in descending order of $q_{ik}/p_{ik}$
+within each block. Put positive numerators over zero first and
+discard coordinates zero in both shapes.
+\end{theorem}
+
+\begin{proof}
+Fix $s$ at its value for any violating mixture. The last expression
+in~\eqref{tv} is then linear in the mixture. With three or more
+positive entries there is a nonzero change of those entries
+preserving both their sum and their gain-weighted sum. Choose the
+sign that does not decrease the error and move until one entry
+vanishes. Iteration leaves at most two entries. This is the
+elementary two-moment extreme-point argument.
+
+Give the first and second blocks unnormalized true masses $u,v$.
+Multiply the subset inequality by $(r u+v)(u+v)$. It becomes
+\[
+        r d u^2-(r x+y)uv+d' v^2\ge0.
+\]
+For positive $u,v$ divide by $uv$ and take the infimum over
+$u/v$. This gives~\eqref{root}, including zero deficits by
+limits. Conversely, a strict failure gives a positive ratio
+near the infimum and a binary value assignment on $A,B$.
+At any fixed mixture, maximizing the excess selects exactly
+coordinates with $b_i q_{ik}>s p_{ik}$ in each block. Such sets
+are prefixes. Tied zero differences can be dropped.
+\end{proof}
+
+Define the directed limit
+\begin{equation}\label{limit}
+ U_{ij}=\min_{A,B:\,x>0}
+ \left(\frac{\sqrt{dd'}+\sqrt{dd'-xy}}{x}\right)^2 .
+\end{equation}
+The pure checks imply that $r=1$ always passes. For $r\ge1$
+constraints with $x\le0$ remain valid. For $x>0$ the positive
+upper endpoint follows from the quadratic in $\sqrt r$ in
+\eqref{root}. It exists since $r=1$ passes. Taking $A$ full
+and $B$ empty always gives a finite bound. Swapping the two
+roles gives the whole admissible interval
+\[
+            1/U_{ji}\le b_i/b_j\le U_{ij}.
+\]
+In particular $U_{ii}$ matters when the same shape can occur with
+different gains. For rational data the comparison in~\eqref{root}
+can be implemented by a sign check followed, only if positive,
+by squaring. There is no need to evaluate roots to test a proposed
+rational ratio.
+
+\section{Synthesis of a local scale encoder}
+
+Assume a finite set of types. Within each type the shapes stay
+fixed, the true mass ranges over a full interval
+$[m_i,m_i F_i]$ with $m_i>0$ and $F_i\ge1$, and the decoder
+knows the type. The encoder sees only its local instance and may
+send one of $J_i\ge1$ labels. A label selects a fixed positive
+decoded mass. Define $R_i=F_i^{1/J_i}$.
+
+\begin{theorem}\label{cycle}
+Local encoders exist if and only if every directed cycle $C$,
+including loops, satisfies
+\begin{equation}\label{cy}
+       \prod_{i\to j\text{ in } C} R_i
+       \ \le\ \prod_{i\to j\text{ in } C} U_{ij}.
+\end{equation}
+When the ranges and number of labels are common, the largest
+permitted $F^{1/J}$ is the least geometric mean of the edge
+limits on any cycle.
+\end{theorem}
+
+\begin{proof}
+Let $\ell_i,h_i$ be the infimum and supremum of all gains of
+type $i$. They are finite and strictly positive. A single decoded
+mass $z$ covers true inputs only in $[z/h_i,z/\ell_i]$.
+In logarithmic coordinates the $J_i$ such intervals must cover
+length $\log F_i$. Hence $h_i\ge R_i\ell_i$ even for arbitrary
+nonmonotone encoding. By Theorem~\ref{pair}, arbitrary coexistence
+requires $h_i\le U_{ij}\ell_j$ for every directed pair. Multiplication
+around each cycle gives~\eqref{cy}.
+
+Conversely, seek positive $\ell_i$ satisfying
+$R_i\ell_i\le U_{ij}\ell_j$. In logarithms these are difference
+constraints. Give the arc from $j$ to $i$ length $\log(U_{ij}/R_i)$.
+Condition~\eqref{cy} excludes negative cycles. Add a source with
+zero-length edges to all vertices. Shortest path distances exist
+because cycles can be deleted without increasing length. They
+satisfy all arc inequalities, so use them as $\log\ell_i$.
+Divide the mass range into bins with consecutive endpoints
+$m_i R_i^k$ for $0\le k\le J_i$. In bin $k=1,\ldots,J_i$ return
+the decoded mass $\ell_i m_i R_i^k$. Its gain lies in
+$[\ell_i,R_i\ell_i]$. Either assignment of a shared endpoint
+works. The pair inequalities now hold everywhere.
+\end{proof}
+
+The proof uses real table entries. For a device with fixed
+numerical tables one can instead test finite sets of possible
+gains for each of finitely many distinct local inputs.
+Start at the smallest available gain for every input. If
+$b_i>U_{ij}b_j$, raise $b_j$ to its first allowed value at least
+$b_i/U_{ij}$. Every feasible choice dominates every iterate by
+induction. Exhaustion therefore proves impossibility. Otherwise
+each raise consumes a candidate and the final vector is the
+componentwise least solution. This version assumes fixed shapes
+for each input and separately selectable entries. Sharing table
+rows across inputs requires further constraints.
+
+\section{A bit invisible in every isolated test}
+
+Let the true shapes of two kinds of two-position blocks be
+\[
+ p_1=(5/12,7/12),\qquad p_2=(1/6,5/6).
+\]
+Round the first probability to the nearest quarter and use
+the remaining quarters on the second position. This gives
+$q_1=(1/2,1/2)$ and $q_2=(1/4,3/4)$. Each block alone forces
+$\eps\ge1/12$. At exactly that tolerance both positive singleton
+sets have zero deficit. Let
+$a_i=p_{i1}$. A singleton against an empty prefix gives
+$r\le(a_i+\eps)/a_i$. A full first block against the second
+singleton gives $r\le(1-a_j)/(1-a_j-\eps)$. Two singletons
+give $(r-1)(a_i-a_j)\le0$. A full block against an empty one
+gives $r\le(13/11)^2$. All other prefix pairs have $x\le0$.
+Taking the minima gives
+\[
+ U=\begin{pmatrix}7/6&1\\7/6&10/9\end{pmatrix}.
+\]
+Suppose the exponent is known and each true mantissa ranges over
+$[1,2]$. Either type by itself permits eight symbols since
+$2^{1/8}<10/9$. Together the two-edge cycle requires
+$2^{2/J}\le7/6$. Eight fail, since $(7/6)^4<2$.
+Nine suffice, since $7^9>4\cdot6^9$ and both loop tests pass.
+
+To realize nine, take $R=2^{1/9}$ and the same nine bins for both.
+Use the lower endpoints for type one and the upper endpoints
+for type two. This yields gains in $[1/R,1]$ and $[1,R]$,
+respectively. Rounding both types in the same direction would
+allow $b_1>b_2$ and violate the two-singleton test. A common
+power of two multiplying every mass cancels. Independent
+exponents also work if they are conveyed exactly.
+
+The distinction is three versus four fixed bits per scale at
+this target, with the type already visible in the integer
+coefficients. The construction permits real table entries.
+For finite tables the strict margin $R^2<7/6$ allows a small
+separation between the two gain intervals and sufficiently fine
+dyadic approximations to all returned masses. The example
+charges neither the exponent nor the multiplier precision to
+the label count.
+
+\section{What is lost by retaining only local error?}
+
+If the only facts retained are $e_i\le e$ and
+$0<\ell\le b_i\le h$, the sharp bound over that enlarged class is
+\begin{equation}\label{coarse}
+ e+(1-e)\,\frac{\sqrt h-\sqrt\ell}{\sqrt h+\sqrt\ell}.
+\end{equation}
+Indeed, the overlap of the two distributions is at least
+$(1-e)\sum_i\min(\lambda_i,\lambda_i b_i/s)$. The variation
+of the block masses is $\sum_i\lambda_i(b_i-s)_+/s$.
+For fixed $s$ the chord of the convex positive part gives
+$(h-s)(s-\ell)/(s(h-\ell))$, maximized at $s=\sqrt{h\ell}$.
+Equal endpoints give zero mass error. Two gains at the endpoints
+with that mean and common shapes $p=(1-e,e,0)$ and
+$q=(1-e,0,e)$ attain equality. With positive coordinates only,
+approximate these shapes by adding a common positive mixture.
+
+For $e=1/12$ this coarse description demands identical gains
+to meet the local limit. It would reject every finite mantissa
+table in the example. Keeping the signed shape information
+recovers a finite design. The pure shape test also proves
+that with exact mass transmission no design changing gains
+alone can improve the worst error below $\max_i e_i$.
+
+\paragraph{Basis and boundary.}
+The pure gain case of~\eqref{coarse} is the classical sharp
+projective variation bound in
+\href{https://arxiv.org/html/2309.02413v2}{Cohen and Fausti}
+using half the variation norm. The convex chord argument is standard,
+as in \href{https://arxiv.org/html/1805.05135v2}{Binette}.
+The extremal mixture and shortest path steps use ordinary linear
+optimization. The design question here is the coupling between
+signed local shape errors and realizable interval covers.
+\href{https://arxiv.org/html/2605.20868v1}{Calver} studies runtime
+attention recovery with an available higher-precision source.
+The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/8c9be1401923b376105aa9129d486c5418674720/reports/statistics/2026-12-27-score-phase/README.md}{receiver comparison}
+motivates local normalization. The binary example is constructed
+independently. The theorem covers normalized nonnegative sums
+including pooling and attention. It does not cover an arbitrary signed
+matrix contraction, rounding of the accumulation itself, or a
+decoder that can revise earlier labels after observing later blocks.
+\end{document}

@@ -11,6 +11,8 @@ even when the consumer has three output levels.
 instead puts a price on the maximum still unknown at the matrix port.
 [Receiver replay](applications.md#choosing-the-normalization-target)
 preserves the bound but reopens the numerical choice.
+[Relative mass limits](results.md#scale-labels-for-normalized-mixtures)
+turn local rounding into a global scale design.
 
 [Matrix return count](results.md#matrix-returns-under-row-releases)
 has a sharp value under arbitrary row releases. The same
