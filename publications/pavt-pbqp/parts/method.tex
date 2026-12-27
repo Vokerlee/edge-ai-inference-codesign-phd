@@ -62,9 +62,9 @@ prevent simultaneous updates.
 The existing CUDA prototype~\cite{solver} stores identifiers in a dense
 adjacency matrix. The diagonal refers to unary vectors and an occupied
 off-diagonal entry refers to an edge matrix. Replacing an identifier
-can avoid moving its matrix. The index array still has quadratic size. In the weight
-problem below even one explicit edge matrix would have more than
-fourteen million entries, so we store a formula for its entries.
+can avoid moving its matrix. The index array still has quadratic size. For the twelve-bit mixed codes even one explicit edge matrix has
+more than fourteen million entries. The decoder solver therefore
+computes entries from the patch inner products.
 
 The pass manager first repeats the sequence R0, R1, R1, R0 and cleanup
 until the graph stops changing. The second loop prepends RN to that

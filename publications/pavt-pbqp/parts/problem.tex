@@ -19,13 +19,21 @@ using fewer elsewhere. Both problems involve interactions, but at
 different scales.
 
 We exploit this structure to distribute search across CPU threads.
-In the first problem, four weights share a twelve-bit index. We construct a set of dense and sparse alternatives and derive
+For weights, four coefficients share a twelve-bit index. We
+construct a set of dense and sparse alternatives and derive
 two ways to select a code. One revisits groups while holding other
 codes fixed. The other accounts for how weights yet to be rounded
 can compensate for an earlier decision. We show how to prune the
 second search using residuals that no later weight can change.
-Independent output channels give parallel work. In the second problem,
-we assign an activation precision to every selected convolution.
+Independent output channels give parallel work. To reduce the cost
+of constructing the graph, we reuse products shared by overlapping
+windows and correct for missing pixels along image boundaries.
+For nine spatial positions in a filter we also solve a smaller
+pairwise problem. It decides which codes to allow at each position
+without adding bytes to the file.
+
+In a separate experiment on activations, we assign a precision to
+every selected convolution.
 We group assignments by the number of bits saved, bound their costs
 and distribute independent budgets among workers.
 
@@ -35,7 +43,7 @@ fixed inputs, and the search is local. For activations the search
 is exact for a fitted integer objective, and the objective approximates
 the decoder. We therefore measure both search cost and the discrepancy
 after applying the chosen plan. Compiler register allocation provides
-a third example in which a lower objective need not change the
+a control in which a lower objective need not change the
 executed code.
 
 \subsection{The optimization problem}
@@ -65,7 +73,11 @@ two pretrained decoders.
 There are several ways to expose parallelism in discrete search.
 ParLS-PBO~\cite{parls} shares feasible solutions among search threads.
 CHILS~\cite{chils} focuses concurrent work on differences between
-solutions to a weighted independent-set problem. Our workers solve distinct output channels or distinct resource budgets.
+solutions to a weighted independent-set problem. Shumakov's CUDA
+prototype~\cite{solver} replaces edge matrices with identifiers in
+an adjacency array. The companion analyzes its reduction passes.
+Our CPU solver derives the costs from the convolution, avoiding
+the storage of a separate matrix for each pair of decisions.
 For register allocation, LLVM's
 learned eviction advisor~\cite{mlgo} operates inside Greedy, while
 VeriLocc~\cite{verilocc} verifies generated register assignments for GPU

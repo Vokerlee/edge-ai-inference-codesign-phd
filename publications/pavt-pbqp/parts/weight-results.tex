@@ -106,3 +106,41 @@ Including process costs reduced the gain over enumeration to
 targets once added 630 and 640~ms outside both timers. Preparing
 patch statistics, choosing steps and checking files also take
 time. These ratios characterize the solver and its interface.
+
+\subsection{How much faster is complete export?}
+
+In a separate experiment the search ran inside the exporting
+process. Replacing enumeration by prefix search sped up the
+selection stage by factors of 10.15 and 9.72, but the complete
+export by only 1.018 and 1.027~\cite{records}. This motivated
+the change in constructing the quadratic in Eq.~\eqref{eq:rim}.
+
+\begin{table}[H]
+ \centering
+ \caption{Median seconds to fit and write a mixed decoder from
+ eight precomputed calibration inputs. Patch extraction batches
+ all eight inputs. Reuse applies Eq.~\eqref{eq:rim}.}
+ \label{tab:prepare}
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ & Patches & \multicolumn{3}{c}{Reuse}\\
+ \cmidrule(l){3-5}
+ Decoder and host & 4 threads & 1 thread & 2 threads & 4 threads\\
+ \midrule
+ TAESD3, EPYC 7763 & 19.23 & 27.24 & 16.79 & 17.59\\
+ TAEF1, Xeon 6975P-C & 11.84 & 17.82 & 9.40 & 8.08\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+All configurations in Table~\ref{tab:prepare} use prefix search.
+After one warm-up, we shuffled them in each of five rounds.
+The timer covers construction of the quadratic, factorization,
+code selection, loss checks and file writing. It excludes loading
+the model, encoding the photos and reloading the result. At four
+threads, the median paired ratios for constructing the quadratic
+were 1.23 and 2.57. For complete export they were 1.09 and 1.45,
+with observed ranges of 1.07--1.11 and 1.37--1.50. Every file
+matched the batched control on its host. The two-thread result
+on TAESD3 shows why search scaling alone cannot determine the
+best worker count.

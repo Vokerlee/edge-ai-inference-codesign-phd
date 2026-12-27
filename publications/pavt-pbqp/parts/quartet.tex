@@ -93,13 +93,11 @@ Here $H_{:,g}$ contains the four columns of group $g$.
 Update $f$ only after choosing the new code for the group. This propagates
 its effect to all other groups without reconstructing the output patches.
 
-Each worker fits an independent output channel. Within a channel
-it updates groups in sequence, maintaining the linear field of
-the remaining quadratic after every change. Simultaneous changes
-to interacting groups would require the correction in
-Eq.~\eqref{eq:cross}. In real arithmetic each update minimizes the
-cost for one group and cannot increase the row error. A finite
-sequence of these updates has no guarantee of global optimality.
+Output channels have separate loss functions. Simultaneous updates of two groups $g,h$
+would omit $2\Delta w_g^\mathsf{T}H_{gh}\Delta w_h$ from the
+sum of their predicted changes. We therefore assign complete
+channels to workers. In real arithmetic one update cannot increase
+the row error. A finite sequence need not find a global minimum.
 
 \subsection{Allowing the remaining groups to compensate}
 \label{sec:feedback}

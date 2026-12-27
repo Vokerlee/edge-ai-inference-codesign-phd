@@ -1,25 +1,25 @@
 \begin{abstract}
-A compact image decoder can turn a generative model's latent output
-into a preview. We study how to preserve preview quality under a fixed
-storage budget. A twelve-bit index represents four small integer
-weights or two larger ones and their positions. We select the indices
-by partitioned Boolean quadratic programming (PBQP), processing output
-channels in parallel. Relaxing the remaining weights to real values
-yields a triangular least-squares problem. Its partial errors bound
-the cost of all continuations of a candidate code.
+An image decoder converts the latent output of a generative model into
+a preview. We ask how to improve the preview without increasing the
+decoder file size. Each twelve-bit index encodes four weights. We
+allow two sets of representable vectors and store the choice in the
+sign bit of a positive scale. Choices at different positions of a
+convolution kernel affect the same output. We express their
+interactions as partitioned Boolean quadratic programming (PBQP) and
+solve independent output channels in parallel.
 
-On four CPU threads, this bound accelerated code selection by factors
-of 10.12 for TAESD3 and 8.18 for TAEF1 compared with exhaustive
-conditional search. The methods agreed on all 608,256 decisions. Each
-decoder file occupied 524,108 bytes, compared with 4,917,772 bytes for
-the original FP32 parameters.
+On 96 previously unused FLUX.1-schnell inputs, all compressed TAEF1
+files occupied 524,108 bytes. Joint selection reduced mean squared
+error against the published images by 50.8\% relative to dense
+three-bit weights and by 26.2\% relative to sparse four-bit weights.
+The reduction was 5.9\% against the best fixed codebook and 2.4\%
+against independent choices from the same two codebooks.
 
-We fitted the codes on eight photographs and tested TAEF1 on 64
-previously unseen FLUX.1-schnell latents. Relative to dense three-bit
-and sparse four-bit codes with the same file size and error
-compensation, the mixed codes reduced mean squared error against the
-published images by 41.2\% and 14.8\%, respectively. Median decoding
-times differed by less than 1\%.
+We also reuse products shared by overlapping convolution windows,
+correcting for image boundaries. On four CPU threads this accelerated
+complete export of fixed-codebook TAESD3 and TAEF1 decoders by factors
+of 1.09 and 1.45 over batched patch extraction. Each output file
+remained byte-identical.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Partitioned Boolean quadratic programming, parallel search, weight quantization, structured pruning, mixed precision.

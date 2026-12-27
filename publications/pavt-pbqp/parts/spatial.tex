@@ -1,0 +1,30 @@
+\subsection{Building the quadratic from overlapping windows}
+\label{sec:spatial}
+
+The cost of forming $H=Y^\mathsf{T}Y/P$ can exceed the cost of
+selecting the codes. We can avoid materializing $Y$. Consider one
+image on a rectangular grid $D$. Let $X(u)$ be the column of input
+values at pixel $u$, extended by zero outside $D$. A stride-one
+window centered at $p$ reads $X(p+a)$ at offset $a$. For two
+offsets $a,b\in\{-1,0,1\}^2$ put $d=b-a$. Their contribution
+to the corresponding block of $PH$ is
+\begin{equation}
+ \sum_{p\in D}X(p+a)X(p+b)^\mathsf{T}
+ = R(d)-\sum_{u\notin D+a}X(u)X(u+d)^\mathsf{T},
+ \label{eq:rim}
+\end{equation}
+where $R(d)=\sum_{u\in D} X(u)X(u+d)^\mathsf{T}$ and
+$D+a=\{p+a:p\in D\}$. This follows by setting $u=p+a$.
+The 25 displacements require only 13 products over full images,
+since $R(-d)=R(d)^\mathsf{T}$. Correlations by displacement also
+arise in stationary covariance models~\cite{stationary}. Here
+we retain the finite boundary term for each image.
+
+For example, if both offsets point one pixel down, the top row
+contributes to $R(d)$ but cannot occur in the window sum. Subtract
+it. If both also point right, subtract the left column and restore
+the corner counted twice. Omitting these terms changed one
+measured Gram matrix by 20.33\% in relative Frobenius norm.
+The target product uses nine displacements with its first
+offset fixed at zero. We sum the contributions over images
+before dividing by $P$.
