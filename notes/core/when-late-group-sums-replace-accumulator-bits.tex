@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\width}{\operatorname{bits}}
+\title{When late group sums replace accumulator bits\\
+\large An exact separation for mixed matrix and reduction graphs}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Consider an integer matrix product whose value column also
+feeds reductions. Different consumers receive different group
+sums, or a later branch determines which sums will be available.
+The matrix stage must emit the same word for every branch.
+We derive when its accumulator may safely wrap while the final
+integer result remains exact. A 128-entry example needs 16 bits
+instead of 21. Knowing the branch before the product removes the
+separation.
+
+\section{An observation contract}
+
+Write $c$ for an already quantized row, with integer entries
+in $[0,H]$. Let $v$ be one column with independent integer entries
+in $[-H,H]$. The required answer is $y=c^Tv$.
+The receiver knows $c$ and the group sums
+$s_G=\sum_{i\in G}v_i$ for the cells $G$ of one partition $P$.
+It has no other access to $v$. The possible partitions form a
+known finite family $\mathcal P$. The matrix stage gets no
+information about which partition is used. It sends a single
+fixed-width message for the column. This includes a broadcast
+to several separately informed consumers.
+
+For a partition $P$ define
+\[
+ \loss_P(c)=\sum_{G\in P}\min_{z\in\mathbb Z}
+                       \sum_{i\in G}|c_i-z|,\qquad
+ b(L)=\left\lceil\log_2(2HL+1)\right\rceil .
+\]
+Choose an integer median $z_G$ in each cell. It minimizes its
+sum of absolute deviations by pairing the lowest and highest
+entries and moving inwards. It can be taken in $[0,H]$.
+For notation let $P_*$ be the coarsest grouping forced by
+taking the transitive closure of all within-cell pairs across
+the family. In partition terminology this is the join, or finest
+common coarsening. Its cells are the connected components of
+those pairs. Write $L_{\rm late}=\max_P\loss_P(c)$ and
+$L_{\rm common}=\loss_{P_*}(c)$.
+
+\section{Late reconstruction}
+
+\begin{theorem}\label{late}
+A $b(L_{\rm late})$-bit word suffices. If, in some maximizing
+partition, the paired differences used in the median calculation
+include a one, this width is necessary even for an arbitrary
+message and nonlinear decoders. Zero loss requires no message.
+\end{theorem}
+
+\begin{proof}
+The matrix stage keeps the low $b$ bits of every multiply-add,
+using ordinary residue arithmetic modulo $2^b$. Intermediate
+overflows do not change the final residue. The receiver forms
+the prediction and error
+\[
+        t_P=\sum_{G\in P}z_Gs_G,\qquad
+        y-t_P=\sum_{G\in P}\sum_{i\in G}(c_i-z_G)v_i .
+\]
+Thus $|y-t_P|\le H\loss_P(c)<2^{b-1}$ when $b>0$.
+Subtract the low bits of $t_P$ from the message modulo $2^b$,
+interpret the difference as signed, then add $t_P$ at full
+width. Zero loss gives $y=t_P$ directly.
+
+For the converse set every available sum to zero. On each
+low--high pair in the maximizing partition put values $-u,u$
+with $u$ independently ranging over $[-H,H]\cap\mathbb Z$.
+Unpaired entries get zero. The resulting answers are sums
+of terms $du$, where $d$ is the nonnegative paired difference.
+The differences add to $\loss_P(c)$. One $d=1$ gives all
+integers from $-H$ through $H$. Adding any remaining term
+preserves a full interval because adjacent translates are at
+distance $d\le H$. All $2H L_{\rm late}+1$ answers occur with
+identical side information. Each requires a distinct message.
+\end{proof}
+
+This last hypothesis matters. For a row $(0,H)$ with one global
+sum the answers at zero side sum are multiples of $H$.
+Sending the second input itself suffices. The span of the
+answer interval alone is not a cardinality proof.
+
+\section{The strongest ordinary single row}
+
+The competing engine may replace $c$ by any integer row $a$
+with $|a_i|\le H$ before seeing the values. It accumulates
+$a^Tv$ without wrap or saturation, and may give its result to
+arbitrary nonlinear decoders with the same side information.
+This comparison concerns the signed width of that exact
+accumulation. A wide engine could truncate its return to the
+residue of Theorem~\ref{late}. It would retain the wide accumulator.
+
+Call an index pair informative in $P$ if its entries lie in one
+cell and have different coefficients in $c$. Connect two
+partitions when they share an informative pair.
+
+\begin{theorem}\label{common}
+Suppose every partition contains three disjoint informative
+pairs, the partition graph is connected, and some informative
+pair has coefficient difference one. The least signed width
+of any ordinary single row is $b(L_{\rm common})$.
+\end{theorem}
+
+\begin{proof}
+For a pair $e=(i,j)$ write $D_e=e_i-e_j$ using coordinate
+unit vectors, and put $a_e=a^TD_e$, $c_e=c^TD_e$.
+Any integer difference vector $w$ with $\norm w_\infty\le2H$
+is the difference of two legal value columns, coordinate by
+coordinate. If $w$ has zero sums within $P$ and $a^Tw=0$,
+the two columns have identical observations. Exact decoding
+requires $c^Tw=0$.
+
+For an informative pair, using $w=D_e$ forces $a_e\ne0$.
+For disjoint within-cell pairs $e,f$ in one partition, possibly
+in different cells, use
+\[
+        w=a_f D_e-a_e D_f .
+\]
+Disjointness gives the required bound $2H$. Consequently
+$a_f c_e=a_e c_f$. Three disjoint informative pairs have one
+common nonzero ratio $a_e/c_e$. Every other pair is disjoint
+from at least one of the three. Thus for \emph{all} within-cell
+pairs $a_e=\alpha_P c_e$, including those with $c_e=0$.
+
+Shared informative pairs equate the ratios across the connected
+partition graph. Their common value $\alpha$ is a nonzero
+integer because some $|c_e|=1$. The row $a-\alpha c$ is
+constant on each component of $P_*$. Therefore
+$\sum_i|a_i|\ge|\alpha|\loss_{P_*}(c)$, by the median
+property even if the offset divided by $\alpha$ is nonintegral.
+Choosing the signs of $v_i$ realizes the full positive and
+negative extrema of $a^Tv$. Their signed range requires at
+least the stated width.
+
+Conversely subtract the median on each component of $P_*$
+before multiplication. All differences fit the signed operand
+range. Every partial sum is bounded by $H L_{\rm common}$.
+Each consumer can reconstruct the component sums from its
+own cells, so it can add back the subtracted part.
+\end{proof}
+
+For a known single partition the median shift already attains
+the late bound. Likewise, a single partition coarser than all
+others and present in the family leaves no gap in these bounds.
+Connectivity through \emph{informative} pairs cannot be dropped
+from the converse. On a ramp, disjoint alternating matchings
+of adjacent edges allow an alternating binary row. Its slope
+on one matching is $+1$ and on the other $-1$. Each decoder
+can undo its own sign and within-pair offsets despite the
+connected union of the edges.
+
+\section{One boundary position and a word-size transition}
+
+Take $n=128$, $H=127$, and zero-based indices.
+Consumer A splits after 64 entries, B after 65. Each knows its
+two sums. The first 64 coefficients lie in $\{0,1\}$, entry
+64 ranges from 0 to 127, and the final 63 lie in $\{126,127\}$.
+For every such row, predict zero on the left and 127 times
+the right sum on the right. The total absolute deviation is
+at most $64+127+63=254$ for either split. A signed 16-bit
+difference suffices because $254\cdot127=32258$.
+
+For a matching example take 32 zeros followed by 32 ones,
+then one zero, 31 copies of 126 and 32 copies of 127.
+The median losses are
+\[
+       \loss_A=32+31+127=190,\qquad
+       \loss_B=32+31=63,\qquad
+       \loss_{P_*}=33+31\cdot125+32\cdot126=7940 .
+\]
+The two partitions share informative pairs and their union
+connects all positions. Theorem~\ref{late} forces 48,261
+states, hence 16 bits. Theorem~\ref{common} forces 21 bits.
+The latter width also suffices throughout the family by
+subtracting 64 everywhere, as $128\cdot64\cdot127<2^{20}$.
+The gap is exact for this class. Without side sums the original
+dot product can need 22 signed bits.
+
+\paragraph{Price of the mechanism.}
+The low word is ordinary wrapping accumulation, never saturation.
+Each receiver uses one right sum of at most 64 values, which fits
+14 signed bits. Predicting with 127 is a shift and subtraction.
+Final reconstruction still needs a wide vector operation.
+Across 128 output columns this costs 224 bytes for one packed
+right-sum vector or 256 bytes with 16-bit slots. A 16-bit product
+vector occupies 256 bytes. Two such vectors fit the payload of
+128 words of 32 bits only if the array supplies two independent
+results and the consumer can drain them.
+
+If the split can be fixed in advance, early recentering works.
+If both consumers can obtain the same right sum, the same
+conclusion holds. Supplying the disputed entry to either
+consumer converts one split to the other at a cost of one
+additional signed byte per column. That transfer can be amortized
+over rows. If no reduction is otherwise needed, charge its
+formation and delivery. A narrow word alone gives no latency
+claim. The coefficient family is a construction, not a measured
+property of a trained network.
+
+\paragraph{Basis and boundary.}
+\href{https://arxiv.org/abs/2308.13504v1}{A2Q} uses magnitude
+constraints to avoid overflow. \href{https://arxiv.org/abs/2007.13242v1}{WrapNet}
+trains for wrap behavior. Multi-reader compression with
+side information is classical, for example
+\href{https://doi.org/10.1109/GLOCOM.2009.5426284}{Feizi and M\'edard}.
+The question here is the exact word and accumulator distinction
+for fixed integer operands under differing graph reductions.
+The
+\href{what-one-shared-value-sum-adds-to-a-matrix-product.pdf}{shared-sum error comparison}
+changes the numerical operator. Here the original integer
+product is recovered exactly. The converse excludes additional
+returns, early knowledge of the branch, cross-column decoding
+using restricted inputs and access to undeclared value statistics.
+\end{document}

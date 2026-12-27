@@ -21,6 +21,8 @@ separate the lane cap from the sum budget.
 then beats every isolated product even under arbitrary decoding.
 [Development evidence](../applications.md#shared-value-sum-and-signed-partials)
 selects ordinary peak coding with the sum and wider accumulation.
+[Late grouping](../results.md#late-sums-and-exact-accumulator-width)
+can change the exact word requirement when readers differ.
 
 ### Can software replace a second accumulator output?
 
