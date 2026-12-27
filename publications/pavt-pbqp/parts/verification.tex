@@ -220,3 +220,66 @@ two primary comparisons with pairwise descent, the exact file
 had higher mean error. The original third- and fourth-shard tests
 changed the evaluation images and the host that fitted the weights.
 The final files differed even with the same photo calibration.
+
+\subsection{Holding the evaluation images fixed}
+
+To separate a change of images from a change of file, we reused
+the 125 even-indexed inputs from each shard. Indices start at zero.
+We matched identifiers and both image and latent hashes. On a
+Xeon 6975P-C we encoded the eight calibration photographs once.
+We fitted three files with oneDNN available and three with it
+disabled during decoder fitting only. Each file was reloaded
+once. Both samples used the same six readers with oneDNN enabled.
+
+\begin{table}[H]
+ \centering
+ \caption{Image MSE in units of $10^{-6}$ on previously tested
+ inputs. The backend setting applies only when fitting weights.
+ Each row compares equal-size files on the same images.}
+ \label{tab:backend}
+ \begin{tabular}{@{}llrrr@{}}
+ \toprule
+ oneDNN available & Shard & Single & Pair & Exact\\
+ \midrule
+ Yes & 3 & 1475.7 & 1405.8 & 1388.3\\
+ Yes & 4 & 1498.4 & 1459.5 & 1419.2\\
+ No  & 3 & 1438.4 & 1498.7 & 1388.4\\
+ No  & 4 & 1480.1 & 1547.3 & 1443.0\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Switching the fitting backend reversed the order of the two
+local methods on both samples (Table~\ref{tab:backend}).
+Changing the sample while holding files fixed preserved the
+ranking of all three methods. On the same 125 fourth-shard
+inputs the earlier EPYC 9V45 photo fit gave 1527.5 for exact
+search and 1458.3 for pair descent. The ranking of those two
+methods therefore reversed even with the same images. The files
+differed, and both fitting and evaluation hosts changed.
+This comparison does not isolate a particular instruction or a
+rounding rule.
+
+\subsection{Choosing a file without reference images}
+
+Let $y$ denote the reference image, $f$ the output of the
+original FP32 decoder and $u$ and $v$ two candidate outputs.
+Use the mean over pixels and channels for the inner product.
+The difference in squared errors is
+\begin{equation}
+ \|u-y\|^2-\|v-y\|^2
+ =\|u-f\|^2-\|v-f\|^2+2\langle u-v,f-y\rangle .
+\end{equation}
+Only the first two terms are available from the decoder inputs
+alone. The last term can change the ranking, even when both
+candidates are close to $f$.
+
+We replayed a decision based on the first two terms. Pick the
+file with the least mean squared difference from $f$ on eight
+generator inputs. On the remaining inputs, measure its excess
+mean image MSE relative to the best file for those inputs.
+For the six EPYC 9V45 files, use all 250 circular windows of
+eight inputs on the fourth shard. Average the test MSE over
+windows before taking the ratio. The excess was 0.62\% on
+average, but reached 14.06\% for one window~\cite{records}.
+The windows overlap. They give a sensitivity check on the rule.
