@@ -1,5 +1,9 @@
 # 10 — Fast matrix multiplication for neural inference
 
+[Short-Dot](../papers/2017-dutta-short-dot.md) already attains the
+balanced short-row count when every worker returns. Distinguish
+static product packing from activation range and row release times.
+
 [Liu](../papers/2026-liu-precision-complexity.md) studies formula choice under precision budgets. Distinguish quantizing a completed product from representing both operands exactly before multiplying.
 
 [Quadratic complexity](../papers/2013-blaeser-quadratic-complexity.md) explains why divisions alone cannot bypass the continuous product bound. A shared record must serve all later choices.

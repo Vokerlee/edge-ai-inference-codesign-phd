@@ -7,6 +7,36 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Matrix returns under row releases
+
+[Proof and construction](../notes/core/when-one-result-per-issue-delays-a-matrix-product.pdf) · [TeX](../notes/core/when-one-result-per-issue-delays-a-matrix-product.tex) ·
+[Static control](../literature/papers/2017-dutta-short-dot.md)
+
+Rows of length K+r arrive at different times for a K-lane
+matrix engine. Let H = K/r be integral. With one sum per
+issue the best schedule is equivalent to batching at most H
+successive rows and paying one extra slot per batch.
+This statement allows arbitrary nonlinear input formation
+and linear output directions with native weights. Project
+away a shorter release window. The common space left across
+weight indices has dimension at most H times the number of
+dependent directions in the added slots.
+
+Two independently routed sums can attain the suffix work bound.
+The largest improvement over the best single-return schedule
+is exactly H−1 slots over streams of arbitrary length. With
+four inputs released at times 0 through 3, K = 256 and r = 64,
+the two completion times are five and seven. With all four
+ready both finish in five.
+
+Short-Dot already supplies the static count. At a full batch
+the integer data path needs at least K−r widened lanes in
+one issue and a cold single-read encoder must distinguish
+every possible K-code anchor vector. Differences and one
+retained vector attain these requirements. Weight availability,
+receiver bandwidth and scale compatibility can still reject
+the construction.
+
 ## When padded issues reverse the product decision
 
 [Derivation](../notes/core/when-padding-pays-for-an-early-filter-issue.pdf) · [TeX](../notes/core/when-padding-pays-for-an-early-filter-issue.tex) ·

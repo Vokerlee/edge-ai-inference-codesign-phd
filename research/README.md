@@ -4,6 +4,11 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Matrix return count](results.md#matrix-returns-under-row-releases)
+has a sharp value under arbitrary row releases. The same
+geometry can favor one sum or require two to meet a deadline.
+A full batch also forces activation headroom and live storage.
+
 [A sharp memory step](results.md#when-four-bits-cannot-meet-the-lane-budget)
 links remaining information to correction lanes. The minimum
 alphabet for one budget can be impossible at the other.
