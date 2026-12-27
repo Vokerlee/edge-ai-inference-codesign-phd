@@ -1,24 +1,27 @@
 \begin{abstract}
-A four-weight group in a convolution can contain a few large values or
-several small ones. We introduce a twelve-bit code that represents
-either four low-precision integers or two higher-precision integers
-and their positions. We select codes by partitioned Boolean quadratic
-programming (PBQP), accounting for interactions between groups of
-weights. Independent output channels are assigned to CPU threads.
-Conditional minimization reduces each group update from 3,751 labels
-to 433 trials while preserving its minimum. On 30 convolutions of the
-TAESD3 image decoder this reduced search time by a factor of 2.69 on
-four threads. Using four threads instead of one gave a separate
-speedup of 2.43. On 200 test images, mean squared deviation from the
-original TAESD3 and TAEF1 decoders decreased by 15.4\% and 19.9\%,
-respectively, relative to fitted dense three-bit weights at equal
-storage. The decreases relative to fitted sparse four-bit weights were
-37.3\% and 20.1\%. We also group activation precision assignments by
-storage savings to solve a second PBQP problem. An independent
-verifier confirmed 7,280 minima across eight fitted objectives. A
-simpler predictor gave lower measured output error at the tested
-budget, illustrating why search time and decoder fidelity require
-separate evaluation.
+Rounding errors in a neural network can reinforce or cancel one
+another. We use partitioned Boolean quadratic programming (PBQP) to
+account for these interactions in two compression problems for image
+decoders.
+
+For weights, each twelve-bit index represents either four small
+integers or two larger integers and their positions. We fit output
+channels in parallel. On 30 TAESD3 convolutions, analytically reducing
+each update from 3,751 labels to 433 trials accelerated four-thread
+search by a factor of 2.69 without changing the selected codes. At
+equal filter storage, the mixed codes reduced mean squared deviation
+from the original TAESD3 and TAEF1 outputs by 15.4\% and 19.9\%,
+respectively, versus fitted dense three-bit weights. Against fitted
+sparse four-bit weights the reductions were 37.3\% and 20.1\% on the
+same 200 test images.
+
+For activations, we group assignments by storage savings and bound
+their costs before examining individual plans. On TAESANA, choosing
+four, six or eight bits at 48 convolution inputs across 3,103 budgets
+took 9.145 ms after calibration versus 593.345 ms for our direct exact
+search on the same four CPU threads. The median paired speedup was
+65.1-fold for this search. An independent verifier confirmed every
+minimum of the fitted objective.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Partitioned Boolean quadratic programming, parallel search, weight quantization, structured pruning, mixed precision.

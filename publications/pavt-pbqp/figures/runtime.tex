@@ -1,0 +1,21 @@
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[pbqp]
+        \node[vertex] (w) at (0,1.0) {12-bit indices\\FP16 scales};
+        \node[pb value] (bank) at (4.1,1.0) {Layer buffer\\40.5 KiB};
+        \node[vertex] (a) at (0,-1.0) {FP32 input\\one image};
+        \node[pb value] (input) at (4.1,-1.0) {8-bit input\\padded rows};
+        \draw[pb flow] (w) -- node[above=2pt] {decode} (bank);
+        \draw[pb flow] (a) -- node[above=2pt] {round} (input);
+        \node[selected] (sum) at (8,0) {64 products\\INT32 sum};
+        \draw[pb flow] (bank.east) -- ([yshift=6pt]sum.west);
+        \draw[pb flow] (input.east) -- ([yshift=-6pt]sum.west);
+        \node[vertex] (out) at (12.2,0) {FP32 output\\9 taps + bias};
+        \draw[pb flow] (sum) -- node[above=2pt] {scale} (out);
+    \end{tikzpicture}
+    \caption{One convolution in the packed implementation. The
+    layer buffer holds signed bytes, sums of weights and scales.
+    The input step and each tap's weight scale convert its corrected
+    integer dot product to a floating-point contribution.}
+    \label{fig:runtime}
+\end{figure}

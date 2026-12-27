@@ -11,6 +11,8 @@ the earlier controls and device analysis separately.
 
 - [Four-weight representation and search](parts/quartet.tex) · [matched test](parts/weight-results.tex) · [per-image results](https://github.com/Vokerlee/tensor-inference-experiments/tree/fa7ec477a43aa1c04f843a15774b0867518ffb93/reports/statistics/2026-12-27-pbqp-quartet).
 - [Matched timing and arithmetic controls](https://github.com/Vokerlee/tensor-inference-experiments/tree/9a9a820ba3d8fe9c53acc65a21d899d226ea9ac5/reports/statistics/2026-12-27-pbqp-prefix) verify identical work separately from numerical drift under a changed calibration environment.
+- [What needs to be optimized jointly?](https://github.com/Vokerlee/tensor-inference-experiments/tree/4e0330d44c76a50c6866e7cb092f3819260a1afc/reports/statistics/2026-12-27-pbqp-coupling) contrasts the full update with a fixed family for each group and with simultaneous independent proposals.
+- [Integer decoder](parts/runtime.tex) · [CPU path](figures/runtime.tex) · [paired measurements](https://github.com/Vokerlee/tensor-inference-experiments/tree/4e0330d44c76a50c6866e7cb092f3819260a1afc/reports/statistics/2026-12-27-pbqp-runtime) including the faster oneDNN comparison and the failed pilot.
 - [Shared activation budget](parts/activation.tex) and [register control](parts/registers.tex) distinguish fitted objectives and executable changes.
 - [Figure styles](figures/style.tex) apply to all original TikZ diagrams. The [objective](parts/objective.tex) and [reductions](parts/method.tex) use the same numerical instance.
 
