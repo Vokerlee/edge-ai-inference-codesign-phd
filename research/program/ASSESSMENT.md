@@ -62,6 +62,7 @@ constrain [memory](history/V2.md#v2-197).
 [Overlap](history/V2.md#v2-198) can forbid early work.
 [Fusion](history/V2.md#v2-199) can retain all values.
 [Mixing](history/V2.md#v2-200) sets scale precision.
+[Late sums](history/V2.md#v2-201) set exact width.
 
 **Basis.** [Approximation](../results.md#distortion-under-limited-early-memory),
 [scale choice](../results.md#scale-choice-across-a-stream-boundary),
@@ -76,9 +77,9 @@ constrain [memory](history/V2.md#v2-197).
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Price the integer shape.
+**Missing.** Test an actual inverse.
 
-**Reviewed through.** [V2-200](history/V2.md#v2-200).
+**Reviewed through.** [V2-201](history/V2.md#v2-201).
 
 ## V3
 

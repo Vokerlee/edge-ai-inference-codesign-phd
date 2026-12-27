@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can a shared measurement required by a graph reduce exact accumulation width without sacrificing the selected numerical target?
-- **Known.** [Integer receiver audit](../applications.md#shared-value-sum-and-signed-partials) rejects narrowing by coarsening the coefficients. Useful peak products overflow despite the available shared sum.
-- **Next.** Price the information still missing from a dot product conditional on an earlier reduction. Compare with direct coefficient recentering and unrestricted output decoding.
-- **Stop.** No new input sweeps. Require an attainable width separation or a reason to reject the mechanism at fixed numerical quality.
+- **Focus V4** · [Originality](ASSESSMENT.md#v4). Can an existing inverse transform supply the information needed for narrow exact returns?
+- **Known.** [Late sums](../results.md#late-sums-and-exact-accumulator-width) demonstrate a width difference, but supplying the grouped sums can erase it. Convolution already has a linear receiver.
+- **Next.** For integer Winograd and direct convolution at matched output precision, identify exactly what survives binary truncation. Compare joint and independent products, odd moduli and direct output accumulation.
+- **Stop.** A generic residue argument alone cannot justify a change. Require a reconstruction with explicit extra bits and a case that disproves a cheaper return.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | A shared sum beats isolated returns. | Test a complete path. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Signed shapes set scale precision. | Connect to final arithmetic. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Late sums change exact width. | Test an actual inverse. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Narrow fixed units lose on transfer. | Validate a full path. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Bounded row and lattice controls. | Test a competing data path. |
 | [V5 · Application](ASSESSMENT.md#v5) | Denoiser limits grouped issue gains. | Test a fused receiver. |

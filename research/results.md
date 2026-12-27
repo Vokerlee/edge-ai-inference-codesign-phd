@@ -7,6 +7,30 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Late sums and exact accumulator width
+
+[Proof](../notes/core/when-late-group-sums-replace-accumulator-bits.pdf) · [TeX](../notes/core/when-late-group-sums-replace-accumulator-bits.tex) ·
+[Width objection](applications.md#shared-value-sum-and-signed-partials)
+
+A matrix row is issued before the available grouping of value
+sums is known. Each receiver sees its own sums. The worst
+over partitions of the within-group absolute deviations from
+the median suffices to size one wrapping word. A unit pair
+difference in a maximizing partition certifies the exact
+information requirement.
+
+Under the stated overlap and integer conditions an ordinary
+single row without overflow must instead price deviations
+on the common coarsening. Even a nonlinear decoder cannot
+avoid that cost. On 128 coordinates a one-position shift
+of the split can force 21 instead of 16 bits. The proof
+permits arbitrary signed byte recoding on the ordinary path.
+
+Knowing the partition before issue removes the gap.
+Transmitting one extra input per column can also align the
+two consumers. This is a constructed separation. It requires
+real side information and full-width final reconstruction.
+
 ## One more observation of the value matrix
 
 [Proof](../notes/core/what-one-shared-value-sum-adds-to-a-matrix-product.pdf) · [TeX](../notes/core/what-one-shared-value-sum-adds-to-a-matrix-product.tex) ·

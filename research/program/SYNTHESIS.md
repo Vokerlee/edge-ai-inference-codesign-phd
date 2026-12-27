@@ -218,7 +218,7 @@ visible. [Moving work](derivations/early-matrix-work.md) needs exposed time.
 [Fusion](history/V2.md#v2-199) changes [returns](history/V1.md#v1-051).
 [Replay](history/V3.md#v3-028) favors [local scales](history/V2.md#v2-200).
 [Integer rows](history/V4.md#v4-034) price a [sum](history/V1.md#v1-052).
-[Width](history/V3.md#v3-029) still binds.
+[Width](history/V3.md#v3-029) depends on [sums](history/V2.md#v2-201).
 
 [Tree widths](history/V4.md#v4-031) coexist without feedback for real outputs.
 [Order](history/V1.md#v1-045), [replay](history/V2.md#v2-192)

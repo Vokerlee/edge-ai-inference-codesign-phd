@@ -19,6 +19,8 @@ price the operand and the accumulator separately.
 beats the best uniform error of an arbitrarily decoded single return.
 [Finite checks](applications.md#shared-value-sum-and-signed-partials)
 preserve the bound and reject a fixed narrow substitution.
+[Late group sums](results.md#late-sums-and-exact-accumulator-width)
+can permit exact recovery despite wrapped partials.
 
 [Matrix return count](results.md#matrix-returns-under-row-releases)
 has a sharp value under arbitrary row releases. The same
