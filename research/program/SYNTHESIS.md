@@ -216,7 +216,7 @@ visible. [Moving work](derivations/early-matrix-work.md) needs exposed time.
 [Packing](history/V5.md#v5-033) can absorb a [memory step](history/V3.md#v3-026).
 [Filtering](history/V2.md#v2-198) changes with [padding](history/V4.md#v4-033).
 [Fusion](history/V2.md#v2-199) changes [returns](history/V1.md#v1-051).
-[Exactness](history/V3.md#v3-028) can be misplaced.
+[Replay](history/V3.md#v3-028) favors [local scales](history/V2.md#v2-200).
 
 [All widths](history/V4.md#v4-031) are jointly attainable for
 real responses on a communication tree without feedback.

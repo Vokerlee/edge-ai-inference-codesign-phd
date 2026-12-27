@@ -7,6 +7,15 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+### Which numerical target deserves an interface?
+
+[Common normalization](../results.md#when-rounded-attention-must-keep-the-entire-value-prefix)
+can retain all values, or
+[move the burden](../results.md#when-one-possible-maximum-step-changes-a-packet)
+to a packet. [Receiver evidence](../applications.md#choosing-the-normalization-target)
+challenges that exact target. [Approximate mixing](../results.md#scale-labels-for-normalized-mixtures)
+gives an inverse design from the admissible output error.
+
 ### Can software replace a second accumulator output?
 
 [The scheduling result](../results.md#matrix-returns-under-row-releases)

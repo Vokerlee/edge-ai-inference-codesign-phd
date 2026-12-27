@@ -7,6 +7,33 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Scale labels for normalized mixtures
+
+[Proof](../notes/core/when-local-precision-survives-global-normalization.pdf) · [TeX](../notes/core/when-local-precision-survives-global-normalization.tex) ·
+[Receiver motivation](applications.md#choosing-the-normalization-target)
+
+Each block has a normalized shape and a positive mass.
+Approximate both, then divide the combined value sum by the
+combined decoded mass. With independent bounded values the
+worst error over arbitrary mixtures is witnessed by at most
+two block instances. For each ordered type pair, testing the
+signed excess on probability prefixes gives an exact upper
+limit on their gain ratio.
+
+With known types, fixed shapes per type and local scale labels,
+a common mantissa range factor F and J labels work exactly
+when the J-th root of F fits the geometric mean of these
+limits on every cycle. Shortest path distances set the scale
+tables. This permits opposite rounding directions at two
+types with the same local error. In the example at the local
+limit either type admits three bits separately. Together
+they need nine labels, even with arbitrary real table entries.
+
+An unbounded number of copies justifies arbitrary mixtures.
+Restricted graphs admit the upper certificate but may avoid
+the witnesses. Exponents, table precision and final accumulation
+are separate charges.
+
 ## When one possible maximum step changes a packet
 
 [Proof](../notes/core/what-one-more-score-level-costs-at-the-matrix-port.pdf) · [TeX](../notes/core/what-one-more-score-level-costs-at-the-matrix-port.tex) ·

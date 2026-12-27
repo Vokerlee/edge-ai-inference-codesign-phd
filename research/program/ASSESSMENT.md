@@ -59,7 +59,8 @@ when packets are required.
 [Repair](history/V2.md#v2-195) and [issues](history/V2.md#v2-196)
 constrain [memory](history/V2.md#v2-197).
 [Overlap](history/V2.md#v2-198) can forbid early work.
-[Fused rounding](history/V2.md#v2-199) can retain all values.
+[Fusion](history/V2.md#v2-199) can retain all values.
+[Mixing](history/V2.md#v2-200) sets scale precision.
 
 **Basis.** [Approximation](../results.md#distortion-under-limited-early-memory),
 [scale choice](../results.md#scale-choice-across-a-stream-boundary),
@@ -74,9 +75,9 @@ constrain [memory](history/V2.md#v2-197).
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Price the opposite cut.
+**Missing.** Price the integer shape.
 
-**Reviewed through.** [V2-199](history/V2.md#v2-199).
+**Reviewed through.** [V2-200](history/V2.md#v2-200).
 
 ## V3
 
