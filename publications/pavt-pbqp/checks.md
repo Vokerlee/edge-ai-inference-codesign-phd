@@ -34,11 +34,18 @@ include the wider competitor that wins on both models.
 
 [Coupled and independent decisions](https://github.com/Vokerlee/tensor-inference-experiments/tree/4e0330d44c76a50c6866e7cb092f3819260a1afc/reports/statistics/2026-12-27-pbqp-coupling)
 test the dependency claim separately from code choice. The
-[deployment check](parts/runtime.tex) and [host records](https://github.com/Vokerlee/tensor-inference-experiments/tree/4e0330d44c76a50c6866e7cb092f3819260a1afc/reports/statistics/2026-12-27-pbqp-runtime)
+[30-layer deployment check](parts/controls.tex) and [host records](https://github.com/Vokerlee/tensor-inference-experiments/tree/4e0330d44c76a50c6866e7cb092f3819260a1afc/reports/statistics/2026-12-27-pbqp-runtime)
 keep packed, cached, emulated and oneDNN claims separate. One pilot
 was rejected on accuracy. The oneDNN control wins on fidelity and
 time with higher nominal filter storage. Include the shared lookup
 table when comparing implementation storage.
+
+The [complete files](https://github.com/Vokerlee/tensor-inference-experiments/tree/b39869ea84a73db225c54a1e506856217b4fb94b/reports/statistics/2026-12-27-pbqp-packet) add three interior
+convolutions and store the two boundary filters in binary16. Use
+[35-layer results](parts/runtime.tex) for a storage decision. Keep source
+MSE separate from FP32 deviation. The [single-query experiment](https://github.com/Vokerlee/tensor-inference-experiments/tree/b39869ea84a73db225c54a1e506856217b4fb94b/reports/statistics/2026-12-27-pbqp-single)
+uses an external optimizer and includes index construction. Neither
+a complete-curve gain nor a timeout measures single-query speedup.
 
 ## Reading the evidence as a reviewer
 

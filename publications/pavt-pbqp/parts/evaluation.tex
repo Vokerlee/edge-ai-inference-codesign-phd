@@ -6,7 +6,10 @@ four coordinates at each endpoint. Eliminating the last integer
 choice makes an entire group cheap enough to reconsider repeatedly.
 In the two tested decoders, fitting positions and values together
 preserved the floating-point outputs more closely than either
-fixed format at the same size. The mixed format requires decoding.
+fixed format at the same size. On complete decoder files, the mixed format also reduced
+reconstruction error against the source photographs at a fixed
+524,108 bytes. It reduced neither the number of arithmetic operations
+nor the latency consistently relative to the other two codes.
 A mixture of dense and sparse quartets does not make the entire
 layer eligible for a structured sparse instruction.
 
@@ -26,5 +29,6 @@ the input buffer from 4,274,312 to 61,816 bytes~\cite{dispatch}.
 This measurement concerns the representation. We have no device
 timings from which to infer a GPU speedup. On the two CPUs tested with a wide integer
 kernel, the decoder remained faster than FP32 when unpacking
-the indices on each call. The advantage over a larger integer
-format is the smaller filter representation.
+the indices on each call. The principal use case is a fixed distribution budget
+where reconstruction quality matters. A faster library path may be
+preferable when storage is less constrained.
