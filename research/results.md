@@ -7,6 +7,27 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When final codes identify a row
+
+[Proof](../notes/core/when-final-rounded-codes-force-the-entire-affine-map.pdf) · [TeX](../notes/core/when-final-rounded-codes-force-the-entire-affine-map.tex) ·
+[Cold comparison](applications.md#cold-residual-finish)
+
+On a finite domain the signed active rounding boundaries
+identify an affine map precisely when no nonzero affine
+change satisfies all inward directions. With a tied skip,
+three consecutive ties to even and tangent samples suffice.
+The test uses the same input on both paths. A different
+tie rule or one-code tolerance permits a counterexample.
+
+For an input channel spanning the tap coefficients, recover
+the spatial window map by a right inverse across outputs.
+If the requested origins use P distinct input sites and k
+origins have both right and lower neighbors, ordinary issues
+with q features per channel and one shared direction need
+at least k + ceil((P−k)/q) ticks. Mask geometry therefore
+enters before choosing a matrix return. Dense regions can
+fail this sufficient comparison even at identical precision.
+
 ## Dense filtering widths
 
 [Proof](../notes/core/certifying-dense-filtering-widths-from-trained-kernels.pdf) · [TeX](../notes/core/certifying-dense-filtering-widths-from-trained-kernels.tex) ·

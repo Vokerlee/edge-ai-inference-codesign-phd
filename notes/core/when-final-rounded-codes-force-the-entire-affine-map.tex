@@ -1,0 +1,319 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tp}{\mathsf T}
+\newcommand{\RNE}{\operatorname{RNE}}
+\title{When final rounded codes force the entire affine map\\
+\large A tied residual, a matrix lower bound and a cold delivery schedule}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Requiring exact internal products can make an accelerator
+comparison artificially restrictive. We start instead from
+the final clipped integer output. A small family of reachable
+rounding boundaries can identify an affine operator, including
+its bias. For a particular residual graph this transfers a
+matrix issue bound to the entire computation. We give both
+a competing schedule and explicit ways to break the argument.
+
+\section{An inverse question for a quantizing receiver}
+
+Let $X\subset\R^m$ be finite, $f(x)=v^\tp x+b$ and $Q$
+a fixed scalar receiver with interval cells. A competing
+real affine map $f'$ must give $Q(f'(x))=Q(f(x))$ on $X$.
+For each $x$, take the interval of inputs giving the
+reference code. Form a list of signed vectors in $\R^{m+1}$.
+At an attained lower endpoint include $(x,1)$, and at an
+attained upper endpoint include $-(x,1)$. Include both
+for a singleton.
+
+\begin{theorem}\label{cone}
+Exact output codes identify $f$ uniquely among affine
+maps if and only if the only vector having nonnegative
+inner product with every listed vector is zero.
+\end{theorem}
+
+\begin{proof}
+Any change in the coefficient and bias vector must satisfy
+these inequalities. Conversely scale any nonzero admissible
+change by a sufficiently small positive constant. The finitely
+many unattained boundaries have strictly positive slack and
+the attained boundaries allow this direction. Thus the
+perturbed map is feasible and distinct.
+\end{proof}
+
+This uses familiar
+\href{https://doi.org/10.1145/3453483.3454049}{rounding intervals}
+and the \href{https://web.stanford.edu/~boyd/cvxbook/}{dual cone}
+of the active constraints. The useful question here is whether
+the \emph{reachable} signed samples suffice without enumerating
+the domain. If a legal input is correlated with a skip, one
+may not move the skip independently.
+
+\section{A short witness with a tied skip}
+
+Write $s=2t$ with $t$ a positive integer. Consider
+\[
+ Q(z)=\min\{U,\max\{0,\RNE(z/s)\}\},\qquad U\ge3 ,
+\]
+where $\RNE$ rounds to nearest, breaking ties toward even.
+At $t,3t,5t$ the codes are $0,2,2$. Keeping these codes
+allows only a decrease, an increase and a decrease,
+respectively, from the exact boundary values.
+
+\begin{theorem}\label{tie}
+Suppose $f(x_*)=3t$, $v^\tp e=2t$ and $h_1,\ldots,h_{m-1}$
+span the kernel of $v^\tp$. If $x_*,x_*\pm e$ and all
+$x_*\pm h_i$ belong to $X$, equality on these $2m+1$
+samples identifies $f$.
+\end{theorem}
+
+\begin{proof}
+Write $\delta=f'-f$. The middle displacement is nonnegative
+and is the mean of the two nonpositive displacements at
+$x_*\pm e$. All three vanish. Each pair at $x_*\pm h_i$
+has nonnegative displacements averaging to zero. The linear
+part of $\delta$ therefore vanishes on the kernel and on
+$e$, hence everywhere. Its value at $x_*$ fixes the bias.
+\end{proof}
+
+\paragraph{Coefficient test.}
+Take the integer box $|x_i|\le D$ and a fixed skip from
+coordinate $j$. For an integer row $g$ of peak at most $A$
+with $A\ge1$ put
+\[
+       f(x)=g^\tp x+s x_j+b,\qquad
+       v=g+s e_j,\qquad b\in\Z,\quad |b|\le t .
+\]
+Let $d=\lfloor D/2\rfloor$, let $n_1$ count the unit
+magnitudes among $g_i$ for $i\ne j$, and put
+$S=\sum_{i\ne j}|g_i|$. It suffices that
+\begin{equation}\label{row}
+                  d n_1\ge A,\qquad dS\ge s+A .
+\end{equation}
+
+\begin{proof}
+Using only off-$j$ coordinates of magnitude at most $d$,
+one can realize every integer of magnitude at most $dS$.
+Consume nonunit magnitudes first without passing the target.
+Either they all reach their caps, or the remainder is less
+than $A$. The unit entries can finish in either case.
+
+Choose $(x_*)_j=1$ and realize $t-g_j-b$ on the other
+coordinates. For $e$ use $e_j$ plus a unit-coordinate
+correction of dot product $-g_j$. Then $v^\tp e=s$.
+Among the $n_1$ unit coordinates take $n_1-1$ independent
+signed exchanges against one pivot. For every other index
+except $j$ take its unit vector and cancel its coefficient
+on the unit coordinates. Finally take $e_j$ and cancel
+$s+g_j$ on the off-$j$ coordinates. These tangent vectors
+are independent by their successive pivots. All individual
+vectors have magnitude at most $d$ in each coordinate.
+The required sums and differences fit since $2d\le D$.
+\end{proof}
+
+\paragraph{Failure controls.}
+On a finite domain with no attained boundaries,
+Theorem~\ref{cone} permits a small perturbation. For example
+a half-unit numerator bias removes all ties for integer
+inputs and an even denominator. With ties away from zero,
+a small scaling away from zero keeps every tie on the
+accepted side. Allowing an error of one output code also
+permits sufficiently small nonzero changes. This loses the
+identity argument, without supplying a faster algorithm.
+
+\section{From one code to a matrix issue bound}
+
+Use $T$ independent $4\times4$ patches each with $C=128$
+channels. A $3\times3$ cross-correlation gives four outputs
+per patch and output channel. The fixed skip reads the
+corresponding central site of the same input channel as
+the output index. Apply the previous receiver with $s=256$,
+$U=127$ and $A=7$. Assume~\eqref{row} for every row and
+the full tap condition below. A row can include zeros for
+all other positions and patches. Consequently the test also
+rules out undetected affine changes that mix patches.
+
+An ordinary issue accepts up to two linear activation forms
+per input channel. Each form acts on that channel's entire
+batch. Each output channel gets one sum of these features
+times fixed scalar weights. It contributes in one spatial
+direction $u_i\in\R^{4T}$ shared across output channels up
+to scalar gains. The direction may mix all patches. The
+convolution branch is affine and has no other input path.
+Grant free choice of the linear program for the known filters,
+free storage, loading, transforms and delivery to this class.
+The fixed skip and final rounding remain unchanged.
+
+\begin{theorem}\label{issue}
+If for one input channel the output filters span the nine
+tap coordinates, exact final codes require at least
+$T+\lceil15T/2\rceil$ ordinary issues.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{tie} forces the entire affine map. Subtract
+the common skip and bias and vary only the full-rank input
+channel. Its output matrix is $M_x G^\tp$, where $M_x$ is
+the $4T$ by nine matrix of translated patches and $G$ is
+the output-by-nine filter matrix for that input channel.
+Right-multiply by a right inverse of $G^\tp$. This recovers
+$M_x$. Each issue still lies in one spatial direction tensored
+with at most two tap forms, since only two features of this
+input channel can vary. The
+\href{how-many-independent-returns-does-a-convolution-need.pdf}{projection bound}
+applies with one channel. In detail, erase $T$ directions
+independent on the first output slots. If a window matrix
+vanishes under the projection, every column is determined
+by these slots. The first tap then determines the remaining
+taps by advancing the selected positions within each patch.
+At most $T$ of $16T$ dimensions are lost. Each surviving
+issue supplies at most two dimensions.
+\end{proof}
+
+The proof uses the rank across real trained filters in
+one layer. It does not vary those filters between programs.
+An issue with different spatial routing per output channel,
+nonlinear decoding of packed products or unrestricted
+channel mixing on the activation side changes this class.
+
+\section{A complete conditional separation}
+
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/c032ebb01a19acc28de388640c260bbecb0e532b/reports/statistics/2026-12-27-tied-receiver/README.md}{coefficient checks}
+use five filter banks from each of two image decoders with
+$11\le D\le16$. All 1280 rows satisfy~\eqref{row}.
+The \href{certifying-dense-filtering-widths-from-trained-kernels.pdf}{tap and byte tests}
+verify the rank condition and admissibility of the small
+transform. This is a proposed residual graph using those
+coefficients. Neither decoder is asserted to implement it.
+
+Allow two 128-term sums per output channel at the same
+product capacity. The
+\href{exchanging-return-bits-for-memory-before-an-exact-division.pdf}{paired inverse}
+uses two 18-bit partial residues, local sum and difference,
+and two 16-bit return fields. A fixed signed second row
+eliminates persistent carry storage on all ten banks.
+Take the \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/7fdc95a5eaad629507f43beea6ff14665d2ec216/reports/statistics/2026-12-27-residual-finish/README.md}{audited calendar}
+with an initial bias tick. The source supplies two sites per
+tick. The four central vectors occur at offsets $2,3,4,5$
+of every eight. Read the stored skips at phases $6,7,0,1$
+through four staging registers starting three ticks before
+consumption. This fits one 128-byte access per tick in a
+550-tile skip buffer. Use 64 lanes to combine bias, shift
+the skip, add, round and clip in two pipeline stages.
+A signed 17-bit intermediate suffices because
+$32767+256\cdot16+128<65536$.
+
+For whole groups of 256 tiles the finish time including
+loading transformed weights and draining final codes is
+\[
+         F(T)=8T+5428,\qquad F(T)<8.5T
+                           \ \Longleftrightarrow\ T>10856 .
+\]
+The first strict comparison occurs at 43 groups.
+At 64 groups the complete allocation uses 42205440 bytes
+of global space, 1815552 bytes for arguments and local
+scratch, and 2097152 result bytes. The paired schedule
+takes 136500 modeled ticks against a lower bound of 139264
+for the ordinary class. A port collision occurs without
+advance reading. With 549 skip slots a live value is lost.
+
+\paragraph{What this establishes.}
+The numerical contract, fixed weights, issue bound and
+schedule describe the same graph. The tick comparison
+assumes the declared independent ports, wavefront timing
+and equal clocks. A guaranteed elapsed-time advantage
+requires the paired clock to exceed $136500/139264$ times
+the ordinary clock. An odd modulus with two partials could
+tie. Shared pixels invalidate the independent-patch bound.
+The \href{certifying-dense-filtering-widths-from-trained-kernels.pdf}{dense exclusion}
+therefore addresses a different competitor. No chip,
+energy or whole-network gain follows from these counts.
+
+\section{Which masks can tolerate shared pixels?}
+
+The preceding comparison can be applied before execution
+to a supplied mask rather than assuming independent crops.
+Write $O$ for the set of distinct requested output origins,
+$K$ for a rectangular set of taps rooted at zero, and
+$P=O+K$ for the set of actual input sites. This is a union,
+so a shared pixel costs one dimension. Define
+\[
+  S=\{p\in O:p+(1,0)\in O,\quad p+(0,1)\in O\},
+  \qquad k=|S| .
+\]
+One may reflect axes and keep the largest such count.
+
+\begin{theorem}\label{mask}
+With a full tap span in one input channel, exact affine
+responses and at most $q\ge1$ independent features of that
+channel per ordinary issue along a common spatial direction,
+\[
+               I\ge k+\left\lceil\frac{|P|-k}{q}\right\rceil .
+\]
+\end{theorem}
+
+\begin{proof}
+Recover the translated window matrix as in
+Theorem~\ref{issue}. Its dimension is $|P|$ because every
+distinct input site occurs. Its first column can be arbitrary
+on $O$. Choose $k$ directions independent on $S$ and project
+out their span. In the kernel, a whole column is determined
+by its restrictions to $S$. At a tap one step farther in
+either positive coordinate, the entries on $S$ are copies
+from the preceding column at positions still in $O$.
+Induct from the root tap. The kernel dimension is at most
+$k$. Every surviving ordinary issue supplies at most $q$
+dimensions. This gives the bound.
+\end{proof}
+
+For $T$ nonoverlapping output squares of side two,
+the paired path can always reread each input patch.
+Let $F$ be the total overhead in addition to $8T$ ticks,
+including address commands and any stalls. At $q=2$,
+a sufficient condition for strict separation is
+\[
+                  |P|+k>16T+2F .
+\]
+For a dense square of side $m$ the left side is
+$(m+2)^2+(m-1)^2$, below $16T=4m^2$ for large $m$.
+A failed inequality is inconclusive.
+
+\paragraph{Example with overlap.}
+In an unpadded $512\times512$ image, start a strip every
+four rows. In each strip choose pairs of tile origins
+$(8j,8j+2)$ along the horizontal axis for $0\le j<4$,
+then single origins $32,36,\ldots,508$. There are 512
+adjacent pairs and 15360 singles over the image.
+Each pair contributes 24 input sites and three selected
+positions. Each single contributes 16 and one.
+Thus $T=16384$, $|P|=258048$, $k=16896$ and $I\ge137472$.
+
+Every patch begins at an even column. Its rows can be
+read as two aligned 256-byte words at 128 bytes per site.
+Assume arbitrary aligned addresses at the modeled rate
+with an independent local descriptor read. One four-byte
+base per tile takes 65536 extra bytes in both global and
+argument storage and 256 cold load ticks. Prefetch bases
+during earlier work and use fixed in-patch offsets.
+The same paired calendar then costs 136756 ticks. This
+is a derived mask example, not another measured trace.
+The sufficient comparison survives at most 715 further
+ticks. A real request distribution, source bank conflicts
+and the value of the omitted outputs remain separate
+application questions.
+\end{document}

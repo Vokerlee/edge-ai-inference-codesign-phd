@@ -41,19 +41,18 @@ admit a packing criterion and a code.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Test a complete path.
+**Missing.** Routing beyond common directions.
 
 **Reviewed through.** [V1-053](history/V1.md#v1-053).
 
 ## V2
 
-**Answer.** The consumer and legal continuations fix which
-responses must coexist. [One program](../results.md#storage-and-traffic-in-one-program)
-attains the bound for a live source.
+**Answer.** The reader sets the required responses.
+[One program](../results.md#storage-and-traffic-in-one-program)
+attains a live-source bound.
 
-[Final interactions](history/V2.md#v2-193) price the output.
-[After fusion](history/V2.md#v2-194), direct and hidden directions
-price normalization and pooling even when only sums survive.
+[Interactions](history/V2.md#v2-193) price outputs.
+[Fusion](history/V2.md#v2-194) can preserve hidden directions.
 [Windows](history/V2.md#v2-190), [replay](history/V2.md#v2-192)
 and [fixed histograms](history/V2.md#v2-191) treat spatial order
 when packets are required.
@@ -78,9 +77,11 @@ constrain [memory](history/V2.md#v2-197).
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Test an actual inverse.
+[Final codes](history/V2.md#v2-202) force an affine map.
 
-**Reviewed through.** [V2-201](history/V2.md#v2-201).
+**Missing.** Transfer beyond exact ties.
+
+**Reviewed through.** [V2-202](history/V2.md#v2-202).
 
 ## V3
 
@@ -183,6 +184,6 @@ and [software](ARCHITECTURE.md#tests-that-could-change-the-design).
 [Grouping](history/V5.md#v5-034) survives at ten sites.
 [Carry fields](history/V5.md#v5-035) recover five trained layers.
 
-**Missing.** Independent service evidence.
+**Missing.** Measured request geometry.
 
 **Reviewed through.** [V5-035](history/V5.md#v5-035).

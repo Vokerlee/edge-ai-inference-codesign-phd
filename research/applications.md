@@ -8,6 +8,24 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Cold residual finish
+
+[Argument](results.md#when-final-codes-identify-a-row) ·
+[Receiver test](https://github.com/Vokerlee/tensor-inference-experiments/blob/c032ebb01a19acc28de388640c260bbecb0e532b/reports/statistics/2026-12-27-tied-receiver/README.md) · [Boundary checks](https://github.com/Vokerlee/tensor-inference-experiments/blob/c032ebb01a19acc28de388640c260bbecb0e532b/reports/statistics/2026-12-27-tied-receiver/tied-receiver.json) ·
+[Comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/7fdc95a5eaad629507f43beea6ff14665d2ec216/reports/statistics/2026-12-27-residual-finish/README.md) · [Timing](https://github.com/Vokerlee/tensor-inference-experiments/blob/7fdc95a5eaad629507f43beea6ff14665d2ec216/reports/statistics/2026-12-27-residual-finish/residual-finish.json)
+
+The affine criterion holds on all 1280 rows of the two filter
+cohorts with a designed residual and an exact clipped-code
+contract. Include a separate single-access skip store with 550
+slots and read it three ticks ahead. Delaying to the spatial
+drain collides. One fewer slot overwrites a live value.
+
+For 16384 independent patches, modeled finish including cold
+weights and final codes is 136500 ticks against at least 139264
+ordinary shared-direction issues. The strict comparison starts
+at 43 full groups. A mask example with shared pixels is analytical
+only. Neither study measures a decoder, clock frequency or area.
+
 ## Dense reblocking
 
 [Theorem](results.md#dense-filtering-widths) ·

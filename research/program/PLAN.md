@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can equality only at a nonlinear graph output force the exact matrix operator?
-- **Known.** [The dense certificate](../results.md#dense-filtering-widths) assumes exact integer spatial responses. A quantizing receiver could hide discrepancies.
-- **Next.** Derive an operator test from actual rounding cells, including an input-dependent skip and a saturating receiver. Check for an explicit escape if boundaries cannot be reached.
-- **Stop.** A sufficient condition that fails does not establish a cheaper algorithm. Avoid generalizing exact code equality to perceptual quality.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Is there an independently justified workload for the exact residual comparison?
+- **Known.** [The same graph](../applications.md#cold-residual-finish) links a final receiver, a projection bound and a cold finish. The mask inequality permits limited overlap. A dense frame can escape.
+- **Next.** Compare the workload obligations with a real request and quantization contract before investing in an implementation. Include the strongest compiler-only alternative.
+- **Stop.** Do not select a convenient mask, threshold or batch size. Without independent support retain the conditional method and withdraw the deployment claim.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Spatial directions separate issue counts. | Test the entire path. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Late sums change exact width. | Test an actual inverse. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Paired path meets a modeled interval. | Test independent transfer. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Cold finish beats a class bound. | Broaden routing. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Final codes can identify an affine map. | Relax exact ties. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Transfer holds on new weights. | Test service independently. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Trained byte ranks exclude minimal grids. | Price nonminimal maps. |
-| [V5 · Application](ASSESSMENT.md#v5) | Trained filters separate formats. | Price a common schedule. |
+| [V5 · Application](ASSESSMENT.md#v5) | Cold residual path fits. | Establish request geometry. |
 
 ## Route through the work
 

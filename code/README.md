@@ -4,6 +4,11 @@
 
 [Research map](../research/README.md) · [Related experiments](../research/applications.md) · [Theory](../notes/README.md#core) · [Find notes by report](../research/evidence.md)
 
+[Tied receiver](https://github.com/Vokerlee/tensor-inference-experiments/blob/c032ebb01a19acc28de388640c260bbecb0e532b/reports/statistics/2026-12-27-tied-receiver/README.md) and [cold delivery](https://github.com/Vokerlee/tensor-inference-experiments/blob/7fdc95a5eaad629507f43beea6ff14665d2ec216/reports/statistics/2026-12-27-residual-finish/README.md)
+connect a [final code contract](../research/results.md#when-final-codes-identify-a-row)
+to an execution comparison on independent patches. The graph
+uses trained weights and a designed integer receiver.
+
 [Trained filter certificates](https://github.com/Vokerlee/tensor-inference-experiments/blob/77044b5aa124f591b42347ff1c3a8ca899882440/reports/statistics/2026-12-27-dense-operands/README.md)
 test whether known weights allow cheaper dense minimal filtering.
 The [service model](../research/applications.md#paired-spatial-service)

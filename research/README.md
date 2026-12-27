@@ -4,6 +4,11 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[A complete residual comparison](applications.md#cold-residual-finish)
+links final codes, matrix issues, skip lifetime and a cold deadline.
+[The proof](results.md#when-final-codes-identify-a-row) gives
+a test for other masks and the limits of transfer.
+
 [Rounding before normalization](results.md#when-rounded-attention-must-keep-the-entire-value-prefix)
 can require the whole shared value prefix after score fusion,
 even when the consumer has three output levels.

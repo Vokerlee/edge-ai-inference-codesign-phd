@@ -7,6 +7,15 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+### When do final codes determine a hardware requirement?
+
+[One complete argument](notes/core/when-final-rounded-codes-force-the-entire-affine-map.pdf)
+starts with a clipped residual output. Reachable rounding ties
+force affine equality. A spatial projection then limits ordinary
+matrix issues. The [paired alternative](research/applications.md#cold-residual-finish)
+meets a tighter deadline under explicit port and patch conditions.
+The relevant test for a mask counts distinct input sites.
+
 ### Can a larger convolution window remove a hardware advantage?
 
 [Two independent returns](research/results.md#spatial-directions-per-issue)
