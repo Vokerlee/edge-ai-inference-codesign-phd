@@ -7,6 +7,33 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Normalized products with bounded integer rows
+
+[Proof](../notes/core/how-lane-and-accumulator-limits-control-normalized-products.pdf) · [TeX](../notes/core/how-lane-and-accumulator-limits-control-normalized-products.tex) ·
+[Fixed types](../literature/papers/2010-reznik-discrete-probability-quantization.md) ·
+[Scale composition](#scale-labels-for-normalized-mixtures)
+
+Normalize a row by the sum of its integer codes before observing
+the values. Let n be its length, H the highest code and B the
+sum limit. If H is at least n−1, the exact worst error as a
+fraction of the value range is the larger of two terms.
+
+- The largest j(n−j)/(nB) for positive j up to both B and n/2.
+- The largest j(n−j)/(n(H+j)) for positive j up to n/2.
+
+A peak threshold selects a total. A balanced rounding step
+constructs the integers. An equal-tail input proves each
+lower bound against arbitrary encoders. With smaller H the
+note specifies which witnesses remain valid.
+
+For 128 positions and H=127 the best static sum of 159
+forces 20.13% error. The variable optimum of 17.25% needs
+a sum limit of at least 186 and attains it. Signed values
+bounded by 127 then require 16 ordinary accumulator bits.
+These are uniform bounds on one operation. Selection, division
+and the ability to exploit narrower partial sums require a
+separate implementation argument.
+
 ## Scale labels for normalized mixtures
 
 [Proof](../notes/core/when-local-precision-survives-global-normalization.pdf) · [TeX](../notes/core/when-local-precision-survives-global-normalization.tex) ·

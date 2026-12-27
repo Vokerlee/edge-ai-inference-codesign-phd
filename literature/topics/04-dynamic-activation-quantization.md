@@ -1,5 +1,10 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+[Reznik](../papers/2010-reznik-discrete-probability-quantization.md)
+gives the fixed-total probability control. Compare it with
+separate coefficient and accumulator limits before attributing
+a gain to a variable scale.
+
 [Vector sums](../papers/1993-brickell-saks-vector-sums.md),
 [tiling vertices](../papers/2017-galashin-postnikov-purity.md) and
 [lattice points](../papers/2011-dadderio-moci-zonotope.md) give three

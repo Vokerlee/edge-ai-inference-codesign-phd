@@ -140,15 +140,14 @@ survives arbitrary prediction menus and reassignment.
 [Interface widths](history/V4.md#v4-031) match classical gradient
 spans to global bit rates, simultaneously on a tree.
 
-[Local decoding](history/V4.md#v4-032) gives prior read counts
-in one case. The general construction controls signed operands
-and the issue versus read trade.
-[Filter directions](history/V4.md#v4-033) characterize padding
-even under unrestricted channel mixing.
+[Read counts](history/V4.md#v4-032) also depend on signed range.
+[Padding](history/V4.md#v4-033) changes filter choice.
+[Variable sums](history/V4.md#v4-034) price lanes and accumulation
+beyond fixed types and consistent normalization.
 
-**Missing.** Test transformed ports.
+**Missing.** Price a side statistic.
 
-**Reviewed through.** [V4-033](history/V4.md#v4-033).
+**Reviewed through.** [V4-034](history/V4.md#v4-034).
 
 ## V5
 

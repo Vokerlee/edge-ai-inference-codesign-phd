@@ -13,6 +13,8 @@ instead puts a price on the maximum still unknown at the matrix port.
 preserves the bound but reopens the numerical choice.
 [Relative mass limits](results.md#scale-labels-for-normalized-mixtures)
 turn local rounding into a global scale design.
+[Integer row limits](results.md#normalized-products-with-bounded-integer-rows)
+price the operand and the accumulator separately.
 
 [Matrix return count](results.md#matrix-returns-under-row-releases)
 has a sharp value under arbitrary row releases. The same

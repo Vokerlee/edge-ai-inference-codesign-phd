@@ -15,6 +15,8 @@ can retain all values, or
 to a packet. [Receiver evidence](../applications.md#choosing-the-normalization-target)
 challenges that exact target. [Approximate mixing](../results.md#scale-labels-for-normalized-mixtures)
 gives an inverse design from the admissible output error.
+[Integer rows](../results.md#normalized-products-with-bounded-integer-rows)
+separate the lane cap from the sum budget.
 
 ### Can software replace a second accumulator output?
 
