@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Does the split schedule actually serve the entire spatial path at the predicted interval?
-- **Known.** [Independent tiles](../results.md#spatial-directions-per-issue) separate issue counts. [Trained filters](../applications.md#binary-returns-on-trained-spatial-filters) admit the same spatial target under three arithmetic choices.
-- **Next.** Check a full port and lifetime trace from activation input and weight loading through inverse and drain. Include negative controls with a shared port, a busy consumer and overlapping patches.
-- **Stop.** A tied odd or early path rules out an argument for a unique binary implementation. Do not extrapolate independent-tile bounds to overlapping inputs.
+- **Focus V4** · [Originality](ASSESSMENT.md#v4). When does an operand limit exclude reblocking a dense spatial graph?
+- **Known.** [Paired service](../applications.md#paired-spatial-service) meets its interval on independent tiles. A larger dense transform can win in unrestricted arithmetic.
+- **Next.** Derive a width obstruction for arbitrary minimal filters and test what changes when the compiler knows trained coefficients. Separate a universal weight bound from an activation bound.
+- **Stop.** A bound on conventional transforms does not exclude higher product counts, nonlinear digit packing or retraining.
 
 ## Questions for the defense
 
@@ -17,7 +17,7 @@
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Spatial directions separate issue counts. | Test the entire path. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Late sums change exact width. | Test an actual inverse. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Narrow fixed units lose on transfer. | Validate a full path. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Paired path meets a modeled interval. | Test independent transfer. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint inverse bits are sharp. | Compare odd reduction. |
 | [V5 · Application](ASSESSMENT.md#v5) | Trained filters separate formats. | Price a common schedule. |
 

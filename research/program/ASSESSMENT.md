@@ -84,7 +84,8 @@ constrain [memory](history/V2.md#v2-197).
 
 ## V3
 
-**Answer.** [Expansion](history/V3.md#v3-022) absorbs an
+**Answer.** [Paired service](history/V3.md#v3-030) meets a steady interval.
+[Expansion](history/V3.md#v3-022) absorbs an
 update at two predicted prices. [Context](history/V3.md#v3-021)
 separates placements. A [decoder](history/V3.md#v3-020) predicted
 a memory exclusion after skip and ReLU. [Earlier](history/V3.md#v3-019)
@@ -113,7 +114,7 @@ paths can lose numerically.
 
 **Missing.** Independent validation of an execution advantage.
 
-**Reviewed through.** [V3-029](history/V3.md#v3-029).
+**Reviewed through.** [V3-030](history/V3.md#v3-030).
 
 ## V4
 

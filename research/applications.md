@@ -8,6 +8,28 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Paired spatial service
+
+[Theorem](results.md#two-returns-before-an-exact-division) ·
+[Fixed comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/da7b08479fed2b166709aa7b132869b5e6352228/data/paired-spatial-20261227/README.md) ·
+[Report](https://github.com/Vokerlee/tensor-inference-experiments/blob/a60b436a94d25e3735a212535feb725bab702b4f/reports/statistics/2026-12-27-paired-spatial/README.md) · [Inputs](https://github.com/Vokerlee/tensor-inference-experiments/blob/a60b436a94d25e3735a212535feb725bab702b4f/reports/statistics/2026-12-27-paired-spatial/paired-inverse.json) ·
+[Port trace summary](https://github.com/Vokerlee/tensor-inference-experiments/blob/a60b436a94d25e3735a212535feb725bab702b4f/reports/statistics/2026-12-27-paired-spatial/paired-path.json)
+
+Do the first exact halving at the matrix pair. The second row
+fits a signed word on every bounded patch for all 640 previously
+tested filters. Using its parity removes 8 KiB of carry state.
+The opposite sign choice fails on every layer. This changes
+the interface using the same weights, without a new cohort.
+
+The paired path delivers each subsequent group of 256 tiles
+in 2048 ticks with independent ports. Four groups including
+cold loading and drain take 13617 ticks. A shared source
+and sink need at least twelve ticks per tile at this traffic.
+One access per ring bank needs at least sixteen. These are
+model ticks with prequantized inputs and transformed weights.
+Larger dense transforms can bypass the independent patch bound
+if their operands fit.
+
 ## Binary returns on trained spatial filters
 
 [Derivation](../notes/core/choosing-integer-convolution-precision-before-inputs-arrive.pdf) · [TeX](../notes/core/choosing-integer-convolution-precision-before-inputs-arrive.tex) ·

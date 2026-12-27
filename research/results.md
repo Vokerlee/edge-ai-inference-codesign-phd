@@ -7,6 +7,20 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Two returns before an exact division
+
+[Proof](../notes/core/exchanging-return-bits-for-memory-before-an-exact-division.pdf) · [TeX](../notes/core/exchanging-return-bits-for-memory-before-an-exact-division.tex) ·
+[Full spatial path](applications.md#paired-spatial-service)
+
+Two n-vectors agree in their k low bits. The reader needs each
+first value and the exact shifted difference in b-bit residues,
+with b at least k. Beyond nb bits per packet allow u and v more
+bits. The producer needs exactly max(0, nk−u−v) persistent bits
+with all promised inputs and no feedback. Anticipating the
+second packet lets the first sender omit common low bits.
+For a spatial inverse one signed row range can remove the need
+for state on a narrower domain.
+
 ## Spatial directions per issue
 
 [Proof](../notes/core/how-many-independent-returns-does-a-convolution-need.pdf) · [TeX](../notes/core/how-many-independent-returns-does-a-convolution-need.tex) ·
