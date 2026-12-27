@@ -1,0 +1,21 @@
+\begin{abstract}
+A register allocator and a neural network runtime both select among
+implementation options whose costs depend on neighboring decisions.
+Partitioned Boolean quadratic programming (PBQP) represents these
+dependencies explicitly. We examine which work a parallel solver
+can perform independently and when an improved assignment is useful
+to the application. We derive a test for combining simultaneous local
+changes and a rule for excluding infeasible register exchanges.
+Three CPU pilots illustrate the distinction between assignment cost
+and execution. Two LLVM allocators exchange their performance ranking
+across matrix multiplication kernels. For two image decoders, a fixed
+memory layout runs within one percent of a plan selected by dynamic
+programming. In the same decoders, minimizing an approximation to image
+distortion can increase measured error relative to direct calibration.
+These observations motivate separate checks of feasibility, objective
+quality and application behavior. The pilots establish controls for
+evaluating the CUDA solver. They do not measure GPU acceleration.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Parallel local search, PBQP, register allocation,
+activation quantization, tensor layout.

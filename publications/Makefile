@@ -3,6 +3,7 @@
 all clean:
 	$(MAKE) -C gemm-simulator-accuracy $@
 	$(MAKE) -C history-of-science $@
+	$(MAKE) -C pavt-pbqp $@
 
 docx-setup docx docx-check docx-preview:
 	$(MAKE) -C gemm-simulator-accuracy $@

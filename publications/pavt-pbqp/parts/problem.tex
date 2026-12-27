@@ -1,0 +1,71 @@
+\section{When does a better assignment help?}
+
+A compiler can save a register copy at the cost of a spill. A neural
+network runtime can select a faster convolution and spend the saving
+on converting its input. Both decisions depend on choices elsewhere
+in the computation. A further difficulty arises when the objective
+is estimated. A smaller predicted error in an image decoder need not
+produce a more accurate image.
+
+We study how to improve a feasible assignment while retaining a way
+to reject harmful changes. The first question concerns the optimizer.
+Which changes can be evaluated independently and applied together?
+The second concerns the application. Does the resulting assignment
+improve the output or execution time under a fixed resource budget?
+We treat feasibility, objective value, search time and application
+performance as separate measurements.
+
+\subsection{The optimization problem}
+
+Let $G=(V,E)$ be an undirected graph with ordered vertex identifiers.
+At vertex $i$, exactly one option $x_i$ must be selected from a finite
+set $D_i$. Its cost is $c_i(x_i)$. For an edge $\{i,j\}$ with $i<j$,
+the entry $C_{ij}(k,l)$ is the additional cost of choosing $k\in D_i$
+and $l\in D_j$. For reversed indices set $C_{ji}(l,k)=C_{ij}(k,l)$.
+Costs may be negative. A positive infinite entry forbids a choice.
+A feasible assignment has finite total cost. Partitioned Boolean
+quadratic programming (PBQP) seeks an assignment
+\begin{equation}
+ x^\star\in\argmin_{x\in\prod_{i\in V}D_i}\cost(x),\qquad
+ \cost(x)=\sum_{i\in V}c_i(x_i)+
+ \sum_{\{i,j\}\in E,\ i<j}C_{ij}(x_i,x_j).
+ \label{eq:cost}
+\end{equation}
+Each edge is counted once. The Boolean representation uses one binary
+indicator per option and requires their sum to be one at every vertex.
+
+Figure~\ref{fig:choice} shows why minimizing vertex costs in isolation
+can fail. Option~1 has the smaller individual cost at both vertices.
+Selecting it twice costs five units, whereas selecting option~2 at
+the second vertex reduces the total to two. These illustrative costs
+define a check of the formulation and have no timing interpretation.
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[vertex/.style={draw,rounded corners,inner sep=6pt}]
+   \node[vertex] (i) {$c_i=(0,3)$};
+   \node[vertex,right=45mm of i] (j) {$c_j=(0,2)$};
+   \draw (i) -- node[above=2pt] {$C_{ij}=\begin{pmatrix}5&0\\0&1\end{pmatrix}$} (j);
+ \end{tikzpicture}
+ \caption{Two options per vertex. Matrix rows index the choice at $i$
+ and columns index the choice at $j$, both in the order $1,2$.}
+ \label{fig:choice}
+\end{figure}
+
+\subsection{Relation to previous work}
+
+Anderson and Gregg~\cite{anderson} use PBQP to select implementations
+and account for layout conversions. Deng et al.~\cite{clado} estimate
+interactions between weight quantization decisions through loss
+evaluations. We examine activation precision using signed image changes
+and test the resulting approximation against the complete decoder.
+
+There are several ways to expose parallelism in discrete search.
+ParLS-PBO~\cite{parls} shares feasible solutions among search threads.
+CHILS~\cite{chils} focuses concurrent work on differences between
+solutions to a weighted independent-set problem. Here workers evaluate
+changes to a common assignment. Their gains can interact even if they
+change disjoint sets of vertices. For register allocation, LLVM's
+learned eviction advisor~\cite{mlgo} operates inside Greedy, while
+VeriLocc~\cite{verilocc} verifies generated register assignments for GPU
+kernels. These are distinct from running an optimization algorithm on
+a GPU for a program that will execute on a CPU.

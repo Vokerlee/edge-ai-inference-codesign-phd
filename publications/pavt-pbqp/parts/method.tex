@@ -1,0 +1,107 @@
+\section{Local changes and their interactions}
+
+\subsection{An exact objective for a restricted change}
+
+Fix a feasible assignment $x$. To reconsider only a nonempty vertex set
+$S$, absorb the cost of each edge to a frozen vertex into the cost of
+the corresponding option. For $i\in S$, let $N(i)$ be the set of its
+neighbors. The adjusted costs for $a\in D_i$ are
+\begin{equation}
+ h_i(a)=c_i(a)+\sum_{j\in N(i)\setminus S} C_{ij}(a,x_j).
+ \label{eq:local}
+\end{equation}
+An infinite value removes that option. All terms outside $S$ are
+constant. Minimizing the sum of $h_i$ and the internal edge costs thus
+gives the best change confined to $S$. Enumerating one vertex requires
+$|D_i|$ choices. An adjacent pair requires at most $|D_i||D_j|$ choices
+after the boundary costs have been formed. Keeping the original choice
+guarantees a feasible fallback.
+
+\subsection{When can workers commit changes together?}
+
+Suppose workers read the same $x$. Worker $p$ proposes new values $y_i$
+on a set $S_p$ and leaves all other vertices unchanged. Let $x^p$ be
+this assignment, with individual change
+$\delta_p=\cost(x^p)-\cost(x)$. Consider a batch $B$ of individually
+feasible proposals on disjoint sets. Write $x^B$ for their simultaneous
+application. For two proposals $p,q$, define the correction on each
+edge from $i\in S_p$ to $j\in S_q$ by
+\begin{equation}
+ d_{ij}= C_{ij}(y_i,y_j)-C_{ij}(y_i,x_j)
+        -C_{ij}(x_i,y_j)+C_{ij}(x_i,x_j).
+ \label{eq:cross}
+\end{equation}
+The three entries involving the original assignment are finite.
+If any proposed joint entry is infinite, reject the batch. Otherwise
+let $D_{pq}$ be the sum of $d_{ij}$ over the edges between these two sets.
+
+\paragraph{Batch test.}
+A feasible batch strictly improves the modeled cost exactly when
+\begin{equation}
+ \cost(x^B)-\cost(x)=
+ \sum_{p\in B}\delta_p+\sum_{p<q,\ p,q\in B}D_{pq}<0.
+ \label{eq:batch}
+\end{equation}
+To verify the identity, partition the factors in Eq.~\eqref{eq:cost}
+by the number of proposals touching them. Untouched factors cancel.
+Every factor touched by one proposal contributes its exact change to
+that worker's score. Each remaining factor is an edge between two
+proposals. Subtracting their separate contributions from the joint
+change gives Eq.~\eqref{eq:cross}. A pairwise objective has no further
+terms. The test only certifies the objective used by the workers.
+
+For example, consider two binary decisions with individual costs
+$(1,0)$ and an edge that costs three only when both select the second
+option. From the first option at both vertices, each worker saves one.
+Applying both raises the cost from two to three. Disjoint writes alone
+do not suffice. Conversely, an edge with a zero correction need not
+prevent simultaneous updates.
+
+\subsection{A screening rule for register conflicts}
+
+Assume every edge entry is either zero or positive infinity. For a finite
+option $a$ at vertex $i$, define its blockers relative to $x$ as
+\begin{equation}
+ B_i(a)=\{j\in N(i):C_{ij}(a,x_j)=+\infty\}.
+\end{equation}
+A change of at most $r$ vertices can use $a$ only if
+$|B_i(a)|\leq r-1$, because every blocker must change. For two vertices
+$i,j$, retain $a,b$ only when $B_i(a)\subseteq\{j\}$,
+$B_j(b)\subseteq\{i\}$ and the new pair is compatible. These conditions
+are also sufficient for feasibility. In this case all finite corrections
+vanish. A parallel implementation can store the first blocking identifier
+and a count saturated at two. An option with two blockers is excluded
+from every two-vertex move. An option with one blocker identifies the
+only possible partner. Count how many options the test excludes before
+charging the cost of building these records. Soft preferences still
+require Eq.~\eqref{eq:batch}.
+
+\subsection{Connection to the reduction solver}
+
+The existing CUDA prototype~\cite{solver} stores identifiers in a dense
+adjacency matrix. The diagonal refers to unary vectors and an occupied
+off-diagonal entry refers to an edge matrix. Replacing an identifier
+can avoid moving its matrix. This benefit must cover the quadratic
+index array and indirect accesses. A sparse adjacency representation
+is the control.
+
+The pass manager first repeats the sequence R0, R1, R1, R0 and cleanup
+until the graph stops changing. The second loop prepends RN to that
+sequence. The two R1 calls in one iteration are separate invocations.
+R0 removes an isolated vertex and records a minimum. If $i$ has only
+one neighbor $j$, R1 adds the following message to $c_j(b)$ for each
+$b\in D_j$.
+\begin{equation}
+ m_{i\to j}(b)=\min_{a\in D_i}\big[c_i(a)+C_{ij}(a,b)\big].
+\end{equation}
+Store a minimizing $a$ for every $b$ with finite message. Recovery
+uses the recorded value after $j$ has been assigned. With two neighbors,
+R2 produces a table indexed by both neighbors and adds it to their
+existing interaction, creating an edge if necessary. LLVM implements
+R2~\cite{llvm}. The inspected CUDA pass sequence omits it.
+
+RN commits a heuristic choice. In the inspected implementation the
+terminal reduction stage also invokes RN. The separate exhaustive
+solver enumerates complete assignments, subject to the capacity of
+its counters and memory. Exact solution of a residual problem cannot
+undo a prior heuristic commitment.

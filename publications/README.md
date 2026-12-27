@@ -1,5 +1,7 @@
 # Publications
 
+[PaVT 2027 · Parallel PBQP solving](pavt-pbqp/README.md) contains the English manuscript, application evidence and release checks.
+
 Manuscript sources are kept in one directory per article. The current
 `gemm-simulator-accuracy` manuscript is the existing Russian article draft.
 

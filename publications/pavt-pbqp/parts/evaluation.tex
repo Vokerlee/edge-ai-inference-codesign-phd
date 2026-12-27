@@ -1,0 +1,64 @@
+\section{How to evaluate the parallel solver}
+
+The pilots above provide application controls. The following comparison
+is a proposed experiment. No result in the preceding tables is a timing
+of the CUDA implementation.
+
+\paragraph{Choice of parallel work.}
+The existing RN path computes a count for each row and column of the
+identifier matrix and then selects a vertex. Despite its name, the default helper
+\nolinkurl{getNodeWithMostNeighbNum} calls a minimum reduction~\cite{solver}.
+For active vertices with one entry per edge, the counter is the degree
+plus two diagonal hits. Inactive vertices receive the constant 100.
+An explicit mask is required before interpreting this as minimum degree
+on unrestricted graphs. Compare minimum and maximum degree on the same
+inputs. Measure the scan, synchronization, choice and update separately.
+When a graph has few vertices, batching independent functions may expose
+more work than launching another kernel for a single reduction.
+
+The inspected RN pass uses 16 threads per block and caps the local
+candidate count at 8,192. Its terminal RN loop uses 32 threads per
+block. The cap bounds work only if the product of domain sizes has
+not overflowed before comparison. Compute a saturated product, stopping
+before multiplication whenever the next factor would exceed the cap.
+A hashed selection index does not establish exhaustive coverage.
+For exact checks, enumerate tuples in mixed-radix order and compare
+the recovered assignment and its recomputed cost with a CPU oracle.
+
+\paragraph{Controlled comparisons.}
+Run the same graph representation and move policy on one CPU thread,
+multiple CPU threads and CUDA. Include a sparse CPU implementation
+and the native method for each application. Keep the instance, tie
+rule and budget fixed. Count eligible vertices, options rejected by
+the blocker test, accepted moves and work per pass, including graphs
+with no opportunities. Isolate matrix indirection, shared-memory
+staging and host transfers by changing one mechanism at a time.
+Report peak bytes, bytes transferred, launch geometry, synchronization,
+device time, complete solve time and steady-state batch throughput.
+Repeated trials with resident inputs and cold requests answer different
+questions.
+
+\paragraph{Decision criteria.}
+For each feasible pair of solutions let $\Delta$ be candidate cost
+minus baseline cost. Report $\sum\max(0,-\Delta)$ and
+$\sum\max(0,\Delta)$ separately within each common cost unit.
+Report infeasibility and timeouts before calculating these sums.
+Measure total times for identical work and show paired differences
+by workload, including outliers. Compare several problem sizes on
+each host before drawing a scaling conclusion. A check on one host
+cannot establish portability across processors.
+
+\section{Conclusion}
+
+A solver can reduce its objective and still select a poor execution
+plan. The batch test identifies one cause that the optimizer can
+control, namely interactions among simultaneous edits. The decoder
+experiments exhibit another cause, a mismatch between the objective
+and the application. In the precision experiment, the exhaustive
+minimum itself gives a poor plan at the higher payload. For layouts,
+the best constant policy leaves little room for more search. The
+register experiment identifies concrete kernels for testing a revised
+allocator, with opposite rankings even within one kernel family.
+The next comparison must connect the proposed parallel search to
+measured application outcomes and include the cost of obtaining its
+inputs.
