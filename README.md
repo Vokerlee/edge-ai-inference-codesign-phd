@@ -14,7 +14,8 @@ starts with a clipped residual output. Reachable rounding ties
 force affine equality. A spatial projection then limits ordinary
 matrix issues. The [paired alternative](research/applications.md#cold-residual-finish)
 meets a tighter deadline under explicit port and patch conditions.
-The relevant test for a mask counts distinct input sites.
+[The decision rule](research/program/derivations/spatial-decision.md)
+also shows why a sparse edit can fail the test.
 
 ### Can a larger convolution window remove a hardware advantage?
 

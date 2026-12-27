@@ -1,0 +1,139 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\Z}{\mathbb Z}
+\title{A mask test before selecting a spatial return\\
+\large Why a sparse image update can fail an issue comparison}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A compiler may know how many pixels need updating but
+not how effectively their convolution windows can share
+data. We bound a service certificate using just the number
+of requested two-by-two tiles and the number with no
+neighbor. The result can reject a proposed workload class
+before studying any particular image.
+
+\section{The certificate being tested}
+
+Let $M\subset\Z^2$ contain $T$ requested tiles. The
+requested output sites are $O=2M+\{0,1\}^2$. A valid
+three-by-three correlation uses $P=|O+\{0,1,2\}^2|$
+distinct input sites. Count by $k$ the output sites with
+both their right and lower neighbors in $O$. Put
+\[
+                  E=P+k-16T .
+\]
+Under the \href{when-final-rounded-codes-force-the-entire-affine-map.pdf}{fixed receiver and shared-direction assumptions},
+ordinary issues require at least $\lceil(P+k)/2\rceil$
+ticks. A paired implementation using $8T+F$ ticks with
+integer overhead $F\ge0$ therefore has a strict certificate
+precisely when $E>2F$. This tests one sufficient argument
+for a performance difference. Failure says nothing about
+the optimal schedule without that argument.
+
+Call a tile isolated if no other requested tile is at
+Chebyshev distance one on the tile grid. Equivalently,
+its four-by-four input shares no sites with any other
+requested tile. Let $J$ count such tiles.
+
+\begin{theorem}\label{sandwich}
+For every finite mask
+\[
+                       9J-8T\ \le E\le\ 2J-T .
+\]
+The upper bound is attained by isolated tiles and separated
+diagonal pairs. The lower bound per nonisolated tile is
+asymptotically attained by a growing dense square.
+The inequalities also hold after reflecting either axis,
+or taking the best of the four counts $k$.
+\end{theorem}
+
+\begin{proof}
+A connected component uses disjoint input sites from any
+other component under the above adjacency. The counts
+add. An isolated tile gives $P=16$, $k=1$ and $E=1$.
+
+For a component of size $n$ let $A$ be the number of grid
+vertices incident to its unit tile squares. Equivalently
+these vertices index the two-by-two input cells in
+$M+\{0,1\}^2$ restricted to the component, so $P=4A$.
+Each output site failing the neighbor test has a missing
+right or lower site. Charge one such failure to the
+corresponding missing tile. Such a tile belongs to the
+input cell set and receives at most two charges from
+the left and two from above. Hence
+$4n-k\le4(A-n)$ and $P+k\ge8n$. This gives $E\ge-8n$.
+
+For the other direction put $D=4n-A$. A connected
+ordering adding one touching tile at a time gives $D\ge n-1$.
+Let $B$ be the number of edge-adjacent pairs and $L$ the
+number of tiles having both right and lower tiles present.
+The four output positions of a tile contribute one,
+the two individual neighbor indicators and their product,
+so $k=n+B+L$.
+
+At each incident vertex $z$ count the incident tiles $n_z$,
+the edge-adjacent pairs there $b_z$, and the indicator
+$l_z$ of a tile with both neighbors meeting at its lower
+right corner. Each pair is seen twice and each such corner
+once. For $n_z=1,2,3,4$ the maximum of
+$b_z/2+l_z$ is respectively $0,1/2,2,3$. Thus
+\[
+ B+L\le\sum_z(n_z-1)=D,\qquad
+ E=n-4D+B+L\le n-3D\le3-2n.
+\]
+For $n\ge3$ this is at most $-n$. Two diagonal tiles give
+$E=-2$ and two edge neighbors give $E=-5$ directly.
+Summing the two bounds over all components proves the result.
+A dense $m$ by $m$ tile square gives
+$E=4(m+1)^2+(2m-1)^2-16m^2=-8m^2+4m+5$.
+\end{proof}
+
+\section{A three-way decision}
+
+\begin{enumerate}
+\item If $2J\le T+2F$, the stated certificate cannot pass.
+\item If $9J>8T+2F$, the certificate passes for every
+arrangement with those counts, given the time bound.
+\item Otherwise count the actual union and the advancing
+sites. With only two nonisolated tiles, adjacency along
+an edge and across a corner already give different margins.
+\end{enumerate}
+
+For $T=16384$ and $F=5428+256$ including a four-byte
+descriptor per tile, the first case includes $J\le13876$
+and the second starts at $J=15827$. A test implemented at
+runtime must include its own cost in $F$. For a fixed
+mask the decision can be made before execution. Two masks
+with identical update area can have opposite decisions.
+Enough isolated tiles can pass while a dense cluster of
+the same area fails even with zero overhead.
+
+\paragraph{External boundary.}
+\href{https://arxiv.org/html/2211.02048v4}{Li et al., SIGE}
+describe overlapping gathers for stride-one $3\times3$
+correlation and report sparse block size six for this
+operation in their experimental setup. A complete
+$6\times6$ input gives $4\times4$ valid outputs. Any
+union of such aligned full output blocks has $J=0$.
+Consequently this mask certificate cannot justify deployment
+there, irrespective of how few blocks are requested.
+Clipped boundaries, partial requests or a changed invocation
+must be tested on their actual geometry. The source evaluates
+floating-point execution. It does not impose the integer
+residual contract used to derive the issue bound.
+\end{document}

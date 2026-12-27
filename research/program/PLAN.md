@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Is there an independently justified workload for the exact residual comparison?
-- **Known.** [The same graph](../applications.md#cold-residual-finish) links a final receiver, a projection bound and a cold finish. The mask inequality permits limited overlap. A dense frame can escape.
-- **Next.** Compare the workload obligations with a real request and quantization contract before investing in an implementation. Include the strongest compiler-only alternative.
-- **Stop.** Do not select a convenient mask, threshold or batch size. Without independent support retain the conditional method and withdraw the deployment claim.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can an ordinary return match paired service on a full 4×4 output block by spending extra products?
+- **Known.** [The complete case](derivations/spatial-decision.md) works on sufficiently isolated requests. Coarse blocks used in sparse image editing fail that sufficient test. Larger minimal transforms and general ordinary programs are different competitors.
+- **Next.** Seek an ordinary shared-direction construction at or below 32 issues for 16 outputs, or an obstruction that survives nonminimal arithmetic. Include the effects of batching and alignment before claiming a device advantage.
+- **Stop.** A tie withdraws the issue-count rationale for that domain. A failed search is inconclusive. No new model survey or simulator build.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Cold finish beats a class bound. | Broaden routing. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Isolated patches separate. | Price nonminimal coarse blocks. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Final codes can identify an affine map. | Relax exact ties. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Transfer holds on new weights. | Test service independently. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Trained byte ranks exclude minimal grids. | Price nonminimal maps. |
-| [V5 · Application](ASSESSMENT.md#v5) | Cold residual path fits. | Establish request geometry. |
+| [V5 · Application](ASSESSMENT.md#v5) | Coarse blocks fail the mask test. | Justify deployment. |
 
 ## Route through the work
 

@@ -15,6 +15,8 @@ a matrix lower bound relevant even if only clipped answers matter.
 [Cold execution](../applications.md#cold-residual-finish) beats
 the bound on independent tiles. A dense graph, altered tie rule
 or unrestricted routing must be assessed separately.
+[Decision and external comparison](derivations/spatial-decision.md)
+give a short route from the assumptions to the deployment boundary.
 
 ### Which numerical target deserves an interface?
 

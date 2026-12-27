@@ -7,6 +7,21 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Mask isolation
+
+[Proof](../notes/core/a-mask-test-before-selecting-a-spatial-return.pdf) · [TeX](../notes/core/a-mask-test-before-selecting-a-spatial-return.tex) ·
+[Decision](program/derivations/spatial-decision.md) ·
+[Published comparison](../literature/papers/2022-li-sige.md)
+
+For T requested 2×2 tiles let J count those sharing no input
+with any other request. Let E equal distinct input sites plus
+advancing positions minus 16T. The issue certificate requires
+E greater than twice the overhead. Always 9J−8T ≤ E ≤ 2J−T.
+Separated diagonal pairs reach the upper edge. Dense squares
+approach the lower edge per tile. Unions of full 4×4 outputs
+cannot pass even at zero overhead. This excludes a proof,
+not the possibility of faster execution.
+
 ## When final codes identify a row
 
 [Proof](../notes/core/when-final-rounded-codes-force-the-entire-affine-map.pdf) · [TeX](../notes/core/when-final-rounded-codes-force-the-entire-affine-map.tex) ·
