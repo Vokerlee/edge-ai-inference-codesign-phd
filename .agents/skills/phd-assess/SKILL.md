@@ -126,6 +126,35 @@ lemmas, tokens or elapsed hours do not establish scientific progress.
 Do not label every intermediate result a detour: identify whether it closes
 a necessary dependency of the selected general claim.
 
+## Audit changes before reporting
+
+Use the [claim and evidence map](../../../research/program/ASSESSMENT.md#what-carries-over-between-reviews)
+to compare the same claim, version of the rubric, graph class, receiver
+and hardware assumptions. Name the repository revision and previous
+conversation baseline if available. A new task or a different model
+does not reset the comparison.
+
+- For each changed row, report **old → new, decisive fact, source,
+  affected claim, rubric reason**. Say what earlier evidence still
+  stands. Apply this burden equally to increases and decreases.
+- For a correction with unchanged evidence, quote the exact assumption
+  or scoring condition previously misapplied. A change of impression,
+  a stricter mood, elapsed time or the absence of a new result is
+  insufficient. Keep the prior value if no concrete reason exists.
+- When scope changes, assess the original claim separately if possible.
+  Label the new scope as a separate baseline. Never turn a stronger
+  question into an apparent decline of the original result.
+- Distinguish an invalid proof from a valid result with limited reach.
+  If a retiled baseline ties a proposed accelerator, reassess that
+  application and any claim of necessity. Revisit mathematics only if
+  the tie satisfies its hypotheses and contradicts its conclusion.
+  A new architecture derived from the same theory can support the method
+  after the first deployment fails. Require the actual derivation.
+- If a source cannot be checked, mark the affected judgment unknown or
+  lower confidence as appropriate. Do not silently downgrade an established
+  result. Without the previous table, give a standalone assessment with
+  no numerical changes inferred. Preserve the conversation-only rule.
+
 ## Report and preserve the comparison
 
 Give a table grouped into primary and supporting criteria, with ID/name,

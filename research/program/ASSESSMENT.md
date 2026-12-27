@@ -12,6 +12,22 @@ For a comparable review use the [assessment skill](../../.agents/skills/phd-asse
 Its fifteen criteria include literature synthesis and methodology. Scores
 are reported in the conversation unless saving is explicitly requested.
 
+## What carries over between reviews
+
+Use the claim supported by the evidence as the unit of comparison.
+Git history preserves its scope and corrections. Check the relevant
+V entry and its reviewed-through marker before judging a new example.
+
+| Claim to check | Evidence to carry forward | What could change the judgment |
+|---|---|---|
+| A final code can identify an affine map under reachable ties | [Receiver theorem](../results.md#when-final-codes-identify-a-row) | A counterexample within the stated domain challenges correctness. A different tie rule tests scope. |
+| A common method connects numerical and architectural decisions | [Cold path](../applications.md#cold-residual-finish) and [mapping alternatives](RESEARCH.md#joint-architecture-and-mapping-comparisons) | A missing cost can break the execution comparison. Deriving a different feasible design from the same assumptions tests transfer. |
+| A given workload benefits from a proposed interface | [Mask boundary](../results.md#mask-isolation) and [external comparison](derivations/spatial-decision.md) | Retiling, a stronger competitor or actual workload geometry may remove the deployment argument. |
+
+These examples do not grant permanent scores. Follow the
+[change audit](../../.agents/skills/phd-assess/SKILL.md#audit-changes-before-reporting)
+for both favorable and unfavorable revisions.
+
 ## V1
 
 **Answer.** [Spatial directions](history/V1.md#v1-053) separate equal product budgets.
