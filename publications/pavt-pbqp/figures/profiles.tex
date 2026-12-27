@@ -1,0 +1,19 @@
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[pbqp]
+        \node[pb value] (root) at (0,0) {One budget\\$B=2$};
+        \node[vertex] (first) at (4.7,.88) {Profile $(1,1)$\\$L=3$};
+        \node[cutoff] (last) at (4.7,-.88) {Profile $(2,0)$\\$L=8$};
+        \draw[pb flow] (root.east) -- (first.west);
+        \draw[pb flow] (root.east) -- (last.west);
+        \node[selected] (p) at (9.6,.88) {Cost $5$ at $(a,b)$\\Cost $6$ at $(a',b)$};
+        \draw[pb flow] (first) -- node[above] {refine} (p);
+        \node (skip) at (9.6,-.88) {Skip both candidates\\since $8>5$};
+        \draw[pb flow,dashed] (last) -- (skip);
+    \end{tikzpicture}
+    \caption{An illustrative search with two feasible profiles. In
+    the upper branch $F_1(a)=1$, $F_1(a')=4$, $F_2(b)=2$, while
+    $H_{12}(a,b)=2$ and $H_{12}(a',b)=0$. Taking separate minima
+    gives $1+2+0=3$, below either realizable cost.}
+    \label{fig:profiles}
+\end{figure}

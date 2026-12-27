@@ -40,20 +40,10 @@ indicator per option and requires their sum to be one at every vertex.
 
 Figure~\ref{fig:choice} shows why minimizing vertex costs in isolation
 can fail. Option~1 has the smaller individual cost at both vertices.
-Selecting it twice costs five units, whereas selecting option~2 at
-the second vertex reduces the total to two. These illustrative costs
-define a check of the formulation and have no timing interpretation.
-\begin{figure}[htbp]
- \centering
- \begin{tikzpicture}[vertex/.style={draw,rounded corners,inner sep=6pt}]
-   \node[vertex] (i) {$c_i=(0,3)$};
-   \node[vertex,right=45mm of i] (j) {$c_j=(0,2)$};
-   \draw (i) -- node[above=2pt] {$C_{ij}=\begin{pmatrix}5&0\\0&1\end{pmatrix}$} (j);
- \end{tikzpicture}
- \caption{Two options per vertex. Matrix rows index the choice at $i$
- and columns index the choice at $j$, both in the order $1,2$.}
- \label{fig:choice}
-\end{figure}
+Selecting it twice costs $1+6+1=8$. Switching only the second
+vertex gives $1+1+3=5$, the minimum over all four assignments.
+These are illustrative costs in arbitrary units.
+\input{figures/choice}
 
 \subsection{Relation to previous work}
 
