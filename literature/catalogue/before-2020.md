@@ -161,6 +161,7 @@
 | 2010 | [Minimal Realizations of Linear Systems: The “Shortest Basis” Approach](../papers/2010-forney-shortest-basis.md) | [11](../topics/11-operator-fusion-and-streaming.md) · [Related](../related.md) |
 | 2010 | [Near-Optimal Bayesian Active Learning with Noisy Observations](../papers/2010-golovin-equivalence-class-determination.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2010 | [A survey of the algorithmic aspects of modular decomposition](../papers/2010-habib-modular-decomposition.md) | [12](../topics/12-adaptive-execution-control.md) · [13](../topics/13-end-to-end-quality.md) |
+| 2010 | [Quantization of Discrete Probability Distributions](../papers/2010-reznik-discrete-probability-quantization.md) | [04](../topics/04-dynamic-activation-quantization.md) |
 | 2010 | [Feature Hashing for Large Scale Multitask Learning](../papers/2010-weinberger-feature-hashing.md) | [06](../topics/06-range-prediction-and-tracking.md) · [12](../topics/12-adaptive-execution-control.md) |
 | 2011 | [Randomized algorithms for estimating the trace of an implicit symmetric positive semi-definite matrix](../papers/2011-avron-randomized-trace.md) | [13](../topics/13-end-to-end-quality.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2011 | [Generalized Covering Designs and Clique Coverings](../papers/2011-bailey-generalized-covering.md) | [10](../topics/10-fast-matrix-multiplication.md) |

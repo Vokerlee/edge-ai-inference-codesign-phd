@@ -152,13 +152,12 @@ and [timing](history/V1.md#v1-047).
 [Fusion](history/V2.md#v2-199), [packets](history/V1.md#v1-051),
 [replay](history/V3.md#v3-028) and [mixing](history/V2.md#v2-200).
 
-[Orders](history/V1.md#v1-045) constrain [replay](history/V2.md#v2-192).
-[Retiming](history/V4.md#v4-027) needs
-[a justified width](history/V4.md#v4-028).
-[Reductions](history/V5.md#v5-024), [skips](history/V5.md#v5-025)
-and [reuse](history/V5.md#v5-026) determine which
-[record](history/V1.md#v1-046) suffices.
+[Order](history/V1.md#v1-045), [replay](history/V2.md#v2-192)
+and [width](history/V4.md#v4-028) limit [retiming](history/V4.md#v4-027).
+[Reduction](history/V5.md#v5-024), [skip](history/V5.md#v5-025)
+and [reuse](history/V5.md#v5-026) fix [records](history/V1.md#v1-046).
 [Residual](history/V3.md#v3-020) vs [tap](history/V3.md#v3-019).
+[Variable sums](history/V4.md#v4-034) price lanes.
 
 **Basis.** [Coupled errors](history/V2.md#v2-171),
 [service](history/V2.md#v2-184),

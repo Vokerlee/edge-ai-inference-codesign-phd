@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V4** · [Originality](ASSESSMENT.md#v4). How accurately can a normalized matrix input be represented when each integer lane has a cap but the total can change?
-- **Known.** [Mixture limits](../results.md#scale-labels-for-normalized-mixtures) price masses at fixed shapes. A pure block forces the local error even with perfect alignment.
-- **Next.** Compare a fixed denominator with the best bounded numerators. Require a matching adversarial shape and a constructive encoder, or identify where a familiar quantizer already attains the limit.
-- **Stop.** A new rounding heuristic or a bound for one empirical distribution would leave the hardware requirement unresolved.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can a shared value statistic change the best accuracy possible at the same matrix precision?
+- **Known.** [The capped row](../results.md#normalized-products-with-bounded-integer-rows) limits every encoder that exposes only one normalized integer product. Multiple queries reuse the same value matrix.
+- **Next.** Price one shared reduction. Compare against all single-product encoders, identify any classical lattice step and charge both accumulation paths.
+- **Stop.** A tighter approximation with an unpriced extra product cannot support an architectural choice. Require a strict distinction and specify the graph condition.
 
 ## Questions for the defense
 
@@ -18,7 +18,7 @@
 | [V1 · Contribution](ASSESSMENT.md#v1) | The future maximum prices a packet. | Check useful precision. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Signed shapes set scale precision. | Price the integer shape. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Exact packets lose numerically. | Predict an alternative. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Padding changes the optimal filter. | Determine the cost in bits. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Variable sums beat fixed types. | Price a side statistic. |
 | [V5 · Application](ASSESSMENT.md#v5) | Denoiser limits grouped issue gains. | Test a fused receiver. |
 
 ## Route through the work

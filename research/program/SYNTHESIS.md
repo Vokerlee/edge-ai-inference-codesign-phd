@@ -217,6 +217,7 @@ visible. [Moving work](derivations/early-matrix-work.md) needs exposed time.
 [Filtering](history/V2.md#v2-198) changes with [padding](history/V4.md#v4-033).
 [Fusion](history/V2.md#v2-199) changes [returns](history/V1.md#v1-051).
 [Replay](history/V3.md#v3-028) favors [local scales](history/V2.md#v2-200).
+[Integer rows](history/V4.md#v4-034) separate lanes and sums.
 
 [All widths](history/V4.md#v4-031) are jointly attainable for
 real responses on a communication tree without feedback.

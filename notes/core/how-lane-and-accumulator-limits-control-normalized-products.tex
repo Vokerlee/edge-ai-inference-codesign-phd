@@ -1,0 +1,243 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\title{How lane and accumulator limits control normalized products\\
+\large A sharp worst-case law for a variable integer sum}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Consider one row of a nonnegative matrix followed by a weighted
+average. The important hardware limits are the largest coefficient
+that fits a lane and the largest sum safe for the accumulator.
+Requiring a constant sum can waste precision even when the constant
+is optimized. We give an encoder with no search over code vectors,
+a lower bound against all encoders and a range where the two match.
+For 128 positions with coefficients from 0 to 127, a sum budget of
+186 is necessary and sufficient for the best uniform guarantee.
+An unconstrained row could sum to 16,256.
+
+\section{The observer and the two limits}
+
+Let $p$ be any probability vector of length $n\ge2$.
+The encoder sees $p$ but not the subsequent values $v_i$.
+It supplies integer coefficients $0\le c_i\le H$ with
+$1\le D=\sum_i c_i\le B$, where $H,B$ are positive integers.
+Write $q=c/D$. Both the matrix product and the normalization
+use the same coefficients. For arbitrary $v_i\in[0,1]$,
+\[
+ \sup_v\left|\sum_i(p_i-q_i)v_i\right| =
+ \TV(p,q)=\sum_i(p_i-q_i)_+=\tfrac12\norm{p-q}_1 .
+\]
+Use the indicator of the positive differences. Equivalently
+this is the worst absolute error in units of value range.
+Let $E(n,H,B)$ be the maximum over $p$ of the least such error
+over all allowed rows. The order of choices matters. A code
+depending on the particular values may do better.
+
+Put $a=\fl{n/2}$. Define the fixed sum type radius $C$ and the
+per-lane terms $T_j$ by
+\begin{equation}\label{terms}
+ C(D)=\max_{1\le j\le\min(a,D)}
+       \frac{j(n-j)}{nD},\qquad
+ T_j=\frac{j(n-j)}{n(H+j)},\qquad
+ T=\max_{1\le j\le a} T_j .
+\end{equation}
+
+\begin{theorem}\label{law}
+For $H\ge n-1$ and every $B\ge1$,
+\[
+       E(n,H,B)=\max\{C(B),T\}.
+\]
+For arbitrary $H\ge1$ the same upper bound holds.
+The lower bound always includes $C(B)$ and each $T_j$ with
+$j\min(B,H+n-1)\le nH$. Thus it is enough for one maximizing
+$j$ to satisfy the last condition.
+\end{theorem}
+
+The maximizing index for $T$ follows from the sign of
+$H(n-2j-1)-j(j+1)$ for the step from $j$ to $j+1$.
+For any target $\eps$ in the exact regime, the two independent
+tests are $C(B)\le\eps$ and $H\ge\max_{1\le j\le a}
+\{j(n-j)/(n\eps)-j\}$ for $\eps>0$.
+This separates the costs of widening one lane and extending
+the accumulator.
+
+\section{Witnesses against arbitrary integer encoders}
+
+Use one leading coordinate $1-(n-1)t$ and $n-1$ equal tails $t$.
+If $k$ of those tails receive a positive integer and $k<j$,
+the omitted mass is at least $(n-j)t$. Otherwise their aggregate
+decoded weight is at least $k/B$ and at least $k/(H+k)$.
+The latter follows because the leader is capped and each retained
+tail uses at least one unit.
+
+For the first bound take $t=j/(nB)$ with $j\le\min(a,B)$.
+When $k\ge j$ the excess on the retained tails is at least
+$k(1/B-t)\ge(n-j)t$. This proves $C(B)$ against even a
+variable denominator. For the second bound take $t=j/(n(H+j))$.
+For $k\ge j$,
+\[
+ \frac{k}{H+k}-kt-(n-j)t
+   =(k-j)\left(\frac{H}{(H+k)(H+j)}-t\right).
+\]
+If $j(H+n-1)\le nH$ this is nonnegative. More generally
+it stays nonnegative while $H+k\le B$ under the condition of
+Theorem~\ref{law}. If $B<H+n-1$, beyond $k=B-H$ use
+$k(1/B-t)$, increasing in $k$ under the same condition.
+If already $B<H+j$ it suffices to check this at $k=j$.
+Thus $T_j$ is forced. When $H\ge n-1$ every $j\le a$ qualifies.
+No assumption is made about how the encoder obtains the integers.
+
+\section{An encoder using the leading probability}
+
+For a fixed $D$ without a lane cap, take floors of $D p_i$
+and distribute the $m$ remaining units to the largest
+fractional parts, one each. The omitted fractional parts
+sum to at most $m(n-m)/n$ since all fractions sum to $m$.
+Dividing by $D$ gives at most $C(D)$, using $m\le D$ and
+symmetry about $n/2$. This also handles $B\le H$ by taking
+$D=B$. Now let $B>H$.
+
+Let $p_1$ be a largest entry after permuting coordinates and
+$S=1-p_1$. Choose the largest $d$ in
+$0,\ldots,\min(a,B-H)$ for which
+\begin{equation}\label{threshold}
+ S\ \ge\ \frac{(n-1)d}{n(H+d)}.
+\end{equation}
+Set $D=H+d$. These are increasing thresholds, so a table of
+comparisons to the peak suffices. Take floors of $Dp_i$,
+reserve one unit for each of the $m$ largest remaining fractions
+among coordinates whose floor is below $H$, and place those units.
+Here $m=D-\sum_i\fl{Dp_i}$. Formula~\eqref{threshold} ensures
+$Dp_i\le H+d/n<H+1$. The following three cases verify both
+availability of the increments and the error.
+
+\paragraph{One or more floors at the cap.}
+Let $k\ge1$ be their number. Each such fraction is at most
+$d/n$, and $m\le d-(k-1)H\le d-k+1\le n-k$.
+When $k=n$, all coefficients are exact. Otherwise, among
+the eligible $n-k$ positions the selected $m$ fractions
+sum to at least $m(m-kd/n)/(n-k)$. Hence
+\[
+ D\TV(p,q)\ \le\ m-\frac{m(m-kd/n)}{n-k}
+ \ \le\ \frac{d(n-d)}{n}.
+\]
+For the last inequality the difference after multiplication
+by $n-k$ factors as
+$(d-m)((n-k)(1-d/n)-m)$. For $m=d$ it vanishes.
+If $m<d$ then $m\le d-\max(1,k-1)\le(n-k)/2$.
+Thus the error is at most $T_d$ for $d>0$, and zero for $d=0$.
+
+\paragraph{No floor at the cap and the last threshold chosen.}
+For $d=\min(a,B-H)$ ordinary fixed-sum rounding suffices.
+If $D=B$ its error is at most $C(B)$. Otherwise $d=a$
+and $C(D)=T_a$.
+
+\paragraph{No floor at the cap and a further threshold failed.}
+Then $d<a$ and
+\[
+ S<\frac{(n-1)(d+1)}{n(D+1)},\qquad
+ H-1<Dp_1<H .
+\]
+The lower inequality follows from $S<(d+1)/(D+1)$.
+Thus $m\le d+1$. For $m\le d$ the fixed-sum estimate gives
+$D\TV\le d(n-d)/n$. If $m=d+1$, every tail has floor zero.
+Consider first rounding the leader up to $H$ and giving one
+unit to each of the $d$ largest tails. All selected coordinates
+are rounded up, so the error is the omitted tail mass, at most
+\[
+        S\,\frac{n-1-d}{n-1}<T_{d+1}.
+\]
+The actual largest-fraction choice is at least as good because
+it minimizes the sum of omitted fractions. This finishes the
+proof of Theorem~\ref{law}.
+
+\section{The strongest fixed-sum control}
+
+For a prescribed feasible $D$ between 1 and $nH$, the sharp
+radius under the same cap is
+\begin{equation}\label{fixed}
+       \max\{C(D),1-H/D\}.
+\end{equation}
+The first witness above applies. A point mass gives the second
+term. For the upper bound, if all $Dp_i\le H$ use ordinary
+rounding, skipping any exact entries at the cap. Otherwise
+truncate the floors at $H$ and distribute the remaining units
+without exceeding $H$. There are at most $D-H$ such units.
+Only added units can create positive excess, so the total
+excess is at most $(D-H)/D$. This proves~\eqref{fixed}.
+
+In particular it would be unfair to restrict a static encoder to
+$D=H$. Minimize~\eqref{fixed} over all $D\le\min(nH,B)$.
+For $H\ge n-1$ and sufficient budget the crossing is at
+$D=H+a(n-a)/n$. The adjacent integers suffice because
+$C(D)$ decreases while $1-H/D$ increases.
+
+\section{A hardware decision at 128 positions}
+
+Let $n=128$, $H=127$ and initially allow every row sum.
+The strongest static control has $D=159$ and radius $32/159$.
+The variable optimum is $T_{53}=3975/23040$.
+Thus the worst errors are about $20.13\%$ and $17.25\%$ of
+the value range. The improvement is a uniform guarantee on
+a single row. The largest error remains substantial.
+
+For $B\ge64$ the accumulator term is $32/B$. Consequently
+$B=185$ fails to attain the variable optimum and $B=186$
+attains it. The encoder needs only $D=127,\ldots,186$.
+With integer values $|v_i|\le127$, every partial sum of
+the numerator is bounded in magnitude by $186\cdot127=23622$.
+A signed 16-bit accumulator suffices even for an arbitrary
+reduction order. A signed 15-bit accumulator supporting all
+such values would allow only $B\le129$ on the positive side
+without additional representation or recovery. Thus it fails
+the same guarantee. Permitting an arbitrary full row without
+the sum contract would instead require 22 signed bits.
+The best static control also fits 16 bits.
+
+The proof needs a peak and a fractional selection. For positive
+unnormalized inputs $w_i$ of total $W$ the peak test uses
+$n(H+d)\max_i w_i\le (nH+d)W$. Rank remainders of $D w_i$
+modulo $W$ when the inputs are integers. The selected $D$
+is known from the codes or the selector. The final division
+and fractional selection have a cost. A fixed activation format
+or an unchanged 32-bit port gains no throughput merely from
+this bound. Reduced partial precision also requires the bound
+to hold at the actual accumulation boundary.
+
+\paragraph{Basis and limits.}
+\href{https://arxiv.org/pdf/1008.3597}{Reznik, Sections 4.1--4.2}
+gives the type lattice and its fixed-denominator covering radius.
+Our $C$ uses half the $\ell_1$ distance, with an explicit small-sum
+restriction proved above. Using the same quantized coefficients
+in both sums already appears in
+\href{https://arxiv.org/html/2607.24377v1}{MXAttention} and
+\href{https://arxiv.org/html/2609.15810v2}{VC-Attention}.
+The question here is the price of independently limiting each
+numerator and the sum, allowing any row-dependent integers.
+A
+\href{when-local-precision-survives-global-normalization.pdf}{separate mixture bound}
+is needed when local results are combined using inexact relative
+masses. The equal-tail witnesses with positive entries arise
+from a single real score above a common baseline, realizable with
+one query coordinate. Restricting scores to a discrete grid or
+coupling values may remove witnesses. No guarantee for score
+rounding, whole-network accuracy or measured energy follows. For smaller
+$H$ outside the matching conditions the displayed bounds need
+not decide the radius.
+\end{document}
