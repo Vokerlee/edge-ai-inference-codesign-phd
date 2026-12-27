@@ -7,6 +7,35 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When four bits cannot meet the lane budget
+
+[Theorem and construction](../notes/core/a-memory-step-for-integer-corrections.pdf) · [TeX](../notes/core/a-memory-step-for-integer-corrections.tex) ·
+[Separate memory minimum](#memory-after-early-products)
+
+For p ≥ 7 shifts and p − 3 native products, let a channels
+be ready and L < a available for late integer corrections.
+At independent weight directions with scalar combination of
+the products, the exact side alphabet per channel is
+
+- infeasible if pL < 3a,
+- 21 if pL ≥ 3a but floor(p/3)L < a,
+- 15 otherwise.
+
+Joint coding still needs the product of those cardinalities.
+A smaller projected alphabet forces three intervals of reply
+indices that every channel must visit. A fourth interval and
+an integer solve break that obstruction. The proof uses
+attainable BF16 values at eight shifts.
+
+For a = 112 and L = 48, even a diagonal multiplier per
+product cannot reduce the price for 112 distinct Walsh
+columns at 128 outputs. Disjoint coordinate columns admit
+15 states with that same freedom. A dense change of basis
+can also bypass the restriction at extra matrix cost.
+The five-bit implementation is a logical side record.
+Physical storage, access and accuracy relative to floating
+point are separate questions.
+
 ## Memory after early products
 
 [Proof](../notes/core/the-information-left-after-early-products.pdf) · [TeX](../notes/core/the-information-left-after-early-products.tex) ·

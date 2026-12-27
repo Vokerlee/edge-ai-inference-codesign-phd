@@ -10,7 +10,7 @@ condition is necessary but does not itself give priority or authorize work.
 
 **Status.** consolidated
 
-**Conclusion.** [Products](history/V1.md#v1-049) price side memory.
+**Conclusion.** [Products](history/V1.md#v1-049) and [lanes](history/V2.md#v2-197) price side memory.
 [Reader directions](history/V2.md#v2-183) constrain replay.
 [Ordered responses](history/V2.md#v2-188) price approximate answers.
 [Late reads](history/V1.md#v1-043) can replace an early signal.

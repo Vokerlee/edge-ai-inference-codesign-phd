@@ -217,7 +217,7 @@ if the [full path](history/V3.md#v3-024) exposes the saving.
 [Joins](history/V2.md#v2-196) constrain native issues.
 [Ordered digits](history/V4.md#v4-032) allow a [tested decoder](history/V3.md#v3-025).
 [Streaming](history/V5.md#v5-032) trades period for latency.
-[Products](history/V1.md#v1-049) price retained bits.
+[Products](history/V1.md#v1-049) and [lanes](history/V2.md#v2-197) price retained bits.
 
 [All widths](history/V4.md#v4-031) are jointly attainable for
 real responses on a communication tree without feedback.
