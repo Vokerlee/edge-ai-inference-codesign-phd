@@ -116,3 +116,23 @@ the integer implementation, while the improvement at equal bytes
 comes from the code choices. On the earlier 30-layer problem
 oneDNN with larger eight-bit weights was faster and more faithful
 than our packed path~\cite{packet}. The companion gives that comparison.
+
+\paragraph{Transfer to larger images.}
+We repeated fitting on the eight original calibration images
+and kept the resulting files fixed for all 24 Kodak photographs
+at both $128\times128$ and native size~\cite{kodak,sizes}.
+At $768\times512$ or $512\times768$, the mixed format reduced
+source MSE by 27.6\% and 24.9\% relative to dense codes and by
+4.6\% and 13.4\% relative to two-slot codes, in the same model
+order. It beat the dense control on all 24 images for both models.
+The companion includes a case where an alternative calibration
+improves most images but loses on the mean.
+
+\paragraph{Could correcting the bias replace the search?}
+For each layer with a bias, subtract the mean error measured after
+rounding, following the principle of bias correction~\cite{nagel}.
+We applied this step to the mixed format both with and without
+discrete reconstruction. With correction in both cases, fitting
+the codes reduced source MSE on the 200 BSDS500 images by 35.0\%
+on TAESD3 and 48.2\% on TAEF1~\cite{bias}. Thus a mean adjustment
+alone left a substantial part of the error.

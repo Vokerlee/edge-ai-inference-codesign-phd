@@ -143,3 +143,75 @@ versus 2,775 in units of $10^{-6}$. The mixed format instead saves
 storage. Its 449,280 bytes plus the shared table total 464,284 bytes,
 58.3\% below the 1,113,600 bytes for byte weights and scales before
 library packing. These figures concern filter storage, not peak memory.
+
+\section{How does the calibration target affect the delivered file?}
+
+The original 35-convolution file keeps biases fixed. At a residual
+addition it fits the last convolution to its original target minus
+the change in the shortcut. That correction by itself raised
+the mixed file's mean source error on TAESD3 by 2.27\% and lowered
+it on TAEF1 by 6.34\% compared with matching each convolution in
+isolation~\cite{bias}. We therefore tested two alternatives.
+
+\paragraph{Correct after fitting or eliminate before fitting.}
+For a single output channel, let $Y$ contain $P$ input patches,
+$w$ the decoded weights and $t$ the target before adding the bias,
+including any shortcut correction. Write $e=Yw-t$. Changing an
+existing bias by $\beta$ changes the residual at all positions.
+With $\bar e$ its sample mean and $\mathbf{1}$ a vector of ones,
+\begin{equation}
+ \frac{\|e+\beta\mathbf{1}\|^2}{P} =
+ \frac{\|e-\bar e\mathbf{1}\|^2}{P} + (\bar e+\beta)^2 .
+\end{equation}
+The cross term vanishes because the centered residual sums to
+zero. Either set $\beta=-\bar e$ after choosing the codes, or
+eliminate the bias first and fit the codes to the centered residual.
+The second choice replaces $Y^\mathsf{T}Y/P$ with
+$Y^\mathsf{T}Y/P-\mu\mu^\mathsf{T}$ and $Y^\mathsf{T}t/P$ with
+$Y^\mathsf{T}t/P-\mu\bar t$, where $\mu=Y^\mathsf{T}\mathbf{1}/P$
+and $\bar t$ is the target mean. The result remains pairwise.
+Bias-free layers receive no extra parameter. Mean correction after
+quantization has prior precedent~\cite{nagel}.
+
+On BSDS500 the centered mixed fit improved source MSE over correction
+after search by 1.68\% (95\% interval 1.30--2.05) and 2.84\%
+(2.23--3.45), respectively. In contrast, adding search to an
+initializer that already uses mean correction reduced source MSE
+by 35.0\% (32.9--37.2) and 48.2\% (46.8--49.6). These comparisons
+use the same 200 test images. The main effect came from fitting the
+codes, with a smaller contribution from the order of correction.
+
+\paragraph{Full-size photographs.}
+For each checkpoint and format we generated one file per bias rule,
+then used it unchanged at both sizes of the 24 Kodak images.
+Table~\ref{tab:native} reports all native images. The calibration
+set and the $128\times128$ crop rule were unchanged. At native
+resolution an image has 24 times as many pixels. Resizing and
+cropping also change content, so this is not a test of resolution
+alone~\cite{kodak,sizes}.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Native Kodak images. Source MSE multiplied by $10^6$.
+ Both rows for a decoder use the shortcut correction.}
+ \label{tab:native}
+ \begin{tabular}{@{}llrrr@{}}
+ \toprule
+ Model & Bias & Dense & Two slots & Mixed\\
+ \midrule
+ TAESD3 & Fixed & 2150 & 1631 & 1556\\
+        & Centered & 2103 & 1534 & 1501\\
+ TAEF1 & Fixed & 2970 & 2576 & 2232\\
+       & Centered & 2934 & 2458 & 2472\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+With fixed biases the reduction against two slots was 4.57\%
+(2.66--6.77) on TAESD3 and 13.36\% (11.56--15.24) on TAEF1.
+Centering reversed the mean on TAEF1 despite 22 wins out of 24.
+Image 20 alone gave 6,867 against 1,643 in the units of the table.
+Summed decreases were 4,922 and summed increases were 5,260.
+The relative reduction was $-0.57\%$ with interval $[-23.40,9.76]\%$.
+This comparison does not establish a reliable ordering. We retained
+the original fixed-bias method as the primary deployment example.

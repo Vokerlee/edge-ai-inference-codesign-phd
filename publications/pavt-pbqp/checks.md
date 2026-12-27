@@ -47,6 +47,13 @@ MSE separate from FP32 deviation. The [single-query experiment](https://github.c
 uses an external optimizer and includes index construction. Neither
 a complete-curve gain nor a timeout measures single-query speedup.
 
+The [residual path](figures/residual.tex) gives the sign of the shortcut
+correction. Check two independent questions before attributing the gain
+to the search. Does the [gain survive bias correction](https://github.com/Vokerlee/tensor-inference-experiments/tree/8a625f44fe8f1a9ed69278b4fbda3f1d2eb11114/reports/statistics/2026-12-27-pbqp-target)?
+Does the [same file transfer to larger images](https://github.com/Vokerlee/tensor-inference-experiments/tree/8a625f44fe8f1a9ed69278b4fbda3f1d2eb11114/reports/statistics/2026-12-27-pbqp-native-size)?
+The companion includes the TAEF1 loss on mean error despite 22 wins
+in the centered calibration comparison.
+
 ## Reading the evidence as a reviewer
 
 | Question | Where to check it | Boundary |
