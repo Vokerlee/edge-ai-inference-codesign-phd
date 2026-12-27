@@ -218,7 +218,7 @@ change the optimum. [Coverage](history/V4.md#v4-030),
 price early products. [Grouped scales](history/V2.md#v2-195)
 change repair rank at fixed information.
 [Issues](history/V3.md#v3-023) and [refills](history/V5.md#v5-030)
-share [one window](history/V1.md#v1-048).
+share [one window](history/V1.md#v1-048) bounded by the [suffix](history/V3.md#v3-024).
 [All widths](history/V4.md#v4-031) are jointly attainable for
 real responses on a communication tree without feedback.
 

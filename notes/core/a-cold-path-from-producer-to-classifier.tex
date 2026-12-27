@@ -1,0 +1,220 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\pos}[1]{[#1]_+}
+\title{Can a faster quantized projection shorten the whole path?\\
+\large A tight two-bank schedule from producer to classifier}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A compiler can move some matrix issues before the reduction
+that selects an activation scale. This matters only if an
+ordinary program leaves a gap. We price two successive barriers,
+including the time to convert the activation itself. For a cold
+three-layer suffix we obtain a range of latencies where even
+perfect foresight of the scale cannot help.
+
+\section{A comparison that does not require choosing an early window}
+
+Load weights into two banks from one serial stream. An ordinary
+program alternates whole fills, using a completed bank for one
+pass of matrix issues. Its last read must precede reuse of that
+bank. A tick starting at $t$ finishes at $t+1$. The last read
+of a pass is at issue, with a separate output pipeline. For
+the competing program allow any load order, early products,
+addressed writes and even exact knowledge of future scales.
+Both start empty. Every prescribed weight slab must arrive
+and supply at least one matrix issue. All paths return through
+the same final pipeline of latency $\lambda$ after issue.
+There is no other way to produce the required outputs.
+
+Write $B$ for the sum of mandatory transfer times. Regardless
+of order, the last previously unseen slab gives a lower bound
+$B+1+\lambda$. It cannot supply an issue until it arrives.
+If it belongs to an earlier layer, a dependent final result
+must still return. This bound requires a live dependency or
+a mandatory execution contract, including for partly filled
+panels. It need not survive pruning, a different factorization,
+a warm cache or eliminating outputs.
+
+\paragraph{How to account for a barrier.}
+Let the last fill of one stage end at $T$. Its final pass needs
+$n$ ticks. After it ends, the next stage waits another $d$ ticks
+for its operand or scale. Its first pass consumes $m$ rows in
+order. Row $j$, counted from one, becomes available $g_j$ ticks
+after that release. Put
+\[
+  h=\max_{1\le j\le m}\{g_j-(j-1)\},\qquad
+  D=\pos{n+d+h+m-a-b},\qquad \pos{x}=\max(0,x),
+\]
+where $a,b$ are the first two fill durations of the next stage.
+
+\begin{theorem}
+For this fixed order, at least $D$ ticks of loader idle time
+are necessary between $T$ and the start of the third fill of
+the next stage. This assumes the stated row readiness times
+are earliest possible, with no pass before its fill. The
+first pass can meet this bound locally if the previous pass
+starts at $T$, the other bank is free then, $a\ge n$ and
+$b\ge m$, and the row stream is attainable concurrently.
+\end{theorem}
+\begin{proof}
+After row $j$ becomes available, at least $m-j+1$ issues remain
+including that row. Thus the first pass ends no earlier than
+$T+n+d+h+m$. Fill three needs its bank. The first two fills
+account for only $a+b$ ticks. Conversely, delay the start of
+the first fill by $D$ and load both without interruption.
+The previous bank is free by fill two. Start the first pass at
+$T+D+a+b-m$. The bank and every row meet their deadlines.
+\end{proof}
+
+The local lower bounds add for disjoint boundaries. Attainment
+still needs the following passes to keep up, including live
+partial sums. A program that changes order or begins before
+release can escape $D$. It cannot escape the mandatory traffic.
+
+\section{A concrete suffix with shared ports}
+
+Use the final spatial projections and classification geometry
+of MobileNetV2 at resolution 224 \cite{sandler,model}. Start
+with 49 rows of 960 activations already resident. The following
+is a proposed dense inference contract. It differs from the
+earlier single-input arithmetic check \cite{trace}.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Stage & Channels & Rows & Panels & Slabs per panel\\
+\midrule
+Producer $P$ & $960\to320$ &49&3&15\\
+Projection $Q$ & $320\to1280$ &49&10&5\\
+Classifier $R$ & $1280\to1000$ &1&8&20\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+One matrix issue combines up to 256 byte lanes into 128
+32-bit results. One W8 slab of $64\times128$ bytes takes 32
+ticks on the independent 256-byte loader. Output tails occupy
+padded panels. Each bank holds four slabs. All partial products
+accumulate exactly with no overflow. A running sum can be
+updated again after at most 256 ticks. No permutation changes
+the order of operations after the completed sum.
+
+The producer writes BF16 rows after its output transform and
+collects a shared absolute maximum. Its last issue ends $d_P$
+ticks before the scale is available, including pipeline drain
+and reduction. Convert to signed INT4 by the specified current
+scale, storing each digit in one byte. A vector path reads
+up to 128 BF16 elements and writes their digits in one tick.
+It starts only after release. Completed projection results
+undergo the pointwise transform, clipping and spatial averaging
+in order within each panel. The classifier reads the resulting
+byte operands. Let $d_Q$ include all work from the end of the
+last projection issue until this operand is ready.
+The two finalization streams can each sustain one panel row
+per tick. They need no simultaneous use of the converter.
+
+\paragraph{Storage and access assumptions.}
+Provide one independent read and write per tick on the
+argument store (up to 256 bytes each) and on the result store
+(up to 128 words each). The loader supplies its inactive bank
+independently. Accumulation reads a previous partial at issue
+and writes a new one on return. A final return can feed the
+output transform directly. Allocate separate raw and partial
+storage if necessary. Even reserving all $49(384+1280)+1024$
+32-bit sums, $49\cdot384$ BF16 values and 1280 pooling sums
+uses less than 0.4 MiB. The three byte input arrays and both
+weight banks together need less than 0.14 MiB. These counts
+do not establish port feasibility from capacity alone.
+
+\section{A schedule and a rejection rule}
+
+\begin{theorem}
+With the above contract, the best horizon $C$ over all
+competitors satisfies
+\[
+  8161+\lambda\ \le C\ \le\
+  8161+\lambda+\pos{d_P-61}+\pos{d_Q-206}.
+\]
+The right endpoint is exact for the ordinary order below
+with the two release barriers. In particular it is globally
+optimal if $d_P\le61$ and $d_Q\le206$.
+\end{theorem}
+\begin{proof}
+There are $3\cdot15+10\cdot5+8\cdot20=255$ mandatory
+slabs, so $B=8160$. Traverse panels in rounds. Each entry
+in the following table is a number of slabs per bank fill.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Stage & Panels in each round & Fills\\
+\midrule
+$P$ & $1,\ldots,3$ & four rounds of $4,4,4,3$ respectively\\
+$Q$ & $1,\ldots,10$ & first round $2,3,\ldots,3$\\
+    & $1,\ldots,10$ & second round $3,2,\ldots,2$\\
+$R$ & $1,\ldots,8$ & five rounds of four slabs each\\
+\bottomrule
+\end{tabular}
+\end{center}
+Except for the first pass after each boundary, start issuing
+immediately after a fill. Each following fill lasts at least
+64 ticks and covers the previous pass. Repeated visits to a
+panel are separated by at least 288 ticks per position, even
+with the delayed first passes.
+
+At $P\to Q$, the first fill needs 128 channels. Convert this
+slice for all 49 rows, then the next 64 for all rows, then
+the remaining 128. These can be three separate producer panels
+in the order 128, 64, 128. For the first pass $g_j=j$, so
+$h=1$. The two fills last $64+96=160$ ticks. The required
+idle time is $\pos{49+d_P+1+49-160}=\pos{d_P-61}$.
+
+In ticks relative to the delayed start of the first $Q$
+fill, the scale is ready by 110. Issue the first pass at
+$111,\ldots,159$. The extra 64 channels of row $j$ are ready
+by $159+j$, exactly in time for the second pass starting at
+160. All conversions finish by 257. The pass starting at 256
+still uses only the first 192 channels. Only the second round
+needs the last 128. Thus conversion reads the result port
+during first visits only, when no partial reads compete.
+Write the digits concurrently with reads of earlier digits.
+
+At $Q\to R$ the first two fills last $128+128$ ticks.
+Here $n=49$, $m=1$, $h=0$. Delay the first fill by
+$\pos{d_Q-206}$ and issue its product at relative tick
+255, then the second at 256. The last classifier fill
+leaves exactly one issue and its return. Both boundary
+deficits are attained without overlap between their intervals.
+\end{proof}
+
+For example, even with both delays set to 256, the entire
+unresolved margin is at most 212 ticks, less than 2.6\% of
+the ordinary horizon. This is a ceiling for any improvement
+under the traffic contract. The two positive parts do not
+predict a realized saving. A different ordinary order can
+also reduce them. A dedicated early-product path is therefore
+unsupported by this cold example. Reconsider the question
+if weights are reused, port conflicts break the schedule or
+the receiver removes a mandatory transfer.
+
+\begin{thebibliography}{3}
+\bibitem{sandler} M. Sandler et al. \href{https://arxiv.org/pdf/1801.04381}{MobileNetV2},
+CVPR 2018, Table 2.
+\bibitem{model} \href{https://github.com/huggingface/pytorch-image-models/blob/3832dfe21084ead36484f368c172be48c8987038/timm/models/efficientnet.py\#L600}{Pinned model definition}.
+\bibitem{trace} \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/7e2cca992886a125cf553cf2d1d8cfbd63a1939d/reports/statistics/2026-12-26-mobile-scale/README.md}{Arithmetic transfer on the middle projection}.
+See also the \href{when-double-buffering-eliminates-scale-speculation.pdf}{two-bank bound for one projection}.
+\end{thebibliography}
+\end{document}

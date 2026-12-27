@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can a useful early window be certified independently for a whole operator?
-- **Known.** [Four scales](../results.md#one-early-issue-for-four-scales) give an exact issue rule. [A held-out input](../applications.md#mobile-scale) checks the arithmetic. [Whole projection cost](../applications.md#cold-projection) rejects the local gain as evidence for deployment.
-- **Next.** [Ordinary overlap](../results.md#when-ordinary-overlap-is-optimal) already removes the margin in a stated regime. Fix port and producer assumptions and a rejecting prediction before inspecting independent service evidence.
-- **Stop.** A hidden load, earlier scale or occupied producer can erase the opportunity. Without a material uncovered interval, retain the compiler result and close the hardware claim for that class.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). At a join, can a program without the future scale match a schedule that already knows it?
+- **Known.** [Through the classifier](../results.md#a-cold-path-through-the-classifier) the cold control can be optimal. Close that hardware case. Retain the [four conversions](../results.md#one-early-issue-for-four-scales) and [arithmetic check](../applications.md#mobile-scale).
+- **Next.** Separate what a late branch reveals from the operands it still must supply. Derive when no schedule benefits from revealing the scale early, even with resident weights.
+- **Stop.** A constructed example alone does not establish a design choice. Require a general criterion and a counterexample to its extension.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Cold preload can be optimal. | Test the exposed margin. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Ordinary execution can be optimal. | Derive the complementary case. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Prediction, issue and refill have separate laws. | Test transfer. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | A frozen projection matches the logits. | Test service independently. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Local ranks give simultaneous bit rates. | Challenge the issue model. |

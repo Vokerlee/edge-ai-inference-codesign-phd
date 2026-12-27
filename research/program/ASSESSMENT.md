@@ -101,11 +101,12 @@ within a block. [LTX](../applications.md#trained-filter-control)
 needs no guard in its control.
 
 [A new projection](history/V3.md#v3-023) passed a frozen
-arithmetic check through all logits. A serial control ties.
+arithmetic check. [Cold service](history/V3.md#v3-024)
+limits any gain.
 
 **Missing.** Independent validation of an execution advantage.
 
-**Reviewed through.** [V3-023](history/V3.md#v3-023).
+**Reviewed through.** [V3-024](history/V3.md#v3-024).
 
 ## V4
 
