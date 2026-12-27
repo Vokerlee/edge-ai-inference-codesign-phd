@@ -1,5 +1,10 @@
 # 11 — Operator fusion and streaming inference
 
+[Anderson and Gregg](../papers/2018-anderson-primitive-selection.md)
+optimize primitive choices together with layout conversions. Before
+attributing a gain to a fused path, allow the separate kernels to change
+their layouts jointly and account for shared conversions at fan-out.
+
 [Global context](../papers/2019-cao-global-context.md)
 has a shared producer for spatial scores and values.
 [The additive timm graph](../papers/2026-timm-gcresnet-context.md)
