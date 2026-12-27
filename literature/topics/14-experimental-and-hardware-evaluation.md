@@ -1,5 +1,9 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+[LLVM register allocation](../papers/2025-llvm-pbqp-register-allocation.md)
+separates the cost of a PBQP assignment from the time to find it,
+the cost of subsequent allocation rounds and performance of emitted code.
+
 [Biased rounding](../papers/2020-xia-improved-stochastic-rounding.md) and [diffusion de-biasing](../papers/2025-anonymous-debiasing-diffusion.md): Distinguish a changed numerical objective, claimed model quality, inspected methods and independently verified implementation.
 
 [Lancaster copulas](../papers/2026-koudou-lancaster-copulas.md): Matching margins and selected moments does not replace checking the dependence needed by a specified numerical observable.
