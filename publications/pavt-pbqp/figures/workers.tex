@@ -1,0 +1,32 @@
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[pbqp]
+        \node[pb value] (gram) at (0,0)
+            {Shared matrix\\$Y^\mathsf{T}Y/P$\\$576\times576$};
+        \foreach \y/\id/\lo/\hi in {1.5/0/0/15,.5/1/16/31,-.5/2/32/47,-1.5/3/48/63}{
+            \node[vertex,minimum width=43mm,minimum height=7mm]
+                (t\id) at (5.0,\y) {Thread \id:\quad rows $\lo$--$\hi$};
+            \draw[pb flow] (gram.east) -- (t\id.west);
+        }
+        \node[selected] (join) at (10.4,0)
+            {64 fitted rows\\one convolution};
+        \foreach \id in {0,1,2,3}{
+            \draw[pb flow] (t\id.east) --
+                ([yshift={9pt-6pt*\id}]join.west);
+        }
+        \node[heading,anchor=west] at (-1.1,-2.62)
+            {Within a row};
+        \node[vertex,minimum width=17mm] (first) at (2.9,-2.62) {$g=1$};
+        \node[vertex,minimum width=17mm] (second) at (5.9,-2.62) {$g=2$};
+        \node (dots) at (8.2,-2.62) {$\cdots$};
+        \node[vertex] (last) at (10.4,-2.62) {$g=144$};
+        \draw[pb flow] (first) -- (second);
+        \draw[pb flow] (second) -- (dots);
+        \draw[pb flow] (dots) -- (last);
+    \end{tikzpicture}
+    \caption{Parallel work for one convolution. Threads read the same
+    patch products and own disjoint rows. Within each row a group
+    update changes the field used by later groups. Arrows below show
+    execution order in the first sweep, not the edges of the cost graph.}
+    \label{fig:workers}
+\end{figure}

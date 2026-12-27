@@ -1,4 +1,4 @@
-\section{Local changes and their interactions}
+\section{Which decisions can be processed independently?}
 
 \subsection{An exact objective for a restricted change}
 
@@ -57,33 +57,14 @@ Applying both raises the cost from two to three. Disjoint writes alone
 do not suffice. Conversely, an edge with a zero correction need not
 prevent simultaneous updates.
 
-\subsection{A screening rule for register conflicts}
-
-Assume every edge entry is either zero or positive infinity. For a finite
-option $a$ at vertex $i$, define its blockers relative to $x$ as
-\begin{equation}
- B_i(a)=\{j\in N(i):C_{ij}(a,x_j)=+\infty\}.
-\end{equation}
-A change of at most $r$ vertices can use $a$ only if
-$|B_i(a)|\leq r-1$, because every blocker must change. For two vertices
-$i,j$, retain $a,b$ only when $B_i(a)\subseteq\{j\}$,
-$B_j(b)\subseteq\{i\}$ and the new pair is compatible. These conditions
-are also sufficient for feasibility. In this case all finite corrections
-vanish. A parallel implementation can store the first blocking identifier
-and a count saturated at two. An option with two blockers is excluded
-from every two-vertex move. An option with one blocker identifies the
-only possible partner. Count how many options the test excludes before
-charging the cost of building these records. Soft preferences still
-require Eq.~\eqref{eq:batch}.
-
 \subsection{Connection to the reduction solver}
 
 The existing CUDA prototype~\cite{solver} stores identifiers in a dense
 adjacency matrix. The diagonal refers to unary vectors and an occupied
 off-diagonal entry refers to an edge matrix. Replacing an identifier
-can avoid moving its matrix. This benefit must cover the quadratic
-index array and indirect accesses. A sparse adjacency representation
-is the control.
+can avoid moving its matrix. The index array still has quadratic size. In the weight
+problem below even one explicit edge matrix would have more than
+fourteen million entries, so we store a formula for its entries.
 
 The pass manager first repeats the sequence R0, R1, R1, R0 and cleanup
 until the graph stops changing. The second loop prepends RN to that

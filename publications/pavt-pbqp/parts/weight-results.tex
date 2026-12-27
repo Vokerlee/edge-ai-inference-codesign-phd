@@ -1,0 +1,158 @@
+\subsection{Implementation and comparisons}
+\label{sec:setting}
+
+We use pretrained image autoencoders~\cite{taesd}. An encoder maps
+an input image to a latent tensor. We hold that tensor fixed when
+comparing the original decoder to each compressed decoder. In
+TAESD3 and TAEF1 we modify the three $3\times3$ convolutions in
+each of ten residual branches. Each convolution has 64 input and
+64 output channels. One output channel has $9\cdot64=576$ weights
+and gives a graph with 144 vertices. The 30 layers therefore
+produce 1,920 row problems per decoder. Figure~\ref{fig:workers}
+shows the four-thread schedule. Biases and all other layers stay
+unchanged.
+
+\input{figures/workers}
+
+Each convolution input is rounded using its peak magnitude per
+image. The first input in a branch uses signed eight-bit codes
+from $-127$ to 127. After rectification we use the range 0 to 255.
+For each output channel and kernel tap the 64 weights share a
+binary16 scale. With $p$ their maximum absolute value, we try
+$4p/n$ for integers $n=6,\ldots,37$, with a minimum step of
+$2^{-24}$. We choose the scale and nearest codes minimizing the
+sum of squared weight errors. All code sets use this initialization.
+
+We then use eight OpenCV sample images~\cite{opencv} to fit the codes
+in layer order with fixed scales. Each subsequent layer receives
+the activations produced by the preceding compressed layers.
+We alternate forward and reverse order of groups for up to six
+sweeps per row, stopping at an unchanged sweep. We accumulate inner products in binary64 and use C++ with OpenMP
+for the conditional updates. The PyTorch
+replay decodes each packed layer, checks equality to the planned
+weights and executes floating-point convolutions. Timings for the
+search concern offline preparation.
+
+The dense control uses all eight signed values from $-4$ to 3
+at each position. The sparse control permits only the two-slot
+family. The mixed format and both controls pack two twelve-bit
+indices into three bytes. Each requires 414,720 bytes for indices
+and 34,560 bytes for scales. The FP32 weights alone occupy
+4,423,680 bytes. A wider control simulates four dense integers
+from $-7$ to 7, with a nominal size of 587,520 bytes including
+scales. All byte counts concern the selected filters. They exclude
+unmodified tensors and the shared decoding procedure.
+
+\subsection{Evaluation on complete decoders}
+
+We first used 100 BSDS500 validation images for development on
+TAESD3. We then applied the same rules to TAESD3 and TAEF1 on
+all 200 images in the BSDS500 test split~\cite{bsds}. This split
+was separate from calibration and validation. We resize and
+center-crop each RGB image to $128\times128$ pixels. Each pair of
+decoders receives the same latent input from its corresponding
+encoder. We clip outputs to $[0,1]$ before calculating mean squared
+error (MSE) across pixels, color channels and images.
+
+The primary reference is the original FP32 decoder. A second
+reference is the source image, which the FP32 decoder itself
+reconstructs imperfectly. Structural similarity (SSIM)~\cite{ssim} uses valid
+$11\times11$ Gaussian windows of standard deviation 1.5, constants
+$0.01^2$ and $0.03^2$ and an average over the three channels.
+We report paired percentile intervals from 5,000 resamples of
+the image indices. These intervals describe variation among
+images with a fixed calibration set.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Decoder fidelity on 200 test images. The first two numeric
+ columns give MSE multiplied by $10^6$ before and after the search.
+ SSIM is measured after search. The last column changes the reference
+ from the FP32 output to the source photograph.}
+ \label{tab:codes}
+ \begin{tabular}{@{}llrrrr@{}}
+ \toprule
+ Model & Code & Initial & Fitted & SSIM & Source MSE $\times10^6$\\
+ \midrule
+ TAESD3 & Dense 3-bit & 2338 & 1164 & .910 & 2649\\
+        & Sparse 4-bit & 4256 & 1571 & .881 & 2601\\
+        & Mixed & 1759 & \textbf{985} & \textbf{.923} & 2618\\
+        & Dense 4-bit (larger) & 1027 & 586 & .952 & 2718\\
+ \midrule
+ TAEF1  & Dense 3-bit & 6246 & 3448 & .753 & 4065\\
+        & Sparse 4-bit & 5042 & 3459 & .757 & 4062\\
+        & Mixed & 3922 & \textbf{2763} & \textbf{.796} & 3436\\
+        & Dense 4-bit (larger) & 3051 & 2205 & .830 & 2989\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+At equal storage the mixed format has the lowest mean deviation
+from FP32 on both decoders (Table~\ref{tab:codes}, bold entries).
+Against fitted dense three-bit codes the MSE decreases were
+15.39\% (95\% interval 14.81--16.00) and 19.89\% (19.14--20.65)
+on TAESD3 and TAEF1, respectively. Against fitted two-slot codes
+the decreases were 37.29\% (36.74--37.87) and 20.13\% (19.31--20.97).
+Each comparison favored the mixed format on every test image.
+Both models used the same images, so the two samples are paired
+across models. At fixed mixed format, search reduced MSE from its
+initial value by 44.01\% and 29.56\%, respectively~\cite{codes}.
+
+The wider dense control was more faithful on every image.
+The source photograph gives a different ordering even at equal
+storage. On TAESD3 the sparse code had slightly lower source MSE
+than the mixed code. Compression can offset part of the original
+decoder's reconstruction error. These measurements assess output
+fidelity on encoded photographs. They do not measure perceived
+quality of images generated from text.
+
+\subsection{Which part of the saving comes from parallelism?}
+
+We compare two C++ updates on all 30 TAESD3 layers. Both maintain
+the same fields, reuse the same prefix sums and break ties in
+lexicographic order. The first enumerates the last coordinate.
+The second minimizes it analytically. We disable floating-point
+contraction in both builds for this comparison. All three timed
+configurations in Table~\ref{tab:prefix} returned identical codes
+and update counts for every layer in every round.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Median of eleven sums over 30 layer jobs on an AMD EPYC
+ 7763. The second time includes packing the request, process startup,
+ data transfer through pipes and reading the solution. Neither column
+ includes collecting calibration statistics or running inference.}
+ \label{tab:prefix}
+ \begin{tabular}{@{}lrrr@{}}
+ \toprule
+ Update & Threads & Search, s & With process overhead, s\\
+ \midrule
+ Enumerate all labels & 4 & 3.664 & 4.200\\
+ Conditional & 1 & 3.297 & 3.821\\
+ Conditional & 4 & 1.357 & 1.900\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+For each layer we randomized the order of configurations in one
+warm-up and eleven measured rounds~\cite{prefix}. Summing the same
+round over layers gives paired times. At four threads the median
+ratio for enumeration over conditional search was 2.69 (95\%
+bootstrap interval 2.67--2.75). For conditional search alone the
+ratio for one thread over four was 2.43 (2.41--2.45). Both ratios
+share the same denominator and describe different comparisons.
+With process overhead the corresponding ratios were 2.20 and 2.01.
+The initialization, inner products and verification also cost time.
+On an Intel Xeon 6975P-C, a separate TAESD3 evaluation spent
+1.02~s on mixed search within 9.64~s of layer fitting and checking.
+
+\paragraph{Sensitivity to arithmetic.}
+Equality in the timing test holds for identical solver inputs.
+Repeating calibration on another processor can change the input
+statistics. Even with fixed inputs on the EPYC host, comparing
+a native build to one with contraction disabled changed 690 of
+1,105,920 integer entries along the native calibration path.
+Recalibrating each path separately gave MSEs of 972.77 and 972.43
+in units of $10^{-6}$~\cite{prefix}. Repeating the timing configuration
+reproduced all 30 layer hashes. On this host the fitted mixed
+codes still reduced MSE by 15.92\% against dense three-bit codes.

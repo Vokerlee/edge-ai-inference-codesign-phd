@@ -1,0 +1,71 @@
+\section{Choosing activation widths under a shared budget}
+\label{sec:activation}
+
+\subsection{From individual rounding errors to a decoder objective}
+
+In the weight problem an exact local error is available because the
+inputs to the convolution are fixed. To choose bit widths across
+several convolutions we instead approximate the final error. We
+keep the weights in floating point for this separate experiment.
+Each vertex represents one input in a residual branch. The choices
+are four and eight bits, or four, six and eight bits. A plan must
+save exactly $B$ bits relative to the all-eight-bit plan, in units
+specified below. Each input is counted once. This measures encoded
+volume without scale metadata. It does not specify memory traffic
+or peak storage.
+
+Let $e$ be the signed difference between the clipped output of the
+eight-bit plan and the clipped FP32 output. Let $d_i(a)$ be the
+additional signed change when only input $i$ switches to width $a$.
+Both vectors include every calibration pixel and channel.
+Using the mean elementwise product as the inner product gives
+\begin{align}
+ \widehat L(x)&=\Big\|e+\sum_i d_i(x_i)\Big\|^2,\label{eq:rgb}\\
+ c_i(a)&=\|d_i(a)\|^2+2\langle e,d_i(a)\rangle,\qquad
+ C_{ij}(a,b)=2\langle d_i(a),d_j(b)\rangle.\nonumber
+\end{align}
+These terms give Eq.~\eqref{eq:cost} up to the anchor cost
+$\|e\|^2$. Nonlinearities and subsequent changes of scale can make
+the sum of isolated changes inaccurate. We round each coefficient
+to a multiple of $10^{-12}$ and solve for signed integer costs.
+
+For example, TAESD3 has $9,9,9,3$ such inputs at four resolutions.
+Each has 64 channels. Doubling both spatial dimensions quadruples
+the number of elements. When only four and eight bits are allowed,
+let $k_s$ count the four-bit inputs at resolution $s$ in increasing
+order. In units of the saving at the smallest resolution,
+\begin{equation}
+ B=k_0+4k_1+16k_2+64k_3 .
+ \label{eq:volume}
+\end{equation}
+Several count tuples can have the same saving, as in
+Fig.~\ref{fig:exchange}. A feasible solution from any such tuple
+bounds the optimum for all tuples at this budget.
+
+\input{figures/volume}
+
+\subsection{Discarding choices without losing an optimum}
+
+The following test adapts dominance elimination~\cite{goldstein}
+to a volume constraint. Let $x_i=1$ indicate four bits at input $i$ and $x_i=0$ eight bits.
+Write the integer objective as $\sum_i u_i x_i+\sum_{i<j} w_{ij}x_ix_j$,
+where $u_i$ is a single change and $w_{ij}=w_{ji}$ is the interaction
+between two changes. For inputs $i,j$ of equal size, switch
+$(x_i,x_j)=(1,0)$ to $(0,1)$. Their mutual term vanishes in both
+plans. The change in objective and its upper bound are
+\begin{align}
+ \Delta_{ij}(x)&=u_j-u_i+\sum_{t\ne i,j}(w_{jt}-w_{it})x_t,\\
+ U_{ij}&=u_j-u_i+\sum_{t\ne i,j}\max(0,w_{jt}-w_{it}).
+ \label{eq:dom}
+\end{align}
+Each summand in the second line bounds its counterpart in the first
+because $x_t$ is binary. If $U_{ij}<0$, every plan containing $(1,0)$
+has a cheaper feasible alternative with exactly the same volume.
+It follows that every minimizer satisfies $x_i\leq x_j$. Keeping
+equality cases of the bound preserves all ties. This argument requires
+that the exchange preserve the other constraints. It need not hold
+for a cap on peak memory or a fixed choice per residual block.
+
+We apply the same reasoning to a complete assignment within a
+group. Contributions from that group are then known. Only the
+remaining incident terms require upper bounds.

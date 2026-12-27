@@ -1,11 +1,18 @@
-# Application-Specific Reductions for Parallel PBQP Search in Neural Network Inference
+# Parallel PBQP Search for Quantized Inference: Weight Codes and Activation Budgets
 
 **Ivan Shumakov, Roman Glaz** · PCT 2027 · Working manuscript. Preserve this
 order in the conference form, title page, running head and metadata.
 
 ## Start here
 
-The [English submission abstract](submission-en.txt) reports the profile search and its limits.
+The [English submission abstract](submission-en.txt) and [manuscript](article.tex) lead with
+the fixed-size filter comparison. The [companion](evidence.tex) preserves
+the earlier controls and device analysis separately.
+
+- [Four-weight representation and search](parts/quartet.tex) · [matched test](parts/weight-results.tex) · [per-image results](https://github.com/Vokerlee/tensor-inference-experiments/tree/fa7ec477a43aa1c04f843a15774b0867518ffb93/reports/statistics/2026-12-27-pbqp-quartet).
+- [Matched timing and arithmetic controls](https://github.com/Vokerlee/tensor-inference-experiments/tree/9a9a820ba3d8fe9c53acc65a21d899d226ea9ac5/reports/statistics/2026-12-27-pbqp-prefix) verify identical work separately from numerical drift under a changed calibration environment.
+- [Shared activation budget](parts/activation.tex) and [register control](parts/registers.tex) distinguish fitted objectives and executable changes.
+- [Figure styles](figures/style.tex) apply to all original TikZ diagrams. The [objective](parts/objective.tex) and [reductions](parts/method.tex) use the same numerical instance.
 
 - [Storage profiles](parts/profiles.tex) give a bound for each allocation of the budget among groups. [Parallel solver](https://github.com/Vokerlee/tensor-inference-experiments/tree/283ee60be04ddd4a60d6e40e46509a4a4dc92d26/reports/statistics/2026-12-27-pbqp-profiles), [independent verification](https://github.com/Vokerlee/tensor-inference-experiments/tree/283ee60be04ddd4a60d6e40e46509a4a4dc92d26/reports/statistics/2026-12-27-pbqp-envelope) and [held-out comparison with additive selection](https://github.com/Vokerlee/tensor-inference-experiments/tree/283ee60be04ddd4a60d6e40e46509a4a4dc92d26/reports/statistics/2026-12-27-pbqp-uniform).
 
@@ -21,15 +28,14 @@ are separate measurements of search cost and application behavior.
 1. [Manuscript abstract](parts/abstract.tex) and [problem](parts/problem.tex)
    introduce one objective and three applications.
 2. [Method](parts/method.tex) distinguishes the existing CUDA implementation
-   from the batch acceptance identity and blocker rule.
+   from the batch acceptance identity. The [blocker rule](parts/screening.tex) is in the companion.
 3. [Application evidence](parts/applications.tex) and the [pinned experiment
    group](https://github.com/Vokerlee/tensor-inference-experiments/tree/d95ca0f589a3ea4e332dd4bff0cd3a530149226c/reports/statistics/2026-12-27-pbqp-applications)
    record the CPU pilots, including the negative decoder result.
 4. [Device work](parts/dispatch.tex) separates encodings with identical
    assignment sets. [Launch inputs and code](https://github.com/Vokerlee/tensor-inference-experiments/tree/7864d303af4dec3dfcdc3deeb0b52bacf0118512/reports/statistics/2026-12-27-pbqp-dispatch)
    include the scoped CPU test and the optional GPU replay.
-5. [Evaluation](parts/evaluation.tex) separates pending GPU comparisons
-   from observations. [Evidence checklist](checks.md) defines the release gates.
+5. [Evaluation](parts/evaluation.tex) summarizes the achieved results and limits. [Source audit](parts/prototype.tex) explains the CUDA baseline. [Evidence checklist](checks.md) defines the release gates.
 
 ## Scope of this revision
 
@@ -41,7 +47,7 @@ The timing pilot uses LLVM 18.1.3. The captured allocation graphs use an asserti
 ## Rebuild and update
 
 Run `make -C publications/pavt-pbqp` from the repository root.
-The output is `publications/pavt-pbqp.pdf`. Use the manuscript workflow
+The main PDF is `publications/pavt-pbqp.pdf`. The detailed controls are in `publications/pavt-pbqp-evidence.pdf`. Use the manuscript workflow
 to inspect rendered pages and the final pass log. All graphics originate
 from the equations or linked records. For each revised claim change its
 source file, the corresponding gate and the pinned evidence in the same PR.

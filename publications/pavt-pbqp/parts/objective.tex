@@ -1,0 +1,23 @@
+Let $G=(V,E)$ be an undirected graph with ordered vertex identifiers.
+At vertex $i$, exactly one option $x_i$ must be selected from a finite
+set $D_i$. Its cost is $c_i(x_i)$. For an edge $\{i,j\}$ with $i<j$,
+the entry $C_{ij}(k,l)$ is the additional cost of choosing $k\in D_i$
+and $l\in D_j$. For reversed indices set $C_{ji}(l,k)=C_{ij}(k,l)$.
+Costs may be negative. A positive infinite entry forbids a choice.
+A feasible assignment has finite total cost. Partitioned Boolean
+quadratic programming (PBQP) seeks an assignment
+\begin{equation}
+ x^\star\in\argmin_{x\in\prod_{i\in V}D_i}\cost(x),\qquad
+ \cost(x)=\sum_{i\in V}c_i(x_i)+
+ \sum_{\{i,j\}\in E,\ i<j}C_{ij}(x_i,x_j).
+ \label{eq:cost}
+\end{equation}
+Each edge is counted once. The Boolean representation uses one binary
+indicator per option and requires their sum to be one at every vertex.
+
+Figure~\ref{fig:choice} shows why minimizing vertex costs in isolation
+can fail. Option~1 has the smaller individual cost at both vertices.
+Selecting it twice costs $1+6+1=8$. Switching only the second
+vertex gives $1+1+3=5$, the minimum over all four assignments.
+These are illustrative costs in arbitrary units.
+\input{figures/choice}

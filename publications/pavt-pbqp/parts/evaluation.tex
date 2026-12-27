@@ -1,81 +1,29 @@
-\section{Limits of comparison with the CUDA prototype}
+\section{Discussion and conclusion}
 
-The existing prototype and the indexed implementation address different
-parts of search. The former reduces a graph and the latter processes a
-batch of residual problems. The following checks are needed to compare
-their execution costs.
+The two applications illustrate different uses of structure in PBQP.
+For compressed filters the interaction of two codes depends on just
+four coordinates at each endpoint. Eliminating the last integer
+choice makes an entire group cheap enough to reconsider repeatedly.
+In the two tested decoders, fitting positions and values together
+preserved the floating-point outputs more closely than either
+fixed format at the same size. The mixed format requires decoding.
+A mixture of dense and sparse quartets does not make the entire
+layer eligible for a structured sparse instruction.
 
-\paragraph{Choice of parallel work.}
-The existing RN path computes a count for each row and column of the
-identifier matrix and then selects a vertex. Despite its name, the default helper
-\nolinkurl{getNodeWithMostNeighbNum} calls a minimum reduction~\cite{solver}.
-For active vertices with one entry per edge, the counter is the degree
-plus two diagonal hits. Inactive vertices receive the constant 100.
-An explicit mask is required before interpreting this as minimum degree
-on unrestricted graphs. Compare minimum and maximum degree on the same
-inputs. Measure the scan, synchronization, choice and update separately.
-When a graph has few vertices, batching independent functions may expose
-more work than launching another kernel for a single reduction.
+For activation precision, grouping assignments by storage savings
+made exact search faster on the largest problems. The smallest
+problem sizes did not consistently repay the index construction.
+Despite independent verification of every reported minimum, an
+additive predictor gave better measured results at the tested
+budget. The accuracy of the objective can limit the value of
+further search.
 
-The inspected RN pass uses 16 threads per block and caps the local
-candidate count at 8,192. Its terminal RN loop uses 32 threads per
-block. The cap bounds work only if the product of domain sizes has
-not overflowed before comparison. Compute a saturated product, stopping
-before multiplication whenever the next factor would exceed the cap.
-A hashed selection index does not establish exhaustive coverage.
-For exact checks, enumerate tuples in mixed-radix order and compare
-the recovered assignment and its recomputed cost with a CPU oracle.
-
-\paragraph{Controlled comparisons.}
-Run the same graph representation and move policy on one CPU thread,
-multiple CPU threads and CUDA. Include a sparse CPU implementation
-and the native method for each application. Keep the instance, tie
-rule and budget fixed. Count eligible vertices, options rejected by
-the blocker test, accepted moves and work per pass, including graphs
-with no opportunities. Isolate matrix indirection, shared-memory
-staging and host transfers by changing one mechanism at a time.
-Report peak bytes, bytes transferred, launch geometry, synchronization,
-device time, complete solve time and steady-state batch throughput.
-Repeated trials with resident inputs and cold requests answer different
-questions.
-
-\paragraph{Decision criteria.}
-For each feasible pair of solutions let $\Delta$ be candidate cost
-minus baseline cost. Report $\sum\max(0,-\Delta)$ and
-$\sum\max(0,\Delta)$ separately within each common cost unit.
-Report infeasibility and timeouts before calculating these sums.
-Measure total times for identical work and show paired differences
-by workload, including outliers. Compare several problem sizes on
-each host before drawing a scaling conclusion. A check on one host
-cannot establish portability across processors.
-
-\section{Conclusion}
-
-Two properties of the application determine which work can be
-removed. Equal-sized activations can exchange precision without
-changing the encoded volume. Bounding the effect of this exchange
-eliminated enough assignments to make direct parallel traversal
-faster than indexed search and screened descent on the two initial
-decoders. With larger domains, bounding whole profiles of storage
-savings reduced the work of exact search. Four-thread time ratios
-ranged from 0.94 to 65.14 across the eight further problems. After this reduction, a device implementation would
-have to compete with a complete CPU curve in under 0.1~ms on
-the two initial problems.
-
-In register allocation, checking only direct neighbors overlooked
-two opportunities. A chain can change several assignments without
-a spill, and a single spill can release a register for multiple
-values. Clique prices and feasible witnesses distinguish rounds
-where further optimization is possible from those already solved
-optimally. Nineteen of the twenty recorded graphs reached the
-verified minimum under the combined moves. The compiled example
-required changing live ranges before allocation to remove the hot
-spill sites. Its effect on the decoder depended on how convolution
-inputs reached the matrix multiplication kernel.
-
-A smaller model cost still needs an application check. An additive
-predictor yielded lower mean output error in the reported global
-budget comparison. A fixed layout performed close to the exact
-chain plan. The native allocators exchanged their timing rank across
-kernels. These observations limit the conclusions to search cost
-and recorded objectives unless the changed plan itself is executed.
+In both problems we distributed independent tasks on the CPU.
+A device implementation must also account for the work required
+to expose these tasks. In a separate binary activation search on
+TAESD, replacing explicit work tables by indexed factors reduced
+the input buffer from 4,274,312 to 61,816 bytes~\cite{dispatch}.
+This measurement concerns the representation. We have no device
+timings from which to infer a GPU speedup. A next step is to
+measure decoding and convolution together, including the cost
+of reading the indices on the target processor.
