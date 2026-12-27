@@ -111,6 +111,38 @@ ticks on a 512-byte output port. This excludes a one-tick sustained
 delivery rate on that port. Earlier vector fusion or a narrower
 accepted result changes the premise. Recalculate both paths.
 
+### Derive a replacement after a rejection
+
+The transferable result is a rule that takes a graph, its observable
+output and a resource budget and produces an implementable choice or
+a precise limit. When an application disappoints, separate three cases.
+
+- A counterexample satisfying all hypotheses invalidates the affected
+  claim. Repair the claim before using it again.
+- A sound lower bound rules out a particular design. Identify the
+  resource or dependency it forces. Allow the compiler to remove it
+  first, then derive the smallest justified change in capability.
+- A sufficient test fails. The design may still work. Seek a stronger
+  comparison before discarding it or requiring additional hardware.
+
+Preserve a short comparison in the existing decision record. State
+the invariant rule, changed premise, derived choice, falsifiable
+prediction, strongest alternative and outcome. Keep the original
+negative result. For a transfer test, fix the second workload and
+its acceptance contract independently of the predicted advantage.
+A parameter fitted after observing the result is development evidence.
+
+For the 256-output example above, a 512-byte return budget permits at
+most 16 bits per output for one row per tick. When the only reader
+requires final 8-bit codes, moving the complete vector operation
+before the return is a candidate. It needs 256 completed lanes per
+tick. With a distinct byte skip per output, a shared 256-byte source
+cannot supply both the 128 input bytes and 256 skip bytes per row
+without reuse or another path. A second reader requiring full sums
+also changes the legal cut. Derive and charge these requirements
+before accepting the replacement. This example predicts necessary
+service rates, without establishing a device speedup.
+
 ### 3. Descend only as far as necessary
 
 Try a proof, construction or limiting case. Reuse an existing record next.
