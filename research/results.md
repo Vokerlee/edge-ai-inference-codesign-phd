@@ -28,6 +28,7 @@ makes every issued operand and every remaining difference fit,
 even when the scale steps are nonuniform. With k = 96, c = 64
 and four replies, three products and five total reads suffice.
 A one-read port without an extra cycle needs four products.
+[Program checks](applications.md#ordered-projection-registers) attain the count.
 An adder, extra read and operand synthesis have to be priced
 before selecting an implementation.
 
