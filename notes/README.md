@@ -87,6 +87,7 @@ when a local saving should be rejected as a design rationale.
 Steps 109–110 extend the control to two banks and both neighboring layers.
 Step 111 counts late channels separately from the reply they reveal.
 Step 112 derives a bounded two-register decoder and its exact read price.
+Step 113 separates logical reads, physical words and the period of a stream.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -287,6 +288,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 110. [A cold path from producer to classifier](core/a-cold-path-from-producer-to-classifier.pdf) · [TeX](core/a-cold-path-from-producer-to-classifier.tex) | A two-bank schedule prices the two reductions and row conversion. It gives a bound for rejecting a dedicated early path. |
 | 111. [What does a late branch cost in a quantized projection?](core/the-cost-of-a-late-branch-in-a-quantized-projection.pdf) · [TeX](core/the-cost-of-a-late-branch-in-a-quantized-projection.tex) | A bounded interpolation code attains the native-weight issue bound for arbitrary signed bit widths. Decide when learning the scale early changes the optimum. |
 | 112. [Two adjacent reads suffice for a late quantizer](core/two-adjacent-reads-for-a-late-quantizer.pdf) · [TeX](core/two-adjacent-reads-for-a-late-quantizer.tex) | A spanning tree per channel bounds signed operands and residuals for ordered digits. A component argument minimizes total reads at each issue budget. |
+| 113. [Period and latency at a streaming projection](core/period-and-latency-at-a-streaming-projection.pdf) · [TeX](core/period-and-latency-at-a-streaming-projection.tex) | Derive the sustainable period under a late deadline. A ternary record and packed partials can remove the need for another read port. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

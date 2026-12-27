@@ -170,7 +170,9 @@ static preparation from service at mixed lengths.
 [Reductions](history/V5.md#v5-024) can reverse the ranking.
 [Bias service](history/V5.md#v5-029) can remove a hardware need.
 
-**Missing.** [Overlap](history/V5.md#v5-031) removes one margin.
-Check physical coexistence on an independent path.
+[Overlap](history/V5.md#v5-031) hides gains.
+[Packing](history/V5.md#v5-032) can eliminate a port.
 
-**Reviewed through.** [V5-031](history/V5.md#v5-031).
+**Missing.** Independent service evidence.
+
+**Reviewed through.** [V5-032](history/V5.md#v5-032).

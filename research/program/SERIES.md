@@ -172,7 +172,7 @@ and [reuse](history/V5.md#v5-026) determine which
 [certificate](METHODS.md#certifying-choices-for-the-family) and
 [causality](METHODS.md#when-one-graph-can-represent-another-in-a-device-comparison).
 
-**Defense impact.** [Overlap](history/V5.md#v5-031) bounds the [suffix](history/V3.md#v3-024).
+**Defense impact.** [Cold](history/V3.md#v3-024) and [streaming](history/V5.md#v5-032) differ.
 
 **Limit.** Known programs, reservations and safe masks can
 overstate necessary resources. Archived trials guided design.

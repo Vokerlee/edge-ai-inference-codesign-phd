@@ -4,6 +4,10 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[A repeated deadline](results.md#period-and-deadline-at-a-join)
+can justify early work even when it cannot increase throughput.
+Two logical register reads can fit one physical access.
+
 [At a join](results.md#the-price-of-a-late-branch) a branch
 can delay both a scale and a matrix operand. Price them separately
 to decide whether learning the scale earlier could help.

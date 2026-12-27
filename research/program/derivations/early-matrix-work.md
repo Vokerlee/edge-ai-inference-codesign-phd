@@ -151,6 +151,17 @@ component bound with signed inputs and at most one addition
 between neighboring registers at reply time. Its limiting cost
 may instead be producing those inputs or storing the sums.
 
+## When arrivals impose a deadline
+
+[The stream bound](../../results.md#period-and-deadline-at-a-join)
+charges the next preparation in the current period. The reason
+to run early is a response deadline with spare throughput.
+At full utilization the issue count cannot improve. First
+test input availability, including conversion. For resident
+views also check the packing of partial sums before buying
+another read port. Two adjacent reads are a logical count.
+One word per output can sometimes supply both.
+
 ## What to decide from the evidence
 
 [MobileNetV2](../../applications.md#mobile-scale) tests arithmetic
