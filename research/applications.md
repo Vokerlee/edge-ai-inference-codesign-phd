@@ -8,6 +8,36 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Binary returns on trained spatial filters
+
+[Derivation](../notes/core/choosing-integer-convolution-precision-before-inputs-arrive.pdf) · [TeX](../notes/core/choosing-integer-convolution-precision-before-inputs-arrive.tex) ·
+[Carry law](results.md#binary-returns-for-an-integer-winograd-inverse) ·
+[Fixed comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/34e2cc4d9044a9d92b9a334d1ef9e432569c6252/data/winograd-carry-20261227/README.md) ·
+[Report](https://github.com/Vokerlee/tensor-inference-experiments/blob/7f11a2f1bd879218ed0b162b5d375f97ec567b88/reports/statistics/2026-12-27-winograd-carry/README.md) · [Probes](https://github.com/Vokerlee/tensor-inference-experiments/blob/7f11a2f1bd879218ed0b162b5d375f97ec567b88/reports/statistics/2026-12-27-winograd-carry/winograd-carry.json)
+
+One field bit becomes final after each of four edge pairs.
+Each pair has a duplicate parity bit. Using it preserves
+the signed spatial result even when a corner cannot spare a bit.
+Direct, odd and binary inverses agree on 545 bounded cases.
+All four field deletions are observable.
+
+At four-bit weight peak seven, the five 128-to-128 spatial
+filters in the last three SDXL decoder residual units admit
+these largest common activation codes over the full patch box.
+
+| Unit and convolution | 0.2 | 1.1 | 1.2 | 2.1 | 2.2 |
+|---|---:|---:|---:|---:|---:|
+| Independent signed 16-bit products | 3 | 5 | 4 | 5 | 3 |
+| Joint binary, odd modulus or direct | 13 | 15 | 16 | 16 | 14 |
+
+On each layer an explicit integer patch defeats raw signed
+truncation. An exact endpoint envelope also compares quantizers
+at fixed return width. With free per-filter peak selection,
+direct convolution wins on every layer. Even unlimited result
+width leaves a transformed-operand penalty. Preserve the joint
+packet for a fixed numerical contract. The tests use trained
+weights but no model-level task, cycle or energy measurement.
+
 ## Shared value sum and signed partials
 
 [Fixed test](https://github.com/Vokerlee/tensor-inference-experiments/blob/5fb2d7bbd4bcebd0206d43754e74630ea4267ac6/data/shared-value-sum-20261227/README.md) ·

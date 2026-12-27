@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Does exact binary compression preserve a useful activation range on a trained convolution where ordinary independent words would fail?
-- **Known.** [The carry law](../results.md#binary-returns-for-an-integer-winograd-inverse) separates legal signed four-bit inputs. [The narrow attention test](../applications.md#shared-value-sum-and-signed-partials) warns against selecting a path by worst-case precision alone.
-- **Next.** Freeze filters and controls. Verify the finite theorem independently. Use the actual weight norms to compare guaranteed input ranges at matched arithmetic, including odd reduction and im2col.
-- **Stop.** If the ordinary words suffice, retain only the conditional result. No search for favorable panels. A benefit in range still needs a scheduling argument.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can two returns per issue yield a complete feasible schedule for an exact convolution, with every alternative charged fairly?
+- **Known.** [Trained filters](../applications.md#binary-returns-on-trained-spatial-filters) admit the same four-bit operands with binary, odd and direct products. The binary path needs a specific edge order.
+- **Next.** Price activation transformation, loading, live state, bank reads, inverse and delivery. Compete with packed direct and early decoding. Distinguish shared demand for a split path from the reason for choosing an arithmetic.
+- **Stop.** A logical word count without an exposed bottleneck cannot justify a device. Reject a unique binary advantage if an equally priced route ties.
 
 ## Questions for the defense
 
@@ -19,7 +19,7 @@
 | [V2 · Unity](ASSESSMENT.md#v2) | Late sums change exact width. | Test an actual inverse. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Narrow fixed units lose on transfer. | Validate a full path. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint inverse bits are sharp. | Compare odd reduction. |
-| [V5 · Application](ASSESSMENT.md#v5) | Denoiser limits grouped issue gains. | Test a fused receiver. |
+| [V5 · Application](ASSESSMENT.md#v5) | Trained filters separate formats. | Price a common schedule. |
 
 ## Route through the work
 

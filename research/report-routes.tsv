@@ -1,4 +1,4 @@
-# 47c6b18f9e25a85f62e59f7f76131f668a1bba1a
+# 7f11a2f1bd879218ed0b162b5d375f97ec567b88
 reports/2026-11-23-decoder-feedback.md	precision/case-formats-1.md
 reports/2026-11-23-paired-precision.md	precision/case-scaling-1.md
 reports/2026-11-23-spatial-feedback.md	precision/case-rounding-1.md
@@ -179,3 +179,4 @@ reports/statistics/2026-12-27-ordered-join	schedule/foundation-all.md
 reports/statistics/2026-12-27-score-phase	attention/application-all.md
 reports/statistics/2026-12-27-sd15-grouped	schedule/application-sd15.md
 reports/statistics/2026-12-27-side-record	schedule/foundation-all.md
+reports/statistics/2026-12-27-winograd-carry	convolution/application-all.md
