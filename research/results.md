@@ -7,6 +7,29 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When earlier frames cannot buy earlier products
+
+[Derivation](../notes/core/the-cost-of-moving-filter-products-before-a-frame.pdf) · [TeX](../notes/core/the-cost-of-moving-filter-products-before-a-frame.tex)
+
+For dense valid temporal filtering with two outputs and at least
+two missing planes, saving s late products relative to minimum
+all-late work costs s plus the ceiling of s divided by a−1
+early products per independent scale, where a is the number
+of ready planes. The formula requires a ≥ 2 and saves at most
+a−1 per channel on average. A tap split attains the bound even
+against transforms mixing arbitrary channels.
+
+For rectangular video tiles at minimum total product count,
+one missing frame lets every product except one plane's worth
+move early when the scale is known. Two missing frames forbid
+any move. Temporal overlap forces every basis element to be
+geometric in time or supported only on the last plane.
+
+Both statements allow arbitrary filters as operands, unit
+stride and exact transforms. They fix one code per source
+position across all consumers. Reblocking, finite port width
+and matrix issue rounding require separate tests.
+
 ## When side data fit the result allocation
 
 [Derivation](../notes/core/packing-answers-before-a-common-reply.pdf) · [TeX](../notes/core/packing-answers-before-a-common-reply.tex) ·

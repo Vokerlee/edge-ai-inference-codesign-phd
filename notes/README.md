@@ -91,6 +91,7 @@ Step 113 separates logical reads, physical words and the period of a stream.
 Step 114 proves how many record states remain after early products.
 Step 115 determines when a late lane cap forces a larger alphabet.
 Step 116 tests whether that alphabet requires a physical extension.
+Step 117 lets the algorithm change the filter basis before a frame arrives.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -295,6 +296,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 114. [The information left after early products](core/the-information-left-after-early-products.pdf) · [TeX](core/the-information-left-after-early-products.tex) | A change of basis and a direct-sum argument give an exact memory law even with joint encoding and output mixing. |
 | 115. [When one more bit saves a matrix issue](core/a-memory-step-for-integer-corrections.pdf) · [TeX](core/a-memory-step-for-integer-corrections.tex) | A cap on corrected coordinates forces 21 rather than 15 states per channel. A dense weight family withstands independent output scaling. Separated weights escape. |
 | 116. [Packing answers before a common reply](core/packing-answers-before-a-common-reply.pdf) · [TeX](core/packing-answers-before-a-common-reply.tex) | A length test gives an ordinary streaming layout. A five-addition code fits the old allocation but a weight bank still needs a refill. |
+| 117. [The cost of moving filter products before a frame](core/the-cost-of-moving-filter-products-before-a-frame.pdf) · [TeX](core/the-cost-of-moving-filter-products-before-a-frame.tex) | A two-output trade with late scales. At minimum work any rectangular video tile changes sharply between one missing plane and two. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

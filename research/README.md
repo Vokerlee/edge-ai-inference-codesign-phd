@@ -15,6 +15,10 @@ can absorb the increase while weight access stays limiting.
 can justify early work even when it cannot increase throughput.
 Two logical register reads can fit one physical access.
 
+[Video filtering](results.md#when-earlier-frames-cannot-buy-earlier-products)
+can prohibit early work even with known scales. A frame in the
+cache does not imply a product can be moved at minimum work.
+
 [At a join](results.md#the-price-of-a-late-branch) a branch
 can delay both a scale and a matrix operand. Price them separately
 to decide whether learning the scale earlier could help.

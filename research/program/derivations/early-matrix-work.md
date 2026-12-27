@@ -184,6 +184,10 @@ This layout cannot supply missing weights. For one late bank,
 count the uncached rows across all replies before claiming a
 shorter tail.
 
+For [video filters](../../results.md#when-earlier-frames-cannot-buy-earlier-products)
+two missing planes prevent any early work at minimum product count
+even at a known scale. Price the padding separately.
+
 ## What to decide from the evidence
 
 [MobileNetV2](../../applications.md#mobile-scale) tests arithmetic
