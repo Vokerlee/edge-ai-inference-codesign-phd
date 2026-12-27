@@ -8,6 +8,44 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Shared value sum and signed partials
+
+[Fixed test](https://github.com/Vokerlee/tensor-inference-experiments/blob/5fb2d7bbd4bcebd0206d43754e74630ea4267ac6/data/shared-value-sum-20261227/README.md) ·
+[Report](https://github.com/Vokerlee/tensor-inference-experiments/blob/47c6b18f9e25a85f62e59f7f76131f668a1bba1a/reports/statistics/2026-12-27-shared-value-sum/README.md) · [Data](https://github.com/Vokerlee/tensor-inference-experiments/blob/47c6b18f9e25a85f62e59f7f76131f668a1bba1a/reports/statistics/2026-12-27-shared-value-sum/shared-value-sum.json) ·
+[Integer limit](results.md#one-more-observation-of-the-value-matrix)
+
+An independent search over complete signed dot-product
+observations attains the predicted best nonlinear decoder
+errors on five small cases. Sorted code enumeration checks
+162 combinations of length, lane cap and sum budget.
+For 1,032 full-width inputs, shared-sum correction passes
+4,128 exact centered-product checks. Omitting correction
+changes 3,963. The two-choice integer encoder uses only
+group counts and sums.
+
+The DINOv3 development archive from the
+[earlier comparison](#choosing-the-normalization-target)
+tests a different question with common quantized values and
+exact local masses. Full blocks have 128 keys. Relative
+output errors are percentages of the reference product norm.
+
+| Method | 256 | 512 |
+|---|---:|---:|
+| Fixed unit, two choices with shared sum | 0.852 | 0.556 |
+| Peak unit, divide by quantized sum | 0.326 | 0.392 |
+| Peak unit, nearest with shared sum | 0.190 | 0.155 |
+| Peak unit, two choices with shared sum | 0.192 | 0.156 |
+
+At the peak unit nearest rounding overflows signed 16-bit
+partials on 285/551 and 1,529/2,124 positive-mass blocks in
+natural key order. The shared sum corrects a completed product.
+It cannot by itself repair a discarded carry.
+
+Reject the standalone fixed-unit path despite its uniform
+guarantee. Prefer ordinary nearest rounding with the sum for
+this diagnostic. The numbers are two resolutions of one
+image. They neither measure a network task nor a device.
+
 ## Choosing the normalization target
 
 [Fixed predictions](https://github.com/Vokerlee/tensor-inference-experiments/blob/9299b7565322c4fbb7d94e45a8fc942db4b03403/data/score-phase-20261227/README.md) ·

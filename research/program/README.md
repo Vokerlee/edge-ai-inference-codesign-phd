@@ -19,6 +19,8 @@ gives an inverse design from the admissible output error.
 separate the lane cap from the sum budget.
 [One shared sum](../results.md#one-more-observation-of-the-value-matrix)
 then beats every isolated product even under arbitrary decoding.
+[Development evidence](../applications.md#shared-value-sum-and-signed-partials)
+selects ordinary peak coding with the sum and wider accumulation.
 
 ### Can software replace a second accumulator output?
 

@@ -82,13 +82,11 @@ constrain [memory](history/V2.md#v2-197).
 
 ## V3
 
-**Answer.** [One expansion](history/V3.md#v3-022) absorbs an
-update at two predicted finite prices. [Context alone](history/V3.md#v3-021)
-separates placements. A [decoder transfer](history/V3.md#v3-020) predicted
-a memory exclusion after skip and ReLU. The [earlier test](history/V3.md#v3-019)
-used another filter on known geometry.
-Code assignments and class margins can change at fixed width.
-Scales can drift at fixed codes.
+**Answer.** [Expansion](history/V3.md#v3-022) absorbs an
+update at two predicted prices. [Context](history/V3.md#v3-021)
+separates placements. A [decoder](history/V3.md#v3-020) predicted
+a memory exclusion after skip and ReLU. [Earlier](history/V3.md#v3-019)
+geometry was known. Codes can change at fixed width and scales at fixed codes.
 
 **Basis.** [Four paths](../applications.md#activation-transfer)
 and the [matrix test](../results.md#activation-effects-with-quantized-weights).
@@ -106,14 +104,14 @@ test compiler scheduling.
 within a block. [LTX](../applications.md#trained-filter-control)
 needs no guard in its control.
 
-[Join](history/V3.md#v3-025) and [BF16 step](history/V3.md#v3-026)
-passed. [Cache](history/V3.md#v3-027) and
-[service](history/V3.md#v3-024) limit gains.
-[Exact transfer](history/V3.md#v3-028) can lose numerically.
+[Join](history/V3.md#v3-025) and [BF16](history/V3.md#v3-026) pass.
+[Cache](history/V3.md#v3-027) limits [service](history/V3.md#v3-024).
+[Exact](history/V3.md#v3-028) and [narrow](history/V3.md#v3-029)
+paths can lose numerically.
 
 **Missing.** Independent validation of an execution advantage.
 
-**Reviewed through.** [V3-028](history/V3.md#v3-028).
+**Reviewed through.** [V3-029](history/V3.md#v3-029).
 
 ## V4
 

@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can the proposed choice be implemented with integer statistics and can independent arithmetic reproduce the three accuracy limits?
-- **Known.** [A shared sum](../results.md#one-more-observation-of-the-value-matrix) separates receiver classes. [Scale labels](../results.md#scale-labels-for-normalized-mixtures) limit how local results compose.
-- **Next.** Return to the application objection. Check the decoder with exact finite controls and compare quality and required work against an ordinary maximum-scaled operand. Require a decision that could reject the new path.
-- **Stop.** A passing formula check cannot establish application merit. If the construction trades typical error for a worst-case bound, identify the necessary change before considering hardware.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can a shared measurement required by a graph reduce exact accumulation width without sacrificing the selected numerical target?
+- **Known.** [Integer receiver audit](../applications.md#shared-value-sum-and-signed-partials) rejects narrowing by coarsening the coefficients. Useful peak products overflow despite the available shared sum.
+- **Next.** Price the information still missing from a dot product conditional on an earlier reduction. Compare with direct coefficient recentering and unrestricted output decoding.
+- **Stop.** No new input sweeps. Require an attainable width separation or a reason to reject the mechanism at fixed numerical quality.
 
 ## Questions for the defense
 
@@ -17,7 +17,7 @@
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | A shared sum beats isolated returns. | Test a complete path. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Signed shapes set scale precision. | Connect to final arithmetic. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Exact packets lose numerically. | Predict an alternative. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Narrow fixed units lose on transfer. | Validate a full path. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Bounded row and lattice controls. | Test a competing data path. |
 | [V5 · Application](ASSESSMENT.md#v5) | Denoiser limits grouped issue gains. | Test a fused receiver. |
 
