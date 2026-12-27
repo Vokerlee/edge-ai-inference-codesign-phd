@@ -1,4 +1,4 @@
-# Parallel PBQP Search for Quantized Inference: Weight Codes and Activation Budgets
+# Parallel PBQP Search for Compact Neural Image Decoders
 
 **Ivan Shumakov, Roman Glaz** · PCT 2027 · Working manuscript. Preserve this
 order in the conference form, title page, running head and metadata.
@@ -13,6 +13,7 @@ the 524,108-byte decoder files and parallel code selection. The
 2. [Which output should be preserved?](parts/runtime.tex) The [feedback comparison](https://github.com/Vokerlee/tensor-inference-experiments/tree/76aed1965875e12ebde96ae2ca2849fb0ca5c64d/reports/statistics/2026-12-27-pbqp-feedback) isolates code geometry and remaining real weights. A sparse alternative wins on TAESD3 source MSE.
 3. [How is the file executed?](parts/expansion.tex) The [integer expansion study](https://github.com/Vokerlee/tensor-inference-experiments/tree/76aed1965875e12ebde96ae2ca2849fb0ca5c64d/reports/statistics/2026-12-27-pbqp-grid) distinguishes file length, resident weights and unpacking cost.
 4. [What if the budget is shared?](parts/profiles.tex) The activation problem has an exact solver for an approximate objective.
+5. [What does a user gain?](https://github.com/Vokerlee/tensor-inference-experiments/tree/97dd1a21eb3de16ea0d27edfd8ac80d4ba35d18a/reports/statistics/2026-12-27-pbqp-generated) The same budget gives a closer preview of 64 generated outputs. This result uses a separate export. It does not time the generator.
 
 ## Supporting results
 

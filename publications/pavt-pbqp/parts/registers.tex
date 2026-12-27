@@ -1,12 +1,7 @@
 \paragraph{A compiler control.}
-The effect of optimizing a proxy also appeared in register
-allocation for 13 generated XNNPACK kernels~\cite{xnn,regcert}.
-Over 20 captured LLVM allocation rounds, allowing chains of exchanges
-and spilling a register to satisfy multiple requests raised the
-number of certified minima from 17 to 19 in replay. Restricted
-exchanges in the compiler left inner-loop spill counts unchanged.
-Changing the instruction schedule removed three spill and six
-reload sites in one kernel, also helping LLVM Greedy~\cite{schedule}.
-Thus even a benefit observed with a PBQP allocator can originate
-in how its graph was constructed. The companion gives the
-certificates and compiled decoder timings.
+The companion checks another gap between cost and execution.
+For 13 XNNPACK kernels~\cite{xnn}, register exchanges in replay
+raised the count of optimal LLVM allocation rounds from 17 to 19
+out of 20~\cite{regcert}. Restricted exchanges in the compiler
+left inner-loop spills unchanged. A scheduling change removed three
+spill and six reload sites in one kernel~\cite{schedule}.

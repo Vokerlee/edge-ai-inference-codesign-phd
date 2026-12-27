@@ -1,27 +1,25 @@
 \begin{abstract}
-An image decoder can produce previews from the latent tensors of a
-generative model. We study how to preserve its outputs when
-distributing the decoder in a compact file. Each twelve-bit index
-represents four small integers or two larger integers and their
-positions. We select the indices by partitioned Boolean quadratic
-programming (PBQP). Allowing the remaining weights to compensate for
-earlier choices gives a triangular least-squares problem. Its partial
-residuals let parallel workers discard groups of codes without
-changing the best current choice.
+A compact image decoder can turn a generative model's latent output
+into a preview. We study how to preserve preview quality under a fixed
+storage budget. A twelve-bit index represents four small integer
+weights or two larger ones and their positions. We select the indices
+by partitioned Boolean quadratic programming (PBQP), processing output
+channels in parallel. Relaxing the remaining weights to real values
+yields a triangular least-squares problem. Its partial errors bound
+the cost of all continuations of a candidate code.
 
-Across 608,256 decisions in TAESD3 and TAEF1, the bounded search
-reproduced every exhaustive decision. On four CPU threads it
-accelerated code selection by factors of 10.12 and 8.18, respectively,
-versus exhaustive search and 4.23 and 3.62 versus analytical
-elimination of the last integer. Each decoder file occupied 524,108
-bytes instead of 4,917,772 bytes for FP32 parameters.
+On four CPU threads, this bound accelerated code selection by factors
+of 10.12 for TAESD3 and 8.18 for TAEF1 compared with exhaustive
+conditional search. The methods agreed on all 608,256 decisions. Each
+decoder file occupied 524,108 bytes, compared with 4,917,772 bytes for
+the original FP32 parameters.
 
-On 200 BSDS500 photographs, our files reduced mean squared deviation
-from the original decoder by 55.4\% and 36.9\% versus scalar three-bit
-feedback and 38.5\% and 22.6\% versus sparse four-bit feedback at
-equal storage. For TAESD3, the sparse alternative better reconstructed
-the source photographs. We also evaluate parallel selection of
-activation precision under a shared storage budget.
+We fitted the codes on eight photographs and tested TAEF1 on 64
+previously unseen FLUX.1-schnell latents. Relative to dense three-bit
+and sparse four-bit codes with the same file size and error
+compensation, the mixed codes reduced mean squared error against the
+published images by 41.2\% and 14.8\%, respectively. Median decoding
+times differed by less than 1\%.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Partitioned Boolean quadratic programming, parallel search, weight quantization, structured pruning, mixed precision.

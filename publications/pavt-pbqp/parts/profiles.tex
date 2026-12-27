@@ -126,22 +126,14 @@ the integer objective, including nine control points at which a
 separate CP-SAT decision test timed out after eight seconds.
 
 \paragraph{When only one budget is required.}
-A device with a fixed storage limit needs one plan. We rebuilt
-each index for a single query at a quarter, half and three quarters
-of the maximum saving on each of the eight graphs~\cite{records}.
-For ternary TAESANA at the middle budget the median fell from
-12.51 to 8.52~ms on one EPYC 7763 thread over 21 paired rounds.
-The ratio was 1.46 (95\% interval 1.46--1.47). Index construction
-now dominates. The full-curve gain in Table~\ref{tab:profiles}
-cannot be assumed for this use case.
-
-As a separate optimization control, OR-Tools CP-SAT received
-the same surviving group assignments, with no supplied solution.
-Using one worker and four seconds per query, it certified 20
-of the 24 minima. Three runs returned feasible solutions without
-proof and one returned no solution within the limit. These runs
-differ from the preceding decision tests in both the question
-and the preprocessing. We infer no time ratio from a timeout.
+We rebuilt each index for one query at each of three budgets per
+graph~\cite{records}. At the middle budget for ternary TAESANA the
+median fell from 12.51 to 8.52~ms on one EPYC 7763 thread over 21
+paired rounds, a factor of 1.46 (95\% interval 1.46--1.47).
+Index construction dominates. With the same surviving assignments,
+one OR-Tools CP-SAT worker and four seconds per query, 20 of the
+24 minima were certified. Three runs returned feasible solutions
+without proof and one returned no solution within the limit.
 
 \paragraph{What does the fitted objective predict?}
 At six bits per element on average, we evaluated the ternary plans

@@ -1,24 +1,15 @@
-\section{Discussion and conclusion}
+\section{Conclusion}
 
-The two uses of PBQP place the approximation in different parts
-of the computation. A convolution with fixed inputs gives an exact
-quadratic. Allowing future weights to compensate for the current
-choice gives a tractable heuristic for selecting its codes. We can
-prune this four-coordinate search without changing its solution.
-The dominant cost then moves to factor preparation and communication.
-The mixed representation improved fidelity within a fixed storage
-budget. Inference still uses dense operations. Its speed depends
-on how the file is expanded.
+For a fixed decoder file size, the choice of codes determines
+preview quality. The triangular bound makes that choice cheaper
+without changing the result of an exhaustive four-weight decision.
+On generated FLUX.1 inputs the mixed codes reduced image error
+at similar decoding times. The compressed preview still lost
+quality relative to FP32. Both tested decoders share a topology.
 
-For activation precision we can instead verify the optimum of
-the fitted objective. Grouping by savings reduced search time on
-large problems, but an additive predictor gave better decoder
-outputs at the tested budget. Improving search cannot repair
-an inaccurate model of simultaneous rounding.
-
-All reported search times are CPU measurements. The companion
-separates the original CUDA prototype and the cost of preparing
-its inputs from the measurements here. Both decoder checkpoints
-share a topology. The results apply to the tested files, images
-and processors. They do not establish an advantage on arbitrary
-network graphs or a GPU speedup.
+The two problems have different limits. For weights, the local
+objective is exact and the sequence of decisions is heuristic.
+For activation widths, the verified optimum of a fitted objective
+can give worse outputs than a simpler predictor. All timings
+measure CPU work. The companion covers the CUDA prototype and
+the costs of preparing its inputs.

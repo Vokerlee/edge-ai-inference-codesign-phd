@@ -68,6 +68,17 @@ in the centered calibration comparison.
 | Can a different compiler choice matter? | [Register certificate](parts/registers.tex), [full replay](parts/schedule.tex) | Graph moves and instruction scheduling are distinct interventions. One scheduling trigger among 13 shapes. |
 | Was CUDA faster? | [Prototype source](parts/prototype.tex) and [input buffers](parts/dispatch.tex) | No GPU acceleration result. Device launch, traffic, shared memory and hardware diversity require separate measurements if making that claim. |
 
+## Generated inputs in the abstract
+
+Check [all eleven compressed files](https://github.com/Vokerlee/tensor-inference-experiments/tree/97dd1a21eb3de16ea0d27edfd8ac80d4ba35d18a/reports/statistics/2026-12-27-pbqp-generated), not just the three group-feedback rows.
+Use the published RGB image as reference for 41.2% and 14.8%.
+The three comparisons use equal bytes, the same feedback and the
+same integer kernel. Eight pilot items select the input convention.
+The 64 scored items are separate and have no role in fitting.
+Their timing excludes generation. Report the FP32 quality gap,
+the largest refinement error and the calibration hash difference.
+A cross-CPU export can yield different files.
+
 ## Publication checks
 
 - R1 missing table, R2.15, R3.4–6. Build in a clean checkout. Fail on
