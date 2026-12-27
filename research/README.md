@@ -8,6 +8,8 @@
 links final codes, matrix issues, skip lifetime and a cold deadline.
 [The proof](results.md#when-final-codes-identify-a-row) gives
 a test for other masks and the limits of transfer.
+[Mask isolation](results.md#mask-isolation) rules out this argument
+for coarse sparse blocks.
 
 [Rounding before normalization](results.md#when-rounded-attention-must-keep-the-entire-value-prefix)
 can require the whole shared value prefix after score fusion,

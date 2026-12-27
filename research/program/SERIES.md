@@ -146,17 +146,19 @@ need timely ports. The suffix cannot hold partial sums.
 and [timing](history/V1.md#v1-047).
 [Early work](derivations/early-matrix-work.md) trades
 [repair](history/V2.md#v2-195) for [service](history/V5.md#v5-029).
-[Filters](history/V2.md#v2-198) change with [padding](history/V4.md#v4-033).
-[Cache](history/V3.md#v3-027) binds.
-[Returns](history/V1.md#v1-050) depend on [scale](history/V5.md#v5-034).
-[Replay](history/V3.md#v3-028) challenges [fusion](history/V2.md#v2-199).
-[Mixing](history/V2.md#v2-200) prices [sums](history/V1.md#v1-052).
-[Width](history/V4.md#v4-028) limits [retiming](history/V4.md#v4-027).
-[Reduction](history/V5.md#v5-024), [skip](history/V5.md#v5-025)
-and [reuse](history/V5.md#v5-026) fix [records](history/V1.md#v1-046).
-[Variable](history/V4.md#v4-034) and [late](history/V2.md#v2-201) sums differ.
-[Inverse](history/V4.md#v4-035), [filters](history/V5.md#v5-035),
-[directions](history/V1.md#v1-053).
+[Early filtering](history/V2.md#v2-198) can lose after
+[padding](history/V4.md#v4-033) or [caching](history/V3.md#v3-027).
+[Releases](history/V1.md#v1-050) and [scale](history/V5.md#v5-034)
+price grouped rows. [Replay](history/V3.md#v3-028) challenges
+[fusion](history/V2.md#v2-199). A [sum](history/V1.md#v1-052)
+can improve [mixing](history/V2.md#v2-200) yet lose on
+[finite words](history/V3.md#v3-029).
+
+[Spatial specialization](derivations/spatial-decision.md) gives
+one complete constructive comparison. The compiler can remove
+persistent carries on trained rows. The paired issue count
+beats a class bound for sufficiently isolated requests, while
+coarse blocks cannot pass the same test.
 
 **Basis.** [Coupled errors](history/V2.md#v2-171),
 [service](history/V2.md#v2-184),
@@ -171,7 +173,7 @@ and [reuse](history/V5.md#v5-026) fix [records](history/V1.md#v1-046).
 [certificate](METHODS.md#certifying-choices-for-the-family) and
 [causality](METHODS.md#when-one-graph-can-represent-another-in-a-device-comparison).
 
-**Defense impact.** [Service](history/V3.md#v3-030), [rank](history/V4.md#v4-036) and [codes](history/V2.md#v2-202) join.
+**Defense impact.** [Codes](history/V2.md#v2-202) to [deployment limits](history/V5.md#v5-036).
 
 **Limit.** Conservative schedules overprice resources. Archives guided design.
 

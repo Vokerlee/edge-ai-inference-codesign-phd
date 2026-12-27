@@ -1,0 +1,106 @@
+# Which spatial graphs justify independent matrix returns?
+
+**Series.** [Family](../SERIES.md#family)
+
+**Status.** A complete conditional comparison and a rejected
+deployment argument. The proposed integer graph has a faster
+schedule in one resource model. A published sparse editing
+workload does not satisfy its sufficient mask test.
+
+**Basis.** [Final codes](../../../notes/core/when-final-rounded-codes-force-the-entire-affine-map.pdf) ·
+[Mask theorem](../../../notes/core/a-mask-test-before-selecting-a-spatial-return.pdf) ·
+[Cold delivery](../../applications.md#cold-residual-finish) ·
+[Dense widths](../../results.md#dense-filtering-widths)
+
+**Limit.** Two partial sums are an interface capability.
+Their implementation, the chip frequency and the distribution
+of real requests are separate questions. No deployment speedup
+has been measured.
+
+## The claim to defend
+
+For one integer graph the final acceptance condition alone
+can force a linear matrix operator. Its window geometry then
+bounds the time of an entire class of ordinary linear programs.
+A paired interface can meet a deadline below that bound, subject
+to explicit request, arithmetic and service conditions. The
+condition can be tested before committing to that design.
+
+## One decision from graph to machine
+
+1. **Fix the observable.** The branch adds a shifted copy of
+   its own input, rounds to even and clips. Require identical
+   output codes on the entire bounded domain. Check unit
+   coefficients and available magnitude outside the skip.
+   Three reachable ties and independent tangent samples
+   identify each affine row. A half-unit bias or a one-code
+   tolerance can break the identification. The ten filter
+   banks are trained. This particular graph is constructed.
+2. **Grant software a choice.** With full tap rank across
+   outputs, recover the whole translated patch matrix by a
+   right inverse. Allow the ordinary program to choose its
+   activation forms for the actual weights and mix patches.
+   It has two linear features per input channel and one
+   common spatial direction per issue. For P distinct input
+   sites and k origins with right and lower neighbors it needs
+   at least ceil((P+k)/2) issues, even with other work free.
+   Different output-specific routing is a wider class.
+3. **Construct the alternative.** Split 256 product lanes
+   into two reductions and do the first inverse within each
+   pair. The [exact division law](../../results.md#two-returns-before-an-exact-division)
+   first prices the missing state. A signed row bound then
+   removes it on the two trained cohorts. Changing only to
+   an odd modulus can tie this result. The useful capability
+   is access to the partial sums. General precision pairing
+   and Winograd pipelines have precedents in
+   [Bit Fusion](../../../literature/papers/2018-sharma-bit-fusion.md)
+   and [unified inputs](../../../literature/papers/2025-li-unified-input-winograd.md).
+4. **Price the same computation.** Load transformed weights
+   and bias, stream coded patches, enforce the two-context
+   wavefront and read a single-port skip store ahead of the
+   vector consumer. At T=16384 independent patches, the last
+   code finishes at 136500 modeled ticks against a lower bound
+   of 139264. One fewer skip slot corrupts a live value.
+   A paired clock below 136500/139264 of the ordinary clock
+   loses the guarantee. The result is a lower bound on
+   tick separation within the model, not an expected speedup.
+5. **Decide on the mask.** For T tiles let F be all costs
+   above 8T, including any addressing, observation or stalls.
+   Pass if P+k exceeds 16T+2F. If only J isolated tiles are
+   known, reject the certificate when 2J ≤ T+2F, accept it
+   when 9J > 8T+2F, and count the actual geometry otherwise.
+   With a supplied mask use a grid or a sparse set of sites.
+   Each tile touches a constant number of cells. Dynamic
+   dispatch must account for building or obtaining that set.
+
+## Two different objections
+
+**Can ordinary dense filtering simply use a larger transform?**
+The [trained point test](../../applications.md#dense-reblocking)
+permits arbitrary rational grids at minimal rank with a common
+integral input map. All ten banks lack the span needed for
+strictly cheaper ordinary rectangles at that rank. For a 5×5
+output at least seven planes require wider weights. A program
+may deliberately use extra products to fill an ordinary dot.
+This alternative survives the minimal-rank exclusion.
+
+**Are sparse image edits already a deployment?**
+[SIGE](../../../literature/papers/2022-li-sige.md) gathers
+six-by-six inputs for stride-one three-by-three convolutions.
+A full four-by-four output contains four neighboring tiles.
+Every union of such complete blocks has J=0. The proposed
+sufficient comparison fails even for isolated edits and
+free preparation. The source also evaluates FP32. Keep the
+workload as a counterexample to identifying low changed area
+with the needed isolation. A negative test says nothing about
+the actual speed of SIGE.
+
+## Decision
+
+Retain the architecture as a derived conditional example.
+Do not start a full simulator or fit a workload to the boundary.
+The decisive competitor for one four-by-four output is a
+linear program using additional products in a shared direction.
+A 32-issue ordinary construction at the same codes would remove
+the issue-count argument for that block. A lower bound must
+also account for programs that mix different blocks.

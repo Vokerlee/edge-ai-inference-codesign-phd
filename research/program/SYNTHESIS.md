@@ -213,7 +213,7 @@ histories may share a representation.
 needs time. [Release](history/V1.md#v1-050) and [size](history/V5.md#v5-034)
 price [issues](history/V2.md#v2-196).
 [Packing](history/V5.md#v5-033) can absorb a [step](history/V3.md#v3-026).
-[Final codes](history/V2.md#v2-202) force [issues](history/V1.md#v1-053).
+[Final codes](history/V2.md#v2-202) price [service](derivations/spatial-decision.md).
 
 [Fusion](history/V2.md#v2-199) changes [returns](history/V1.md#v1-051).
 [Replay](history/V3.md#v3-028) favors [local scales](history/V2.md#v2-200).

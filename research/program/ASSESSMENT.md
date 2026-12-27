@@ -155,11 +155,11 @@ beyond fixed types and consistent normalization.
 
 ## V5
 
-**Answer.** [Refill addresses](history/V5.md#v5-030) trade
-against preparation and live predictions. [Routes](history/V5.md#v5-028)
-and [two reads](history/V5.md#v5-027) determine compiler choices.
-[A block](history/V5.md#v5-025) excludes a storage budget.
-[Records](history/V5.md#v5-026) can fit without saving time.
+**Answer.** [Addresses](history/V5.md#v5-030) trade against preparation.
+[Routes](history/V5.md#v5-028) and [reads](history/V5.md#v5-027)
+constrain scheduling. [Storage](history/V5.md#v5-025)
+and [time](history/V5.md#v5-026) can disagree.
+
 [Source order](history/V5.md#v5-023),
 [placement](derivations/activation-record-placement.md),
 [early A4](../applications.md#causal-activation-scales),
@@ -183,7 +183,9 @@ and [software](ARCHITECTURE.md#tests-that-could-change-the-design).
 [storage](history/V5.md#v5-033).
 [Grouping](history/V5.md#v5-034) survives at ten sites.
 [Carry fields](history/V5.md#v5-035) recover five trained layers.
+[Cold execution](derivations/spatial-decision.md) separates
+one class. [Coarse masks](history/V5.md#v5-036) fail the test.
 
-**Missing.** Measured request geometry.
+**Missing.** A supported deployment.
 
-**Reviewed through.** [V5-035](history/V5.md#v5-035).
+**Reviewed through.** [V5-036](history/V5.md#v5-036).
