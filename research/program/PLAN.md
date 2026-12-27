@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the array return exactly the unresolved information to a later consumer instead of sending every score as a full word?
-- **Known.** [Fusing normalization](../results.md#when-rounded-attention-must-keep-the-entire-value-prefix) can retain all values under final-maximum rounding. [The denoiser](../applications.md#grouped-rows-in-a-latent-denoiser) exposes a narrow head with many score outputs.
-- **Next.** Compare an immediate message with seeing the final maximum first. Include legal query-key witnesses, packet headers and a constructive route.
-- **Stop.** A transfer bound without the actual observer or an unpacker is insufficient. Test bypass by replay and local fusion before an architectural claim.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Does the exact one-message code preserve the useful output at realistic score concentrations?
+- **Known.** [Packet capacity](../results.md#when-one-possible-maximum-step-changes-a-packet) is tight at the integer target. [Fusion](../results.md#when-rounded-attention-must-keep-the-entire-value-prefix) changes the live state. Neither establishes approximation quality.
+- **Next.** Verify packing and the distinguishing suffixes independently. Use the existing archived probability and value pairs once. Compare to the unrounded receiver, separate error sources and include the strongest equal-format control.
+- **Stop.** A passing round trip alone does not justify the target. Reconsider the numerical rule on failure without searching other inputs.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Releases price a second result. | Check the physical path. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | The future maximum prices a packet. | Check useful precision. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Rounding can retain all values. | Compare other placements. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Paired programs pass, Wan excluded. | Test service independently. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Padding changes the optimal filter. | Determine the cost in bits. |

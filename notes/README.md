@@ -95,6 +95,7 @@ Step 117 lets the algorithm change the filter basis before a frame arrives.
 Step 118 gives a different decision for a padded matrix unit.
 Step 119 prices the time and precision needed to share weights across rows.
 Step 120 moves normalization into the stream and prices the surviving state.
+Step 121 moves values to the receiver and gives the optimal single packet.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -303,6 +304,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 118. [When padding pays for an early filter issue](core/when-padding-pays-for-an-early-filter-issue.pdf) · [TeX](core/when-padding-pays-for-an-early-filter-issue.tex) | Exact two-output decision against arbitrary channel mixing. Three output directions require joint transformations on pairs and triples. |
 | 119. [When one result per issue delays a matrix product](core/when-one-result-per-issue-delays-a-matrix-product.pdf) · [TeX](core/when-one-result-per-issue-delays-a-matrix-product.tex) | An optimal scheduler against arbitrary mixing, a sharp value of split returns, and necessary wide lanes and live inputs. |
 | 120. [What rounding before normalization keeps alive](core/what-rounding-before-normalization-keeps-alive.pdf) · [TeX](core/what-rounding-before-normalization-keeps-alive.tex) | A sharp state count and a low-rank query-key construction forcing the entire shared value prefix, even with three output levels. |
+| 121. [What one more score level costs at the matrix port](core/what-one-more-score-level-costs-at-the-matrix-port.pdf) · [TeX](core/what-one-more-score-level-costs-at-the-matrix-port.tex) | A later value receiver needs the remaining response alphabet. One possible maximum increment changes a packet from six query rows to five. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

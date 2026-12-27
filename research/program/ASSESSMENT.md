@@ -14,10 +14,10 @@ are reported in the conversation unless saving is explicitly requested.
 
 ## V1
 
-**Answer.** [Matrix returns](history/V1.md#v1-050) have an exact
-time value under releases and force width at saturation.
-[Side memory](history/V1.md#v1-049) has an exact price
-after partial products even with joint coding.
+**Answer.** [Unresolved maxima](history/V1.md#v1-051) fix a packet alphabet.
+[Releases](history/V1.md#v1-050) price a second return.
+[Joint coding](history/V1.md#v1-049) prices side memory.
+
 [All panels](history/V1.md#v1-048) share preload.
 [Unknown queries](history/V1.md#v1-047) impose a
 price before exchange that can disappear after pairing.
@@ -39,9 +39,9 @@ admit a packing criterion and a code.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Identify the exposed resource.
+**Missing.** Test useful precision.
 
-**Reviewed through.** [V1-050](history/V1.md#v1-050).
+**Reviewed through.** [V1-051](history/V1.md#v1-051).
 
 ## V2
 
