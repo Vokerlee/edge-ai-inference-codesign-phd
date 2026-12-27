@@ -215,7 +215,7 @@ visible. [Placement](history/V3.md#v3-021) can
 [Early work](derivations/early-matrix-work.md) survives only
 if the [full path](history/V3.md#v3-024) exposes the saving.
 [Joins](history/V2.md#v2-196) constrain native issues.
-[Ordered digits](history/V4.md#v4-032) suffice for a two-read decoder.
+[Ordered digits](history/V4.md#v4-032) allow a [tested decoder](history/V3.md#v3-025).
 
 [All widths](history/V4.md#v4-031) are jointly attainable for
 real responses on a communication tree without feedback.

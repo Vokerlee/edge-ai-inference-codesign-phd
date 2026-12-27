@@ -100,13 +100,12 @@ test compiler scheduling.
 within a block. [LTX](../applications.md#trained-filter-control)
 needs no guard in its control.
 
-[A new projection](history/V3.md#v3-023) passed a frozen
-arithmetic check. [Cold service](history/V3.md#v3-024)
-limits any gain.
+[Projection](history/V3.md#v3-023) and [join](history/V3.md#v3-025)
+passed arithmetic tests. [Service](history/V3.md#v3-024) limits gains.
 
 **Missing.** Independent validation of an execution advantage.
 
-**Reviewed through.** [V3-024](history/V3.md#v3-024).
+**Reviewed through.** [V3-025](history/V3.md#v3-025).
 
 ## V4
 

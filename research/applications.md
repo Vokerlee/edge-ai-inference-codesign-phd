@@ -8,6 +8,26 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Ordered projection registers
+
+[Prediction](https://github.com/Vokerlee/tensor-inference-experiments/blob/4019002e8ea72276dca2f23b76ccd1c5168dde2d/data/ordered-join-20261227/README.md) · [Report](https://github.com/Vokerlee/tensor-inference-experiments/blob/028e46e212ba77efbf3592668f5bc1788c7c876b/reports/statistics/2026-12-27-ordered-join/README.md) · [Output](https://github.com/Vokerlee/tensor-inference-experiments/blob/028e46e212ba77efbf3592668f5bc1788c7c876b/reports/statistics/2026-12-27-ordered-join/ordered-join.json) ·
+[Theorem](results.md#two-reads-for-ordered-quantizers) · [Earlier projection](#mobile-scale)
+
+The [join](results.md#the-price-of-a-late-branch) fixes which
+channels are available. The compiler returns native products
+and a register layout. A separate enumerator allows arbitrary
+read masks satisfying the subset capacity tests. Of 756 cases,
+315 were infeasible. On all other cases the program met the
+relaxed lower bound. Testing the signed corners checked 23,558
+channel profiles for those cases.
+
+With 96 or 224 ready channels, three INT4 or five INT8 early
+issues respectively replace four or eight single-read issues.
+Across 26,112 synthetic outputs the integer mismatch count was
+zero. Removing one required register changed 8,700. This checks
+both regular and irregular steps. It gives no timing or task
+quality evidence. Test the service limit separately.
+
 ## Cold projection
 
 [Cost proof](results.md#one-window-for-all-output-panels) ·
