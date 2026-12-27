@@ -73,6 +73,44 @@ a counterexample or a precise formulation when that is itself the decision.
 Use the known graph and resource constraints first. Consult a primary source
 for a specific unresolved assumption or novelty claim.
 
+### Joint architecture and mapping comparisons
+
+For a device claim, optimize the legal mapping separately for each
+geometry and for each competing interface. A fixed-machine theorem
+can stand on its own. State which variables it holds fixed.
+
+1. **Fix the comparison.** Use the same graph family, input domain,
+   receiver and deadline. State the allowed product throughput,
+   precision modes, input and output bytes per tick, memory banks,
+   capacity and vector service. Equal lane counts alone do not
+   establish equal area or equal frequency.
+2. **Choose hardware once for the family.** Vary reduction length
+   K, output width N, physical partitions and independent reductions.
+   Charge extra wires, ports and accumulation. Keep the hardware
+   fixed across graphs unless reconfiguration is explicit and priced.
+3. **Choose a mapping per graph.** Permit independent choices of
+   spatial, channel and batch tiles, reduction splitting, packing,
+   reuse, loop order, overlap and fusion. Compare implicit im2col
+   and eligible Winograd variants at the same numerical contract.
+   Account for tails, halo reuse, refill, partial sums, bank conflicts,
+   transforms, live ranges, fill and drain. Price a runtime selector
+   against the best feasible static plan with the same information.
+4. **Find a change of decision.** First compare retiled software on
+   the original array, then reshaped hardware with the original
+   interface, then the proposed capability under the same budgets.
+   Derive crossover conditions before sampling shapes. Report feasible
+   schedules as upper bounds and class exclusions as lower bounds.
+   If intervals overlap, report what remains undecided. Stop when a
+   tie removes the rationale or further refinement cannot change it.
+
+For example, consider one dense row with 128 input and 256 output
+channels, byte operands and a 32-bit result per output. A 256×128
+array takes two rectangular issues. A 128×256 array at the same
+product count takes one, but its 1024-byte result still needs two
+ticks on a 512-byte output port. This excludes a one-tick sustained
+delivery rate on that port. Earlier vector fusion or a narrower
+accepted result changes the premise. Recalculate both paths.
+
 ### 3. Descend only as far as necessary
 
 Try a proof, construction or limiting case. Reuse an existing record next.

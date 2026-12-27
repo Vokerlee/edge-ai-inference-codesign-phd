@@ -27,6 +27,7 @@ A09 and A10 govern how new evidence revises the first two groups.
 | A14 · Demonstration | Derive one original architecture with hardware quantization for an application class. A second domain can test transfer. | Which design choices change under different graph constraints? |
 | A15 · Design depth | Specify the data path and conditions that determine feasibility. | Which implementation detail can reverse the decision? |
 | A16 · Applied result | Anchor the defense in a bounded problem with a working solution and a comparison at matched quality and resources. | Where does the proposed solution win, tie or lose on a real workload? |
+| A20 · Array shape and tiling | Treat array dimensions, partitioning and data movement as design choices. Each geometry gets its own legal mapping. | [Which resource boundary](RESEARCH.md#joint-architecture-and-mapping-comparisons) makes software tiling sufficient or a different interface necessary? |
 
 The design space also includes alternative arithmetic, memory layouts and
 instruction support. No specific circuit, multiplication technology or hybrid
