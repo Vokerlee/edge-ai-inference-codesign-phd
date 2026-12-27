@@ -18,7 +18,10 @@ are separate measurements of search cost and application behavior.
 3. [Application evidence](parts/applications.tex) and the [pinned experiment
    group](https://github.com/Vokerlee/tensor-inference-experiments/tree/d95ca0f589a3ea4e332dd4bff0cd3a530149226c/reports/statistics/2026-12-27-pbqp-applications)
    record the CPU pilots, including the negative decoder result.
-4. [Evaluation](parts/evaluation.tex) separates pending GPU comparisons
+4. [Device work](parts/dispatch.tex) separates encodings with identical
+   assignment sets. [Launch inputs and code](https://github.com/Vokerlee/tensor-inference-experiments/tree/7864d303af4dec3dfcdc3deeb0b52bacf0118512/reports/statistics/2026-12-27-pbqp-dispatch)
+   include the scoped CPU test and the optional GPU replay.
+5. [Evaluation](parts/evaluation.tex) separates pending GPU comparisons
    from observations. [Evidence checklist](checks.md) defines the release gates.
 
 ## Scope of this revision
