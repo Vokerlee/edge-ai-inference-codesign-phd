@@ -7,6 +7,31 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When one possible maximum step changes a packet
+
+[Proof](../notes/core/what-one-more-score-level-costs-at-the-matrix-port.pdf) · [TeX](../notes/core/what-one-more-score-level-costs-at-the-matrix-port.tex) ·
+[Values already consumed](#when-rounded-attention-must-keep-the-entire-value-prefix)
+
+For a monotone code at the final maximum, traversing a run of
+equal codes may be observable only after a later maximum.
+If all advances zero through H are possible, the alphabet has
+one dead symbol plus the sum of min(run length, H+1) over
+positive runs. Arbitrary future values and one probe token
+allow even a threshold to distinguish all these cases.
+
+For a 40-coordinate head and 128 keys take the nearest-even
+integer to 127 times two raised to minus the gap divided by
+eight. The 40 possible final coefficients fit six per 32-bit
+word. Even one possible step of uncertainty excludes six
+rows per 128-word packet. All 65 live or expired gap states
+fit five per word with enough spare bits to carry five maxima.
+A signed-byte dot product realizes the converse.
+
+This is a fixed single-message result. Full fusion, later
+corrections or direct access to query and key data require
+their own accounts. A return code does not supply the maxima,
+parallel reductions or decoder throughput for free.
+
 ## When rounded attention must keep the entire value prefix
 
 [Proof](../notes/core/what-rounding-before-normalization-keeps-alive.pdf) · [TeX](../notes/core/what-rounding-before-normalization-keeps-alive.tex) ·

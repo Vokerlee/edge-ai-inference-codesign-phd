@@ -7,6 +7,8 @@
 [Rounding before normalization](results.md#when-rounded-attention-must-keep-the-entire-value-prefix)
 can require the whole shared value prefix after score fusion,
 even when the consumer has three output levels.
+[Moving values to the consumer](results.md#when-one-possible-maximum-step-changes-a-packet)
+instead puts a price on the maximum still unknown at the matrix port.
 
 [Matrix return count](results.md#matrix-returns-under-row-releases)
 has a sharp value under arbitrary row releases. The same

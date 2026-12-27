@@ -1,0 +1,203 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\RNE}{\operatorname{RNE}}
+\title{What one more score level costs at the matrix port\\
+\large An exact return alphabet for a later value consumer}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Consider an engine that sends a block of scores once.
+An external consumer will combine it with values and possibly
+later scores. The last row maximum has not necessarily arrived.
+A packet can retain just the information that survives
+rounding. The necessary information depends on \emph{when}
+the maximum becomes known.
+
+\section{The observer fixes the alphabet}
+
+Use the
+\href{what-rounding-before-normalization-keeps-alive.pdf}{rounded normalization}
+contract. Each score is an integer. The coefficient of a token
+with score $s$ at final maximum $m$ is $c_{m-s}$. The codes
+decrease weakly from integer $Q$ to zero and vanish from gap
+$L$ onwards. Assume $c_{L-1}=1$. The answer is the sum of
+coefficient times value divided by the sum of coefficients.
+The receiver sees the entire value array after the packet.
+The encoder has no access to the values. The receiver has no
+other access to the scores or their factors. No later message
+may depend on this block except via the packet. Suffix scores
+are independently supplied to the receiver.
+
+For a known block maximum $a$, use the clipped gap
+$g=\min(L,a-s)$. Suppose every final advance $h=m-a$
+from zero through $H$ is possible. Define
+\[
+ R_H(g)=(c_g,c_{g+1},\ldots,c_{g+H}).
+\]
+For each positive code $u$ that occurs, let $l_u$ be its
+run length in the code table.
+
+\begin{theorem}\label{alphabet}
+The number of distinct responses is
+\[
+                   A(H)=1+\sum_{u>0}\min(l_u,H+1).
+\]
+Suppose a panel of $b$ queries has one known maximum token
+and $p$ additional freely variable gaps per query. If the
+receiver can request arbitrary values and a probe suffix,
+exactly $A(H)^{bp}$ fixed-block messages are necessary and
+sufficient. This also holds if the only observation is
+comparison of a normalized output component to one, with a
+fixed tie rule, for signed values in $[-Q,Q]$ and $Q\ge2$.
+\end{theorem}
+
+\begin{proof}
+A positive run contributes one response for each observable
+distance to its end, merging positions whose first change
+is later than $H$. The zero tail contributes one. The list
+of responses suffices to realize all final coefficients.
+
+For necessity take two different lists. In some row at some
+advance $h$ there is a token with different coefficient.
+Use suffix scores $a+h$ and $a+h-(L-1)$ in the selected row.
+The last token has coefficient one. Give every token value
+one in the observed component except for the differing token,
+which receives two, and the last token, which receives
+$1-t$. The numerator minus the denominator is exactly the
+differing coefficient minus $t$. Set $t$ equal to the smaller
+or larger of the two coefficients according to the tie rule.
+All values lie in range. The two observations differ.
+Other rows may use the same value component since a distinction
+in the selected row suffices. Thus arbitrary joint encoders,
+including nonlinear ones, require the full count.
+\end{proof}
+
+The proof requires the indicated suffixes. A large known
+value matrix at the encoder, normalization using another
+maximum, replay of the keys or a later correction path can
+change the result. A pre-existing maximum token also fixes
+the scale ambiguity of a normalized observation.
+
+\section{A sharp packet boundary at head dimension 40}
+
+Use $c_j=\RNE(127\,2^{-j/8})$ for $j\ge0$, ties to even.
+This is one possible integer operator. It fixes a score
+lattice before the calculation and makes no accuracy claim
+against ordinary real softmax. We have $L=64$ and 40
+distinct codes including zero. Indeed the consecutive
+unrounded drops through the step from 27 to 28 exceed one.
+The value at 28 rounds to 11. From there each drop is below
+one so every code through zero occurs. Both the runs at
+one and two have length greater than one. Thus
+\[
+ A(0)=40,\qquad A(1)\ge42,\qquad A(63)=65.
+\]
+
+One packet contains 128 words of 32 bits for the same
+128 keys. A query row uses 40 signed byte coordinates.
+The proposed unit can split a 256-lane dot into independent
+40-lane reductions and reuse the same keys across queries.
+
+\begin{theorem}\label{packet}
+With the final maximum given before encoding, six rows
+fit in one packet. If both zero and one advance are possible,
+at most five rows fit, even with no header cost. Five rows
+suffice for any advance, including their block maxima.
+\end{theorem}
+
+\begin{proof}
+The construction for known maxima sends the index of the
+final coefficient in the 40-symbol table. Pack six indices
+per key in radix 40, using $40^6=4{,}096{,}000{,}000<2^{32}$.
+Six rows also use $240$ input bytes. Seven rows exceed the
+lane budget and even $40^{7\cdot127}>2^{4096}$.
+
+To exclude six early rows, give the decoder every local
+maximum free and fix the first key at score zero for all
+rows. Use six distinct coordinate queries in the 40-dimensional
+head. For each of the remaining 127 keys put the negatives
+of the six chosen gaps in its first six coordinates. All
+gaps through 64 are therefore independent with signed bytes.
+Use the same construction for the two suffix keys in
+Theorem~\ref{alphabet}, with the desired advance zero or
+one for the tested query. The message count is at least
+$42^{6\cdot127}>2^{4096}$. The argument uses real dot products
+of bounded integer vectors. The other coordinates may be zero.
+
+For five early rows use five clipped gaps per key. A radix
+65 word needs 31 bits since $65^5=1{,}160{,}290{,}625<2^{31}$.
+The remaining one bit in each word provides 128 bits.
+Each of the five local maxima fits 21 signed bits since
+$40\cdot127^2=645{,}160<2^{20}$ for symmetric bytes.
+Even allowing $-128$ gives $40\cdot128^2<2^{20}$.
+The five headers use 105 bits. The decoder takes the maximum
+of the block maxima for each row and adds the corresponding
+advance to each gap, clipping at 64. Every final coefficient
+and hence the normalized answer is recovered.
+\end{proof}
+
+The counts are for an isolated packet whose payload is the
+only surviving information about those scores. They need
+not multiply across packets if queries or keys are reused.
+A stream-wide code, for example sending the factors themselves,
+must be compared with its recomputation cost.
+
+\section{Implementation and alternatives}
+
+\paragraph{Coding.}
+For each of 128 columns start at the highest digit and process
+four more digits by $z\gets64z+z+g$. Place consecutive
+header bits at the high bit of the first 105 columns in a fixed
+order. After removing the header, unpack by four divisions
+with remainder by 65. For a shift-and-subtract implementation
+read a word from its high end in groups of six bits, padding
+the first group with leading zeros. With incoming remainder
+$u\in[0,64]$ and group $d\in[0,63]$, let $b$ indicate $d<u$.
+Emit quotient digit $u-b$ and retain remainder
+$d-u+65b$. This is exact because
+\[
+             64u+d=65(u-b)+d-u+65b .
+\]
+The word can be unpacked after transfer. A serial loop does
+not supply 640 coefficients per cycle.
+
+\paragraph{Resource test.}
+One packet per slot would need five parallel reduction results
+per key, five 128-way maxima, delayed scores until those maxima
+arrive, 640 clipped differences, 128 packers and corresponding
+receiver throughput. A direct binary tree requires 127
+comparisons per row and seven comparison levels. The five
+queries occupy 200 of the 256 input bytes. Their common key
+panel occupies $40\cdot128$ bytes before replication. A
+weight-stationary implementation needs either broadcast
+to the five segments or physical copies. The original matrix
+unit returning one unmodified sum cannot implement this
+route by software alone in a single issue.
+
+\paragraph{What the comparison permits.}
+A known maximum might cost a first pass. A retained panel
+might allow waiting. An in-array consumer such as the one in
+\href{https://arxiv.org/abs/2507.11331}{SystolicAttention}
+can avoid the interface entirely under its own arithmetic.
+The \href{what-rounding-before-normalization-keeps-alive.pdf}{value-state result}
+then asks what must remain if past values cannot be read again.
+The score products in the
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/bb1d6d414d9bdbeb288700d63c54acf50f7671cf/reports/statistics/2026-12-27-sd15-grouped/README.md}{image graph}
+motivate the 40-dimensional example. Theorems~\ref{alphabet}
+and~\ref{packet} do not predict end-to-end speed, exponential
+approximation quality or power.
+\end{document}
