@@ -7,6 +7,24 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Dense filtering widths
+
+[Proof](../notes/core/certifying-dense-filtering-widths-from-trained-kernels.pdf) · [TeX](../notes/core/certifying-dense-filtering-widths-from-trained-kernels.tex) ·
+[Trained comparison](applications.md#dense-reblocking)
+
+For shared minimal activation transforms, a full tap span
+forces rational evaluation directions. A trained filter with
+unit gcd of full minors bounds the heights of all possible
+points through a left inverse. At weight limit L, rank r
+of the legal patch vectors forces at least N−r wider planes
+among N. The bound is attainable with unlimited activation
+width. It remains necessary under activation limits.
+
+A vanishing polynomial eliminates an entire upward family
+of output shapes. Five such checks suffice for all ordinary
+minimal rectangles below two issues per output. Additional
+products, channel mixing and modular methods change the class.
+
 ## Two returns before an exact division
 
 [Proof](../notes/core/exchanging-return-bits-for-memory-before-an-exact-division.pdf) · [TeX](../notes/core/exchanging-return-bits-for-memory-before-an-exact-division.tex) ·

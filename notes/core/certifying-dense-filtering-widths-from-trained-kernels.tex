@@ -1,0 +1,238 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\tp}{\mathsf T}
+\newcommand{\sps}{\operatorname{span}}
+\title{Certifying dense filtering widths from trained kernels\\
+\large When individually legal directions cannot form a transform}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A larger filtering window may use fewer matrix issues per
+pixel than several small windows. Counting narrow transform
+coordinates is insufficient to decide if that schedule exists.
+We give a finite exclusion test that permits the compiler
+to choose the points after reading the trained weights.
+It does not require the two axes to use a Cartesian grid.
+
+\section{The competitor}
+
+Compute $h\times w$ valid outputs, $h,w\ge2$, of a spatial
+cross-correlation with $3\times3$ taps. An input patch has
+$N=(h+2)(w+2)$ entries per channel. Write $T(x)$ for the
+$hw\times9$ matrix of all translated windows of one patch
+channel $x$. Every input position occurs in $T(x)$.
+For output channel $o$ let $G_o$ be the integer matrix of
+shape $C\times9$ containing its $C$ channel filters.
+For inputs $x_c$ the target is
+\[
+           y_o=\sum_{c=1}^C T(x_c)(G_o)_{c,:}^{\tp}.
+\]
+It must hold before spatial requantization on an integer
+box containing zero and all unit patches.
+
+Use a common linear activation map $B$ separately on each
+channel. Each of its $N$ rows supplies one channel dot
+per output. Fixed spatial reconstruction directions $u_i$
+and arbitrary scalar gains $\lambda_{io}$ give
+\begin{equation}\label{model}
+   y_o=\sum_{i=1}^{N}u_i\lambda_{io}
+                 \sum_{c=1}^{C} k_{ioc}(B x_c)_i,\qquad
+           k_{ioc}\in\Z,\quad |k_{ioc}|\le L .
+\end{equation}
+All coefficients may be chosen for this particular layer.
+Activation operands are integral but initially have no
+magnitude limit. Postprocessing is linear over the reals.
+The spatial map and direction of a plane are shared across
+channels. We assume that for at least one input channel
+the filters across outputs span the nine tap coordinates.
+
+\section{Why rational points are forced}
+
+For a primitive integer pair $p=(b,a)$, use representatives
+$b>0$ or $(0,1)$ for infinity. Let
+$e_j(p)=(b^j,b^{j-1}a,\ldots,a^j)^\tp$. For a point pair
+$P=(p,t)$ define its patch and tap vectors
+\[
+    z(P)=e_{h+1}(p)\otimes e_{w+1}(t),\qquad
+    v(P)=e_2(p)\otimes e_2(t).
+\]
+Call $P$ legal at limit $L$ when for every output $o$
+\begin{equation}\label{legal}
+  \frac{\norm{G_o v(P)}_\infty}{\gcd(G_o v(P))}\le L ,
+\end{equation}
+with zero vector assigned cost zero. The gcd uses absolute
+entries. This reduction grants free output-dependent gains.
+
+\begin{theorem}\label{basis}
+Program~\eqref{model} exists with unbounded integer activation
+operands if and only if the legal patch vectors span $\Q^N$.
+At any weight limit $L$, let the dimension of this span be
+$r_L$. At least $N-r_L$ planes of any such minimal transform
+must exceed $L$ if wider operands are allowed.
+\end{theorem}
+
+\begin{proof}
+At the full-rank input channel, knowing all outputs recovers
+every translated window. Hence $B$ must be injective, and
+$N$ rows are minimal. Equality of linear maps on unit patches
+extends to real arguments. The entries of $B$ are integers
+by the same unit tests. Put $z_i=B^{-1}e_i$ with $e_i$
+the $i$th coordinate vector. On this rational patch only
+plane $i$ contributes. Full tap rank implies
+$T(z_i)=u_i v_i^\tp$ for some nonzero tap vector $v_i$.
+
+Here is the shift argument for a general rectangle.
+Along the first axis let $U_-,U_+$ be $u_i$ with respectively
+the last and first spatial rows dropped. Define $V_-,V_+$
+the same way on $v_i$. Overlap gives
+\[
+                   U_-\otimes V_+=U_+\otimes V_- .
+\]
+If both sides are nonzero, the two ratios coincide and
+all fibers form geometric progressions with this ratio.
+If both sides vanish, the nonzero factors have support
+only at their common first or common last endpoint.
+Repeat on the other axis. The ratios are rational since
+the rank-one window matrix is rational. Consequently $z_i$
+and $v_i$ are proportional to $z(P_i)$ and $v(P_i)$ for
+one point pair. For each output the vector of multiplier
+weights across input channels must be proportional to
+$G_o v(P_i)$ when nonzero. Its primitive integer representative
+has the least possible peak. This proves~\eqref{legal}.
+
+Conversely choose a basis of legal $z(P_i)$ and invert
+its column matrix. Clear denominators of each inverse row
+to make $B$ integral. The window matrix of each basis
+column factors by adding exponents, with tap vector $v(P_i)$.
+Extract the gcd separately for each output and absorb it
+and the inverse row scaling into $\lambda_{io}$. This gives
+the stated program. The width deficit follows by counting
+independent legal columns.
+\end{proof}
+
+For several nested limits one basis attains all these
+weight-only counts. Extend the cheapest independent set
+to a basis of each successive span, then complete with
+unrestricted rational columns. The latter span by ordinary
+interpolation. This is the linear case of
+\href{https://doi.org/10.1007/BF01584082}{greedy basis selection}.
+A bound on the activation operands couples the choices
+through the inverse and can prevent attainment. A rank
+deficit still excludes the program.
+
+\section{From infinitely many candidates to a finite test}
+
+\paragraph{A universal filter family.}
+If the program must accept every kernel of peak seven
+without changing points, each point must support an output
+with nine unit taps in different channels and one more
+channel maximizing the signed dot. The gcd is one because $v(P)$ is primitive.
+Assume $C\ge10$ and that such outputs are required.
+A point $p$ outside the four elementary points
+$0,1,-1,\infty$ has $\norm{e_2(p)}_1\ge7$. Any
+non-endpoint $t$ has $\norm{e_2(t)}_1\ge3$. Thus the
+combination needs at least $7\cdot7\cdot3=147$ in one entry.
+For $L=127$ it is forbidden.
+
+If $h\ge3$, every surviving point therefore lies on
+\[
+                   ba(a^2-b^2)\, t_0 t_1=0 ,
+       \qquad t=(t_0,t_1).
+\]
+Multiply this nonzero polynomial by a monomial to reach
+bidegree $(h+1,w+1)$. Its coefficient vector annihilates
+all legal patch vectors. Transposition covers $w\ge3$.
+Thus among both dimensions at least two, only $2\times2$
+can attain the minimum with universal weight bytes.
+That shape works with the elementary grid and unbounded
+activation operands.
+
+\paragraph{One known layer.}
+Suppose some $G=G_o$ has nine-row determinants whose
+gcd is one. If every entry of $Gv$ is divisible by $d$,
+the adjugate identity for each chosen minor makes its
+determinant times $v$ divisible by $d$. Combining the
+determinants shows $d$ divides every entry of $v$.
+Therefore $Gv(P)$ is primitive. Take any rational left
+inverse $J$ of $G$ and use the maximum absolute row sum
+for $\norm{J}_\infty$. With $H(p)=\max(|a|,|b|)$,
+\[
+  (H(p)H(t))^2 = \norm{v(P)}_\infty
+         \le L\norm{J}_\infty .
+\]
+This bounds the integer search including both endpoints.
+Evaluate~\eqref{legal} for every surviving point and output.
+Exact elimination gives $r_L$. A nonzero polynomial of
+bidegree $(h+1,w+1)$ vanishing on the surviving points
+is a short independent witness of a deficient span.
+It continues to work after multiplication by a monomial
+for every coordinatewise larger rectangle. If the chosen
+minor test fails, this procedure can be inconclusive.
+
+\section{Application to a matrix interface}
+
+The \href{how-many-independent-returns-does-a-convolution-need.pdf}{split path}
+uses eight issues for four outputs with fixed integer codes.
+One ordinary return per plane in~\eqref{model} beats two
+issues per output precisely when
+\[
+              (h+2)(w+2)<2hw
+              \quad\Longleftrightarrow\quad
+              (h-2)(w-2)>8 .
+\]
+The minimal integer shapes in this region and their ranks
+in the
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/77044b5aa124f591b42347ff1c3a8ca899882440/reports/statistics/2026-12-27-dense-operands/README.md}{ten-layer certificate}
+are as follows. Multiplication by a monomial extends the
+exclusions to the entire region.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Output shape & $3\times11$ & $4\times7$ & $5\times5$ & $7\times4$ & $11\times3$\\
+\midrule
+Required rank & 65 & 54 & 49 & 54 & 65\\
+Largest observed rank & 51 & 45 & 42 & 45 & 49\\
+Minimum planes above byte limit & 14 & 9 & 7 & 9 & 16\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two decoder cohorts each contain five $128\to128$
+layers at weight peak seven. On one layer, 91 admissible
+points span only 42 of the 49 required directions for a
+$5\times5$ output. Even a compiler that knows these weights
+would need at least seven planes above the limit, before
+paying for the activation transform. The
+\href{exchanging-return-bits-for-memory-before-an-exact-division.pdf}{signed row test}
+for the smaller split path also succeeds on the second
+cohort.
+
+\paragraph{Scope.}
+The \href{https://arxiv.org/abs/1910.13367v2}{bilinear framework}
+and \href{https://arxiv.org/abs/2201.10369}{point selection}
+motivate the unrestricted comparator. The earlier
+\href{exact-filtering-at-a-fixed-operand-width.pdf}{width analysis}
+treats a full input box and two outputs per axis. Here the
+trained coefficient lattice bounds the search even with
+non-Cartesian points. A strict exclusion at minimal rank
+does not imply optimal latency. A program may deliberately
+use more scalar products, group different projections,
+mix channels, use modular arithmetic or change the numerical
+target. The service comparison also assumes equal cost per
+issue. No whole-frame speedup follows from this certificate.
+\end{document}

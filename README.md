@@ -7,6 +7,16 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+### Can a larger convolution window remove a hardware advantage?
+
+[Two independent returns](research/results.md#spatial-directions-per-issue)
+separate matrix issue counts on small patches. Dense windows
+can share pixels. A [trained width certificate](research/results.md#dense-filtering-widths)
+rules out strictly cheaper ordinary minimal transforms on ten
+layers. [A paired schedule](research/applications.md#paired-spatial-service)
+meets its modeled interval with independent ports. Other product
+counts and end-to-end execution remain open.
+
 ### Can minimum memory and minimum work coexist?
 
 [The exact 15-to-21 step](notes/core/a-memory-step-for-integer-corrections.pdf)

@@ -44,6 +44,8 @@ overlapping neighborhoods and for which way a path may move.
 
 [Ju and Solomonik](../papers/2020-ju-fast-bilinear-convolution.md) give the bilinear rank and transform baseline. The supported operand width determines how many narrow products that baseline costs.
 
+[Alam et al.](../papers/2022-alam-efficient-point-selection.md) vary the interpolation grid to control numerical error. A byte-width exclusion must allow alternatives to the conventional points.
+
 [Convolution spectra](../papers/2019-sedghi-convolution-singular-values.md): Spatial operator structure differs from a reshaped kernel; the reviewed exact Fourier result uses wraparound boundaries.
 
 [Bipartite matching and covers](../papers/1931-konig-graphs-matrices.md): Derive actual source-pair geometry before applying a matching certificate to reusable convolution cells.
