@@ -4,6 +4,10 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[At a join](results.md#the-price-of-a-late-branch) a branch
+can delay both a scale and a matrix operand. Price them separately
+to decide whether learning the scale earlier could help.
+
 [All output panels](results.md#one-window-for-all-output-panels)
 share the early window. [Double buffering](results.md#when-ordinary-overlap-is-optimal)
 can eliminate the margin. [Through the classifier](results.md#a-cold-path-through-the-classifier)

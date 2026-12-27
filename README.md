@@ -7,6 +7,17 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+### When does knowing the scale earlier matter?
+
+[At a join](notes/core/the-cost-of-a-late-branch-in-a-quantized-projection.pdf)
+the late branch supplies values as well as a shared scale.
+A common program matches a compiler with advance knowledge for
+every early budget under a sharp width condition. Otherwise
+the missing information has a price. At 320 input channels,
+moving the split from 256 + 64 to 96 + 224 makes one target
+cost three early issues instead of one. The code keeps both
+predictions and corrections in the original signed digit range.
+
 ### What can a compiler remove?
 
 [Start with the argument and its strongest controls](research/program/derivations/early-matrix-work.md).

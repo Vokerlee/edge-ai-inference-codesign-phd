@@ -1,0 +1,278 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\supp}{\operatorname{supp}}
+\newtheorem{lemma}{Lemma}
+\title{What does a late branch cost in a quantized projection?\\
+\large A sharp issue bound and a construction with bounded digits}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Two branches meet at a matrix reader. One is ready. The other
+will supply both its own channels and information about how
+to round the first branch. Even knowing the scale in advance
+cannot produce the missing operand. We separate these costs,
+then determine when a common early program matches advance
+knowledge for every available issue budget.
+
+\section{The interface}
+
+At one position and one output panel, concatenate $a>0$ early
+channels $x$ and $b>0$ late channels $z$. The reader must return
+the integer vector
+\[
+  Y_t(x,z)=\sum_{j=1}^a w_j f_t(x_j)
+       +\sum_{i=1}^b w_{a+i} h_{it}(z_i).
+\]
+Each $w_j$ is a fixed nonzero output vector. The reply $t$
+arrives with $z$. The late conversions $h_{it}$ are nonconstant
+signed digits for each reply. A common output scaling may follow.
+The unseen branch may determine $t$ via a reduction over a
+larger tile. For necessity, each reply must admit independent
+variation of all tested channels, including the early test
+points below. For instance, an extra position can set the
+maximum. Without such freedom use the construction only.
+
+For signed precision $p\ge3$ let $M=2^{p-1}-1$. Normalize the
+early block to $[-M,M]$ in units of a known step. A nonempty
+public set $F\subseteq\{0,\ldots,p-1\}$ of $q$ possible shifts
+uses
+\[
+             f_t(u)=\RNE(u/2^t),
+\]
+where $\RNE$ rounds to nearest with ties to even. Higher shifts
+erase the entire early block and need only the late channels.
+We count one matrix issue for at most $K$ scalar lanes.
+A lane reads one channel, applies a local function and
+multiplies by that channel's original vector $w_j$. Repetition
+is legal. A program can combine issued vectors linearly.
+Addresses, functions and combinations are fixed except for
+dependence on the disclosed reply in the late program.
+No other operation introduces channel dependence.
+
+The cost here is issue count. Local digit logic, storage,
+linear combination of results and weight access are separate
+costs. This is a question about native products, not arbitrary
+preprocessing or a second choice of weight vectors.
+
+\section{The exact region}
+
+Set $d=a+b$, $m=\lceil d/K\rceil$, $c=d-(m-1)K$,
+$\kappa=\min(a,K)$, and $[v]_+=\max(v,0)$.
+Let $\ell_t$ be integer caps on late issues.
+\begin{theorem}\label{main}
+A program exists exactly when $\ell_t\ge\lceil b/K\rceil$
+for every reply and the early budget is at least
+\[
+   e_*=\left\lceil
+     \frac{\sum_{t\in F}\pos{d-K\ell_t}}{\kappa}
+   \right\rceil .
+\]
+Necessity allows arbitrary real lane functions. Attainment
+uses digits in $[-M,M]$ in both phases and additions and
+subtractions of issue results with exact accumulators.
+\end{theorem}
+
+\paragraph{Necessity.}
+The scalar functions are independent modulo constants.
+Subtract their values at zero and use the points
+$1,2,\ldots,2^{p-2}$ (powers of two only), followed by
+$3\cdot 2^{p-3}$. The full evaluation matrix is lower
+triangular with diagonal one. For each reply all $b$ late
+channels must occur, leaving at most $K\ell_t-b$ lanes for
+early channels. Thus at least $\pos{d-K\ell_t}$ early
+channels are entirely omitted after the reply.
+
+Fix channel $j$. For every reply omitting it, varying $x_j$
+alone must generate its target function from early issues.
+Even if an issue repeats this channel, all those terms
+are collinear with $w_j$. They provide just one scalar
+function on that line. By independence the total number of
+omissions of $j$ across replies cannot exceed the number of
+early issues touching it. Sum over channels. Each early issue
+touches at most $\kappa$ of them. This proves both inequalities.
+
+\paragraph{Why a packing argument needs arithmetic.}
+A count of $\kappa$ useful slots per issue need not give
+disjoint groups of replies. Packing by fractional allocation
+could require real coefficients or overflowing corrections.
+The following elementary construction resolves both obstacles.
+It is a linear code across possible replies for each channel,
+with the \emph{same} decoding map for all channels.
+
+\section{A bounded interpolation construction}
+
+Call $B$ a basis of a subspace $C\subseteq\R^r$ of dimension
+$u$ if the coordinates in $B$ determine a member of $C$
+uniquely and may be prescribed freely. A circuit of equations
+means a nonzero vector in $C^\perp$ of inclusion-minimal
+support, up to scalar multiples. It gives a relation between
+coordinates of any member of $C$.
+
+\begin{lemma}\label{cover}
+For integers $1\le u\le r$, $k\ge1$ and $0\le c\le k$
+with $rc\le uk$, one can choose $C$ and $k$ bases, allowing
+repetitions, covering each coordinate at least $c$ times.
+Every circuit can be normalized to have nonzero entries
+$\pm1$. Given one distinguished coordinate, signs of the
+coordinates can be chosen once so every circuit containing
+it has its coefficient opposite to all the others.
+\end{lemma}
+
+\begin{proof}
+Construct simultaneously the upper version, where $rc\ge uk$
+and each coordinate is covered at most $c$ times. Keep the
+circuit properties for both $C$ and $C^\perp$, with possibly
+different sign choices for each. The full space for $r=u$
+satisfies these requirements. An empty list of bases is allowed
+in the recursion when $k=0$.
+
+If $r\ge2u$, recurse at $(r-u,u,k-c,c)$ with the same
+inequality direction. Duplicate the coordinates of any one
+basis of that space to get a space on $r$ coordinates.
+The old $k-c$ bases remain bases. Add $c$ copies of the
+newly duplicated basis using only new coordinates.
+This gives the required coverage.
+
+If $u<r<2u$, use $(r,r-u,k,k-c)$ with reversed inequality
+and take the orthogonal complement and the complementary
+bases. Indeed, writing the old space in basis order as
+$(x,Ax)$ gives the orthogonal space $(-A^\top y,y)$.
+The next recursion reduces $r$ since $r>2(r-u)$.
+
+To verify signs, duplication copies each minimal-support
+vector of the space with the same duplicated entries.
+If the distinguished coordinate itself is duplicated, flip
+its copy so that it opposes the distinguished entry.
+For the orthogonal space, sum coefficients of each duplicate
+pair to obtain an old relation. A minimal new relation
+either subtracts two copies or lifts a minimal old relation,
+choosing just one representative per pair. Otherwise its
+support contains a proper relation. Give the copies the
+same orientation here. Swapping the two copies covers the
+case where the distinguished coordinate is new. These
+arguments preserve unit coefficients and the two separate
+orientation properties. Sign changes do not affect bases.
+\end{proof}
+
+\begin{lemma}\label{digits}
+Index the $r$ coordinates by distinct replies. Orient the
+space as above at shift zero if present. For any basis $B$
+and scalar $x$, let $y\in C$ interpolate $f_t(x)$ on $B$.
+Both $y_t$ and $f_t(x)-y_t$ are integers of magnitude at
+most $M$ for every coordinate. Changing from any fixed basis
+to the whole vector uses coefficients $0,1,-1$.
+\end{lemma}
+\begin{proof}
+For $t\notin B$ the unique relation on $B\cup\{t\}$ with
+coefficient one at $t$ is minimal. It expresses $y_t$ as
+a signed sum of basis values. Evaluating that same relation
+on the true digits gives the residual. Every nonzero digit
+has the sign of $x$ and
+\[
+    \sum_{s=1}^{p-1}|f_s(x)|
+      \le \sum_{s=1}^{p-1}2^{p-1-s}=M.
+\]
+Without shift zero this bounds any signed subsum. In a
+relation containing shift zero its term opposes all other
+terms. Any subsum again has magnitude at most $M$. This
+bounds both the prediction and its correction, including
+the case where the omitted term itself is at shift zero.
+\end{proof}
+
+\section{Compiling the program}
+
+\begin{proof}[Sufficiency in Theorem~\ref{main}]
+Ignore replies with $\ell_t\ge m$. If none remain, wait.
+Each of the $r$ remaining replies needs
+$s_t=d-K\ell_t=c+K(m-1-\ell_t)$ omitted channels. Since
+$s_t\le a$, we have $c\le\kappa$. For the common part choose
+$u=\lceil rc/\kappa\rceil$ and use Lemma~\ref{cover} with
+$k=\kappa$. Assign one of its bases to each of the first
+$\kappa$ early channels. Interpolate the true digits on that
+basis, obtaining $y^{(j)}$ for channel $j$. Use zero predictions
+on any other early channels.
+
+Choose a single fixed basis $D$ of the same space. For each
+$i\in D$ issue $\sum_{j=1}^{\kappa}w_j y^{(j)}_i$ early.
+After reply $t$ the same linear map for all channels recovers
+$\sum_j w_j y^{(j)}_t$ from those $u$ products. At least
+$c$ channels match. Mark exactly $c$ of them for omission.
+Compute differences $f_t(x_j)-y^{(j)}_t$ on the other early
+channels and the actual late digits on $z$. All fit by
+Lemma~\ref{digits}.
+
+For each reply separately, move $m-1-\ell_t$ additional
+full issues of early-channel differences before release.
+There are enough such channels since $s_t\le a$. Retain
+these products only for that reply. The remainder takes
+exactly $\ell_t$ issues. If $a<K$ no full issues move.
+Otherwise $\kappa=K$, so adding the moved issues to $u$
+gives $e_*$ exactly.
+\end{proof}
+
+\paragraph{Example requiring shared sums.}
+Take $K=256$, $a=96$, $b=224$ and the four INT4 shifts.
+One late issue requires 64 omissions for each shift. Grouping
+whole replies into issues needs four early products. Three
+suffice and are necessary. Use the relation $y_0=y_1+y_2+y_3$.
+Split the 96 channels into four sets of 24. In set $i$ match
+all digits except $i$ and use the relation to supply that one.
+Issue the three sums for $y_1,y_2,y_3$. For shift zero add
+all three sums. Otherwise take the selected one. At most
+$224+24=248$ lanes remain. When $a=256$ and $b=64$ at the
+same total width, a single early product suffices. Total
+matrix size alone misses a factor of three.
+
+\section{When is advance knowledge worth nothing?}
+
+For one packet let $v=m-\lceil b/K\rceil$. With $E$ available
+early issues, a compiler told the shift in advance requires
+$\max(m-E,\lceil b/K\rceil)$ late issues. Compare the worst
+reply of a common program to this oracle at every $E$.
+\begin{theorem}
+The two curves agree everywhere precisely if $q=1$, $v=0$,
+or $v=1$ and $qc\le\kappa$.
+\end{theorem}
+\begin{proof}
+The first two cases have no uncertainty or no useful move.
+For $v=1$ the only test is whether one early issue saves
+one late issue for all replies. Apply Theorem~\ref{main}.
+If $v\ge2$ and $q\ge2$, matching at $E=2$ would require
+$q(K+c)\le2\kappa$, which is impossible.
+\end{proof}
+
+The comparison gives advance knowledge of the shift only.
+It fixes packet ownership and charges native issues, without
+a deadline model for sharing many packets. A branch whose
+scale follows from the visible graph need not have several
+replies. For example, concatenating a tensor with maxima of
+subsets of that same tensor preserves the tensor-wide absolute
+maximum when padding does not increase it. There is then no
+scale uncertainty, even when the pooled values are late.
+
+\paragraph{Basis and limits.}
+The \href{moving-matrix-issues-before-an-activation-scale.pdf}{four-shift result}
+assumed all operands ready. The extra constraint here follows
+from native weight directions. Remapping a single channel
+to multiple independent output vectors changes that argument.
+The construction is algebraic. Intermediate sums may need
+widening. Repeated digit synthesis, the order of weight reads
+and space for the common results can outweigh any issue
+saving, as the \href{a-cold-path-from-producer-to-classifier.pdf}{cold path}
+illustrates. No measured latency or model accuracy follows.
+\end{document}

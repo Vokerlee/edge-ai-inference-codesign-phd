@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). At a join, can a program without the future scale match a schedule that already knows it?
-- **Known.** [Through the classifier](../results.md#a-cold-path-through-the-classifier) the cold control can be optimal. Close that hardware case. Retain the [four conversions](../results.md#one-early-issue-for-four-scales) and [arithmetic check](../applications.md#mobile-scale).
-- **Next.** Separate what a late branch reveals from the operands it still must supply. Derive when no schedule benefits from revealing the scale early, even with resident weights.
-- **Stop.** A constructed example alone does not establish a design choice. Require a general criterion and a counterexample to its extension.
+- **Focus V4** · [Originality](ASSESSMENT.md#v4). What does bounded interpolation add to ordinary linear coding and independent scale prediction?
+- **Known.** [A join](../results.md#the-price-of-a-late-branch) separates the missing scale from missing channels. A matching program uses signed digits at every width. [Whole service](../results.md#a-cold-path-through-the-classifier) can suppress this advantage.
+- **Next.** Compare with the strongest linear construction. Identify a hardware constraint that changes what it can realize and test the resulting program independently.
+- **Stop.** Retain a coding method as prior art wherever the same guarantee already follows. No standalone hardware claim from issue counts.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Ordinary execution can be optimal. | Derive the complementary case. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Prediction, issue and refill have separate laws. | Test transfer. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Missing channels and unknown scales have distinct prices. | Test shared resources. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | A frozen projection matches the logits. | Test service independently. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Local ranks give simultaneous bit rates. | Challenge the issue model. |
 | [V5 · Application](ASSESSMENT.md#v5) | One active store dilutes a gain. | Validate the bottleneck. |

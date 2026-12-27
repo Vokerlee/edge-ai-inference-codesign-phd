@@ -7,6 +7,34 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## The price of a late branch
+
+[Proof](../notes/core/the-cost-of-a-late-branch-in-a-quantized-projection.pdf) · [TeX](../notes/core/the-cost-of-a-late-branch-in-a-quantized-projection.tex)
+
+At one projection panel let a inputs be ready and b arrive with
+the common shift. With K native lanes and a cap L for one reply,
+at least b lanes are late. The reply must omit at least
+max(0, a + b − KL) early channels from the late program.
+Add these omissions over all replies and divide by min(a,K),
+rounding up. This is the **exact early issue count** if every
+reply has room for b and the independent variation tests hold.
+
+One issue can touch a ready channel repeatedly but can only
+supply one scalar function along its native weight vector.
+For attainment, use a common linear decoder across shifts.
+Choose which shifts to match separately on each channel.
+The proof constructs enough compatible choices with coefficients
+in 0, ±1. The geometric sizes of the digits bound both operands
+and differences for any symmetric signed precision of at least
+three bits. No widened matrix inputs are required.
+
+Advance knowledge cannot help at **any** budget if only one
+shift is possible or late channels fill all required passes.
+Otherwise this equivalence holds precisely when just one issue
+can move and one issue has enough distinct ready lanes to
+cover all the required omissions. The cost of reaching that
+ideal can still be hidden by [mandatory transfers](#a-cold-path-through-the-classifier).
+
 ## A cold path through the classifier
 
 [Proof](../notes/core/a-cold-path-from-producer-to-classifier.pdf) · [TeX](../notes/core/a-cold-path-from-producer-to-classifier.tex) ·

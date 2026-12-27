@@ -54,8 +54,8 @@ price normalization and pooling even when only sums survive.
 and [fixed histograms](history/V2.md#v2-191) treat spatial order
 when packets are required.
 
-[A shared scale](history/V2.md#v2-195) changes optimal repair
-at the same information price.
+[Repair](history/V2.md#v2-195) and [native issues](history/V2.md#v2-196)
+depend on which branches are ready.
 
 **Basis.** [Approximation](../results.md#distortion-under-limited-early-memory),
 [scale choice](../results.md#scale-choice-across-a-stream-boundary),
@@ -70,9 +70,9 @@ at the same information price.
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Establish the transfer to a different producer contract.
+**Missing.** Transfer to shared resources.
 
-**Reviewed through.** [V2-195](history/V2.md#v2-195).
+**Reviewed through.** [V2-196](history/V2.md#v2-196).
 
 ## V3
 
