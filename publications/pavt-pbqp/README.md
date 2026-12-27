@@ -5,7 +5,13 @@ order in the conference form, title page, running head and metadata.
 
 ## Start here
 
-1. [Current abstract](parts/abstract.tex) and [problem](parts/problem.tex)
+The [English submission abstract](submission-en.txt) uses the later
+[resolution-budget comparison](https://github.com/Vokerlee/tensor-inference-experiments/tree/011e4731af8858680a9a0a0a4792fb55fd77a3da/reports/statistics/2026-12-27-pbqp-stages).
+The manuscript below still describes the initial pilots. Compare
+exact group against exact block on the same host for the percentages.
+Row counts measure pruning. Complete timings include table preparation.
+
+1. [Manuscript abstract](parts/abstract.tex) and [problem](parts/problem.tex)
    introduce one objective and three applications.
 2. [Method](parts/method.tex) distinguishes the existing CUDA implementation
    from the batch acceptance identity and blocker rule.

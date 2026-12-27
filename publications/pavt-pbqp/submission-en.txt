@@ -1,0 +1,9 @@
+Parallel PBQP Solving for Register Allocation and Neural Network Inference
+
+Ivan Shumakov, Roman Glaz
+
+Keywords
+Partitioned Boolean quadratic programming, parallel search, register allocation, mixed precision, neural network inference
+
+Abstract
+Partitioned Boolean quadratic programming (PBQP) represents implementation choices whose costs depend on pairs of decisions. In a parallel solver, the structure of the application determines which choices can be evaluated independently and which can be discarded. We study this dependence in register allocation, tensor layout selection and activation quantization. For register allocation, we derive a feasibility test that identifies which neighboring assignments must change to free a register. For two pretrained image decoders, we group convolution inputs by spatial resolution. This allows precision to move between residual blocks while preserving the total number of activation bits at each resolution. We derive a lower bound that excludes groups of assignments from exact parallel search. For two problems with 1,778,112 feasible assignments each, the single-worker search examined 72 and 79 of 21,168 rows in full and recovered the same minima as exhaustive enumeration. Across 12 evaluation images, the selected plans reduced mean squared output error by 20% and 10% relative to exact search with fixed per-block budgets. Independent choices within that set achieved lower distortion than the exact minimum of the fitted pairwise model. These results separate the effects of graph construction, search cost and prediction error on the application.
