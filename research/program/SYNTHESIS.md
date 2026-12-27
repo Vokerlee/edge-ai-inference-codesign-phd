@@ -210,16 +210,11 @@ histories may share a representation.
 
 **Conclusion.** [Final interactions](history/V2.md#v2-193) survive
 [fusion](history/V2.md#v2-194) when the remaining directions are
-visible. [Placement](history/V3.md#v3-021) can
-[lose its advantage](history/V3.md#v3-022).
-[Early work](derivations/early-matrix-work.md) survives only
-if the [full path](history/V3.md#v3-024) exposes the saving.
+visible. [Moving work](derivations/early-matrix-work.md) helps only on an exposed path.
 [Joins](history/V2.md#v2-196) constrain native issues.
-[Ordered digits](history/V4.md#v4-032) allow a [tested decoder](history/V3.md#v3-025).
-[Packing](history/V5.md#v5-033) can absorb a width increase.
-[Frames](history/V2.md#v2-198) and [padding](history/V4.md#v4-033) interact.
-[Products](history/V1.md#v1-049) and [lanes](history/V2.md#v2-197)
-price [retained bits](history/V3.md#v3-026).
+[Packing](history/V5.md#v5-033) can absorb a [memory step](history/V3.md#v3-026).
+[Filtering](history/V2.md#v2-198) changes with [padding](history/V4.md#v4-033).
+[Actual calls](history/V3.md#v3-027) can exclude both moves.
 
 [All widths](history/V4.md#v4-031) are jointly attainable for
 real responses on a communication tree without feedback.

@@ -30,6 +30,8 @@ The comparison allows arbitrary filter transforms and channel
 mixing, one output direction per issue and exact unbounded
 arithmetic. Segmenting the reduction changes the machine.
 A shorter late part has value only on an exposed path.
+[The cache check](applications.md#cache-and-issue-compatibility)
+excludes the move on the captured Wan pairs.
 
 ## When earlier frames cannot buy earlier products
 
