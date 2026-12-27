@@ -1,8 +1,9 @@
 \section{Limits of comparison with the CUDA prototype}
 
-The pilots above provide application controls. The following comparison
-is a proposed experiment. No result in the preceding tables is a timing
-of the CUDA implementation.
+The existing prototype and the indexed implementation address different
+parts of search. The former reduces a graph and the latter processes a
+batch of residual problems. The following checks are needed to compare
+their execution costs.
 
 \paragraph{Choice of parallel work.}
 The existing RN path computes a count for each row and column of the
@@ -55,8 +56,10 @@ each width can vary across resolutions. Sharing a bound across these
 choices reduces the work of exact search. On two decoder graphs the
 reduction in work accounts for a larger timing improvement than
 increasing the worker count. When a certificate is optional, applying
-the same screening to local descent gives a faster alternative with
-a measurable risk of missing an optimum.
+the same screening to local descent gives a faster alternative that
+misses some optima. In the serialized offload scenario, duplicating
+cost tables exhausts the time budget during preparation alone.
+The indexed representation removes that particular obstacle.
 
 The decoder results also identify a limit of solver comparisons.
 The global budget improves the available plans even with an additive

@@ -1,0 +1,112 @@
+\section{When can device execution repay preparation?}
+\label{sec:dispatch}
+
+The sequential search improves its incumbent as it explores a budget.
+Workers processing different parts of a single budget concurrently may
+see an older incumbent. To measure this tradeoff we freeze one feasible
+cost per budget before generating work. We compare two encodings of the
+same surviving assignments. The comparison uses host execution of the
+scoring functions and compiled CUDA kernels~\cite{dispatch}. No device
+timings enter this section.
+
+\subsection{Independent work from the same bound}
+
+For budget $B$, take the unary minimizers of the tuple with the lowest
+bound as a feasible plan and let $H_B$ be its full cost. For a tuple
+$k$ at that budget define the available gap $g_k=H_B-L(k,\varnothing)$.
+Discard negative gaps. Define the excess of option $A_s$ at resolution
+$s$ by $\Delta_s(A_s)=\bar U_s(A_s)-m_s(k_s)$. By Eq.~\eqref{eq:partial},
+every tying or improving assignment satisfies
+\begin{equation}
+ \Delta_s(A_s)\leq g_k\quad\text{for all }s.
+ \label{eq:prefix}
+\end{equation}
+The retained list at a vertex is therefore a prefix of a list sorted
+by unary cost for that cardinality. The prefix test is necessary but
+does not ensure that a complete assignment is competitive.
+
+An optional stronger test fixes one option and bounds the cost of
+its neighbors. For $s>t$ use the transpose of $\bar W_{ts}$ as
+$\bar W_{st}$. Write $D_t$ for the current domain at $t$. Reject
+$A_s$ if
+\begin{equation}
+ \Delta_s(A_s)+\sum_{t\ne s}\min_{A_t\in D_t}
+ \left[\Delta_t(A_t)+\bar W_{st}(A_s,A_t)\right]>g_k.
+ \label{eq:incident}
+\end{equation}
+Each neighbor contributes its own unary excess once. All omitted
+interactions are nonnegative. Repetition until no further deletion is
+possible preserves every tying or improving assignment. A tuple with an
+empty domain is discarded. For TAESD this reduced the candidate count
+from 2\,367\,689 to 96\,754, and for TAESDXL from 2\,047\,154 to
+78\,570. The reduction itself costs time. For the matched representation
+comparison both paths use only Eq.~\eqref{eq:prefix}.
+
+\subsection{Changing the representation of the objective}
+
+The explicit encoding packs each retained Cartesian product separately.
+It stores the four lists of original option indices, their projected
+unary costs and six dense pair tables. This duplicates tables when
+several count tuples use the same options.
+
+The indexed encoding instead stores all 1\,544 option identifiers once,
+in lists ordered by projected unary cost within each count. Each tuple
+refers to four intervals by offset and length. To reduce storage for the
+costs we separate the partition used for the volume constraint from the
+partition used for scoring. Concatenate the four selected masks to
+obtain the original 30 decisions. Split that string into $q=30/p$ chunks
+of $p$ bits each. Precompute one table for the contributions within each
+chunk and one for the terms joining each pair of chunks. Every original
+coefficient is assigned once, regardless of where a chunk crosses a
+resolution boundary. The number of stored cost entries $S$ and cost
+lookups per assignment $R$ are
+\begin{equation}
+ S(p)=q\,2^p+\binom{q}{2}2^{2p},\qquad R(p)=q+\binom{q}{2}.
+\end{equation}
+The three choices $p=3,5,6$ require 55, 21 and 15 lookups. Reducing
+the transfer can thus increase scoring work.
+
+\subsection{Host measurements and a necessary condition}
+
+Partition each product into slices of at most 1\,024 assignments.
+The two decoders yield 2\,722 and 2\,389 slices. One CUDA block of 128
+threads processes one slice. Each thread evaluates ranks at stride
+128, a warp reduction selects its minimum, and four winners pass
+through 64 bytes of shared memory for a final reduction. The host
+recovers a minimum for each budget. Ties use the original mask order.
+Compilation with CUDA 12.8.1 for SM89 used 62 registers per thread
+for explicit tables, 48 for $p=3$ and 40 for $p=5$ or 6. The host
+replay evaluates the same rank functions and checks all final
+assignments. Warp communication remains untested on a device.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Input buffer sizes and median host preparation times for the
+ complete curve. The common projection and indexing precede timing.
+ Sizes include the scoring tables, option lists and work descriptors.}
+ \label{tab:dispatch}
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ & \multicolumn{2}{c}{TAESD} & \multicolumn{2}{c}{TAESDXL} \\
+ \cmidrule(lr){2-3}\cmidrule(l){4-5}
+ Encoding & Bytes & $\mu$s & Bytes & $\mu$s\\
+ \midrule
+ Explicit & 4\,274\,312 & 7\,137 & 3\,291\,744 & 4\,493\\
+ Indexed, $p=3$ & 61\,816 & 98 & 58\,360 & 89\\
+ Indexed, $p=5$ & 162\,552 & 124 & 159\,096 & 113\\
+ Indexed, $p=6$ & 368\,376 & 248 & 364\,920 & 229\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Table~\ref{tab:dispatch} reports two warmups followed by nine shuffled
+rounds on an AMD EPYC 9V74. All methods require 43\,552 and 38\,224
+bytes of output, respectively. From the same prepared index, four CPU
+workers completed the exact search in median times of 619 and 502
+microseconds. For a serialized request to beat that path, the time for
+both transfers, launch, execution and synchronization must fit within
+the CPU search time less host preparation and final merging. Explicit
+packing alone exceeds the comparison time. For $p=3$, the median of
+the paired time differences leaves 521 and 391 microseconds respectively.
+This necessary condition is specific to the measured host and schedule.
+A positive difference cannot establish that offloading is faster.
