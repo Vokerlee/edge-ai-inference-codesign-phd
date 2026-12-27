@@ -23,13 +23,18 @@ jobs:
                   set -eu
                   make
                   mkdir proof
-                  cp ../pavt-pbqp.pdf build/article.log proof/
-                  pdftotext -layout ../pavt-pbqp.pdf proof/text.txt
-                  pdftoppm -scale-to 860 -png ../pavt-pbqp.pdf proof/page
-                  pdfinfo ../pavt-pbqp.pdf | grep Pages
-                  if grep -E 'undefined references|undefined citations|Missing character|Overfull|LaTeX Warning: (Reference|Citation)' build/article.log || grep -F '??' proof/text.txt; then
-                      exit 1
-                  fi
+                  cp ../pavt-pbqp*.pdf build/article.log build/evidence.log proof/
+                  for name in article evidence; do
+                      prefix=""
+                      if [ "$name" = evidence ]; then prefix="evidence-"; fi
+                      file="build/$name.pdf"
+                      pdftotext -layout "$file" "proof/${prefix}text.txt"
+                      pdftoppm -scale-to 860 -png "$file" "proof/${prefix}page"
+                      pdfinfo "$file" | grep Pages
+                      if grep -E 'undefined references|undefined citations|Missing character|Overfull|LaTeX Warning: (Reference|Citation|Label)' "build/$name.log" || grep -F '??' "proof/${prefix}text.txt"; then
+                          exit 1
+                      fi
+                  done
             - uses: actions/upload-artifact@v4
               if: always()
               with:

@@ -1,0 +1,50 @@
+\section{A compiler control: when the graph itself must change}
+\label{sec:registers}
+
+A smaller PBQP cost can leave the generated instructions unchanged.
+To check this possibility we captured the allocation graphs of all
+13 generated FP32 broadcast kernels using the FMA3 instruction set
+in one XNNPACK family~\cite{xnn}. We used an assertion-enabled LLVM 24
+development build~\cite{regcert}. A vertex denotes a value that the
+compiler must place in a physical register or spill to memory.
+Incompatible register choices cost infinity. A spill can create new
+values and trigger another allocation round. We retained all 20
+rounds, including those with no possible improvement.
+
+Each captured edge entry was zero or infinity. Form a conflict graph
+of options, connecting incompatible choices. Each clique $K$ permits
+at most one selected option. For nonnegative prices $p_K$ the cost of
+any feasible assignment is at least
+\begin{equation}
+ \sum_i\min_{a\in D_i}\left(c_i(a)+\sum_{K\ni(i,a)}p_K\right)
+ -\sum_K p_K .
+ \label{eq:prices}
+\end{equation}
+Indeed, an assignment pays each price at most once. Subtracting
+all prices cannot increase its cost, and removing compatibility
+constraints can only reduce the minimum. We verified feasible
+assignments attaining the bound on all 20 graphs using integer
+costs in millionths of the printed LLVM cost unit.
+
+The native solver attained the minimum in 17 rounds. In the other
+three, reassigning only direct blockers failed. We allowed a chain
+of register exchanges or a spill that freed a register for several
+compatible requests. The combined moves attained 19 minima in
+replay. In the remaining round they reduced the recorded cost from
+118.678 to 99.380 against a minimum of 98.973. Recompiling with
+restricted exchanges left the spill counts in the inner loops
+unchanged~\cite{schedule}.
+
+The limiting case was a $6\times16$ kernel with twelve vector
+accumulators. Scheduling six broadcasts and one additional vector
+alongside them would require 19 registers. Reusing one broadcast
+across two vectors requires 15. We changed scheduling dependencies
+before allocation when these estimates crossed the 16-register
+limit. One of the 13 shapes triggered the rule. Its three spill
+and six reload sites disappeared. On an AMD EPYC 7763, median
+latency for a single-image TAESD3 decoder with six-patch panels
+fell from 159.68 to 109.29~ms with PBQP. The rule also helped
+LLVM Greedy. The native PyTorch path with channels-last weights
+took 105.38~ms. The reduction in latency is attributable to the
+schedule in this implementation. It does not measure solver
+speed or a gain over PyTorch.

@@ -1,4 +1,3 @@
-\section{Solving a smaller problem before choosing the precisions}
 \label{sec:profiles}
 
 \subsection{The cost of a storage profile}
@@ -8,9 +7,8 @@ six-bit inputs to replace one four-bit and one eight-bit input of
 equal size. The exchange rule extends by including the change in
 the mutual cost and maximizing the sum of the two incident changes
 over each external vertex. Even after elimination, the largest
-decoder below retains $1.29\cdot 10^{13}$ combinations. Many of
-these combinations save exactly the same number of bits within
-each group. We exploit this equivalence a second time.
+decoder below retains $1.29\cdot 10^{13}$ combinations. We group inputs of equal volume. Many combinations save exactly
+the same number of bits within each group. We exploit this equivalence a second time.
 
 Coarse-to-fine label search and indexed bounds have been studied in
 graphical inference~\cite{zach,sun}. Here we partition labels by the
@@ -43,7 +41,9 @@ Each worker solves a separate budget, starting with an infinite
 upper bound. It searches the smaller tables using a bound indexed
 by the remaining saving. For each partial assignment, a dynamic
 program minimizes the remaining unary costs at that saving after
-row and column projection. It also retains the mutual interaction
+row and column projection~\cite{projection}. To project a row, subtract its
+minimum from all entries and add that amount to the corresponding
+unary cost. Apply the same operation to columns. The bound also retains the mutual interaction
 of the final two groups. Other unassigned interactions have
 nonnegative residuals and can be omitted from this bound.
 At a complete profile the worker restores the individual assignments
@@ -74,7 +74,8 @@ changes. The largest model, TAESANA, has 48 inputs in six groups
 with relative volumes $1,2,4,16,64,256$. To isolate the effect of
 the profile bound, both solvers use the same exchange filter, signed
 integer tables and remaining-volume search. The baseline applies
-that search directly to individual assignments.
+that search directly to individual assignments. Both methods use
+one worker per active budget, with workers reused across budgets.
 
 \begin{table}[htbp]
  \centering

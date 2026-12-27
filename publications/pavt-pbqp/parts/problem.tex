@@ -1,49 +1,33 @@
-\section{When does a better assignment help?}
+\section{Introduction}
 
-A compiler can save a register copy at the cost of a spill. A neural
-network runtime can select a faster convolution and spend the saving
-on converting its input. Both decisions depend on choices elsewhere
-in the computation. A further difficulty arises when the objective
-is estimated. A smaller predicted error in an image decoder need not
-produce a more accurate image.
+A compact image decoder must store the weights of each convolution
+and deliver its input activations. These two costs lead to different
+decisions. A group of weights may need one large coefficient or
+several small ones. An activation tensor may need additional bits
+that would be better spent on another input of the same size.
+Choosing each format separately ignores how the errors combine.
 
-We ask which choices can be eliminated before parallel search and
-which changes must be considered together. For convolution inputs
-that consume the same volume, we show when a precision exchange is
-profitable under every assignment of the other inputs. When many combinations survive, we bound entire
-sets of assignments with the same storage savings and refine only
-those that remain competitive. For compiler
-registers, we derive a checkable bound on the best attainable cost
-and examine exchanges that cross the boundary of a single clique.
-Tensor layouts provide a control where a simple chain algorithm
-suffices. We report feasibility, objective value, search time and
-application performance separately.
+We study how to exploit the structure of these interactions in
+parallel search. In the first problem, four weights share a twelve-bit
+index. We construct a set of dense and sparse alternatives and derive
+a conditional update that avoids enumerating every code. Output
+channels can be processed independently. In the second problem,
+we assign an activation precision to every selected convolution.
+We group assignments by the number of bits saved, bound their costs
+and distribute independent budgets among workers.
+
+Both problems admit pairwise objectives. Their guarantees differ.
+For weights the objective is exact for a single convolution with
+fixed inputs, and the search is local. For activations the search
+is exact for a fitted integer objective, and the objective approximates
+the decoder. We therefore measure both search cost and the discrepancy
+after applying the chosen plan. Compiler register allocation provides
+a third example in which a lower objective need not change the
+executed code.
 
 \subsection{The optimization problem}
 
-Let $G=(V,E)$ be an undirected graph with ordered vertex identifiers.
-At vertex $i$, exactly one option $x_i$ must be selected from a finite
-set $D_i$. Its cost is $c_i(x_i)$. For an edge $\{i,j\}$ with $i<j$,
-the entry $C_{ij}(k,l)$ is the additional cost of choosing $k\in D_i$
-and $l\in D_j$. For reversed indices set $C_{ji}(l,k)=C_{ij}(k,l)$.
-Costs may be negative. A positive infinite entry forbids a choice.
-A feasible assignment has finite total cost. Partitioned Boolean
-quadratic programming (PBQP) seeks an assignment
-\begin{equation}
- x^\star\in\argmin_{x\in\prod_{i\in V}D_i}\cost(x),\qquad
- \cost(x)=\sum_{i\in V}c_i(x_i)+
- \sum_{\{i,j\}\in E,\ i<j}C_{ij}(x_i,x_j).
- \label{eq:cost}
-\end{equation}
-Each edge is counted once. The Boolean representation uses one binary
-indicator per option and requires their sum to be one at every vertex.
-
-Figure~\ref{fig:choice} shows why minimizing vertex costs in isolation
-can fail. Option~1 has the smaller individual cost at both vertices.
-Selecting it twice costs $1+6+1=8$. Switching only the second
-vertex gives $1+1+3=5$, the minimum over all four assignments.
-These are illustrative costs in arbitrary units.
-\input{figures/choice}
+\input{parts/objective}
 
 \subsection{Relation to previous work}
 
@@ -53,12 +37,21 @@ interactions between weight quantization decisions through loss
 evaluations. We examine activation precision using signed image changes
 and test the resulting approximation against the complete decoder.
 
+Layer reconstruction and structured pruning have been combined in
+SparseGPT~\cite{sparsegpt}. QuantEase~\cite{quantease} uses coordinate
+descent for discrete weight choices. QuIP\#~\cite{quip} applies
+structured vector codebooks after a change of basis. Here each
+four-coordinate update can switch between dense and two-position codes
+in the original channel order at a fixed index size. The conditional
+minimum follows from the geometry of this particular set of codes.
+Our comparison isolates the code set and the update rule on the
+same pretrained filters.
+
 There are several ways to expose parallelism in discrete search.
 ParLS-PBO~\cite{parls} shares feasible solutions among search threads.
 CHILS~\cite{chils} focuses concurrent work on differences between
-solutions to a weighted independent-set problem. We examine changes to a common assignment
-and a second schedule that partitions the work by resource volume. Their gains can interact even if they
-change disjoint sets of vertices. For register allocation, LLVM's
+solutions to a weighted independent-set problem. Our workers solve distinct output channels or distinct resource budgets.
+For register allocation, LLVM's
 learned eviction advisor~\cite{mlgo} operates inside Greedy, while
 VeriLocc~\cite{verilocc} verifies generated register assignments for GPU
 kernels. These are distinct from running an optimization algorithm on

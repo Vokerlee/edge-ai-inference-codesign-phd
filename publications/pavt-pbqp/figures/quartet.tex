@@ -1,0 +1,21 @@
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[pbqp]
+        \node[vertex] (d) at (0,1.02)
+            {Dense: $7^4=2\,401$ labels\\$(-2,1,3,1)$};
+        \node[vertex] (s) at (0,-1.02)
+            {Two slots: $6\cdot15^2=1\,350$ labels\\$(0,-6,0,4)$};
+        \node[pb value] (w) at (5.35,0)
+            {One 12-bit word\\$0$ to $2\,400$\\or $2\,401$ to $3\,750$};
+        \draw[pb flow] (d.east) -- ([yshift=9pt]w.west);
+        \draw[pb flow] (s.east) -- ([yshift=-9pt]w.west);
+        \node[selected] (v) at (9.6,0)
+            {Four weights\\$s_g\,z_g$};
+        \draw[pb flow] (w) -- node[above=1pt] {decode} (v);
+    \end{tikzpicture}
+    \caption{Two families of four-integer codes share one index space.
+    Each example has four positions. In the lower example only the second
+    and fourth positions are stored. The index range identifies the
+    family. A group of 16 words shares a scale.}
+    \label{fig:quartet}
+\end{figure}

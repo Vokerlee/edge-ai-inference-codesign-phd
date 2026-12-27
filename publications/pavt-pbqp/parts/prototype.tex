@@ -1,0 +1,25 @@
+\section{Limits of comparison with the CUDA prototype}
+
+The existing prototype and the indexed implementation address different
+parts of search. The former reduces a graph and the latter processes a
+batch of residual problems. Both expose graph work on the host. Their device costs remain unmeasured.
+
+\paragraph{Choice of parallel work.}
+The existing RN path computes a count for each row and column of the
+identifier matrix and then selects a vertex. Despite its name, the default helper
+\nolinkurl{getNodeWithMostNeighbNum} calls a minimum reduction~\cite{solver}.
+For active vertices with one entry per edge, the counter is the degree
+plus two diagonal hits. Inactive vertices receive the constant 100.
+An explicit mask is required before interpreting this as minimum degree
+on unrestricted graphs. The cost of the scan, synchronization and update is therefore a
+separate issue from the choice of degree policy.
+When a graph has few vertices, batching independent functions may expose
+more work than launching another kernel for a single reduction.
+
+The inspected RN pass uses 16 threads per block and caps the local
+candidate count at 8,192. Its terminal RN loop uses 32 threads per
+block. The cap bounds work only if the product of domain sizes has
+not overflowed before comparison. A saturated product would stop before any factor that would exceed
+the cap.
+A hashed selection index does not establish exhaustive coverage.
+These limits preclude using the prototype as an exhaustive oracle.

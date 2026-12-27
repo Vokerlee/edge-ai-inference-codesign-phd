@@ -10,16 +10,38 @@ publishing correspondence.
 | Gate | Required evidence | Current scope |
 |---|---|---|
 | R1 science, R3.1–3 | Specify the parallel work, dependence and practical decision | [Batch correction and hard-conflict screen](parts/method.tex). Retain the identifier graph and pass sequence as antecedents. No CUDA timing claim. |
-| R1 CPU suggestion, R3.2 and R3.4 | One thread, multicore and GPU with matched policy and budgets, plus a native solver | [CPU controls](parts/applications.tex). The [exchange filter](parts/exchanges.tex) has one- and four-thread results and an exhaustive oracle. The [allocator replay](parts/applications.tex) has independent certificates for all 20 recorded rounds. CUDA compilation and host scoring pass. Device execution remains open. |
+| R1 CPU suggestion, R3.2 and R3.4 | Compare one thread, multicore and native alternatives. Require a matched GPU if claiming device gains | [CPU controls](parts/applications.tex). The [conditional solver](parts/weight-results.tex) compares full scans and one/four workers. The [exchange filter](parts/exchanges.tex) has one- and four-thread results and an exhaustive oracle. The [allocator replay](parts/applications.tex) has independent certificates for all 20 recorded rounds. CUDA compilation and host scoring pass. Device execution remains open. |
 | R1 sample, R3.3–4 | Disclose selection frame, failures, coverage and why each sample was chosen | All 13 matching XNNPACK C kernels and named decoder inputs. The [compiled comparison](parts/schedule.tex) covers 65 shapes, 1,992 FMA3 input cases and a 30-convolution decoder replay. Historical function counts are excluded. The structural degree experiment and 518 register attempts are reported separately from native LLVM passes. |
-| R2.1–3, R2.5 | Distinguish formulating, solving and running. Define objective, minimizer, domains and option indices. Remove unused vertices | [Problem](parts/problem.tex). |
-| R2.4, R2.6–8, R2.12 | One referenced numerical example with vector and matrix costs. Explicit removal of isolated vertices, message direction and conditional recovery | [Example](parts/problem.tex) and [reduction rules](parts/method.tex). The [R1 and R2 panels](figures/reductions.tex) use the [same numerical instance](figures/choice.tex), show the cost additions and preserve the conditional recovery choices. |
+| R2.1–3, R2.5 | Distinguish formulating, solving and running. Define objective, minimizer, domains and option indices. Remove unused vertices | [Objective](parts/objective.tex). |
+| R2.4, R2.6–8, R2.12 | One referenced numerical example with vector and matrix costs. Explicit removal of isolated vertices, message direction and conditional recovery | [Example](parts/objective.tex) and [reduction rules](parts/method.tex). The [R1 and R2 panels](figures/reductions.tex) use the [same numerical instance](figures/choice.tex), show the cost additions and preserve the conditional recovery choices. |
 | R1 loops, R2.10, R2.13 | Separate deterministic R0/R1/R2 and heuristic RN. Explain why R1 appears twice and show the actual stop test | [Pass sequence](parts/method.tex). R2 absent from the prototype. Do not equate terminal RN with exhaustive enumeration. |
-| R2.11, R2.14 | Explain memory indirection, degree scan, inactive vertices and small-graph costs | [Source audit](parts/evaluation.tex). Measure the scan and test active-only min/max policies. |
+| R2.11, R2.14 | Explain memory indirection, degree scan, inactive vertices and small-graph costs | [Source audit](parts/prototype.tex). Timing and active-only min/max variants remain outside the CPU paper. |
 | R2.16, R3.4 | Record CPU, GPU, OS, compiler, host threads, blocks, launch sizes, device limits, clocks, candidate caps, synchronization and seeds | Host information and CPU histories are linked. Before a portability claim, repeat matched cases on distinct recent hardware families and disclose vendor coverage. |
 | R2.18, R3.3–4 | Report both aggregate gains and losses, signed net, ties, extreme losses and failures. Analyze by structural features. Show paired uncertainty and size-dependent crossover | [Budget search](parts/frontier.tex) reports paired bootstrap intervals, a four-thread control and complete verification on two decoders. [Profile refinement](parts/profiles.tex) separates the algorithm ratio from parallel speedup and checks 7,280 points. A solver scaling claim requires per-instance assignments, complete time and quality-matched baselines. |
 | R2 presentation 3, R3.2 | Compare dense IDs with sparse storage. Isolate transfers, shared-memory staging, host orchestration and copy-back | [Transfer accounting](parts/dispatch.tex) compares exact packed sizes, host preparation, merging and static resources. Device measurements and a shared-memory ablation remain open. |
 | R2 presentation 2 and 4, R3.2–4 | Link the exact subdirectory and source revisions. Compare with current search and compiler methods | [Sources](parts/references.tex) and [replay index](README.md). Provide a machine-readable assignment per new run. |
+
+## Filter code experiment
+
+The [representation and conditional minimum](parts/quartet.tex)
+give the permitted values, coupling, tie rule and boundary of the
+optimality guarantee. The [evaluation](parts/weight-results.tex)
+separates three matched storage controls from a larger reference
+and distinguishes source reconstruction from fidelity to the dense
+decoder. [Per-image outcomes, summed gains and losses and all layer
+checks](https://github.com/Vokerlee/tensor-inference-experiments/tree/fa7ec477a43aa1c04f843a15774b0867518ffb93/reports/statistics/2026-12-27-pbqp-quartet)
+include the wider competitor that wins on both models.
+
+## Reading the evidence as a reviewer
+
+| Question | Where to check it | Boundary |
+|---|---|---|
+| What exactly is minimized, and what is returned? | [Finite assignment and cost](parts/objective.tex), [costed graph](figures/choice.tex), [conditional recovery](figures/reductions.tex) | A two-vertex example uses arbitrary units. All dataset results are separate. |
+| What is the parallel contribution? | [Thread ownership](figures/workers.tex), [conditional update](parts/quartet.tex), [matched timings](parts/weight-results.tex) and [rounds](https://github.com/Vokerlee/tensor-inference-experiments/tree/9a9a820ba3d8fe9c53acc65a21d899d226ea9ac5/reports/statistics/2026-12-27-pbqp-prefix) | Identical labels and update counts are required within a timing comparison. The four-thread algorithm ratio and the one-to-four scaling ratio share a denominator. |
+| Are the filters real, and is the output checked? | [Code layout](figures/quartet.tex), [test records](https://github.com/Vokerlee/tensor-inference-experiments/tree/fa7ec477a43aa1c04f843a15774b0867518ffb93/reports/statistics/2026-12-27-pbqp-quartet) | All 30 residual convolutions in each named checkpoint. Two models on the same images do not constitute two independent datasets. |
+| Why might a faster exact solver lose? | [Budget model](parts/activation.tex), [verification and additive counterexample](parts/profiles.tex) | The integer surrogate admits a certificate. A downstream nonlinear network need not preserve its ranking. |
+| Can a different compiler choice matter? | [Register certificate](parts/registers.tex), [full replay](parts/schedule.tex) | Graph moves and instruction scheduling are distinct interventions. One scheduling trigger among 13 shapes. |
+| Was CUDA faster? | [Prototype source](parts/prototype.tex) and [input buffers](parts/dispatch.tex) | No GPU acceleration result. Device launch, traffic, shared memory and hardware diversity require separate measurements if making that claim. |
 
 ## Publication checks
 

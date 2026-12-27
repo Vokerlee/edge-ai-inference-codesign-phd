@@ -1,0 +1,89 @@
+\section{Choosing the positions and values of compressed weights}
+\label{sec:quartet}
+
+\subsection{Which weights fit in twelve bits?}
+
+Four three-bit weights occupy twelve bits. The same space can hold
+two four-bit weights and two two-bit positions. The first format
+represents four small coefficients. The second can preserve a large
+coefficient but forces two entries to zero. A layer need not favor
+the same trade-off at every position.
+
+We use one index for each group of four adjacent input channels at
+the same convolution tap. Let $z_g$ be the four integers represented
+by index $x_g$ at group $g$. One family permits all four coordinates
+in $\{-3,\ldots,3\}$. The other selects two of the four positions
+and assigns each a value in $\{-7,\ldots,7\}$, with zeros elsewhere.
+A zero in a selected position is allowed. The two families require
+$7^4+\binom{4}{2}15^2=3\,751$ labels, fewer than the $4\,096$ values
+of a twelve-bit word (Fig.~\ref{fig:quartet}). Different indices
+can decode to the same vector. We store the smallest such index.
+The shared scale $s_g$ converts an integer vector to weights $s_g z_g$.
+The 3,751 labels represent 3,393 distinct vectors. In addition to
+the $7^4$ dense vectors, there are $4\cdot8$ vectors with just one
+nonzero outside the dense range and $6(14^2-6^2)$ with two nonzeros,
+at least one outside that range. We retain the aliases to keep
+the two indexing rules simple.
+
+\input{figures/quartet}
+
+\subsection{From a convolution to a pairwise cost}
+
+Fix an output channel. Stack the calibration patches of its rounded
+input as rows of a matrix $Y$. Let $Y_g$ contain the four columns
+corresponding to group $g$. Let $t$ be the original pre-activation
+output for this channel, excluding the unchanged bias. At a residual
+addition we also subtract the change in the skip input from $t$.
+This makes the error in the sum, before rectification, the quantity
+being minimized. For $P$ patches define $A_g=s_gY_g$. The mean
+squared error is
+\begin{equation}
+ L(x)=P^{-1}\left\|\sum_g A_g z_g-t\right\|_2^2 .
+ \label{eq:local-loss}
+\end{equation}
+Write $Q_{gh}=A_g^\mathsf{T}A_h/P$ and
+$b_g=A_g^\mathsf{T}t/P$. Expansion gives the costs in
+Eq.~\eqref{eq:cost}, apart from $t^\mathsf{T}t/P$,
+\begin{equation}
+ c_g(x_g)=z_g^\mathsf{T}Q_{gg}z_g-2b_g^\mathsf{T}z_g,\qquad
+ C_{gh}(x_g,x_h)=2z_g^\mathsf{T}Q_{gh}z_h .
+ \label{eq:quartet-cost}
+\end{equation}
+An edge therefore needs a $4\times4$ block of inner products in
+place of a $3\,751\times3\,751$ cost table. The implementation shares
+the unscaled patch products across output channels and applies the
+scales during search. The expansion is exact for these fixed inputs.
+Later nonlinearities can alter the error at the decoder output.
+
+\paragraph{Why do choices interact?}
+Take one patch and two groups with unit scales. In each group only
+the first input is one and all others are zero. Suppose the target
+is eight. For illustration, restrict each group to two codes,
+$(2,1,1,1)$ and $(6,0,0,0)$. Choosing the first code twice gives
+an output of four, while choosing the second twice gives twelve.
+Both incur squared error 16. Choosing different codes gives eight
+and zero error. Each group in isolation is equally close to four.
+Only the interaction distinguishes the four assignments.
+
+\subsection{Conditional search and parallel work}
+
+Holding every other group fixed reduces Eq.~\eqref{eq:local-loss}
+to a four-variable quadratic. With three coordinates fixed, the
+remaining coordinate $u$ has cost $q u^2+2h u$ plus a constant.
+Here $q$ is a diagonal entry of $Q_{gg}$ and $h$ includes the
+chosen coordinates, the other groups and the target. For $q>0$ completing
+the square gives $q(u+h/q)^2-h^2/q$, so the best integer is the
+nearest allowed integer to $-h/q$. For $q=0$
+the cost is linear and an endpoint suffices. We break a tie in
+favor of the smaller integer. Thus a dense update examines $7^3$
+prefixes. For two stored positions it examines $6\cdot15$ prefixes,
+since only the first value needs enumeration. A complete conditional
+update needs 433 trials instead of 3,751.
+
+Each worker fits an independent output channel. Within a channel
+it updates groups in sequence, maintaining the linear field of
+the remaining quadratic after every change. Simultaneous changes
+to interacting groups would require the correction in
+Eq.~\eqref{eq:cross}. In real arithmetic each update minimizes the
+cost for one group and cannot increase the row error. A finite
+sequence of these updates has no guarantee of global optimality.

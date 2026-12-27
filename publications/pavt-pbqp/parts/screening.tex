@@ -1,0 +1,16 @@
+\subsection{A screening rule for register conflicts}
+
+Let $N(i)$ be the set of neighbors of $i$ and fix a feasible assignment $x$.
+Assume every edge entry is either zero or positive infinity. For a finite
+option $a$ at vertex $i$, define its blockers relative to $x$ as
+\begin{equation}
+ B_i(a)=\{j\in N(i):C_{ij}(a,x_j)=+\infty\}.
+\end{equation}
+A change of at most $r$ vertices can use $a$ only if
+$|B_i(a)|\leq r-1$, because every blocker must change. For two vertices
+$i,j$, retain $a,b$ only when $B_i(a)\subseteq\{j\}$,
+$B_j(b)\subseteq\{i\}$ and the new pair is compatible. These conditions
+are also sufficient for feasibility. The only possible cost changes for feasible pairs then come from the unary terms. A parallel implementation can store the first blocking identifier
+and a count saturated at two. An option with two blockers is excluded
+from every two-vertex move. An option with one blocker identifies the
+only possible partner. Soft preferences require an additional interaction test.
