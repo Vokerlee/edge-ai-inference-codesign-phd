@@ -14,9 +14,10 @@ profiles each require three future requests in the worst case, but
 fewer than 0.3\% of all sequences need that many. If the applicable
 cost profile is hidden, the delay needed to match full preview can
 span an entire chain even when each profile separately needs none.
-For the two ResMLP profiles, a shared layout path requires eight
-future requests to match the full-preview guarantee. Six of these
-requests together reduce worst modeled excess by only 3.512
-microseconds.
+We show how one or two request sequences can rule out every fixed
+weighting of two profiles. On ResMLP, a dispatcher with one or two
+future requests reduces worst modeled excess by 22\% or 19\% relative
+to the best fixed weighting with full preview. On MobileNetV2 the
+two methods tie.
 \keywords{Kernel selection \and Tensor layout \and Online algorithms \and Lookahead}
 \end{abstract}
