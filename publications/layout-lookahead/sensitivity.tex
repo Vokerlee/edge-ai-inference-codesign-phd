@@ -1,9 +1,9 @@
 \input{preamble}
 \def\sensitivitystudy{1}
-\hypersetup{pdftitle={Kernel Selection under Uncertain Prices}}
+\hypersetup{pdftitle={Kernel Selection with Hidden Prices or Short Messages}}
 \begin{document}
-\title{Kernel Selection under Uncertain Prices}
-\titlerunning{Kernel Selection under Uncertain Prices}
+\title{Kernel Selection with Hidden Prices or Short Messages}
+\titlerunning{Kernel Selection with Hidden Prices or Short Messages}
 \author{Roman Glaz}
 \authorrunning{R. Glaz}
 \institute{Moscow Institute of Physics and Technology, Dolgoprudny, Russia}
@@ -14,9 +14,10 @@ Selection Require?}
 
 \section{Scope and notation}
 In the main paper the runtime knows the price of each kernel.
-Here it knows two possible price tables. We ask whether extra
+In the first study it knows two possible price tables. We ask whether extra
 requests can compensate for not knowing which prices apply. The
 runtime receives no initial message or price feedback in this study.
+Section~\ref{sec:loss} fixes one known table and varies the message length.
 
 For request word $w=m_1\cdots m_n$ a deterministic policy $\pi$
 selects a kernel for each block. It knows the first $\min(n,i+h)$
@@ -40,5 +41,6 @@ uses the same physical implementations. A separate six-capture
 test checks transfer across time.
 
 \input{parts/compatibility}
+\input{parts/message-loss}
 \input{parts/references}
 \end{document}

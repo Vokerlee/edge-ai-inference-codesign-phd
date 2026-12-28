@@ -64,7 +64,7 @@ def inspect(path):
     assert fields["Author"].strip() == authors
     supplements = {
         "evidence": "Supporting Experiments for Parallel PBQP Search",
-        "sensitivity": "Kernel Selection under Uncertain Prices",
+        "sensitivity": "Kernel Selection with Hidden Prices or Short Messages",
     }
     expected = supplements.get(path.stem, title)
     assert fields["Title"].strip() == expected

@@ -199,9 +199,11 @@ exactly one surviving message and the route has optimal price.
 For each of 135 profile--message pairs, we encoded one witness
 and ran its dispatcher on ten images, requesting the next mask only
 after emitting the current kernel. All 1,350 routes and output
-tensors matched offline execution. This verifies implementation
-agreement on these inputs. It does not measure the cost of sending
-the message or choosing the precision plan.
+tensors matched offline execution.
+With only five bits, the least worst excess at zero preview is
+20,871 ns in 2 A and 19,805 ns in 2 B. The supplement derives
+all seven budgets by tracking accumulated loss for each message
+and checks 720 small cases by enumeration~\cite{artifact}.
 
 \subsection{How much would a shorter window cost?}
 
