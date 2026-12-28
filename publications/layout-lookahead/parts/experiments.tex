@@ -47,12 +47,10 @@ calibration image and batch size one~\cite{artifact}. Each cost
 is the median of 21 samples after three warm-ups. We retain both
 captures even if their horizons differ.
 
-We checked delay counts by direct simulation of grouped prefix states.
-The unrestricted recurrence used at most 35 records per layer.
-Enumeration independently checked queue lengths on 350 chains,
-$B_h$ on 480 cases and the minimum delay on 320 chains. On 384 further
-chains with ties and missing exits, both tie orders matched the
-earliest cut times and offline prices on all 16,128 words.
+Grouped simulation used at most 35 records per layer. Enumeration
+checked queue lengths on 350 chains, $B_h$ on 480 cases and delay on
+320 chains. Both tie orders matched earliest times and offline prices
+on 16,128 words from 384 chains with ties and missing exits.
 
 \subsection{How often is waiting necessary?}
 
@@ -131,13 +129,35 @@ unrestricted words. With the same allowance from all INT8, all 37
 permit immediate decisions. In both profiles it takes ten changes
 from all INT8 before delay two fails.
 
+\paragraph{Which flags must arrive early?}
+If precision flags can arrive separately, assign each bit $b$ of
+block $j$ a fixed release block $t_{jb}\le j$. Minimize total lead
+$\sum_{j,b}(j-t_{jb})$. Two words agreeing through block $i$
+and forcing opposite exits there must differ in some flag released
+by $i$. This condition also suffices. Apply Lemma~\ref{lem:extend}
+to completions consistent with all visible bits. Revelations only
+shrink this set. We propagate pairs of suffix prices backwards by
+Eq.~\eqref{eq:update}, retaining minimal sets of differing bits.
+Prepending a pair of masks adds the same differences to all
+realizations of a given price pair. Without exit ties, single-bit
+differences suffice. Between opposite words flip one differing bit
+at a time. Some flip must reverse the unique exit. With ties, the
+intermediate words could allow both exits.
+
+In ResMLP 1 B, only token mixing at block 5 must be announced
+at block 4. The words \texttt{000110000000} and
+\texttt{000100000000} force opposite exits there. Total lead falls
+from 33 to one. In 2 A and 2 B it falls from 90 to 54 and 42.
+Peak early storage remains nine bits in 2 A. Each early bit
+has a witness differing in that bit alone. We verified sufficiency
+over all words and checked the method on 120 enumerated games
+allowing ties~\cite{artifact}.
+
 \subsection{How much would a shorter window cost?}
 
-Table~\ref{tab:price} gives exact minimax excess costs. We checked
-the normalized recursion independently against direct enumeration
-of both players' moves for 700 horizon choices on 200 small chains.
-For each measured profile we also reconstructed a maximizing word
-and recomputed both path costs from the original tables.
+Table~\ref{tab:price} reports the minimax values. We repriced
+maximizing words and checked the recursion by direct enumeration
+on 200 small chains with 700 horizon choices.
 
 \begin{table}[t]
  \caption{Worst additive excess of the best dispatcher under a hard
@@ -165,34 +185,17 @@ minimax cost of 183,677 ns. A single conflict need not capture the
 cost of decisions at several cuts. Even without preview, the best
 worst-case rule improves on greedy in both two-thread profiles.
 
-\subsection{Memory and native dispatch cost}
+\paragraph{Planning and execution.}
+For ResMLP 2 A and B, packing cuts 74,896 bytes to 544 and 496.
+Median planning times were 23.8 and 23.5 ns versus 45.9 and 45.7 ns
+for backward planning on 4,096 uniform words per profile (EPYC
+9V74, one thread, five warm-ups, 31 shuffled rounds). All costs
+matched. This excludes construction, waiting and execution. Packing
+doubles storage at zero delay~\cite{artifact}.
 
-For 4,096 independent uniform words per profile, the C++ packed and
-dense dispatchers match backward dynamic programming (DP) in path
-cost. All three emit kernel identifiers from prefiltered options.
-On one EPYC 9V74 thread, five warm-up batches precede 31 shuffled
-rounds. For ResMLP 2 A and B, a dense one-byte table takes 74,896
-bytes and 56.6 ns per plan in both profiles. Two-byte codes with
-192 roots and ten or seven internal nodes take 544 or 496 bytes.
-At zero delay they double storage. Median packed times of 23.8 and
-23.5 ns compare with 45.9 and 45.7 ns for DP. These buffered
-measurements exclude construction, input generation, waiting and
-kernel execution~\cite{artifact}.
-
-\subsection{Do the selected kernels run faster?}
-
-Per profile we replay four archived words from different calibration
-budgets and one maximizing greedy excess. Each route runs the full
-model with conversions and dynamic quantization. After four warm-ups,
-50 shuffled rounds reuse ten other images five times each.
-We report numerical deviations and top-class agreement in the
-archive~\cite{artifact}. This timing sample cannot establish accuracy.
-
-For the selected stress words of ResMLP 2 A and 2 B, medians for
-offline and greedy execution were 17.678 versus 17.954 ms and 16.594
-versus 16.854 ms, respectively. In profile 1 B, the ranking reversed
-at 19.276 versus 19.094 ms despite a positive modeled excess.
-Even in a favorable case, saving tens of nanoseconds of planning
-does little to millisecond-scale execution. The practical reason to
-use the certificate is to determine when the controller must make a
-request available. A known, fixed word can instead be planned once.
+Each profile ran four calibration words and a worst greedy word
+on ten other images (four warm-ups, 50 shuffled rounds). On the
+stress word, median offline versus greedy execution took 17.678
+versus 17.954 ms in ResMLP 2 A and 16.594 versus 16.854 ms in 2 B.
+In 1 B the ranking reversed at 19.276 versus 19.094 ms.
+A lower table cost need not reduce inference time~\cite{artifact}.

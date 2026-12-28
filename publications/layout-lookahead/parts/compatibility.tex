@@ -15,8 +15,8 @@ Our target is the least $h$ attaining $R_{n-1}^{AB}$, which may be
 positive. We consider two interfaces. A shared \emph{layout} permits
 each profile to choose its cheapest kernel for that transition.
 A shared \emph{kernel} also fixes the implementation. We retain kernels
-that win neither profile alone. The guarantee extends to every
-fixed interpolation of the two tables. For a given word, excess
+that win neither profile alone. For shared kernels the guarantee
+extends to fixed interpolations of the two tables. For a given word, excess
 is the maximum over rival paths of a linear price difference.
 Its maximum on a segment occurs at an endpoint. This requires
 one coefficient across the whole word.
@@ -81,24 +81,14 @@ to one request takes 7,394 bytes and adds 7,492 ns of worst excess.
 \end{table}
 
 \paragraph{Certificates on measured prices.}
-For each interface in Table~\ref{tab:profiles}, one word suffices
-to prove the full-preview lower bound. We checked the recursion
-by explicit play on 525 small games~\cite{artifact}.
-
-For two-thread ResMLP with shared layouts, consider
-\[
- (0,6,0,2,0,2,0,6,2,0,\mathbf{0},0),\qquad
- (0,6,0,2,0,2,0,6,2,0,\mathbf{1},0).
-\]
-Enumerating all layout paths at the $55\,705$ ns budget forces
-the first three output layouts $(0,0,0)$ and $(0,0,1)$ respectively. At block
-three a delay of seven reveals only the common ten-mask prefix. Even
-on this pair alone the best guarantee is $59\,217$ ns. Delay two
-already attains it on every word. Delay eight meets the full
-budget. The extra six requests therefore save only $3\,512$ ns.
-Requiring a common kernel raises the budget and can shorten the
-preview needed to match it. These are exact comparisons of recorded
-tables. Two captures do not establish a timing distribution.
+One word certifies each full-preview bound in Table~\ref{tab:profiles}.
+We checked 525 small games by explicit play~\cite{artifact}.
+With two ResMLP threads the shared layout budget is $55\,705$ ns.
+The words \texttt{060202062000} and \texttt{060202062010} force
+the first three exits to be $(0,0,0)$ and $(0,0,1)$ respectively. At block three
+the distinguishing eleventh request requires delay eight. On this
+pair delay seven costs $59\,217$ ns, attainable on all words with
+delay two. Six extra requests save only $3\,512$ ns.
 
 \subsection{Can one table of weighted prices suffice?}
 
