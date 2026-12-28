@@ -1,16 +1,17 @@
 \section{Introduction}
 
-A parallel solver for partitioned Boolean quadratic programming
-(PBQP) can race several orders of the same vertices until one
-search proves optimality. This duplicates work. Distributing
-independent graphs instead requires choosing one order per graph.
+Compressing a convolutional decoder requires choosing weight
+vectors whose errors interact within each filter. The resulting
+partitioned Boolean quadratic programming (PBQP) problems are
+independent for fixed layer inputs. Workers can solve different
+filters or explore several vertex orders for one filter. The
+latter strategy trades additional work for an earlier proof.
 
-For squared residuals, inner products between mutually exclusive
-labels affect search bounds although they never enter the
-discrete cost. We use them to order vertices, derive resource
-bounds for parallel schedules and measure throughput in image
-decoder compression~\cite{taef1}. We evaluate the files separately
-from graph optimality.
+We derive the graphs from squared residuals for two decoders~\cite{taef1}. Inner
+products between mutually exclusive alternatives affect the
+search bound although they never enter the discrete cost.
+We use this information to rank vertices, bound the resources
+for parallel search and compare the two strategies on CPU.
 
 \subsection{The Optimization Problem}
 

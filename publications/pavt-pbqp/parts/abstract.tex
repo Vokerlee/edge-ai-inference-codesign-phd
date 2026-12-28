@@ -1,26 +1,28 @@
 \begin{abstract}
-Parallel solvers for partitioned Boolean quadratic programming
-(PBQP) can race vertex orders on a graph or distribute graphs
-among workers. For squared residuals we show that identical
-cost tables and local Gram spectra admit linear and exponential
-proof work under the same triangular bound and vertex order.
-We use residual inner products to rank vertices. On 66 decoder
-graphs this rule expanded fewer prefixes in total than any of
-32 fixed orders even with optimal labels tried first in each
-fixed order.
+We study parallel branch and bound for partitioned Boolean
+quadratic programming (PBQP) in image decoder compression.
+Workers can solve independent graphs or search one graph in
+different vertex orders until one proves optimality.
 
-We bound the penalty for resuming a search on its original
-worker. On 4,224 graphs we minimize the worst ratio of proof
-rounds to the best fixed-order count per graph. With one of five
-workers following our rule, the optimum is 2.486 for static
-orders, 1.999 with free pauses and 1.975 with free migration.
-The last optimum delays at least 578 proofs relative to a
-specified static optimum.
+We derive an integer lower bound from a triangular factorization
+of squared residuals. Identical discrete costs and local Gram
+spectra can yield linear or exponential search under the same
+vertex order. We rank vertices using inner products of competing
+labels. On 66 graphs this rule expanded fewer prefixes in total
+than any of 32 fixed orders, even when each fixed order tried
+optimal labels first.
 
-Distributing graphs gave higher CPU throughput than racing orders.
-On four workers, complete export of two image decoders was 5.64
-and 4.64 times as fast as exact triple search after label
-elimination. The files matched within each trial.
+On 4,224 graphs we minimize the worst ratio of parallel rounds to
+the best fixed-order expansion count per graph. With one of five
+workers following our rule, the optimum is 2.486 for static orders,
+1.999 with free pauses on the same worker and 1.975 with free
+migration. We prove a sharp bound on the cost of prohibiting migration.
+
+Distributing graphs gave higher CPU throughput. With four
+workers, replacing exact search over triples after label
+elimination by residual search accelerated complete export by
+factors of 5.64 and 4.64 on two decoders. Within each trial the
+two solvers produced identical files.
 \ifdefined\ccisformat
     \keywords{Partitioned Boolean quadratic programming \and Parallel search
     \and Branch and bound \and Weight quantization}
