@@ -5,6 +5,7 @@ on:
             - 'publications/layout-lookahead/**'
             - 'publications/scripts/llncs.mk'
             - 'publications/scripts/check_conference_pdf.py'
+            - 'publications/scripts/package_manuscript.py'
             - '.github/workflows/layout-paper.yml'
 permissions:
     contents: read
@@ -30,6 +31,7 @@ jobs:
                   cp ../layout-lookahead.pdf build/article.log proof/
                   pdftotext -layout build/article.pdf proof/text.txt
                   python3 -B ../scripts/check_conference_pdf.py build/article.pdf
+                  python3 -B ../scripts/package_manuscript.py build/article.pdf proof/layout-lookahead-source.zip
                   pdftoppm -scale-to 940 -png build/article.pdf proof/page
                   if grep -E 'undefined references|undefined citations|Missing character|Overfull|LaTeX Warning: (Reference|Citation|Label)' build/article.log || grep -F '??' proof/text.txt; then
                       exit 1
