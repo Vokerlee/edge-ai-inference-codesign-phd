@@ -3,58 +3,6 @@
 \begin{thebibliography}{10}
 \setlength{\itemsep}{2pt}
 \ifdefined\companion
-\bibitem{records} I. Shumakov and R. Glaz.
-\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-applications}{Code, input revisions,
-counterexamples, file hashes and paired measurements}.
-Experiment archive, revision \texttt{a39afd53}.
-
-\bibitem{llvm} LLVM Project.
-\href{https://github.com/llvm/llvm-project/blob/llvmorg-18.1.3/llvm/include/llvm/CodeGen/RegAllocPBQP.h}{PBQP register allocation}
-and \href{https://github.com/llvm/llvm-project/blob/llvmorg-18.1.3/llvm/lib/CodeGen/RegAllocPBQP.cpp}{machine code integration},
-LLVM 18.1.3.
-
-\bibitem{xnn} XNNPACK contributors.
-\href{https://github.com/google/XNNPACK/tree/6323538cd8ac1e27dc3436eb1e4aa829ffe32525/src/f32-gemm/gen}{Generated FP32 GEMM kernels},
-revision \texttt{6323538c}.
-
-\bibitem{regcert} I. Shumakov and R. Glaz.
-\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/ea8740e2a532d7544ea1fe82b943e67362dd711f/reports/statistics/2026-12-27-pbqp-registers}{Allocation graphs, certificates and replay},
-revision \texttt{ea8740e2}.
-\href{https://github.com/Vokerlee/llvm-project-experiments/tree/ae36693648bbc05ab1e3987a394ea3436b0b0bff/llvm/docs/PBQPRepair.md}{Compiler instrumentation}.
-
-\bibitem{taesd} madebyollin.
-\href{https://github.com/madebyollin/taesd/tree/fdbae2df989db95761f482efb8977e1182fb68d2}{Tiny AutoEncoder for Stable Diffusion},
-revision \texttt{fdbae2df}.
-
-\bibitem{opencv} OpenCV contributors.
-\href{https://github.com/opencv/opencv/tree/49486f61fb25722cbcf586b7f4320921d46fb38e/samples/data}{Sample images},
-OpenCV 4.12.0.
-
-\bibitem{schedule} I. Shumakov and R. Glaz.
-\href{https://github.com/Vokerlee/llvm-project-experiments/blob/df1c1c81940172823439bb5b5683d7139249b946/llvm/docs/X86FMAOrder.md}{LLVM scheduling rule},
-\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/37152da3e1dd4ec44298b38a445bfd782cb9e527/reports/statistics/2026-12-27-pbqp-codegen}{compiled allocation changes} and
-\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/37152da3e1dd4ec44298b38a445bfd782cb9e527/reports/statistics/2026-12-27-pbqp-deploy}{full decoder evaluation}.
-
-\bibitem{projection} S. de Givry, M. Zytnicki, F. Heras and J. Larrosa.
-\href{https://www.cs.upc.edu/~larrosa/PAPERS/PAPER-IJCAI05-edac/827.pdf}{Existential arc consistency: Getting closer to full arc consistency in weighted CSPs}.
-IJCAI, 2005.
-
-\bibitem{kodak} Kodak Lossless True Color Image Suite.
-\href{https://r0k.us/graphics/kodak/}{Images 01--24}.
-\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/228001e89080e39e0623884a664ea643ebf4a8bb/reports/statistics/2026-12-27-pbqp-kodak}{Input hashes, evaluation protocol and per-image errors},
-revision \texttt{228001e8}.
-
-\bibitem{goldstein} R. F. Goldstein.
-Efficient rotamer elimination applied to protein side-chains and related
-spin glasses. \emph{Biophysical Journal}, 66(5), 1335--1340, 1994.
-\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC1275854/}{Full text}.
-
-\bibitem{dispatch} I. Shumakov and R. Glaz.
-\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/7864d303af4dec3dfcdc3deeb0b52bacf0118512/reports/statistics/2026-12-27-pbqp-dispatch}{Host replay, work partitioning and transfer sizes},
-revision \texttt{7864d303}.
-\href{https://github.com/Vokerlee/tensor-inference-engine/blob/e1e687f9824b334d49bbfdef0a8b4153fde2f7fc/include/tensor_inference_engine/indexed_factors.cuh}{CUDA search over indexed options},
-revision \texttt{e1e687f9}.
-
 \bibitem{solver} I. Shumakov.
 \href{https://github.com/Zararest/GPU/tree/00da1448c06d542bdb48e007cc2b026c4e8c2e40/PBQP}{PBQP CPU and CUDA solver},
 revision \texttt{00da1448}. See
@@ -69,33 +17,28 @@ validation and test images, revision \texttt{a04b7c6c}.
 From Error Visibility to Structural Similarity}.
 IEEE Transactions on Image Processing 13(4), 600--612, 2004.
 
+\bibitem{records} I. Shumakov and R. Glaz.
+\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-applications}{Code, input revisions,
+counterexamples, file hashes and paired measurements}.
+Experiment archive, revision \texttt{a39afd53}.
+
 \bibitem{nagel} M. Nagel, M. van Baalen, T. Blankevoort and M. Welling.
 \href{https://arxiv.org/abs/1906.04721}{Data-Free Quantization Through
 Weight Equalization and Bias Correction}. ICCV, 2019.
 
-\bibitem{zach} C. Zach.
-\href{https://openaccess.thecvf.com/content_cvpr_2014/html/Zach_A_Principled_Approach_2014_CVPR_paper.html}{A principled approach for coarse-to-fine MAP inference}.
-CVPR, pp.~1330--1337, 2014.
-
-\bibitem{sun} M. Sun, M. Telaprolu, H. Lee and S. Savarese.
-\href{https://proceedings.mlr.press/v22/sun12.html}{Efficient and exact MAP-MRF inference using branch and bound}.
-AISTATS, PMLR 22, pp.~1134--1142, 2012.
+\bibitem{kodak} Kodak Lossless True Color Image Suite.
+\href{https://r0k.us/graphics/kodak/}{Images 01--24}.
+\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/228001e89080e39e0623884a664ea643ebf4a8bb/reports/statistics/2026-12-27-pbqp-kodak}{Input hashes, evaluation protocol and per-image errors},
+revision \texttt{228001e8}.
 
 \bibitem{teacher} AbstractPhil.
 \href{https://huggingface.co/datasets/AbstractPhil/flux-schnell-teacher-latents/tree/faa32d849127af0f93e3bb774be811faaee30687}{FLUX.1-schnell teacher latents},
 first five shards of \texttt{train\_512}, revision \texttt{faa32d84}.
-\bibitem{anderson} A. Anderson and D. Gregg.
-Optimal DNN Primitive Selection with Partitioned Boolean Quadratic Programming.
-\href{https://arxiv.org/abs/1710.01079v2}{arXiv:1710.01079v2}, 2018.
 
-\bibitem{mobile} M. Sandler et al.
-MobileNetV2: Inverted Residuals and Linear Bottlenecks.
-\href{https://arxiv.org/abs/1801.04381}{arXiv:1801.04381}, 2018.
-
-\bibitem{resmlp} H. Touvron et al.
-ResMLP: Feedforward Networks for Image Classification with Data-Efficient Training.
-\href{https://arxiv.org/abs/2105.03404}{arXiv:2105.03404}, 2021.
-
+\bibitem{goldstein} R. F. Goldstein.
+Efficient rotamer elimination applied to protein side-chains and related
+spin glasses. \emph{Biophysical Journal}, 66(5), 1335--1340, 1994.
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC1275854/}{Full text}.
 \else
 \bibitem{taef1} madebyollin.
 \href{https://huggingface.co/madebyollin/taef1}{Tiny AutoEncoder for FLUX.1}.
@@ -104,10 +47,6 @@ Model card and use for previews.
 \bibitem{anderson} A. Anderson and D. Gregg.
 Optimal DNN Primitive Selection with Partitioned Boolean Quadratic Programming.
 \href{https://arxiv.org/abs/1710.01079v2}{arXiv:1710.01079v2}, 2018.
-
-\bibitem{clado} Z. Deng, S. Sharify, X. Wang and M. Orshansky.
-Mixed-Precision Quantization for Deep Vision Models with Integer Quadratic
-Programming. \href{https://arxiv.org/abs/2307.05657v2}{DAC}, 2025.
 
 \bibitem{sparsegpt} E. Frantar and D. Alistarh.
 SparseGPT: Massive Language Models Can Be Accurately Pruned in One-Shot.
@@ -142,14 +81,6 @@ Concurrent Iterated Local Search for the Maximum Weight Independent Set Problem.
 revision \texttt{00da1448}. See
 \href{https://github.com/Zararest/GPU/blob/00da1448c06d542bdb48e007cc2b026c4e8c2e40/PBQP/lib/GPU-solver.cu}{pass manager and reductions}.
 
-\bibitem{mlgo} LLVM Project.
-\href{https://releases.llvm.org/23.1.0/docs/MLGO.html}{Machine Learning Guided Optimization}.
-LLVM 23.1 documentation.
-
-\bibitem{verilocc} L. Jin, Z. Ruan, H. Mai and J. Shang.
-VeriLocc: End-to-End Cross-Architecture Register Allocation via LLM.
-\href{https://aclanthology.org/2025.emnlp-main.1538/}{EMNLP}, 2025.
-
 \bibitem{stationary} J. Valmadre, S. Sridharan and S. Lucey.
 \href{https://jack.valmadre.net/papers/2014-accv-stationary/paper.pdf}{Learning Detectors Quickly with Stationary Statistics}.
 ACCV, 2014.
@@ -182,25 +113,6 @@ IEEE Transactions on Signal Processing 53(8), 2005.
 \bibitem{projection} S. de Givry, M. Zytnicki, F. Heras and J. Larrosa.
 \href{https://www.cs.upc.edu/~larrosa/PAPERS/PAPER-IJCAI05-edac/827.pdf}{Existential arc consistency: Getting closer to full arc consistency in weighted CSPs}.
 IJCAI, 2005.
-
-\bibitem{profiles} I. Shumakov and R. Glaz.
-\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/283ee60be04ddd4a60d6e40e46509a4a4dc92d26/reports/statistics/2026-12-27-pbqp-profiles}{Profile search and paired timings},
-\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/283ee60be04ddd4a60d6e40e46509a4a4dc92d26/reports/statistics/2026-12-27-pbqp-envelope}{independent checks} and
-\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/283ee60be04ddd4a60d6e40e46509a4a4dc92d26/reports/statistics/2026-12-27-pbqp-uniform}{decoder evaluation}, revision \texttt{283ee60b}.
-
-\bibitem{xnn} XNNPACK contributors.
-\href{https://github.com/google/XNNPACK/tree/6323538cd8ac1e27dc3436eb1e4aa829ffe32525/src/f32-gemm/gen}{Generated FP32 GEMM kernels},
-revision \texttt{6323538c}.
-
-\bibitem{regcert} I. Shumakov and R. Glaz.
-\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/ea8740e2a532d7544ea1fe82b943e67362dd711f/reports/statistics/2026-12-27-pbqp-registers}{Allocation graphs, certificates and replay},
-revision \texttt{ea8740e2}.
-\href{https://github.com/Vokerlee/llvm-project-experiments/tree/ae36693648bbc05ab1e3987a394ea3436b0b0bff/llvm/docs/PBQPRepair.md}{Compiler instrumentation}.
-
-\bibitem{schedule} I. Shumakov and R. Glaz.
-\href{https://github.com/Vokerlee/llvm-project-experiments/blob/df1c1c81940172823439bb5b5683d7139249b946/llvm/docs/X86FMAOrder.md}{LLVM scheduling rule},
-\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/37152da3e1dd4ec44298b38a445bfd782cb9e527/reports/statistics/2026-12-27-pbqp-codegen}{compiled allocation changes} and
-\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/37152da3e1dd4ec44298b38a445bfd782cb9e527/reports/statistics/2026-12-27-pbqp-deploy}{full decoder evaluation}.
 \fi
 \end{thebibliography}
 \endgroup

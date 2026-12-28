@@ -2,30 +2,18 @@
 \def\companion{1}
 \hypersetup{pdftitle={PBQP Search for Quantized Inference: Supporting Experiments}}
 \title{Supporting Experiments for Parallel PBQP Search}
-\date{Compiler, layout and activation controls}
+\date{}
 \begin{document}
 \maketitle
 
-This companion gives the graph reductions, compiler measurements, layout controls,
-initial activation experiments and host-side device cost analysis.
-It also includes the earlier 30-convolution test, the original
-complete files fitted with independent tap scales and the conditions
-for exact expansion into an integer library. The final sections
-cover bit allocation, traversal controls and the joint selection
-of matrix kernels and activation precision.
-The scope of each timing and its comparison is specified separately.
-The decoder pilots below precede the four-model profile search.
+We give the reduction rules, the limits of the CUDA prototype and
+the CPU controls for the graph search. The decoder studies cover
+file construction, alternative bounds, exhaustive checks and transfer
+to held-out inputs. Each timing refers to the specified workload.
 
 \section{Notation}
 \input{parts/objective}
 \input{parts/method}
-\input{parts/screening}
-\input{parts/applications}
-\input{parts/frontier}
-\input{parts/exchanges}
-\section{Extending activation search to three widths}
-\input{parts/profiles}
-\input{parts/dispatch}
 \input{parts/prototype}
 \input{parts/controls}
 \input{parts/expansion}
@@ -35,6 +23,5 @@ The decoder pilots below precede the four-model profile search.
 \input{parts/sensitivity}
 \input{parts/verification}
 \input{parts/parallelism}
-\input{parts/kernel-choice}
 \input{parts/references}
 \end{document}

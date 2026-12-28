@@ -1,38 +1,36 @@
 \section{Introduction}
 
-An image decoder turns a compact numerical representation into an
-image. Its convolutions combine learned coefficients (weights) with
-intermediate values (activations). Storing either with fewer bits
-saves space but introduces rounding errors. In a sum of products,
-these errors can reinforce or cancel each other. Thus minimizing
-the error of each coefficient in isolation can yield a poor image.
+A graph can describe a set of decisions whose costs depend on
+one another. When every vertex must receive one label, the cost
+of a complete assignment is the sum of the label costs and the
+costs of adjacent pairs. This is partitioned Boolean quadratic
+programming (PBQP). Even a small graph can be expensive to solve.
+Nine vertices with nine labels each admit $9^9$ assignments.
 
-A compact decoder can display previews when a generative model
-produces a latent tensor rather than an RGB image~\cite{taef1}.
-We ask how much of a trained decoder's behavior can be preserved
-when its parameters are distributed in a small fixed-size file.
+We study batches of such graphs arising from a sum of squared
+residuals. Within a graph, changing two adjacent labels can change
+the benefit of both moves. Across graphs, independent assignments
+can be computed concurrently. The practical question is how much
+time can be saved on the complete task when proposing the labels
+also takes time.
 
-We study two decisions in this setting. First, how should four
-weights be represented by one twelve-bit index? We fix the groups along input channels and
-compare dense and sparse alternatives. We reuse products from
-overlapping convolution windows to set up the cost tables. A
-triangular factor then accounts for how weights yet to be rounded
-can compensate for an earlier rounding error.
+Our contribution has two parts. First, we retain inner products
+between alternatives at the same vertex. These alternatives are
+mutually exclusive, so their inner products never enter a pair
+cost. They can still improve a search bound. We construct a
+triangular guide and correct its rounding errors in integer
+arithmetic. Second, we separate the parallel generation of label
+sets from the parallel solution of independent graphs. We measure
+both stages and the cost of the surrounding computation.
 
-Changing the order of these decisions produces different filters.
-We show how to recombine their parts. Each position in a
-$3\times3$ kernel can use a vector from any of nine proposed
-orders. Our main result is a search bound that uses information
-available when constructing the cost tables. Even an approximate
-factorization suffices to find the exact minimum of the integer
-objective for one output channel at fixed inputs. We distribute
-the work first across orders, then across output channels.
-
-Second, how should a fixed activation budget be shared among
-layers? Here the optimizer is exact for an approximation to
-the final error. We test both objectives by executing the resulting
-plans and examine a related distinction between cost and execution
-in compiler register allocation.
+We test these decisions on a practical fitting problem. A compact
+image decoder converts a latent tensor into a preview~\cite{taef1}.
+Rounding the coefficients of its filters can introduce errors
+that reinforce or cancel one another. We generate alternative
+filters by varying the rounding order and recombine their parts
+under a fixed storage limit. Each graph represents one output
+channel with fixed inputs. We distinguish the exact minimum for
+that graph from the quality of the image after all layers run.
 
 \subsection{The optimization problem}
 
@@ -41,12 +39,8 @@ in compiler register allocation.
 \subsection{Relation to previous work}
 
 Anderson and Gregg~\cite{anderson} use PBQP to select implementations
-and account for layout conversions. Our companion study adds a
-calibration error budget to kernel selection on two classifiers.
-Deng et al.~\cite{clado} estimate
-interactions between weight quantization decisions through loss
-evaluations. We examine activation precision using signed image changes
-and test the resulting approximation against the complete decoder.
+and account for layout conversions. Here the labels encode
+filter coefficients, and pair costs follow from the common residual.
 
 Layer reconstruction and structured pruning have been combined in
 SparseGPT~\cite{sparsegpt}. QuantEase~\cite{quantease} uses coordinate
@@ -72,8 +66,3 @@ an adjacency array. The companion analyzes its reduction passes.
 For the large four-weight alphabets we compute costs from the
 convolution on demand. For the nine-way choices we store every
 pair matrix.
-For register allocation, LLVM's
-learned eviction advisor~\cite{mlgo} operates inside Greedy, while
-VeriLocc~\cite{verilocc} verifies generated register assignments for GPU
-kernels. These are distinct from running an optimization algorithm on
-a GPU for a program that will execute on a CPU.
