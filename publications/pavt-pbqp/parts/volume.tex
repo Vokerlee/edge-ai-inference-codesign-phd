@@ -1,4 +1,4 @@
-\subsection{Ranking vertices and sharing work across alternatives}
+\subsection{Ranking Vertices and Sharing Work across Alternatives}
 \label{sec:volume}
 
 Before factorization, we rank sets of displacement vectors.
@@ -25,7 +25,7 @@ increases this sum. For two labels the only possible nonzero
 eigenvalue is half the squared distance between the alternatives.
 Exactness comes from Eq.~\eqref{eq:restore}, not the score.
 
-\paragraph{What volume misses.}
+\paragraph{Limitations of the Volume Score.}
 A rotation relative to the linear term can change the bound while
 preserving every eigenvalue. The companion constructs nine-label
 graphs with identical tables, lengths and local spectra but
@@ -34,7 +34,7 @@ Ranking by the decrease along the negative linear term puts it
 first. On decoder graphs that rule lost to volume on 63 of 66
 development cases~\cite{graphs}.
 
-\paragraph{One square per prefix.}
+\paragraph{One Squared Norm per Prefix.}
 At depth $i$, denote the block of coordinates settled at this
 step by $[i]$. The contribution from earlier choices on these
 coordinates is $z=p_{[i]}+\sum_{j<i}v_j(x_j)_{[i]}$.
@@ -49,7 +49,7 @@ corresponding pair entry. Compute $\|z\|^2$ once per prefix.
 The modified tables can contain negative values. Test the bound
 only after reconstructing the entire increment.
 
-\paragraph{Pilot selection.}
+\paragraph{Pilot Selection.}
 On one graph per layer we evaluated physical order, total spread
 $\operatorname{tr}G_i$, volume and a conditional spread score
 after projecting away the remaining groups~\cite{graphs}. We used

@@ -1,4 +1,4 @@
-\section{An exact integer bound from an approximate factorization}
+\section{An Exact Integer Bound from an Approximate Factorization}
 
 The rounded form of Eq.~\eqref{eq:tap-pbqp} contains interactions between different
 positions. It has no entries for two alternatives at the same
@@ -39,7 +39,7 @@ We cap each absolute integer component at $5\cdot10^6$ and each
 scaled table entry at $10^{15}$ by limiting the multiplier. These
 checks keep the sums within signed 64-bit range.
 
-\paragraph{Lower bound.}
+\paragraph{Lower Bound.}
 Subtract each remainder table's minimum from every entry and add
 it to the constant $-\|p\|^2$. After assigning $k$ positions, keep
 this constant, all adjusted terms with fixed arguments and the
@@ -53,7 +53,7 @@ The integer remainders preserve
 the objective even if the numerical guide is inaccurate. A poor
 guide can still force exhaustive search.
 
-\paragraph{Residual information for ordering.}
+\paragraph{Residual Information for Ordering.}
 In the unrounded problem put $K=DHD^\mathsf{T}$ and $h=Df$.
 With $r$ nonreference labels at each of $n$ vertices, let
 $K_{ij}$ be the $r\times r$ block at vertices $i,j$.

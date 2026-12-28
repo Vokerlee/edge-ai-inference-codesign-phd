@@ -1,4 +1,4 @@
-\section{Replacing preview by one message}
+\section{Replacing Preview by One Message}
 \label{sec:advice}
 
 Suppose a producer knows the whole precision plan before launch.
@@ -19,7 +19,7 @@ In Fig.~\ref{fig:tiny} a single bit can identify the first exit.
 If no preview is allowed, the two requests force different exits
 and one bit is necessary.
 
-\subsection{The most information any chain can require}
+\subsection{Worst-Case Message Length}
 
 \begin{theorem}[Worst case]
 \label{thm:segments}
@@ -49,7 +49,7 @@ choices at the segment preceding their first difference. They
 therefore need different messages.\qed
 \end{proof}
 
-\subsection{The minimum for a given two-layout chain}
+\subsection{Exact Message Count for a Two-Layout Chain}
 
 Return to two layouts. Join words $w,w'$ by an edge if, at some cut
 $i$, they agree through $d_i$ but force opposite layouts in
@@ -153,7 +153,7 @@ matching bound. Choosing a valid message for each word therefore gives an optima
 coloring, and the argument applies to every subset.\qed
 \end{proof}
 
-\paragraph{Encoding and execution.}
+\paragraph{Encoding and Execution.}
 Order the surviving paths within each layout. Each child partitions
 each list into consecutive ranges for exits 0 and 1, dropping unused
 indices. Concatenate incoming ranges in parent order. The encoder

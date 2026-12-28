@@ -18,7 +18,7 @@ arrive before the first block. A single bit of redundancy reduces
 the worst initial read from linear to logarithmic in chain length
 for fixed-width requests.
 
-\subsection{Related work}
+\subsection{Related Work}
 
 Anderson and Gregg~\cite{anderson} optimize primitive choices with pair
 costs for layout conversions. Eisenhofer et al.~\cite{layout} formulate
@@ -49,7 +49,7 @@ to compile a single executable route. For two layouts we can
 match the minimum number of candidates with a set of pairwise
 incompatible inputs, for any fixed read deadlines.
 
-\section{A request stream and an irreversible choice}
+\section{Request Streams and Irreversible Kernel Choices}
 \label{sec:model}
 
 Index the blocks by $i=1,\ldots,n$. Block $i$ receives a request
@@ -82,7 +82,7 @@ between kernels and storage shared across a cut require more state.
 A residual branch is allowed inside a block if its costs and outputs
 have been resolved before the next cut.
 
-\paragraph{Observation model.}
+\paragraph{Observation Model.}
 The dispatcher knows the tables, terminal costs and alphabets in advance.
 It reads requests in order, never discards information and may read extra
 letters before committing to the next transition. It must read at least
