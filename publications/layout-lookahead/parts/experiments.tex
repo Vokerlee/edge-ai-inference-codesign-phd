@@ -41,11 +41,10 @@ requests. It does not evaluate how a controller should choose them.
 
 \subsection{Cost measurements and correctness controls}
 
-For each pretrained network we record two CPU profiles per thread
-count on a Xeon 6973P-C using PyTorch 2.11.0 with FBGEMM, one
-calibration image and batch size one~\cite{artifact}. Each cost
-is the median of 21 samples after three warm-ups. We retain both
-captures even if their horizons differ.
+For each network and thread count we captured two profiles on a
+Xeon 6973P-C (PyTorch 2.11.0, FBGEMM, one calibration image,
+batch one). Each entry is the median of 21 samples after three
+warm-ups~\cite{artifact}.
 
 Grouped simulation used at most 35 records per layer. Enumeration
 checked queue lengths on 350 chains, $B_h$ on 480 cases and delay on
@@ -180,13 +179,10 @@ on 200 small chains with 700 horizon choices.
  \end{tabular}
 \end{table}
 
-At delay two the pair in Fig.~\ref{fig:conflict} already explains the
-entire worst-case loss for profile 2 A. The single change in profile
-2 B also attains its full lower bound of $5\,048$ ns. At delay zero the largest
-single-cut lower bound is only 37,335 ns, compared with the attainable
-minimax cost of 183,677 ns. A single conflict need not capture the
-cost of decisions at several cuts. Even without preview, the best
-worst-case rule improves on greedy in both two-thread profiles.
+The two delay-two witnesses attain $R_2$ in both two-thread profiles.
+In 2 A the largest single-cut bound at delay zero is only
+37,335 ns against $R_0=183\,677$ ns. Several decisions can
+contribute to the loss.
 
 \paragraph{Planning and execution.}
 For ResMLP 2 A and B, packing cuts 74,896 bytes to 544 and 496.
@@ -202,3 +198,23 @@ stress word, median offline versus greedy execution took 17.678
 versus 17.954 ms in ResMLP 2 A and 16.594 versus 16.854 ms in 2 B.
 In 1 B the ranking reversed at 19.276 versus 19.094 ms.
 A lower table cost need not reduce inference time~\cite{artifact}.
+
+\paragraph{When releases limit execution.}
+Both planners must respect each block's release time even if
+they know its mask. Let each release gap cover every transition
+of the preceding block. Assume the penultimate mask permits
+exits $F$ regardless of entry layout. For possible final masks
+$Z$, the minimax excess completion time when choosing the
+penultimate exit before the last release is
+\[
+ \min_{f\in F}\max_{z\in Z}
+ \left(V_{n-1}(f;z)-\min_{y\in F}V_{n-1}(y;z)\right).
+\]
+Indeed the oracle can reach its preferred exit by the final release.
+Waiting for that release before launching the penultimate block
+costs at least its shortest duration, exceeding this bound here.
+Maximizing over prefixes gives 42,907 ns without preview
+in ResMLP 1 A for gaps of at least 3.782 ms. Announcing the final token and expansion bits one block
+early eliminates the loss. Neither alone suffices. The other three
+ResMLP profiles need only the token bit. MobileNetV2 needs none.
+These are modeled barriers~\cite{artifact}.
