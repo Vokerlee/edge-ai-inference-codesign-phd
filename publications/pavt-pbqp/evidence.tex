@@ -19,6 +19,7 @@ own inputs and reference solution.
  \hyperref[sec:localmoves]{Why can all nine positions have to change?} & \pageref{sec:localmoves}\\
  \hyperref[sec:portfolios]{When do order information and extra workers help?} & \pageref{sec:portfolios}\\
  \hyperref[sec:coverage]{How many orders protect every graph?} & \pageref{sec:coverage}\\
+ \hyperref[sec:pause]{How many workers suffice if an order can pause?} & \pageref{sec:pause}\\
  \hyperref[sec:packets]{What information is missing from the discrete costs?} & \pageref{sec:packets}\\
  \hyperref[sec:files]{When do two solvers produce identical files?} & \pageref{sec:files}\\
  \hyperref[sec:orders]{How is error measured on new images?} & \pageref{sec:orders}\\
@@ -35,16 +36,16 @@ in a race excludes work by other orders in the ideal calculation.
 Measured batch time includes that contention. Export timing includes
 the rest of fitting and ends at file close. None of these quantities
 measures inference speed. Use the accompanying
-\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/f16f633ca103a2ff5e4ce864c79525b78616ba94/docs/pbqp-paper.md}{reproduction guide}
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/80779b96cfd4e1c9beb3e1278b52b118e1365059/docs/pbqp-paper.md}{reproduction guide}
 for input files and executable checks.
 
 \paragraph{Two interactive checks.}
-The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/f16f633ca103a2ff5e4ce864c79525b78616ba94/docs/pbqp-witness.html}{filter explorer}
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/80779b96cfd4e1c9beb3e1278b52b118e1365059/docs/pbqp-witness.html}{filter explorer}
 recomputes the cost of each subset of a proposed change. Start
 with the nine-position example. Adding the missing change gives
 an improvement. Undoing any one position removes it.
 
-The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/f16f633ca103a2ff5e4ce864c79525b78616ba94/docs/pbqp-portfolio.html}{order explorer}
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/80779b96cfd4e1c9beb3e1278b52b118e1365059/docs/pbqp-portfolio.html}{order explorer}
 shows which filters meet the twofold expansion target. Try disabling
 the graph-dependent order. On TAEF1 the smallest set grows from
 eight orders to eighteen. Each explorer runs as a standalone HTML file.

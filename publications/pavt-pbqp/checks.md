@@ -29,9 +29,9 @@ publishing correspondence.
   local TikZ file. Historical CPU/GPU illustrations and arbitrarily
   labelled function-index axes are excluded. Retain the timing table,
   reference to each numbered float and legend for every plotted quantity.
-- [Open the order coverage example](https://github.com/Vokerlee/tensor-inference-experiments/blob/f16f633ca103a2ff5e4ce864c79525b78616ba94/docs/pbqp-portfolio.html)
+- [Open the order coverage example](https://github.com/Vokerlee/tensor-inference-experiments/blob/80779b96cfd4e1c9beb3e1278b52b118e1365059/docs/pbqp-portfolio.html)
   and compare the seven disjoint lists with the main text. The
-  [browser check](https://github.com/Vokerlee/tensor-inference-experiments/blob/f16f633ca103a2ff5e4ce864c79525b78616ba94/scripts/pbqp_portfolio_check.py)
+  [browser check](https://github.com/Vokerlee/tensor-inference-experiments/blob/80779b96cfd4e1c9beb3e1278b52b118e1365059/scripts/pbqp_portfolio_check.py)
   rebuilds every entry from graph counts. No web service is needed
   to use either demonstration.
 
@@ -163,7 +163,7 @@ Do not present the smaller file as a working-memory bound.
   distinct inputs to the score. The pilot ranks rounded saved vectors.
   Full fits order the metric before factorization. Timings include
   all rows. Count transfer only on the 2,079 other channels per model.
-- [Full archive](https://github.com/Vokerlee/tensor-inference-experiments/tree/f16f633ca103a2ff5e4ce864c79525b78616ba94/reports/statistics/2026-12-28-pbqp-export)
+- [Full archive](https://github.com/Vokerlee/tensor-inference-experiments/tree/80779b96cfd4e1c9beb3e1278b52b118e1365059/reports/statistics/2026-12-28-pbqp-export)
   includes timings for exact solvers, independent ToulBar2 checks,
   graph hashes, prefix counts and the complete audit procedure. The two
   host experiments have different controls. Never combine ratios across
@@ -173,7 +173,7 @@ Do not present the smaller file as a working-memory bound.
   prices under the stated uncertainty set. The shared-code result is
   conditional on equal lookup values before rounding. Check all 33 × 64
   decisions in each audit separately from the timing comparisons.
-- [Exact arithmetic check](https://github.com/Vokerlee/tensor-inference-experiments/blob/f16f633ca103a2ff5e4ce864c79525b78616ba94/scripts/pbqp_separation.py)
+- [Exact arithmetic check](https://github.com/Vokerlee/tensor-inference-experiments/blob/80779b96cfd4e1c9beb3e1278b52b118e1365059/scripts/pbqp_separation.py)
   verifies every position from both initial incumbents at sizes 7 through 12. Check [static order races](parts/portfolios.tex) separately from throughput on decoder graphs. Count expanded
   proper prefixes. This compares residual representations under a fixed
   rule, not the general complexity of solving the discrete tables.
@@ -194,7 +194,7 @@ Do not present the smaller file as a working-memory bound.
   fitted files. The 77 and 83 misses condition on pair trajectories,
   the 91 and 94 on exact trajectories. They are separate from the
   88 and 89 radius counts on another fit. The median gains refer only
-  to strict misses. Consult the [complete records](https://github.com/Vokerlee/tensor-inference-experiments/tree/f16f633ca103a2ff5e4ce864c79525b78616ba94/reports/statistics/2026-12-28-pbqp-export/premium)
+  to strict misses. Consult the [complete records](https://github.com/Vokerlee/tensor-inference-experiments/tree/80779b96cfd4e1c9beb3e1278b52b118e1365059/reports/statistics/2026-12-28-pbqp-export/premium)
   before discussing the relative importance of fitting and final quality.
 
 - [Per-graph coverage](parts/portfolios.tex) uses one denominator per
