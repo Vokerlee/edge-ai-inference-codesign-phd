@@ -20,7 +20,7 @@ before iterating over surviving triples~\cite{goldstein}.
 All solvers start from the same descent answer. The companion
 derives both controls.
 
-We used one host per decoder in each experiment~\cite{graphs}.
+The primary trials used one host per decoder~\cite{graphs}.
 After a warm-up, we shuffled methods within each round. The schedule
 and order experiments used five rounds each, the confirmation twelve.
 Timing starts with the original weights and eight encoded photographs
@@ -98,9 +98,12 @@ on a Xeon 6975P-C for TAESD3 and an EPYC 9V74 for TAEF1.
 Compared with split after elimination, the graph stage including
 setup was $76.49\times$ and $107.37\times$ as fast.
 The full export ratios were $5.64\times$ (range 5.51--5.80)
-and $4.64\times$ (4.57--4.73). Every paired round favored the
-residual solver. These ranges describe variation within a session.
-They do not estimate variability across machines.
+and $4.64\times$ (4.57--4.73). All 24 pairs favored residual search.
+A separate replay ran both decoders on both a Xeon 8370C and an
+EPYC 9V74. All 16 pairs favored residual search (four medians
+from $4.56\times$ to $5.47\times$). For each decoder the two
+solvers agreed within each host. Regenerated cost tables and
+files differed between hosts.
 
 Changing only the physical order to volume gave much smaller
 full export ratios of $1.104\times$ and $1.035\times$.
