@@ -1,0 +1,212 @@
+\section{Joint coding with limited sender lookahead}
+\label{sec:source}
+
+A short first packet can be expensive to produce. A controller that
+receives requests during execution may have to wait for later
+requests before it can form this packet. Real-time source coding
+with finite encoder lookahead has been studied under expected
+distortion~\cite{asnani}. Here both endpoints know the cost table,
+the channel is noiseless and the decoder must attain the offline
+cost for every request word.
+
+At block $i$ the sender observes the first $\min(n,i+h)$ requests
+and sends one of $q_i$ symbols. The decoder recovers the current
+request and selects a kernel before receiving another symbol. By
+composition, the sender's lookahead $h$ is at least the minimum
+lookahead for direct dispatch. We give an exact test for the
+additional constraint imposed by the packet sizes.
+
+\subsection{Partitions of observations}
+
+For a prefix $u$ of length $i$ let $S_u$ be its possible continuations
+of length $\min(h,n-i)$. At a leaf this is the singleton containing
+the empty string. A cell of a partition of $S_u$ is a set of
+observations that give the same packet history through block $i$.
+Label each cell by a boundary layout. For $v=um$ and $z\in S_v$
+let $\rho_m(z)$ be the first $\min(h,n-i)$ letters of $mz$.
+Write $U_u(p)$ for the minimum cost of a path through $u$ ending
+in layout $p$.
+
+\begin{theorem}[Limited sender]
+An exact code with lookahead at most $h$ exists if and only if
+the request tree admits labelled partitions satisfying the
+following conditions.
+\begin{enumerate}
+ \item The root has one cell labelled by the initial layout.
+ Each leaf has a layout minimizing the full price including the
+ terminal conversion.
+ \item For each child cell $C$ at $v=um$, its image $\rho_m(C)$
+ lies in a single cell $D$ at $u$. If their labels are $f$ and $p$,
+ respectively, then
+ \[
+    U_u(p)+c_{i+1}(p,m,f)=U_v(f)<+\infty .
+ \]
+ \item At depth $i<n$, each cell is the parent of at most
+ $q_{i+1}$ cells across all next requests.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Group observations by their transmitted histories. A history fixes
+the requests already recovered and the decoder's current layout.
+Equal histories through the child have equal histories through
+the parent. An optimal path uses only shortest prefixes to its
+successive layouts. Distinct child cells of a common parent need
+different symbols, including cells for different requests.
+
+Conversely, assign distinct symbols to the children of each cell.
+The sender knows the current cell from its observation. Its
+projection is contained in the cell used one step earlier.
+The decoder can thus identify the child, its request and a
+minimizing transition from the previous layout. Induction gives
+cost $U_v(f)$ on arrival. The leaf condition gives global
+optimality.\qed
+\end{proof}
+
+This finite test may require enumeration of all partitions of a
+set of size exponential in $h$. On 24 three-block binary chains
+we compared it with direct construction of decoding trees.
+For each chain we used all 27 calendars with zero to two bits
+per packet and $h=0,1,2$. Both tests agreed in all 1,944 cases,
+including ties and absent exits~\cite{artifact}.
+
+\subsection{A strict separation}
+
+Consider four requests over $\{0,\ldots,7\}$. Each block allows
+either exit. The first is free. For $i=2,3,4$ the cost is one
+if the incoming layout differs from $\mathbf{1}_{m_i=0}$ and
+zero otherwise. The terminal cost is the final layout. Zero total
+cost forces each of the first three exits to indicate whether the
+next request is zero. Direct dispatch therefore needs exactly one
+future request.
+
+Allow packets of 5, 3, 3 and 3 bits. With $h=1$ the first packet
+is fixed once the first two requests are known. Fix them. The
+second packet must distinguish a zero third request from the
+seven nonzero ones. For each third request the third packet must
+also distinguish the two possible final tests. Hence at most four
+nonzero third requests can share a second packet. At least
+$1+\lceil7/4\rceil=3$ second symbols are needed.
+
+For a fixed first request, one first symbol can now cover at most
+$\lfloor8/3\rfloor=2$ second requests, because the receiver must
+recover each of them from a disjoint set of second symbols. A zero
+second request needs a separate first symbol. Thus $8(1+\lceil
+7/2\rceil)=40$ first symbols are necessary. Only 32 are available.
+
+With $h=2$ partition third requests into $\{0\}$, $\{1,2,3,4\}$
+and $\{5,6,7\}$. For each first request allocate one first
+symbol to a zero second request. Distribute the 21 combinations
+of a nonzero second request and a third-request group among three
+other first symbols, at most eight combinations per symbol.
+The second symbol identifies the combination within the group
+selected by the first symbol. The third identifies the third
+request within its group and the final test. The fourth gives
+the last request. The archive checks all 4,096 words. Thus two
+future requests are necessary and sufficient for this calendar.
+
+\subsection{Constructing an incremental sender}
+
+For the measured tables we use a sufficient packing rule.
+At a given prefix a rank denotes one packet history.
+Construct the ranks from the leaves upwards. At each child,
+connect two ranks if their continuations can begin with the same
+$h-1$ requests. All ranks in a connected component must have
+one parent rank. Indeed, the child request and these $h-1$
+requests are all the sender can observe beyond the parent prefix.
+Equality of parent ranks is transitive. For this construction
+$h\ge1$.
+
+Each component requires as many packet symbols as it has ranks.
+A parent layout is eligible if it can extend a shortest path to
+every rank in the component. Pack components into parent ranks
+of eligible layouts, respecting the available alphabet. To obtain
+the components one level earlier, start with all ranks connected
+at continuation length zero. For positive length $k$, join the
+parent images of each child component of length $k-1$ and take
+the transitive closure. This gives the required connections:
+a common continuation starts with the same child request, and
+any chain of equalities remains a chain after projection.
+
+We first reassigned symbols at fixed rank counts, then allowed new
+ranks at intermediate prefixes. The latter construction tries
+decreasing component size, request order with decreasing size
+within a request, and stable request order. Its failure gives no
+impossibility result. Every reported success is checked separately.
+For a fixed packet deadline, label active ranks by their histories
+up to that deadline. Propagate labels through subsequent requests.
+As soon as all labels agree the packet prefix is determined. Every
+rank has a complete extension, so disagreement certifies that the
+prefix is still ambiguous. Merging equal partitions preserves
+the count of words at each disclosure time.
+
+\begin{table}[htbp]
+ \caption{Maximum sender lookahead and serialized table sizes.
+ The three lookahead columns use the original assignment, regrouping
+ at fixed rank counts and construction with flexible ranks.}
+ \label{tab:sender}
+ \centering\small
+ \setlength{\tabcolsep}{4pt}
+ \begin{tabular}{@{}lrrrrrrr@{}}
+ \toprule
+ Profile & Bits & Initial & Original & Fixed & Flexible
+ & Sender (B) & Receiver (B)\\
+ \midrule
+ 2 A & 37 & 6 & 9 & 5 & 4 & 4,560 & 2,710\\
+ 2 B & 37 & 7 & 10 & 6 & 4 & 6,590 & 4,226\\
+ 2 A & 38 & 6 & -- & -- & 3 & 4,186 & 2,002\\
+ 2 B & 38 & 7 & -- & -- & 3 & 5,282 & 2,994\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Table~\ref{tab:sender} fixes the initial packet across payloads.
+Later packets carry three bits each until the total is reached.
+Dashes denote untested assignments for the indicated calendar.
+At 38 bits the direct dispatch lower bound of three is attained.
+At 37 bits we obtain an upper bound of four. Both payloads use
+five bytes if padded separately.
+
+\subsection{Storage and execution cost}
+
+For each request, the sender stores the next state and an offset
+into a vector of predecessor ranks and packet values. At most
+$h+1$ offsets are live. Starting from any surviving rank, following
+these links backwards recovers the oldest packet due. All paths
+give the same value by the observation test above. The construction
+uses $O(h+1)$ work per packet. We checked every stored link, the
+offline cost on all $2^{36}$ words per profile, and agreement
+with all 128 archived kernel sequences for each payload.
+
+We measured the 38-bit implementation on one Xeon Platinum 8573C
+thread using 4,096 uniform words per profile, five warm-up rounds
+and 31 rounds in random order~\cite{artifact}. Each method wrote
+twelve values per word. The sender wrote packet symbols. Other
+methods wrote kernel identifiers. We checked every result outside
+the timed region. The benchmark excludes compilation, transfer,
+waiting and inference.
+
+\begin{table}[htbp]
+ \caption{Control time in nanoseconds per plan. Parentheses give
+ the range of round means around the median.}
+ \label{tab:time-source}
+ \centering\small
+ \begin{tabular}{@{}lrr@{}}
+ \toprule
+ Operation & 2 A & 2 B\\
+ \midrule
+ Direct dispatch & 29.0 (26.8--32.7) & 32.3 (28.8--37.2)\\
+ Sender & 55.9 (52.3--60.0) & 55.9 (54.1--58.3)\\
+ Receiver & 13.2 (12.3--14.7) & 13.2 (12.7--14.7)\\
+ Both endpoints & 74.5 (69.4--79.1) & 74.3 (71.4--77.2)\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The receiver alone took less time than direct dispatch in all
+31 rounds on both profiles (Table~\ref{tab:time-source}). Running
+both endpoints on the same thread took longer in every round.
+The code is useful when the initial packet limit excludes sending
+the raw requests required before the first decision. With local
+access to those requests the direct implementation is preferable
+in these measurements.

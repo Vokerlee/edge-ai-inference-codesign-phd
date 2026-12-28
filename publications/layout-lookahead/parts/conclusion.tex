@@ -1,18 +1,16 @@
 \section{Conclusion}
 
-For two layouts the same obstruction determines when to wait and
-how much information can replace waiting. One conflicting pair
-prevents an early decision. A largest pairwise conflicting set
-determines the exact number of initial messages. On two ResMLP
-profiles this replaces three future requests with six initial
-bits. With one redundant bit, eight initial bits suffice for all
-price tables of this size. Both approaches require a producer that
-knows the word. Otherwise the earliest exact rule still applies.
+For two layouts a conflicting pair prevents an early decision.
+A largest pairwise conflicting set gives the exact number of
+initial messages. In two ResMLP profiles, six bits of advice
+eliminate the need for preview at the receiver. With joint coding
+the sender can operate at the minimum lookahead of three requests
+and deliver 38 bits per plan. The benefit is feasibility under
+an initial packet limit. Direct dispatch was faster when both
+endpoints ran on one thread.
 
-The guarantees concern a specified price table. A separate
-sensitivity analysis~\cite{artifact} considers hidden profiles.
-In a chronological check, three of four fitted excess bounds
-failed on later captures. Changing prices requires checking the
-policy again. No communication or inference speedup follows from
-the bit counts alone. A next step is to minimize table memory
-for a prescribed sequence of read deadlines.
+The guarantees concern a specified price table. In a chronological
+check, three of four fitted excess bounds failed on later
+captures~\cite{artifact}. Changing prices requires checking the
+policy again. Minimizing table storage for a given sender
+lookahead remains open.

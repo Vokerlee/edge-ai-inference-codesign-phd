@@ -16,7 +16,8 @@ send in advance for each allowed delay. We then let it encode
 requests and decisions together and determine how many bits must
 arrive before the first block. A single bit of redundancy reduces
 the worst initial read from linear to logarithmic in chain length
-for fixed-width requests.
+for fixed-width requests. We also bound the lookahead needed
+at the sender when its inputs arrive sequentially.
 
 \subsection{Related Work}
 
