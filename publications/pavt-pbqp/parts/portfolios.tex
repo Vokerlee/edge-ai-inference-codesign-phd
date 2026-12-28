@@ -72,7 +72,7 @@ worst-case expected rounds. Empty slots may use any full order.
 
 \paragraph{Finite checks.}
 We eliminated the unassigned variables by rational Schur complements
-at each prefix for sizes seven through twelve~\cite{exactcheck}.
+at each prefix for sizes seven through twelve~\cite{graphs}.
 We checked all distinguished positions, both starting costs and the
 binary objective on every assignment. For sizes seven to nine we
 also permuted the variables before elimination. For two orders
@@ -87,3 +87,105 @@ A bit here selects a fixed collection of orders. It does not encode
 the underlying residual vectors, the factor for computing bounds or
 a solution. A scheduler allowed to inspect the full residual before
 choosing the order is outside this information restriction.
+
+\subsection{Which order information is useful in practice?}
+
+We used the complete calibration replacement described above.
+For each decoder we solved the 2,112 new graphs in each of 32
+orders~\cite{graphs}. Eighteen are cyclic traversals in forward
+and reverse directions. Fourteen are additional permutations
+from NumPy's default generator with seed 4137, rejecting duplicates.
+For $p=1,2,4$ we selected a subset $A$ of $p$ orders to minimize
+\[
+  \sum_g \min_{\pi\in A} W_g(\pi),
+\]
+where $W_g(\pi)$ counts expanded prefixes of graph $g$ in order
+$\pi$. We enumerated all subsets using the work observed on the
+target graphs. At $p=32$ the library gives a separate best order
+for every graph. This is a retrospective comparison, with no charge
+for concurrent work by the other searches.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Ideal rounds in millions, summed over all graphs with
+ changed calibration inputs. Earlier orders were computed on the
+ original calibration inputs.}
+ \label{tab:transrace}
+ \begin{tabular}{@{}lrr@{}}
+ \toprule
+ Rule & TAESD3 & TAEF1\\
+ \midrule
+ Physical & 157.190 & 79.148\\
+ One fixed order per decoder & 91.796 & 49.046\\
+ One fixed order per layer & 87.128 & 43.917\\
+ Two simultaneous orders & 48.741 & 26.947\\
+ Four simultaneous orders & 36.703 & 21.569\\
+ All 32 orders & 29.093 & 17.223\\
+ One of 32 by weighted score & 43.014 & 27.651\\
+ Earlier layer average & 77.350 & 37.000\\
+ Earlier order for this channel & 90.599 & 49.944\\
+ Order of preceding channel & 110.895 & 68.333\\
+ Current volume order & 25.026 & 16.265\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The five-bit hint selects the first order maximizing the sum of
+volume scores weighted from nine at the first position to one at
+the last. It improves on one fixed order but loses to the best
+four-way race (Table~\ref{tab:transrace}). Unrestricted sorting
+has the freedom to choose among $9!$ orders. It saves work in
+aggregate even against all 32, but the library wins on 733 and
+721 individual graphs. Its largest counts are also smaller, at
+395,356 and 327,021 versus 532,762 and 350,644. A different library
+could change the outcome.
+
+As a control we gave each channel the order of its predecessor,
+wrapping within each layer. This preserves the distribution of orders.
+Volume on the actual graph used fewer expansions in every layer
+than either this control or using that channel's order from the
+earlier fit. Only two and one channel orders, respectively, were
+identical across fits. The earlier layer average sorts positions
+by their mean volume score over the 64 channels of the earlier
+fit. All methods solve the new graphs. We never reuse the old costs.
+
+\paragraph{Timed cancellation.}
+On the development graphs we selected the fixed groups by the same
+procedure, optimizing their ideal round counts on that sample.
+We placed tasks for a graph next to each other in an OpenMP queue
+with dynamic scheduling and chunk size one. Each task had an
+independent incumbent. After verifying the cost of a complete
+answer, the worker attempted an atomic update to claim the graph.
+The other tasks checked for cancellation at entry and every 128
+expansions. All returned costs and labels matched the reference.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Median milliseconds on 33 compact graphs per decoder.
+ Timings cover 15 shuffled rounds after one warm-up. Search includes
+ descent, corrections and synchronization. Total adds preparation
+ of all orders and guides in memory.}
+ \label{tab:racecosts}
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ & \multicolumn{2}{c}{TAESD3} & \multicolumn{2}{c}{TAEF1}\\
+ \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ Schedule & Search & Total & Search & Total\\
+ \midrule
+ One fixed order & 16.736 & 21.114 & 9.861 & 14.422\\
+ Two orders racing & 21.389 & 31.524 & 10.613 & 21.434\\
+ Four orders racing & 34.641 & 51.984 & 19.416 & 37.291\\
+ Trace & 10.565 & 17.211 & 6.827 & 13.974\\
+ Volume & 6.716 & 12.335 & 6.028 & 11.308\\
+ Volume, one worker & 16.132 & 20.820 & 13.519 & 18.737\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The first five rows of Table~\ref{tab:racecosts} use four workers.
+The median ratios of four-way race to volume time including setup
+were 4.298 and 3.297. Even the best fixed single order beat volume
+in zero and two rounds, respectively. Trace beat volume in zero
+and three rounds. Changing only the volume search from one to four
+workers gave median paired ratios of 2.392 and 2.238 in search or
+1.685 and 1.665 including setup.

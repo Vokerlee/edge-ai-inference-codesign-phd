@@ -1,25 +1,15 @@
 \section{Conclusion}
 
-The discrete tables of a squared-residual problem can hide
-information that determines the size of a search tree.
-We used the residual vectors to rank vertices, and an integer
-identity to correct the resulting approximate factorization.
-For two decoders on new calibration inputs, complete export with
-four workers was $5.64\times$ and $4.64\times$ as fast as split
-search after elimination. Ordering by trace gave similar total
-times to ordering by volume.
-Parallel generation of proposals mattered because it accounted
-for a substantial part of the work left after exact search.
-
-The practical result is a reproducible minimum of each rounded
-graph at fixed inputs. Reusing the solver certifies that all selected
-filters in a separate audit remain optimal under the stated rounding
-model. In one graph, any improvement over pair descent required
-changing at least eight labels. Replacing local search by exact search did not
-consistently improve the final image. A smaller search tree, a lower local loss and a better
-preview are distinct outcomes.
+The tables of a squared-residual problem can hide information that
+determines the search tree. Retaining inner products within each
+vertex allowed us to guide the search while preserving the original
+integer costs. On both batches it was faster to schedule graphs
+independently than to race fixed orders. Compared with reduced
+triple search, complete export with four workers was $5.64\times$
+and $4.64\times$ as fast. All filter decisions in a separate audit
+survived the specified table rounding. These guarantees concern
+local costs at given inputs. Final image error could increase.
 
 \paragraph{Reproducibility.}
-The experiment archives contain the cost tables for pilot graphs,
-source revisions, executable checks and matched timing records
-for the full export~\cite{records,orders,export}.
+We provide the graph instances, solver, checks and matched timing
+records~\cite{records,graphs}.

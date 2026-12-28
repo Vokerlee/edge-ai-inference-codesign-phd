@@ -24,7 +24,7 @@ before iterating over surviving triples~\cite{goldstein}.
 All solvers start from the same descent answer. The companion
 derives both controls.
 
-We used one host per decoder in each experiment~\cite{export}.
+We used one host per decoder in each experiment~\cite{graphs}.
 After a warm-up, we shuffled methods within each round. The schedule
 and order experiments used five rounds each, the confirmation twelve.
 Timing starts with the original weights and eight encoded photographs
@@ -74,46 +74,52 @@ complete export by $1.19\times$ and $1.16\times$. Relative to serial
 selection the gains were $1.41\times$ and $1.26\times$. These
 comparisons isolate scheduling from the choice of search bound.
 
-\subsection{Does the order transfer beyond the pilot?}
+\subsection{Should workers race or solve different graphs?}
 
-We fixed the volume score before measuring the remaining channels.
-For each decoder the pilot used channel $(23j)\bmod 64$ of layer
-$j=0,\ldots,32$. Omitting these positions leaves 2,079 graphs per
-model. This checks transfer across channels in the same architectures.
-We counted expanded prefixes separately from elapsed time.
+We tested fixed order races on the 66 archived graphs~\cite{graphs}. The library contains nine cyclic
+orders in each direction and 14 seeded random permutations.
+For each decoder and group size we chose the group minimizing
+the sum of the earliest expansion counts over its 33 graphs.
+This gives the fixed orders the benefit of hindsight.
 
 \begin{table}[htbp]
+ \caption{Ideal rounds in thousands, summed over graphs, and
+ median milliseconds per batch including setup. All schedules
+ share four workers. Volume assigns one order per graph.}
+ \label{tab:racebatch}
  \centering\small
- \caption{Search work outside the pilot in millions of expanded
- prefixes. Peak denotes the largest graph.}
- \label{tab:outside}
  \begin{tabular}{@{}lrrrr@{}}
  \toprule
  & \multicolumn{2}{c}{TAESD3} & \multicolumn{2}{c}{TAEF1}\\
  \cmidrule(lr){2-3}\cmidrule(lr){4-5}
- Order & Total & Peak & Total & Peak\\
+ Schedule & Rounds & Time & Rounds & Time\\
  \midrule
- Physical & 179.32 & 7.993 & 87.87 & 2.085\\
- Trace & 31.38 & 0.422 & 21.04 & 0.462\\
- Volume & 26.62 & 0.359 & 18.10 & 0.564\\
+ One fixed order & 1,243 & 21.11 & 623 & 14.42\\
+ Two orders racing & 887 & 31.52 & 386 & 21.43\\
+ Four orders racing & 685 & 51.98 & 328 & 37.29\\
+ Volume & 456 & 12.33 & 363 & 11.31\\
  \bottomrule
  \end{tabular}
 \end{table}
 
-Volume reduced work relative to the physical order on 1,930
-and 1,961 graphs and increased it on the remaining 149 and 118.
-Summed over the 63 retained channels, every layer benefited in
-both models. Compared with trace, volume reduced aggregate visits
-but increased the largest search on TAEF1 (Table~\ref{tab:outside}).
+We prepared all guides, then queued graph--order pairs on four
+OpenMP workers. The first completed proof cancels its competitors.
+On EPYC 9V74 hosts we shuffled schedules in 15 rounds after warm-up.
+On TAEF1, four orders reduced ideal rounds relative to volume
+(Table~\ref{tab:racebatch}), yet the workers performed a median
+1,302,537 expansions including cancelled work. Volume took less
+time in all rounds on both models. Median paired ratios of
+four-order to volume time were 4.30 and 3.30. This compares batch
+schedules with different preparation costs, not isolated latency.
 
-For the order experiment we used a Xeon 6973P-C and a Xeon
-Platinum 8573C, each reporting two cores with two threads per core.
-We used GCC 13.3 with \texttt{-O3}, native instructions, OpenMP and
-disabled floating-point contraction, NumPy 2.5.4 and PyTorch 2.11.0
-on CPU. With four workers, changing physical order to volume sped up
-search by $5.40\times$ and $3.54\times$. Including the score, permutation
-and factorization reduced these ratios to $2.92\times$ and $1.94\times$.
-The companion includes full timings and a one-worker control.
+\paragraph{Transfer.}
+We fixed the scoring rule before checking the other 2,079 channels
+per decoder. Against physical order, volume reduced expansions on
+1,930 and 1,961 graphs and increased them on 149 and 118.
+Search with four workers was $5.40\times$ and $3.54\times$ as fast.
+Including score, permutation and factorization reduced these
+ratios to $2.92\times$ and $1.94\times$. The companion reports
+absolute times, peak work and one-worker controls.
 
 \subsection{Comparison on new inputs}
 
@@ -141,12 +147,12 @@ the choice between two geometric orders.
 \paragraph{Independent comparison on one logical processor.}
 On the 66 development graphs from the compact replay, we compared
 the reconstructed physical-order search, reduced triples and
-ToulBar2~\cite{tb,packets}. Only the first receives the 324 extra
+ToulBar2~\cite{tb,graphs}. Only the first receives the 324 extra
 integers. Each process was pinned to one logical CPU. We shuffled
 graph and solver order in three rounds. Each time includes solver
 setup and search on one graph, excluding input generation, interpreter
 startup and file access. ToulBar2 received the feasible descent cost
 for free. All 594 assignments matched their reference costs on repricing. The residual method
-had lower median time than reduced triples on 64 graphs. At a median time of at most 10~ms, the three methods
-covered 65, 9 and 0 graphs, respectively. All searches completed.
-The companion reports absolute times and other thresholds.
+had lower median time than reduced triples on 64 graphs. Median
+times on TAESD3 were 1.51, 82.03 and 3,955.47~ms respectively,
+and on TAEF1 were 0.87, 60.18 and 3,223.00~ms.
