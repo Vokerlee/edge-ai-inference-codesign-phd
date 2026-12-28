@@ -18,7 +18,8 @@ Here $H$ and $f$ are evaluated at proposal zero as in
 Eq.~\eqref{eq:field}. To handle coincident alternatives set
 $\eta$ to $10^{-8}$ times the largest diagonal of $DHD^\mathsf{T}$,
 with a floor of $10^{-18}$. Multiply $V$ and $q$ by the same
-power of two (at most $2^{10}$), round to integers and denote the resulting rows by
+factor $2^j$ with $j\in\{0,\ldots,10\}$ and round to integers.
+Denote the resulting rows by
 $v_i(a)^\mathsf{T}$ and the vector by $p$. Set $v_i(0)=0$ and let
 $s$ be the square of the multiplier.
 
