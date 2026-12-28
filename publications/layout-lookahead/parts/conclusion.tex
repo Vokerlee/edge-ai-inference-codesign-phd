@@ -1,15 +1,9 @@
 \section{Conclusion}
 
-For a known profile with two boundary layouts, one dispatcher
-can commit at the first instant when no two continuations force
-opposite choices. An additional live tensor can invalidate this
-two-layout assumption. A future request depending on the pending
-kernel's output cannot be obtained by waiting. A controller must
-then restrict its requests or accept excess cost.
-
-When prices are uncertain, profile information and preview serve
-different purposes. Even two individually immediate policies may
-require full preview to achieve the best joint guarantee.
+With two layouts and known costs, dispatch can commit as soon as
+no two continuations force opposite choices. Requests depending on
+pending outputs can make waiting infeasible. Under price uncertainty,
+even two immediate policies may require full preview together.
 The ResMLP examples isolate two causes of loss from weighted
 prices. A useful path may lie above the lower convex hull, or two
 words may require different weights. A next step is to test how

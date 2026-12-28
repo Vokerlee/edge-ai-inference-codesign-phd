@@ -14,8 +14,12 @@ can be distinguished. Define
 Our target is the least $h$ attaining $R_{n-1}^{AB}$, which may be
 positive. We consider two interfaces. A shared \emph{layout} permits
 each profile to choose its cheapest kernel for that transition.
-A shared \emph{kernel} also fixes the implementation. For the latter
-we retain even alternatives that win neither profile in isolation.
+A shared \emph{kernel} also fixes the implementation. We retain kernels
+that win neither profile alone. The guarantee extends to every
+fixed interpolation of the two tables. For a given word, excess
+is the maximum over rival paths of a linear price difference.
+Its maximum on a segment occurs at an endpoint. This requires
+one coefficient across the whole word.
 
 \paragraph{The delay can span the whole chain.}
 Take one reachable layout. Give the first block two kernels with
@@ -40,7 +44,20 @@ At a request revelation, intersect the sets because the policy must
 handle every letter but may react differently to each. Induction
 on the remaining events proves the recursion. Store only minimal
 pairs. The least $z$ with $(z,z)$ feasible initially is $R_h^{AB}$.
-Frontiers can grow. This computation assesses a deadline offline.
+
+\paragraph{Compiling the policy.}
+Start with these two budgets. At each reveal choose a kernel and
+a minimal successor pair satisfying both inequalities. Discard unused
+slack and merge identical rows of (kernel, next row) in reverse
+order. After the initial preview, a request selects one cell.
+The last request drains the queue. We verify
+the binary tables by maximizing the difference from a rival path
+in the product of controller rows, pending masks and both layouts.
+This checks every word separately for each profile without using
+the budget recursion~\cite{artifact}. For ResMLP the full-budget
+kernel policies occupy 2,831 and 51,420 bytes, including offsets
+and excluding kernel descriptors. Reducing two-thread preview
+to one request takes 7,394 bytes and adds 7,492 ns of worst excess.
 
 \begin{table}[htbp]
  \caption{Minimum worst excess in ns with an unknown profile.
@@ -64,13 +81,9 @@ Frontiers can grow. This computation assesses a deadline offline.
 \end{table}
 
 \paragraph{Certificates on measured prices.}
-For each row of Table~\ref{tab:profiles} a single word attains
-the full-preview lower bound even after optimizing its complete
-path. To test that budget at a larger delay we use the shorter-delay
-policy wherever it already fits. Otherwise reveal requests up to
-the new limit and test every available action. A failure retains
-the conflicting words. We checked the recursion by explicit play
-on 525 small games~\cite{artifact}.
+For each interface in Table~\ref{tab:profiles}, one word suffices
+to prove the full-preview lower bound. We checked the recursion
+by explicit play on 525 small games~\cite{artifact}.
 
 For two-thread ResMLP with shared layouts, consider
 \[
