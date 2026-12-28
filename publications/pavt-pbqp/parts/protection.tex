@@ -110,3 +110,103 @@ one and four new graphs respectively. The two eight-way races
 also miss six. The result concerns the cost of a guarantee.
 The counts give little reason to add workers for mean throughput
 on this capture alone.
+
+\subsection{How much delay is unavoidable with fewer workers?}
+\label{sec:protected}
+
+Let $S_5$ denote the five-worker static race in the main paper.
+For any vector of positive integer counts $w$, let $F(w)$ be the
+first proof round of a timetable, and $F_5(w)$ the first proof
+round for $S_5$. These times are never measured in seconds.
+Among timetables meeting all original deadlines, minimize
+$\sup_w F(w)/F_5(w)$ with one worker dedicated to volume,
+free switching, one serial state per order, and no limit on active
+orders beyond the library. There is no feedback before the first
+proof. The same schedule prefix must serve every input.
+
+\paragraph{Exact feasibility criterion.}
+Assign each missed graph to a qualifying backup. Fix a candidate
+factor $\rho\ge1$. For each of the four protected orders add
+milestones requiring $k$ units by round $\lfloor\rho k\rfloor$
+for every positive integer $k$. The argument in
+Sect.~\ref{sec:fallback} proves necessity and sufficiency on
+arbitrary counts. In particular at round $T$ each protected order
+must have received
+\[
+ r_\rho(T)=\left\lceil (T+1)/\rho\right\rceil-1
+\]
+units or more. For unprotected orders take the reserve to be zero.
+Let $J=\{0,14,17,20\}$ be the protected fixed orders.
+With $b$ workers besides volume, feasibility for this assignment
+is equivalent to
+\begin{equation}
+ \sum_{j\in J}\max\{A_j(T),r_\rho(T)\}
+       +\sum_{j\notin J}A_j(T)\le bT
+ \label{eq:protected}
+\end{equation}
+for each integer $T$ through the last fitted deadline. Both sums
+range over fixed orders. Here $A_j$ is defined before
+Eq.~\eqref{eq:forced}. Since $b\ge4$, thereafter the four
+protected orders can all run continuously.
+
+\paragraph{A constructive proof.}
+Combine the fitted and protective milestones for each order.
+A requirement of $w$ units by round $d$ forces unit $k\le w$
+to finish by $d-w+k$. Use the earliest such deadline for each
+unit. These tightened deadlines strictly increase along an order.
+The number due by $T$ is the maximum of the demands from separate
+milestones. The reserve grows by at most one per round, so this
+gives exactly the left side of Eq.~\eqref{eq:protected} after
+summing across orders.
+
+In each round execute the next unit of the $b$ orders with
+earliest tightened deadlines, or all unfinished orders if fewer
+remain. At the start of round $t$, suppose all earlier deadlines
+are met and at most $b(T-t+1)$ units remain due by each $T\ge t$.
+This holds initially by Eq.~\eqref{eq:protected}. If at least $b$
+orders have pending units due by $T$, the step removes $b$ of
+them. Otherwise, each such order receives one unit. Strictly
+increasing deadlines then leave at most $T-t$ units per such
+order due by $T$. In both cases at most $b(T-t)$ remain.
+Taking $T=t$ proves the current deadlines. The invariant holds
+for every $T$ simultaneously, establishing sufficiency.
+
+\paragraph{Sharp values.}
+We searched over assignments of the 165 misses. For the upper
+bounds the verifier constructs the schedule from the archived
+assignment, breaking ties by order index. It checks every slot
+of all 195,680 rounds against every milestone~\cite{graphs}.
+A strictly smaller factor than $\rho$ would require
+$\lfloor(T+1)/\rho\rfloor$ units on each protected order by
+round $T$. Table~\ref{tab:sharp} lists the critical rounds and
+these stronger floors. The verifier assigns each indicated
+graph to each eligible order in turn and prunes whenever the
+sum of the resulting mandatory demands exceeds capacity at any
+listed round. With five workers the same assignment must pass
+both rounds. No assignment survives. Volume is included in the
+worker count. The main paper supplies the sharp value one for
+seven workers.
+
+\begin{table}[htbp]
+ \caption{Lower certificates for the slowdown relative to $S_5$.
+ States count partial assignments checked, including the empty one.}
+ \label{tab:sharp}
+ \centering\small
+ \begin{tabular}{@{}rrrrrr@{}}
+ \toprule
+ Workers & Factor & Graphs & Rounds & Strict floors & States\\
+ \midrule
+ 5 & $1159/642$ & 13 & 3,476 and 9,064 & 1,926 and 5,021 & 1,868\\
+ 6 & $983/873$ & 5 & 2,948 & 2,619 & 73\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The factor measures a worst-case guarantee. On the original
+graphs the five-worker construction finished earlier than
+$S_5$ on 11 graphs and later on 1,140. For six workers the counts
+were 14 and 774. On retrospective replay of the new calibration
+the two schedules missed 18 and 10 deadlines compared with nine
+for $S_5$. Both stayed within the stated factors. For a workload
+prioritizing average rounds, these results favor the static
+comparison over the two exhibited schedules.
