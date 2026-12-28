@@ -1,9 +1,6 @@
 \section{Experiments}
 \label{sec:experiments}
 
-We use the same request and implementation space for all planners
-in each comparison. Timings distinguish planning from execution.
-
 \subsection{Blocks, layouts and requests}
 
 \paragraph{MobileNetV2.}
@@ -44,14 +41,11 @@ requests. It does not evaluate how a controller should choose them.
 
 \subsection{Cost measurements and correctness controls}
 
-We use pretrained checkpoints and the block implementations archived
-with the cost data~\cite{artifact}. On an Intel Xeon 6973P-C we obtain
-two profiles per network for each of one and two compute threads,
-using PyTorch 2.11.0 on CPU with FBGEMM. Batch size is one. We use
-one calibration image for pricing. Each timing uses three warm-ups and
-the median of 21 samples. We retain both captures, including cases in
-which the inferred horizon differs. The measurements describe a
-particular set of kernels and runtime settings.
+For each pretrained network we record two CPU profiles per thread
+count on a Xeon 6973P-C using PyTorch 2.11.0 with FBGEMM, one
+calibration image and batch size one~\cite{artifact}. Each cost
+is the median of 21 samples after three warm-ups. We retain both
+captures even if their horizons differ.
 
 We checked delay counts by direct simulation of grouped prefix states.
 The unrestricted recurrence used at most 35 records per layer.
@@ -187,17 +181,12 @@ kernel execution~\cite{artifact}.
 
 \subsection{Do the selected kernels run faster?}
 
-For each profile we replay four previously recorded requests and a
-fifth word chosen to maximize the greedy excess in that table. The
-first four come from different calibration error budgets in the
-archive. They provide fixed examples, with no accuracy interpretation
-in this experiment. We include the full model, conversions and dynamic
-quantization. Each distinct route is executed on ten other images,
-using four warm-ups and 50 shuffled rounds with each image reused
-five times. Repeated images are timing repetitions. The archive reports the numerical difference
-against the offline route for each request and the agreement of the
-largest output score's index. Ten images cannot establish classifier
-accuracy.
+Per profile we replay four archived words from different calibration
+budgets and one maximizing greedy excess. Each route runs the full
+model with conversions and dynamic quantization. After four warm-ups,
+50 shuffled rounds reuse ten other images five times each.
+We report numerical deviations and top-class agreement in the
+archive~\cite{artifact}. This timing sample cannot establish accuracy.
 
 For the selected stress words of ResMLP 2 A and 2 B, medians for
 offline and greedy execution were 17.678 versus 17.954 ms and 16.594
