@@ -7,6 +7,10 @@ order in the conference form, title page, running head and metadata.
 
 ## Start here
 
+[Check the order-separation proof without model downloads](https://github.com/Vokerlee/tensor-inference-experiments/blob/715eb2a9e4ee5396fb474a45643bb73a4c20e7e5/scripts/pbqp_separation.py).
+Run `python3 -B scripts/pbqp_separation.py` from the linked experiment
+revision. It uses only the standard library.
+
 [Export a decoder and interpret its rounding audit](https://github.com/Vokerlee/tensor-inference-experiments/blob/ffe5c8d0bc4ee4f674a14ea7ee99f74e9e1f2c17/docs/pbqp-certified-export.md) ·
 [Certificate](parts/corrections.tex) · [Search trees](figures/separation.tex)
 
