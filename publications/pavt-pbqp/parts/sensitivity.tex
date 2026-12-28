@@ -76,8 +76,7 @@ tensors, separate from the complete second shard~\cite{records}.
 For each of 10,000 bootstrap draws, resample eight fitting sets
 and 32 images independently with replacement. Keep the same
 Cartesian product of indices for every rule. This accounts for
-the repeated use of each file and each image. These descriptive
-intervals use only eight fitting sets. They do not measure
+the repeated use of each file and each image. The intervals in Table~\ref{tab:fitinputs} use only eight fitting sets. They do not measure
 uncertainty across models or families of generators.
 
 \begin{table}[H]
@@ -86,6 +85,7 @@ uncertainty across models or families of generators.
  against published RGB and multiplied by $10^6$. Gain compares
  the joint mean with the indicated control. A win means a lower
  mean for the joint file on one set of calibration inputs.}
+ \label{tab:fitinputs}
  \begin{tabular}{@{}lrrrr@{}}
  \toprule
  Rule & MSE & Gain & 95\% interval & Wins of 8\\
@@ -126,8 +126,7 @@ remainder calculation as the physical factor.
 
 For the coarse guide, divide the archive's integer vectors and
 center by a common power of two sufficient to bring all magnitudes
-to at most 127. Round and multiply back by that power. This tests
-the effect of lower resolution. Computation still uses 64-bit
+to at most 127. Round and multiply back by that power. Table~\ref{tab:guidequality} measures the resulting search work. Computation still uses 64-bit
 integers.
 
 \begin{table}[H]
@@ -135,6 +134,7 @@ integers.
  \caption{Prefixes visited by the same recursive solver on 33 rows
  per decoder with exact correction. All four settings reproduce
  every archived label.}
+ \label{tab:guidequality}
  \begin{tabular}{@{}lrr@{}}
  \toprule
  Guide & TAESD3 & TAEF1\\
