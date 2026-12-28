@@ -35,5 +35,7 @@ one can commit without delaying any later decision. In the measured
 examples the maximum necessary delay varied from zero to three
 requests. The observed rarity of the longest delay makes the choice
 between a fixed interface and occasional waiting a concrete design
-decision. The guarantee applies to the captured costs and the
-allowed request set.
+decision. When the active profile is unknown, the summed-cost test
+determines whether more information about the requests can suffice.
+In one model the two captures always admitted a common layout path.
+In the other, some requests required a profile-specific layout.
