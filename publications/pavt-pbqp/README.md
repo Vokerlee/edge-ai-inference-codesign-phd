@@ -126,3 +126,11 @@ Keep program code, large data and per-run outputs out of this directory.
 Check the final template and author fields against the instructions
 from the [INTELS author portal](https://intels-conf.ru/welcome/submission-and-registration/)
 or the [PCT author site](https://pavt.susu.ru/2027/attendees/authors.html) before submission.
+
+## Source archive
+
+The proof job produces a separate source ZIP for the article, proceedings edition and supporting experiments.
+Use the entry file specified in `BUILD.txt`. A clean build with the
+listed TeX packages needs no class download. The workflow compares
+extracted text and a rendering of every page with the original build.
+The source archive excludes reviewer notes and build logs.

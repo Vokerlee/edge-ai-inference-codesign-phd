@@ -56,3 +56,11 @@ The proof workflow also checks the log and exports page previews.
 The count over all words is separate from the benchmark on seeded words.
 The native dispatcher timings exclude neural computation. The full model
 replay measures execution of selected routes, including conversions.
+
+## Source archive
+
+The proof job produces a source ZIP for the proceedings article.
+Use the entry file specified in `BUILD.txt`. A clean build with the
+listed TeX packages needs no class download. The workflow compares
+extracted text and a rendering of every page with the original build.
+The source archive excludes reviewer notes and build logs.

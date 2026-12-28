@@ -5,6 +5,7 @@ on:
             - 'publications/pavt-pbqp/**'
             - 'publications/scripts/llncs.mk'
             - 'publications/scripts/check_conference_pdf.py'
+            - 'publications/scripts/package_manuscript.py'
             - '.github/workflows/pavt-manuscript.yml'
 permissions:
     contents: read
@@ -35,6 +36,7 @@ jobs:
                       pdftotext -layout "$file" "proof/${prefix}text.txt"
                       pdftoppm -scale-to 860 -png "$file" "proof/${prefix}page"
                       python3 -B ../scripts/check_conference_pdf.py "$file"
+                      python3 -B ../scripts/package_manuscript.py "$file" "proof/pavt-pbqp-$name-source.zip"
                       if grep -E 'undefined references|undefined citations|Missing character|Overfull|LaTeX Warning: (Reference|Citation|Label)' "build/$name.log" || grep -F '??' "proof/${prefix}text.txt"; then
                           exit 1
                       fi
