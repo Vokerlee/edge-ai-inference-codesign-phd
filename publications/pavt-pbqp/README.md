@@ -63,11 +63,19 @@ See the [verification](parts/verification.tex) and [release checklist](checks.md
 ## Rebuild and update
 
 Run `make -C publications/pavt-pbqp` from the repository root.
-The main PDF is `publications/pavt-pbqp.pdf`. The detailed controls are in `publications/pavt-pbqp-evidence.pdf`. Use the manuscript workflow
+The three targets share the same sources and keep the evidence separate.
+
+- `publications/pavt-pbqp.pdf` is the article in the review layout.
+- `publications/pavt-pbqp-ccis.pdf` uses the checksum-pinned Springer LLNCS class.
+- `publications/pavt-pbqp-evidence.pdf` contains supplementary controls.
+
+The first proceedings build uses curl and sha256sum to obtain the CTAN
+class. The authors must supply their approved affiliations and contact
+details before submission. Use the manuscript workflow
 to inspect rendered pages and the final pass log. All graphics originate
 from the equations or linked records. For each revised claim change its
 source file, the corresponding gate and the pinned evidence in the same PR.
 Keep program code, large data and per-run outputs out of this directory.
-The article class is for review. Obtain the current proceedings template
+Check the final template and author fields against the instructions
 from the [INTELS author portal](https://intels-conf.ru/welcome/submission-and-registration/)
 or the [PCT author site](https://pavt.susu.ru/2027/attendees/authors.html) before submission.

@@ -3,6 +3,7 @@ on:
     pull_request:
         paths:
             - 'publications/pavt-pbqp/**'
+            - 'publications/scripts/llncs.mk'
             - '.github/workflows/pavt-manuscript.yml'
 permissions:
     contents: read
@@ -14,19 +15,21 @@ jobs:
             - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
               with:
                   persist-credentials: false
-                  sparse-checkout: publications/pavt-pbqp
+                  sparse-checkout: |
+                      publications/pavt-pbqp
+                      publications/scripts
             - run: |
                   sudo apt-get -qq update
                   sudo apt-get install -y --no-install-recommends latexmk texlive-latex-recommended texlive-latex-extra texlive-pictures lmodern poppler-utils
             - working-directory: publications/pavt-pbqp
               run: |
                   set -eu
-                  make
                   mkdir proof
-                  cp ../pavt-pbqp*.pdf build/article.log build/evidence.log proof/
-                  for name in article evidence; do
+                  make || { cp -f build/*.log proof/ || true; exit 1; }
+                  cp ../pavt-pbqp*.pdf build/article.log build/evidence.log build/ccis.log proof/
+                  for name in article evidence ccis; do
                       prefix=""
-                      if [ "$name" = evidence ]; then prefix="evidence-"; fi
+                      if [ "$name" != article ]; then prefix="$name-"; fi
                       file="build/$name.pdf"
                       pdftotext -layout "$file" "proof/${prefix}text.txt"
                       pdftoppm -scale-to 860 -png "$file" "proof/${prefix}page"
