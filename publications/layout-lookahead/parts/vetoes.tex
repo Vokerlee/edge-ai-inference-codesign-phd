@@ -1,0 +1,229 @@
+\section{Replacing a fixed schedule under runtime vetoes}
+\label{sec:replacement}
+
+A deployment can use several price tables even if each invocation
+uses only one. For example, a runtime may select its thread count
+at launch. The application owner wants one precision policy to
+validate across the configurations. The kernels that implement a
+given mask can still depend on the configuration. This differs
+from an invocation whose prices change between blocks.
+
+\subsection{A common menu with local kernels}
+
+Let $J$ be a finite nonempty set of known profiles. All have the
+same block order and mask meanings. Let $L_j$ be the greatest
+recoverable language at zero excess for profile $j$, if it exists.
+For the following construction we require the cardinality certificate
+from Sect.~\ref{sec:singlecontroller} at zero excess. In particular,
+if a largest local dispatcher accepts as many words as are
+individually supportable, its language is $L_j$.
+
+\begin{proposition}
+The greatest common language with a launch-time choice of local
+dispatcher is $L=\bigcap_{j\in J}L_j$.
+\end{proposition}
+\begin{proof}
+Every common word must be supportable in every configuration.
+Conversely, the zero completion of every prefix of a word in $L$
+belongs to every $L_j$ and hence to $L$. Restrict the dispatcher
+of profile $j$ to these common choices. Its kernel path for each
+remaining word is unchanged and still optimal.\qed
+\end{proof}
+
+Simultaneously advance the local menu states under the same mask.
+Discard transitions missing on any profile. Merge nodes with the
+same masks and the same respective successor languages, starting
+from the last cut. This produces a common acyclic graph of legal
+precision sequences. Its merging step ignores kernel identifiers.
+At execution time advance the selected local dispatcher separately
+or precompute the reachable pairs of common and local states.
+
+On 24 ResMLP profiles, the common graph has 50 nonterminal states
+and $5\,593\,184\,698$ paths. The largest product of independent menus
+containing zero at every block has $1\,792$ words. To compute it,
+propagate the set of all states reachable under a partial product.
+Try each subset of their common outgoing masks containing zero.
+Multiply its size by the largest suffix product from the union of
+its successors and take the maximum. At the terminal cut the
+product is one. This recurrence is exact because a fixed next
+menu must be valid after every earlier history.
+
+\paragraph{Adding a deployment.}
+Take the product of the existing menu with the new certified local
+table. A breadth-first traversal identifies a shortest excluded
+prefix, if any. Completing it with zeros gives an explicit lost
+word. In check 47 the 16 original profiles support $10\,006\,023\,078$
+common words. Neither of the next two one-thread captures alone
+excludes a word. Each of the next two two-thread captures excludes
+the prefix $(0,6)$. The final pool includes four further captures
+obtained during labeled inference. These are repeated measurements,
+not 24 different processors.
+
+\subsection{What can be changed without increasing any price}
+
+A bit $a_i$ arrives at block $i$. A veto ($a_i=0$) forces FP32.
+Approval ($a_i=1$) permits masks from a specified alphabet $A_i$
+containing zero. A fixed schedule $h=(h_1,\ldots,h_n)$ issues
+$b_i=a_i h_i$. We require $b(a)\in L$ for every bit stream $a$.
+For masks $x,y$ write $x\preceq y$ if every set bit in $x$ is
+also set in $y$. A replacement issues $m_i$ on observing
+$a_1,\ldots,a_i$. For every stream it must satisfy
+\begin{align}
+ &m\in L,\qquad b_i\preceq m_i,\qquad
+ m_i\in A_i,\qquad a_i=0\ \Longrightarrow\ m_i=0,
+ \label{eq:preservebits}\\
+ &\opt_j(m)\le\opt_j(b(a))\qquad (j\in J).
+ \label{eq:preserveprice}
+\end{align}
+The first condition retains all approved INT8 products. The second
+compares complete prices including terminal layout restoration.
+We call the set of bit streams with $m\ne b(a)$ the change set.
+It records where additional low-precision work can be issued.
+A strict price decrease is a separate measurement.
+
+The order on change sets is related to dominance in reactive
+synthesis~\cite{dominance}. Here the comparison holds the input
+bits fixed. The constraints quantify over all streams, and a
+first difference in the issued prefix is irreversible. These
+properties permit a single policy to realize the union of all
+attainable change sets. In particular, we do not compare two
+controllers whose inputs react differently to earlier rounding.
+
+\paragraph{Viability test.}
+At cut $i$ let $u,v$ be the issued and reference prefixes.
+Reject $u$ if it leaves the common graph or if, for some $j$,
+\begin{equation}
+ \opt_j(u0^{n-i})>\opt_j(v0^{n-i}).
+ \label{eq:vetoend}
+\end{equation}
+An adversary could otherwise veto every remaining block.
+A surviving terminal pair is viable. At an earlier cut a surviving
+pair is viable exactly when $(u0,v0)$ is viable and at least one
+$(ux,vh_{i+1})$ is viable with $x\in A_{i+1}$ and
+$h_{i+1}\preceq x$. Concatenation is denoted by juxtaposition.
+Both children are necessary because the bit arrives before the
+mask is chosen. Sufficiency follows by joining their continuation
+policies. Memoization can reuse equal prefix pairs. The reference
+alone is feasible at the root.
+
+\begin{theorem}[First viable change]
+Until the first change, on each approval choose a viable proper
+superset of the reference mask whenever possible. After the first
+change follow any viable policy. The resulting change set contains
+the change set of every policy satisfying
+Eqs.~\eqref{eq:preservebits} and~\eqref{eq:preserveprice}.
+\end{theorem}
+\begin{proof}
+Fix a stream changed by another admissible policy and consider the
+first position where its output differs from the reference. If
+our policy has already changed an earlier mask, the stream belongs
+to its change set. Otherwise both policies have identical issued
+and reference prefixes. The other policy witnesses a viable
+proper superset at this approval. Our policy therefore changes
+a mask at this position as well. Viability enforces both constraints
+on every branch.\qed
+\end{proof}
+
+This proves optimality for every distribution on exogenous bit
+streams when the reward is one for any change. It gives no
+optimality guarantee for total savings, added INT8 work or accuracy.
+The prefixes can require exponential space offline. With at most
+$k$ masks per block, a direct tree has at most $(1+k)^i$
+histories at depth $i$, since a veto has one response and an
+approval has at most $k$. After synthesis only a binary decision
+tree is needed. Merge identical pairs of labeled continuations
+from the leaves upwards. When fusing with the local kernel table,
+an entry gives the mask, kernel identifier and next state.
+
+\subsection{Fixed schedules and independent checks}
+
+For a cost control minimize $\sum_{j\in J}\sum_a\opt_j(b(a))$
+over fixed $h$ satisfying the common menu constraints. All
+profiles and bit streams receive equal weight. For a fixed schedule
+prefix, keep the set of reachable common nodes and a histogram
+of local states and layouts on each profile. To append $h_i$,
+advance each entry under both zero and $h_i$, including both
+copies when $h_i=0$. Charge each edge once per incoming history
+and multiply by $2^{n-i}$ for unread bits. Include final restoration
+on the last edge. To bound the remaining price from below,
+allow the response to each future approval to depend on the
+profile and the local state. The minimum over that relaxation
+is a lower bound since every fixed continuation is still legal.
+Prune a schedule prefix if this bound plus the accumulated price
+meets or exceeds a known feasible price.
+
+Check 51 counts all completions of pruned prefixes, verifies
+terminal prices independently by offline optimization and
+repeats the search without pruning in the three smaller cases.
+The second control in check 50 maximizes nominal INT8 work
+on the all-approved input. It has a unique maximizer in each
+of these four settings. Both controls support every veto pattern.
+The set of fixed schedules counts different choices of $h$.
+The $1\,792$ words above instead describe one product menu that
+can offer several masks per block.
+
+\begin{table}[tb]
+\centering
+\caption{Changes from the minimum price fixed schedule across
+all $4\,096$ streams. The last column gives the range over profiles
+of the percentage reduction in summed price.}
+\label{tab:changed}
+\begin{tabular}{@{}rlrrrr@{}}
+\toprule
+$|J|$ & Masks & Schedules & Upper & Changed & Reduction (\%)\\
+\midrule
+2  & Whole   & 256                  & 2\,368 & 2\,368 & 2.98--3.22\\
+2  & Partial & 2\,377\,452\,288     & 0      & 0      & 0\\
+24 & Whole   & 4                    & 2\,368 & 2\,368 & 3.89--6.67\\
+24 & Partial & 3\,472               & 3\,536 & 2\,176 & 1.70--3.32\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Whole-block approval permits masks 0 and 7. Partial approval
+permits all eight masks. The two profiles in Table~\ref{tab:changed}
+are the final one- and two-thread captures. The upper bound
+counts streams with at least one possible first change that
+passes Eq.~\eqref{eq:vetoend} and the common menu test. For 24
+profiles with partial approval, it overcounts by $1\,360$ because
+other future approvals can make the change unsafe. For the pair
+with partial approval, the cheapest fixed schedule always uses
+mask 6 on approval. No first addition of the token product passes
+even the zero suffix test. Every actual change in the table
+strictly reduced price on every participating profile.
+
+\paragraph{Why a work objective can mislead.}
+For a ResMLP block one unit represents $4\cdot196\cdot384$
+multiply-accumulates. The token product accounts for 49 units
+and each channel product for 384. For the two-profile partial
+case, start with the maximum work schedule. Maximize expected
+INT8 work under uniform bits subject to Eq.~\eqref{eq:preservebits}
+alone. At each approval, compare the immediate work plus expected
+continuation work among viable supersets. At a veto follow zero.
+Checks 48 and 49 find $3\,136$ changed streams, with a price
+increase on at least one profile on every one of them.
+
+\paragraph{A family with an increasing work gap.}
+For $n\ge2$ let both layouts allow both requests 0 and 1, with
+zero terminal cost. From either initial layout the first block
+charges $(2,3)$ for request 0 and $(2,1)$ for request 1, indexed
+by exit. At every later block, rows denote entry and columns exit,
+\[
+ C(0)=\begin{pmatrix}2&5\\5&2\end{pmatrix},
+ \qquad
+ C(1)=\begin{pmatrix}4&3\\4&1\end{pmatrix}.
+\]
+After a first zero, exact recovery forces layout 0 after every
+further zero. If the first one occurs later, its least price from
+layout 0 is three. An offline path pays one extra unit at the
+first block and saves two at that first one. Thus such a prefix
+fails the recovery test. A first one instead enters layout 1,
+from which every suffix attains its per-block minima. The greatest
+language is $\{0^n\}\cup 1\{0,1\}^{n-1}$. Only the first block
+can offer an independent nonzero choice. The conditional policy
+serves every approval after initial approval and no approvals
+after initial veto. It retains all fixed commitments, saves one
+unit per extra approval and serves $(n+1)/4$ blocks on average
+under uniform bits, versus $1/2$ for the best independent schedule.
+Check 49 verifies lengths two through ten. These are constructed
+prices, separate from the CPU measurements.
