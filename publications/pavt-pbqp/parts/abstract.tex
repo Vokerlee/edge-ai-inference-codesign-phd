@@ -1,25 +1,25 @@
 \begin{abstract}
-How many parallel searches are needed to avoid a poor vertex
-order? For partitioned Boolean quadratic programming (PBQP)
-with squared residuals, identical cost tables can conceal search
-trees of linear and exponential size. We retain inner products
-between mutually exclusive labels to order the vertices and
-correct factorization errors in integer arithmetic.
+The time to prove optimality in parallel graph search can depend
+strongly on the order of the vertices. Committing workers to a few
+successful orders leaves other inputs unprotected. We study this
+tradeoff for partitioned Boolean quadratic programming (PBQP)
+with squared residuals. Identical discrete costs can conceal search
+trees of linear and exponential size. Our solver retains inner
+products between mutually exclusive labels to order the vertices
+and corrects the search bound in integer arithmetic.
 
-We require a proof on every graph within twice the fewest
-expansions among 32 fixed orders. On 2,112 filter graphs from
-each of two image decoders, dedicated searches need 14 and 18
-workers. Adding one order computed from the residual reduces
-these minima to five and eight. Allowing free suspension and
-resumption reduces them to four and five. We prove necessity
-by bounding the work available by a common time and exhibit
-one five-worker schedule covering all 4,224 inputs.
+We require a proof within twice the best expansion count among
+32 fixed orders on each of 4,224 image decoder graphs. One
+resumable schedule meets this target on five workers. Four cannot.
+On eight workers we determine the cost of protecting arbitrary
+positive work counts as well. The smallest integer worst-case
+factor rises from four to eight when the recorded deadlines
+are imposed. We give schedules and matching capacity bounds
+under free switching.
 
-For batch throughput, assigning different graphs to four workers
-was 4.30 and 3.30 times as fast as racing four fixed orders in
-separate trials. Complete decoder preparation was 5.64 and 4.64
-times as fast as exact triple search after label elimination with
-the same number of workers and identical output files.
+In separate four-worker trials, complete preparation of two decoders
+was 5.64 and 4.64 times as fast as exact triple search after label
+elimination. The output files matched byte for byte.
 \ifdefined\ccisformat
     \keywords{Partitioned Boolean quadratic programming \and Parallel search
     \and Branch and bound \and Weight quantization}

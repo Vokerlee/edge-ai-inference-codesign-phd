@@ -341,3 +341,61 @@ no optimality claim for these last two bounds.
  \bottomrule
  \end{tabular}
 \end{table}
+
+\subsection{How much protection must a fitted schedule give up?}
+\label{sec:fallback}
+
+Fix eight workers, the number needed for the dedicated TAEF1
+race with volume. Consider one timetable serving all graphs until
+the first proof. Besides meeting all recorded deadlines, require
+a proof by round $R m$ for every vector of positive integer
+expansion counts. Here $m$ is the smallest among the 32 fixed
+counts and $R$ is a positive integer. The volume order may have
+any count. This adversary need not represent a realizable PBQP
+instance.
+
+\paragraph{Necessary and sufficient reserve.}
+Every fixed order must receive at least $k$ slots by round $Rk$
+for every positive integer $k$. Otherwise give just that order
+count $k$ and give every other search count $Rk+1$. Conversely,
+apply the condition to a best fixed order with $k=m$. With no
+fitted constraints, the first slot of each fixed order requires
+at least four rounds. Cycling eight workers through 32 orders
+attains four.
+
+\paragraph{Lower bound with fitted deadlines.}
+At $T=7\,306$, factor seven requires $b_j=1\,043$ slots for
+each fixed order. Put $b_j=0$ for volume. In Eq.~\eqref{eq:charge}
+replace $a_{gj}(T)$ by $\max(0,a_{gj}(T)-b_j)$ and interpret
+$k$ as extra service. The same proof gives
+\[
+  \sum_g y_g\le 8T-\sum_j b_j .
+\]
+Our rational weights sum to 25,604 against only 25,072 available
+slots. The verifier reconstructs each threshold, sums the weights
+at every distinct level, and checks the inequalities using
+integers~\cite{graphs}. This excludes every $R\le7$.
+
+\paragraph{Matching schedule.}
+Split time into frames of eight rounds. Run volume continuously
+and use the other seven workers for the 32 fixed orders. For the
+165 graphs missed by volume, require a backup to finish by the
+last complete frame ending at or before its deadline. At each of
+these frame boundaries $f$, also require cumulative service
+$s_j(8f)\ge f$ for each fixed order $j$. Add these requirements
+to the interval flow construction of Sect.~\ref{sec:pause}.
+We use the resulting integer amounts as follows.
+
+Within an interval of $L$ frames, distribute units cyclically
+across the frames. Process orders consecutively without resetting
+the cycle at order boundaries. The total load per frame is at most
+$7\cdot8$ since loads differ by at most one. For each order
+receiving $z$ units in this interval, each frame receives either
+$\lfloor z/L\rfloor$ or $\lceil z/L\rceil$, at most eight.
+Consequently its surplus $s_j(8f)-f$ is monotone within the
+interval. Nonnegative surpluses at the endpoints imply that
+every frame meets the reserve. Wrap the units across the seven
+workers within each frame as before. After frame 24,460, repeat
+a frame giving every fixed order one slot. The verifier reconstructs
+every round of the finite prefix and checks all 4,224 deadlines.
+This proves attainability without predicting wall time on a new graph.
