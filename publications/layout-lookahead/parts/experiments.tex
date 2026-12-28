@@ -51,7 +51,7 @@ checked queue lengths on 350 chains, $B_h$ on 480 cases and delay on
 320 chains. Both tie orders matched earliest times and offline prices
 on 16,128 words from 384 chains with ties and missing exits.
 
-\subsection{How often is waiting necessary?}
+\subsection{Distribution of required lookahead}
 
 \begin{table}[t]
  \caption{Fraction of all words by minimum peak delay, in percent.
@@ -128,34 +128,17 @@ unrestricted words. With the same allowance from all INT8, all 37
 permit immediate decisions. In both profiles it takes ten changes
 from all INT8 before delay two fails.
 
-\paragraph{Which flags must arrive early?}
-If precision flags can arrive separately, assign each bit $b$ of
-block $j$ a fixed release block $t_{jb}\le j$. Minimize total lead
-$\sum_{j,b}(j-t_{jb})$. Two words agreeing through block $i$
-and forcing opposite exits there must differ in some flag released
-by $i$. This condition also suffices. Apply Lemma~\ref{lem:extend}
-to completions consistent with all visible bits. Revelations only
-shrink this set. We propagate pairs of suffix prices backwards by
-Eq.~\eqref{eq:update}, retaining minimal sets of differing bits.
-Prepending a pair of masks adds the same differences to all
-realizations of a given price pair. Without exit ties, single-bit
-differences suffice. Between opposite words flip one differing bit
-at a time. Some flip must reverse the unique exit. With ties, the
-intermediate words could allow both exits.
+\paragraph{When masks can arrive one flag at a time.}
+Two words forcing opposite exits must be distinguished by a
+released flag at that cut. This also suffices by
+Lemma~\ref{lem:extend}. In ResMLP 1 B only the token precision
+of block five is needed early, at block four.
+In 2 A and 2 B, peak early flag counts are nine and eight.
+Each early flag is forced by words differing on that bit
+alone~\cite{artifact}. Reordering unchanged bits therefore
+requires twelve and eleven initial bits, including the first mask.
 
-In ResMLP 1 B, only token mixing at block 5 must be announced
-at block 4. The words \texttt{000110000000} and
-\texttt{000100000000} force opposite exits there. Total lead falls
-from 33 to one. In 2 A and 2 B it falls from 90 to 54 and 42.
-Peak early storage remains nine bits in 2 A. Each early bit
-has a witness differing in that bit alone. We verified sufficiency
-over all words and checked the method on 120 enumerated games
-allowing ties~\cite{artifact}.
-On eight profiles, the flag-driven and full-word planners chose the
-same kernels in 46 cases. Their outputs matched exactly on ten images
-per case, including both paths of the one-bit example.
-
-\subsection{How much initial information replaces a window?}
+\subsection{Minimum initial message length}
 
 Table~\ref{tab:messages} uses the same costs and all legal requests.
 Each row has a matching set of incompatible words. We priced
@@ -205,7 +188,24 @@ With only five bits, the least worst excess at zero preview is
 all seven budgets by tracking accumulated loss for each message
 and checks 720 small cases by enumeration~\cite{artifact}.
 
-\subsection{How much would a shorter window cost?}
+\paragraph{Joint code.}
+For a payload of $P$ bits allow $r$ bits before block one and
+three more per block until the payload ends. Theorem~\ref{thm:packet}
+gives the least $r$ for all $2^{36}$ ResMLP words. At $P=36$
+it is 12 and 11 bits in 2 A and 2 B. At $P=37$ it falls to
+\emph{six and seven}. Reading three future masks in full requires
+12 startup bits. Sending a separate six-bit index and unmodified
+masks requires nine startup bits and 42 in total.
+
+Our 37-bit decoders occupy 3,030 and 4,610 bytes. Each packet
+selects a kernel identifying the mask and a successor state.
+We checked every accepted stream symbolically and recovered
+all 128 archived two-thread routes. Exhaustive decoding trees
+confirmed the test on 2,160 small instances~\cite{artifact}.
+The tradeoff concerns bit availability. Both payloads occupy
+five bytes if padded separately.
+
+\subsection{Worst-case cost of limited lookahead}
 
 Table~\ref{tab:price} reports the minimax values. We repriced
 maximizing words and checked the recursion by direct enumeration
@@ -249,23 +249,3 @@ stress word, median offline versus greedy execution took 17.678
 versus 17.954 ms in ResMLP 2 A and 16.594 versus 16.854 ms in 2 B.
 In 1 B the ranking reversed at 19.276 versus 19.094 ms.
 A lower table cost need not reduce inference time~\cite{artifact}.
-
-\paragraph{When releases limit execution.}
-Both planners must respect each block's release time even if
-they know its mask. Let each release gap cover every transition
-of the preceding block. Assume the penultimate mask permits
-exits $F$ regardless of entry layout. For possible final masks
-$Z$, the minimax excess completion time when choosing the
-penultimate exit before the last release is
-\[
- \min_{f\in F}\max_{z\in Z}
- \left(V_{n-1}(f;z)-\min_{y\in F}V_{n-1}(y;z)\right).
-\]
-Indeed the oracle can reach its preferred exit by the final release.
-Waiting for that release before launching the penultimate block
-costs at least its shortest duration, exceeding this bound here.
-Maximizing over prefixes gives 42,907 ns without preview
-in ResMLP 1 A for gaps of at least 3.782 ms. Announcing the final token and expansion bits one block
-early eliminates the loss. Neither alone suffices. The other three
-ResMLP profiles need only the token bit. MobileNetV2 needs none.
-These are modeled barriers~\cite{artifact}.

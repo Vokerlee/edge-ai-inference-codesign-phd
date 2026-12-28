@@ -1,0 +1,60 @@
+\section{Separate flags and physical release times}
+
+Two changes to the information available at a block have different
+effects. The first retains the additive objective and lets a controller
+publish mask bits separately. The second requires the physical launch
+of each block to wait for its own release. Neither comparison uses the
+joint code.
+
+\subsection{Minimum advance disclosure of precision flags}
+
+Let $n$ denote the number of blocks and let $i$ index a cut after
+block $i$. Use the two-layout model of the main paper.
+If precision flags can arrive separately, assign each bit $b$ of
+block $j$ a fixed release block $t_{jb}\le j$. Minimize total lead
+$\sum_{j,b}(j-t_{jb})$. Two words agreeing through block $i$
+and forcing opposite exits there must differ in some flag released
+by $i$. This condition also suffices. Apply the prefix extension lemma from the main paper
+to completions consistent with all visible bits. Revelations only
+shrink this set. We propagate pairs of suffix prices backwards by
+the suffix cost recursion of the main paper, retaining minimal sets of differing bits.
+Prepending a pair of masks adds the same differences to all
+realizations of a given price pair. Without exit ties, single-bit
+differences suffice. Between opposite words flip one differing bit
+at a time. Some flip must reverse the unique exit. With ties, the
+intermediate words could allow both exits.
+
+In ResMLP 1 B, only token mixing at block 5 must be announced
+at block 4. The words \texttt{000110000000} and
+\texttt{000100000000} force opposite exits there. Total lead falls
+from 33 to one. In 2 A and 2 B it falls from 90 to 54 and 42.
+Peak early storage remains nine bits in 2 A. Each early bit
+has a witness differing in that bit alone. We verified sufficiency
+over all words and checked the method on 120 enumerated games
+allowing ties~\cite{artifact}.
+On eight profiles, the flag-driven and full-word planners chose the
+same kernels in 46 cases. Their outputs matched exactly on ten images
+per case, including both paths of the one-bit example.
+
+\subsection{When releases limit execution}
+
+Let $V_{n-1}(f;z)$ be the minimum cost of the final block for
+request $z$ starting from layout $f$, including output conversion.
+Both planners must respect each block's release time even if
+they know its mask. Let each release gap cover every transition
+of the preceding block. Assume the penultimate mask permits
+exits $F$ regardless of entry layout. For possible final masks
+$Z$, the minimax excess completion time when choosing the
+penultimate exit before the last release is
+\[
+ \min_{f\in F}\max_{z\in Z}
+ \left(V_{n-1}(f;z)-\min_{y\in F}V_{n-1}(y;z)\right).
+\]
+Indeed the oracle can reach its preferred exit by the final release.
+Waiting for that release before launching the penultimate block
+costs at least its shortest duration, exceeding this bound here.
+Maximizing over prefixes gives 42,907 ns without preview
+in ResMLP 1 A for gaps of at least 3.782 ms. Announcing the final token and expansion bits one block
+early eliminates the loss. Neither alone suffices. The other three
+ResMLP profiles need only the token bit. MobileNetV2 needs none.
+These are modeled barriers~\cite{artifact}.

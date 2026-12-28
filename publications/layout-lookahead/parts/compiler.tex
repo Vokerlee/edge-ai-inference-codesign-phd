@@ -147,36 +147,13 @@ information. Thus $R_h$ is nonincreasing and becomes zero precisely
 at the minimum exact delay. A conflicting pair bounds $R_h$ from
 below but does not generally determine it.
 
-To compute $R_h$, allow the largest permitted window at each decision.
-Before block $i$, retain the current layout $p$, the visible word
-$v=m_i\cdots m_{\min(n,i+h)}$ and normalized offline prefix costs
-$u=U_{i-1}-\min_q U_{i-1}(q)$. For the current request, write
-\[
- b(f)=\min_q\{u(q)+c_i(q,m_i,f)\},\qquad
- t=\min_f b(f),\qquad u'=b-t.
-\]
-Here $t$ is the increase in the cheapest offline prefix cost. The next
-window is obtained by dropping the first letter of $v$ and appending
-every possible next letter if any remains. Let $N_i(v)$ be this set
-of successor windows, a singleton when no letter can be appended.
-
-The following recursion gives the remaining cost difference. The
-dispatcher chooses first and an adversary then supplies the next
-request. Hence
-\begin{align}
- J_i(p,u,v)&=\min_f\left\{c_i(p,m_i,f)-t+
-     \max_{v'\in N_i(v)} J_{i+1}(f,u',v')\right\},\\
- J_{n+1}(p,u,\emptyset)&=g(p)-\min_f\{u(f)+g(f)\}.
-\end{align}
-Start with zero at $p_0$ and infinity at the other layout in $u$.
-The maximum of $J_1$ over the possible first windows is $R_h$.
-Indeed, the subtracted increments telescope to the cheapest prefix
-cost, and the final subtraction completes the offline minimum. The
-cost difference already incurred is independent of all remaining
-choices. Backward induction therefore justifies retaining only the
-normalized pair, the window and the current layout. A deterministic
-policy and an adversarial sequence of revelations produce a single
-legal word, as required in Eq.~\eqref{eq:regret}.
+We evaluate Eq.~\eqref{eq:regret} by backward induction. A state
+retains the current layout, the visible requests and the two
+offline prefix costs minus their minimum. After each decision
+the adversary reveals the next request. Subtracting the increase
+in minimum prefix cost at each block and accounting for final
+restoration gives the exact excess by telescoping. The supplement
+gives the recurrence and boundary conditions.
 
 The offline calculation may visit many normalized cost pairs.
 Exact streaming needs only Eq.~\eqref{eq:ends}.

@@ -1,4 +1,4 @@
-\section{How far can preview compensate for uncertain costs?}
+\section{Lookahead under uncertain kernel costs}
 \label{sec:shared}
 
 One profile $A$ or $B$ prices the entire word. Both are known,
@@ -8,7 +8,7 @@ a minmax regret path problem~\cite{robust}. At delay $h$ we seek
  R_h^{AB}=\min_{\pi\in\Pi_h}\ \max_{w\in\words,\ j\in\{A,B\}}
           \bigl(C_{\pi,j}(w)-\opt_j(w)\bigr).
 \]
-How much preview attains $R_{n-1}^{AB}$? A shared \emph{layout}
+We seek the least $h$ attaining $R_{n-1}^{AB}$. A shared \emph{layout}
 lets each profile use its cheapest compatible kernel. A shared
 \emph{kernel} fixes the implementation, possibly suboptimal in both.
 Its guarantee covers any fixed interpolation of the tables because
@@ -71,7 +71,7 @@ exits at block three. Mask eleven distinguishes them, requiring
 $h=8$. On this pair $h=7$ costs $59\,217$ ns, attainable on all
 words with $h=2$.
 
-\subsection{Can one table of weighted prices suffice?}
+\subsection{Comparison with fixed price mixtures}
 
 A competitor sees the entire word and minimizes
 $\lambda x+(1-\lambda)y$ for fixed $\lambda\in[0,1]$, with favorable
@@ -149,7 +149,7 @@ monotone in each offset. We verified the ResMLP lower bounds by independent
 backward path enumeration with dominance pruning~\cite{artifact}.
 On MobileNetV2 a tuned weight suffices.
 
-\paragraph{What price accuracy is needed?}
+\paragraph{Sensitivity to price errors.}
 Freeze a ResMLP dispatcher and use Mixed as a fixed target $T$.
 Let each recorded price vary by a factor in $[1-r,1+r]$, $0\le r\le1$.
 For any word, profile and rival path, group charges subject to the

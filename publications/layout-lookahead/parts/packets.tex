@@ -1,0 +1,39 @@
+\subsection{Joint coding of requests and kernel choices}
+\label{sec:joint}
+
+Now let the producer recode the entire word. At block $i$ the
+decoder receives a packet with $q_i$ possible values. From the
+packets so far it must recover $m_i$ and issue an optimal transition.
+The packet sizes are fixed across words. The code need only
+provide one valid encoding per word.
+
+\begin{theorem}[Packet capacity]
+\label{thm:packet}
+Use the request-prefix tree with one child $c$ per next request.
+Keep the leaf demands from Theorem~\ref{thm:advice}. At depth $i-1$
+put $b_{cp}=\max_{F:P_c(F)=\{p\}}D_c(F)$, again taking an empty
+maximum as zero. Compute
+\[
+ L=\left\lceil\frac{\sum_c b_{c0}}{q_i}\right\rceil,\qquad
+ R=\left\lceil\frac{\sum_c b_{c1}}{q_i}\right\rceil,\qquad
+ K=\max\left\{L+R,\left\lceil\frac{\sum_c K_c}{q_i}\right\rceil\right\}.
+\]
+An exact code exists if and only if $K=1$ at the root.
+\end{theorem}
+
+\begin{proof}
+Count packet prefixes ending in each layout. Each prefix gives
+$q_i$ distinct extensions. Different requests must use disjoint
+extensions because the decoder must identify the request.
+Child $c$ needs at least $K_c$ extensions, including $b_{cp}$
+from each layout $p$. Summing gives necessity.
+
+For sufficiency, reserve those forced extensions first. For each
+child $b_{c0}+b_{c1}\le K_c$, since demands forcing different
+parents use disjoint exits. Fill each child to $K_c$ from either
+remaining supply. The two-exit allocation in Theorem~\ref{thm:advice}
+routes these extensions to the required layouts. Assign each
+extension its packet value and kernel. Tracing a surviving leaf
+backwards gives the encoding. At the root only the initial layout
+is reachable and the empty prefix supplies one path.\qed
+\end{proof}
