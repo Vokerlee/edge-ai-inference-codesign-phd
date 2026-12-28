@@ -7,7 +7,9 @@ order in the conference form, title page, running head and metadata.
 
 ## Start here
 
-[**Reproduce the paper**](https://github.com/Vokerlee/tensor-inference-experiments/blob/23ab4769c3cb1bb0e2c780fabb9ecc2dbf8ebd2e/docs/pbqp-paper.md) · [Abstract](submission-en.txt)
+[**Reproduce the paper**](https://github.com/Vokerlee/tensor-inference-experiments/blob/59cb0d03da05748825a06d0826f9db0c55e56f69/docs/pbqp-paper.md) · [Abstract](submission-en.txt)
+
+[When all nine labels must change](https://github.com/Vokerlee/tensor-inference-experiments/tree/59cb0d03da05748825a06d0826f9db0c55e56f69/reports/statistics/2026-12-28-pbqp-export/radii) · [Interaction bound](parts/verification.tex)
 
 [Which tasks should run concurrently?](https://github.com/Vokerlee/tensor-inference-experiments/tree/948e0b750fd7e780ff80b4005eab6d974cb60231/reports/statistics/2026-12-28-pbqp-geometry/races)
 The companion shows why ideal rounds and real batch throughput can

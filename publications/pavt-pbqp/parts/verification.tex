@@ -30,7 +30,82 @@ label vectors improved on the best descent solution (median 31.5).
 This is a count of label vectors. Some labels encode the same
 weights.
 
-\subsection{Witnesses for two-position descent}
+\subsection{Which interactions can force a coordinated move?}
+
+Fix one candidate replacement at each vertex in a set $S$, with
+$r=|S|\ge2$. All other choices remain fixed. Let $u_i$ be the
+individual cost change at vertex $i$ and $J_{ij}$ the additional
+change from applying two replacements together. Put $J_{ij}=0$
+for absent edges and $J_{ji}=J_{ij}$. For $T\subseteq S$,
+\[
+ \Delta(T)=\sum_{i\in T}u_i+\sum_{i<j,\ i,j\in T}J_{ij}.
+\]
+An improving move is minimal under inclusion if $\Delta(S)<0$ and
+$\Delta(T)\ge0$ for every proper subset. A nearest improvement
+has this property. The converse can fail if other moves are available.
+
+For a nonempty proper subset $T$ define the cut weight
+$J(T,S\setminus T)=\sum_{i\in T,j\in S\setminus T}J_{ij}$.
+Write $\delta$ for the minimum of $-J(T,S\setminus T)$ over these
+subsets. Only the pair interactions are fixed in the following result.
+
+\paragraph{Claim.}
+There exist real individual costs making the move minimal under
+inclusion if and only if $\delta>0$. In that case the maximum
+attainable gain $g^\star=-\Delta(S)$ over such costs satisfies
+\[
+  \frac{r}{2(r-1)}\delta\le g^\star\le\delta .
+\]
+Both constants are sharp for each $r$. The result concerns the
+restricted binary move. It does not assert that a given set of
+filter proposals can realize every choice of individual costs.
+
+\paragraph{Proof.}
+For a gain $g>0$ the two nonnegative changes on either side of
+a cut sum to $-g-J(T,S\setminus T)$. This gives the upper bound
+and necessity. Conversely, when $\delta>0$, set
+\[
+ u_i=-\tfrac12\sum_{j\ne i}J_{ij}-\frac{\delta}{2(r-1)} .
+\]
+The cost of a proper nonempty subset is
+$-J(T,S\setminus T)/2-|T|\delta/(2(r-1))\ge0$. The full
+move gives the lower bound. A maximum exists since $u_i\ge0$
+and a positive gain bounds their sum.
+
+For a complete graph with every $J_{ij}=-1$ we have $\delta=r-1$.
+Summing the constraints on all subsets of size $r-1$ gives
+$(r-1)\sum_i u_i\ge(r-2)\binom{r}{2}$. The gain is at most
+$r/2$, proving sharpness on the left. For a tree with the same
+edge weights set $u_i=\deg(i)-1$. Each proper nonempty subset
+induces a forest. Its cost equals the number of edges leaving it
+minus the number of its components. Each component has an outgoing
+edge, so this cost is nonnegative. The full tree gains one,
+equal to $\delta$.
+
+\paragraph{Full cohort.}
+For each strict miss we independently accumulated the integer
+cost of every label vector, retained the best improvement at
+each distance and checked all subsets of a nearest move~\cite{graphs}.
+The following counts refer to channel occurrences, including
+any repeated tables. Every nearest move changed the coefficients
+at every reported position.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+ \toprule
+ Decoder & Already optimal & 3 & 4 & 5 & 6 & 7 & 8 & 9\\
+ \midrule
+ TAESD3 & 2,024 & 25 & 11 & 17 & 10 & 14 & 6 & 5\\
+ TAEF1  & 2,023 & 23 & 21 & 13 & 7 & 10 & 7 & 8\\
+ \bottomrule
+\end{tabular}
+\end{center}
+The main figure uses the TAEF1 three-position move with the largest
+gain among the best nearest moves of that size. The gain is
+$68\,491\,492$ integer units and the weakest cut has magnitude
+$3\,097\,492\,197$. Here the actual individual costs are fixed,
+so only the upper bound on this observed gain applies.
+
+\subsection{Earlier witnesses for two-position descent}
 
 From each single-position local minimum, evaluate all replacements
 of one pair of positions including either current label. Apply
@@ -44,14 +119,14 @@ $x$ is suboptimal, compute
 Here $\mathbf{1}$ is the indicator of its condition.
 A second complete scan found all strict improvements and verified
 their costs by direct summation. The observed minima were
-$3,4,5,5,6,7,7,7,8$. The two examples in the main paper use
-the endpoints of this range.
+$3,4,5,5,6,7,7,7,8$. Figure~\ref{fig:trapped} shows both endpoints.
+
+\input{figures/recombination}
 
 For the three-site example, the fitted trajectory is exact
 recombination on TAESD3, zero-based layer 17, output 7. The
 two-position incumbent has labels 033002201. Its unique improvement
-at distance three is 038008211. To compute the graph in the main
-paper, hold the other six labels at their incumbent values.
+at distance three is 038008211. To reconstruct Fig.~\ref{fig:trapped}(a), hold the other six labels at their incumbent values.
 Let $\Delta(S)$ be the cost change after applying the replacements
 in set $S$. Use $\Delta(\{i\})$ on each vertex and
 $\Delta(\{i,j\})-\Delta(\{i\})-\Delta(\{j\})$ on each edge.

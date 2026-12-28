@@ -1,9 +1,8 @@
 \begin{abstract}
 When many small graphs must be solved, should workers try different
 search orders on one graph or solve different graphs? We study
-partitioned Boolean quadratic programming (PBQP), where the total
-cost includes individual labels and interactions between adjacent
-labels. For squared residuals, the graph omits inner products between
+partitioned Boolean quadratic programming (PBQP) with individual
+and pairwise label costs. For squared residuals, the graph omits inner products between
 mutually exclusive alternatives. We construct identical cost tables
 for which the choice of order changes triangular search from linear
 to exponential work. We derive an exact tradeoff between order
@@ -13,7 +12,9 @@ We retain the missing products, correct the approximate factorization
 in integer arithmetic and order vertices by the volume of their label
 sets. On two batches of filter graphs, assigning separate graphs to
 four workers was 4.30 and 3.30 times as fast as racing four fixed
-orders. An independent solver confirmed all 66 minimum costs.
+orders. An independent solver confirmed 66 pilot optima.
+In a separate test, pair descent missed 177 of 4,224 minima.
+In 13 cases any improvement required changing all nine labels.
 For the TAESD3 and TAEF1 image decoders, complete file preparation
 was 5.64 and 4.64 times as fast as exact triple search after label
 elimination at the same worker count. Files matched byte for byte
