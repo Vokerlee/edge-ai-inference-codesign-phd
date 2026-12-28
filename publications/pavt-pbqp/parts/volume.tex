@@ -44,43 +44,14 @@ The modified tables can contain negative values. Test the bound
 only after reconstructing the entire increment.
 
 \paragraph{Pilot selection.}
-On 33 saved graphs per decoder we compared these rules with the
-original order, using the same initial incumbent. Table~\ref{tab:pilot}
-includes the cost of retriangularizing an existing guide. We also
-tested a conditional rule that ranks the spread after projecting
-away the other unassigned groups with a regularized inverse.
-It visited fewer prefixes but required more time than volume.
-On TAESD3 the trace rule reduced the total work and more than
-doubled the largest single search. The latter can delay a whole
-layer when several workers share a queue.
-
-\begin{table}[htbp]
- \centering\small
- \caption{Pilot on an EPYC 9V45 with four workers. Counts are
- thousands of expanded prefixes across 33 graphs and for the
- largest graph. Times are medians of nine shuffled rounds
- after one warm-up, including ordering and search~\cite{orders}.}
- \label{tab:pilot}
- \begin{tabular}{@{}lrrrrrr@{}}
- \toprule
- & \multicolumn{3}{c}{TAESD3} & \multicolumn{3}{c}{TAEF1}\\
- \cmidrule(lr){2-4}\cmidrule(lr){5-7}
- Order & Total & Max. & ms & Total & Max. & ms\\
- \midrule
- Original & 2,305 & 700 & 22.52 & 1,069 & 256 & 11.20\\
- Trace & 2,074 & 1,495 & 37.41 & 394 & 102 & 8.59\\
- Conditional & 405 & 113 & 17.30 & 230 & 42 & 14.75\\
- Volume & 457 & 113 & 11.53 & 264 & 52 & 9.09\\
- \bottomrule
- \end{tabular}
-\end{table}
-
-The saved factors are rounded. For this pilot we centered their
-rows and floored $\tau$ at one in the integer representation.
-For new graphs we can apply Eq.~\eqref{eq:volume} directly to
-the unrounded metric before computing the factor. In either
-case the original table entries define the objective. If the
-incumbent is optimal, keep it. Otherwise retain the first
-optimal assignment in the original lexicographic order. Once
-a strict improvement has been found, equal bounds must therefore
-be explored unless a tie can already be excluded.
+On one graph per layer we evaluated physical order, total spread
+$\operatorname{tr}G_i$, volume and a conditional spread score
+after projecting away the remaining groups~\cite{orders}. We used
+the saved, rounded factors and floored $\tau$ at one in their
+integer units. Conditional spread visited fewer prefixes than volume
+but took longer including setup. Volume reduced the aggregate
+count relative to physical order on both decoders. We retained it
+for the full experiment, where the metric is available before
+factorization. Keep an optimal initial incumbent. After a strict
+improvement explore ties to retain the lexicographically smallest
+minimizer in the physical order.
