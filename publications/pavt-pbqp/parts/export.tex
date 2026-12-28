@@ -143,40 +143,48 @@ and ToulBar2~\cite{tb,graphs} were 1.51, 82.03 and 3,955.47 on
 TAESD3 and 0.87, 60.18 and 3,223.00 on TAEF1. All 594 assignments
 matched on repricing. The companion gives the timing boundaries.
 
-\paragraph{A guarantee for every graph.}
-Summed work can hide a poor individual result. We therefore use
-performance ratios~\cite{profiles}.
-For each graph $g$ let $A_g(t)$ contain the library orders taking
-at most $t$ times the fewest expansions among the 32. A fixed
-portfolio meets this target on every graph exactly when it intersects
-every $A_g(t)$. With one compulsory volume order, only graphs on
-which it misses the target need a fixed backup.
+\subsection{How many workers protect every graph?}
 
-At $t=2$ on the new graphs, the minimum portfolio sizes were
-14 and 18. Including volume reduced
-them to 5 and 8. For TAEF1, seven graphs missed by volume require
-a backup from each of the disjoint sets
+For graph $g$ let $m_g$ be the fewest expansions among the 32 fixed
+orders~\cite{profiles}. Require a proof by round $D_g=2m_g$.
+The volume order may compete but never changes this reference.
+Here a round gives each worker and each order at most one expansion.
+The same timetable applies to every graph until the first proof.
+Setup, pauses and migration cost no rounds.
+
+With one worker per order, a portfolio must intersect every graph's
+set of qualifying orders. Minimum sizes were 14 and 18, or 5 and 8
+with volume. On TAEF1, seven graphs missed by volume require
+backups from disjoint sets of zero-based order IDs,
 \[
  \{20\},\ \{17\},\ \{14\},\ \{3\},\ \{0,13\},\
  \{5,15,22\},\ \{6,11,24,31\}.
 \]
-Order IDs start at zero. Taking the smallest ID in each set suffices
-for every miss. The companion reports independent checks and thresholds
-one and four~\cite{graphs}. With volume and three backups chosen on the other
-decoder, 12 and 17 graphs exceeded twice the minimum.
-These are ideal rounds, excluding the cost of competing work.
-
-\paragraph{Can workers switch orders?}
-Allow free pauses and migration. Use the same schedule on every
-graph until the first proof. Each order, including volume, gets at
-most one expansion per round. Now four and five workers suffice.
+Taking each smallest ID covers every miss. Allowing orders to
+resume on any worker lowers the minima to four and five.
 One five-worker schedule covers both collections.
 
-To exclude fewer workers, fix a round $T$ and give each graph a
-nonnegative weight. For each order and service level $k$ by $T$,
-the graphs it could finish on time must have total weight at most
-$k$. Assign each graph to a winning order. Summing shows that
-$p$ workers can cover weight at most $pT$. For TAEF1 the verified
-weights sum to 30,710 by round 7,306. Four workers supply only
-29,224 expansions. The companion gives both capacity proofs and
-the schedules~\cite{graphs}.
+\paragraph{Capacity proof.}
+Fix a round $T$ and give each graph a nonnegative weight. For
+each order and $k$ slots by $T$, require the graphs it could
+finish on time to weigh at most $k$ in total. Assign each graph
+to a winning order. Summing bounds the total weight by $pT$ on
+$p$ workers. On TAEF1 the weights sum to 30,710 by round 7,306,
+exceeding four workers' capacity of 29,224.
+
+\paragraph{Protection on unseen counts.}
+Keep eight workers as in the dedicated TAEF1 race. Require a proof
+by $Rm_g$ for \emph{arbitrary} positive integer work counts.
+Every fixed order must receive $k$ slots by round $Rk$, since
+it alone might finish in $k$ expansions. This also suffices.
+Cycling through 32 orders gives the minimum integer $R=4$.
+
+Requiring the recorded deadlines as well raises the minimum to
+eight. For $R=7$, by round 7,306 each fixed order must receive
+1,043 slots. Charging only work beyond this reserve gives a
+verified additional weight of 25,604. Hence
+$32\cdot1\,043+25\,604>8\cdot7\,306$.
+A schedule using eight-round frames with cumulative service guarantees attains
+$R=8$. The companion gives the construction and independent
+checks~\cite{graphs}. The lower bound allows adversarial counts
+that may never arise from a filter.

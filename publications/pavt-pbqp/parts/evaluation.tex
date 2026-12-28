@@ -3,15 +3,15 @@
 The tables of a squared-residual problem can hide information that
 determines the search tree. Retaining inner products within each
 vertex allowed us to guide the search while preserving the original
-integer costs. One order computed from the residual reduced the
-number of orders needed for a twofold guarantee. With free switches, five workers suffice for both collections
-and four fail on TAEF1. Actual batches finished sooner with one search per graph than with fixed races. Compared with reduced
+integer costs. Five workers suffice for the recorded deadlines with free switches.
+On eight workers these deadlines double the minimum integer fallback
+factor for unknown counts. For throughput, processing independent
+graphs beat racing four orders. Compared with reduced
 triple search, complete export with four workers was $5.64\times$
 and $4.64\times$ as fast. All filter decisions in a separate audit
 survived the specified table rounding. These guarantees concern
 local costs at given inputs. Final image error could increase.
-A next step is to predict which residual graphs justify exact search
-under a shared preparation deadline.
+
 
 \paragraph{Reproducibility.}
 We provide the graph instances, solver, checks and matched timing
