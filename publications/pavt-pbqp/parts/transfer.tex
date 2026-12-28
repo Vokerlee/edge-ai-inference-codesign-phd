@@ -41,10 +41,10 @@ crops from the eight pilot generator tensors.
 \begin{table}[H]
  \centering
  \caption{Exact selection versus local descent at 524,108 bytes.
- Gain is one minus the ratio of exact to control mean image MSE.
+ We measure MSE against the published RGB images. Gain is one
+ minus the ratio of exact to control mean MSE.
  Errors are multiplied by $10^6$. Intervals use 20,000 paired
- image resamples with adjustment for four contrasts per test.
- The companion gives all contrasts.}
+ image resamples with adjustment for four contrasts per test.}
  \label{tab:cohorts}
  \begin{tabular}{@{}llllrr@{}}
  \toprule
@@ -59,6 +59,13 @@ crops from the eight pilot generator tensors.
  \end{tabular}
 \end{table}
 
+Changing the reference to the original FP32 output leaves the
+signs unchanged in the first three rows of Table~\ref{tab:cohorts},
+but gives $6.19\%$, $-2.52\%$ and $-6.83\%$, respectively.
+The two errors answer different questions. A closer approximation
+to the decoder may reproduce its deviations from the published
+image~\cite{graphs}.
+
 Both the files and images changed between the Xeon 6975P-C
 and EPYC 9V45 studies (Table~\ref{tab:cohorts}). The ranking of
 exact and pair search also reversed across hosts on the same
@@ -71,4 +78,4 @@ the original FP32 decoder on eight inputs. Pair descent fitted
 on generator crops won with or without the exact candidates.
 On 120 other images its MSE was 5.55\% below pair descent fitted
 on photos but 2.81\% above the best of the six files. The
-companion reports the selection cost and all five comparisons.
+selection experiment below details all five comparisons.

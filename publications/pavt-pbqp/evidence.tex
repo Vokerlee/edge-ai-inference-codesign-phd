@@ -43,16 +43,16 @@ in a race excludes work by other orders in the ideal calculation.
 Measured batch time includes that contention. Export timing includes
 the rest of fitting and ends at file close. None of these quantities
 measures inference speed. Use the accompanying
-\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/7920a450336555933199d79b27da4c1d8e31f0db/docs/pbqp-paper.md}{reproduction guide}
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/4d681816c1eb55a2c13ecbc57b0ae81aa72ae6ca/docs/pbqp-paper.md}{reproduction guide}
 for input files and executable checks.
 
 \paragraph{Two interactive checks.}
-The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/7920a450336555933199d79b27da4c1d8e31f0db/docs/pbqp-witness.html}{filter explorer}
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/4d681816c1eb55a2c13ecbc57b0ae81aa72ae6ca/docs/pbqp-witness.html}{filter explorer}
 recomputes the cost of each subset of a proposed change. Start
 with the nine-position example. Adding the missing change gives
 an improvement. Undoing any one position removes it.
 
-The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/7920a450336555933199d79b27da4c1d8e31f0db/docs/pbqp-portfolio.html}{order explorer}
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/4d681816c1eb55a2c13ecbc57b0ae81aa72ae6ca/docs/pbqp-portfolio.html}{order explorer}
 shows which filters meet the twofold expansion target. Try disabling
 the graph-dependent order. On TAEF1 the smallest set grows from
 eight orders to eighteen. Each explorer runs as a standalone HTML file.
