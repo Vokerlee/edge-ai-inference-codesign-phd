@@ -1,5 +1,9 @@
 # Runtime: extract native paths from the article's compiled TikZ diagrams.
 pypdf==7.1.1
 
+# Optional figure descriptions for the conference review packets.
+openpyxl==3.1.5
+et_xmlfile==2.0.0
+
 # Development formatting and linting.
 ruff==0.14.5

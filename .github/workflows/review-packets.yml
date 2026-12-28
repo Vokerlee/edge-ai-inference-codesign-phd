@@ -4,6 +4,9 @@ on:
     pull_request:
         paths:
             - 'publications/scripts/review_packet.py'
+            - 'publications/requirements.txt'
+            - 'publications/scripts/figure_text.py'
+            - 'publications/*/figure-descriptions.json'
             - '.github/workflows/review-packets.yml'
 permissions:
     contents: read
@@ -32,6 +35,7 @@ jobs:
                   sparse-checkout: |
                       publications/${{ matrix.paper }}
                       publications/scripts
+                      publications/requirements.txt
             - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
               with:
                   python-version: "3.12.16"
@@ -74,6 +78,8 @@ jobs:
                   make -C "publications/$PAPER" ${{ matrix.targets }}
             - name: Rebuild sources in isolation and check the package
               run: |
+                  grep -E '^(openpyxl|et_xmlfile)==' publications/requirements.txt > "$RUNNER_TEMP/workbook.txt"
+                  python -m pip install --no-deps -r "$RUNNER_TEMP/workbook.txt"
                   python -B publications/scripts/review_packet.py "$PAPER" --archives archives --destination out
                   unzip -q "out/$PAPER-review.zip" -d check
                   cd check
