@@ -1,0 +1,65 @@
+\subsection{Races retaining the volume order}
+\label{sec:matched}
+
+The static portfolios in the main comparison use fixed orders.
+Their timing relative to one volume search per graph therefore
+combines vertex selection with parallel scheduling. We repeated
+the comparison with volume as the first competitor in every race.
+
+For each decoder let $v_g$ denote the volume expansion count and
+$w_{gi}$ the count for library order $i$ on development graph $g$.
+For $b=1,2,3$ additional orders choose
+\[
+  S_b \in \arg\min_{S\subseteq\{0,\ldots,31\},\ |S|=b}
+  \sum_{g=1}^{33}\min\bigl(\{v_g\}\cup\{w_{gi}:i\in S\}\bigr).
+\]
+We enumerated all subsets and broke ties by lexicographic order.
+This retrospective criterion favors an early proof in ideal rounds.
+It uses neither elapsed times nor preparation costs.
+
+\begin{table}[htbp]
+ \caption{Volume with additional fixed orders. Times are median
+ paired ratios to volume alone for the same graphs and service mode.
+ Values above one mean slower execution.}
+ \label{tab:matched-races}
+ \centering\small
+ \setlength{\tabcolsep}{4pt}
+ \begin{tabular}{@{}llrrrrr@{}}
+ \toprule
+ & & & \multicolumn{2}{c}{Batch} & \multicolumn{2}{c}{Separate}\\
+ \cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ Decoder & $S_b$ & Rounds & Solve & Total & Solve & Total\\
+ \midrule
+ TAESD3 & $\emptyset$ & 456,468 & 1.00 & 1.00 & 1.00 & 1.00\\
+ & 26 & 438,125 & 1.76 & 1.77 & 1.19 & 1.32\\
+ & 20, 26 & 433,370 & 1.81 & 2.16 & 1.28 & 1.51\\
+ & 17, 20, 26 & 432,348 & 3.41 & 3.10 & 1.50 & 1.78\\
+ \midrule
+ TAEF1 & $\emptyset$ & 363,104 & 1.00 & 1.00 & 1.00 & 1.00\\
+ & 3 & 315,803 & 1.65 & 1.71 & 1.10 & 1.29\\
+ & 3, 29 & 296,301 & 1.67 & 2.14 & 1.20 & 1.49\\
+ & 3, 11, 29 & 287,363 & 3.12 & 2.93 & 1.39 & 1.76\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The two service modes in Table~\ref{tab:matched-races} used
+Xeon 6975P-C hosts with two cores and two threads per core.
+The batch shared a dynamic queue of graph--order pairs among
+four OpenMP workers. Separate service made 33 calls in succession,
+each using one worker for volume alone or up to four workers
+for a race. The first completed proof cancelled its competitors.
+Solve time includes the native call, queue operations, cancellation
+and collection. Total time also includes order selection within
+the fixed portfolio, permutation and guide construction. It excludes
+retrospective portfolio selection and external answer verification.
+
+Each mode used two warm-up rounds and 21 measured rounds.
+We shuffled methods and used a common random graph permutation
+within each round. Each call reproduced the reference assignments
+and costs. Every race increased both aggregate solve and total
+time in every round~\cite{graphs}. For example, on TAEF1 the
+four-order batch used a median of 1,155,971 expansions, including
+cancelled work, despite its lower ideal count of 287,363.
+The comparison covers total time for 33 graphs. It does not imply
+a delay on every graph or on hosts with more physical cores.
