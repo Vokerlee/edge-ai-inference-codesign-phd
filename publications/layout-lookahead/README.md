@@ -9,33 +9,34 @@ kernels. Two layouts are possible at each boundary. The primary result
 concerns the earliest information sufficient to match the offline optimum
 for every request. Optimality is relative to an additive cost table.
 
-[First launch thresholds](https://github.com/Vokerlee/tensor-inference-experiments/tree/fb498c46bb1d299ae0409fc63c3fca21118a21e8/reports/statistics/2026-12-28-layout-dispatch#when-to-launch-the-first-kernel) ·
-[Stream requests and inspect the first incompatible pair](https://github.com/Vokerlee/tensor-inference-experiments/tree/fb498c46bb1d299ae0409fc63c3fca21118a21e8/reports/statistics/2026-12-28-layout-dispatch#when-does-a-small-number-of-precision-changes-force-a-wait).
+[First launch thresholds](https://github.com/Vokerlee/tensor-inference-experiments/tree/8d575dfc9d665cb5ead91a6e7982637acdc20b00/reports/statistics/2026-12-28-layout-dispatch#when-to-launch-the-first-kernel) ·
+[Stream requests and inspect the first incompatible pair](https://github.com/Vokerlee/tensor-inference-experiments/tree/8d575dfc9d665cb5ead91a6e7982637acdc20b00/reports/statistics/2026-12-28-layout-dispatch#when-does-a-small-number-of-precision-changes-force-a-wait).
 Only Python is needed for this replay. The change budget counts
 individual product precisions and is distinct from lookahead in blocks.
 
-The [queue census](https://github.com/Vokerlee/tensor-inference-experiments/tree/fb498c46bb1d299ae0409fc63c3fca21118a21e8/reports/statistics/2026-12-28-layout-dispatch#how-much-work-can-remain-in-the-queue)
+The [queue census](https://github.com/Vokerlee/tensor-inference-experiments/tree/8d575dfc9d665cb5ead91a6e7982637acdc20b00/reports/statistics/2026-12-28-layout-dispatch#how-much-work-can-remain-in-the-queue)
 counts the delay without storing observed masks. In ResMLP 2 B, 28 of
 37 words within one precision change of all FP32 still require delay
 three. All 37 words around all INT8 permit immediate decisions. These
 are counts of admissible words, not observed traffic.
 
-[Find the exact lead required for each precision flag](https://github.com/Vokerlee/tensor-inference-experiments/tree/fb498c46bb1d299ae0409fc63c3fca21118a21e8/reports/statistics/2026-12-28-layout-dispatch/advance)
+[Find the exact lead required for each precision flag](https://github.com/Vokerlee/tensor-inference-experiments/tree/8d575dfc9d665cb5ead91a6e7982637acdc20b00/reports/statistics/2026-12-28-layout-dispatch/advance)
 when the controller can publish flags separately. The one-thread B
 example needs only the block 5 token-mixing flag at block 4.
+[Execute both paths](https://github.com/Vokerlee/tensor-inference-experiments/tree/8d575dfc9d665cb5ead91a6e7982637acdc20b00/reports/statistics/2026-12-28-layout-dispatch/advance/execution). On the two witness words the fourth kernel changes between 18 and 22.
 
-[Later measurements and live replay](https://github.com/Vokerlee/tensor-inference-experiments/tree/fb498c46bb1d299ae0409fc63c3fca21118a21e8/reports/statistics/2026-12-28-layout-dispatch/chronology)
+[Later measurements and live replay](https://github.com/Vokerlee/tensor-inference-experiments/tree/8d575dfc9d665cb5ead91a6e7982637acdc20b00/reports/statistics/2026-12-28-layout-dispatch/chronology)
 check all-word agreement with an offline planner and show where
 fitted bounds stop applying.
 
-[Compile and verify the streaming kernel dispatcher](https://github.com/Vokerlee/tensor-inference-experiments/tree/fb498c46bb1d299ae0409fc63c3fca21118a21e8/reports/statistics/2026-12-28-layout-dispatch/controllers)
+[Compile and verify the streaming kernel dispatcher](https://github.com/Vokerlee/tensor-inference-experiments/tree/8d575dfc9d665cb5ead91a6e7982637acdc20b00/reports/statistics/2026-12-28-layout-dispatch/controllers)
 for any fixed interpolation of the two captures. This record includes
 the live input command, the byte format and the scope of the guarantee.
 
-[One- and two-word certificates against fixed price mixtures](https://github.com/Vokerlee/tensor-inference-experiments/tree/fb498c46bb1d299ae0409fc63c3fca21118a21e8/reports/statistics/2026-12-28-layout-dispatch/mixtures)
+[One- and two-word certificates against fixed price mixtures](https://github.com/Vokerlee/tensor-inference-experiments/tree/8d575dfc9d665cb5ead91a6e7982637acdc20b00/reports/statistics/2026-12-28-layout-dispatch/mixtures)
 compare shared dispatch with an offline competitor allowed favorable ties.
 
-[Two unknown price profiles](https://github.com/Vokerlee/tensor-inference-experiments/tree/fb498c46bb1d299ae0409fc63c3fca21118a21e8/reports/statistics/2026-12-28-layout-dispatch/hidden)
+[Two unknown price profiles](https://github.com/Vokerlee/tensor-inference-experiments/tree/8d575dfc9d665cb5ead91a6e7982637acdc20b00/reports/statistics/2026-12-28-layout-dispatch/hidden)
 give different guarantees for shared layouts and shared kernels. In
 two-thread ResMLP, two words that agree on ten requests force opposite
 layouts after block three. A standalone check enumerates every layout
@@ -50,8 +51,8 @@ class from CTAN. To use the same release offline, place the verified
 class in `build/llncs.cls`. The output is `publications/layout-lookahead.pdf`.
 The proof workflow also checks the log and exports page previews.
 
-- [Captured prices and full inference](https://github.com/Vokerlee/tensor-inference-experiments/tree/fb498c46bb1d299ae0409fc63c3fca21118a21e8/reports/statistics/2026-12-28-layout-lookahead)
-- [Certificates, exact counts and native latency](https://github.com/Vokerlee/tensor-inference-experiments/tree/fb498c46bb1d299ae0409fc63c3fca21118a21e8/reports/statistics/2026-12-28-layout-dispatch)
+- [Captured prices and full inference](https://github.com/Vokerlee/tensor-inference-experiments/tree/8d575dfc9d665cb5ead91a6e7982637acdc20b00/reports/statistics/2026-12-28-layout-lookahead)
+- [Certificates, exact counts and native latency](https://github.com/Vokerlee/tensor-inference-experiments/tree/8d575dfc9d665cb5ead91a6e7982637acdc20b00/reports/statistics/2026-12-28-layout-dispatch)
 
 The count over all words is separate from the benchmark on seeded words.
 The native dispatcher timings exclude neural computation. The full model
