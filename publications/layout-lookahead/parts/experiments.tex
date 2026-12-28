@@ -193,11 +193,6 @@ On ResMLP 2 B the minimum suite covers all 2,661 entries with
 1,039 entries in expectation. The supplement gives the calculation
 and a matching cut for each minimum.
 
-With only five bits, the least worst excess at zero preview is
-20,871 ns in 2 A and 19,805 ns in 2 B. The supplement derives
-all seven budgets by tracking accumulated loss for each message
-and checks 720 small cases by enumeration~\cite{artifact}.
-
 \paragraph{Joint Code.}
 For a payload of $P$ bits allow $r$ bits before block one and
 three more per block until the payload ends. Theorem~\ref{thm:packet}
@@ -215,20 +210,30 @@ all 128 archived two-thread routes. Exhaustive decoding trees
 confirmed the test on 2,160 small instances~\cite{artifact}.
 Both payloads occupy five bytes when padded separately.
 
-\paragraph{Whole Bytes.}
-Let the first four bytes arrive before blocks 1, 3, 5 and 7.
-Joint coding permits delivery of the last byte before block 11
-for \emph{every} price table. On 2 A, any fixed placement of the
-36 original flags, even with four arbitrary hints, requires that
-byte by block 10. The supplement proves both deadlines using
-36 sets of conflicting words for the lower bound. Direct joint
-decoders for this schedule cost 49,653 and 45,936 bytes.
+\paragraph{Sender Lookahead.}
+For a controller that receives requests sequentially, a short
+initial packet may require a long wait. In the 37-bit codes the
+sender needs up to nine and ten future requests, respectively.
+To limit this delay to $h$, group partial packet streams for each
+request prefix. Two streams that can follow the same next $h$
+requests must have identical packets through the current block.
+We enforce these equalities when assigning packet symbols
+backwards from the terminal layouts. The supplement gives the
+exact partition criterion and the construction~\cite{artifact}.
+
+Allowing additional packet histories at intermediate steps reduces both
+delays to four. One more bit at the end reduces both to three,
+keeping the initial six and seven bits. A shorter preview would
+yield a direct dispatcher contradicting Table~\ref{tab:delays}.
+The 38-bit tables use 4,186 and 5,282 bytes at the sender and
+2,002 and 2,994 at the receiver.
 
 \subsection{Planning and Execution}
 
-The supplement evaluates the best worst-case excess when the
-dispatcher must act early. With only two future requests it is
-16,857 and 5,048 ns in profiles 2 A and 2 B, respectively.
+On one Xeon 8573C thread, the 38-bit receivers took 13.2 ns per
+plan in both profiles. Direct dispatch took 29.0 and 32.3 ns.
+Both endpoints together took 74.5 and 74.3 ns, excluding transfer
+and waiting (4,096 words, 31 shuffled rounds).
 
 Without advice, the delay-three planner for ResMLP 2 A and B
 packs 74,896 bytes into 544 and 496 bytes, respectively.
