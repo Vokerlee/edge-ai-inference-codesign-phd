@@ -1,55 +1,38 @@
 \section{Experiments}
 \label{sec:experiments}
 
-\subsection{Blocks, Layouts and Requests}
+\subsection{Cost Measurements and Controls}
 
 \paragraph{MobileNetV2.}
 We take 16 inverted residual blocks with expansion from a pretrained
-MobileNetV2~\cite{mobile}. Each of the two pointwise products has
-five implementations. Four use single precision (FP32), with convolution
-or an equivalent matrix operation in channels-first or channels-last
-storage. The fifth uses a dynamically quantized linear kernel (INT8).
-The depthwise convolution has two FP32 layouts. A block thus has
-$5\cdot2\cdot5=50$ physical choices before filtering. The request
-$m_i=2e_i+b_i$ specifies whether expansion ($e_i$) and projection
-($b_i$) use INT8, with each indicator in $\layouts$. The chain starts
-and ends in channels-last storage.
-
-We sum measured primitive costs, layout changes and the residual
-addition when present. If both the first product and the skip require
-the same conversion of the input, we charge for one copy and reuse it.
-There are $4^{16}=2^{32}$ request words.
+MobileNetV2~\cite{mobile}. Each pointwise product admits convolution
+or matrix multiplication in either channels-first or channels-last
+storage at single precision (FP32), or a quantized linear kernel
+(INT8). The depthwise convolution permits both FP32 layouts.
+Of $5\cdot2\cdot5=50$ physical choices we retain those matching
+$m_i=2e_i+b_i$, where $e_i,b_i\in\layouts$ request INT8 for expansion
+and projection. This gives $4^{16}=2^{32}$ words. Both endpoints
+use channels-last storage. Prices sum primitive costs, conversions
+and residual additions. The first product and skip reuse any
+common input conversion.
 
 \paragraph{ResMLP-12.}
 Each of 12 blocks mixes 196 tokens and 384 channels~\cite{resmlp}.
-The first product acts on tokens. Two products with a nonlinear
-activation between them act on channels. The two boundary layouts
-store tokens by channels (0) or channels by tokens (1). The initial
-and required final layouts are both 0. For each product, two FP32
-orientations and an INT8 implementation give $3^3=27$ physical choices.
-The three lowest bits of $m_i$ request INT8 for token mixing, channel
-expansion and channel projection, respectively.
+Layouts 0 and 1 store tokens by channels and channels by tokens,
+respectively. Both endpoints use layout 0. Bits 0, 1 and 2 of
+$m_i$ request INT8 for token mixing, channel expansion and projection.
+Two FP32 orientations and one INT8 kernel per product yield $3^3=27$
+choices per block and $8^{12}=2^{36}$ request words. We time complete
+blocks including internal transpositions, affine operations, nonlinear
+activation and residual additions. Each layout mismatch at a boundary
+or the final output adds one contiguous transpose.
 
-We time each block including internal transpositions, affine operations
-and residual additions. We charge a contiguous transpose at a boundary
-if the previous layout differs from the one required for token mixing.
-The final conversion is charged once. This gives
-$8^{12}=2^{36}$ words. Both networks use prepacked signed byte weights
-for INT8 linear operations, with per-output scales, runtime activation
-quantization and FP32 outputs. The experiment fixes the precision
-requests. It does not evaluate how a controller should choose them.
-
-\subsection{Cost Measurements and Correctness Controls}
-
-For each network and thread count we captured two profiles on a
-Xeon 6973P-C (PyTorch 2.11.0, FBGEMM, one calibration image,
-batch one). Each entry is the median of 21 samples after three
+Both networks use prepacked signed byte weights with per-output
+scales, dynamic activation quantization and FP32 outputs. Requests
+are external. For each network and thread count we recorded two
+profiles on a Xeon 6973P-C (PyTorch 2.11.0, FBGEMM, one calibration
+image, batch one). Prices are medians of 21 samples after three
 warm-ups~\cite{artifact}.
-
-Grouped simulation used at most 35 records per layer. Enumeration
-checked queue lengths on 350 chains, $B_h$ on 480 cases and delay on
-320 chains. Both tie orders matched earliest times and offline prices
-on 16,128 words from 384 chains with ties and missing exits.
 
 \subsection{Distribution of Required Lookahead}
 
@@ -73,12 +56,12 @@ on 16,128 words from 384 chains with ties and missing exits.
  \end{tabular}
 \end{table}
 
-Table~\ref{tab:delays} counts words by $\max_i(r_i^*(w)-i)$.
-In ResMLP 2 A and B, 201,326,592 and 134,217,728 words require
-three future requests. These counts imply no workload probabilities.
-Greedy minimizes current cost including the final exit. To find its
-worst excess, maximize the cost difference from a competing path by
-extending both layouts with each common letter.
+Table~\ref{tab:delays} groups words by $\max_i(r_i^*(w)-i)$ using
+at most 35 records per layer. In ResMLP 2 A and B, 201,326,592 and
+134,217,728 words require delay three. The counts imply no workload
+probabilities. Greedy minimizes current cost including the final exit.
+We maximize its excess over a rival path by extending both layouts
+with common letters.
 
 \begin{figure}[t]
  \centering
@@ -111,42 +94,33 @@ extending both layouts with each common letter.
  \label{fig:conflict}
 \end{figure}
 
-For example, consider the two words in Fig.~\ref{fig:conflict}.
-The cheapest complete paths through layouts 0 and 1 at cut seven
-cost $(19\,447\,501,19\,465\,142)$ ns for $w$ and
-$(19\,814\,398,19\,797\,541)$ ns for $w'$. Thus one of these words
-incurs at least $16\,857$ ns of excess for every dispatcher
-with delay two. Relative to all FP32, these words differ in two
-and one bits, respectively. We found $B_2=2$ for this nominal plan.
+In Fig.~\ref{fig:conflict}, forcing exit 1 after block seven
+adds $17\,641$ ns to the cheapest path for $w$. Forcing exit 0
+adds $16\,857$ ns for $w'$. A delay of two leaves the words
+indistinguishable, so one incurs at least $16\,857$ ns of excess.
 
-In profile 2 B, $B_2=1$. Changing only the channel projection in
-block four to INT8 reverses the preferred layout after block one.
-Layout 0 costs $5\,048$ ns extra for all FP32, while layout 1 costs
-$33\,755$ ns extra after the change. Among the 37 words with at most one change
-from all FP32, 28 require delay three, compared with $0.195\%$ of
-unrestricted words. With the same allowance from all INT8, all 37
-permit immediate decisions. In both profiles it takes ten changes
-from all INT8 before delay two fails.
+Relative to all FP32, $B_2=2$ in 2 A and $B_2=1$ in 2 B.
+In 2 B, changing only the projection in block four to INT8 reverses the first
+exit. Layout 0 costs $5\,048$ ns extra for all FP32, layout 1
+$33\,755$ ns extra after the change. Of 37 words within one flip
+of all FP32, 28 require delay three. All 37 near all INT8 permit
+immediate decisions. Starting from all INT8, delay two first
+fails at ten flips in both profiles.
 
-\paragraph{Individual Precision Flags.}
-Two words forcing opposite exits must be distinguished by a
-released flag at that cut. This also suffices by
-Lemma~\ref{lem:extend}. In ResMLP 1 B only the token precision
-of block five is needed early, at block four.
-In 2 A and 2 B, peak early flag counts are nine and eight.
-Each early flag is forced by words differing on that bit
-alone~\cite{artifact}. Reordering unchanged bits therefore
-requires twelve and eleven initial bits, including the first mask.
+Releasing individual flags suffices if each pair forcing opposite
+exits differs on a released bit (Lemma~\ref{lem:extend}). Only
+the token flag of block five is needed early in 1 B. In 2 A and
+2 B, pairs differing on one bit force peaks of nine and eight
+early flags~\cite{artifact}.
 
 \subsection{Minimum Initial Message Length}
 
-Table~\ref{tab:messages} uses the same costs and all legal requests.
-Each row has a matching set of incompatible words. We priced
-every witness by forward and backward minimization and tested
-each pair for opposite forced exits before the distinguishing
-request. The upper check propagated all surviving messages,
-merging equal normalized prices and populations. We also tested
-480 small chains including ties on 10,080 words~\cite{artifact}.
+For Table~\ref{tab:messages} we priced each witness by forward and
+backward minimization and checked every pair for conflicting exits.
+The upper test merges equal normalized prices and populations.
+Enumeration confirmed the message counts on 480 small chains
+and packet feasibility on 2,160 instances. Both tie orders
+matched the earliest decisions on 16,128 words~\cite{artifact}.
 
 \begin{table}[htbp]
  \caption{Minimum message alphabet at each delay. One message
@@ -170,70 +144,54 @@ merging equal normalized prices and populations. We also tested
  \end{tabular}
 \end{table}
 
-At zero preview, Theorem~\ref{thm:segments} allows up to eleven
-bits on twelve blocks. Both two-thread tables require six.
-Although the maximum delay without advice is identical, a
-one-request window separates these profiles. In 2 B four messages
-suffice, while in 2 A eight are necessary.
+Both two-thread profiles need six bits without preview, below
+the eleven allowed by Theorem~\ref{thm:segments}. With one future
+request, 2 A still needs twice as many messages as 2 B. Serialized
+entries use one byte each for kernel and successor. For every word
+exactly one message survived and achieved optimal price.
 
-Each transition takes one byte for the kernel and one for the next
-state. For every word we checked that the serialized table admits
-exactly one surviving message and the route has optimal price.
-For each of 135 profile--message pairs, we encoded one witness
-and ran its dispatcher on ten images, requesting the next mask only
-after emitting the current kernel. All 1,350 routes and output
-tensors matched offline execution.
+Testing one word per profile--message pair on ten images covered
+629 of 5,440 reachable entries across eight tables. Minimum-flow
+testing~\cite{testing} covered all entries with 1,764 plans and
+one image per plan. All routes and output tensors matched offline
+execution. In 2 B, 1,056 plans cover 2,661 entries against 1,039
+expected for as many uniform random words~\cite{artifact}.
 
-Those words exercised only 629 of 5,440 reachable entries across
-eight tables. Using minimum-flow testing~\cite{testing}, we constructed
-complete suites with 1,764 plans in total. Every emitted sequence
-and output tensor matched offline execution on one image per plan.
-On ResMLP 2 B the minimum suite covers all 2,661 entries with
-1,056 plans. The same number of uniform random words covers
-1,039 entries in expectation. The supplement gives the calculation
-and a matching cut for each minimum.
+\paragraph{Joint Coding.}
+Send $r$ bits initially and three more per block until the payload
+ends. For 2 A and 2 B the minimum $r$ falls from 12 and 11 at
+36 bits to six and seven at 37 bits (Theorem~\ref{thm:packet}).
+Both occupy five padded bytes. At 37 bits the hardest table needs
+eight initial bits by Eq.~\eqref{eq:uniform}. A separate six-bit
+index with raw masks needs nine initially and 42 in total.
 
-\paragraph{Joint Code.}
-For a payload of $P$ bits allow $r$ bits before block one and
-three more per block until the payload ends. Theorem~\ref{thm:packet}
-gives the least $r$ for all $2^{36}$ ResMLP words. At $P=36$
-it is 12 and 11 bits in 2 A and 2 B. At $P=37$ it falls to
-\emph{six and seven}. Reading three future masks in full requires
-12 startup bits. Sending a separate six-bit index and unmodified
-masks requires nine startup bits and 42 in total.
+Our first 37-bit codes needed nine and ten future requests at the
+sender. For a three-request limit, histories at a prefix admitting
+the same two subsequent requests must share a parent. Packing
+these groups along shortest paths attains both minimum initial
+reads~\cite{artifact}. We verified the deadlines on all $2^{36}$
+words and recovered all 128 archived routes. Shorter sender preview
+would contradict Table~\ref{tab:delays} by composing the endpoints.
 
-Equation~\eqref{eq:uniform} gives eight bits for the most demanding
-table of this size. Our 37-bit decoders occupy 3,030 and 4,610 bytes. Each packet
-selects a kernel identifying the mask and a successor state.
-We checked every accepted stream symbolically and recovered
-all 128 archived two-thread routes. Exhaustive decoding trees
-confirmed the test on 2,160 small instances~\cite{artifact}.
-Both payloads occupy five bytes when padded separately.
-
-\paragraph{Sender Lookahead.}
-For a controller that receives requests sequentially, a short
-initial packet may require a long wait. In the 37-bit codes the
-sender needs up to nine and ten future requests, respectively.
-To limit this delay to $h$, group partial packet streams for each
-request prefix. Two streams that can follow the same next $h$
-requests must have identical packets through the current block.
-We enforce these equalities when assigning packet symbols
-backwards from the terminal layouts. The supplement gives the
-exact partition criterion and the construction~\cite{artifact}.
-
-Allowing additional packet histories at intermediate steps reduces both
-delays to four. One more bit at the end reduces both to three,
-keeping the initial six and seven bits. A shorter preview would
-yield a direct dispatcher contradicting Table~\ref{tab:delays}.
-The 38-bit tables use 4,186 and 5,282 bytes at the sender and
-2,002 and 2,994 at the receiver.
+\paragraph{Systematic Transmission.}
+Allow all 36 flags in fixed positions by their own blocks and one
+arbitrary hint from the complete word. At cuts 2 and 6 in 2 A,
+choose one flag from blocks 3--4 and another from blocks 7--9.
+For each of 54 pairs a word and its two single flips force
+three distinct hint values if both flags are late. The first
+flip reverses the exit at cut 2. The second preserves that exit
+but reverses the exit at cut 6. With eight initial bits only
+five extra flags fit at cut 2, forcing the hint by then. At
+cut 6 only four extra flags fit. Both groups thus have a missing
+flag, a contradiction. In 2 B, 32 triples at cuts 1 and 10
+likewise exclude seven initial bits~\cite{artifact}.
 
 \subsection{Planning and Execution}
 
-On one Xeon 8573C thread, the 38-bit receivers took 13.2 ns per
-plan in both profiles. Direct dispatch took 29.0 and 32.3 ns.
-Both endpoints together took 74.5 and 74.3 ns, excluding transfer
-and waiting (4,096 words, 31 shuffled rounds).
+On one Xeon 6975P-C thread the 37-bit receivers took 9.9 ns per
+plan. Direct dispatch took 24.4 and 25.0 ns. Both endpoints
+together took 53.3 and 53.0 ns, excluding transfer and waiting
+(4,096 words, 31 shuffled rounds).
 
 Without advice, the delay-three planner for ResMLP 2 A and B
 packs 74,896 bytes into 544 and 496 bytes, respectively.

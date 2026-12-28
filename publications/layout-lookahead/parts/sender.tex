@@ -131,8 +131,21 @@ any chain of equalities remains a chain after projection.
 We first reassigned symbols at fixed rank counts, then allowed new
 ranks at intermediate prefixes. The latter construction tries
 decreasing component size, request order with decreasing size
-within a request, and stable request order. Its failure gives no
-impossibility result. Every reported success is checked separately.
+within a request, and stable request order. We then optimized the packing
+for $h=3$ by retaining structure across two more levels.
+At each prefix type try 20 packing orders and minimize
+\[
+  10N+\lambda\sum_C |C|(|C|-1),
+\]
+where $N$ counts ranks and $C$ ranges over components linked by
+two common future requests. The second term counts ordered pairs
+that must remain together at the preceding level. Break ties by
+the largest component at two observations, then at one and then
+by $N$, preferring smaller values throughout. Use fixed seeds
+0 and 1 for $\lambda=0$ and 1, respectively. Neither the weights
+nor the number of trials enter a lower bound. Failure of this
+heuristic gives no impossibility result.
+
 For a fixed packet deadline, label active ranks by their histories
 up to that deadline. Propagate labels through subsequent requests.
 As soon as all labels agree the packet prefix is determined. Every
@@ -142,8 +155,8 @@ the count of words at each disclosure time.
 
 \begin{table}[htbp]
  \caption{Maximum sender lookahead and serialized table sizes.
- The three lookahead columns use the original assignment, regrouping
- at fixed rank counts and construction with flexible ranks.}
+ The last column pair gives storage for the final method on each row.
+ Only the last two rows use the component penalty search.}
  \label{tab:sender}
  \centering\small
  \setlength{\tabcolsep}{4pt}
@@ -156,16 +169,62 @@ the count of words at each disclosure time.
  2 B & 37 & 7 & 10 & 6 & 4 & 6,590 & 4,226\\
  2 A & 38 & 6 & -- & -- & 3 & 4,186 & 2,002\\
  2 B & 38 & 7 & -- & -- & 3 & 5,282 & 2,994\\
+ \midrule
+ 2 A & 37 & 6 & -- & -- & 3 & 5,176 & 3,082\\
+ 2 B & 37 & 7 & -- & -- & 3 & 7,476 & 4,770\\
  \bottomrule
  \end{tabular}
 \end{table}
 
 Table~\ref{tab:sender} fixes the initial packet across payloads.
 Later packets carry three bits each until the total is reached.
-Dashes denote untested assignments for the indicated calendar.
-At 38 bits the direct dispatch lower bound of three is attained.
-At 37 bits we obtain an upper bound of four. Both payloads use
-five bytes if padded separately.
+The three delay columns denote the original encoding, regrouping
+at fixed counts, and flexible counts. Dashes omit unused controls.
+The final two rows use the same packet sizes as the first two.
+Although their tables are larger, they attain the direct dispatch
+lower bound of three. Both payloads occupy five bytes after padding.
+
+\subsection{Separation from fixed positions with one hint}
+
+Transmit each of the 36 raw flags once, in any fixed positions,
+by the block where it is used. Place one additional bit in any
+fixed position. This bit can depend on the complete request word.
+For a flag $a$, let $x^a$ denote the word obtained by flipping just
+$a$ in word $x$. Number flags from zero, low bit first within each
+request. Consider cuts $i<j$ and sets of future flags $A$ and $B$
+at the respective cuts (Table~\ref{tab:triples}).
+
+\begin{table}[htbp]
+ \caption{Future flags forming conflict triples at two cuts.}
+ \label{tab:triples}
+ \centering\small
+\begin{tabular}{@{}lrrll@{}}
+ \toprule
+ Profile & $i$ & $j$ & $A$ & $B$\\
+ \midrule
+ 2 A & 2 & 6 & $6,\ldots,11$ & $18,\ldots,26$\\
+ 2 B & 1 & 10 & $3,\ldots,9,11$ & $30,\ldots,33$\\
+ \bottomrule
+\end{tabular}
+\end{table}
+
+For every pair $(a,b)\in A\times B$ we exhibit a word $x$ for
+which the optimal exits of $x$ and $x^b$ at $i$ agree and are
+opposite to that of $x^a$. At $j$, the exits of $x$ and $x^b$
+are opposite. Each indicated exit is forced. Check 30 recomputes
+the sets of all optimal exits by forward and backward minimization
+on these 86 triples~\cite{artifact}.
+
+With $r$ initial bits at most $r-3$ future flags fit by $i$.
+For $(r,i)=(8,2)$ on 2 A and $(7,1)$ on 2 B this leaves at least
+one $a$ absent. An early hint is therefore necessary. At most
+$r-4$ future flags now fit by $j$, leaving at least one $b$
+absent. At $i$ all three words agree on the available raw bits.
+The hint for $x^a$ must differ from both others. At $j$ the
+words $x$ and $x^b$ still agree on the available raw bits and
+need different hints. This requires three hint values. Thus
+systematic transmission needs at least nine and eight initial
+bits, respectively. We do not claim these lower bounds are attained.
 
 \subsection{Storage and execution cost}
 
@@ -178,13 +237,15 @@ uses $O(h+1)$ work per packet. We checked every stored link, the
 offline cost on all $2^{36}$ words per profile, and agreement
 with all 128 archived kernel sequences for each payload.
 
-We measured the 38-bit implementation on one Xeon Platinum 8573C
-thread using 4,096 uniform words per profile, five warm-up rounds
+We timed the final 37-bit codes on a Xeon 6975P-C and the earlier
+38-bit codes on a Xeon 8573C. Each test used one thread with 4,096 uniform words per profile, five warm-up rounds
 and 31 rounds in random order~\cite{artifact}. Each method wrote
 twelve values per word. The sender wrote packet symbols. Other
 methods wrote kernel identifiers. We checked every result outside
 the timed region. The benchmark excludes compilation, transfer,
-waiting and inference.
+waiting and inference. Packet symbols use one byte each in this
+benchmark. The two hosts preclude a timing comparison across
+payloads.
 
 \begin{table}[htbp]
  \caption{Control time in nanoseconds per plan. Parentheses give
@@ -195,6 +256,13 @@ waiting and inference.
  \toprule
  Operation & 2 A & 2 B\\
  \midrule
+ \multicolumn{3}{@{}l}{37 bits, Xeon 6975P-C}\\
+ Direct dispatch & 24.4 (23.0--27.0) & 25.0 (23.6--27.8)\\
+ Sender & 42.7 (42.5--45.7) & 42.8 (42.6--48.0)\\
+ Receiver & 9.9 (9.8--10.2) & 9.9 (9.8--11.9)\\
+ Both endpoints & 53.3 (52.4--56.1) & 53.0 (52.5--56.7)\\
+ \midrule
+ \multicolumn{3}{@{}l}{38 bits, Xeon 8573C}\\
  Direct dispatch & 29.0 (26.8--32.7) & 32.3 (28.8--37.2)\\
  Sender & 55.9 (52.3--60.0) & 55.9 (54.1--58.3)\\
  Receiver & 13.2 (12.3--14.7) & 13.2 (12.7--14.7)\\
