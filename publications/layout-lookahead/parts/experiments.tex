@@ -155,6 +155,54 @@ On eight profiles, the flag-driven and full-word planners chose the
 same kernels in 46 cases. Their outputs matched exactly on ten images
 per case, including both paths of the one-bit example.
 
+\subsection{How much initial information replaces a window?}
+
+Table~\ref{tab:messages} uses the same costs and all legal requests.
+Each row has a matching set of incompatible words. We priced
+every witness by forward and backward minimization and tested
+each pair for opposite forced exits before the distinguishing
+request. The upper check propagated all surviving messages,
+merging equal normalized prices and populations. We also tested
+480 small chains including ties on 10,080 words~\cite{artifact}.
+
+\begin{table}[htbp]
+ \caption{Minimum message alphabet at each delay. One message
+ means no advice. Bytes include offsets and the header of the
+ zero-preview decoder, excluding kernels and the upstream encoder.}
+ \label{tab:messages}
+ \centering\small
+ \setlength{\tabcolsep}{6pt}
+ \begin{tabular}{@{}lrrrrrr@{}}
+ \toprule
+ & \multicolumn{4}{c}{Messages for delay $h$} & \multicolumn{2}{c}{At $h=0$}\\
+ \cmidrule(lr){2-5}\cmidrule(l){6-7}
+ Profile & 0 & 1 & 2 & 3 & Bits & Bytes\\
+ \midrule
+ MobileNetV2, all & 1 & 1 & 1 & 1 & 0 & 204\\
+ ResMLP 1 A & 1 & 1 & 1 & 1 & 0 & 252\\
+ ResMLP 1 B & 2 & 1 & 1 & 1 & 1 & 348\\
+ ResMLP 2 A & 64 & 8 & 2 & 1 & 6 & 7,308\\
+ ResMLP 2 B & 64 & 4 & 2 & 1 & 6 & 8,348\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+At zero preview, Theorem~\ref{thm:segments} allows up to eleven
+bits on twelve blocks. Both two-thread tables require six.
+Although the maximum delay without advice is identical, a
+one-request window separates these profiles. In 2 B four messages
+suffice, while in 2 A eight are necessary.
+
+Each transition takes one byte for the kernel and one for the next
+state. For every word we checked that the serialized table admits
+exactly one surviving message and the route has optimal price.
+For each of 135 profile--message pairs, we encoded one witness
+and ran its dispatcher on ten images, requesting the next mask only
+after emitting the current kernel. All 1,350 routes and output
+tensors matched offline execution. This verifies implementation
+agreement on these inputs. It does not measure the cost of sending
+the message or choosing the precision plan.
+
 \subsection{How much would a shorter window cost?}
 
 Table~\ref{tab:price} reports the minimax values. We repriced
@@ -185,7 +233,8 @@ In 2 A the largest single-cut bound at delay zero is only
 contribute to the loss.
 
 \paragraph{Planning and execution.}
-For ResMLP 2 A and B, packing cuts 74,896 bytes to 544 and 496.
+Without advice, the delay-three planner for ResMLP 2 A and B
+packs 74,896 bytes into 544 and 496 bytes, respectively.
 Median planning times were 23.8 and 23.5 ns versus 45.9 and 45.7 ns
 for backward planning on 4,096 uniform words per profile (EPYC
 9V74, one thread, five warm-ups, 31 shuffled rounds). All costs

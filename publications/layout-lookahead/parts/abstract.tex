@@ -1,20 +1,23 @@
 \begin{abstract}
-A runtime receives precision requests one block at a time.
-Each kernel fixes a layout and affects later conversion costs.
-How far ahead must it read to match a fully informed planner?
+A neural network runtime receives a precision request for each
+block. A fast kernel can leave its output in a layout that makes
+the next block expensive. How far ahead must the runtime read to
+match a planner that knows every request?
+
 For chains with two boundary layouts we prove that one dispatcher
 can commit at the earliest possible time at every block, even with
-ties. Two sequences forcing opposite layouts certify the need to
-wait. We give a linear-time streaming algorithm and minimize the
-worst excess cost for shorter deadlines.
+ties. If an upstream controller knows the plan, it can send a short
+message instead of requiring the dispatcher to wait. We prove that
+the minimum number of messages equals the largest number of pairwise
+conflicting sequences. We construct both a dispatcher and a matching
+certificate.
 
-Four MobileNetV2 profiles require no preview. Two ResMLP profiles
-need three future requests on fewer than 0.3\% of sequences. A
-third needs no preview for additive cost but requires two specific
-flags to minimize completion time under separated releases.
-With hidden prices, dispatch reduces worst modeled excess by
-22\% and 19\% against the best fixed weighting of two ResMLP
-profiles. In a chronological test, three of four fitted bounds
-fail on later measurements.
+Under two measured ResMLP cost profiles, exact selection without
+a message sometimes requires three future requests. A single
+six-bit message removes all preview and five bits cannot suffice.
+With one future request, the minimum falls to three and two bits,
+respectively. Four MobileNetV2 profiles require neither preview
+nor a message. In 1,350 paired executions, streamed and offline
+plans selected identical kernels and produced equal output tensors.
 \keywords{Kernel selection \and Tensor layout \and Online algorithms \and Lookahead}
 \end{abstract}

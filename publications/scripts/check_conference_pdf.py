@@ -62,9 +62,13 @@ def inspect(path):
     assert normalized(claim) == tex_body, "Update the English submission abstract"
     assert tex_keywords.replace(" ,", ",").casefold() == keywords.casefold()
     assert fields["Author"].strip() == authors
-    expected = title if path.stem != "evidence" else "Supporting Experiments for Parallel PBQP Search"
+    supplements = {
+        "evidence": "Supporting Experiments for Parallel PBQP Search",
+        "sensitivity": "Kernel Selection under Uncertain Prices",
+    }
+    expected = supplements.get(path.stem, title)
     assert fields["Title"].strip() == expected
-    if path.stem == "ccis" or Path.cwd().name == "layout-lookahead":
+    if path.stem == "ccis" or (Path.cwd().name == "layout-lookahead" and path.stem == "article"):
         assert 12 <= pages <= 15, f"PaVT full paper length: {pages}"
     details = output("pdfinfo", "-f", "1", "-l", str(pages))
     sizes = re.findall(r"^Page\s+\d+ size:\s+(.+)$", details, re.MULTILINE)

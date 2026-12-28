@@ -1,0 +1,44 @@
+\input{preamble}
+\def\sensitivitystudy{1}
+\hypersetup{pdftitle={Kernel Selection under Uncertain Prices}}
+\begin{document}
+\title{Kernel Selection under Uncertain Prices}
+\titlerunning{Kernel Selection under Uncertain Prices}
+\author{Roman Glaz}
+\authorrunning{R. Glaz}
+\institute{Moscow Institute of Physics and Technology, Dolgoprudny, Russia}
+\maketitle
+
+\noindent\textit{Supplement to How Much Lookahead Does Optimal Kernel
+Selection Require?}
+
+\section{Scope and notation}
+In the main paper the runtime knows the price of each kernel.
+Here it knows two possible price tables. We ask whether extra
+requests can compensate for not knowing which prices apply. The
+runtime receives no initial message or price feedback in this study.
+
+For request word $w=m_1\cdots m_n$ a deterministic policy $\pi$
+selects a kernel for each block. It knows the first $\min(n,i+h)$
+requests when committing block $i$. Write $\Pi_h$ for the set
+of such policies and $\words$ for all legal words. A path's cost
+$C_{\pi,j}(w)$ under profile $j$ sums kernel prices, changes
+between the two boundary layouts and restoration of the final
+layout. The offline minimum $\opt_j(w)$ uses the whole word and
+knows $j$. For each layout compute the minimum prefix cost by
+extending both preceding layouts and taking the cheaper arrival.
+Subtract the minimum of the two resulting costs at each step.
+The removed increments and the final minimum including restoration
+sum to $\opt_j(w)$.
+
+We use the same measured CPU tables as the main study~\cite{artifact}.
+For each thread count, two captures of MobileNetV2~\cite{mobile}
+give 16 blocks with two precision flags each. Two captures of
+ResMLP-12~\cite{resmlp} give 12 blocks with three flags each.
+The flags select FP32 or INT8 independently. Each profile pair
+uses the same physical implementations. A separate six-capture
+test checks transfer across time.
+
+\input{parts/compatibility}
+\input{parts/references}
+\end{document}
