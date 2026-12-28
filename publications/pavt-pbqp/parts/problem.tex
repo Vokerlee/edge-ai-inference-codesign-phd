@@ -1,17 +1,18 @@
 \section{Introduction}
 
-Compressing a convolutional decoder requires choosing weight
-vectors whose errors interact within each filter. The resulting
-partitioned Boolean quadratic programming (PBQP) problems are
-independent for fixed layer inputs. Workers can solve different
-filters or explore several vertex orders for one filter. The
-latter strategy trades additional work for an earlier proof.
+A compression tool must choose one weight vector at each
+position of a convolutional filter. Errors from different
+positions can cancel or reinforce. The best individual choices
+can therefore give a poor joint fit. We express this interaction
+as partitioned Boolean quadratic programming (PBQP).
 
-We derive the graphs from squared residuals for two decoders~\cite{taef1}. Inner
-products between mutually exclusive alternatives affect the
-search bound although they never enter the discrete cost.
-We use this information to rank vertices, bound the resources
-for parallel search and compare the two strategies on CPU.
+For fixed inputs, workers can solve different filters or race
+several vertex orders on one filter. Both decisions depend on
+the cost of proving optimality. We show why identical PBQP
+tables can hide different search costs, derive a bound using
+information available during compression and determine when
+sharing workers reduces proof times. Two image decoders~\cite{taef1}
+provide the graphs and the complete export workload.
 
 \subsection{The Optimization Problem}
 

@@ -1,10 +1,13 @@
 \section{Conclusion}
 
-Identical PBQP tables can conceal exponentially different search
-costs. On 4,224 graphs, pausing reduced the number of workers
-needed to meet the twofold deadlines from seven to five even
-without migration. For throughput, distributing independent
-graphs was faster. Exact fitting accelerated export relative to
-triple search but did not consistently improve image quality
-over descent~\cite{records,graphs}. A remaining problem is to
-bound deadline violations on new calibration inputs.
+For a batch of filters, retain the within-position inner products
+during proposal generation and assign independent graphs to
+workers. This provided the highest measured throughput. When
+a single proof has a deadline, pausing reduced the required
+worker count from seven to five on the measured graphs. New
+inputs violated some deadlines.
+
+For a prescribed local tolerance, retain the reference loss
+and stop when the integer bounds certify it. If the criterion
+is final image quality, compare exported files on independent
+inputs. The local certificate cannot decide that comparison.
