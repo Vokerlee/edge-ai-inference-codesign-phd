@@ -1,9 +1,18 @@
-\subsection{Does a smaller graph cost improve the image?}
+\subsection{What does exactness buy over local search?}
 
-Exact search supplies a reference against which to measure local
-search. The squared error for one output channel remains a proxy
-for final image quality. Nonlinear operations and the refitting
-of later layers can change the ranking of two solutions.
+Two-position descent from nine starts can produce a different file.
+In 12 balanced paired rounds with four workers, exact export cost
+$8.41\%$ more on TAESD3 (Xeon 6973P-C) and $6.56\%$ more on TAEF1
+(Xeon 6975P-C). Descent was faster in every round~\cite{graphs}.
+
+To isolate local effects we froze the inputs to each layer along
+the descent trajectory. Exact search improved 77 and 83 of 2,112
+filter costs. Among these strict wins the median reduction in
+preactivation mean squared error (MSE) was $0.187\%$ and $0.094\%$
+on eight fitting photos. On eight other photos, without refitting,
+only 36 and 40 improvements persisted. Freezing the exact trajectory
+instead gave 46 of 91 and 55 of 94. Each trajectory defines its own
+graphs. A certified fit need not generalize to new inputs.
 
 We tested complete TAEF1 files of 524,108 bytes with two disjoint
 sets of 250 FLUX.1-schnell latents~\cite{teacher,records}. We compared
@@ -13,6 +22,4 @@ reduced mean image MSE by 6.37\% on one set and increased it by
 1.00\% on the other. On the second set it increased MSE by 5.50\%
 relative to two-position descent. The fitted files also differed
 between studies, so the change cannot be attributed to the inputs
-alone. On a further test, including exact candidates did not
-change which file was selected on eight calibration examples.
-The companion gives paired intervals and the refitting controls.
+alone. The companion gives paired intervals and the refitting controls.
