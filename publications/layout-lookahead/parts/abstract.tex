@@ -6,20 +6,19 @@ two boundary layouts, we construct a dispatcher that matches
 the offline optimum and commits at the earliest feasible point
 at every block, even with ties.
 
-A sender with the complete plan can replace lookahead by an
-initial message. We prove that the minimum message count equals
-the largest number of pairwise conflicting request sequences.
-For jointly encoded requests and kernel choices at a fixed
-subsequent request rate, one redundant bit reduces the worst
+When a sender knows the plan, the minimum number of initial
+messages needed to replace lookahead equals the largest number
+of pairwise conflicting request sequences. With joint coding
+at a fixed subsequent rate, one redundant bit reduces the worst
 initial read from linear to logarithmic in chain length.
 
-On two ResMLP profiles, optimal dispatch requires three future
-requests or six bits of advice. At three bits per subsequent
-block, increasing the payload from 36 to 37 bits reduces the
-minimum initial read from 12 to 6 bits and from 11 to 7 bits,
-respectively. With 38 bits the same initial reads suffice when
-the sender sees only three future requests. Tests of eight
-dispatchers covered all 5,440 reachable entries and reproduced
-the offline kernel sequences and output tensors.
+On two ResMLP profiles, increasing the payload from 36 to 37 bits
+at three bits per subsequent block reduces the minimum initial
+read from 12 to 6 bits and from 11 to 7 bits. Both codes attain
+the minimum sender lookahead of three requests. Transmitting the
+original flags in fixed positions with one arbitrary hint needs
+at least 9 and 8 initial bits. Separate tests of eight dispatchers
+covered all 5,440 reachable entries and reproduced the offline
+kernel sequences and output tensors.
 \keywords{Kernel selection \and Tensor layout \and Online algorithms \and Lookahead}
 \end{abstract}
