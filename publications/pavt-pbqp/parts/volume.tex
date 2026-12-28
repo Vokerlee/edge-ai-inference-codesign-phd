@@ -1,0 +1,86 @@
+\subsection{Ranking vertices and sharing work across alternatives}
+\label{sec:volume}
+
+The preceding example motivates a vertex score that depends on the
+residual representation. Ordering before factorization has also been
+used in layered signal detection~\cite{sorted}. Here one vertex
+represents a set of vectors rather than a single direction. Several
+large changes may point in almost the same direction. We distinguish
+this case from changes spread across many directions.
+
+For each vertex $i$ let $\bar d_i$ be the mean of its $L$ changes,
+including $d_i(0)=0$. Define the centered Gram matrix and score
+\begin{align}
+ G_i(a,b)&=(d_i(a)-\bar d_i)^\mathsf{T}H(d_i(b)-\bar d_i),\\
+ S_i&=\log\det(I+G_i/\tau),\qquad
+ \tau=\max\left(10^{-18},\frac{\sum_i\operatorname{tr}G_i}{nL}\right).
+ \label{eq:volume}
+\end{align}
+Here $n$ counts vertices, $L$ counts labels per vertex and the
+floor is in the units of the original loss. The scale is common
+to the graph. Use decreasing $S_i$ and break ties in vertex order.
+The logarithmic determinant is a standard measure of volume in
+experimental design~\cite{design}. We use it to order the label
+sets before triangularization. If $\lambda_j$ are the eigenvalues
+of $G_i$, the score sums $\log(1+\lambda_j/\tau)$. At fixed
+total spread, dividing a positive eigenvalue between two directions
+increases this sum. For two labels the only possible nonzero
+eigenvalue is half the squared distance between the alternatives.
+The score is a heuristic. Exactness comes from Eq.~\eqref{eq:restore}.
+
+\paragraph{One square per prefix.}
+At depth $i$, denote the block of coordinates settled at this
+step by $[i]$. The contribution from earlier choices on these
+coordinates is $z=p_{[i]}+\sum_{j<i}v_j(x_j)_{[i]}$.
+For label $a$ put $y=v_i(a)_{[i]}$. Expanding gives
+\[
+ \|z+y\|^2=\|z\|^2+\|y\|^2+2p_{[i]}^\mathsf{T}y+
+          2\sum_{j<i}v_j(x_j)_{[i]}^\mathsf{T}y .
+\]
+After shifting the correction minima, add the two terms depending
+only on $a$ to its unary table. Add each cross term to the
+corresponding pair entry. Compute $\|z\|^2$ once per prefix.
+The modified tables can contain negative values. Test the bound
+only after reconstructing the entire increment.
+
+\paragraph{Pilot selection.}
+On 33 saved graphs per decoder we compared these rules with the
+original order, using the same initial incumbent. Table~\ref{tab:pilot}
+includes the cost of retriangularizing an existing guide. We also
+tested a conditional rule that ranks the spread after projecting
+away the other unassigned groups with a regularized inverse.
+It visited fewer prefixes but required more time than volume.
+On TAESD3 the trace rule reduced the total work and more than
+doubled the largest single search. The latter can delay a whole
+layer when several workers share a queue.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Pilot on an EPYC 9V45 with four workers. Counts are
+ thousands of expanded prefixes across 33 graphs and for the
+ largest graph. Times are medians of nine shuffled rounds
+ after one warm-up, including ordering and search~\cite{orders}.}
+ \label{tab:pilot}
+ \begin{tabular}{@{}lrrrrrr@{}}
+ \toprule
+ & \multicolumn{3}{c}{TAESD3} & \multicolumn{3}{c}{TAEF1}\\
+ \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ Order & Total & Max. & ms & Total & Max. & ms\\
+ \midrule
+ Original & 2,305 & 700 & 22.52 & 1,069 & 256 & 11.20\\
+ Trace & 2,074 & 1,495 & 37.41 & 394 & 102 & 8.59\\
+ Conditional & 405 & 113 & 17.30 & 230 & 42 & 14.75\\
+ Volume & 457 & 113 & 11.53 & 264 & 52 & 9.09\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The saved factors are rounded. For this pilot we centered their
+rows and floored $\tau$ at one in the integer representation.
+For new graphs we can apply Eq.~\eqref{eq:volume} directly to
+the unrounded metric before computing the factor. In either
+case the original table entries define the objective. If the
+incumbent is optimal, keep it. Otherwise retain the first
+optimal assignment in the original lexicographic order. Once
+a strict improvement has been found, equal bounds must therefore
+be explored unless a tie can already be excluded.

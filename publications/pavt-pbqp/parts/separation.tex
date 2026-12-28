@@ -1,0 +1,60 @@
+\subsection{An exponential separation for the same cost tables}
+\label{sec:separation}
+
+Can the tables alone tell us which vertex to visit first?
+We answer this for the settled-square bound with an exact factor,
+without damping or rounding. Fix the all-zero incumbent and prune
+at equality. Count expanded proper prefixes, including the root.
+
+\paragraph{Proposition.}
+For each $n\ge 2$ there is one complete binary PBQP graph with
+$n$ residual representations. Each has a vertex order requiring
+only the root. For any fixed order chosen from the tables alone,
+some representation requires $2^n-1$ expanded prefixes.
+
+\paragraph{Proof.}
+Set $M=4n^2$, $a=2M+1$ and choose a distinguished vertex $d$.
+Use the residual objective
+\begin{equation}
+ F_d(x)=a\sum_{i\ne d}x_i^2+(M-a x_d)^2-M^2
+                 +\sum_{i<j}(x_i+x_j)^2 .
+ \label{eq:family}
+\end{equation}
+For $x_i\in\{0,1\}$, the difference of the middle terms is $a x_d$
+since $a^2-2Ma=a$. Thus every representation gives
+\[
+  \cost(x)=(a+n-1)\sum_i x_i+2\sum_{i<j}x_i x_j .
+\]
+The tables are independent of $d$ and the zero incumbent is optimal.
+
+At any prefix the settled-square bound equals the minimum of
+$F_d$ over real suffix labels. The quadratic part is positive
+definite, so the remaining triangular system can cancel all
+unsettled coordinates. If $d$ comes first, its two choices
+contribute zero or $a$ after subtracting $M^2$. The remaining
+squares are nonnegative. Both children are discarded.
+
+For a prescribed table-only order choose $d$ last. At every
+proper prefix set unassigned ordinary labels to zero and
+$x_d=1/2$. This real completion costs at most
+\[
+  (n-1)a+\tfrac14-M^2+2n(n-1)<0 .
+\]
+The bound cannot discard any proper prefix. The resulting full
+binary tree has $2^n-1$ expanded proper prefixes.
+
+\paragraph{Scope.}
+The squared distance between the two residual alternatives is
+$a^2+n-1$ at $d$ and $a+n-1$ elsewhere. Ranking by decreasing distance
+therefore finds the best first vertex in this family. Yet largest distance can
+also fail. Replace $(M-a x_d)^2$ by $(M+x_d)^2$. All binary
+costs stay fixed, but $d$ now has the smallest distance. With $d$
+last, take $x_d=-M/n$ and set free ordinary labels to zero.
+The resulting cost is at most
+$(n-1)a+2n(n-1)-M^2/n<0$, since the terms linear in
+$x_d$ from the pair squares are nonpositive. Again the full
+tree survives. Choosing $d$ first still closes both branches.
+
+This separation concerns the specified search bound. It gives no
+hardness result for PBQP. A different solver can certify the zero
+solution directly from the nonnegative tables.
