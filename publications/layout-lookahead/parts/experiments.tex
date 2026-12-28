@@ -75,13 +75,9 @@ cheapest path to each next exit for every next request, or
 every continuation price forced a wait. The supplement derives
 the interval test and a family requiring all remaining tables.
 
-We also allowed each block to take its prices independently
-from any of six two-thread EPYC captures. A dispatcher knowing
-these sets needed the next table only at cuts 4 through 7
-in ResMLP and nowhere in MobileNetV2. After four FP32 requests,
-changing only the fifth price table can turn an immediate choice
-of layout 0 into a mandatory wait. These are combinations of
-measured prices, excluding switching costs~\cite{artifact}.
+If each block takes its prices independently from six two-thread
+EPYC captures, one future table is needed only at cuts 4 through 7
+of ResMLP, excluding switching costs~\cite{artifact}.
 
 \begin{figure}[t]
  \centering
@@ -127,11 +123,14 @@ of all FP32, 28 require delay three. All 37 near all INT8 permit
 immediate decisions. Starting from all INT8, delay two first
 fails at ten flips in both profiles.
 
-Releasing individual flags suffices if each pair forcing opposite
-exits differs on a released bit (Lemma~\ref{lem:extend}). Only
-the token flag of block five is needed early in 1 B. In 2 A and
-2 B, pairs differing on one bit force peaks of nine and eight
-early flags~\cite{artifact}.
+\paragraph{Selecting Precision Modes.}
+Keep the uniform FP32 and INT8 masks 0 and 7. With two future
+requests, $\{0,3,5,7\}$ is the unique largest common set across
+16 ResMLP profiles. We compiled a separate policy for every known
+table. In 2 A, each of masks 2, 4 and 6 together with 0 forces a
+wait of three at block seven. Mask 1 does so at block five on a
+later capture. Even with only 0 and 7, profile 2 B requires two
+future requests. The supplement gives all five conflicts~\cite{artifact}.
 
 \subsection{Minimum Initial Message Length}
 

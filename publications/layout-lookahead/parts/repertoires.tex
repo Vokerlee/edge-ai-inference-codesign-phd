@@ -1,0 +1,121 @@
+\section{Restricting the precision requests}
+\label{sec:repertoires}
+
+A block controller may expose a smaller set $S$ of masks at every
+block. The cost of the best path on each retained word is unchanged.
+The dispatcher can now ignore conflicts involving deleted words.
+Therefore neither the minimum preview nor the minimum message
+count can increase when $S$ shrinks.
+
+\subsection{Two binary controllers with opposite requirements}
+
+The number of possible requests does not determine the amount
+of future information needed. Consider an even number $n\ge2$ of
+blocks with two layouts, initial layout 0 and zero restoration
+cost. At each block use the same three request names. Let $p$
+denote the incoming layout. The following actions specify all
+finite transitions.
+\begin{description}
+    \item[Reset.] Exit in layout 0 at cost $p$.
+    \item[Short.] At odd blocks choose either exit for free. At even
+    blocks exit in layout 0 at cost $1-p$.
+    \item[Long.] At the first block choose either exit for free.
+    At intermediate blocks retain $p$ for free. At the final block
+    exit in layout 0 at cost $1-p$.
+\end{description}
+
+With Reset and Short, even blocks always exit in layout 0. Each
+odd Short must choose layout 0 for a following Reset and layout 1
+for a following Short. One future request suffices. For each of
+the $2^{n/2}$ words with Short at all odd positions, any other
+such word has a first differing even position. Their preceding
+decisions conflict. With no preview, $n/2$ initial bits are
+necessary. Sending the even requests attains this bound.
+
+With Reset and Long, only the first transition can branch.
+If the first request is Long, take layout 1 precisely when
+every request is Long. An earlier Reset requires layout 0 and
+erases the effect of the first decision. A final Reset also
+favors layout 0. Thus a single initial bit suffices. Without
+a message, the all-Long word and its variant ending in Reset
+force opposite first decisions, requiring $n-1$ future requests.
+The two controllers use the same cost tables and one bit per
+request. The order of their preview requirements reverses for
+initial message lengths when $n>2$.
+
+\subsection{A common set of modes across known profiles}
+
+For each of 16 ResMLP profiles, we checked the 255 nonempty subsets
+of the eight precision masks. For each of 16 MobileNetV2 profiles,
+we checked the 15 nonempty subsets of the four masks. Every block
+admits every mask in the selected set. Prices are known separately
+for each profile. The controller must expose the same mask set on
+all profiles of one network. The dispatcher may depend on the
+profile. The tests concern optimal implementation of permitted
+words. They impose no condition on the task accuracy of a mask.
+
+In ResMLP the low, middle and high bits request INT8 for token
+mixing, channel expansion and projection. An unset bit requests
+FP32. Table~\ref{tab:sets} reports the minimum number $h$ of future
+requests with no side information, and the minimum number $M$ of
+initial messages with zero preview. For $\{0,2\}$ and $\{0,7\}$
+in 2 B, $h$ is the same, yet the initial message requires four
+bits and one bit, respectively. Switching from $\{0,2\}$ to
+$\{0,4\}$ increases $h$ but reduces $M$. Both message counts
+then require four bits.
+
+\begin{table}[htbp]
+ \caption{Restricted mask sets on the two original two-thread
+ ResMLP profiles. The final column counts words needing three
+ future requests in 2 B. Each two-mask set allows 4,096 words.}
+ \label{tab:sets}
+ \centering\small
+ \begin{tabular}{@{}lrrrrr@{}}
+ \toprule
+ Masks & $h$ (A) & $M$ (A) & $h$ (B) & $M$ (B) & Three (B)\\
+ \midrule
+ $0,7$ & 1 & 4 & 2 & 2 & 0\\
+ $0,2$ & 3 & 9 & 2 & 14 & 0\\
+ $0,4$ & 3 & 9 & 3 & 12 & 512\\
+ $0,6$ & 3 & 12 & 3 & 15 & 512\\
+ $1$ to $7$ & 0 & 1 & 0 & 1 & 0\\
+ $0$ to $7$ & 3 & 64 & 3 & 64 & 134,217,728\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Suppose both uniform modes 0 and 7 must remain available.
+With two future requests the unique largest common set is
+$\{0,3,5,7\}$. The finite-window compiler verified all initial
+windows with this set on all 16 profiles~\cite{artifact}.
+For the converse, begin with a word containing just mask $m$ at
+position $j$ and zeros elsewhere. Compare it with the word adding
+one occurrence of $m$ at $k$. Table~\ref{tab:binarycuts} lists the conflicts.
+\begin{table}[htbp]
+\centering\small
+\caption{Words forcing opposite exits at cut $i$. The word with
+one occurrence of $m$ uses position $j$, the other adds one at $k$.}
+\label{tab:binarycuts}
+\begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ Profile & $m$ & $j$ & $k$ & $i$\\
+ \midrule
+ Second later two-thread capture & 1 & 5 & 8 & 5\\
+ Original 2 A & 2, 4 or 6 & 6 & 10 & 7\\
+ Original 2 B & 7 & 9 & 12 & 10\\
+ \bottomrule
+\end{tabular}
+\end{table}
+
+In the first two rows, $k-i=3$. Any one of the excluded masks
+already violates the budget together with 0. The last row has
+$k-i=2$ and rules out a budget of one even for the mandatory
+modes. This proof uses only five pairs. The repertoire is
+specific to the price set. For instance, all six later two-thread
+profiles permit immediate decisions with $\{0,4\}$.
+
+For every binary set we checked the smallest feasible delay with
+a separate finite-window compiler. For whole-block control on the
+eight original profiles we also enumerated all words. The
+verification archive gives the complete counts in check 35 and
+tests the two theoretical families at even lengths through 16.
