@@ -197,7 +197,8 @@ it is 12 and 11 bits in 2 A and 2 B. At $P=37$ it falls to
 12 startup bits. Sending a separate six-bit index and unmodified
 masks requires nine startup bits and 42 in total.
 
-Our 37-bit decoders occupy 3,030 and 4,610 bytes. Each packet
+Equation~\eqref{eq:uniform} gives eight bits for the most demanding
+table of this size. Our 37-bit decoders occupy 3,030 and 4,610 bytes. Each packet
 selects a kernel identifying the mask and a successor state.
 We checked every accepted stream symbolically and recovered
 all 128 archived two-thread routes. Exhaustive decoding trees
@@ -205,36 +206,12 @@ confirmed the test on 2,160 small instances~\cite{artifact}.
 The tradeoff concerns bit availability. Both payloads occupy
 five bytes if padded separately.
 
-\subsection{Worst-case cost of limited lookahead}
+\subsection{Planning and execution}
 
-Table~\ref{tab:price} reports the minimax values. We repriced
-maximizing words and checked the recursion by direct enumeration
-on 200 small chains with 700 horizon choices.
+The supplement evaluates the best worst-case excess when the
+dispatcher must act early. With only two future requests it is
+16,857 and 5,048 ns in profiles 2 A and 2 B, respectively.
 
-\begin{table}[t]
- \caption{Worst additive excess of the best dispatcher under a hard
- deadline, in ns. All MobileNetV2 entries are zero.}
- \label{tab:price}
- \centering\small
- \setlength{\tabcolsep}{6pt}
- \begin{tabular}{@{}lrrrr@{}}
- \toprule
- ResMLP profile & $R_0$ & $R_1$ & $R_2$ & $R_3$\\
- \midrule
- 1 A & 0 & 0 & 0 & 0\\
- 1 B & 3,689 & 0 & 0 & 0\\
- 2 A & 183,677 & 34,032 & 16,857 & 0\\
- 2 B & 170,780 & 12,540 & 5,048 & 0\\
- \bottomrule
- \end{tabular}
-\end{table}
-
-The two delay-two witnesses attain $R_2$ in both two-thread profiles.
-In 2 A the largest single-cut bound at delay zero is only
-37,335 ns against $R_0=183\,677$ ns. Several decisions can
-contribute to the loss.
-
-\paragraph{Planning and execution.}
 Without advice, the delay-three planner for ResMLP 2 A and B
 packs 74,896 bytes into 544 and 496 bytes, respectively.
 Median planning times were 23.8 and 23.5 ns versus 45.9 and 45.7 ns

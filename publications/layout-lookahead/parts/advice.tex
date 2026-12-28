@@ -55,7 +55,35 @@ Return to two layouts. Join words $w,w'$ by an edge if, at some cut
 $i$, they agree through $d_i$ but force opposite layouts in
 Eq.~\eqref{eq:optimal}. Call this the conflict graph. A clique is
 a set of pairwise adjacent words. No two words in a clique can
-share a message.
+share a message (Fig.~\ref{fig:clique}).
+
+\begin{figure}[!hbt]
+ \centering
+ \begin{minipage}{.41\linewidth}
+ \centering
+ \begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+    plan/.style={box,inner sep=3pt,minimum width=9mm}]
+  \node[plan] (a) at (0,.67) {00};
+  \node[plan] (b) at (0,-.67) {01};
+  \node[plan,chosen,inner sep=3pt] (c) at (-1.6,0) {10};
+  \node[plan,chosen,inner sep=3pt] (d) at (1.6,0) {11};
+  \draw[ink,semithick] (a)--(b) (c)--(a)--(d) (c)--(b)--(d);
+ \end{tikzpicture}
+ \end{minipage}\hfill
+ \begin{minipage}{.57\linewidth}
+ \small
+ The first block has a fixed request and either exit is free.
+ Blocks two and three charge one if their input layout differs
+ from their request, $x$ and $y$, respectively. Block two may
+ exit in either layout for $x=0$, but only in layout 1 for
+ $x=1$. All other costs are zero.
+ \end{minipage}
+ \caption{Conflict graph with no lookahead (vertices $xy$).
+ The first exit must equal $x$. For $x=0$ the second must equal
+ $y$. The triangle $00,01,10$ requires three messages. Plans
+ $10$ and $11$ can share one, so three suffice.}
+ \label{fig:clique}
+\end{figure}
 
 \begin{theorem}[Message certificate]
 \label{thm:advice}
