@@ -7,6 +7,12 @@ count for a fixed order of vertices. The optional native replay tests
 attainment on 2,178 graph and order pairs. The comparator can see an
 optimal assignment. Its counts provide a bound on search work.
 
+[Selective verification](parts/limits.tex) · [Local agreement and quotas](https://github.com/Vokerlee/tensor-inference-experiments/tree/eb89deac3c424b743025dd342e082ebc53e2d591/reports/statistics/2026-12-28-pbqp-export/consensus) · [Limited search](https://github.com/Vokerlee/tensor-inference-experiments/tree/eb89deac3c424b743025dd342e082ebc53e2d591/reports/statistics/2026-12-28-pbqp-export/discovery)
+
+Checks 19–21 distinguish agreement after local search, selection for
+exact verification and the gap between finding and proving a minimum.
+These comparisons use separate fits. Compare methods within each fit.
+
 [Scheduling costs](parts/service.tex) · [Periodic dispatch and search changes](https://github.com/Vokerlee/tensor-inference-experiments/blob/eb89deac3c424b743025dd342e082ebc53e2d591/reports/statistics/2026-12-28-pbqp-geometry/races/schedules/service.md)
 
 Check 17 verifies the fourteen batch sizes. Check 18 holds the visit

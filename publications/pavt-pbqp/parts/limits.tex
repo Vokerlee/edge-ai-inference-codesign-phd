@@ -1,0 +1,184 @@
+\section{Selective verification and limited search}
+\label{sec:limits}
+
+\subsection{Agreement among starting assignments}
+\label{sec:consensus}
+
+Consider the following rule for reducing the number of exact solves.
+Run single-position descent followed by pair descent from each
+intact proposal. If the final costs agree, accept the first result.
+Otherwise solve the graph exactly. Even identical final assignments
+can conceal an arbitrarily large loss under a squared residual.
+
+\paragraph{Construction.}
+Use $n\ge4$ vertices and $n$ labels numbered from zero.
+At vertex $i$, distinguish the target label $i$ and the fallback
+label $(i+1)\bmod n$. Let $z_i$ indicate the target and $u_i$
+indicate any label other than these two. Consider
+\[
+ F(x)=\sum_i\big[(1-z_i)^2+u_i^2\big]
+           +2\sum_{i<j}(z_i-z_j)^2 .
+\]
+Each term has scope one or two and is a squared affine function
+of label indicators. The all-target assignment has value zero.
+
+\paragraph{Proof.}
+For $j$ targets the cost excluding the $u_i$ penalties is
+$g(j)=n-j+2j(n-j)$. Every constant-label start has exactly one
+target. Since $g(2)-g(1)=2n-7>0$, a nontarget vertex prefers
+its fallback to becoming a second target. The target vertex
+also prefers its fallback because $g(1)>g(0)$. Thus a sweep in
+any order gives the same all-fallback assignment. Its cost is
+$n$. Every alternative with $0<j<n$ costs at least
+$n+j(2(n-j)-1)>n$. The only strict improvement changes all
+$n$ labels. Multiplying the squared residual by a positive constant
+makes the absolute loss arbitrarily large. This concerns starts
+from intact proposals. It gives no lower bound for other starts.
+
+
+\paragraph{A sharp limit on selecting rows for exact search.}
+Suppose an allocator can observe each intact cost, the assignments
+and costs after descent, and the result of each completed exact
+search. The allocator cannot inspect arbitrary table entries or
+rejected moves. Consider a batch of $N$ rows known to contain
+exactly one suboptimal local result. With a budget of $k$ distinct
+exact solves, $0\le k\le N$, the largest guaranteed probability
+of finding the error is $k/N$.
+
+To prove this claim, replace $g$ in any of the rows by
+\[
+  \bar g(j)=n+(n-2)j+j(n-j).
+\]
+Keep the penalties $u_i^2$. This is again a sum of squares,
+since $j=\sum_i z_i^2$ and $j(n-j)=\sum_{i<l}(z_i-z_l)^2$.
+The all-fallback assignment is now optimal. We have
+$\bar g(0)=g(0)$ and $\bar g(1)=g(1)$, and both functions
+strictly increase through $j=2$. All intact proposals cost
+$4n-5$. All accepted moves and their costs agree for the two
+objectives under the same coordinate order. Both pair searches
+immediately terminate at the same assignment.
+
+Use the original row once and the modified row everywhere else.
+For any fixed random seed, follow the path of unsuccessful tests.
+It can visit at most $k$ possible locations of the original row.
+Averaging over the seed, some location has probability at most
+$k/N$ of being tested, even with adaptive choices. Uniform sampling
+without replacement attains that probability at every location.
+Thus scheduling from these summaries alone can improve over random
+sampling only under additional assumptions on the batch.
+
+
+\paragraph{Four decoder fits.}
+We used both eight-photo sets separately for each decoder. In
+each fit the exact result determines the input to the next layer.
+All alternatives use those same inputs. The nine final costs were never unanimous on
+any one of the $4\cdot33\cdot64=8\,448$ rows. A rule requiring
+agreement therefore bypassed no proofs. It added 2.27--3.69\%
+to the median paired cost of the graph stage across fits.
+The graph stage includes the full guide for all channels.
+The four-worker comparison used two warm-ups and twelve shuffled
+rounds per layer on Xeon 8573C for TAESD3 and EPYC 9V74 for
+TAEF1~\cite{graphs}.
+
+\paragraph{Fixed quota.}
+We then allowed 16 exact solves per layer of 64 channels.
+Let $p\le s\le w$ be the lowest, second lowest and highest costs
+after pair descent, retaining duplicates. Let $b$ be the lowest
+intact cost and $o$ the optimum. The primary rule chooses the
+smallest $(s-p)/\max(1,w-p)$. A control chooses the largest
+improvement $b-p$. Both break ties by channel index.
+A hit is a chosen row with $p>o$. We report
+$\sum_{\rm chosen}(p-o)/\sum_{\rm all}(p-o)$ separately for
+each fit (Table~\ref{tab:quota}). Uniform sampling recovers
+25\% in expectation. A retrospective upper bound chooses the
+16 largest $p-o$ per layer.
+
+\begin{table}[htbp]
+ \caption{Checking 16 channels per layer. Percentages give
+ recovered fractions of the aggregate integer cost gap.}
+ \label{tab:quota}
+ \centering\small
+ \begin{tabular}{@{}lrrrrrr@{}}
+ \toprule
+ Model and set & Misses & \multicolumn{2}{c}{Margin}
+   & \multicolumn{2}{c}{Improvement} & Upper\\
+ \cmidrule(lr){3-4}\cmidrule(lr){5-6}
+ & & Hits & Gap (\%) & Hits & Gap (\%) & (\%)\\
+ \midrule
+ TAESD3, 0 & 91 & 24 & 32.13 & 21 & 40.51 & 100.00\\
+ TAESD3, 1 & 104 & 30 & 33.52 & 31 & 47.11 & 99.49\\
+ TAEF1, 0 & 89 & 18 & 33.40 & 29 & 73.56 & 100.00\\
+ TAEF1, 1 & 85 & 28 & 59.42 & 34 & 72.81 & 99.97\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The control recovered more aggregate cost than the primary rule
+on all four fits. This is an exploratory observation on recorded
+costs. A fixed number of proofs does not fix wall time, and
+changing assignments in one layer can change the next graph.
+
+
+\subsection{Discovery and proof under a search limit}
+\label{sec:discovery}
+
+Start from the best of nine pair descents. Use the volume order
+and visit the children in label order or in increasing order of
+the bound, breaking ties by label. The objective here is to return
+a low cost, allowing any minimizer. Prune at equality. After $Q$
+expansions, including the root, stop expanding prefixes and
+retain the least entry bound over the skipped subtrees.
+Write $U$ for the final incumbent, $s$ for the integer scale and
+$B_{\min}$ for the least skipped bound in scaled units, or
+$+\infty$ when none was skipped. Then
+\[
+  \min\{U,\lceil B_{\min}/s\rceil\}\le O\le U
+\]
+for the optimal cost $O$. Indeed, a pruned subtree could not
+improve its incumbent and therefore cannot improve $U$.
+Every remaining unvisited leaf belongs to a skipped subtree.
+Equality certifies optimality. A positive interval can still
+contain an optimal incumbent.
+
+We repeated both decoder fits on the same two image sets with
+freshly computed costs. The exact answers again determine later
+layer inputs. In a separate complete traversal with the same
+child order we recorded the expansion of the final strict
+improvement, or zero when the pair incumbent was optimal.
+Until the cap the traversals coincide, so a capped run returns
+the optimum if and only if this index does not exceed the cap. This held on every graph at
+$Q=256$, $1\,024$, $4\,096$ and $16\,384$~\cite{graphs}.
+
+\begin{table}[htbp]
+ \caption{Search limited to 4,096 expansions per graph.
+ Proof counts coincide for both child orders. Misses and
+ recovered fractions of the pair-descent gap are given for
+ increasing bound (B) and label index (I).}
+ \label{tab:cap}
+ \centering\small
+ \begin{tabular}{@{}lrrrrrr@{}}
+ \toprule
+ Model and set & Pair misses & Proofs & Misses B & Misses I & B (\%) & I (\%)\\
+ \midrule
+ TAESD3, 0 & 91 & 1,002 & 66 & 80 & 40.99 & 24.68\\
+ TAESD3, 1 & 99 & 1,039 & 70 & 71 & 35.28 & 32.77\\
+ TAEF1, 0 & 89 & 1,296 & 58 & 65 & 37.55 & 16.38\\
+ TAEF1, 1 & 85 & 1,311 & 51 & 70 & 56.69 & 19.88\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+On TAESD3 set 0 the bound order missed only 66 of 2,112 optima
+but proved only 1,002 (Table~\ref{tab:cap}). The remaining
+1,044 correct costs were identifiable only by comparison with
+complete search. Across fits, capped bound order used 23.41--33.35\%
+of the expansions of the corresponding complete traversal.
+With setup, median paired time ratios of the original exact
+solver to capped bound order were 1.38, 1.35, 1.20 and 1.16
+in table order. The original solver starts from single-position
+descent and retains ties after improving it. The comparison used
+four workers, two warm-ups and twelve shuffled measurements per
+layer, on EPYC 9V74 for TAESD3 and EPYC 9V45 for TAEF1.
+The local fits alone were faster in all cases. These are graph
+processing times. Neither control measures the quality of a
+separately exported decoder.
