@@ -1,0 +1,85 @@
+name: Build conference review packets
+on:
+    workflow_dispatch:
+    pull_request:
+        paths:
+            - 'publications/scripts/review_packet.py'
+            - '.github/workflows/review-packets.yml'
+permissions:
+    contents: read
+
+jobs:
+    packets:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 14
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - paper: pavt-pbqp
+                      kit: pbqp
+                      targets: ccis evidence
+                    - paper: layout-lookahead
+                      kit: layout
+                      targets: article sensitivity
+        env:
+            PAPER: ${{ matrix.paper }}
+            KIT: ${{ matrix.kit }}
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout: |
+                      publications/${{ matrix.paper }}
+                      publications/scripts
+            - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+              with:
+                  python-version: "3.12.16"
+            - name: Identify the experimental revision from the bibliography
+              id: pin
+              run: |
+                  revision=$(python -B publications/scripts/review_packet.py "$PAPER")
+                  echo "revision=$revision" >> "$GITHUB_OUTPUT"
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  repository: Vokerlee/tensor-inference-experiments
+                  persist-credentials: false
+                  ref: ${{ steps.pin.outputs.revision }}
+                  path: evidence
+                  sparse-checkout-cone-mode: false
+                  sparse-checkout: |
+                      /LICENSE
+                      /docs/pbqp-*.html
+                      /docs/layout-flag.html
+                      /scripts/review_*.py
+                      /scripts/review_stops.html
+                      /scripts/layout_*.py
+                      /scripts/layout_joint_view.html
+                      /scripts/pbqp_*.py
+                      /scripts/pbqp_*.cpp
+                      /reports/statistics/2026-12-28-pbqp-geometry/compact/
+                      /reports/statistics/2026-12-28-pbqp-geometry/races/
+                      /reports/statistics/2026-12-28-pbqp-geometry/latent/
+                      /reports/statistics/2026-12-28-pbqp-export/
+                      /reports/statistics/2026-12-28-layout-dispatch/
+                      /reports/statistics/2026-12-28-layout-lookahead/replay/
+            - name: Regenerate and replay the experimental checks
+              working-directory: evidence
+              run: python -I -S scripts/review_archives.py "$KIT" ../archives
+            - name: Build the paper and supplement
+              run: |
+                  sudo apt-get -qq update
+                  sudo apt-get install -y --no-install-recommends latexmk texlive-latex-recommended texlive-latex-extra texlive-pictures lmodern poppler-utils qpdf
+                  make -C "publications/$PAPER" ${{ matrix.targets }}
+            - name: Rebuild sources in isolation and check the package
+              run: |
+                  python -B publications/scripts/review_packet.py "$PAPER" --archives archives --destination out
+                  unzip -q "out/$PAPER-review.zip" -d check
+                  cd check
+                  sha256sum -c SHA256SUMS
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: ${{ matrix.paper }}-review
+                  path: out/*-review.zip
+                  if-no-files-found: error
+                  retention-days: 7

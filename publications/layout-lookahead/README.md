@@ -1,5 +1,14 @@
 # Minimum Lookahead and Message Length for Optimal Kernel Selection in Neural Networks
 
+[Build the author review archive](../../.github/workflows/review-packets.yml) · [Run workflow](https://github.com/Vokerlee/energy-efficient-inference-phd/actions/workflows/review-packets.yml)
+
+Select the manuscript revision in GitHub Actions. The workflow reads
+the experimental commit from the bibliography, replays its checks and
+rebuilds the paper and supplement from isolated source archives.
+Download `layout-lookahead-review` and extract the inner ZIP. This copy includes
+interactive examples and verification records for author review. Send
+only the files required by the chosen venue.
+
 [Minimum executable tests](parts/coverage.tex) · [Coverage and CPU records](https://github.com/Vokerlee/tensor-inference-experiments/tree/696096ae54acf39c905806464829d1409d7251bd/reports/statistics/2026-12-28-layout-dispatch/advice/suites/README.md)
 
 Check 21 verifies 1,764 complete plans and eight matching lower bounds.
