@@ -149,8 +149,13 @@ Do not present the smaller file as a working-memory bound.
   distinct inputs to the score. The pilot ranks rounded saved vectors.
   Full fits order the metric before factorization. Timings include
   all rows. Count transfer only on the 2,079 other channels per model.
-- [Full archive](https://github.com/Vokerlee/tensor-inference-experiments/tree/f875bcb832b7cc5813b0957851724b3c95fc9c1b/reports/statistics/2026-12-28-pbqp-export)
+- [Full archive](https://github.com/Vokerlee/tensor-inference-experiments/tree/ffe5c8d0bc4ee4f674a14ea7ee99f74e9e1f2c17/reports/statistics/2026-12-28-pbqp-export)
   includes timings for exact solvers, independent ToulBar2 checks,
   graph hashes, prefix counts and the complete audit procedure. The two
   host experiments have different controls. Never combine ratios across
   them. Keep all 11 timeouts in the description of the 66 pilot checks.
+
+- [Rounding audit](parts/corrections.tex) covers the conversion to integer
+  prices under the stated uncertainty set. The shared-code result is
+  conditional on equal lookup values before rounding. Check all 33 × 64
+  decisions in each audit separately from the timing comparisons.

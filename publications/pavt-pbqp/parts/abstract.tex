@@ -1,23 +1,23 @@
 \begin{abstract}
-A partitioned Boolean quadratic program (PBQP) chooses a label at each
-vertex and charges costs for individual labels and adjacent pairs. When
-these costs come from squared residuals, the graph tables omit inner
-products between mutually exclusive alternatives. We show that this
-information can determine whether a triangular search bound closes the
-problem at the root or expands every proper prefix. We use it to rank
-vertices by the volume of their label vectors. Integer corrections
-preserve the exact objective despite rounding the factor. Independent
-graphs and proposal orders expose two levels of parallelism.
+A partitioned Boolean quadratic program (PBQP) chooses one label per
+vertex and charges costs for individual labels and adjacent pairs.
+For costs derived from squared residuals, mutually exclusive labels
+can carry geometric information absent from the tables. We construct
+identical tables for which the same search bound expands either one
+prefix or an exponential number, depending on the residual representation.
+We use this geometry to order vertices, correct an approximate triangular
+factor in integer arithmetic and distribute independent graphs among
+workers. A second PBQP tests whether rounding the costs could change
+the optimum.
 
-We evaluate the method by fitting compressed filters for two image
-decoders. Across 4,158 channels outside the pilot set, volume ordering
-reduced the number of expanded prefixes on 3,891 graphs. Compared with
-a fixed order, the four-worker solver was 5.40 and 3.54 times as fast.
-Including proposal generation, factorization and file writing,
-preparation was 6.43 and 6.33 times as fast as an exact solver based on
-triples. All exact methods produced identical files within each comparison. Exact local
-minima did not consistently improve the final image over heuristic
-search.
+We fit compressed filters for two image decoders. Across 4,158 graphs
+outside a pilot sample, the proposed order reduced search work on 3,891.
+Including proposal generation and file writing, preparation was 6.43 and
+6.33 times as fast as exact search over triples. The resulting files were
+identical within each comparison. In a separate audit all 4,224 selected
+filters remained optimal under half-unit rounding errors when identical
+coefficient vectors shared an entry. Exact fitting improved on pair
+descent on 180 graphs, but did not consistently improve the final image.
 \ifdefined\ccisformat
     \keywords{Partitioned Boolean quadratic programming \and Parallel search
     \and Branch and bound \and Weight quantization}
