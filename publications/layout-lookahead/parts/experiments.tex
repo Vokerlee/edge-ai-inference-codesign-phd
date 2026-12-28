@@ -1,12 +1,8 @@
 \section{Experiments}
 \label{sec:experiments}
 
-We separate three questions. First, how often does exact dispatch
-require information about the future? Second, how much storage and
-planning time does a compiled implementation require? Third, do
-differences in the additive objective survive execution of the selected
-kernels? We use the same request and implementation space for all
-planners in each comparison.
+We use the same request and implementation space for all planners
+in each comparison. Timings distinguish planning from execution.
 
 \subsection{Blocks, layouts and requests}
 
@@ -183,37 +179,18 @@ minimax cost of 183,677 ns. A single conflict need not capture the
 cost of decisions at several cuts. Even without preview, the best
 worst-case rule improves on greedy in both two-thread profiles.
 
-\subsection{How long should the first kernel wait?}
-
-Suppose at most one precision bit differs from a known nominal plan. Request $j+1$ arrives at time $a_j$, with $0=a_0\le\cdots
-\le a_{n-1}$. Assume fixed release times, negligible dispatch cost
-and $a_{n-1}$ no larger than the shortest first kernel duration.
-All later decisions can then use the complete word.
-
-Let $S_j$ be the set of allowed words matching the first $j+1$ nominal requests.
-For $w\in S_j$, let $e_w(f)$ be the minimum cost through first
-layout $f$ minus $\opt(w)$. The minimum worst completion time excess
-over the offline price, including waiting, is
-\[
-  \min_{0\le j<n}\left(a_j+\min_f\max_{w\in S_j} e_w(f)\right).
-\]
-Indeed, if a policy launches on the nominal path after request
-$j+1$, every word in $S_j$ forces the same wait and action.
-Conversely, wait until this request or the first change, whichever
-comes first. A change determines the full word. Otherwise use the
-minimizing layout. In either case finish with an optimal suffix.
-
-For ResMLP 2 B near all FP32, set $a_j=jt$ in ns. The shortest
-first block costs 830,232~ns. For $11t\le830{,}232$ the result is
-\[
-  \min\{19{,}805,\ t+5{,}048,\ 3t\}\ \text{ns}.
-\]
-Thus as $t$ increases the optimal maximum wait falls from three
-requests to one at 2,524~ns and to zero at 14,757~ns. At $t=10{,}000$ ns,
-waiting for one reduces the worst excess to 15,048~ns, compared
-with 30,000~ns for exact selection. We verified the formula by
-enumerating stopping decisions on 420 small chains. The release
-times are parameters, not measured controller timings.
+\paragraph{When to launch.}
+Suppose at most one precision bit differs from a known plan.
+On the unchanged prefix through block $j+1$, let $r_j$ be the
+least worst excess from fixing the first layout over the remaining
+possible words. Requests arrive every $t$ ns and all arrive before
+the shortest first block would finish. Ignoring dispatch overhead,
+the optimal worst excess including idle time is $\min_j(jt+r_j)$.
+Launching between arrivals cannot improve the nominal path.
+Conversely, wait until this time or the first change, which reveals
+the entire word. Finish with the optimal suffix. In ResMLP 2 B near
+all FP32, $11t\le830\,232$ gives $\min\{19\,805,t+5\,048,3t\}$
+ns~\cite{artifact}. The arrival times are parameters.
 
 \subsection{Memory and native dispatch cost}
 

@@ -1,58 +1,88 @@
-\subsection{Can longer preview compensate for a change in prices?}
+\section{How far can preview compensate for uncertain costs?}
 \label{sec:shared}
 
-Suppose the dispatcher receives every request in advance but cannot
-tell which of two captures, $A$ or $B$, describes its costs. For
-a request word $w$, let $P$ denote a feasible route. Write $c_j(P)$
-for its price and $v_j$ for the minimum under capture $j$. Consider
+Suppose one of two recorded profiles $A,B$ prices an entire execution.
+The dispatcher knows both tables but never learns which one applies.
+There is no timing feedback. A planner with full preview now solves
+a finite-scenario minmax regret path problem~\cite{robust} for each
+word. With partial preview, decisions must also agree until the words
+can be distinguished. Define
 \[
-  \Delta(w)=\min_P\{c_A(P)+c_B(P)\}-v_A-v_B .
+ R_h^{AB}=\min_{\pi\in\Pi_h}\ \max_{w\in\words,\ j\in\{A,B\}}
+          \bigl(C_{\pi,j}(w)-\opt_j(w)\bigr).
 \]
-This is the minimum sum of two nonnegative excesses. Thus a common
-optimum exists exactly when $\Delta(w)=0$. Otherwise every fixed route
-loses at least $\Delta(w)/2$ on one capture. More preview cannot help.
-If the gap vanishes for every word, the minimum preview for a common
-policy is exactly the preview for the summed table. For each word its
-minimizers are precisely the routes optimal in both captures.
+Our target is the least $h$ attaining $R_{n-1}^{AB}$, which may be
+positive. We consider two interfaces. A shared \emph{layout} permits
+each profile to choose its cheapest kernel for that transition.
+A shared \emph{kernel} also fixes the implementation. For the latter
+we retain even alternatives that win neither profile in isolation.
 
-We tested two decisions. To fix only the layout path, minimize each
-capture's kernel prices for each transition and then add the minima.
-To fix kernels too, add their prices before minimizing. A kernel that
-wins neither capture alone may be the best compromise.
+\paragraph{The delay can span the whole chain.}
+Take one reachable layout. Give the first block two kernels with
+price pairs $(0,1)$ and $(1,0)$. Intermediate blocks are free.
+The final request selects either the menu $\{(0,2),(1,0)\}$ or
+$\{(2,0),(0,1)\}$. Terminal costs vanish. With either profile known,
+greedy is exact without preview. With hidden prices a worst excess
+of one requires the first kernel for the first menu and the second
+for the second menu. The wrong initial choice costs two extra units.
+Thus matching full preview requires $n-1$ future requests even
+though neither profile needs any on its own.
 
-We propagate three pairs of prefix prices for $A$, $B$ and their sum.
-Subtract the minimum of each pair after each request. When normalized
-triples coincide, every continuation contributes the same increment
-to the gap. Keep the smallest accumulated difference with its word
-count and the largest with one witness. Include the final conversion.
-Only words attaining a final minimum of zero count as compatible.
-At most 15 triples were live at any cut. We checked the counts and
-extremes against enumeration on 250 small pairs~\cite{artifact}.
+\paragraph{Computing the guarantee.}
+Run the offline prefix recursion of Sect.~\ref{sec:price} separately
+for $A$ and $B$. Retain both normalized pairs. Replace each scalar
+value by the set of excess budget pairs that one continuation policy
+can guarantee. At termination take the coordinatewise terminal
+differences with all larger pairs. At a kernel choice, translate each
+successor set by the two kernel costs minus the respective prefix
+increments. Take the union because the policy selects one action.
+At a request revelation, intersect the sets because the policy must
+handle every letter but may react differently to each. Induction
+on the remaining events proves the recursion. Store only minimal
+pairs. The least $z$ with $(z,z)$ feasible initially is $R_h^{AB}$.
+Frontiers can grow. This computation assesses a deadline offline.
 
 \begin{table}[htbp]
- \caption{Fraction of all words without a common optimum across two
- captures and maximum summed excess in microseconds. Fractions count
- words equally, regardless of deployment frequency.}
+ \caption{Minimum worst excess in ns with an unknown profile.
+ The last column gives the least preview matching the full-word budget.}
  \label{tab:profiles}
- \centering
- \begin{tabular}{@{}lrrrr@{}}
+ \centering\small
+ \setlength{\tabcolsep}{4pt}
+ \begin{tabular}{@{}llrrrrr@{}}
  \toprule
- & \multicolumn{2}{c}{Shared layouts} & \multicolumn{2}{c}{Shared kernels}\\
- \cmidrule(lr){2-3}\cmidrule(lr){4-5}
- Model and threads & Fraction & Max. & Fraction & Max.\\
+ Model, threads & Shared & $h=0$ & $h=1$ & $h=2$ & Full & Least $h$\\
  \midrule
- MobileNetV2, 1 & 0 & 0 & 98.4\% & 6.3\\
- MobileNetV2, 2 & 0 & 0 & 96.9\% & 6.0\\
- ResMLP, 1 & 18.0\% & 212.5 & 69.2\% & 596.9\\
- ResMLP, 2 & 19.3\% & 95.1 & 58.9\% & 349.9\\
+ MobileNetV2, 1 or 2 & Layout & 0 & 0 & 0 & 0 & 0\\
+ MobileNetV2, 1 & Kernel & 4,127 & 4,127 & 4,127 & 4,127 & 0\\
+ MobileNetV2, 2 & Kernel & 3,054 & 3,054 & 3,054 & 3,054 & 0\\
+ ResMLP, 1 & Layout & 246,135 & 208,798 & 208,798 & 208,798 & 1\\
+ ResMLP, 1 & Kernel & 362,522 & 358,833 & 358,833 & 358,833 & 1\\
+ ResMLP, 2 & Layout & 206,426 & 78,579 & 59,217 & 55,705 & 8\\
+ ResMLP, 2 & Kernel & 323,207 & 221,528 & 214,036 & 214,036 & 2\\
  \bottomrule
- \end{tabular}
+\end{tabular}
 \end{table}
 
-MobileNetV2 admits a common layout path for every word even though its
-optimal kernels often change (Table~\ref{tab:profiles}). ResMLP has
-a layout conflict even among the four recorded requests. At budget
-label zero the minimum summed excess is 162.3 or 21.6 microseconds
-for one or two threads. The other three labels admit a common layout
-path. These are properties of measured tables. Two captures do not
-establish a distribution of execution times.
+\paragraph{Certificates on measured prices.}
+For each row of Table~\ref{tab:profiles} a single word attains
+the full-preview lower bound even after optimizing its complete
+path. To test that budget at a larger delay we use the shorter-delay
+policy wherever it already fits. Otherwise reveal requests up to
+the new limit and test every available action. A failure retains
+the conflicting words. We checked the recursion by explicit play
+on 525 small games~\cite{artifact}.
+
+For two-thread ResMLP with shared layouts, consider
+\[
+ (0,6,0,2,0,2,0,6,2,0,\mathbf{0},0),\qquad
+ (0,6,0,2,0,2,0,6,2,0,\mathbf{1},0).
+\]
+Enumerating all layout paths at the $55\,705$ ns budget forces
+the first three output layouts $(0,0,0)$ and $(0,0,1)$ respectively. At block
+three a delay of seven reveals only the common ten-mask prefix. Even
+on this pair alone the best guarantee is $59\,217$ ns. Delay two
+already attains it on every word. Delay eight meets the full
+budget. The extra six requests therefore save only $3\,512$ ns.
+Requiring a common kernel raises the budget and can shorten the
+preview needed to match it. These are exact comparisons of recorded
+tables. Two captures do not establish a timing distribution.
