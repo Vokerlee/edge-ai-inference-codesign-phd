@@ -165,3 +165,18 @@ for every miss. The companion reports independent checks and thresholds
 one and four~\cite{graphs}. With volume and three backups chosen on the other
 decoder, 12 and 17 graphs exceeded twice the minimum.
 These are ideal rounds, excluding the cost of competing work.
+
+\paragraph{Can workers switch orders?}
+Allow free pauses and migration. Use the same schedule on every
+graph until the first proof. Each order, including volume, gets at
+most one expansion per round. Now four and five workers suffice.
+One five-worker schedule covers both collections.
+
+To exclude fewer workers, fix a round $T$ and give each graph a
+nonnegative weight. For each order and service level $k$ by $T$,
+the graphs it could finish on time must have total weight at most
+$k$. Assign each graph to a winning order. Summing shows that
+$p$ workers can cover weight at most $pT$. For TAEF1 the verified
+weights sum to 30,710 by round 7,306. Four workers supply only
+29,224 expansions. The companion gives both capacity proofs and
+the schedules~\cite{graphs}.

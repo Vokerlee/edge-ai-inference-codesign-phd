@@ -252,3 +252,92 @@ backup IDs chosen on the other decoder, recomputing volume locally.
 Worst ratios rose to 6.365 and 3.061. This is a finite-batch
 certificate. None of the coverage values guarantees an elapsed
 time or extends automatically to other batches.
+
+\subsection{How many workers suffice if an order can pause?}
+\label{sec:pause}
+
+A worker need not run the same search to completion. Consider
+a schedule shared by all graphs, indexed by round and worker.
+Each entry names a fixed library order, the volume rule, or idle
+time. The rule computes its permutation from the current graph.
+A search can pause and resume on any worker but receives at most
+one expansion in a round. A graph executes the schedule until its
+first completed proof. There is no other feedback, no exchange of
+bounds and no charge for setup or switches.
+
+For graph $g$ set $D_g=2\min_{j\in\mathcal L} W_g(j)$.
+Write $w_{gj}$ for the measured expansion count of any allowed
+order $j$, including volume when available. The next test excludes
+a worker count without enumerating schedules.
+
+\paragraph{Capacity certificate.}
+At a cut after $T$ rounds, order $j$ can meet deadline $D_g$ only
+if $w_{gj}\le D_g$ and its assigned service by $T$ is at least
+\[
+ a_{gj}(T)=\max\{0,w_{gj}-\max(0,D_g-T)\}.
+\]
+The remaining rounds allow at most one expansion each. Choose
+nonnegative weights $y_g$ such that for every order $j$ and
+nonnegative integer $k$,
+\begin{equation}
+ \sum_{g:\, w_{gj}\le D_g,\ a_{gj}(T)\le k} y_g\le k .
+ \label{eq:charge}
+\end{equation}
+Then $p$ workers suffice only if $\sum_g y_g\le pT$.
+Indeed, assign each graph to one winning order. Extend the common
+schedule past any early stop. If $j$ receives $k$ slots by $T$,
+all graphs assigned to it appear in Eq.~\eqref{eq:charge}. Summing
+over orders gives the bound. Testing the distinct thresholds
+$a_{gj}(T)$ suffices. We seek weights by linear programming on
+subsets of graphs and verify the resulting rational witnesses
+directly against the counts~\cite{graphs}.
+
+\paragraph{Construction.}
+Dedicate one worker to volume. For every graph where this misses
+the deadline select a winning backup $j$ with $w_{gj}\le D_g$.
+Let $t$ range over the distinct missed deadlines in increasing
+order and $t'$ denote the preceding time, initially zero.
+Write $s_j(t)$ for cumulative service of fixed order $j$ and
+$s_j(0)=0$. With $b$ backups require
+\[
+ 0\le s_j(t)-s_j(t')\le t-t',\qquad
+ \sum_j (s_j(t)-s_j(t'))\le b(t-t').
+\]
+A selection requires $s_j(D_g)\ge w_{gj}$. Minimize $b$ using
+binary variables for the selections. A feasible integer schedule
+supplies such a solution. Conversely, after fixing the selections,
+integer service suffices. For each order take the successive
+increases in the running maximum of its required work. Send each
+increase to intervals ending no later than its deadline. Use
+capacity $t-t'$ from each order to an interval and $b(t-t')$ from
+each interval to the sink. Feasible service gives a flow by
+assigning the earliest units to the earliest increases. Integer
+capacities admit an integral flow. Pack its amounts consecutively
+across worker rows in each interval~\cite{wrap}. A split order
+cannot overlap itself since it fits within one row.
+
+\paragraph{Matching bounds.}
+The schedules in Table~\ref{tab:capacity} use a dedicated volume
+worker. The lower bounds allow even that worker to switch. A
+single schedule fitted jointly to both decoders runs nine fixed
+orders in 208 segments on four backup workers. Together with
+volume it meets every deadline and finishes before volume alone
+on 439 graphs. The TAEF1 certificate excludes four workers even
+for this joint problem. Without volume, weights at $T=40\,000$
+require at least seven and nine workers respectively. We make
+no optimality claim for these last two bounds.
+
+\begin{table}[htbp]
+ \caption{Minimum workers for the twofold target with free switches.
+ The fourth column is the capacity of one fewer worker.}
+ \label{tab:capacity}
+ \centering\small
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ Decoder & Cut $T$ & Weight & $(p-1)T$ & Workers $p$\\
+ \midrule
+ TAESD3 & 8,438 & 28,817 & 25,314 & 4\\
+ TAEF1  & 7,306 & 30,710 & 29,224 & 5\\
+ \bottomrule
+ \end{tabular}
+\end{table}
