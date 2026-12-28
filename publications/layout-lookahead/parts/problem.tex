@@ -1,21 +1,26 @@
 \section{Introduction}
 
-A mixed-precision runtime may switch a block to single precision
-(FP32) after inspecting its input. Two implementations of the
-preceding block produce the same logical tensor in different
-layouts. The cheaper one can require an extra transpose at the
-next block. An offline compiler can price both paths. At runtime,
-waiting for the next precision request may prevent the very
+An inference engine can inspect a block's input and disable
+integer arithmetic when the activation is unsuitable for
+quantization. The decision changes which kernels can run.
+It may also change the best memory layout for the preceding
+block. A transpose can then erase the saving from a cheaper
+kernel. Waiting for the next decision can prevent the very
 computation that would generate it.
 
-We study how much of a precision plan a dispatcher needs to
-match the offline cost. For two layouts we determine the earliest
-possible decision at each cut. When no preview is possible, we
-derive the largest conditional menus that preserve the option
-to return to FP32 after any prefix. When a producer knows the
-entire plan, a conflict graph determines how many distinct
-messages suffice in place of preview. We evaluate the results
-on MobileNetV2 and ResMLP.
+We study two interfaces. In the first, the application specifies
+the precision of every product and the dispatcher must comply.
+For two boundary layouts we characterize the earliest decision
+that matches a planner with full knowledge of future requests.
+In the second, the application can veto low precision but permits
+some choice on approval. We compile a table that retains the
+option to use single precision (FP32) for the rest of the network.
+
+We then use this table to revise an existing schedule. The revised
+policy must retain every approved integer product and never
+increase the total profiled price for the same stream of vetoes
+on any specified configuration. We identify every stream on which
+a change is possible and give one policy covering all of them.
 
 \subsection{Related Work}
 
@@ -25,7 +30,7 @@ layout selection on general dataflow graphs, including conversions
 shared by multiple consumers. Campo~\cite{campo} accounts for conversion
 overheads in mixed-precision training. We assume that a single layout summarizes
 each cut. Our variable is the information available at dispatch.
-The controller chooses the actual precision within the allowed set.
+The precision interface specifies which choices remain open.
 
 After a change of sign, choosing an optimal path as letters arrive is
 related to regret determinization for weighted automata~\cite{regret}
@@ -41,16 +46,13 @@ and the legal future transitions. They can rule out a continuation
 before all surviving paths coalesce. We use the binary boundary to
 obtain a converse for each individual request prefix.
 
-Online algorithms with advice~\cite{advice} measure how much
-information about an input suffices to attain a target cost.
-Explorable automata~\cite{explore} track several runs so that
-at least one succeeds. We use simultaneous candidate paths
-to compile a single executable route. In zero-error coding with
-side information, graph coloring separates inputs that a decoder
-must distinguish~\cite{zero}. Here the decoder must act at successive
-deadlines and several paths may be optimal. We prove that with
-two layouts the largest set of pairwise conflicts determines
-the exact message count for every subset of inputs.
+The comparison of two policies on a common stream is related to
+dominance in reactive synthesis~\cite{dominance}. Our criterion
+requires both product inclusion and a separate price inequality
+on each configuration. It does not impose an order on prediction
+quality. For plans known at launch, the supplement studies
+dispatch with an initial message~\cite{advice,explore,zero}
+and coverage of the resulting tables~\cite{testing}.
 
 \section{Request Streams and Irreversible Kernel Choices}
 \label{sec:model}
