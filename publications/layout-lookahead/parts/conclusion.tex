@@ -1,13 +1,11 @@
 \section{Conclusion}
 
-A conflicting pair certifies a necessary wait. The largest
-pairwise conflicting set determines the initial message size.
-In both two-thread ResMLP profiles, three future requests were
-necessary but one future price table sufficed. Joint coding
-at 37 bits minimized the initial read and sender lookahead
-simultaneously. Sending fixed flags with one hint could not meet
-these budgets. Direct dispatch was faster on a single thread.
-
-The guarantees depend on the input prices. Three of four fitted
-excess bounds failed on later captures~\cite{artifact}. An open
-problem is to minimize table storage for a given sender lookahead.
+A conflicting pair certifies a necessary wait. Restricting the
+precision choices within blocks made immediate greedy dispatch
+optimal on over two billion ResMLP plans. When a producer knows
+the plan, a largest conflict clique determines the initial
+message alphabet. Joint coding reduced the initial read, although
+direct dispatch was faster on one thread. All guarantees concern
+profiled costs. Three of four fitted excess bounds failed on
+later captures~\cite{artifact}. A remaining problem is to design
+interfaces robust to prices outside the observed set.

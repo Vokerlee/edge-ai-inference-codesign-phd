@@ -1,12 +1,6 @@
 \section{Online Decisions and Compiled Dispatch}
 \label{sec:algorithm}
 
-Equation~\eqref{eq:common} quantifies over potentially many complete
-words. To implement the earliest dispatcher we need only decide whether
-one outgoing transition of the current path works on all continuations.
-We derive a two-number test and then give a separate implementation for
-repeated queries.
-
 \subsection{Two Attainable Continuation Values}
 
 Let $d_i=V_i(1)-V_i(0)$ be the premium for starting the unseen part
@@ -110,3 +104,30 @@ masks, collapse subtrees with a single defined action and merge
 identical subtrees. Undefined branches are unreachable from accepted
 initial windows. We check every defined slot against the original.
 This fixed-window policy can read more than the earliest dispatcher.
+
+\subsection{Synthesis of Precision Choices without Preview}
+\label{sec:design}
+
+A controller using the current activation cannot in general supply
+the next mask. Choose a nonempty set $S_i\subseteq M_i$ per block
+to maximize $\prod_i |S_i|$ subject to exact immediate dispatch
+for all words in $\prod_i S_i$. The sets are shared by several
+known profiles. Each profile may use its own dispatcher.
+
+\paragraph{Recurrence.}
+For each suffix retain its attainable endpoints and the set of
+incoming layouts admitting exact immediate dispatch. Initially
+both layouts are admissible and both endpoints equal $g(1)-g(0)$.
+Prepend a candidate set $S_i$. Update the endpoints by
+Eq.~\eqref{eq:update} over $m\in S_i$. Retain input $p$ exactly
+when every such $m$ has an exit satisfying Eq.~\eqref{eq:ends}
+at the old endpoints and belonging to the old admissible set.
+
+Indeed, the chosen exit must minimize cost for every suffix
+and allow all later decisions without preview. Conversely these
+two properties give an exact policy by induction. Hence suffixes
+with identical triples on every profile admit the same prefixes.
+Keep the largest product per tuple of triples, multiplying by
+$|S_i|$ at each step. Accept only if every initial layout is
+admissible. The supplement gives the complexity and a second
+test using conflicting paths.
