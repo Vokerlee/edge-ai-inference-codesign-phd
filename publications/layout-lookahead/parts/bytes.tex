@@ -1,0 +1,84 @@
+\section{Five-byte dispatch}
+\label{sec:bytes}
+
+A change in the bit count need not change an interface that transfers
+whole bytes. Consider a producer that knows twelve three-bit requests.
+It sends one byte before each of blocks 1, 3, 5 and 7, and one last
+byte before block $t$. Both endpoints know the prices. At each block
+the consumer must recover the request and issue an optimal kernel.
+We compare two encodings of the same five-byte descriptor.
+
+\subsection{Joint encoding}
+
+For arbitrary packet widths $b_i\ge0$ and $M\ge2$ possible requests
+at every block, define
+\[
+ B_n=1,\qquad
+ B_{i-1}=2+\left\lfloor\frac{M B_i-2}{2^{b_i}}\right\rfloor
+ \quad(i=n,\ldots,2).
+\]
+The sharp worst-case first alphabet size is $M B_1$.
+To see this, apply the packet capacity theorem of the main paper.
+At a prefix of length $i-1$ the total child demand is at most
+$N=M B_i$. For two nonnegative forced counts with sum at most $N$,
+the sum of their ceilings after division by $q=2^{b_i}$ is maximal
+at $(1,N-1)$. Indeed, to require $r\ge2$ slots in total with both
+counts positive takes at least $2+(r-2)q$ units. A single positive
+count needs at least $1+(r-1)q$ units. The same bound covers the
+ceiling of total demand divided by $q$. The extremal chain in the
+main paper realizes the split $(1,N-1)$ up to permutation at each
+level. At the root all $M$ requests use disjoint first symbols.
+
+For $M=8$ and $t=10,11,12$ the first alphabet requires respectively
+128, 256 and 1,152 symbols in the worst case. Hence delivery at 11
+always suffices. Delivery at 12 fails even without kernel costs,
+since only 32 bits would be available to identify 33 request bits
+through block 11.
+
+\subsection{Fixed positions for the original flags}
+
+Allow any fixed permutation of the 36 original flags. Each must
+arrive unchanged by its block. The other four bits may be arbitrary
+functions of the entire word. For $t=10$ split the chain into groups
+ending at blocks 2, 4, 6, 9 and 12. Send the flags of each group
+and the optimal exit of each nonfinal group by that group's start.
+The cumulative demands are 7, 14, 21, 31 and 40 bits. Sending in
+deadline order meets every deadline. Within each group a shortest
+path between the specified boundaries suffices, including final
+restoration in the last group.
+
+Delivery at 11 is impossible under this restriction for ResMLP 2 A.
+Number the flags from zero, low bit first within each request.
+At cuts 2, 6 and 10 the consumer has received 8, 24 and 32 bits.
+Consider the three sets of flag positions
+\[
+ X=\{6,7,8\},\qquad Y=\{18,\ldots,23\},\qquad Z=\{30,31\}.
+\]
+For each of the 36 triples in $X\times Y\times Z$, the archive
+gives at least five words differing only on those three flags.
+For every pair the sets of optimal exits are disjoint at the cut
+corresponding to the first flag on which they differ. For example,
+toggling any subset of flags 6, 18 and 30 in
+\texttt{003020300050} gives eight such words. Each digit denotes
+a three-bit request. An independent forward and backward path
+calculation verifies each pair, retaining all ties~\cite{artifact}.
+
+For each flag in $X$ there is a pair differing only there, since
+five words exceed the four settings of the other two flags.
+At most two future flags fit beside the six due at cut 2. Thus at
+least one auxiliary bit must arrive in byte one. By cut 6 at most
+$24-18-1=5$ future flags are present, and by cut 10 at most
+$32-30-1=1$. Choose one flag missing at its respective cut from
+each of $X,Y,Z$. In the corresponding set of words every pair
+has identical raw observations at its distinguishing cut. The
+auxiliary strings received through cut 10 must therefore distinguish
+at least five words. Only two auxiliary bits fit beside the 30 due
+flags, giving at most four strings. This proves the separation.
+
+\paragraph{Implementation cost.}
+For delivery at 11 the direct joint tables use 49,653 and 45,936
+bytes for ResMLP 2 A and 2 B. Symbolic checks cover all $2^{36}$
+words in each profile. Decoding also reproduced all 128 archived
+kernel sequences. These table sizes are upper bounds. The result
+concerns the timing of a required read. It does not imply a
+reduction in total traffic or elapsed time.
