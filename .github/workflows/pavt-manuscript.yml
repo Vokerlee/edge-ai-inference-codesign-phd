@@ -4,6 +4,7 @@ on:
         paths:
             - 'publications/pavt-pbqp/**'
             - 'publications/scripts/llncs.mk'
+            - 'publications/scripts/check_conference_pdf.py'
             - '.github/workflows/pavt-manuscript.yml'
 permissions:
     contents: read
@@ -33,7 +34,7 @@ jobs:
                       file="build/$name.pdf"
                       pdftotext -layout "$file" "proof/${prefix}text.txt"
                       pdftoppm -scale-to 860 -png "$file" "proof/${prefix}page"
-                      pdfinfo "$file" | grep Pages
+                      python3 -B ../scripts/check_conference_pdf.py "$file"
                       if grep -E 'undefined references|undefined citations|Missing character|Overfull|LaTeX Warning: (Reference|Citation|Label)' "build/$name.log" || grep -F '??' "proof/${prefix}text.txt"; then
                           exit 1
                       fi
