@@ -1,19 +1,26 @@
-\begin{thebibliography}{10}
+\begin{thebibliography}{99}
 \ifdefined\sensitivitystudy\else
 \bibitem{anderson}
 Anderson, A., Gregg, D.: Optimal DNN primitive selection with partitioned
-Boolean quadratic programming. \href{https://arxiv.org/abs/1710.01079}{arXiv:1710.01079} (2017)
+Boolean quadratic programming. \href{https://arxiv.org/abs/1710.01079v2}{arXiv:1710.01079v2} (2018)
 
+\bibitem{advice}
+Boyar, J., et al.: Online algorithms with advice: A survey.
+\href{https://doi.org/10.1145/2993749.2993766}{SIGACT News}
+\textbf{47}(3), 93--129 (2016)
+
+\fi
+\bibitem{testing}
+Dwarakanath, A., Jankiti, A.: Minimum number of test paths for prime
+path and other structural coverage criteria. In: ICTSS, LNCS,
+vol.~8763, pp.~63--79 (2014).
+\href{https://doi.org/10.1007/978-3-662-44857-1_5}{doi:10.1007/978-3-662-44857-1\_5}
+
+\ifdefined\sensitivitystudy\else
 \bibitem{layout}
 Eisenhofer, C., Jia, Y., Kroening, D., Pupyrev, S.: Tensor seeks layout:
 formalizing layout selection for ML compilers.
 \href{https://arxiv.org/abs/2608.21555}{arXiv:2608.21555} (2026)
-
-\bibitem{campo}
-He, X., Sun, J., Chen, H., Li, D.: Campo: Cost-aware performance
-optimization for mixed-precision neural network training. In:
-\href{https://www.usenix.org/conference/atc22/presentation/he}{USENIX ATC},
-pp.~505--518 (2022)
 
 \bibitem{regret}
 Filiot, E., Jecker, I., Lhote, N., P\'erez, G.A., Raskin, J.F.:
@@ -25,35 +32,12 @@ Filiot, E., L\"oding, C., Winter, S.: Synthesis from weighted specifications
 with partial domains over finite words. In: FSTTCS, LIPIcs, vol.~182,
 art.~46 (2020). \href{https://doi.org/10.4230/LIPIcs.FSTTCS.2020.46}{doi:10.4230/LIPIcs.FSTTCS.2020.46}
 
-\bibitem{viterbi}
-\v Sr\'amek, R., Brejov\'a, B., Vina\v r, T.: On-line Viterbi algorithm
-and its relationship to random walks.
-\href{https://arxiv.org/abs/0704.0062}{arXiv:0704.0062} (2007)
-
-\bibitem{advice}
-Boyar, J., et al.: Online algorithms with advice: A survey.
-\href{https://doi.org/10.1145/2993749.2993766}{SIGACT News}
-\textbf{47}(3), 93--129 (2016)
-
-\bibitem{explore}
-Hazard, E., Kuperberg, D.: Explorable automata. In: CSL, LIPIcs, vol.~252,
-\href{https://doi.org/10.4230/LIPIcs.CSL.2023.24}{art.~24} (2023)
-
-\bibitem{queue}
-Tangwongsan, K., Hirzel, M., Schneider, S.: In-order sliding-window
-aggregation in worst-case constant time.
-\href{https://arxiv.org/abs/2009.13768}{arXiv:2009.13768} (2020)
-
 \fi
-\bibitem{mobile}
-Sandler, M., Howard, A., Zhu, M., Zhmoginov, A., Chen, L.C.:
-MobileNetV2: Inverted residuals and linear bottlenecks.
-\href{https://arxiv.org/abs/1801.04381}{arXiv:1801.04381} (2018)
-
-\bibitem{resmlp}
-Touvron, H., et al.: ResMLP: Feedforward networks for image
-classification with data-efficient training.
-\href{https://arxiv.org/abs/2105.03404}{arXiv:2105.03404} (2021)
+\bibitem{artifact}
+Glaz, R.: Layout dispatch experiments. Source, captured profiles,
+conflict certificates and native timings.
+\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/696096ae54acf39c905806464829d1409d7251bd/reports/statistics/2026-12-28-layout-dispatch}{Tensor Inference Experiments, revision 696096ae}
+(2026)
 
 \ifdefined\sensitivitystudy
 \bibitem{robust}
@@ -61,17 +45,45 @@ Pascoal, M.M.B., Resende, M.: The minmax regret robust shortest path
 problem in a finite multi-scenario model. Appl. Math. Comput.
 \textbf{241}, 88--111 (2014).
 \href{https://doi.org/10.1016/j.amc.2014.04.076}{doi:10.1016/j.amc.2014.04.076}
+\else
+\bibitem{explore}
+Hazard, E., Kuperberg, D.: Explorable automata. In: CSL, LIPIcs, vol.~252,
+\href{https://doi.org/10.4230/LIPIcs.CSL.2023.24}{art.~24} (2023)
+
+\bibitem{campo}
+He, X., Sun, J., Chen, H., Li, D.: Campo: Cost-aware performance
+optimization for mixed-precision neural network training. In:
+\href{https://www.usenix.org/conference/atc22/presentation/he}{USENIX ATC},
+pp.~505--518 (2022)
+\fi
+
+\bibitem{mobile}
+Sandler, M., Howard, A., Zhu, M., Zhmoginov, A., Chen, L.C.:
+MobileNetV2: Inverted residuals and linear bottlenecks.
+In: \href{https://openaccess.thecvf.com/content_cvpr_2018/papers/Sandler_MobileNetV2_Inverted_Residuals_CVPR_2018_paper.pdf}{CVPR} (2018)
+
+\ifdefined\sensitivitystudy\else
+\bibitem{viterbi}
+\v Sr\'amek, R., Brejov\'a, B., Vina\v r, T.: On-line Viterbi algorithm
+and its relationship to random walks.
+\href{https://arxiv.org/abs/0704.0062}{arXiv:0704.0062} (2007)
+
+\bibitem{queue}
+Tangwongsan, K., Hirzel, M., Schneider, S.: In-order sliding-window
+aggregation in worst-case constant time.
+\href{https://arxiv.org/abs/2009.13768}{arXiv:2009.13768} (2020)
 
 \fi
-\bibitem{testing}
-Dwarakanath, A., Jankiti, A.: Minimum number of test paths for prime
-path and other structural coverage criteria. In: ICTSS, LNCS,
-vol.~8763, pp.~63--79 (2014).
-\href{https://doi.org/10.1007/978-3-662-44857-1_5}{doi:10.1007/978-3-662-44857-1\_5}
+\bibitem{resmlp}
+Touvron, H., et al.: ResMLP: Feedforward networks for image
+classification with data-efficient training.
+\href{https://doi.org/10.1109/TPAMI.2022.3206148}{IEEE Trans. Pattern Anal. Mach. Intell.}
+\textbf{45}(4), 5314--5321 (2023)
 
-\bibitem{artifact}
-Glaz, R.: Layout dispatch experiments. Source, captured profiles,
-conflict certificates and native timings.
-\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/696096ae54acf39c905806464829d1409d7251bd/reports/statistics/2026-12-28-layout-dispatch}{Tensor Inference Experiments, revision 696096ae}
-(2026)
+\ifdefined\sensitivitystudy\else
+\bibitem{zero}
+Witsenhausen, H.S.: The zero-error side information problem and
+chromatic numbers. \href{https://doi.org/10.1109/TIT.1976.1055607}{IEEE Trans. Inf. Theory}
+\textbf{22}(5), 592--593 (1976)
+\fi
 \end{thebibliography}
