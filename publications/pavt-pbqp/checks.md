@@ -149,7 +149,7 @@ Do not present the smaller file as a working-memory bound.
   distinct inputs to the score. The pilot ranks rounded saved vectors.
   Full fits order the metric before factorization. Timings include
   all rows. Count transfer only on the 2,079 other channels per model.
-- [Full archive](https://github.com/Vokerlee/tensor-inference-experiments/tree/ffe5c8d0bc4ee4f674a14ea7ee99f74e9e1f2c17/reports/statistics/2026-12-28-pbqp-export)
+- [Full archive](https://github.com/Vokerlee/tensor-inference-experiments/tree/0f8ce51e0d7ac8e5629e2c972d5cefa6b68ee301/reports/statistics/2026-12-28-pbqp-export)
   includes timings for exact solvers, independent ToulBar2 checks,
   graph hashes, prefix counts and the complete audit procedure. The two
   host experiments have different controls. Never combine ratios across
@@ -166,3 +166,7 @@ Do not present the smaller file as a working-memory bound.
 - [Reconstruction](https://github.com/Vokerlee/tensor-inference-experiments/tree/633c4c8f938647450c25f816387a19b49dd8f6e7/reports/statistics/2026-12-28-pbqp-geometry/compact) compares search work on matched development
   graphs. The missing entries change preparation data. Neither packet
   size nor prefix counts are measures of inference latency.
+- [Confirmation](figures/confirm.tex) compares algorithms on the same
+  worker budget over 12 paired rounds per model. The two calibration
+  sets have disjoint image hashes. Distinguish graph and export ratios
+  from scaling with worker count and from latency during inference.

@@ -131,3 +131,51 @@ layer when several workers share a queue.
  \bottomrule
  \end{tabular}
 \end{table}
+
+\subsection{Effect of order on the original calibration inputs}
+
+The following comparison of volume with physical order, trace and
+split search includes setup and file preparation. Each
+model has a single host. After one warm-up, we shuffled methods within
+each of five rounds. Medians use all five measured rounds. For a
+ratio we divide within each round and take the median.
+
+\begin{table}[htbp]
+ \caption{Order experiment, in seconds for all 2,112 graphs per
+ model. Each cell gives C++ search, graph time including setup,
+ and complete export. The hosts were a Xeon 6973P-C for TAESD3
+ and a Xeon Platinum 8573C for TAEF1.}
+ \label{tab:writer}
+ \centering\small
+ \begin{tabular}{@{}lrr@{}}
+ \toprule
+ Order or control & TAESD3 & TAEF1\\
+ \midrule
+ Physical & 1.941 / 2.341 / 14.586 & 1.224 / 1.684 / 16.329\\
+ Trace & 0.415 / 0.856 / 13.225 & 0.379 / 0.883 / 15.628\\
+ Volume & 0.365 / 0.809 / 13.037 & 0.344 / 0.863 / 15.418\\
+ Volume, one worker & 0.815 / 1.273 / 13.648 & 0.752 / 1.261 / 15.718\\
+ Split triples & 72.002 / 72.002 / 84.204 & 84.626 / 84.626 / 99.358\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+All methods in Table~\ref{tab:writer} distribute proposal orders
+among four workers. Four workers solve graphs except in the
+one-worker control. Each host reports two cores with two threads
+per core. We used GCC 13.3 with \texttt{-O3}, native instructions,
+OpenMP and disabled floating-point contraction, NumPy 2.5.4 and
+PyTorch 2.11.0 on CPU. The graph stage includes computing the score,
+permuting the metric and constructing the triangular guide. C++
+search includes the correction tables and the initial incumbent.
+
+Compared with physical order, volume accelerated C++ search by
+$5.40\times$ and $3.54\times$. Including setup, the ratios fall to
+$2.92\times$ and $1.94\times$. For complete export they are
+$1.11\times$ and $1.06\times$. Against trace, total times overlap,
+with paired ratios of 0.99--1.05 and 0.98--1.03, respectively.
+The largest differences are relative to the table-only split
+control. Median paired ratios for complete export were
+$6.43\times$ and $6.33\times$ (ranges 6.35--6.66 and 6.02--6.55).
+These are comparisons of exact solvers. They do not measure the
+speedup from adding three workers.

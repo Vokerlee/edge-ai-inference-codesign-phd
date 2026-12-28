@@ -1,0 +1,34 @@
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[pbqp,x=.061cm,y=.45cm]
+        \node[heading,anchor=east] at (-3,1.42) {Solver};
+        \node[heading] at (50,1.42) {Full export (s)};
+        \node[heading,anchor=east] at (130,1.42) {Graph (s)};
+        \foreach \x in {0,25,50,75,100}{
+            \draw[ink!20,thin] (\x,.1) -- (\x,-10.05);
+            \node[detail] at (\x,.48) {\x};
+        }
+        \foreach \y/\model in {0/TAESD3,-5.5/TAEF1}{
+            \node[heading,anchor=east] at (-3,\y) {\model};
+        }
+        \foreach \y/\solvername/\elapsed/\graphsecs/\barchoice in {
+             -1/Reduced/69.03/57.581/ink,
+             -2/Physical/13.45/1.945/ink!50,
+             -3/Trace/12.26/0.796/ink!50,
+             -4/Volume/12.23/0.753/focus,
+             -6.5/Reduced/94.89/75.093/ink,
+             -7.5/Physical/21.19/1.383/ink!50,
+             -8.5/Trace/20.51/0.729/ink!50,
+             -9.5/Volume/20.48/0.699/focus}{
+            \node[anchor=east] at (-3,\y) {\solvername};
+            \path[fill=\barchoice] (0,\y-.27) rectangle (\elapsed,\y+.27);
+            \node[detail,anchor=west] at (\elapsed,\y) {\elapsed};
+            \node[anchor=east] at (130,\y) {\graphsecs};
+        }
+    \end{tikzpicture}
+    \caption{New calibration inputs. Bars show median seconds to
+    prepare the identical file on each host. The last column isolates
+    the graph stage including setup. Reduced denotes split search
+    after eliminating dominated and duplicate alternatives.}
+    \label{fig:confirmed}
+\end{figure}
