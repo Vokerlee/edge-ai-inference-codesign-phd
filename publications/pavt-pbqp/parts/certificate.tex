@@ -1,0 +1,46 @@
+\section{Certifying decisions after table rounding}
+\label{sec:rounding}
+
+Correcting the triangular guide protects the integer objective.
+A separate question concerns the earlier rounding of the objective
+itself. Suppose that each stored entry differs from its unrounded
+value by at most half a unit. Can any such change invalidate the
+selected filter?
+
+Let $\mathcal{F}$ contain the unary and pair tables. For a table
+$t\in\mathcal{F}$ let $k_t(x)$ identify the entry used by $x$.
+If two labels give identical integer coefficients at one position
+with the same scale, the two filters use identical coefficients
+there. We can therefore identify lookups by their coefficient
+vectors, using both vectors in a pair. This assumes identical
+entries before rounding. We also test distinct label indices as a
+more conservative alternative.
+
+For an integer optimum $x^\star$ define
+\[
+ b_t(x)=[k_t(x)\ne k_t(x^\star)],\qquad
+ R=\cost(x^\star)-\min_x\left(\cost(x)-\sum_{t\in\mathcal F} b_t(x)\right).
+\]
+Here the brackets give one for a true statement and zero otherwise.
+Then $R$ is the largest possible excess of $x^\star$ over the new
+minimum under independent entry perturbations. Indeed, for each
+competing $x$, a common entry cancels and a different lookup changes
+the cost difference by at most one unit. Raising each incumbent entry
+by half a unit and lowering all others by half attains this bound
+simultaneously for all $x$. In particular, $R=0$ certifies continued
+optimality, allowing ties. Each $b_t$ has the scope of its table,
+so one additional PBQP solve suffices. We reuse the guide and order
+and recompute the integer corrections as in the main paper.
+
+We applied this certificate to the full cohorts in
+the main paper~\cite{graphs}. Independent label entries left 749 TAESD3 and 807 TAEF1 decisions
+uncertified. With shared coefficient entries all 2,112 decisions
+in each decoder passed. Exact search improved on intact proposals
+in 677 and 595 cases and on single-position descent in 253 and 238
+cases, respectively.
+
+The conclusion applies to rounding the computed entries, assuming
+identical lookups share their pre-rounding value. It does not cover
+floating-point errors in obtaining the entries. For example, repeating the TAESD3 fit on another host changed
+the tables and file digest. Pair descent then missed 91 optima
+instead of 88. We compare solvers within each fit.

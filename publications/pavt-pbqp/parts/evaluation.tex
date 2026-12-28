@@ -1,19 +1,12 @@
 \section{Conclusion}
 
-The tables of a squared-residual problem can hide information that
-determines the search tree. Retaining inner products within each
-vertex allowed us to guide the search while preserving the original
-integer costs. One schedule attains three separate lower bounds
-on the recorded graphs. With volume dedicated, pausing cuts
-the minimum worker count from seven to five while seven search
-states must still fit in memory. For throughput, processing independent
-graphs beat racing four orders. Compared with reduced
-triple search, complete export with four workers was $5.64\times$
-and $4.64\times$ as fast. All filter decisions in a separate audit
-survived the specified table rounding. These guarantees concern
-local costs at given inputs. Final image error could increase.
-
-
-\paragraph{Reproducibility.}
-We provide the graph instances, solver, checks and matched timing
-records~\cite{records,graphs}.
+For squared residuals, identical cost tables can hide information
+that determines search work. Retaining inner products within
+vertices guides search without changing integer costs. On 4,224
+graphs, free switching cuts the worker minimum from seven to five
+without restarts. Two more workers protect a fixed race on any
+counts. For throughput, processing independent graphs beat racing
+four orders. With four workers, complete export was $5.64\times$
+and $4.64\times$ as fast as reduced triple search. Local optimality
+does not guarantee lower image error. We provide counts, solvers,
+proof checks and matched timing records~\cite{records,graphs}.
