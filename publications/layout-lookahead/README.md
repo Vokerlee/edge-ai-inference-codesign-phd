@@ -1,43 +1,6 @@
 # Minimum Lookahead and Message Length for Optimal Kernel Selection in Neural Networks
 
-[Build the author review archive](../../.github/workflows/review-packets.yml) · [Run workflow](https://github.com/Vokerlee/energy-efficient-inference-phd/actions/workflows/review-packets.yml)
-
-Select the manuscript revision in GitHub Actions. The workflow reads
-the experimental commit from the bibliography, replays its checks and
-rebuilds the paper and supplement from isolated source archives.
-Download `layout-lookahead-review` and extract the inner ZIP. This copy includes
-interactive examples and verification records for author review. Send
-only the files required by the chosen venue.
-
-[Access to future prices](parts/horizon.tex) · [Decision test and profile counts](https://github.com/Vokerlee/tensor-inference-experiments/blob/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch/backlog/prices.md)
-
-Check 33 verifies the one-table horizon for every prefix in all
-32 captures. Later prices can vary. Changing the observed prefix or
-the next table requires a fresh check.
-
-[Five freely placed bytes](parts/bytes.tex) · [Code and conflicts](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch/advice/source/calendar.md)
-
-Check 32 compares joint encoding and fixed positions for the original
-flags at equal byte budgets. The minimum sender lead falls from four
-requests to three in 2 A. Both schemes attain three in 2 B. The result
-concerns the arrival of information and assumes no transport latency.
-
-[Sender lookahead](parts/sender.tex) · [Packed endpoints and records](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch/advice/source/clustered/README.md)
-
-Checks 22–27 establish the partition criterion and replay earlier
-designs. Checks 28–31 reconstruct both 37-bit codes with a three-request
-sender. They attain the shortest initial reads of six and seven bits.
-Fixed-position flags plus one hint require at least nine and eight,
-even with full preview. In single-threaded measurements the receiver
-alone was faster than direct dispatch and both endpoints together
-were slower.
-
-[Minimum executable tests](parts/coverage.tex) · [Coverage and CPU records](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch/advice/suites/README.md)
-
-Check 21 verifies 1,764 complete plans and eight matching lower bounds.
-A separate 1,350 executions use the original message witnesses with ten
-images per witness. The new suites test all 5,440 valid transitions on
-one image per plan.
+**Roman Glaz** · Working manuscript.
 
 [Abstract](submission-en.txt) · [Manuscript](article.tex) ·
 [Decision theorem](parts/decisions.tex) · [Implementation](parts/compiler.tex) ·
@@ -48,62 +11,37 @@ kernels. Two layouts are possible at each boundary. The primary result
 concerns the earliest information sufficient to match the offline optimum
 for every request. Optimality is relative to an additive cost table.
 
-[Joint codes](parts/packets.tex) · [Packed streaming tables](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch/advice#can-the-message-share-its-bits-with-the-requests)
+| Result | Interpretation | Verification |
+| --- | --- | --- |
+| [Release times](#release-times) | Future prices and future requests carry different information. In 32 captures a single extra price table recovers the earliest release times, while some decisions still need three future requests. | Exact prefix counts and local certificates |
+| [Initial messages](#initial-messages) | The minimum number of messages equals the largest pairwise conflicting set. Allowing nonzero loss changes the criterion. | Conflict witnesses, policies and physical replay |
+| [Joint transmission](#joint-transmission) | At 37 bits and three subsequent bits per block, two profiles need initial reads of six and seven bits. The sender needs three future requests. | Matching lower bounds and encoder tables |
+| [Executable coverage](#executable-coverage) | 1,764 complete runs cover all 5,440 reachable entries across eight tables. | Minimum flows and replay against offline plans |
 
-Open `docs/layout-stream.html` in the verification archive to change any
-of the 36 precision flags and decode the packets one block at a time.
-[Sharp bound across price tables](parts/packets.tex) · [Extremal chain](https://github.com/Vokerlee/tensor-inference-experiments/blob/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/scripts/layout_joint_bound.py)
+The count over all words is separate from the benchmark on seeded words.
+The native dispatcher timings exclude neural computation. The full model
+replay measures execution of selected routes, including conversions.
 
-[Five-byte interface](parts/bytes.tex) · [Raw flag conflicts](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch/advice/bytes.md)
+## Review archive
 
-Checks 19 and 20 verify when the fifth byte must arrive. On ResMLP 2 A
-the latest possible block is 11 with joint coding and 10 when the 36
-flags keep fixed positions beside four unrestricted bits. This is a
-deadline guarantee. Both representations carry five bytes.
+[Build the author review archive](../../.github/workflows/review-packets.yml) · [Run workflow](https://github.com/Vokerlee/energy-efficient-inference-phd/actions/workflows/review-packets.yml)
 
-Check 18 tests the uniform bound against 640 budget boundaries and
-16 independent decoding-tree enumerations. With 12 three-bit requests
-and one extra bit, eight bits suffice up front even for the most
-demanding cost table. Codes may depend on the table.
+Select the manuscript revision in GitHub Actions. The workflow reads
+the experimental commit from the bibliography, replays its checks and
+rebuilds the paper and supplement from isolated source archives.
+Download `layout-lookahead-review` and extract the inner ZIP. This copy includes
+interactive examples and verification records for author review. Send
+only the files required by the chosen venue.
 
-Checks 15 to 17 recover each request and an optimal kernel in the
-same stream. For two-thread ResMLP the minimum first read with a
-37-bit payload is six or seven bits at three further bits per block.
-The producer sees the whole plan. The 1,350 physical comparisons
-use the separate-message protocol, not the new bitstream.
+## Release times
 
-[Cost of shorter messages](parts/message-loss.tex) · [Thresholds and executable check](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch/advice#what-does-one-fewer-bit-cost)
+[Access to future prices](parts/horizon.tex) · [Decision test and profile counts](https://github.com/Vokerlee/tensor-inference-experiments/blob/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch/backlog/prices.md)
 
-Check 14 tests all bit budgets and 720 small policy covers. Five bits
-at zero preview incur at least 20,871 and 19,805 profiled nanoseconds
-in the worst case on the two-thread ResMLP profiles. The supplement
-explains why a conflict graph alone fails at positive budgets.
-
-[Initial message sizes and physical replay](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch/advice) · [Two-layout proof](parts/advice.tex)
-
-A producer with the entire plan can trade advance information for
-fewer future reads. On the two ResMLP profiles with two CPU threads,
-zero preview needs six extra bits. With one future request the minimum
-is three or two bits, with two future requests it is one bit. The
-decoder still receives every mask. The lower certificate consists of
-mutually incompatible words. The upper check covers all words. A
-separate live test checks 1,350 pairs of outputs on 135 witnesses.
-The physical test compares decisions and results, not inference speed.
+Check 33 verifies the one-table horizon for every prefix in all
+32 captures. Later prices can vary. Changing the observed prefix or
+the next table requires a fresh check.
 
 [Choose a layout before revealing a flag](https://github.com/Vokerlee/tensor-inference-experiments/blob/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/docs/layout-flag.html) · [Verification archive](https://github.com/Vokerlee/tensor-inference-experiments/blob/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/docs/verification-archives.md)
-
-[Sensitivity to timing changes](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch/drift) · [Margin proof](parts/compatibility.tex)
-
-With one thread, one request of preview reaches the best possible
-margin for a common multiplier per ResMLP block. Varying individual
-prices gives a much smaller margin. The threshold is defined by the
-original fixed-weight budget. It does not predict actual timing drift.
-
-[Shared release barriers](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch/calendar)
-change which flags are necessary. Under separated releases the last
-two blocks suffice to derive exact completion loss for the measured
-profiles. The linked report derives a deadline recursion for arbitrary
-release calendars and finite word sets.
 
 [First launch thresholds](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch#when-to-launch-the-first-kernel) ·
 [Stream requests and inspect the first incompatible pair](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch#when-does-a-small-number-of-precision-changes-force-a-wait).
@@ -121,22 +59,111 @@ when the controller can publish flags separately. The one-thread B
 example needs only the block 5 token-mixing flag at block 4.
 [Execute both paths](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch/advance/execution). On the two witness words the fourth kernel changes between 18 and 22.
 
-[Later measurements and live replay](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch/chronology)
-check all-word agreement with an offline planner and show where
-fitted bounds stop applying.
+[Shared release barriers](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch/calendar)
+change which flags are necessary. Under separated releases the last
+two blocks suffice to derive exact completion loss for the measured
+profiles. The linked report derives a deadline recursion for arbitrary
+release calendars and finite word sets.
 
 [Compile and verify the streaming kernel dispatcher](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch/controllers)
 for any fixed interpolation of the two captures. This record includes
 the live input command, the byte format and the scope of the guarantee.
 
-[One- and two-word certificates against fixed price mixtures](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch/mixtures)
-compare shared dispatch with an offline competitor allowed favorable ties.
+## Initial messages
+
+[Initial message sizes and physical replay](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch/advice) · [Two-layout proof](parts/advice.tex)
+
+A producer with the entire plan can trade advance information for
+fewer future reads. On the two ResMLP profiles with two CPU threads,
+zero preview needs six extra bits. With one future request the minimum
+is three or two bits, with two future requests it is one bit. The
+decoder still receives every mask. The lower certificate consists of
+mutually incompatible words. The upper check covers all words. A
+separate live test checks 1,350 pairs of outputs on 135 witnesses.
+The physical test compares decisions and results, not inference speed.
+
+[Cost of shorter messages](parts/message-loss.tex) · [Thresholds and executable check](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch/advice#what-does-one-fewer-bit-cost)
+
+Check 14 tests all bit budgets and 720 small policy covers. Five bits
+at zero preview incur at least 20,871 and 19,805 profiled nanoseconds
+in the worst case on the two-thread ResMLP profiles. The supplement
+explains why a conflict graph alone fails at positive budgets.
+
+## Joint transmission
+
+[Joint codes](parts/packets.tex) · [Packed streaming tables](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch/advice#can-the-message-share-its-bits-with-the-requests)
+
+Open `docs/layout-stream.html` in the verification archive to change any
+of the 36 precision flags and decode the packets one block at a time.
+[Sharp bound across price tables](parts/packets.tex) · [Extremal chain](https://github.com/Vokerlee/tensor-inference-experiments/blob/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/scripts/layout_joint_bound.py)
+
+Checks 15 to 17 recover each request and an optimal kernel in the
+same stream. For two-thread ResMLP the minimum first read with a
+37-bit payload is six or seven bits at three further bits per block.
+The producer sees the whole plan. The 1,350 physical comparisons
+use the separate-message protocol, not the new bitstream.
+
+Check 18 tests the uniform bound against 640 budget boundaries and
+16 independent decoding-tree enumerations. With 12 three-bit requests
+and one extra bit, eight bits suffice up front even for the most
+demanding cost table. Codes may depend on the table.
+
+[Sender lookahead](parts/sender.tex) · [Packed endpoints and records](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch/advice/source/clustered/README.md)
+
+Checks 22–27 establish the partition criterion and replay earlier
+designs. Checks 28–31 reconstruct both 37-bit codes with a three-request
+sender. They attain the shortest initial reads of six and seven bits.
+Fixed-position flags plus one hint require at least nine and eight,
+even with full preview. In single-threaded measurements the receiver
+alone was faster than direct dispatch and both endpoints together
+were slower.
+
+### Byte transfers
+
+[Five-byte interface](parts/bytes.tex) · [Raw flag conflicts](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch/advice/bytes.md)
+
+Checks 19 and 20 verify when the fifth byte must arrive. On ResMLP 2 A
+the latest possible block is 11 with joint coding and 10 when the 36
+flags keep fixed positions beside four unrestricted bits. This is a
+deadline guarantee. Both representations carry five bytes.
+
+[Five freely placed bytes](parts/bytes.tex) · [Code and conflicts](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch/advice/source/calendar.md)
+
+Check 32 compares joint encoding and fixed positions for the original
+flags at equal byte budgets. The minimum sender lead falls from four
+requests to three in 2 A. Both schemes attain three in 2 B. The result
+concerns the arrival of information and assumes no transport latency.
+
+## Executable coverage
+
+[Minimum executable tests](parts/coverage.tex) · [Coverage and CPU records](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch/advice/suites/README.md)
+
+Check 21 verifies 1,764 complete plans and eight matching lower bounds.
+A separate 1,350 executions use the original message witnesses with ten
+images per witness. The new suites test all 5,440 valid transitions on
+one image per plan.
+
+## Uncertain prices
 
 [Two unknown price profiles](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch/hidden)
 give different guarantees for shared layouts and shared kernels. In
 two-thread ResMLP, two words that agree on ten requests force opposite
 layouts after block three. A standalone check enumerates every layout
 route for those words. The scope is a pair of finite price tables.
+
+[One- and two-word certificates against fixed price mixtures](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch/mixtures)
+compare shared dispatch with an offline competitor allowed favorable ties.
+
+[Sensitivity to timing changes](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch/drift) · [Margin proof](parts/compatibility.tex)
+
+With one thread, one request of preview reaches the best possible
+margin for a common multiplier per ResMLP block. Varying individual
+prices gives a much smaller margin. The threshold is defined by the
+original fixed-weight budget. It does not predict actual timing drift.
+
+[Later measurements and live replay](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch/chronology)
+check all-word agreement with an offline planner and show where
+fitted bounds stop applying.
 
 ## Build and evidence
 
@@ -151,10 +178,6 @@ The proof workflow also checks the log and exports page previews.
 
 - [Captured prices and full inference](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-lookahead)
 - [Certificates, exact counts and native latency](https://github.com/Vokerlee/tensor-inference-experiments/tree/7ca96d5f2f11d79c6afcbdab5b70da56b948d004/reports/statistics/2026-12-28-layout-dispatch)
-
-The count over all words is separate from the benchmark on seeded words.
-The native dispatcher timings exclude neural computation. The full model
-replay measures execution of selected routes, including conversions.
 
 ## Source archive
 
