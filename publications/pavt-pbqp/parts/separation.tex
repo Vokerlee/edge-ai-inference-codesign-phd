@@ -46,7 +46,7 @@ shows both extremes for three vertices.
 
 \input{figures/separation}
 
-\paragraph{Scope.}
+\paragraph{Why the longest vector can fail.}
 The squared distance between the two residual alternatives is
 $a^2+n-1$ at $d$ and $a+n-1$ elsewhere. Ranking by decreasing distance
 therefore finds the best first vertex in this family. Yet largest distance can
@@ -58,6 +58,37 @@ $(n-1)a+2n(n-1)-M^2/n<0$, since the terms linear in
 $x_d$ from the pair squares are nonpositive. Again the full
 tree survives. Choosing $d$ first still closes both branches.
 
-This separation concerns the specified search bound. It gives no
-hardness result for PBQP. A different solver can certify the zero
-solution directly from the nonnegative tables.
+\paragraph{Starting from a strict local minimum.}
+In the preceding example the tables alone certify zero by inspection.
+The separation persists when neither label can be eliminated by
+dominance and the search starts from a suboptimal incumbent.
+Take $n\ge7$. Replace the last sum in Eq.~\eqref{eq:family} by
+\[
+ a\left((x_1+x_2)^2+
+      \sum_{\substack{i<j\\(i,j)\ne(1,2)}}(x_i-x_j)^2\right).
+\]
+The graph still hides $d$. For a binary vector with $k$ ones, the
+cost divided by $a$ is $k(n+1-k)+4x_1x_2$. Indeed, the sum of all
+squared differences counts the $k(n-k)$ disagreeing pairs.
+The all-ones vector costs $n+4$ in these units. Every vector with
+$2\le k<n$ costs at least $2(n-1)>n+4$, whereas a single one costs
+$n$. Thus the nearest improvement changes $n-1$ labels. Both constant
+vectors are strict local minima, so at every vertex each label is
+strictly preferable in some context.
+
+Use depth-first search from the all-ones incumbent and try zero first. With $d$ first, the all-zero
+path establishes the optimum after $n$ expansions. All other branches
+have a nonnegative bound once $d$ is fixed. With $d$ last, the same
+half-integral completion as above costs at most
+\[
+ a(n-1)(2n+1)+\tfrac14-M^2<0 .
+\]
+Thus all $2^n-1$ prefixes are expanded. Even for a randomized order
+chosen from the tables alone, some $d$ is last with probability at
+least $1/n$. For that representation the expected work is at least
+$(2^n-1)/n$ expansions. This claim is specific to the stated bound
+and branching rule. It is not a hardness result for PBQP.
+
+We checked the construction for $7\le n\le12$ by eliminating real
+suffixes with rational arithmetic~\cite{exactcheck}. At $n=12$ the
+same tables and local incumbent required 12 or 4,095 expansions.
