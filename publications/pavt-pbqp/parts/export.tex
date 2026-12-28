@@ -107,10 +107,12 @@ OpenMP workers. The first completed proof cancels its competitors.
 On EPYC 9V74 hosts we shuffled schedules in 15 rounds after warm-up.
 On TAEF1, four orders reduced ideal rounds relative to volume
 (Table~\ref{tab:racebatch}), yet the workers performed a median
-1,302,537 expansions including cancelled work. Volume took less
-time in all rounds on both models. Median paired ratios of
-four-order to volume time were 4.30 and 3.30. This compares batch
-schedules with different preparation costs, not isolated latency.
+1,302,537 expansions including cancelled work. Volume won all rounds.
+Median paired ratios of four-order to volume batch time were 4.30
+and 3.30. Holding the volume order fixed, four workers versus one
+gave $2.39\times$ and $2.24\times$ in search, or $1.69\times$ and
+$1.67\times$ including setup. Each host exposed two cores with two
+logical threads per core~\cite{graphs}.
 
 \paragraph{Transfer.}
 We fixed the scoring rule before checking the other 2,079 channels
@@ -152,7 +154,7 @@ integers. Each process was pinned to one logical CPU. We shuffled
 graph and solver order in three rounds. Each time includes solver
 setup and search on one graph, excluding input generation, interpreter
 startup and file access. ToulBar2 received the feasible descent cost
-for free. All 594 assignments matched their reference costs on repricing. The residual method
-had lower median time than reduced triples on 64 graphs. Median
+for free. All 594 assignments matched on repricing.
+Residual search beat reduced triples on 64 graphs by median time. Median
 times on TAESD3 were 1.51, 82.03 and 3,955.47~ms respectively,
 and on TAEF1 were 0.87, 60.18 and 3,223.00~ms.

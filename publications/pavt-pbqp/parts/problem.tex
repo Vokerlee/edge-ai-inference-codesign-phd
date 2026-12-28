@@ -1,20 +1,13 @@
 \section{Introduction}
 
-A graph can describe a set of decisions whose costs depend on
-one another. When every vertex must receive one label, the cost
-of a complete assignment is the sum of the label costs and the
-costs of adjacent pairs. This is partitioned Boolean quadratic
-programming (PBQP). Even a small graph can be expensive to solve.
-Nine vertices with nine labels each admit $9^9$ assignments.
+Partitioned Boolean quadratic programming (PBQP) chooses one label
+per vertex to minimize individual and pairwise costs. Nine vertices
+with nine labels each admit $9^9$ assignments. Given a batch of such
+graphs, should workers compete on a difficult graph or process
+different graphs? Can the graph producer supply information that
+makes one search more effective than several competing searches?
 
-We study batches of such graphs arising from a sum of squared
-residuals. Within a graph, changing two adjacent labels can change
-the benefit of both moves. Across graphs, independent assignments
-can be computed concurrently. The practical question is how much
-time can be saved on the complete task when proposing the labels
-also takes time.
-
-We identify which inner products between alternatives at the same
+For sums of squared residuals we identify which inner products between alternatives at the same
 vertex must be retained to reconstruct the quadratic form. These alternatives are
 mutually exclusive, so their inner products never enter a pair
 cost. They can still improve a search bound. We construct a
