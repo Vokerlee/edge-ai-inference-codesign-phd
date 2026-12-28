@@ -1,0 +1,125 @@
+\section{A worker interface for residual problems}
+\label{sec:worker}
+
+\subsection{Inputs, outputs and units}
+
+A caller with a fixed set of calibration examples can use the
+same search without generating decoder files. The demonstration
+in the verification archive~\cite{graphs} takes a residual
+$r\in\mathbb R^P$ and 72 possible increments $z_{ia}\in\mathbb R^P$,
+with $i=1,\ldots,9$ and $a=1,\ldots,8$. Let $z_{i0}=0$.
+Its objective before rounding is
+\begin{equation}
+ \frac1P\Big\|r+\sum_{i=1}^9 z_{i,x_i}\Big\|^2.
+ \label{eq:workerfit}
+\end{equation}
+For a convolution, subtract the bias from the target and account
+for any shortcut difference first. Form the prediction error of
+the reference filter. Changing a single tap from its reference
+to alternative $a$ on the same input patches yields $z_{ia}$ by
+subtracting the reference prediction. The increments add because
+the input patches are fixed and convolution is linear in its
+coefficients. Applying a nonlinear activation before measuring
+the loss generally invalidates Eq.~\eqref{eq:workerfit}.
+
+Write the squared reference norm divided by $P$ separately.
+The unary and pair entries are respectively
+$(2r^\mathsf{T}z_{ia}+\|z_{ia}\|^2)/P$ and
+$2z_{ia}^\mathsf{T}z_{jb}/P$ for $i<j$. Retain the 36 upper
+triangular entries of $2z_{ia}^\mathsf{T}z_{ib}/P$ at each $i$.
+Round each quantity in units of $10^{-12}$. Per graph this gives
+$9^2+\binom{9}{2}9^2=2\,997$ discrete costs and $324$ additional
+entries for the guide. The reference loss is also needed for a
+relative certificate. The full exporter can compute these products
+from patch statistics without materializing all 72 increments.
+
+The worker reconstructs a symmetric matrix from the rounded
+entries. A unary entry minus the corresponding diagonal gives
+twice the linear coefficient. For the compact implementation
+add a diagonal shift of $\max(19,10^{-8}d)$ in integer cost units,
+where $d$ is the largest diagonal. In exact arithmetic, rounding
+twice each matrix entry perturbs a row by at most $72/4=18$
+in absolute row sum. The shift exceeds this bound. Numerical
+failure or an unsupported scale causes rejection. Certification
+uses the integer residual against the supplied tables even if the
+factor changes with rounding.
+
+\paragraph{Example workflow.}
+Run \texttt{python -B scripts/pbqp\_fit.py} in the extracted
+archive. The example has three distinct choices per position,
+giving $3^9=19\,683$ assignments. It checks both the exact and
+one-percent solutions by enumeration and verifies the reconstruction
+from convolution patches. For a new filter, the instructions in
+\texttt{docs/pbqp-fitting.md} show how to form the two arrays and
+write them to a NumPy archive. Supply that file as an argument
+and optionally add \texttt{--reciprocal 100} for the one-percent
+criterion. Read \texttt{labels} in original position order. Use
+\texttt{order} only to inspect the traversal. Compare the returned
+lower and selected costs in integer units. Recompute the direct
+loss with the selected coefficients and test complete outputs
+separately. This example assumes that every proposed vector
+already fits the deployed format.
+
+\subsection{A controlled change to the parallel implementation}
+
+For each decoder we fit the complete model twice, exchanging
+two sets of eight photographs. The two TAESD3 jobs ran on EPYC
+9V74 hosts. TAEF1 used an EPYC 7763 and a Xeon 6975P-C in that
+order. Each job warmed up six solvers, then timed all six in
+random order within each of 12 rounds. The compact version assigns
+one filter per work item. The worker recovers its guide, chooses
+a vertex order and searches. The four-worker comparison keeps
+the same physical-label tie rule, proposal procedure, calibration
+sequence and serial dependencies between layers. The one-worker
+control changes only the compact graph stage.
+
+\begin{table}[tb]
+\centering
+\caption{Median of paired time ratios for graph preparation and
+search together, and for full export. Ratios divide control time
+by compact four-worker time. Full export includes weight preparation,
+calibration, local checks and file writing.}
+\label{tab:worker}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Control and timer & TAESD3 A & TAESD3 B & TAEF1 A & TAEF1 B\\
+\midrule
+Separate guide, graph & 1.68 & 1.70 & 2.12 & 1.99\\
+Compact serial, graph & 2.14 & 2.12 & 1.95 & 2.14\\
+Separate guide, full & 1.0112 & 1.0202 & 1.0335 & 1.0330\\
+Pair descent, full & 0.9800 & 0.9770 & 0.9849 & 0.9766\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two compact configurations reproduced the original selections,
+file bytes and decoded outputs on the other eight images in each
+job. Table~\ref{tab:worker} separates the effect of worker-local
+reconstruction from the effect of adding workers. Against separate
+guide preparation, the compact graph stage won all 48 paired
+comparisons. It won 44 of 48 complete exports. Instrumentation
+on separate hosts attributed about 30--31\% of complete export
+time to constructing proposals and about 17--18\% to correlations.
+These measurements explain why accelerating the graph stage
+alone has a limited effect.
+
+\paragraph{A new trajectory for each method.}
+We also compared two-position descent and two compact threshold
+searches, one exact and one with a one-percent allowance. Each
+export propagated its own selected coefficients. On each resulting
+graph an independent run of the original exact search supplied
+the reference objective outside the timer. The descent path
+missed the optimum on $90,80,98,72$ filters and exceeded the
+one-percent allowance on $24,24,15,3$ in the column order of
+Table~\ref{tab:worker}. The corresponding total is 66 of 8,448.
+The relaxed search missed the optimum on $61,63,73,82$ filters
+but exceeded its allowance on none. The earlier count of 59
+concerns descent evaluated on frozen exact inputs. The change
+in count illustrates why a local audit cannot replace a complete
+export. It does not isolate a causal effect of earlier layers.
+
+Check 30 verifies the four sets of traces, recorded objectives, bounds,
+file identities and paired timings~\cite{graphs}. The agreement
+is within each host. Only two of four file hashes matched the
+separate diagnostic runs on other hosts. Recreate the calibration
+graphs before comparing solvers across machines.

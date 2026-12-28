@@ -1,34 +1,31 @@
 \begin{abstract}
-We study parallel branch and bound for partitioned Boolean
-quadratic programming (PBQP) in image decoder compression. Workers
-solve separate graphs or explore one graph in different orders.
+Compressing an image decoder requires selecting weight vectors
+whose errors interact within each filter. We formulate the joint
+choice as partitioned Boolean quadratic programming (PBQP).
+Workers can solve independent graphs or race several vertex orders
+on one graph.
 
 We derive an integer lower bound from a triangular factorization
 of squared residuals. Identical discrete costs and local Gram
-spectra admit linear or exponential search under the same vertex
-order. On 66 graphs our ordering based on label inner products
-expanded fewer prefixes in total than any of 32 fixed orders,
-even with optimal labels tried first in each fixed order.
+spectra can lead to linear or exponential search under the same
+vertex order. On 66 graphs our order based on label inner products
+expanded fewer prefixes in total than any of 32 fixed orders, even
+when each fixed order tried optimal labels first.
 
-On 4,224 graphs we minimize the worst ratio of parallel rounds to
-the minimum expansion count per graph in a fixed order library. With one
-of five workers following our rule, the optimum is 2.486 for
-static orders, 1.999 with free pauses on the same worker and
-1.975 with free migration. We prove a sharp bound on the cost
-of prohibiting migration.
-
-On two decoders, parallelizing proposal evaluation and graph
-search accelerated complete export by factors of 1.41 and 1.26.
-With four workers, residual search accelerated export by factors
-of 5.64 and 4.64 relative to exact search over triples after label
-elimination. Both solvers produced identical files in each trial.
-Heuristic pair descent was faster but did not certify optimality.
+On 4,224 graphs, permitting free pauses reduced the number of
+workers needed to meet prescribed proof deadlines from seven to
+five. Distributing independent graphs gave higher measured
+throughput. On two decoders our bound accelerated complete export
+by factors of 5.64 and 4.64 over exact search on triples after
+label elimination. Both methods produced identical files within
+each trial. In four additional fits a certified stopping rule met
+a one-percent relative loss allowance on all 8,448 filters. Pair
+descent exceeded it on 66.
 \ifdefined\ccisformat
-    \keywords{Partitioned Boolean quadratic programming \and Parallel search
-    \and Branch and bound \and Weight quantization}
+    \keywords{Partitioned Boolean quadratic programming \and Parallel search \and Branch and bound \and Weight quantization}
 \fi
 \end{abstract}
 \ifdefined\ccisformat\else
 
-\noindent\textbf{Keywords.} Partitioned Boolean quadratic programming, parallel search, branch and bound, weight quantization.
+\noindent\textbf{Keywords.} Partitioned Boolean quadratic programming, Parallel search, Branch and bound, Weight quantization.
 \fi

@@ -23,10 +23,19 @@ and a test for bounded weight ratios~\cite{graphs}.
 
 \paragraph{Effect on the exported model.}
 
-Two-position descent from nine starts can produce a different file.
-In 12 balanced paired rounds with four workers, exact export cost
-$8.41\%$ more on TAESD3 (Xeon 6973P-C) and $6.56\%$ more on TAEF1
-(Xeon 6975P-C). Descent was faster in every round~\cite{graphs}.
+For a complete export each method instead propagated its own
+outputs. Each worker reconstructed the guide from 324 extra
+integers and solved one filter. Against separate guide preparation,
+this preserved all four files and reduced graph time by factors
+of 1.68--2.12. Full export improved by factors of 1.01--1.03.
+
+Across four fits of 2,112 filters each, descent exceeded the
+one-percent allowance on 66 filters. The certified mode met it
+on every filter. Each comparison used the exact minimum on that
+method's own inputs. In 12 shuffled rounds per fit the median
+ratio of descent to compact exact export time was 0.977--0.985.
+The companion gives the worker interface and reproduction
+procedure~\cite{graphs}.
 
 To isolate local effects we froze the inputs to each layer along
 the descent trajectory. Exact search improved 77 and 83 of 2,112
@@ -37,13 +46,9 @@ only 36 and 40 improvements persisted. Freezing the exact trajectory
 instead gave 46 of 91 and 55 of 94. Each trajectory defines its own
 graphs. A certified fit need not generalize to new inputs.
 
-On a separate fit, even choosing the best of 20 coordinate beams
-per graph after execution left 38 strict misses on TAESD3 and
-33 on TAEF1. The remaining gap summed over each decoder was
-45.17\% and 43.91\% of the gap after pair descent, respectively.
-A width-64 beam with nine starts took 23\% and 31\% of exact
-search time on fixed inputs. The companion gives the controls and
-an exponential width obstruction for one start~\cite{graphs}.
+On another fit, picking the best of 20 coordinate beams per
+graph in hindsight still missed 38 and 33 optima. The companion
+gives the controls and a width lower bound~\cite{graphs}.
 
 We evaluated 524,108-byte TAEF1 files on two disjoint sets of 250
 FLUX.1-schnell latents~\cite{teacher,graphs}. We compared the clipped
