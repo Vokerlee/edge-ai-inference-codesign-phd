@@ -52,6 +52,6 @@ integer units. Conditional spread visited fewer prefixes than volume
 but took longer including setup. Volume reduced the aggregate
 count relative to physical order on both decoders. We retained it
 for the full experiment, where the metric is available before
-factorization. Keep an optimal initial incumbent. After a strict
-improvement explore ties to retain the lexicographically smallest
-minimizer in the physical order.
+factorization. Keep the initial descent result if no strict
+improvement exists. Otherwise take the lexicographically first
+minimizer in physical order.

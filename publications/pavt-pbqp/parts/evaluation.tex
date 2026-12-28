@@ -3,8 +3,9 @@
 The tables of a squared-residual problem can hide information that
 determines the search tree. Retaining inner products within each
 vertex allowed us to guide the search while preserving the original
-integer costs. On both batches it was faster to schedule graphs
-independently than to race fixed orders. Compared with reduced
+integer costs. One order computed from the residual reduced the
+number of orders needed for a twofold guarantee. Actual batches
+finished sooner with one search per graph than with fixed races. Compared with reduced
 triple search, complete export with four workers was $5.64\times$
 and $4.64\times$ as fast. All filter decisions in a separate audit
 survived the specified table rounding. These guarantees concern

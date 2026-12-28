@@ -7,19 +7,11 @@ graphs, should workers compete on a difficult graph or process
 different graphs? Can the graph producer supply information that
 makes one search more effective than several competing searches?
 
-For sums of squared residuals we identify which inner products between alternatives at the same
-vertex must be retained to reconstruct the quadratic form. These alternatives are
-mutually exclusive, so their inner products never enter a pair
-cost. They can still improve a search bound. We construct a
-triangular guide and correct its rounding errors in integer
-arithmetic. We show why identical discrete cost tables can
-conceal exponentially different search trees. For a family of
-graphs we derive how much a scheduler gains from information about
-the residual when several orders can run concurrently. A second optimization
-on the same graph tests whether rounding the costs can change
-the decision. We separate the parallel generation of label
-sets from the parallel solution of independent graphs. We measure
-both stages and the cost of the surrounding computation.
+For squared residuals we retain inner products between mutually
+exclusive labels. These products never enter a discrete pair cost.
+They still affect triangular search. We show how to use them while
+preserving integer costs, and how to determine the fewest orders
+needed to protect every graph against an expensive traversal.
 
 We test these decisions on a practical fitting problem. A compact
 image decoder converts a latent tensor into a preview~\cite{taef1}.

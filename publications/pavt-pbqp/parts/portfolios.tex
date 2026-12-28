@@ -149,7 +149,7 @@ identical across fits. The earlier layer average sorts positions
 by their mean volume score over the 64 channels of the earlier
 fit. All methods solve the new graphs. We never reuse the old costs.
 
-\paragraph{Timed cancellation.}
+\subsection{Timed cancellation}
 On the development graphs we selected the fixed groups by the same
 procedure, optimizing their ideal round counts on that sample.
 We placed tasks for a graph next to each other in an OpenMP queue
@@ -189,3 +189,61 @@ in zero and two rounds, respectively. Trace beat volume in zero
 and three rounds. Changing only the volume search from one to four
 workers gave median paired ratios of 2.392 and 2.238 in search or
 1.685 and 1.665 including setup.
+
+\subsection{How many orders protect every graph?}
+
+For a library $\mathcal{L}$ of fixed orders and a factor $t\ge1$ put
+\[
+ A_g(t)=\{\pi\in\mathcal L:W_g(\pi)\le
+                     t\min_{\sigma\in\mathcal L}W_g(\sigma)\}.
+\]
+A portfolio $P\subseteq\mathcal L$ covers the batch if and only if
+$P\cap A_g(t)\ne\varnothing$ for every graph. Write $c(t)$ for the
+minimum size of such a set. Suppose a scheduler receives at most
+$b$ bits from an informed producer, with no other input about which
+graph is being solved. Then $p$ simultaneous fixed orders can attain
+this guarantee if and only if $p2^b\ge c(t)$. The union over messages
+must cover every graph. Conversely, split a minimum cover into groups
+of at most $p$ and send the index of a qualifying group. This argument
+does not price the work of finding a group. If one order is computed
+from the actual graph, remove the constraints it covers before
+solving for the additional fixed orders. The denominator stays fixed.
+
+\begin{table}[htbp]
+ \caption{Minimum number of orders for an individual expansion
+ guarantee on all 2,112 graphs per decoder. Columns with volume
+ count it as a compulsory slot.}
+ \centering\small
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ & \multicolumn{2}{c}{TAESD3} & \multicolumn{2}{c}{TAEF1}\\
+ \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ Factor $t$ & Fixed & With volume & Fixed & With volume\\
+ \midrule
+ 1 & 31 & 31 & 32 & 33\\
+ 2 & 14 & 5 & 18 & 8\\
+ 4 & 7 & 3 & 9 & 3\\
+ \bottomrule
+ \end{tabular}
+ \label{tab:cover}
+\end{table}
+
+To compute Table~\ref{tab:cover}, discard constraint sets containing
+another and branch on an order from a smallest remaining set.
+Delete every set hit and recurse. Every cover contains one of the
+tested orders. We verify the upper witness on every graph and check
+the lower witness by independently including or excluding an order.
+For example, index each graph by $64i+c$ for zero-based layer $i$
+and channel $c$. The seven TAEF1 constraints displayed in the main
+paper occur at 299, 460, 750, 808, 761, 105 and 1892 in that order.
+The volume order lies outside the library in general. Insisting on
+it can cost an extra slot when the entire library is needed.
+
+At four slots, minimizing summed rounds yields worst ratios 20.768
+and 29.076. Minimizing the worst ratio by binary search over observed
+fractions gives 5.879 and 8.667. Including volume and three fixed
+orders gives 2.371 and 2.944. We then transferred only the three
+backup IDs chosen on the other decoder, recomputing volume locally.
+Worst ratios rose to 6.365 and 3.061. This is a finite-batch
+certificate. None of the coverage values guarantees an elapsed
+time or extends automatically to other batches.
