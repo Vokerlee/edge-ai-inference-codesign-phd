@@ -1,0 +1,132 @@
+\subsection{Minimum access to prices in a family of tables}
+\label{sec:localfamily}
+
+The preceding comparator must tolerate arbitrary continuation prices.
+A compiler may instead know a finite set of possible tables at each
+block. Suppose that any combination of these tables is admissible,
+independently of the requests. The price sequence is fixed for the
+run. The last table includes the restoration cost. After reading
+$j$ requests, a dispatcher sees tables through $\min(n,j+k)$.
+We seek the least $k$ for which it can match the cost and every
+decision time of a dispatcher knowing the full price sequence.
+
+\paragraph{Criterion.}
+At a proper cut $j$, the price prefix and the request prefix fix
+$U_j$. If both layouts are reachable, write $t=U_j(0)-U_j(1)$.
+For every price sequence $s$ compatible with the visible prices,
+let $\ell_s,u_s$ be the extreme future differences over all
+unread requests. The set of exits safe for $s$ contains 0 if
+$t\le\ell_s$ and 1 if $t\ge u_s$, with no other members.
+Put
+\[
+  L=\min_s\ell_s,\quad H=\max_s u_s,\quad
+  A=\max_s\ell_s,\quad B=\min_s u_s .
+\]
+A common dispatcher exists at depth $k$ if and only if
+no observation with two reachable layouts satisfies
+\begin{equation}
+  L<t<H \qquad\text{and}\qquad (t\le A\ \text{or}\ t\ge B).
+  \label{eq:reveal}
+\end{equation}
+
+\paragraph{Proof.}
+The first condition says that neither layout is safe for all
+possible price sequences. The second says that at least one
+price sequence permits release. On that sequence the fully
+informed dispatcher has issued all outputs through $j$. A common
+dispatcher cannot match this timing while remaining optimal
+for every sequence. Two sequences suffice as witnesses. Either
+one forces a wait while another permits release, or both permit
+release but force opposite layouts.
+
+Conversely, if the first condition fails, one layout is safe
+for all price sequences. A shortest path to it depends only on
+the prefix. If the second fails, every price sequence forces
+a wait at this cut. For each of them both layouts are forced
+by some request completions. The outputs that can be issued
+before this cut are then determined by the same minimizing
+parents in the observed prefix. Hence the queue recurrence
+gives the same length for the combined information set as for
+each full price sequence. A single reachable layout also permits
+immediate release. Each new observation restricts the previous
+set of completions. The earliest-decision argument therefore
+extends committed prefixes across all reads and gives one
+dispatcher attaining these times.\qed
+
+\paragraph{Computation.}
+The forward pass keeps all reachable differences $t$ and
+single-layout states. For finite $t$ and a fixed table and request,
+the next difference has the form
+\[
+   \min(t+c_{00},c_{10})-\min(t+c_{01},c_{11}),
+\]
+where $c_{pf}$ is the transition cost from $p$ to $f$.
+It is constant or a translation or reflection with saturation.
+Store attainable integer differences as bits in both increasing
+and decreasing order. Between the two saturation values a shift
+and a mask propagate all bits together. The extreme input values
+give the two possible clipped endpoints. Absent destinations and
+single-layout states are processed separately. Storage for the
+bit sets depends on the integer price range.
+
+The backward pass propagates attainable pairs $(\ell_s,u_s)$
+through each table as in the main paper. For each visible string
+of $k$ further tables, collect the pairs over the remaining price
+suffixes. Equal collections can be merged, since prepending a
+known table acts on every pair by the same transformation.
+Prefix and suffix choices are independent. To test Eq.~\eqref{eq:reveal} for
+a collection it suffices to inspect the smallest and largest
+reachable $t$ strictly between $L$ and $H$. This algorithm can
+require many distinct collections.
+
+\paragraph{Changing tables in the recorded families.}
+For each model we combined either the two original or the six later
+captures per thread count, or both series. We used one thread,
+two threads or both, giving nine families per model. The largest
+family allows 16 choices per block. The test covers all price
+strings symbolically, including $16^{12}$ for ResMLP, independently
+of its $8^{12}$ request words. These combinations model changes
+in tabulated costs. They do not measure the cost of switching
+between processors or thread counts.
+
+For MobileNetV2, $k=0$ always suffices. For ResMLP the full
+family needs the next table at cuts 2 through 11. With only
+the six later two-thread captures, this table is necessary
+at cuts 4 through 7 and nowhere else.
+All 18 families admit $k\le1$. Explicit sets and bit sets gave
+identical depths and state counts, with up to 434,603 reachable
+finite differences at a cut. Independent enumeration verified
+120 small games~\cite{artifact}.
+
+\paragraph{Witness on a single processor.}
+Number the six two-thread EPYC 7763 captures from zero. The first
+four ResMLP blocks use sources $0,0,0,4$ and request FP32 for
+all products. All blocks after the fifth use source zero. The
+prefix gap after block four is $-99\,739$ ns. Using source 4
+at block five gives endpoints $-51\,226$ and $51\,066$ ns, so
+layout 0 is safe. Using source 3 instead gives $-105\,028$ and
+$92\,724$ ns, forcing a wait. The two cases share the same
+observations up to cut four (Fig.~\ref{fig:price-cut})~\cite{artifact}.
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=.033cm,y=1cm,font=\small]
+    \draw[ink,semithick,dashed] (-99.739,-.38) -- (-99.739,1.66)
+        node[above right,inner sep=2pt] {$t=-99.739$};
+    \foreach \y/\source/\lo/\hi/\decision in {
+        1/4/-51.226/51.066/{Release 0},
+        0/3/-105.028/92.724/{Wait}}{
+        \node[anchor=east] at (-119,\y) {Source \source};
+        \draw[focus,very thick] (\lo,\y) -- (\hi,\y);
+        \fill[focus] (\lo,\y) circle[radius=1.6pt];
+        \fill[focus] (\hi,\y) circle[radius=1.6pt];
+        \node[above right,inner sep=3pt] at ({\lo+6},\y) {$\lo$};
+        \node[above left,inner sep=3pt] at (\hi,\y) {$\hi$};
+        \node[anchor=west] at (107,\y) {\decision};
+    }
+ \end{tikzpicture}
+ \caption{Two possible price tables at block five. The bars span
+ the extreme future differences in microseconds. The dashed line
+ marks the prefix gap. Only the lower bar crosses that line.}
+ \label{fig:price-cut}
+\end{figure}
