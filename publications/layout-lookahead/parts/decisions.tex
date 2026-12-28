@@ -111,6 +111,21 @@ must pay at least $\min\{D(w),-D(w')\}>0$ above the offline cost on
 one of them. Even a perfect continuation cannot undo the decision.
 The bound concerns deterministic choices and the two specified words.
 
+\paragraph{A controller that changes a nominal plan.}
+Corollary~\ref{cor:pair} also holds on any fixed nonempty set of
+admissible words. The proof intersects layouts only over admissible
+continuations. Suppose a controller may change at most $B$ individual
+precision bits from a known word $w_0$. Write $d(w)$ for the Hamming
+distance from $w_0$. The smallest budget that defeats deadline $h$ is
+\[
+  B_h=\min_{(w,w')\ \mathrm{conflicting\ at}\ h}
+               \max\{d(w),d(w')\},
+\]
+with value $+\infty$ for an empty minimum. Indeed, both witnesses
+must be allowed, and a single such pair suffices. For a known budget
+the endpoint test below can index suffix bounds by the remaining
+number of changes, subtracting each revealed mask's distance from it.
+
 \paragraph{Sharp boundaries.}
 An arbitrary delay up to $n-1$ can be necessary. Let the first block
 choose either layout at zero cost. Force every intermediate block to
