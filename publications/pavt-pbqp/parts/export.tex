@@ -61,15 +61,13 @@ order separately per graph in hindsight gave 564,848 and 278,077.
  \end{tabular}
 \end{table}
 
-Four OpenMP workers drew graph--order pairs from a queue after
-guide construction. The first proof cancelled competitors. Over
-15 shuffled rounds after warm-up on EPYC 9V74 hosts (two cores,
-two threads each), volume won every round. On TAEF1, four orders
-reduced ideal rounds but required a median 1,302,537 expansions
-including cancelled work (Table~\ref{tab:racebatch}). Median paired
-ratios of four-order to volume time were 4.30 and 3.30. With volume,
-four workers versus one gave $2.39\times$ and $2.24\times$ in search
-or $1.69\times$ and $1.67\times$ including setup~\cite{graphs}.
+Four OpenMP workers drew graph--order pairs from a queue.
+The first proof cancelled competitors. Volume won all 15 rounds
+on EPYC 9V74 hosts (two cores, two threads each). Median paired
+ratios of four-order to volume time were 4.30 and 3.30
+(Table~\ref{tab:racebatch}). With volume, four workers versus
+one gave $2.39\times$ and $2.24\times$ in search or $1.69\times$
+and $1.67\times$ including setup~\cite{graphs}.
 
 We repeated the comparison on Xeon 6975P-C hosts, retaining
 volume in every race. Three additional orders reduced ideal
@@ -126,24 +124,13 @@ produces. Figure~\ref{fig:states} shows the first rounds.
 
 \input{figures/resident}
 
-\paragraph{Rules.}
-Seven graphs missed by volume have disjoint sets of qualifying
-fixed orders,
-\[
- \{20\},\ \{17\},\ \{14\},\ \{3\},\ \{0,13\},\
- \{5,15,22\},\ \{6,11,24,31\}.
-\]
-Thus at least seven backups must appear somewhere in the schedule.
-
-\paragraph{States.}
-A backup state is live from its first to its last expansion.
-Restarts are excluded. If at most $q$ backups are live at once,
-move each search to the start of its own interval without pauses.
-No proof finishes later. Assign the shortened intervals in start
-order to $q$ workers. One must be free since overlap never exceeds
-$q$. Conversely, $q$ uninterrupted workers need only $q$ states.
-For eleven graphs, exhaustive assignment to qualifying orders
-and packing by deadline exclude five uninterrupted backups.
+Volume misses seven graphs with disjoint sets of qualifying
+orders. Thus at least seven backups must appear. With no
+restarts, a state is live from its first to its last expansion.
+If at most $q$ backups are live, move each search to the start
+of its interval. The shortened intervals can use $q$ workers
+without interruptions. No proof finishes later. For eleven
+graphs, exhaustive packing excludes five uninterrupted backups.
 Thus at least six backup states are necessary.
 
 \paragraph{Workers.}
@@ -158,13 +145,8 @@ exceeding four workers' capacity of 29,224.
 Order 15 retires after 18 rounds. Orders 0, 3, 6, 14, 17 and 20
 share four backup workers. Including volume, this schedule meets
 all deadlines with eight rules, seven live states and five workers.
-With restarts, six states suffice. Orders 14 and 3 repeat 267
-and 1,474 steps. Holding the worker slots fixed, a seventh state
-saves 1,474 rounds on one graph by preserving order 3 and 9,730
-rounds across 34 others by preserving order 14. Both gaps fit
-in that state. The companion proves that no feasible six-state
-schedule at the same budgets repeats fewer steps or has a smaller
-worst delay~\cite{graphs}.
+With restarts, six states suffice at a minimum cost of 1,741
+repeated expansions over the complete timetable~\cite{graphs}.
 
 \subsection{Worst Completion at Fixed Parallelism}
 
@@ -190,9 +172,32 @@ despite individually attainable deadlines. One schedule completes
 3,607 at the same time and 578 later. The companion certifies both
 bounds by enumeration at selected rounds~\cite{graphs}.
 
-For a target of $2m_g$ we charged one round per synchronized
-backup batch. Of 14 powers of two from 1 to 8,192, only batches
-of 128 expansions met every deadline~\cite{graphs}.
+\paragraph{Migration and Proof Time.}
+Let $R_b$ be the optimal worst ratio with $b\ge1$ backup workers
+sharing $K\ge b$ orders. Let $P_q$ be the optimum with $q\ge1$
+backups and each order assigned to one worker. Pauses are free.
+Keep the same additional worker in both cases. Then
+$P_q\le sR_b$, where $s=\min\{b,\lceil K/q\rceil\}$.
+Partition the orders evenly. Replay each group's expansions
+chronologically on its worker. Each original round contributes
+at most $s$ steps per group.
+
+For sharpness take a positive integer $D$. Enumerate the $b$-subsets of orders as stages
+$h=1,\ldots,H$. For each order in stage $h$ create one instance of
+Eq.~\eqref{eq:family} with a distinct hidden vertex. Put it at
+position $hD$ in that order and beyond $(H+1)D$ in all others,
+including a fixed additional order. Fill gaps with ordinary vertices.
+Starting from zero the designated order needs $w_h=2^{hD}-1$
+expansions. Run each stage's $b$ orders to that count. This takes
+at most $\sum_{i\le h}w_i$ rounds through stage $h$, so
+$R_b\le 1/(1-2^{-D})$.
+
+Assign unused orders arbitrarily. Some worker owns at least
+$\lceil K/q\rceil$ orders. A stage contains $s$ of them. Before
+round $sw_h$ the worker cannot complete all $s$ prefixes, and
+for $2^D>b$ no alternative order can help. Thus $P_q\ge s$.
+Letting $D$ grow proves sharpness. The companion extends the
+construction to the volume rule.
 
 \paragraph{Transfer to New Graphs.}
 A different static control minimizes misses at $2m_g$, using backups

@@ -11,9 +11,11 @@ On 66 graphs the resulting order expanded fewer prefixes in total
 than any of 32 fixed orders, even when each fixed order tried
 optimal labels first.
 
-On 4,224 graphs we minimize the worst ratio of parallel rounds to
-the best expansion count among those orders. With five workers,
-one dedicated to our ranking rule, free suspension and resumption
+We derive a sharp bound on the increase in worst normalized proof
+time when suspended searches must resume on the same worker.
+On 4,224 graphs we minimize the worst ratio of parallel rounds
+to the best expansion count among the 32 orders. With five workers,
+one dedicated to our ranking rule, free suspension and migration
 reduce this ratio from 2.486 to 1.975. At least 578 proofs then
 finish later than under the selected static schedule.
 

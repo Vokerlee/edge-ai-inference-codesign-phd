@@ -96,3 +96,61 @@ and from 363,104 to 892,796. Assigning each graph its predecessor's
 order cyclically raised these totals further to 1,930,412 and
 1,432,126. All decisions agreed. The construction identifies
 a limitation of volume but gives no reason to replace it here.
+
+\subsection{The cost of keeping each search on one worker}
+\label{sec:ownership}
+
+In the main paper, the $K$ orders and the extra worker's rule
+are prescribed. Migration means that two successive expansions
+of one order can run on different workers. A single order still
+receives at most one expansion per round. There is one common
+timetable, with no feedback except that a complete proof ends
+the race. The comparison allows arbitrarily many stored searches
+and excludes restarts. Each worker count below excludes the
+additional worker.
+
+\paragraph{Three orders on two workers.}
+Use the binary construction with orders $A,B,C$ and stages
+$AB,AC,BC$. Take $D=2$. There are six distinct hidden vertices,
+one for each occurrence of a letter. For instance, in permutation
+$B$ put the vertices belonging to $B$ in the first
+and third stages at positions 2 and 6. Place the other four
+hidden vertices after position 8. Fourteen vertices suffice,
+including eight fillers. The extra order puts all six hidden
+vertices after the fillers.
+
+The best prefix counts are 3, 15 and 63 in the three stages.
+The first stage takes three rounds. In the next, $A$ needs
+12 further expansions and $C$ needs 15. In the final stage $B$
+needs 60 and $C$ needs 48. Completion by rounds 3, 18 and 78
+gives a worst ratio at most $78/63$. Any permanent assignment
+to two workers puts two orders together. Their common stage
+requires at least twice its best count. All other orders require
+at least 511 expansions on those inputs.
+
+\paragraph{Sharpness with the volume rule.}
+Replace each binary instance by the nine-label construction
+in Sect.~\ref{sec:contrast}. All volume scores tie. Put the hidden
+vertices last in the physical order used for ties. For fixed
+$K$ and $b$, use $H=\binom{K}{b}$ stages and
+$n=(H+1)D+bH$ vertices. Place each designated vertex as in the
+binary proof. Now $w_h=(9^{hD}-1)/8+n-hD$. Since $n$ grows
+linearly in $D$, every ratio $w_{h+1}/w_h$ tends to infinity.
+The same is true of the ratio between the earliest alternative
+completion and $w_H$. Thus the migratory upper bound tends to
+one and the fixed ownership lower bound still holds.
+
+\paragraph{Number of workers.}
+For $b\ge2$ and $q<K$, the loss factor is at least two in the
+limit. Choose $D$ large enough that the migratory schedule has
+ratio below two and no alternative can meet the doubled deadline.
+Matching the migratory guarantee then requires all $K$ workers
+under permanent ownership. Giving each order a worker suffices.
+In the classical model of independent jobs with a release time
+and a deadline, $2b-1$ workers suffice to replace $b$ migratory
+workers~\cite{migration}. Here several deadlines can refer to
+different prefixes of the same search. Assigning these prefixes
+to unrelated workers would transfer state between them.
+The bound concerns fixed libraries. A rule allowed to inspect
+the direction of the field can identify the distinguished vertex
+directly in this example.
