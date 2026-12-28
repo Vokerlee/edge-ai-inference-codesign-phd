@@ -172,19 +172,35 @@ these groups along shortest paths attains both minimum initial
 reads~\cite{artifact}. We verified the deadlines on all $2^{36}$
 words and recovered all 128 archived routes. Shorter sender preview
 would contradict Table~\ref{tab:delays} by composing the endpoints.
+With 36 unchanged flags in fixed positions and one arbitrary
+hint, 86 conflicting triples of words give initial lower bounds
+of nine and eight bits, respectively~\cite{artifact}.
 
-\paragraph{Systematic Transmission.}
-Allow all 36 flags in fixed positions by their own blocks and one
-arbitrary hint from the complete word. At cuts 2 and 6 in 2 A,
-choose one flag from blocks 3--4 and another from blocks 7--9.
-For each of 54 pairs a word and its two single flips force
-three distinct hint values if both flags are late. The first
-flip reverses the exit at cut 2. The second preserves that exit
-but reverses the exit at cut 6. With eight initial bits only
-five extra flags fit at cut 2, forcing the hint by then. At
-cut 6 only four extra flags fit. Both groups thus have a missing
-flag, a contradiction. In 2 B, 32 triples at cuts 1 and 10
-likewise exclude seven initial bits~\cite{artifact}.
+\paragraph{Whole Bytes.}
+Now choose any five distinct byte transfer times, fixed across
+words. A systematic code transmits the 36 flags unchanged in fixed
+positions by their blocks, plus four arbitrary hints. With three
+future requests in 2 A, only transfers at blocks 1, 3, 6, 7 and 9
+survive the request counts and opposite-exit tests~\cite{artifact}.
+
+By cut~2 only two bits fit beside six due flags. At least one
+flag of request~3 is absent. Flipping that flag can reverse
+exit~2, requiring a hint by then. At cut~5 only that hint fits
+beside 15 due flags. In particular flag 15 (numbered from zero)
+is absent. For each missing flag of request~3 we found a word
+on which flipping it reverses exit~2, whereas flipping flag 15
+preserves exit~2 but reverses exit~5. These three words need
+three hint values by cut~5. One bit is insufficient.
+
+Four future requests suffice for systematic coding at blocks
+1, 3, 5, 7 and 9. Each nonfinal byte carries seven raw flags
+and the optimal exit before the next transfer. A joint code
+attains three by partitioning requests 3 and 4 into classes
+of 27, 27 and 10 pairs. Byte one identifies the first two
+requests and the class. Byte two identifies the pair within
+its class and one of nine combinations of request and exit
+at cut~5. In 2 B both methods need three future
+requests~\cite{artifact}.
 
 \subsection{Planning and Execution}
 

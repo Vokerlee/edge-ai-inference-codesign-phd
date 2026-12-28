@@ -82,3 +82,87 @@ words in each profile. Decoding also reproduced all 128 archived
 kernel sequences. These table sizes are upper bounds. The result
 concerns the timing of a required read. It does not imply a
 reduction in total traffic or elapsed time.
+
+\subsection{Minimum sender lookahead with freely placed transfers}
+\label{sec:freebytes}
+
+We now relax the transfer calendar and restrict the sender. Choose
+five distinct blocks at which to transmit one byte each. Before
+block $i$ the sender knows requests through $\min(i+h,12)$.
+The times are known at both ends and cannot encode information.
+A systematic transmission assigns the 36 raw flags fixed positions
+by their own blocks. Its four additional bits can be arbitrary
+functions of the observed requests. Both schemes use all five
+transfers (Table~\ref{tab:byte-source}).
+
+\begin{table}[htbp]
+ \caption{Minimum sender lookahead $h$ and one attaining transfer
+ calendar for each scheme.}
+ \label{tab:byte-source}
+ \centering\small
+ \begin{tabular}{@{}lrlrl@{}}
+ \toprule
+ Profile & Joint $h$ & Transfers & Systematic $h$ & Transfers\\
+ \midrule
+ ResMLP 2 A & 3 & 1, 3, 6, 7, 9 & 4 & 1, 3, 5, 7, 9\\
+ ResMLP 2 B & 3 & 1, 3, 5, 8, 10 & 3 & 1, 3, 5, 8, 10\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\paragraph{Necessary observations.}
+The first byte is due at block~1, leaving $\binom{11}{4}=330$
+calendars. By cut $i$ at least $3i$ bits must arrive. If two words
+force opposite exits there and first differ at block $j$, the last
+transfer by $i$ must occur at some $t$ with $t+h\ge j$.
+Such pairs exclude $h<3$ in both profiles~\cite{artifact}.
+For $h=3$ in 2 A, cuts 6 and 7 require requests 9 and 10,
+forcing transfers at 6 and 7. Cuts 9 and 10 require requests
+11 and 12. With at most one transfer available after 7, it must
+occur at 9. The second transfer is due by 3 since three requests
+need nine bits. It must see request 6 for cut~5, hence occurs at 3.
+
+\paragraph{Systematic obstruction.}
+At least one flag $a$ of request 3 is absent by cut~2.
+Number flags from zero, low bit first. For $a=6$ use
+$x=\mathtt{003203000000}$, and for $a=7$ or 8 use
+$x=\mathtt{000303000000}$. Each digit is one request.
+Compare $x$ with its two separate single flips at $a$ and
+15. Flipping $a$ reverses the forced exit after block~2.
+Flipping flag 15 preserves that exit and reverses the forced
+exit after block~5~\cite{artifact}.
+The two different exits at cut~2 require an auxiliary bit by
+then. Only that bit fits beside the 15 flags due by cut~5,
+so flag 15 is still absent. The three words need three different
+auxiliary strings, exceeding the two available. Even auxiliary
+bits chosen with unlimited preview cannot remove this obstruction.
+
+\paragraph{Joint construction.}
+For 2 A split the 64 pairs $(m_3,m_4)$ into classes of sizes
+27, 27 and 10. Class 0 contains the pairs with $m_3\in\{2,4,6\}$
+or with $m_3=0$ and $m_4\in\{2,4,6\}$. Split the remaining
+pairs in lexicographic order after 27 pairs. The first byte
+encodes $m_1,m_2$ and the class. Exit~2 equals one precisely
+when $m_2=1$ or when $m_2=0$ and the class is nonzero.
+The second byte encodes the index within the class and one of
+nine pairs of request and exit at block~5. Request 0 admits
+both exits, request 1 has exit 1 and all other requests have
+exit 0. This needs at most $27\cdot9=243$ values.
+
+For each fixed $m_1,m_2$ there are exactly 560 different outputs
+consisting of $m_3,m_4,m_5$ and the forced exit after block~5.
+Each first symbol can distinguish at most 256 of them using
+the second byte. Different initial pairs require disjoint first
+symbols. Hence the construction uses the minimum
+$64\lceil560/256\rceil=192$ first symbols.
+
+For the remaining three bytes, or for all five bytes in the
+systematic constructions, each nonfinal byte carries the next
+seven raw flags and the exit before the next transfer.
+The last byte carries the remaining flags. Within each group
+a shortest path between the prescribed boundaries suffices.
+Verification covers all $8^6$ observations through the second
+transfer in the joint construction. For each required exit we
+check strict optimality over every compatible continuation by
+propagating the two extreme suffix price differences~\cite{artifact}.
+Thus independent choices of shortest paths agree at every boundary.
