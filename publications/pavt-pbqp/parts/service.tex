@@ -1,0 +1,98 @@
+\section{Granularity and scheduling charges}
+\label{sec:service}
+
+This section tests the assumption of free suspension. We retain all
+4,224 inputs and the deadlines $D_g=2m_g$. The volume worker runs
+continuously. Four backup workers share 32 serial orders, with free
+migration and enough storage for their states. A charge of $s$ means
+that a worker spends $s$ integral rounds on scheduling. The unit is
+the time assigned to one expansion in the model. We have no measured
+conversion from this unit to processor time.
+
+\paragraph{Periodic service.}
+All backup workers begin each frame together. A worker spends $s$
+rounds on service and executes $Q$ successive expansions of one
+order, or remains idle. The fee applies to the first frame and to
+consecutive frames of the same search. A proof terminates the race
+as soon as the last required expansion finishes.
+
+For a graph missed by volume, consider a candidate order needing
+$w$ expansions. Write $k=\lceil w/Q\rceil$. If its $k$th assigned
+frame has index $t$ starting from one, it finishes in round
+$t(Q+s)-(kQ-w)$. Thus this candidate requires $k$ frames by frame
+\[
+ d=\left\lfloor\frac{D_g+kQ-w}{Q+s}\right\rfloor .
+\]
+Reject the candidate if $k>d$. The deadline depends on the order,
+even for a fixed graph. For instance, charging the unused portion
+of a final frame could reject a proof finished just before $D_g$.
+
+We now apply the capacity test to frames. For an upper bound we
+choose winners and replay an explicit schedule. For a lower bound,
+let $T$ count complete frames. In $z=\max(0,D_g-T(Q+s))$ further
+rounds, a single order can receive at most
+\[
+ S(z)=Q\lfloor z/(Q+s)\rfloor+
+       \max(0,(z\bmod(Q+s))-s)
+\]
+expansions. Hence it needs at least
+$\lceil\max(0,w-S(z))/Q\rceil$ frames by $T$. For every assignment of
+winners on the recorded subsets, the sum of the largest such demands
+per order exceeds $4T$ at some recorded cut. This excludes the next
+integer charge. Longer service cannot make an earlier proof possible
+with the same frame size.
+
+Among the 14 powers of two from 1 to 8,192, only $Q=128$ accommodates
+a positive charge. At $s=1$, its largest ratio is $7313/3662$.
+At $s=2$, 17 graphs suffice to exceed capacity by frame 56.
+Sizes 1 through 64 and 256 require $s=0$ on this grid.
+None of the tested sizes from 512 onward works even at zero charge.
+These comparisons impose no monotonicity in $Q$.
+
+\paragraph{Charges at search changes.}
+Take the $Q=128$, $s=1$ certificate. Retain the previous worker for
+each order whenever possible. Assign other orders by ascending ID to
+the lowest available workers. Keep the two resulting sequences of
+visits, one per worker and one per order. Both sets of dependencies
+respect the original order of frames. A change is defined by consecutive
+visits on a worker even if an idle interval separates them.
+
+For visit $i$ let $u(i)$ and $v(i)$ denote the preceding visits
+on the same worker and to the same order, respectively. Write $a_i=1$
+when the policy charges visit $i$, and zero otherwise. The earliest
+completion round of a full visit is
+\[
+ F_i=Q+s a_i+\max(F_{u(i)},F_{v(i)}),
+ \qquad F_{\varnothing}=0.
+\]
+Both predecessors must finish before the charge starts. Induction
+in the original frame order proves attainability and minimality for
+every visit. Stop at the actual expansion yielding a proof.
+All resulting finish times are nondecreasing in $s$. Thus one
+successful replay and a miss at the next integer suffice for each
+row of Table~\ref{tab:charges}.
+
+\begin{table}[htbp]
+ \caption{Fixed worker and order sequences without frame barriers.
+ The last column counts late proofs at one unit above the maximum.}
+ \label{tab:charges}
+ \centering\small
+ \begin{tabular}{@{}lrr@{}}
+ \toprule
+ Charged visits & Maximum $s$ & Late proofs\\
+ \midrule
+ All & 1 & 3\\
+ All except the first per worker & 1 & 3\\
+ First per worker and changes of order & 5 & 1\\
+ Changes of order only & 16 & 2\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The full timetable contains 175 changes before truncation at a first
+proof. Removing barriers alone leaves the maximum charge at one.
+The increase to five requires exempting repeated visits to the same
+order under these conventions. Another timetable in which the
+orders remain on assigned workers fails at a unit change cost.
+This does not establish a need for migration. Checks 17 and 18
+replay both models without an optimizer~\cite{graphs}.

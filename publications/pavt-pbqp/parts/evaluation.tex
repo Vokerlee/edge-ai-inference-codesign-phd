@@ -1,13 +1,9 @@
 \section{Conclusion}
 
-For squared residuals, retaining inner products within vertices
-can guide exact search without changing integer costs. On the
-4,224 graphs, pausing reduced the minimum worker count from seven
-to five at twice the reference work. Optimizing the worst ratio
-at five workers imposed a measurable loss on other inputs.
-For throughput, processing independent graphs was faster than
-racing four orders. Exact fitting accelerated export relative to
-triple search, but did not consistently improve image quality
-over local descent. A practical extension is to incorporate
-measured switching and state storage costs into the scheduling
-bounds. Solvers and verification data are available~\cite{records,graphs}.
+On 4,224 graphs, pausing reduced the worker requirement from seven
+to five at twice the reference work. For throughput, distributing
+graphs was faster than racing orders. Retaining inner products
+enabled exact search that accelerated export over triple search,
+without consistent image gains over local descent. Future tests
+should measure the cost of resuming a search on each host. We
+provide code and certificates~\cite{records,graphs}.
