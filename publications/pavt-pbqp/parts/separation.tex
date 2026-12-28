@@ -2,78 +2,56 @@
 \label{sec:separation}
 
 Can the tables alone tell us which vertex to visit first?
-We answer this for the settled-square bound with an exact factor,
-without damping or rounding. Fix the all-zero incumbent and prune
-at equality. Count expanded proper prefixes, including the root.
+Consider the settled-square bound with an exact factor, without
+damping or rounding. Prune at equality and count expanded proper
+prefixes, including the root.
 
 \paragraph{Proposition.}
-For each $n\ge 2$ there is one complete binary PBQP graph with
-$n$ residual representations. Each has a vertex order requiring
-only the root. For any fixed order chosen from the tables alone,
-some representation requires $2^n-1$ expanded prefixes.
+For each $n\ge2$ there is one complete binary PBQP graph with
+$n$ residual representations. From the zero incumbent each has
+an order requiring only the root. For any fixed order chosen
+from the tables alone, some representation requires $2^n-1$
+expansions. For $n\ge7$ the same graph also admits a strict
+local minimum requiring all $n$ labels to change for any improvement.
 
 \paragraph{Proof.}
 Set $M=4n^2$, $a=2M+1$ and choose a distinguished vertex $d$.
 Use the residual objective
-\begin{equation}
- F_d(x)=a\sum_{i\ne d}x_i^2+(M-a x_d)^2-M^2
-                 +\sum_{i<j}(x_i+x_j)^2 .
- \label{eq:family}
-\end{equation}
-For $x_i\in\{0,1\}$, the difference of the middle terms is $a x_d$
-since $a^2-2Ma=a$. Thus every representation gives
-\[
-  \cost(x)=(a+n-1)\sum_i x_i+2\sum_{i<j}x_i x_j .
-\]
-The tables are independent of $d$ and the zero incumbent is optimal.
+\begin{align}
+ F_d(x)&=a\sum_{i\ne d}x_i^2+(M-a x_d)^2-M^2+aQ(x),\label{eq:family}\\
+ Q(x)&=(x_1+x_2)^2+
+      2\!\!\sum_{\substack{i<j\\(i,j)\ne(1,2)}}(x_i-x_j)^2 .\notag
+\end{align}
+For binary $x$, the difference of the middle terms is $a x_d$
+since $a^2-2Ma=a$. Thus $\cost(x)/a=k+Q(x)$ with $k$ ones.
+The tables hide $d$ and zero is the unique optimum.
 
-At any prefix the settled-square bound equals the minimum of
-$F_d$ over real suffix labels. The quadratic part is positive
-definite, so the remaining triangular system can cancel all
-unsettled coordinates. If $d$ comes first, its two choices
-contribute zero or $a$ after subtracting $M^2$. The remaining
-squares are nonnegative. Both children are discarded.
-
-For a prescribed table-only order choose $d$ last. At every
-proper prefix set unassigned ordinary labels to zero and
-$x_d=1/2$. This real completion costs at most
+The bound at each prefix equals the minimum of $F_d$ over real
+suffix labels. The quadratic part is positive definite, so the
+remaining triangular system can cancel all unsettled coordinates.
+Once $d$ is fixed its two choices contribute zero or $a$ after
+subtracting $M^2$. The remaining squares are nonnegative. Before
+$d$ is fixed, set $x_d=1/2$ and the other free labels to zero.
+Since $Q\le4+n(n-1)-2$, the resulting cost is at most
 \[
-  (n-1)a+\tfrac14-M^2+2n(n-1)<0 .
+ a(n^2+1)+\tfrac14-M^2<0 .
 \]
-The bound cannot discard any proper prefix. The resulting full
-binary tree has $2^n-1$ expanded proper prefixes. Figure~\ref{fig:separation}
-shows both extremes for three vertices.
+Thus from zero, the search expands every prefix before $d$ and
+none thereafter (Fig.~\ref{fig:separation}).
 
 \input{figures/separation}
 
-\paragraph{Starting from a strict local minimum.}
-In the preceding example the tables alone certify zero by inspection.
-The separation persists when neither label can be eliminated by
-dominance and the search starts from a suboptimal incumbent.
-Take $n\ge7$. Replace the last sum in Eq.~\eqref{eq:family} by
-\[
- a\left((x_1+x_2)^2+
-      \sum_{\substack{i<j\\(i,j)\ne(1,2)}}(x_i-x_j)^2\right).
-\]
-The graph still hides $d$. For a binary vector with $k$ ones, the
-cost divided by $a$ is $k(n+1-k)+4x_1x_2$. Indeed, the sum of all
-squared differences counts the $k(n-k)$ disagreeing pairs.
-The all-ones vector costs $n+4$ in these units. Every vector with
-$2\le k<n$ costs at least $2(n-1)>n+4$, whereas a single one costs
-$n$. Thus the nearest improvement changes $n-1$ labels. Both constant
-vectors are strict local minima, so at every vertex each label is
-strictly preferable in some context.
+The all-ones vector costs $n+4$ in units of $a$. For $0<k<n$,
+there are $k(n-k)$ disagreeing pairs, at most one with weight
+one instead of two. Hence the cost is at least
+$k+2k(n-k)-1\ge2n-2>n+4$ for $n\ge7$. Only the all-zero
+vector improves on all ones. Neither label is dominated at
+any vertex since both constant vectors are strict local minima.
 
-Try zero first in depth-first search from the all-ones incumbent.
-Until $d$ is fixed, setting $x_d=1/2$ and the other free labels
-to zero again gives a negative bound. The cost is at most
-\[
- a(n-1)(2n+1)+\tfrac14-M^2<0 .
-\]
-Once $d$ is fixed the bound is nonnegative. If $d$ has position
-$k$, every prefix at depths zero through $k-1$ is expanded.
-At greater depths only the first path down to the zero optimum
-is expanded. The exact count is $W(k)=2^k-1+n-k$.
+Start from all ones and try zero first in depth-first search.
+If $d$ has position $k$, all prefixes at depths zero through
+$k-1$ are expanded. At greater depths only the first path down to
+the zero optimum is expanded. The exact count is $W(k)=2^k-1+n-k$.
 
 \paragraph{A tradeoff between order information and parallel search.}
 Let a producer that knows $d$ send $b$ bits to a scheduler.

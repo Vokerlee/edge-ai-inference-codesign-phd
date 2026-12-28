@@ -1,0 +1,30 @@
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[pbqp]
+        \node[heading] at (2.20,1.05) {(a) Three changes in TAEF1};
+        \node[vertex] (a) at (0,0) {$A:\ 2\to3$\\$+7.185$};
+        \node[vertex] (b) at (4.40,0) {$B:\ 2\to4$\\$+1.783$};
+        \node[selected] (c) at (2.20,-2.14) {$C:\ 2\to3$\\$+5.376$};
+        \draw[pb edge] (a) -- node[fill=white] {$-4.958$} (b);
+        \draw[pb edge] (a) -- node[fill=white] {$-11.316$} (c);
+        \draw[pb edge,dashed] (b) -- node[fill=white] {$+1.860$} (c);
+        \node[detail] at (2.20,-3.02) {Joint change $-0.0685$};
+        \node[heading] at (8.36,1.05) {(b) 177 suboptimal filters};
+        \begin{scope}[shift={(6.12,-2.14)},x=.658cm,y=.049cm]
+            \foreach \x/\h in {0/48,1/32,2/30,3/17,4/24,5/13,6/13}{
+                \pgfmathtruncatemacro{\d}{\x+3}
+                \filldraw[draw=focus,fill=focus!18] (\x,0) rectangle ++(.71,\h);
+                \node[above,detail] at ({\x+.355},\h) {\h};
+                \node[below,detail] at ({\x+.355},0) {\d};
+            }
+            \draw[pb edge] (-.15,0) -- (6.86,0);
+        \end{scope}
+        \node[detail] at (8.35,-3.02) {Minimum edits required};
+    \end{tikzpicture}
+    \caption{Why pairs can fail. (a) Individual changes at positions 1,
+    2 and 8 of layer 11, output 21, numbered from zero. Edges correct for
+    joint changes. The dashed edge increases cost. Values in $10^{-3}$
+    loss units, rounded separately. (b) Graph counts after pair descent
+    across both decoders.}
+    \label{fig:radius}
+\end{figure}

@@ -88,20 +88,24 @@ For a stronger control, continue from each of the nine local solutions.
 Test all 81 choices for each of the 36 pairs and take the best strict
 improvement. Repeat until no pair improves the row.
 
-We retained one output channel per layer from four fitting
-trajectories for each model~\cite{records}. This gave 264 records
-with 226 distinct integer objectives. An independent enumerator
-scored all $9^9$ assignments for every record. Single-position
-descent attained the minimum on 196 distinct tables. Two-position
-descent attained it on 217. In the nine remaining cases, the
-nearest strictly better vector differed in three to eight positions.
+We applied both controls at fixed inputs along one exact fitting
+trajectory per decoder~\cite{graphs}. Pair descent attained the
+minimum on 4,047 of 4,224 graphs. On the other 177 an independent
+scan of all $9^9$ assignments per graph confirmed the minimum and
+found the smallest number of positions needed for any strict
+improvement. In 97 cases at least five positions had to change.
+In 13 cases \emph{all nine} had to change (Fig.~\ref{fig:radius}).
+A restart or a nonimproving step can escape this restriction.
 
-\input{figures/recombination}
+\input{figures/radius}
 
-In Fig.~\ref{fig:trapped}(a), changing $A$ and $B$ together increases
-loss by about $(553.0+734.4-939.5)\cdot10^{-6}$. Each other pair
-also increases it. All three changes together reduce the loss.
-In Fig.~\ref{fig:trapped}(b), only three vectors beat the two-position
-solution. Each differs from it at eight positions. These distances
-describe the endpoints. A solver could pass through intermediate
-vectors with equal or higher cost.
+Why can a pairwise cost require a larger move? Fix a nearest
+improvement and let $\Delta(S)$ be the cost change from applying
+a subset $S$ of its edits. Each vertex contributes its individual
+change. An edge contributes the joint change minus the two
+individual changes. For every split of the edits into nonempty
+sets $U,V$, both $\Delta(U)$ and $\Delta(V)$ are nonnegative,
+while $\Delta(U\cup V)<0$. Hence the edges crossing every split
+must sum to a negative number. Figure~\ref{fig:radius}(a) shows
+that individual edges may still be positive. The companion proves
+the converse when the individual costs are free to vary.

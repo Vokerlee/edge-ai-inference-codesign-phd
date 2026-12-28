@@ -42,17 +42,15 @@ optimality, allowing ties. Each $b_t$ has the scope of its table,
 so one additional PBQP solve suffices. We reuse the guide and order
 and recompute the integer corrections.
 
-We tested this certificate during a separate export of each
-decoder~\cite{graphs}. Independent label entries left 769 TAESD3
-and 807 TAEF1 decisions uncertified. With shared coefficient entries
-all 2,112 decisions in each decoder passed. At the same inputs the
-integer optimum strictly improved on the best intact proposal in
-681 and 595 cases, on single-position descent in 259 and 238 cases,
-and on pair descent in 91 and 89 cases, respectively.
+We applied this certificate to the full cohorts in
+Fig.~\ref{fig:radius}~\cite{graphs}. Independent label entries left 749 TAESD3 and 807 TAEF1 decisions
+uncertified. With shared coefficient entries all 2,112 decisions
+in each decoder passed. Exact search improved on intact proposals
+in 677 and 595 cases and on single-position descent in 253 and 238
+cases, respectively.
 
 The conclusion applies to rounding the computed entries, assuming
 identical lookups share their pre-rounding value. It does not cover
-floating-point errors in obtaining the entries. Indeed, the TAEF1
-tables and file digest differed between the audit and the timed
-order experiment on a different host. Within each experiment we
-compare methods on the same tables.
+floating-point errors in obtaining the entries. For example, repeating the TAESD3 fit on another host changed
+the tables and file digest. Pair descent then missed 91 optima
+instead of 88. We compare solvers within each fit.
