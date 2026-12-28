@@ -101,6 +101,14 @@ check 43 verifies the actual two-byte dispatch slots against competing
 layout paths. The guarantee concerns the realized precision plan.
 A change of execution configuration during the run can invalidate it.
 
+### One controller for multiple plans
+
+[Derivation](parts/common.tex) · [Coverage thresholds](https://github.com/Vokerlee/tensor-inference-experiments/blob/e52d16a5314bc6001bab7399e3267529dd02d2fc/reports/statistics/2026-12-28-layout-dispatch/recovery/README.md#allowing-a-bounded-excess)
+
+If the next request is not known at launch, use the common budget in
+check 44. Pricing each word separately can underestimate the necessary
+allowance even when all individual checks include FP32 recovery.
+
 ## Precision modes
 
 [Four modes at delay two](https://github.com/Vokerlee/tensor-inference-experiments/blob/a10599ad9127cceb52cd8411db15c6295475f21c/reports/statistics/2026-12-28-layout-dispatch/alphabets.md) · [Proof and profiles](parts/repertoires.tex)
