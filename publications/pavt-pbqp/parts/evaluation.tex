@@ -1,12 +1,13 @@
 \section{Conclusion}
 
-For squared residuals, identical cost tables can hide information
-that determines search work. Retaining inner products within
-vertices guides search without changing integer costs. On 4,224
-graphs, free switching cuts the worker minimum from seven to five
-without restarts. Two more workers protect a fixed race on any
-counts. For throughput, processing independent graphs beat racing
-four orders. With four workers, complete export was $5.64\times$
-and $4.64\times$ as fast as reduced triple search. Local optimality
-does not guarantee lower image error. We provide counts, solvers,
-proof checks and matched timing records~\cite{records,graphs}.
+For squared residuals, retaining inner products within vertices
+can guide exact search without changing integer costs. On the
+4,224 graphs, pausing reduced the minimum worker count from seven
+to five at twice the reference work. Optimizing the worst ratio
+at five workers imposed a measurable loss on other inputs.
+For throughput, processing independent graphs was faster than
+racing four orders. Exact fitting accelerated export relative to
+triple search, but did not consistently improve image quality
+over local descent. A practical extension is to incorporate
+measured switching and state storage costs into the scheduling
+bounds. Solvers and verification data are available~\cite{records,graphs}.

@@ -1,0 +1,94 @@
+\section{Minimum worst completion and individual proof times}
+\label{sec:minimax}
+
+We keep one worker dedicated to volume. The other $b$ workers
+either run one fixed order each or share any of the 32 fixed orders.
+We impose no limit on live states. Let $T_g$ be the first proof round
+and $m_g$ the minimum expansion count over the 32 orders for graph $g$.
+The denominator excludes volume in both comparisons. We seek one
+common schedule minimizing $\max_g T_g/m_g$ over all 4,224 inputs.
+
+\paragraph{Exact tests.}
+For a proposed optimum $r$, let $D_g=\lfloor r m_g\rfloor$.
+To exclude every smaller value replace $D_g$ by
+$\lceil r m_g\rceil-1$. For a fractional product the two deadlines coincide. For
+an integer product the strict deadline is one round earlier.
+In both tests discard graphs already completed by volume.
+For the static comparison each remaining graph gives the set of
+orders that can complete it by its deadline. Branch on every
+member of an uncovered set, removing the sets it covers, until
+all are covered or the budget is exhausted. A set containing a
+smaller required set adds no restriction.
+
+For pausable orders, use Eq.~\eqref{eq:forced} to check the
+existence of a schedule for assigned winners. The optimizer starts
+with a subset of rounds and adds violated capacities. We verify its
+result without the optimizer in both directions. For the upper
+bound, reconstruct a timetable from the assigned deadlines.
+Give each expansion the earliest deadline for which it is required,
+then propagate deadlines backward within each order, separating
+consecutive expansions by at least one round. Issue the ready
+expansions with the earliest deadlines, breaking ties by order ID.
+We check the actual timetable rather than assume this priority rule
+is sufficient in general. For the lower bound, enumerate assignments
+on the smaller graph sets in Table~\ref{tab:minimax}. Discard a
+partial assignment as soon as the sum of forced demands exceeds
+$bT$ at a listed round $T$. Every assignment fails. The inputs,
+assignments and executable tests are available in check 13 of the
+verification archive~\cite{graphs}.
+
+\begin{table}[htbp]
+ \caption{Exact worst ratios at fixed worker counts. Static IDs exclude
+ volume. The last two columns describe the strict pausable test.}
+ \label{tab:minimax}
+ \centering\small
+ \setlength{\tabcolsep}{4pt}
+ \begin{tabular}{@{}rllrrl@{}}
+ \toprule
+ Workers & Static IDs & Static ratio & Pausable ratio & Graphs & Rounds\\
+ \midrule
+ 4 & 0,17,20 & $53/18$ & $3780/1681$ & 20 & 3,731 and 9,997\\
+ 5 & 0,16,17,20 & $3645/1466$ & $4607/2333$ & 17 & 7,266\\
+ 6 & 3,5,17,20,26 & $3121/1293$ & $9927/5354$ & 18 & 6,624\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\paragraph{A second objective.}
+Fix the five-worker row and its static IDs. Write $s_g$ for the
+static finish, $v_g$ for the volume count and
+$D_g=\lfloor 4607m_g/2333\rfloor$. The first feasible minimax
+timetable in the archive finishes 30 proofs earlier than $s_g$,
+913 later and 3,281 at the same time. To minimize the number
+finishing later, retain the hard deadlines $D_g$ and maximize the
+number of earlier targets $s_g$ met. Only 172 hard deadlines
+require a backup. Only the 1,020 graphs with
+$s_g<\min(v_g,D_g)$ can incur a loss. These sets may overlap.
+
+For each required pair $(g,d)$ choose a winning backup $j$ with
+$w_{gj}\le d$. Allow an earlier target to be dropped for one unit
+of penalty. At each tested round $t$ introduce integer variables
+$z_{jt}\in[0,t]$ with $\sum_j z_{jt}\le4t$. For each chosen winner
+impose
+\[
+ z_{jt}\ge w_{gj}-\max(0,d-t).
+\]
+These are necessary constraints even if service is allowed to vary
+independently between rounds. At the 18 rounds
+\[
+\begin{aligned}
+ &1,\ 200,\ 1250,\ 1984,\ 2553,\ 2894,\ 3600,\ 5778,\ 7266,\\
+ &7800,\ 11141,\ 14054,\ 17000,\ 29391,\ 35057,\ 50159,\ 64000,\ 68441
+\end{aligned}
+\]
+the relaxed minimum is 578. A second formulation permits any
+nonempty set of qualifying winners for each retained target.
+Both use OR-Tools CP-SAT 9.14.6206 with one worker and return the
+same integer optimum. The lower bound here relies on that solver.
+
+Check 14 independently constructs a timetable preserving 442 of the
+1,020 targets. It uses nine distinct backups, with at most four active
+per round. On replay, 39 proofs finish earlier, 3,607 tie and 578
+finish later. The result is relative to the indicated static IDs.
+It need not hold for other tied static portfolios. The next comparison
+uses a different static objective and measures transfer to new inputs.

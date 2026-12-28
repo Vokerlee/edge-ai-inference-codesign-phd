@@ -7,22 +7,17 @@ workers can explore different vertex orders on one graph or solve
 separate graphs. The relative cost of these strategies depends on
 the information available to select an order.
 
-For squared residuals we retain inner products between mutually
-exclusive labels. These products never enter a discrete pair cost.
-They still affect triangular search. We show how to use them while
-preserving integer costs, and determine how many
-search rules, live states and workers a schedule needs to meet
-an expansion budget on a given collection. We also determine
-what it costs to protect a fixed race when the collection changes.
+For squared residuals, inner products of mutually exclusive
+labels can guide the search even though they never enter the
+discrete objective. We use this information to select an order,
+derive resource bounds for parallel search and measure the
+cost of attaining the best worst-case completion ratio.
 
-We test these decisions on a practical fitting problem. A compact
-image decoder converts a latent tensor into a preview~\cite{taef1}.
-Rounding the coefficients of its filters can introduce errors
-that reinforce or cancel one another. We generate alternative
-filters by varying the rounding order and recombine their parts
-under a fixed storage limit. Each graph represents one output
-channel with fixed inputs. We distinguish the exact minimum for
-that graph from the quality of the image after all layers run.
+Our application is compression of image decoders~\cite{taef1}.
+Rounding errors in one filter can reinforce or cancel each other.
+We recombine filter coefficients from several rounding orders.
+Each graph represents one output channel at fixed inputs and
+storage. We assess local optimality and image quality separately.
 
 \subsection{The optimization problem}
 
@@ -44,16 +39,12 @@ through message passing in language model quantization. We obtain
 alternative vectors by rotating spatial positions and search
 their combinations under a fixed scale grid.
 
-There are several ways to expose parallelism in discrete search.
-Kashgarani and Kotthoff~\cite{portfolio} measure the cost of
-running competing solvers in parallel. Hoos et al.~\cite{aspeed} schedule solvers under a time limit.
-We seek a worker bound for a different deadline on each graph.
-ParLS-PBO~\cite{parls} shares feasible solutions among search threads.
-CHILS~\cite{chils} focuses concurrent work on differences between
-solutions to a weighted independent-set problem. Shumakov's CUDA
-prototype~\cite{solver} replaces edge matrices with identifiers in
-an adjacency array. The companion analyzes its reduction passes.
-Our solver
-targets batches of small dense graphs on CPU. It shares a residual
-representation among labels within a graph and distributes whole
-graphs across workers.
+Kashgarani and Kotthoff~\cite{portfolio} evaluate competing
+parallel solvers. Hoos et al.~\cite{aspeed} allocate solver time
+under a common limit. We impose graph-specific deadlines and
+bound the number of workers and the resulting individual delays.
+ParLS-PBO~\cite{parls} exchanges solutions between threads.
+CHILS~\cite{chils} searches differences between independent sets.
+We compare independent searches within and across small dense
+graphs on CPU. The companion analyzes the reduction passes of
+Shumakov's earlier CUDA prototype~\cite{solver}.

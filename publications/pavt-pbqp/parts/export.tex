@@ -20,29 +20,22 @@ before iterating over surviving triples~\cite{goldstein}.
 All solvers start from the same descent answer. The companion
 derives both controls.
 
-The primary trials used one host per decoder~\cite{graphs}.
-After a warm-up, we shuffled methods within each round. The schedule
-and order experiments used five rounds each, the confirmation twelve.
-Timing starts with the original weights and eight encoded photographs
-and ends at file close. We then reload the decoder and check its
-calibration outputs. All exact methods within a timing comparison
-agreed on the digests of graphs, assignments and files. We report
-median times and the median of within-round speed ratios.
-
-We parallelized the proposal and graph stages separately.
-Distributing proposals and graphs over four workers gave
-$1.41\times$ and $1.26\times$ relative to serial selection,
-allowing four tensor threads in both cases. Folding alone
-gave $1.04\times$ on each model. The companion reports the
-six schedules and stage timings.
+On one host per decoder we shuffled methods within rounds after
+warm-up (five rounds per scheduling or ordering experiment, twelve
+for confirmation)~\cite{graphs}. We timed export from weights and eight
+encoded photographs to file close, then reloaded the files to check
+outputs. Within each trial, exact methods matched graph, assignment
+and file digests. We report median times and paired speed ratios.
+With four tensor threads, distributing proposals and graphs across
+four workers gave $1.41\times$ and $1.26\times$ over serial
+selection. The companion compares six schedules.
 
 \subsection{Parallel search within and across graphs}
 
-We tested fixed order races on the 66 archived graphs~\cite{graphs}. The library contains nine cyclic
-orders in each direction and 14 seeded random permutations.
-For each decoder and group size we chose the group minimizing
-the sum of the earliest expansion counts over its 33 graphs.
-This gives the fixed orders the benefit of hindsight.
+On 33 development graphs per decoder we selected portfolios
+retrospectively to minimize the sum of first proof counts~\cite{graphs}.
+The library comprises nine cyclic orders in each direction and 14
+seeded random permutations.
 
 \begin{table}[htbp]
  \caption{Ideal rounds in thousands, summed over graphs, and
@@ -117,8 +110,8 @@ graphs in three rounds. Times include setup and search. Residual
 search with 324 extra integers beat reduced triples on 64 graphs
 by median time. Median times in milliseconds for residual, reduced
 and ToulBar2~\cite{tb,graphs} were 1.51, 82.03 and 3,955.47 on
-TAESD3 and 0.87, 60.18 and 3,223.00 on TAEF1. All 594 assignments
-matched on repricing. The companion gives the timing boundaries.
+TAESD3 and 0.87, 60.18 and 3,223.00 on TAEF1. Repricing all 594 solutions gave the same minimum per graph.
+Tied assignments may differ.
 
 \subsection{Minimum numbers of rules, live states and workers}
 
@@ -172,44 +165,38 @@ in that state. The companion proves that no feasible six-state
 schedule at the same budgets repeats fewer steps or has a smaller
 worst delay~\cite{graphs}.
 
-\subsection{Protecting a static race}
+\subsection{Worst completion at fixed parallelism}
 
-Select four fixed backups minimizing misses on these graphs,
-breaking ties lexicographically. With volume, orders 0, 14, 17
-and 20 miss eight deadlines. The five-worker timetable misses none.
-On another TAEF1 fit from eight generated latent crops~\cite{teacher},
-the ranking reverses. Of 2,112 new graphs the static race misses
-nine deadlines and the timetable misses 32.
+We now remove the factor of two. For a common timetable let $T_g$
+be the first proof round on graph $g$. Minimize $\max_g T_g/m_g$
+over all 4,224 graphs. Keep one worker on volume, allow unlimited
+states and compare fixed workers with pausable backups. Testing
+a candidate ratio $r$ sets deadlines $\lfloor r m_g\rfloor$.
+Replacing each by $\lceil r m_g\rceil-1$ tests all smaller ratios
+at once.
 
-\paragraph{Guarantees relative to a fixed portfolio.}
-For arbitrary positive counts, each protected search must run
-every round. If it skips round $t$, give it count $t$ and
-all other searches larger counts. The static race finishes first.
+With five workers the best static ratio is $3645/1466$.
+Pausing reduces it to $4607/2333$. For the strict test, just 17
+graphs force more than four backups can supply by round 7,266.
+For each candidate winning order needing $w$ expansions by $D$,
+at least $\max(0,w-\max(0,D-7266))$ must be available then.
+Charge each order its largest assigned requirement. Every assignment
+exceeds $4\cdot7266$. A timetable attains the non-strict bound.
 
-One spare worker cannot cover three original TAEF1 graphs.
-Number channels across layers from zero. The eligible orders are
-\[
-\begin{array}{crrl}
- g & D_g & m_g & \text{Orders meeting }D_g\\
- 808 & 2932 & 1466 & 3\\
- 1375 & 3476 & 1738 & 5,\ 6,\ 9\\
- 1646 & 2586 & 1293 & 6,\ 7,\ 8,\ 10,\ 11
-\end{array}
-\]
-Distinct winners need at least 4,497 rounds by 3,476. Sharing
-order 6 instead needs 3,430 rounds for graph 1375 alone, plus
-1,466 for graph 808.
+\paragraph{Individual completion times.}
+Fix static backups 0, 16, 17 and 20, which attain the static minimum.
+Among schedules attaining the pausable minimum, at least 578 proofs
+must finish later than this control. We obtain the lower bound by
+enforcing capacity at only 18 rounds. A matching schedule using nine
+backup orders finishes 39 proofs earlier, 3,607 at the same time and
+578 later. The companion gives the integer program and the four-
+and six-worker results~\cite{graphs}.
 
-Two extra workers suffice. Run order 6 continuously. Only three
-deadlines remain. Order 15 needs 18 expansions by round 36 and
-order 3 needs 1,466 by 2,932 and 1,474 by 2,948. Alternating
-the two orders meets all three. This seven-worker schedule was
-designed after the transfer test. On replay it misses six new
-deadlines, as many as the eight-worker static control.
-
-If only five or six workers are available, the least possible
-worst ratio of rounds to this static five-worker race is
-$1159/642$ or $983/873$, respectively. To guarantee a factor
-$\rho$, the $k$th step of each protected order must finish by
-$\lfloor\rho k\rfloor$. The companion constructs both timetables
-and excludes smaller factors on just 13 and five graphs~\cite{graphs}.
+\paragraph{Transfer to new graphs.}
+A different static control minimizes misses at $2m_g$, using backups
+0, 14, 17 and 20. It misses eight deadlines against none for the
+original five-worker timetable without restarts. On 2,112 new TAEF1
+graphs from eight generated latent crops~\cite{teacher}, the same
+two schedules miss nine and 32. The companion shows that two extra
+workers suffice and are necessary to retain the original deadlines
+while matching or beating this static control on any count vector.
