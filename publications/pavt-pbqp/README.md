@@ -1,11 +1,14 @@
 # Parallel PBQP Search with Squared Residuals
 
-[Representation and order](parts/separation.tex) · [Parallel schedules and full export](parts/export.tex) · [Paired records](https://github.com/Vokerlee/tensor-inference-experiments/tree/f875bcb832b7cc5813b0957851724b3c95fc9c1b/reports/statistics/2026-12-28-pbqp-export)
+[Representation and order](parts/separation.tex) · [Parallel schedules and full export](parts/export.tex) · [Paired records](https://github.com/Vokerlee/tensor-inference-experiments/tree/ffe5c8d0bc4ee4f674a14ea7ee99f74e9e1f2c17/reports/statistics/2026-12-28-pbqp-export)
 
 **Ivan Shumakov, Roman Glaz** · Working manuscript. Preserve this
 order in the conference form, title page, running head and metadata.
 
 ## Start here
+
+[Export a decoder and interpret its rounding audit](https://github.com/Vokerlee/tensor-inference-experiments/blob/ffe5c8d0bc4ee4f674a14ea7ee99f74e9e1f2c17/docs/pbqp-certified-export.md) ·
+[Certificate](parts/corrections.tex) · [Search trees](figures/separation.tex)
 
 The [English submission abstract](submission-en.txt) and [manuscript](article.tex) lead with
 the search bound, parallel schedules and file preparation measurements. The
