@@ -1,0 +1,144 @@
+\section{Stopping at a prescribed filter loss}
+\label{sec:filtergap}
+
+\subsection{Two specifications with different denominators}
+
+A user fitting a layer can ask how much of the available improvement
+over an existing method the exporter recovers. A second specification
+limits the loss of each filter relative to its own best fit. The
+first can be difficult to certify when the existing solution is
+already close to optimal. The second requires retaining an additive
+constant normally removed from the optimization problem.
+
+\paragraph{Recovering a fraction of the available gain.}
+For each filter $j$ at fixed layer inputs, let $B_j$ be the cost
+of an existing feasible assignment. Let $U_j$ be an incumbent no
+worse than $B_j$, $C_j$ the unknown optimum and $L_j$ a lower
+bound, all in the same integer units. For $0\le \rho\le 1$,
+\begin{equation}
+ \sum_j(B_j-U_j)\ \ge\ \rho\sum_j(B_j-L_j)
+ \quad\Longrightarrow\quad
+ \sum_j(B_j-U_j)\ \ge\ \rho\sum_j(B_j-C_j).
+ \label{eq:fractiongain}
+\end{equation}
+This follows from $L_j\le C_j$ and avoids division by zero.
+If $U_j=B_j$ for every filter, a positive target requires
+closing every possible gap to the baseline, however small.
+
+\paragraph{Lower bound at recorded checkpoints.}
+Let $t$ index successive search limits and define
+$d_{jt}=\rho(B_j-L_{jt})-(B_j-U_{jt})$. A schedule chooses one
+stopping index per row and must make the sum of its final $d$
+nonpositive. At limit $t$ charge each row
+$b_{jt}=\min_{s\le t}d_{js}$. Any row stopped by $t$ has final
+charge at least $b_{jt}$. A row continuing beyond $t$ can remove
+at most $\max(0,b_{jt}-\min_{s>t}d_{js})$ from that lower bound.
+When $\sum_j b_{jt}>0$, buy at least that much relief at the cost
+of the next increment per advancing row, allowing fractions of
+rows. This fractional covering problem gives a lower bound on
+the work crossing that checkpoint. Add the mandatory first
+increment and sum these bounds, since each increment is charged
+once. This relaxation grants knowledge of all later results and
+free suspension. Check 27 implements the calculation with integer
+costs and rational comparisons. The lower bounds are nondecreasing
+and the incumbents nonincreasing at the recorded limits of
+256, 1,024, 4,096 and 16,384 expansions and complete search.
+Thus the minimum over earlier charges occurs at the current
+checkpoint and the least later charge at completion~\cite{graphs}.
+
+\subsection{A moving cutoff for each individual filter}
+
+Let $D$ be the first proposal's mean squared residual rounded in
+units of $10^{-12}$. Write $U$ for the current integer PBQP cost,
+relative to this reference, and $C$ for its optimal value. For
+a positive integer $r$ the requested relative excess is $1/r$.
+Use the threshold
+\begin{equation}
+ T_r(U)=U-\left\lfloor \frac{\max(0,D+U)}{r+1}\right\rfloor .
+ \label{eq:relcut}
+\end{equation}
+We discard a subtree when its lower bound reaches $T_r(U)$.
+When the lower bound is in factor units, multiply the threshold
+by the squared scaling factor before comparison. Exact search
+uses the cutoff $U$.
+
+\paragraph{Proposition.}
+On completion, the returned assignment satisfies
+$r(U-C)\le\max(0,D+C)$. For positive $D+C$ the rounded total
+loss is at most $(1+1/r)(D+C)$.
+
+\paragraph{Proof.}
+Increasing $U$ by one increases the subtracted integer by at most
+one. The threshold is nondecreasing, so a subtree pruned earlier
+cannot contain a cost below the final threshold. The same holds
+for examined leaves since $T_r(U)\le U$. Thus $C\ge T_r(U)$.
+If $D+U\le0$, this gives $C=U$. Otherwise
+$(r+1)(U-C)\le D+U$. Subtraction gives the claim.
+
+\paragraph{Example.}
+Suppose $D=12\,000$, $U=-1\,900$ and $r=100$. The current loss
+is $10\,100$ and the cutoff is $-2\,000$. A branch bounded below
+by $-1\,970$ might improve the current answer. Even if it attained
+that bound, it could not invalidate the one-percent guarantee.
+Discarding it is legitimate only for the relaxed specification.
+
+\paragraph{Effect of rounding.}
+With nine unary terms, 36 pair terms and one constant, nearest
+rounding changes each total by at most $\delta=23\cdot10^{-12}$
+in loss units. Let $L^*$ denote the minimum unrounded loss among
+the same candidates. Evaluate the rounded objective at its
+minimizer to bound $10^{-12}(D+C)$ from above by $L^*+\delta$.
+Applying the proposition and adding $\delta$ for the returned
+candidate gives
+\[
+ L_{\rm returned}\le (1+1/r)L^*+(2+1/r)\delta .
+\]
+If $D+C\le0$, exact integer optimality gives the same inequality
+by nonnegativity of $L^*$. This accounts only for table rounding.
+Numerical errors in estimating the quadratic, changes in the
+calibration inputs and subsequent nonlinearities are outside
+the bound.
+
+\subsection{Matched comparison on frozen inputs}
+
+We froze the inputs of 33 layers along each exact export and
+solved 64 graphs per layer. Each decoder used two disjoint sets
+of eight photographs. Table~\ref{tab:relative-filter} compares
+a pair-descent incumbent with a one-percent certificate. The
+limit specifies the allowed loss of an individual filter.
+It was chosen to illustrate the trade-off, without a claim about
+a perceptual threshold. Check 28 also reports other limits.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Per-filter loss and parallel solution cost. Pair columns
+ count violations of two tolerances among 2,112 filters. The final
+ three columns concern a one-percent certificate. Work is the
+ fraction of expansions retained relative to the same traversal
+ with an exact cutoff. Time ratios compare the original exact
+ solver with certified approximate search, including guide setup.}
+ \label{tab:relative-filter}
+ \begin{tabular}{@{}lrrrrr@{}}
+ \toprule
+ Fit & Pair $>0.1\%$ & Pair $>1\%$ & Maximum excess & Work & Ratio\\
+ \midrule
+ TAESD3 A & 70 & 16 & 0.878\% & 45.92\% & 1.206\\
+ TAESD3 B & 68 & 22 & 0.950\% & 51.87\% & 1.161\\
+ TAEF1 A  & 50 & 10 & 0.957\% & 34.39\% & 1.191\\
+ TAEF1 B  & 47 & 11 & 0.998\% & 31.60\% & 1.175\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The maximum relative loss of pair descent reached $6.45\%$.
+Pair descent alone was much faster than either certified method.
+The wall-time comparison sums the 33 graph stages per round and
+takes the median paired ratio over 12 shuffled rounds after two
+warm-ups. Each uses four workers. All 48 paired totals favored
+the relaxed cutoff over the original exact solver. The difference
+almost disappeared at $0.1\%$, with ratios from 1.001 to 1.016.
+These timings exclude proposal generation, integer table construction
+and writing the file. The checkpoint study used a separate capture.
+At its recorded limits, recovering $90\%$ of the gain over pair
+descent required over $98\%$ of full ordered search work even
+under the fractional relaxation~\cite{graphs}.

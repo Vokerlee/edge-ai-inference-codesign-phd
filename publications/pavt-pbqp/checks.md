@@ -18,6 +18,16 @@ Apply each comparison to its own inputs.
   interval includes zero. Error against the FP32 output is a separate
   quantity. Keep file size, fitting set and test set with the result.
 
+## Filter loss guarantees
+
+[Moving cutoff and rounding error](parts/tolerance.tex) · [Data and reproduction](https://github.com/Vokerlee/tensor-inference-experiments/tree/f97368ae5d4a880c1720ba858d42f0d572f59e7e/reports/statistics/2026-12-28-pbqp-export/tolerance)
+
+Check 27 bounds the work needed for a fraction of the available
+layer gain at recorded checkpoints. Check 28 compares a direct
+per-filter tolerance against exact search on identical frozen
+inputs. The certified quantity includes the reference loss.
+Times cover the graph stage only.
+
 ## Parallel search controls
 
 [Scheduling costs](parts/service.tex) · [Periodic dispatch and search changes](https://github.com/Vokerlee/tensor-inference-experiments/blob/5d95cc89c9cd917ff5e050ac79827a5e593980f1/reports/statistics/2026-12-28-pbqp-geometry/races/schedules/service.md)
