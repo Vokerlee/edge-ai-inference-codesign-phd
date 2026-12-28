@@ -1,0 +1,123 @@
+\section{How much can a shorter message cost?}
+\label{sec:loss}
+
+We now fix a \emph{known} price table and remove all preview.
+An encoder sees the entire precision word and sends $b$ bits before
+the first request. The decoder still receives each request at its block.
+The message chooses one of $M=2^b$ deterministic causal policies.
+For a path cost $C_\pi$ and the offline minimum $\opt$, define
+\[
+ J_b=\min_{\pi_1,\ldots,\pi_M\in\Pi_0}\ \max_{w\in\words}
+      \ \min_{1\le a\le M}\bigl(C_{\pi_a}(w)-\opt(w)\bigr).
+\]
+The inner minimum lets the encoder choose a different index on each word.
+The selected policy itself never sees a future request.
+In the notation of the main paper, $J_0=R_0$.
+
+\subsection{Why pairwise conflicts cease to suffice}
+
+For exact dispatch a largest clique of incompatible words certifies the
+minimum alphabet. At positive excess, even checking whether each pair
+can share one policy is insufficient.
+
+Take a fixed first request followed by two bits $x,y$. The first exit
+$p$ predicts $x$. After observing $x$, a second exit $q$ predicts $y$.
+The two transitions that read $x$ and $y$ charge one unit each for a
+wrong prediction. The offline cost is zero. At budget one, both words
+of \emph{any} pair can share a policy. If their $x$ values coincide,
+predict that value first. Otherwise observing $x$ identifies $y$ within
+the pair. Nevertheless, for any single policy there is a word with
+$x=1-p$ and $y=1-q(x)$. It costs two. One bit revealing $x$ suffices
+for budget one. Figure~\ref{fig:mistakes} illustrates the distinction.
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[font=\small,
+     word/.style={box,minimum width=12mm,minimum height=7mm},
+     good/.style={word,fill=focus!8,draw=focus}]
+  \node[box] (a) at (0,0) {Predict $x=0$};
+  \node[box] (b) at (3.45,.75) {Predict $y=0$};
+  \node[box] (c) at (3.45,-.75) {Predict $y=1$};
+  \draw[flow] (a) -- node[above,sloped] {$x=0$} (b);
+  \draw[flow] (a) -- node[below,sloped] {$x=1$} (c);
+  \node[good] (d) at (6.05,1.38) {00};
+  \node[good] (e) at (6.05,.46) {01};
+  \node[word,very thick] (f) at (6.05,-.46) {10};
+  \node[good] (g) at (6.05,-1.38) {11};
+  \foreach \s/\t in {b/d,b/e,c/f,c/g}{\draw[flow] (\s) -- (\t);}
+  \foreach \s/\l in {d/0,e/1,f/2,g/1}{
+      \node[right=5mm of \s] {Cost $\l$};
+  }
+ \end{tikzpicture}
+ \caption{One causal policy for the four possible suffixes $xy$.
+ The heavy outline marks its one failure at budget one. Every deterministic
+ policy has such a failure.}
+ \label{fig:mistakes}
+\end{figure}
+
+\subsection{A decision test for the total budget}
+
+Fix a prefix. Let $U_i(f)$ be the minimum cost of reaching layout $f$
+after $i$ blocks, before the final conversion. Start with cost zero
+at the prescribed initial layout and infinity elsewhere. Let $e(f)$ pay for conversion from $f$ to the required terminal
+layout. For a reachable transition $p\to f$ of price $c_i(p,m_i,f)$, define the charge
+\[
+ \delta_i=U_{i-1}(p)+c_i(p,m_i,f)-U_i(f).
+\]
+At layout $f$ after the last block add
+$\delta_{\rm end}=U_n(f)+e(f)-\opt(w)$. Every charge is nonnegative by optimality.
+The prefix costs cancel, so the sum of charges equals the path excess.
+
+Start one path for every message. For each layout keep a sorted list
+of the accumulated charges of its paths. Drop paths above the proposed
+budget $B$. Retain the normalized minimum prefix costs as well.
+After the final request, accept if some remaining path meets $B$
+including its terminal charge. At earlier prefixes use the following rule.
+For \emph{every} next request there must be \emph{some} simultaneous
+assignment of one outgoing transition to each remaining path such that
+the resulting lists pass the test for the remaining horizon.
+
+Necessity follows by following all policies on the observed prefix.
+For sufficiency, give each initial path a distinct index. Use a winning
+assignment at each observed prefix and preserve each index on its
+chosen transition. Within a group of equal layouts and charges any
+bijection to the assigned transitions works. Different child prefixes
+can route the same index differently since the request distinguishes them.
+A surviving index at the leaf gives the encoder a valid choice for that
+word. This proves that the decision test accepts exactly when $J_b\le B$.
+Only the offline calculation explores all paths. The decoder executes one.
+
+\paragraph{Bounds for the search.}
+If the lists can meet the remaining zero-charge demands from the main
+paper, all the necessary paths can finish with no additional loss.
+Conversely, permit every transition of charge at most $B$, including
+the final conversion, without summing these charges. Applying the same
+two-layout demand recursion to this larger set of paths gives a necessary
+test. It can be too weak. For ResMLP 2 A at five bits this relaxation
+allows 14,973 ns, while the accumulated budget requires 20,871 ns.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Minimum worst excess $J_b$ in profiled nanoseconds with
+ no preview. ResMLP 1 B requires 3,689 ns at zero bits and zero at
+ one bit. ResMLP 1 A and all MobileNetV2 profiles require zero throughout.}
+ \label{tab:bitcost}
+ \setlength{\tabcolsep}{4.5pt}
+ \begin{tabular}{@{}lrrrrrrr@{}}
+ \toprule
+ Profile & 0 bits & 1 & 2 & 3 & 4 & 5 & 6\\
+ \midrule
+ 2 A & 183,677 & 106,109 & 73,275 & 49,249 & 34,276 & 20,871 & 0\\
+ 2 B & 170,780 & 105,602 & 69,133 & 52,634 & 33,233 & 19,805 & 0\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\paragraph{Verification.}
+For each positive entry in Table~\ref{tab:bitcost} the test accepts
+that budget and rejects one nanosecond less~\cite{artifact}. Prices are
+integers. We also enumerated all single-policy coverage sets on 180
+small three-block chains at four budgets each. Their minimum covers
+agreed in all 720 comparisons. Runtime can grow exponentially with
+the number of paths. These bounds concern the cost tables. The
+physical replays in the main paper test the zero-loss decoder only.
