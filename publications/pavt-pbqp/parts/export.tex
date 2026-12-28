@@ -69,12 +69,10 @@ ratios of four-order to volume time were 4.30 and 3.30
 one gave $2.39\times$ and $2.24\times$ in search or $1.69\times$
 and $1.67\times$ including setup~\cite{graphs}.
 
-We repeated the comparison on Xeon 6975P-C hosts, retaining
-volume in every race. Three additional orders reduced ideal
-rounds on TAEF1 from 363,104 to 287,363 but increased batch time
-by a factor of 2.93, or 1.76 for 33 separate calls. Volume alone
-was faster in all 21 rounds for both decoders and all three
-backup counts, even excluding setup~\cite{graphs}.
+On Xeon 6975P-C hosts, adding three orders to volume reduced
+ideal rounds on TAEF1 from 363,104 to 287,363 but increased batch
+time by a factor of 2.93. Volume alone won all 21 rounds for
+each decoder with one to three backups~\cite{graphs}.
 
 On the other 2,079 channels per decoder, the frozen volume rule
 reduced expansions relative to physical order on 1,930 and 1,961
@@ -104,13 +102,12 @@ $1.035\times$ in full export. Trace beat volume in four and three
 of twelve rounds. The main gain came from the search bound.
 
 \paragraph{Independent Comparison.}
-On one logical CPU we shuffled three solvers on all 66 development
-graphs in three rounds. Times include setup and search. Residual
-search with 324 extra integers beat reduced triples on 64 graphs
-by median time. Median times in milliseconds for residual, reduced
-and ToulBar2~\cite{graphs,tb} were 1.51, 82.03 and 3,955.47 on
-TAESD3 and 0.87, 60.18 and 3,223.00 on TAEF1. Repricing all 594 solutions gave the same minimum per graph.
-Tied assignments may differ.
+On one logical CPU, median times including setup in three shuffled
+rounds were 1.51, 82.03 and 3,955.47 ms for residual search, reduced
+triples and ToulBar2~\cite{graphs,tb} on TAESD3 and 0.87, 60.18
+and 3,223.00 ms on TAEF1. Residual search beat reduced triples
+on 64 of 66 development graphs by median time. Repricing all
+594 solutions confirmed the same minimum per graph.
 
 \subsection{Minimum Counts of Rules, Live States and Workers}
 
@@ -156,7 +153,10 @@ Deadlines $\lfloor r m_g\rfloor$ test ratio $r$, while
 $\lceil r m_g\rceil-1$ tests all smaller ratios at once.
 
 With five workers the optimum falls from $3645/1466$ for static
-orders to $4607/2333$ with pauses. To beat the latter, consider
+orders to $2840/1421$ if each search resumes on its original
+worker and $4607/2333$ with migration. The companion certifies
+the middle value by packing search prefixes on their assigned
+workers~\cite{graphs}. To beat the last value, consider
 round $T=7266$. A winning order needing $w$ expansions by $D$
 requires at least $\max(0,w-\max(0,D-T))$ by $T$. Charge each
 order its largest assigned requirement. On 17 graphs every
@@ -164,12 +164,11 @@ assignment exceeds $4T$. A timetable attains the non-strict bound.
 
 \paragraph{Individual Completion Times.}
 Fix static backups 0, 16, 17 and 20, which attain the static minimum.
-Among schedules attaining the pausable minimum, at least 578 proofs
+Among schedules attaining the migratory minimum, at least 578 proofs
 must finish later than this control. Exactly 526 graphs incur a delay
 under every such schedule. At least 52 further proofs are delayed
 despite individually attainable deadlines. One schedule completes
-39 proofs earlier,
-3,607 at the same time and 578 later. The companion certifies both
+39 proofs earlier, 3,607 at the same time and 578 later. The companion certifies both
 bounds by enumeration at selected rounds~\cite{graphs}.
 
 \paragraph{Migration and Proof Time.}
@@ -196,8 +195,14 @@ Assign unused orders arbitrarily. Some worker owns at least
 $\lceil K/q\rceil$ orders. A stage contains $s$ of them. Before
 round $sw_h$ the worker cannot complete all $s$ prefixes, and
 for $2^D>b$ no alternative order can help. Thus $P_q\ge s$.
-Letting $D$ grow proves sharpness. The companion extends the
-construction to the volume rule.
+Letting $D$ grow proves sharpness. The companion proves the
+same bound with volume using nine labels.
+
+On the 66 development graphs we ran the four-worker schedule
+with permanent assignments. Saving recursive frames at suspension
+instead of maintaining an explicit stack gave median paired search
+speedups of $2.30\times$ and $2.89\times$. Volume alone still won
+all 21 rounds per decoder~\cite{graphs}.
 
 \paragraph{Transfer to New Graphs.}
 A different static control minimizes misses at $2m_g$, using backups

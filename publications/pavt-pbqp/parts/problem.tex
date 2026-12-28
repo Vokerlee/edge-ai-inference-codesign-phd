@@ -1,19 +1,16 @@
 \section{Introduction}
 
-Partitioned Boolean quadratic programming (PBQP) assigns one
-label per vertex to minimize individual and pairwise costs.
-When solving many graphs, workers can compete to prove the
-optimum of one graph or solve different graphs in parallel.
-The first strategy can reduce the time to a proof but duplicates
-work. The second depends on choosing a good search order for
-each graph.
+A parallel solver for partitioned Boolean quadratic programming
+(PBQP) can race several orders of the same vertices until one
+search proves optimality. This duplicates work. Distributing
+independent graphs instead requires choosing one order per graph.
 
-We study this trade-off for squared residuals. Inner products
-between mutually exclusive labels affect search bounds even
-though they never enter the discrete cost. We use them to order
-vertices, derive resource bounds for parallel schedules and
-measure throughput when compressing image decoders~\cite{taef1}.
-We evaluate the resulting files separately from graph optimality.
+For squared residuals, inner products between mutually exclusive
+labels affect search bounds although they never enter the
+discrete cost. We use them to order vertices, derive resource
+bounds for parallel schedules and measure throughput in image
+decoder compression~\cite{taef1}. We evaluate the files separately
+from graph optimality.
 
 \subsection{The Optimization Problem}
 
@@ -25,26 +22,21 @@ Anderson and Gregg~\cite{anderson} use PBQP to select implementations
 and account for layout conversions. Here the labels encode
 filter coefficients, and pair costs follow from the common residual.
 
-SparseGPT~\cite{sparsegpt} reconstructs layers under sparsity constraints. QuantEase~\cite{quantease} uses coordinate
-descent for discrete weight choices. GPTQ~\cite{gptq} compensates for
-scalar rounding errors through the remaining weights.
-QuIP\#~\cite{quip} uses block feedback and structured vector codes
-after a change of basis. We use a fixed codebook and keep
-multiple proposals for an entire group of weights. Chen et al.~\cite{mpq} retain alternatives
-through message passing in language model quantization. We obtain
-alternative vectors by rotating spatial positions and search
-their combinations under a fixed scale grid. AQLM~\cite{aqlm}
-updates complete assignments by coordinate beam search. We test
-that update on the same integer costs as our exact search.
+SparseGPT~\cite{sparsegpt} enforces sparsity during reconstruction.
+QuantEase~\cite{quantease} uses coordinate descent, GPTQ~\cite{gptq}
+compensates for scalar rounding and QuIP\#~\cite{quip} uses block
+feedback after a basis change. Chen et al.~\cite{mpq} retain
+alternatives through message passing. We rotate spatial positions
+to generate alternative weight vectors at fixed scales and compare
+exact search with the coordinate beam update of AQLM~\cite{aqlm}
+on the same integer costs.
 
-Kashgarani and Kotthoff~\cite{portfolio} evaluate competing
-parallel solvers. Hoos et al.~\cite{aspeed} allocate solver time
-under a common limit. We impose graph-specific deadlines and
-bound the effect of assigning each search to one worker. Different
-graphs may require different amounts of the same search by
-different deadlines.
-ParLS-PBO~\cite{parls} exchanges solutions between threads.
-CHILS~\cite{chils} searches differences between independent sets.
-We compare independent searches within and across small dense
-graphs on CPU. The companion analyzes the reduction passes of
-Shumakov's earlier CUDA prototype~\cite{solver}.
+Kashgarani and Kotthoff~\cite{portfolio} evaluate competing parallel
+solvers. Hoos et al.~\cite{aspeed} allocate solver time under a common
+limit. Our graph-specific deadlines can constrain different prefixes
+of one search. We bound the cost of assigning each search to one
+worker. ParLS-PBO~\cite{parls} exchanges solutions between threads
+and CHILS~\cite{chils} searches differences between independent sets.
+We compare independent CPU searches within and across small dense
+graphs. The companion analyzes reductions in Shumakov's earlier
+CUDA prototype~\cite{solver}.

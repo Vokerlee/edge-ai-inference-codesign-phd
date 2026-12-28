@@ -1,0 +1,110 @@
+\subsection{Proof times with one worker per search}
+\label{sec:owned}
+
+Keep volume on its own worker. Give each other order $j$ a
+permanent owner $a(j)$. At a deadline $D_g$ met by volume we
+need no other proof. For each remaining graph choose a winning
+order $j(g)$ requiring $w_{g,j(g)}$ expansions. Define
+\[
+ u_j(t)=\max\bigl(\{w_{g,j}:j(g)=j,\ D_g\le t\}\cup\{0\}\bigr).
+\]
+For these owners and winners the deadlines are feasible if and
+only if, at every distinct deadline $t$, each backup worker $i$
+satisfies
+\[
+             \sum_{j:a(j)=i}u_j(t)\le t.
+\]
+Indeed, every counted prefix must be complete by $t$. Conversely,
+visit deadlines in increasing order and append the additional
+expansions needed to reach $u_j(t)$ to each worker's list.
+The list ends by $t$ after each such extension. This construction
+uses a single timetable for all graphs. A proof cancels its
+remaining work.
+
+\begin{table}[htbp]
+ \caption{Worst first proof round divided by the best fixed-order
+ count for each graph, maximized over 4,224 inputs. Workers include
+ volume. The two middle columns bound the optimum with permanent
+ owners. The outer columns repeat the optima from Table~\ref{tab:minimax}.}
+ \label{tab:owners}
+ \centering\small
+ \begin{tabular}{@{}rrrrr@{}}
+ \toprule
+ Workers & Migration & Lower bound & Attained & Static\\
+ \midrule
+ 4 & $3780/1681$ & $27709/12090$ & $27709/12090$ & $53/18$\\
+ 5 & $4607/2333$ & $2840/1421$   & $2840/1421$   & $3645/1466$\\
+ 6 & $9927/5354$ & $15/8$        & $239/123$     & $3121/1293$\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+We used integer optimization to find lists, then checked both
+bounds independently (Table~\ref{tab:owners}). Check 25 replays
+the lists on all inputs~\cite{graphs}. For the lower bounds, set
+$D_g=\lceil r m_g\rceil-1$ at the proposed ratio $r$. On subsets
+of 65, 65 and 93 graphs still requiring a backup, enumerate the
+winner for each graph and its owner if not yet assigned.
+Omit permutations of empty workers and prune on the first
+capacity violation. If a scheduled prefix already proves a graph
+by its deadline, no additional work is required. The C++ checker
+exhausted all three searches. The six-worker bounds differ.
+
+\subsection{Cost of interrupting the search}
+
+We implemented the four-worker list in C++ with OpenMP. The
+three backup workers execute 17 runs of nine orders. The volume
+worker searches until a proof. Workers exchange a single atomic
+winner index. They check it at run boundaries and at intervals of
+at most 128 expansions. The first implementation keeps an explicit
+stack. The second uses native recursion and copies live frames on
+interruption. A frame stores the label costs, the next label and
+the accumulated cost. The next expansion resumes at the saved
+depth. When that subtree ends, the search resumes each ancestor
+at its next untried label. This preserves the traversal by induction
+on the number of pending ancestors. Each order reserves 912 bytes
+of mutable continuation state, excluding the native call stack
+and problem data.
+
+\begin{table}[htbp]
+ \caption{Median paired ratios of summed search times over 33
+ development graphs per decoder. Each row divides the time of the
+ first method by the time of the second.}
+ \label{tab:continuations}
+ \centering\small
+ \begin{tabular}{@{}lrr@{}}
+ \toprule
+ Comparison & TAESD3 & TAEF1\\
+ \midrule
+ \multicolumn{3}{@{}l}{One thread, all ten orders to completion,
+ 11 rounds}\\
+ Explicit stack / recursive, rotating & 1.925 & 2.010\\
+ Recursive, interrupted / uninterrupted & 1.373 & 1.376\\
+ Recursive, rotating / interrupted & 1.047 & 1.042\\
+ \midrule
+ \multicolumn{3}{@{}l}{Four workers, first proof, 21 rounds}\\
+ Explicit stack / recursive, same lists & 2.302 & 2.886\\
+ Recursive lists / static race & 1.006 & 1.099\\
+ Recursive lists / volume alone & 1.504 & 1.272\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Table~\ref{tab:continuations} reports randomized paired trials
+after two warm-up rounds on EPYC 7763 and 9V74 hosts respectively
+(two physical cores each, two threads per core).
+On one thread, interruption returns control every 128 expansions.
+Rotation also switches to the next unfinished order. Each search
+matches uninterrupted recursion in cost, labels and expansion
+count. Most of the overhead came from interruptions even without
+switching orders.
+
+In the race, cancellation can change the work completed and the
+two implementations need not poll at identical prefixes. The
+static race uses volume and orders 0, 17 and 20. Including native
+initialization reduces the explicit to recursive time ratios to
+1.500 and 1.561. Both timings exclude construction of triangular
+guides in Python. Volume alone won all 21 rounds on each decoder.
+Check 26 replays the records~\cite{graphs}. These timings concern
+the development inputs and give no bound on elapsed time for
+other graphs.
