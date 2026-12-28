@@ -73,20 +73,15 @@ words and cuts.
 \end{theorem}
 
 \begin{proof}
-At $j=n$ only one completion remains, so the minimum exists.
-Any dispatcher exact on all words has to satisfy
-Eq.~\eqref{eq:common} with a nonempty intersection at its decision
-time. Reading is irreversible. Induction therefore gives the lower
-bound in Eq.~\eqref{eq:earliest}.
+At $j=n$ only one word remains. Any exact dispatcher needs a
+nonempty intersection and cannot undo earlier reads. Thus
+Eq.~\eqref{eq:earliest} gives a lower bound by induction.
 
-For attainment, the empty path at $p_0$ permits an optimum for every
-word. At each block read through the current request and, if necessary,
-continue until the intersection becomes nonempty. Reading restricts
-the set of possible completions and preserves optimal extendibility.
-Lemma~\ref{lem:extend} now gives a transition. Fix any deterministic
-tie order among the transitions with this property. Induction gives
-an optimal complete path and exactly the observation times in
-Eq.~\eqref{eq:earliest}.\qed
+For attainment, start at $p_0$. At each cut, read through the
+first admissible prefix in Eq.~\eqref{eq:earliest}. Further reads
+only exclude completions, so the committed path still admits an
+optimal extension. Apply Lemma~\ref{lem:extend} with a fixed tie
+order. Induction yields an optimum at the specified times.\qed
 \end{proof}
 
 \begin{corollary}[Two-word certificate]
