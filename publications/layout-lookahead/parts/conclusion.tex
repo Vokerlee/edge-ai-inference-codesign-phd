@@ -1,16 +1,13 @@
 \section{Conclusion}
 
-For two layouts a conflicting pair prevents an early decision.
-A largest pairwise conflicting set gives the exact number of
-initial messages. In two ResMLP profiles, six bits of advice
-eliminate the need for preview at the receiver. At 37 bits, joint coding
-attains the minimum initial read and minimum sender lookahead
-simultaneously. A fixed placement of flags with one arbitrary
-hint cannot meet these budgets. Direct dispatch was faster when both
-endpoints ran on one thread.
+A conflicting pair certifies a necessary wait. The largest
+pairwise conflicting set determines the initial message size.
+In both two-thread ResMLP profiles, three future requests were
+necessary but one future price table sufficed. Joint coding
+at 37 bits minimized the initial read and sender lookahead
+simultaneously. Sending fixed flags with one hint could not meet
+these budgets. Direct dispatch was faster on a single thread.
 
-The guarantees concern a specified price table. In a chronological
-check, three of four fitted excess bounds failed on later
-captures~\cite{artifact}. Changing prices requires checking the
-policy again. Minimizing table storage for a given sender
-lookahead remains open.
+The guarantees depend on the input prices. Three of four fitted
+excess bounds failed on later captures~\cite{artifact}. An open
+problem is to minimize table storage for a given sender lookahead.
