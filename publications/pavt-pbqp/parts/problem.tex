@@ -14,12 +14,14 @@ can be computed concurrently. The practical question is how much
 time can be saved on the complete task when proposing the labels
 also takes time.
 
-Our contribution has two parts. First, we retain inner products
+We retain inner products
 between alternatives at the same vertex. These alternatives are
 mutually exclusive, so their inner products never enter a pair
 cost. They can still improve a search bound. We construct a
 triangular guide and correct its rounding errors in integer
-arithmetic. Second, we separate the parallel generation of label
+arithmetic. We show why identical discrete cost tables can
+conceal exponentially different search trees and propose an
+ordering rule using the residual vectors. We separate the parallel generation of label
 sets from the parallel solution of independent graphs. We measure
 both stages and the cost of the surrounding computation.
 
