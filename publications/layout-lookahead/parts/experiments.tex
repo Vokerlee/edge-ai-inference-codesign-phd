@@ -116,14 +116,6 @@ extra afterwards.
 
 \subsection{Immediate Execution with Activation Feedback}
 
-\paragraph{Independent menus.}
-On 16 ResMLP profiles the largest interface with independent
-flags permits $2^{25}$ plans. Fix the first eleven projections
-to INT8 and allow all other flags. Allowing dependencies within
-blocks raises the maximum to $6^{10}\cdot5\cdot8$. Both designs
-exclude the all-FP32 plan. Their upper bounds and 200 executions
-with activation feedback appear in the supplement~\cite{artifact}.
-
 \paragraph{Conditional menus.}
 We compiled the fallback policy of Sect.~\ref{sec:return} for
 each profile separately, including four further captures on
@@ -174,55 +166,110 @@ at block two force opposite first exits even for the all-FP32
 word. The supplement proves this obstruction. Select the profile
 before launch and retain it throughout inference.
 
-\subsection{Minimum Initial Message Length}
+\subsection{A Fixed Schedule Can Already Be Optimal}
+\label{sec:priceapplication}
 
-For Table~\ref{tab:messages} we checked every witness pair for
-conflicting exits. Enumeration confirmed the counts on 480 small
-chains and packet feasibility on 2,160 instances~\cite{artifact}.
+We compiled a common precision policy for two launch profiles,
+then for a pool of 24. The pair consists of the one- and two-thread
+ResMLP captures used in the labeled test below. The pool also
+includes the earlier 20 profiles and two pilot captures. These
+are repeated measurements. They are not independent devices.
+For each profile a count of the individually supportable words
+certified that one table accepted them all.
 
-\begin{table}[htbp]
- \caption{Minimum message alphabet at each delay. One message
- means no advice. Bytes include offsets and the header of the
- zero-preview decoder, excluding kernels and the upstream encoder.}
- \label{tab:messages}
- \centering\small
- \setlength{\tabcolsep}{6pt}
- \begin{tabular}{@{}lrrrrrr@{}}
- \toprule
- & \multicolumn{4}{c}{Messages for delay $h$} & \multicolumn{2}{c}{At $h=0$}\\
- \cmidrule(lr){2-5}\cmidrule(l){6-7}
- Profile & 0 & 1 & 2 & 3 & Bits & Bytes\\
- \midrule
- MobileNetV2, all & 1 & 1 & 1 & 1 & 0 & 204\\
- ResMLP 1 A & 1 & 1 & 1 & 1 & 0 & 252\\
- ResMLP 1 B & 2 & 1 & 1 & 1 & 1 & 348\\
- ResMLP 2 A & 64 & 8 & 2 & 1 & 6 & 7,308\\
- ResMLP 2 B & 64 & 4 & 2 & 1 & 6 & 8,348\\
- \bottomrule
- \end{tabular}
+Choose the fixed schedule minimizing the sum of prices over
+the profiles and all $2^{12}=4\,096$ binary vote streams. This
+weighting supplies a reproducible control without estimating
+the distribution of future inputs. To prune a partial schedule
+we relax the remaining choices separately per profile and
+observed prefix. We verified each final price by offline
+optimization. The supplement gives the recurrence and checks
+the three smaller search spaces by enumeration~\cite{artifact}.
+
+\begin{table}[tb]
+\centering
+\caption{Changes to the cheapest fixed schedule. Upper counts
+streams passing the first-change test with only future vetoes.
+Viable counts streams passing the full test. Each change strictly
+reduced the price on every participating profile.}
+\label{tab:viable}
+\begin{tabular}{@{}rlrrr@{}}
+\toprule
+Profiles & On approval & Legal fixed schedules & Upper & Viable\\
+\midrule
+2 & Whole block & 256 & 2\,368 & 2\,368\\
+2 & Any subset & 2\,377\,452\,288 & 0 & 0\\
+24 & Whole block & 4 & 2\,368 & 2\,368\\
+24 & Any subset & 3\,472 & 3\,536 & 2\,176\\
+\bottomrule
+\end{tabular}
 \end{table}
 
-Both two-thread profiles need six bits without preview, below
-the eleven allowed by Theorem~\ref{thm:segments}. With one future
-request, 2 A still needs twice as many messages as 2 B. Serialized
-entries use one byte each for kernel and successor. For every word
-exactly one message survived and achieved optimal price.
+Whole-block approval permits masks 0 and 7. Allowing any
+subset permits all eight masks. For the pair with partial
+approval the cheapest fixed schedule uses mask 6 on every
+approval. Both channel products use INT8 and token mixing stays
+in FP32. Every first addition of the token product fails even
+the zero completion test. Retain the fixed schedule in this case.
 
-Testing one word per profile--message pair on ten images covered
-629 of 5,440 reachable entries across eight tables. Minimum-flow
-testing~\cite{testing} covered all entries with 1,764 plans and
-one image per plan. All routes and output tensors matched offline
-execution. In 2 B, 1,056 plans cover 2,661 entries against 1,039
-expected for as many uniform random words~\cite{artifact}.
+For 24 profiles with partial approval, accepting a change on the
+basis of future vetoes alone overstates the opportunity by
+$1\,360$ streams (Table~\ref{tab:viable}). The price reduction
+summed over all streams ranged from 1.70 to 3.32\% per profile.
+For whole blocks it ranged from 3.89 to 6.67\%. These comparisons
+use the same votes. With activation feedback, changing a mask
+can change later votes.
 
-\paragraph{Packet coding.}
-Allowing the producer to recode the 36 precision bits with one
-extra bit reduces the minimum initial read from 12 to 6 bits
-in 2 A and from 11 to 7 in 2 B, at three bits per subsequent
-block until exhaustion. The supplement derives the capacity and
-compares full-byte transfers~\cite{artifact}.
+\subsection{From Profile Prices to Inference}
 
-\subsection{Planning and Execution}
+\paragraph{A live controller.}
+On each block input we divide the largest absolute activation
+by its root mean square. Approve INT8 if the ratio does not
+exceed the 75th smallest value on 100 FP32 calibration images,
+the first ten training filenames per class of
+Imagenette2-320~\cite{imagenette}. This rule generates requests
+and carries no accuracy guarantee. We retain all 1,000 classifier
+outputs and map labels to ImageNet indices by WordNet identifier.
+
+For a first comparison, we ran every method on all 3,925
+validation images on an EPYC 7763. Each method processed
+each image once per thread setting, after six warm-up images.
+We shuffled images and the method order within each image.
+Timing includes the controller and network at batch size one.
+It excludes loading, preprocessing, compilation and offline checks.
+
+\begin{table}[tb]
+\centering
+\caption{Live whole-block control on two threads. Time is the
+median per image. Correct counts top-ranked predictions that
+match the label in the original 1,000-class output.}
+\label{tab:labeled}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Policy & Time (ms) & Correct of 3,925\\
+\midrule
+All controlled products in FP32 & 40.96 & 3,207\\
+All controlled products in INT8 & 27.23 & 2,734\\
+Stay in FP32 after first fallback & 37.84 & 3,108\\
+Largest independent block menus & 34.95 & 3,137\\
+Conditional menus with fallback & 32.64 & 2,882\\
+Cheapest current kernel & 31.65 & 2,825\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For Table~\ref{tab:labeled} the conditional controller requests
+mask 7 on approval and uses zero if 7 is unavailable. The fixed
+menus require FP32 at blocks 2, 3, 4 and 12. The conditional
+controller was faster by a median paired factor of 1.09. However,
+only 56 images were correct with the conditional method alone,
+against 311 with the fixed method alone. The conditional route
+and logits matched offline planning for every issued word.
+The greedy kernel choice exceeded the offline price on 154 images.
+These measurements motivate checking both votes and predictions
+when deploying a revised policy.
+
+\paragraph{Planning cost.}
 
 Without advice, the delay-three planner for ResMLP 2 A and B
 packs 74,896 bytes into 544 and 496 bytes, respectively.

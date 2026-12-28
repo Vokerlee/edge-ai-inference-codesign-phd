@@ -15,9 +15,16 @@ deadline never hurts. Exactness requires that each word have at
 least one index giving an optimal path. Denote the minimum alphabet
 size by $M^*$. A fixed-length code costs $\lceil\log_2 M^*\rceil$
 extra bits. These bits do not replace the precision requests.
-In Fig.~\ref{fig:tiny} a single bit can identify the first exit.
-If no preview is allowed, the two requests force different exits
-and one bit is necessary.
+A dispatcher may have to choose an exit before the request
+that determines the optimal layout is visible. The message
+can distinguish plans in precisely this situation.
+
+Write $c_i(p,m_i,f)$ for the minimum price of a kernel that
+serves $m_i$ from layout $p$ and leaves layout $f$. Let
+$U_i(f)$ be the minimum cost of reaching $f$ from the initial
+layout $p_0$ through block $i$. Use $+\infty$ for an
+unreachable layout. An optimal exit at cut $i$ is a layout
+on a path minimizing total cost including terminal restoration.
 
 \subsection{Worst-Case Message Length}
 
@@ -52,8 +59,7 @@ therefore need different messages.\qed
 \subsection{Exact Message Count for a Two-Layout Chain}
 
 Return to two layouts. Join words $w,w'$ by an edge if, at some cut
-$i$, they agree through $d_i$ but force opposite layouts in
-Eq.~\eqref{eq:optimal}. Call this the conflict graph. A clique is
+$i$, they agree through $d_i$ but have disjoint sets of optimal exits. Call this the conflict graph. A clique is
 a set of pairwise adjacent words. No two words in a clique can
 share a message (Fig.~\ref{fig:clique}).
 
@@ -164,3 +170,51 @@ prefix costs and pending requests permit subtree reuse for the
 product alphabet. Compilation can still require exponentially many
 states. We tabulate the chosen kernel and successor for each
 state and mask, merging identical rows backwards.
+
+\subsection{Minimum Initial Message Length}
+
+For Table~\ref{tab:messages} we checked every witness pair for
+conflicting exits. Enumeration confirmed the counts on 480 small
+chains and packet feasibility on 2,160 instances~\cite{artifact}.
+
+\begin{table}[htbp]
+ \caption{Minimum message alphabet at each delay. One message
+ means no advice. Bytes include offsets and the header of the
+ zero-preview decoder, excluding kernels and the upstream encoder.}
+ \label{tab:messages}
+ \centering\small
+ \setlength{\tabcolsep}{6pt}
+ \begin{tabular}{@{}lrrrrrr@{}}
+ \toprule
+ & \multicolumn{4}{c}{Messages for delay $h$} & \multicolumn{2}{c}{At $h=0$}\\
+ \cmidrule(lr){2-5}\cmidrule(l){6-7}
+ Profile & 0 & 1 & 2 & 3 & Bits & Bytes\\
+ \midrule
+ MobileNetV2, all & 1 & 1 & 1 & 1 & 0 & 204\\
+ ResMLP 1 A & 1 & 1 & 1 & 1 & 0 & 252\\
+ ResMLP 1 B & 2 & 1 & 1 & 1 & 1 & 348\\
+ ResMLP 2 A & 64 & 8 & 2 & 1 & 6 & 7,308\\
+ ResMLP 2 B & 64 & 4 & 2 & 1 & 6 & 8,348\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Both two-thread profiles need six bits without preview, below
+the eleven allowed by Theorem~\ref{thm:segments}. With one future
+request, 2 A still needs twice as many messages as 2 B. Serialized
+entries use one byte each for kernel and successor. For every word
+exactly one message survived and achieved optimal price.
+
+Testing one word per profile--message pair on ten images covered
+629 of 5,440 reachable entries across eight tables. Minimum-flow
+testing~\cite{testing} covered all entries with 1,764 plans and
+one image per plan. All routes and output tensors matched offline
+execution. In 2 B, 1,056 plans cover 2,661 entries against 1,039
+expected for as many uniform random words~\cite{artifact}.
+
+\paragraph{Packet coding.}
+Allowing the producer to recode the 36 precision bits with one
+extra bit reduces the minimum initial read from 12 to 6 bits
+in 2 A and from 11 to 7 in 2 B, at three bits per subsequent
+block until exhaustion. The supplement derives the capacity and
+compares full-byte transfers~\cite{artifact}.
