@@ -172,12 +172,51 @@ projection they were $3.47\times$ and $3.46\times$. Adding
 three workers to the residual search accelerated this stage by
 $1.96\times$ and $1.84\times$, but the entire writer by only
 $1.13\times$ and $1.08\times$. Generating proposals alone took
-about 12 seconds per model (Table~\ref{tab:bound}). In a separate
-experiment using a shared library, we factorized four orders
-concurrently. Compared with dividing each order's rows among
-four workers, this reduced total fitting time from 31.19 to
-26.75~s for TAESD3 and from 21.86 to 17.75~s for TAEF1. All
-24 fits per decoder gave identical file bytes on each host.
+about 12 seconds per model (Table~\ref{tab:bound}).
+
+\subsection{Scheduling proposal generation and independent graphs}
+Each of the nine orders uses the same layer inputs and targets
+but needs its own permutation, factorization and sequence of
+rounding decisions. With four workers, one schedule processes
+orders sequentially and divides the 64 output channels of each
+order among workers. A second schedule processes up to four orders
+at a time, using one worker per order. Its tasks include computing
+the factor. A barrier collects the proposed rows in traversal order.
+Workers then solve independent PBQP instances over output
+channels. The next layer needs the actual selected output.
+Table~\ref{tab:scheduling} compares the two schedules with a serial
+control and a separate process for each order~\cite{records}.
+
+\begin{table}[H]
+ \centering
+ \caption{Median of five shuffled rounds after one warm-up, in
+ seconds. Proposal and search costs are included in total fitting
+ time. TAESD3 ran on an EPYC 7763 and TAEF1 on a Xeon 8573C.}
+ \label{tab:scheduling}
+ \begin{tabular}{@{}lrrrrrr@{}}
+ \toprule
+ & \multicolumn{3}{c}{TAESD3} & \multicolumn{3}{c}{TAEF1}\\
+ \cmidrule(lr){2-4}\cmidrule(l){5-7}
+ Schedule & Proposals & Search & Total & Proposals & Search & Total\\
+ \midrule
+ Separate process & 12.17 & 4.63 & 34.62 & 13.11 & 2.49 & 25.99\\
+ Serial selection & 9.41 & 9.10 & 36.32 & 9.75 & 4.94 & 24.97\\
+ Parallel rows & 8.65 & 4.63 & 31.19 & 8.82 & 2.49 & 21.86\\
+ Parallel orders & 4.51 & 4.63 & 26.75 & 4.87 & 2.49 & 17.75\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The separate process control invokes a four-worker executable per
+order. All remaining schedules use an in-process C++ library.
+Serial selection uses one worker during both proposal construction
+and search. Other tensor operations retain their four-thread limit
+throughout. Against in-process row parallelism, order parallelism
+accelerated proposal construction by $1.91\times$ and $1.81\times$,
+and total fitting by $1.17\times$ and $1.23\times$. Ratios are
+medians over matched rounds. Each model had identical assignments
+and file bytes across all 24 fits. The TAEF1 file matched the
+exact file used in the original third-shard study.
 
 \subsection{Does completing the search improve previews?}
 

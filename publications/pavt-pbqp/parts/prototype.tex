@@ -1,8 +1,9 @@
 \section{Limits of comparison with the CUDA prototype}
 
-The existing prototype and the indexed implementation address different
-parts of search. The former reduces a graph and the latter processes a
-batch of residual problems. Both expose graph work on the host. Their device costs remain unmeasured.
+The CUDA prototype reduces individual graphs. Our CPU implementation
+solves independent residual problems after generating proposals.
+We use the prototype to compare work decomposition. The measured
+times in this study concern CPU implementations only.
 
 \paragraph{Choice of parallel work.}
 The existing RN path computes a count for each row and column of the
@@ -13,7 +14,7 @@ plus two diagonal hits. Inactive vertices receive the constant 100.
 An explicit mask is required before interpreting this as minimum degree
 on unrestricted graphs. The cost of the scan, synchronization and update is therefore a
 separate issue from the choice of degree policy.
-When a graph has few vertices, batching independent functions may expose
+When a graph has few vertices, batching independent graphs may expose
 more work than launching another kernel for a single reduction.
 
 The inspected RN pass uses 16 threads per block and caps the local

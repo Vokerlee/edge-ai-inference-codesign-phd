@@ -1,29 +1,24 @@
 \begin{abstract}
-An image decoder converts the output of a generative model into a
-preview. Compressing its weights introduces rounding errors that can
-reinforce or cancel one another in a convolution. We formulate the
-joint choice of weight vectors as partitioned Boolean quadratic
-programming (PBQP).
+A partitioned Boolean quadratic program (PBQP) selects one label
+at each vertex of a graph. Pair costs couple the decisions, so
+independent vertex updates may miss the optimum. We consider batches
+of graphs whose costs come from squared residuals. Inner products
+between mutually exclusive labels are available during construction
+but absent from the objective tables. We use these products to guide
+a parallel search. Integer corrections preserve the exact minimum of
+each rounded objective even with an approximate triangular factor.
 
-We generate alternative filters by varying the rounding order and
-recombine their parts. In nine of 226 distinct channel problems,
-exhaustive enumeration confirmed that two-position descent stopped
-above the minimum. In one case all better assignments differed at
-eight of nine positions.
-
-Our parallel solver uses information absent from PBQP tables, namely
-inner products between mutually exclusive alternatives. Integer
-corrections turn an approximate factorization into an exact search
-bound. On four CPU threads, median file preparation time fell from
-76.6 to 34.4 seconds for TAESD3 and from 72.8 to 33.0 seconds for
-TAEF1 against an exact search over triples. The files were identical.
-
-In a separate test with 524,108-byte TAEF1 files, joint codebook
-selection reduced mean squared image error by 53.52\% against dense
-three-bit weights on 250 FLUX.1-schnell inputs. With the same
-codebooks, the gain over independent selection was 2.77\%. Across
-eight refits, joint selection beat independent selection five times.
-This gain depends on calibration.
+We evaluate the method by fitting compressed filters for two image
+decoders. Exhaustive enumeration confirmed that two-vertex descent
+missed the minimum on nine of 226 distinct graphs. On one graph
+every improvement required at least eight of nine labels to change.
+With four CPU workers, median file preparation time fell from 76.6
+to 34.4 seconds for TAESD3 and from 72.8 to 33.0 seconds for TAEF1
+relative to exact search over triples. The files were identical.
+Increasing the residual search from one worker to four accelerated
+that stage by factors of 1.96 and 1.84. The corresponding gains for
+complete file preparation were 1.13 and 1.08. Exact graph solutions
+did not consistently improve the final image over local search.
 \end{abstract}
 
-\noindent\textbf{Keywords.} Partitioned Boolean quadratic programming, parallel search, weight quantization, structured pruning, mixed precision.
+\noindent\textbf{Keywords.} Partitioned Boolean quadratic programming, graph optimization, parallel search, branch and bound, weight quantization.
