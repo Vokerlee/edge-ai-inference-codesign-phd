@@ -37,3 +37,49 @@ extension its packet value and kernel. Tracing a surviving leaf
 backwards gives the encoding. At the root only the initial layout
 is reachable and the empty prefix supplies one path.\qed
 \end{proof}
+
+\subsection{Sharp initial read bound independent of prices}
+\label{sec:uniform}
+
+Let each block admit all $2^w$ requests, $w\ge1$. Send $nw+e$
+bits in total, $w+e+a$ initially and $w$ per later block until
+exhaustion. Here $e\ge0$ is redundancy and $0\le a\le(n-1)w$
+counts bits moved forward. Both parameters are integers.
+
+\begin{theorem}[Uniform initial read]
+\label{thm:uniform}
+Every two-layout chain admits a code adapted to its prices if and
+only if
+\begin{equation}
+ (2^e-1)2^a\ \ge\ n-1-\lfloor a/w\rfloor .
+ \label{eq:uniform}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Put $B_n=1$. For each later packet of width $b_i$ at $i=n,\ldots,2$,
+set $B_{i-1}=2^{w-b_i}B_i+\mathbf{1}_{b_i>0}$.
+This bounds $K$ at depth $i-1$ in Theorem~\ref{thm:packet}.
+Indeed, total child demand is at most $2^wB_i$. After division
+by $2^{b_i}$ the bound is integral. Rounding the two forced
+supplies separately costs at most one further slot and none if
+$b_i=0$. The final $\lfloor a/w\rfloor$ packets are empty.
+Any partial packet precedes them in transmission order.
+Thus $B_1=2^a+n-1-\lfloor a/w\rfloor$. The single initial layout
+supplies enough first packets when $2^wB_1\le 2^{w+e+a}$.
+
+For equality, let the first block choose either exit for free.
+Thereafter request zero charges one for changing layout. Every
+other request charges one for entering in layout 1 and allows
+either exit. Charge one for ending in layout 0. All unspecified
+costs vanish. Both layouts have zero prefix cost after every
+block. At a leaf $(L,R,K)=(0,1,1)$. If children require
+$(B_i-1,1,B_i)$, only request zero forces a path from layout 1.
+The forced counts before division are $2^wB_i-1$ and one.
+Rounding gives $(B_{i-1}-1,1,B_{i-1})$. Every first request
+therefore needs $B_1$ distinct packets.\qed
+\end{proof}
+
+Without redundancy the worst case requires the entire word.
+With one extra bit, $a=\lceil\log_2 n\rceil$ suffices.
+This bounds the initial read, not the memory needed for the code.

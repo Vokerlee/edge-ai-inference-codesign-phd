@@ -14,7 +14,9 @@ given delay and price shorter deadlines. When the producer knows
 the request sequence, we determine the least information it must
 send in advance for each allowed delay. We then let it encode
 requests and decisions together and determine how many bits must
-arrive before the first block.
+arrive before the first block. A single bit of redundancy reduces
+the worst initial read from linear to logarithmic in chain length
+for fixed-width requests.
 
 \subsection{Related work}
 

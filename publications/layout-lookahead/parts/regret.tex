@@ -41,3 +41,32 @@ choices. Backward induction therefore justifies retaining only the
 normalized pair, the window and the current layout. A deterministic
 policy and an adversarial sequence of revelations produce a single
 legal word, as required in Eq.~\eqref{eq:regret}.
+
+\subsection{Worst-case cost of limited lookahead}
+
+Table~\ref{tab:price} reports the minimax values. We repriced
+maximizing words and checked the recursion by direct enumeration
+on 200 small chains with 700 horizon choices.
+
+\begin{table}[t]
+ \caption{Worst additive excess of the best dispatcher under a hard
+ deadline, in ns. All MobileNetV2 entries are zero.}
+ \label{tab:price}
+ \centering\small
+ \setlength{\tabcolsep}{6pt}
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ ResMLP profile & $R_0$ & $R_1$ & $R_2$ & $R_3$\\
+ \midrule
+ 1 A & 0 & 0 & 0 & 0\\
+ 1 B & 3,689 & 0 & 0 & 0\\
+ 2 A & 183,677 & 34,032 & 16,857 & 0\\
+ 2 B & 170,780 & 12,540 & 5,048 & 0\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The two delay-two witnesses in the main paper attain $R_2$ in both two-thread profiles.
+In 2 A the largest single-cut bound at delay zero is only
+37,335 ns against $R_0=183\,677$ ns. Several decisions can
+contribute to the loss.

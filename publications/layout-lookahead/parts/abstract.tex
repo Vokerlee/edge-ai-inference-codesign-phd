@@ -9,8 +9,10 @@ point at every block, including in the presence of ties.
 If the producer knows the complete request sequence, an initial
 message can replace lookahead. We prove that the minimum number
 of distinct messages equals the maximum number of pairwise
-conflicting sequences. We derive a capacity criterion for packets
-that jointly encode requests and kernel choices.
+conflicting sequences. For fixed-width requests we prove a sharp bound on
+the initial read. At the original delivery rate after launch,
+one extra bit per plan reduces the worst initial read from linear
+to logarithmic in the number of blocks.
 
 For two measured ResMLP profiles, optimal selection requires up to
 three future requests or a six-bit initial message. With at most
