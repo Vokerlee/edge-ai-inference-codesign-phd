@@ -152,24 +152,21 @@ common schedule, one worker on volume and unlimited storage.
 Deadlines $\lfloor r m_g\rfloor$ test ratio $r$, while
 $\lceil r m_g\rceil-1$ tests all smaller ratios at once.
 
-With five workers the optimum falls from $3645/1466$ for static
-orders to $2840/1421$ if each search resumes on its original
-worker and $4607/2333$ with migration. The companion certifies
-the middle value by packing search prefixes on their assigned
-workers~\cite{graphs}. To beat the last value, consider
-round $T=7266$. A winning order needing $w$ expansions by $D$
+With five workers the minimum is $3645/1466$ for static orders,
+$2840/1421$ with pauses on the same worker and $4607/2333$
+with migration~\cite{graphs}. To exclude smaller ratios with
+migration, take $T=7266$. A winning order needing $w$ expansions by $D$
 requires at least $\max(0,w-\max(0,D-T))$ by $T$. Charge each
 order its largest assigned requirement. On 17 graphs every
 assignment exceeds $4T$. A timetable attains the non-strict bound.
 
 \paragraph{Individual Completion Times.}
 Fix static backups 0, 16, 17 and 20, which attain the static minimum.
-Among schedules attaining the migratory minimum, at least 578 proofs
-must finish later than this control. Exactly 526 graphs incur a delay
-under every such schedule. At least 52 further proofs are delayed
-despite individually attainable deadlines. One schedule completes
-39 proofs earlier, 3,607 at the same time and 578 later. The companion certifies both
-bounds by enumeration at selected rounds~\cite{graphs}.
+At the migratory minimum, 526 proofs always finish later than this
+control. At least 52 more must be delayed despite individually
+attainable deadlines. One schedule completes 39 proofs earlier,
+3,607 at the same time and 578 later. The companion certifies
+both bounds by enumeration~\cite{graphs}.
 
 \paragraph{Migration and Proof Time.}
 Let $R_b$ be the optimal worst ratio with $b\ge1$ backup workers
