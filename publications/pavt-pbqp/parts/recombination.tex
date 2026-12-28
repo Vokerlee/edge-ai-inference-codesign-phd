@@ -1,7 +1,7 @@
-\section{From filter proposals to a graph}
+\section{From Filter Proposals to a Graph}
 \label{sec:orders}
 
-\subsection{Interactions between filter positions}
+\subsection{Interactions between Filter Positions}
 
 We use two pretrained preview decoders, TAESD3 and TAEF1~\cite{taesd}.
 Each maps a 16-channel latent tensor to an RGB image with eight times
@@ -47,7 +47,7 @@ unary and 36 pair entries, so table rounding changes its cost by at
 most $22.5\cdot10^{-12}$ in loss units. This bound covers the
 rounding step alone. We solve the resulting integer problem exactly.
 
-\subsection{Producing the alternatives}
+\subsection{Producing the Alternatives}
 
 We process eight OpenCV sample images with the original encoder
 of each model~\cite{opencv}. We fit one layer at a time, retaining
@@ -79,7 +79,7 @@ triangular implementation of the group step. Our exactness guarantee
 begins when the proposal set and layer inputs are fixed. It does
 not apply to the choice of proposals or to the whole network.
 
-\subsection{Limits of two-position updates}
+\subsection{Limits of Two-Position Updates}
 
 We first score each complete row. From each start, visit positions
 in order and take the best strict single-position improvement until

@@ -1,7 +1,7 @@
-\section{Parallel search and complete export}
+\section{Parallel Search and Complete Export}
 \label{sec:full}
 
-\subsection{Task boundaries and controls}
+\subsection{Task Boundaries and Controls}
 
 Figure~\ref{fig:stages} shows the parallel tasks. Workers either
 divide the 64 channels of one proposal or prepare entire proposals
@@ -30,7 +30,7 @@ With four tensor threads, distributing proposals and graphs across
 four workers gave $1.41\times$ and $1.26\times$ over serial
 selection. The companion compares six schedules.
 
-\subsection{Parallel search within and across graphs}
+\subsection{Parallel Search within and across Graphs}
 
 On 33 development graphs per decoder we selected portfolios
 retrospectively to minimize the sum of first proof counts~\cite{graphs}.
@@ -69,7 +69,7 @@ gave $2.39\times$ and $2.24\times$ in search, or $1.69\times$ and
 $1.67\times$ including setup. Each host exposed two cores with two
 logical threads per core~\cite{graphs}.
 
-\paragraph{Original calibration inputs.}
+\paragraph{Original Calibration Inputs.}
 We fixed the scoring rule before checking the other 2,079 channels
 per decoder. Against physical order, volume reduced expansions on
 1,930 and 1,961 graphs and increased them on 149 and 118.
@@ -78,7 +78,7 @@ Including score, permutation and factorization reduced these
 ratios to $2.92\times$ and $1.94\times$. The companion reports
 absolute times, peak work and one-worker controls.
 
-\subsection{Comparison on new inputs}
+\subsection{Comparison on New Inputs}
 
 We replaced all eight calibration photographs, keeping the ordering
 rule fixed. The resulting 2,112 graphs per decoder include the pilot
@@ -104,7 +104,7 @@ Trace was faster than volume in four and three rounds out of twelve.
 The dominant gain came from the search bound, not from resolving
 the choice between two geometric orders.
 
-\paragraph{Independent comparison.}
+\paragraph{Independent Comparison.}
 On one logical CPU we shuffled three solvers on all 66 development
 graphs in three rounds. Times include setup and search. Residual
 search with 324 extra integers beat reduced triples on 64 graphs
@@ -113,7 +113,7 @@ and ToulBar2~\cite{tb,graphs} were 1.51, 82.03 and 3,955.47 on
 TAESD3 and 0.87, 60.18 and 3,223.00 on TAEF1. Repricing all 594 solutions gave the same minimum per graph.
 Tied assignments may differ.
 
-\subsection{Minimum numbers of rules, live states and workers}
+\subsection{Minimum Counts of Rules, Live States and Workers}
 
 Require a proof by round $D_g=2m_g$ for each of the 4,224 graphs
 $g$. Here $m_g$ is its best expansion count among the same 32
@@ -153,7 +153,7 @@ to its winning order. Summing bounds total weight by $pT$ on
 $p$ workers. On TAEF1 the weights sum to 30,710 by round 7,306,
 exceeding four workers' capacity of 29,224.
 
-\paragraph{One matching schedule.}
+\paragraph{Attaining the Lower Bounds.}
 Order 15 retires after 18 rounds. Orders 0, 3, 6, 14, 17 and 20
 share four backup workers. Including volume, this schedule meets
 all deadlines with eight rules, seven live states and five workers.
@@ -165,7 +165,7 @@ in that state. The companion proves that no feasible six-state
 schedule at the same budgets repeats fewer steps or has a smaller
 worst delay~\cite{graphs}.
 
-\subsection{Worst completion at fixed parallelism}
+\subsection{Worst Completion at Fixed Parallelism}
 
 We now remove the factor of two. For a common timetable let $T_g$
 be the first proof round on graph $g$. Minimize $\max_g T_g/m_g$
@@ -183,7 +183,7 @@ at least $\max(0,w-\max(0,D-7266))$ must be available then.
 Charge each order its largest assigned requirement. Every assignment
 exceeds $4\cdot7266$. A timetable attains the non-strict bound.
 
-\paragraph{Individual completion times.}
+\paragraph{Individual Completion Times.}
 Fix static backups 0, 16, 17 and 20, which attain the static minimum.
 Among schedules attaining the pausable minimum, at least 578 proofs
 must finish later than this control. We obtain the lower bound by
@@ -192,7 +192,7 @@ backup orders finishes 39 proofs earlier, 3,607 at the same time and
 578 later. The companion gives the integer program and the four-
 and six-worker results~\cite{graphs}.
 
-\paragraph{Transfer to new graphs.}
+\paragraph{Transfer to New Graphs.}
 A different static control minimizes misses at $2m_g$, using backups
 0, 14, 17 and 20. It misses eight deadlines against none for the
 original five-worker timetable without restarts. On 2,112 new TAEF1

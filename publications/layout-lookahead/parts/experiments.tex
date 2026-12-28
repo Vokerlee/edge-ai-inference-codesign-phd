@@ -1,7 +1,7 @@
 \section{Experiments}
 \label{sec:experiments}
 
-\subsection{Blocks, layouts and requests}
+\subsection{Blocks, Layouts and Requests}
 
 \paragraph{MobileNetV2.}
 We take 16 inverted residual blocks with expansion from a pretrained
@@ -39,7 +39,7 @@ for INT8 linear operations, with per-output scales, runtime activation
 quantization and FP32 outputs. The experiment fixes the precision
 requests. It does not evaluate how a controller should choose them.
 
-\subsection{Cost measurements and correctness controls}
+\subsection{Cost Measurements and Correctness Controls}
 
 For each network and thread count we captured two profiles on a
 Xeon 6973P-C (PyTorch 2.11.0, FBGEMM, one calibration image,
@@ -51,7 +51,7 @@ checked queue lengths on 350 chains, $B_h$ on 480 cases and delay on
 320 chains. Both tie orders matched earliest times and offline prices
 on 16,128 words from 384 chains with ties and missing exits.
 
-\subsection{Distribution of required lookahead}
+\subsection{Distribution of Required Lookahead}
 
 \begin{table}[t]
  \caption{Fraction of all words by minimum peak delay, in percent.
@@ -128,7 +128,7 @@ unrestricted words. With the same allowance from all INT8, all 37
 permit immediate decisions. In both profiles it takes ten changes
 from all INT8 before delay two fails.
 
-\paragraph{When masks can arrive one flag at a time.}
+\paragraph{Individual Precision Flags.}
 Two words forcing opposite exits must be distinguished by a
 released flag at that cut. This also suffices by
 Lemma~\ref{lem:extend}. In ResMLP 1 B only the token precision
@@ -138,7 +138,7 @@ Each early flag is forced by words differing on that bit
 alone~\cite{artifact}. Reordering unchanged bits therefore
 requires twelve and eleven initial bits, including the first mask.
 
-\subsection{Minimum initial message length}
+\subsection{Minimum Initial Message Length}
 
 Table~\ref{tab:messages} uses the same costs and all legal requests.
 Each row has a matching set of incompatible words. We priced
@@ -188,7 +188,7 @@ With only five bits, the least worst excess at zero preview is
 all seven budgets by tracking accumulated loss for each message
 and checks 720 small cases by enumeration~\cite{artifact}.
 
-\paragraph{Joint code.}
+\paragraph{Joint Code.}
 For a payload of $P$ bits allow $r$ bits before block one and
 three more per block until the payload ends. Theorem~\ref{thm:packet}
 gives the least $r$ for all $2^{36}$ ResMLP words. At $P=36$
@@ -205,7 +205,7 @@ all 128 archived two-thread routes. Exhaustive decoding trees
 confirmed the test on 2,160 small instances~\cite{artifact}.
 Both payloads occupy five bytes when padded separately.
 
-\paragraph{Whole bytes.}
+\paragraph{Whole Bytes.}
 Let the first four bytes arrive before blocks 1, 3, 5 and 7.
 Joint coding permits delivery of the last byte before block 11
 for \emph{every} price table. On 2 A, any fixed placement of the
@@ -214,7 +214,7 @@ byte by block 10. The supplement proves both deadlines using
 36 sets of conflicting words for the lower bound. Direct joint
 decoders for this schedule cost 49,653 and 45,936 bytes.
 
-\subsection{Planning and execution}
+\subsection{Planning and Execution}
 
 The supplement evaluates the best worst-case excess when the
 dispatcher must act early. With only two future requests it is

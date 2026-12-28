@@ -1,4 +1,4 @@
-\section{Computing decisions without the unseen requests}
+\section{Online Decisions and Compiled Dispatch}
 \label{sec:algorithm}
 
 Equation~\eqref{eq:common} quantifies over potentially many complete
@@ -7,7 +7,7 @@ one outgoing transition of the current path works on all continuations.
 We derive a two-number test and then give a separate implementation for
 repeated queries.
 
-\subsection{Two attainable continuation values}
+\subsection{Two Attainable Continuation Values}
 
 Let $d_i=V_i(1)-V_i(0)$ be the premium for starting the unseen part
 in layout 1. Given the current request $m$, Eq.~\eqref{eq:back} gives
@@ -72,7 +72,7 @@ unavoidable. At a tie either universally minimizing edge is safe.
  \label{fig:stream}
 \end{figure}
 
-\paragraph{Streaming complexity.}
+\paragraph{Streaming Complexity.}
 Direct endpoint tests in Fig.~\ref{fig:stream} take $O(n(1+h))$ time at peak delay $h$.
 For a linear bound maintain the buffered transition matrices in
 order under $(A\otimes B)_{pq}=\min_f(A_{pf}+B_{fq})$.
@@ -89,13 +89,13 @@ and $O(h+1)$ transient storage. On every recorded example and 512 seeded words p
 the streaming code matched direct endpoint tests at every decision
 and attained the offline cost~\cite{artifact}.
 
-\paragraph{Counting delays.}
+\paragraph{Counting Delays.}
 The supplement derives a recurrence for the number of uncommitted
 outputs. Its maximum is the minimum peak delay. Merging prefixes
 with the same normalized costs, queue length and peak lets us count
 words without enumerating the request sequences.
 
-\subsection{Compiling a dispatcher for repeated queries}
+\subsection{Compiling a Dispatcher for Repeated Queries}
 
 For small $h$, tabulate actions by block, incoming layout and visible
 word of length $\min(1+h,n-i+1)$. Work backwards, retaining an action

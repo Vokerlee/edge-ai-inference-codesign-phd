@@ -1,4 +1,4 @@
-\section{When a layout can be fixed}
+\section{Earliest Feasible Layout Decisions}
 \label{sec:theorem}
 
 For a complete word $w$, let $U_i(f)$ be the minimum cost of a path
@@ -98,7 +98,7 @@ deadlines $\min(n,i+h)$ are nondecreasing. By induction the earliest
 dispatcher meets every deadline.\qed
 \end{proof}
 
-\paragraph{Magnitude of the obstruction.}
+\paragraph{Magnitude of the Obstruction.}
 For two words as in Corollary~\ref{cor:pair}, put
 $D(w)=U_i(1)+V_i(1)-U_i(0)-V_i(0)$. Both cut layouts must be
 reachable since the prefixes agree. A dispatcher restricted to $h$
@@ -106,7 +106,7 @@ must pay at least $\min\{D(w),-D(w')\}>0$ above the offline cost on
 one of them. Even a perfect continuation cannot undo the decision.
 The bound concerns deterministic choices and the two specified words.
 
-\paragraph{A controller that changes a nominal plan.}
+\paragraph{Changes to a Nominal Plan.}
 Corollary~\ref{cor:pair} also holds on any fixed nonempty set of
 admissible words. The proof intersects layouts only over admissible
 continuations. Suppose a controller may change at most $B$ individual
@@ -121,7 +121,7 @@ must be allowed, and a single such pair suffices. For a known budget
 the endpoint test below can index suffix bounds by the remaining
 number of changes, subtracting each revealed mask's distance from it.
 
-\paragraph{Sharp boundaries.}
+\paragraph{Sharp Boundaries.}
 An arbitrary delay up to $n-1$ can be necessary. Let the first block
 choose either layout at zero cost. Force every intermediate block to
 preserve it. At block $n$ charge one unit for a mismatch with the last
