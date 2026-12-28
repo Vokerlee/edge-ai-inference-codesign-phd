@@ -64,15 +64,24 @@ We maximize its excess over a rival path by extending both layouts
 with common letters.
 
 \paragraph{Unknown Prices and Unknown Requests.}
-A policy preserving shortest paths to both reachable layouts,
-including ties, waits up to four requests on ResMLP 2 A and B.
-Giving it the next block's price table without revealing the
-next request reduces this maximum to three. On all eight profiles
-and 24 later captures, that one table recovers the earliest decision
-times at every prefix. Indeed, either one current layout preserves
-the cheapest path to each next exit for every next request, or
-every continuation price forces a wait. The supplement gives the
-interval test and a family requiring all remaining price tables~\cite{artifact}.
+Without future prices, preserve a cheapest path to each reachable
+layout, allowing all ties. This rule waits up to four requests
+in ResMLP 2 A and B. Knowing the next price table reduces the
+maximum to three. One table sufficed for every earliest decision
+on all eight profiles and 24 later captures on an EPYC 7763.
+
+For each proper prefix we compared the costs of reaching each
+next exit through either current layout. If one layout minimizes
+cost for every next request and exit, it is safe regardless of
+subsequent prices. Otherwise we tested whether some downstream
+price difference $d$ makes one layout optimal for all next
+requests. For each exit not already matched, a path through
+the other exit must beat or tie the competitor. This imposes
+a one-sided constraint on $d$ or rules out that layout. On these profiles, both
+layouts gave empty intersections whenever the first test failed.
+Thus even known later prices could not avoid the wait. The
+supplement gives the test and a family requiring all remaining
+tables~\cite{artifact}.
 
 \begin{figure}[t]
  \centering
@@ -172,7 +181,7 @@ expected for as many uniform random words~\cite{artifact}.
 Send $r$ bits initially and three more per block until the payload
 ends. For 2 A and 2 B the minimum $r$ falls from 12 and 11 at
 36 bits to six and seven at 37 bits (Theorem~\ref{thm:packet}).
-Both occupy five padded bytes. At 37 bits the hardest table needs
+At 37 bits the hardest table needs
 eight initial bits by Eq.~\eqref{eq:uniform}. A separate six-bit
 index with raw masks needs nine initially and 42 in total.
 
@@ -188,30 +197,14 @@ hint, 86 conflicting triples of words give initial lower bounds
 of nine and eight bits, respectively~\cite{artifact}.
 
 \paragraph{Whole Bytes.}
-Now choose any five distinct byte transfer times, fixed across
-words. A systematic code transmits the 36 flags unchanged in fixed
-positions by their blocks, plus four arbitrary hints. With three
-future requests in 2 A, only transfers at blocks 1, 3, 6, 7 and 9
-survive the request counts and opposite-exit tests~\cite{artifact}.
-
-By cut~2 only two bits fit beside six due flags. At least one
-flag of request~3 is absent. Flipping that flag can reverse
-exit~2, requiring a hint by then. At cut~5 only that hint fits
-beside 15 due flags. In particular flag 15 (numbered from zero)
-is absent. For each missing flag of request~3 we found a word
-on which flipping it reverses exit~2, whereas flipping flag 15
-preserves exit~2 but reverses exit~5. These three words need
-three hint values by cut~5. One bit is insufficient.
-
-Four future requests suffice for systematic coding at blocks
-1, 3, 5, 7 and 9. Each nonfinal byte carries seven raw flags
-and the optimal exit before the next transfer. A joint code
-attains three by partitioning requests 3 and 4 into classes
-of 27, 27 and 10 pairs. Byte one identifies the first two
-requests and the class. Byte two identifies the pair within
-its class and one of nine combinations of request and exit
-at cut~5. In 2 B both methods need three future
-requests~\cite{artifact}.
+Both 36 and 37 bits occupy five bytes. We therefore
+allowed five byte transfers at distinct blocks, fixed across words.
+A systematic code sends the 36 flags unchanged in fixed positions
+by their deadlines, plus four arbitrary hints. We tested all 330
+calendars starting at block one. In 2 A the systematic code needs
+four future requests. A joint code needs only three, using blocks
+1, 3, 6, 7 and 9. In 2 B both need three. The supplement gives the
+obstruction for the systematic code and both constructions~\cite{artifact}.
 
 \subsection{Planning and Execution}
 

@@ -1,25 +1,20 @@
 \section{Introduction}
 
-The execution cost of a neural network depends on the tensor layouts
-passed between kernels. A locally faster implementation may require
-an additional conversion at the next block. With a fixed precision
-schedule, a compiler can account for all such conversions. During
-inference, however, a controller may specify the precision of each
-product as execution proceeds. A kernel choice can then depend on
-requests that the runtime has yet to receive.
+The fastest kernel for one layer may require a costly layout
+conversion before the next. With a fixed precision plan a compiler
+can minimize the combined cost of kernels and conversions.
+During inference a controller may instead specify precision
+as execution proceeds. The runtime must then decide whether
+to launch a kernel or wait for further requests.
 
-For chains with two boundary layouts we characterize the earliest
-possible decision at every cut, count the sequences requiring a
-given delay and price shorter deadlines. When the producer knows
-the request sequence, we determine the least information it must
-send in advance for each allowed delay. We then let it encode
-requests and decisions together and determine how many bits must
-arrive before the first block. A single bit of redundancy reduces
-the worst initial read from linear to logarithmic in chain length
-for fixed-width requests. On two measured price tables
-the least initial read is attainable even at the minimum sender
-lookahead, with fewer early bits than a fixed placement of the
-original flags and an arbitrary hint.
+For chains with two boundary layouts, we determine when each
+kernel can first be selected without increasing total cost.
+We distinguish knowledge of future kernel prices from knowledge
+of future precision requests.
+When the controller knows the plan, we determine the least
+initial information needed to meet given deadlines. We then
+derive sharp bounds for transmitting requests and kernel choices
+together and test them on two networks.
 
 \subsection{Related Work}
 
@@ -59,11 +54,12 @@ the exact message count for every subset of inputs.
 \label{sec:model}
 
 Index the blocks by $i=1,\ldots,n$. Block $i$ receives a request
-$m_i$ from a nonempty finite alphabet $M_i$. A letter describes the
-required precision of each controlled product within the block.
+$m_i$ from a nonempty finite alphabet $M_i$. Each letter specifies the
+precision of each controlled product in the block. In our experiments
+it is a bit mask, with one flag per product.
 The input to the dispatcher is a word $w=m_1\cdots m_n$ in
-$\words=\prod_{i=1}^n M_i$. All combinations are allowed. A runtime
-that excludes some combinations by construction may need less information.
+$\words=\prod_{i=1}^n M_i$. All combinations are allowed. Restricting
+the word set can reduce the information required.
 
 The layout before block $i$ is $p\in\layouts$. For a given $(i,p,m_i)$
 each admissible kernel or group of kernels has a nonnegative integer
