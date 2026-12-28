@@ -4,5 +4,6 @@
     "fig:clique": "The four words form a complete graph except for the edge between 10 and 11. Those two can share a message. The triangle on 00, 01 and 10 requires three distinct messages.",
     "fig:conflict": "Both sequences contain mask 2 at block 6. Only the upper one also has mask 2 at block 10. Their first nine masks agree, yet the seventh exits must be 0 and 1 respectively.",
     "fig:weights": "An efficient pair lies above the lower convex hull of cost pairs. Two request words have disjoint feasible weight intervals at 264,713 nanoseconds, ruling out a shared weight.",
-    "fig:mistakes": "The policy predicts zero for the first bit and repeats the observed bit for the second. Costs for 00, 01, 10 and 11 are 0, 1, 2 and 1 respectively. Only 10 exceeds the budget."
+    "fig:mistakes": "The policy predicts zero for the first bit and repeats the observed bit for the second. Costs for 00, 01, 10 and 11 are 0, 1, 2 and 1 respectively. Only 10 exceeds the budget.",
+    "fig:price-cut": "The prefix gap is −99.739 microseconds. For source 4 both extremes lie to the right, so layout 0 is safe. For source 3 the range straddles the gap, requiring another request."
 }

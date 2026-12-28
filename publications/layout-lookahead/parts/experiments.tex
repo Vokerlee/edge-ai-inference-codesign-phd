@@ -70,18 +70,18 @@ in ResMLP 2 A and B. Knowing the next price table reduces the
 maximum to three. One table sufficed for every earliest decision
 on all eight profiles and 24 later captures on an EPYC 7763.
 
-For each proper prefix we compared the costs of reaching each
-next exit through either current layout. If one layout minimizes
-cost for every next request and exit, it is safe regardless of
-subsequent prices. Otherwise we tested whether some downstream
-price difference $d$ makes one layout optimal for all next
-requests. For each exit not already matched, a path through
-the other exit must beat or tie the competitor. This imposes
-a one-sided constraint on $d$ or rules out that layout. On these profiles, both
-layouts gave empty intersections whenever the first test failed.
-Thus even known later prices could not avoid the wait. The
-supplement gives the test and a family requiring all remaining
-tables~\cite{artifact}.
+For each reachable prefix, one current layout preserved a
+cheapest path to each next exit for every next request, or
+every continuation price forced a wait. The supplement derives
+the interval test and a family requiring all remaining tables.
+
+We also allowed each block to take its prices independently
+from any of six two-thread EPYC captures. A dispatcher knowing
+these sets needed the next table only at cuts 4 through 7
+in ResMLP and nowhere in MobileNetV2. After four FP32 requests,
+changing only the fifth price table can turn an immediate choice
+of layout 0 into a mandatory wait. These are combinations of
+measured prices, excluding switching costs~\cite{artifact}.
 
 \begin{figure}[t]
  \centering
