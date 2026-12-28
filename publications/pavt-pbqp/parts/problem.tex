@@ -14,8 +14,8 @@ can be computed concurrently. The practical question is how much
 time can be saved on the complete task when proposing the labels
 also takes time.
 
-We retain inner products
-between alternatives at the same vertex. These alternatives are
+We identify which inner products between alternatives at the same
+vertex must be retained to reconstruct the quadratic form. These alternatives are
 mutually exclusive, so their inner products never enter a pair
 cost. They can still improve a search bound. We construct a
 triangular guide and correct its rounding errors in integer

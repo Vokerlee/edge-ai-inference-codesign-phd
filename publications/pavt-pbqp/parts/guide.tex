@@ -52,3 +52,26 @@ cannot improve the incumbent, retaining ties when necessary.
 The integer remainders preserve
 the objective even if the numerical guide is inaccurate. A poor
 guide can still force exhaustive search.
+
+\paragraph{Which information must the producer retain?}
+In the unrounded problem put $K=DHD^\mathsf{T}$ and $h=Df$.
+With $r$ nonreference labels at each of $n$ vertices, let
+$K_{ij}$ be the $r\times r$ block at vertices $i,j$.
+The pair tables already give $2K_{ij}$ for $i\ne j$.
+Subtracting the diagonal of $K$ from the unary entries gives $2h$.
+Thus $nr(r+1)/2$ additional numbers suffice, namely the upper
+triangles of $K_{ii}$. For a positive definite $K$ these parameters
+can vary independently. Small symmetric perturbations of
+the diagonal blocks preserve positive definiteness, and adjusting
+$h$ preserves the unary costs. This statement concerns recovery
+of the quadratic form, not storage of the discrete optimum.
+
+We retained 324 extra integers per graph by rounding twice these
+entries in the same units as the pair costs. At a fixed physical
+order on 66 development graphs, reconstructing the guide changed
+the aggregate count from 3,148,596 to 3,148,600 expanded prefixes
+without changing any selected labels~\cite{packets}. Keeping only
+the 72 squared lengths and using a uniform diagonal shift instead
+required over two billion expansions. The companion gives the
+reconstruction, two further controls and a replay without model
+weights. The solver still needs a working factor. The decoder file is unchanged.

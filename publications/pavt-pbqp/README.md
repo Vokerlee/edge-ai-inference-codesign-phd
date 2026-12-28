@@ -7,6 +7,10 @@ order in the conference form, title page, running head and metadata.
 
 ## Start here
 
+[Run the exact solver on 66 compact graphs](https://github.com/Vokerlee/tensor-inference-experiments/tree/633c4c8f938647450c25f816387a19b49dd8f6e7/reports/statistics/2026-12-28-pbqp-geometry/compact).
+The replay uses NumPy and a C++ compiler. It requires no model weights
+or downloads from the upstream decoder repository.
+
 [Check the order-separation proof without model downloads](https://github.com/Vokerlee/tensor-inference-experiments/blob/715eb2a9e4ee5396fb474a45643bb73a4c20e7e5/scripts/pbqp_separation.py).
 Run `python3 -B scripts/pbqp_separation.py` from the linked experiment
 revision. It uses only the standard library.

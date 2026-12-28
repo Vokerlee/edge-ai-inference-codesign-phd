@@ -1,0 +1,133 @@
+\section{How much information is missing from the tables?}
+\label{sec:packets}
+
+Consider a squared residual with additive label vectors. Use label
+zero at each vertex as the reference. For each of $n$ vertices let
+$r$ count its nonreference labels. Let $p$ be the residual at the
+reference assignment and $D$ the matrix with one row per nonreference
+displacement. For the corresponding indicator vector $z$ with at
+most one unit entry per vertex, the change in loss is
+\[
+  \|p+D^\mathsf{T}z\|^2-\|p\|^2
+  = z^\mathsf{T}Gz+2h^\mathsf{T}z,\qquad
+  G=DD^\mathsf{T},\quad h=Dp.
+\]
+Write $G_{ij}$ for the $r$ by $r$ block of two vertices and $h_i$
+for the coordinates at vertex $i$. Use tables with zero reference
+row and column. The cross terms give $C_{ij}=2G_{ij}$ on nonreference
+labels. The unary terms give $c_i=\operatorname{diag}(G_{ii})+2h_i$.
+No other entry involves a product of two labels at the same vertex.
+
+\paragraph{Exact representation.}
+The upper triangles of the $n$ diagonal blocks suffice to recover
+both $G$ and $h$. When $G$ is positive definite, this leaves exactly
+$nr(r+1)/2$ continuous degrees of freedom before they are supplied.
+Indeed, sufficiently small symmetric changes to these diagonal
+blocks preserve positive definiteness. Subtract half the change in
+each diagonal entry from the corresponding component of $h$. All
+tables stay fixed. A square root $D$ of the modified Gram matrix
+has full rank, so solving $Dp=h$ realizes the new field. Conversely
+the tables determine every other entry once the diagonal blocks are
+fixed. This dimension concerns recovery of the quadratic extension,
+not the number of bits needed to find a discrete minimizer.
+Additional rank constraints may reduce it.
+
+\paragraph{Integer transport.}
+In integer table units we store the nearest integer to $2G$ for
+each missing entry. Off-diagonal blocks already have these values
+in $C_{ij}$. Dividing by two gives a reconstruction $\bar G$ with
+entrywise error at most $1/4$ if the only error is nearest-integer
+rounding. The maximum absolute row sum bounds its spectral error by
+$nr/4$. For $nr=72$ a shift of 19 on the diagonal therefore suffices
+for positive definiteness. We use the larger of this shift and
+$10^{-8}$ times the largest diagonal entry. Recover the linear term
+from the unary costs before applying this regularization. Round the
+factor and recompute the integer corrections as in the main article.
+The graph objective remains identical even when the guide changes.
+
+\paragraph{Controls.}
+Our three alternatives use the same search and physical vertex order.
+The first retains only the $nr$ squared lengths and sets the missing
+inner products between distinct alternatives to zero. The second keeps
+neither and starts the diagonal blocks at zero. In both cases we add
+the smallest nonnegative uniform diagonal shift that makes the matrix
+positive semidefinite. The third uses the singular value decomposition
+$G_{ij}=U\Sigma V^\mathsf{T}$ of each known block. Add
+$U\Sigma U^\mathsf{T}$ to $G_{ii}$ and $V\Sigma V^\mathsf{T}$ to
+$G_{jj}$. This yields a positive semidefinite matrix, since the four
+blocks for each pair form the product
+$[U^\mathsf{T},V^\mathsf{T}]^\mathsf{T}\Sigma
+[U^\mathsf{T},V^\mathsf{T}]$. For each completion recover $h$ from
+the unary entries and apply the common regularization. If the center exceeds the integer
+limit, add a further diagonal shift $1+\|h\|^2/4999000^2$. For a
+positive semidefinite completion, $h^\mathsf{T}(G+tI)^{-1}h\le
+\|h\|^2/t$ for $t>0$. This limits the squared norm of the center.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Expanded prefixes over 33 graphs per decoder. Extra entries
+ are signed 64-bit numbers beyond the same 2,997 graph costs.}
+ \label{tab:completion}
+ \begin{tabular}{@{}lrrr@{}}
+ \toprule
+ Source & Extra entries & TAESD3 & TAEF1\\
+ \midrule
+ Original working factor & 5,257 & 2,304,544 & 844,052\\
+ Within-position blocks & 324 & 2,304,545 & 844,055\\
+ Squared lengths only & 72 & 1,269,617,560 & 1,180,916,064\\
+ Pairwise singular values and vectors & 0 & 1,099,328,826 & 971,880,430\\
+ Uniform diagonal & 0 & 1,275,912,397 & 1,186,974,453\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\paragraph{Replay.}
+For each of two new fits we retained channel $(23j)\bmod64$ in
+convolution $j=0,\ldots,32$. These are development positions.
+All methods in Table~\ref{tab:completion} used the same physical
+vertex order and four workers. Every graph gave the same decisions
+and objective values~\cite{packets}. The guard increased on 33
+and 31 graphs with lengths or a uniform diagonal and on one graph
+per model with pairwise singular value decompositions. No increase
+was necessary with complete blocks. Completion and guard effects
+are therefore coupled. Other table-only bounds may perform better.
+
+The working array includes a scale, 72 center coordinates and a
+dense $72\times72$ array. Even packing only its upper triangle would
+take 2,701 entries including scale and center. The 324 entries store
+only information needed for reconstruction. The reader still builds
+a working factor. These counts concern exchange between a graph
+producer and a solver, not the memory footprint of inference.
+
+\subsection{Ordering an existing guide}
+
+On 33 saved graphs per decoder we compared the trace and volume rules with the
+original order, using the same initial incumbent. Table~\ref{tab:pilot}
+includes the cost of retriangularizing an existing guide. We also
+tested a conditional rule that ranks the spread after projecting
+away the other unassigned groups with a regularized inverse.
+It visited fewer prefixes but required more time than volume.
+On TAESD3 the trace rule reduced the total work and more than
+doubled the largest single search. The latter can delay a whole
+layer when several workers share a queue.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Pilot on an EPYC 9V45 with four workers. Counts are
+ thousands of expanded prefixes across 33 graphs and for the
+ largest graph. Times are medians of nine shuffled rounds
+ after one warm-up, including ordering and search~\cite{orders}.}
+ \label{tab:pilot}
+ \begin{tabular}{@{}lrrrrrr@{}}
+ \toprule
+ & \multicolumn{3}{c}{TAESD3} & \multicolumn{3}{c}{TAEF1}\\
+ \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ Order & Total & Max. & ms & Total & Max. & ms\\
+ \midrule
+ Original & 2,305 & 700 & 22.52 & 1,069 & 256 & 11.20\\
+ Trace & 2,074 & 1,495 & 37.41 & 394 & 102 & 8.59\\
+ Conditional & 405 & 113 & 17.30 & 230 & 42 & 14.75\\
+ Volume & 457 & 113 & 11.53 & 264 & 52 & 9.09\\
+ \bottomrule
+ \end{tabular}
+\end{table}

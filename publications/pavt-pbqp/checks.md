@@ -163,3 +163,6 @@ Do not present the smaller file as a working-memory bound.
   verifies both initial incumbents at sizes 7 through 12. Count expanded
   proper prefixes. This compares residual representations under a fixed
   rule, not the general complexity of solving the discrete tables.
+- [Reconstruction](https://github.com/Vokerlee/tensor-inference-experiments/tree/633c4c8f938647450c25f816387a19b49dd8f6e7/reports/statistics/2026-12-28-pbqp-geometry/compact) compares search work on matched development
+  graphs. The missing entries change preparation data. Neither packet
+  size nor prefix counts are measures of inference latency.
