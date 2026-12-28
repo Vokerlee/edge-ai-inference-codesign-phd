@@ -1,0 +1,58 @@
+\subsection{Can longer preview compensate for a change in prices?}
+\label{sec:shared}
+
+Suppose the dispatcher receives every request in advance but cannot
+tell which of two captures, $A$ or $B$, describes its costs. For
+a request word $w$, let $P$ denote a feasible route. Write $c_j(P)$
+for its price and $v_j$ for the minimum under capture $j$. Consider
+\[
+  \Delta(w)=\min_P\{c_A(P)+c_B(P)\}-v_A-v_B .
+\]
+This is the minimum sum of two nonnegative excesses. Thus a common
+optimum exists exactly when $\Delta(w)=0$. Otherwise every fixed route
+loses at least $\Delta(w)/2$ on one capture. More preview cannot help.
+If the gap vanishes for every word, the minimum preview for a common
+policy is exactly the preview for the summed table. For each word its
+minimizers are precisely the routes optimal in both captures.
+
+We tested two decisions. To fix only the layout path, minimize each
+capture's kernel prices for each transition and then add the minima.
+To fix kernels too, add their prices before minimizing. A kernel that
+wins neither capture alone may be the best compromise.
+
+We propagate three pairs of prefix prices for $A$, $B$ and their sum.
+Subtract the minimum of each pair after each request. When normalized
+triples coincide, every continuation contributes the same increment
+to the gap. Keep the smallest accumulated difference with its word
+count and the largest with one witness. Include the final conversion.
+Only words attaining a final minimum of zero count as compatible.
+At most 15 triples were live at any cut. We checked the counts and
+extremes against enumeration on 250 small pairs~\cite{artifact}.
+
+\begin{table}[htbp]
+ \caption{Fraction of all words without a common optimum across two
+ captures and maximum summed excess in microseconds. Fractions count
+ words equally, regardless of deployment frequency.}
+ \label{tab:profiles}
+ \centering
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ & \multicolumn{2}{c}{Shared layouts} & \multicolumn{2}{c}{Shared kernels}\\
+ \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ Model and threads & Fraction & Max. & Fraction & Max.\\
+ \midrule
+ MobileNetV2, 1 & 0 & 0 & 98.4\% & 6.3\\
+ MobileNetV2, 2 & 0 & 0 & 96.9\% & 6.0\\
+ ResMLP, 1 & 18.0\% & 212.5 & 69.2\% & 596.9\\
+ ResMLP, 2 & 19.3\% & 95.1 & 58.9\% & 349.9\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+MobileNetV2 admits a common layout path for every word even though its
+optimal kernels often change (Table~\ref{tab:profiles}). ResMLP has
+a layout conflict even among the four recorded requests. At budget
+label zero the minimum summed excess is 162.3 or 21.6 microseconds
+for one or two threads. The other three labels admit a common layout
+path. These are properties of measured tables. Two captures do not
+establish a distribution of execution times.
