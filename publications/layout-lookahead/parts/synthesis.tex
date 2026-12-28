@@ -1,0 +1,196 @@
+\section{Largest request sets for immediate kernel selection}
+\label{sec:immediate}
+
+If the controller observes the input to block $i$ before deciding
+its precision, the next request may be undefined until block $i$
+finishes. Waiting for that request would prevent execution.
+We therefore design the sets of requests exposed to the controller.
+
+\subsection{Admissible sets and exact synthesis}
+
+Let $S_i$ be a nonempty subset of the available masks $M_i$.
+The interface permits the Cartesian product $\prod_i S_i$.
+All combinations must support optimal dispatch with no future
+requests. The interface is common to the specified profiles,
+but each profile may have its own compiled policy.
+The utility $\prod_i|S_i|$ counts the distinct plans that remain
+available. No distribution or accuracy ranking of plans is assumed.
+
+At the cut following block $i$ let $[a_i,b_i]$ be the interval
+spanned by the attainable remaining cost differences
+$V_i(1)-V_i(0)$. Let $H_i$ contain each layout from which some
+immediate policy attains minimum remaining cost on every allowed
+suffix. Initialize $H_n=\{0,1\}$ with both endpoints equal to
+$g(1)-g(0)$. Write
+\[
+  F_{i,m}(d)=\min_f(c_i(1,m,f)+fd)-\min_f(c_i(0,m,f)+fd).
+\]
+For each candidate $S_i$ the new endpoints are the minimum and
+maximum of $F_{i,m}(d)$ over $m\in S_i$ and $d\in\{a_i,b_i\}$.
+The map is monotone for fixed $m$ and the endpoints are attainable.
+The new layout set is
+\[
+ H_{i-1}=\left\{p:\ \forall m\in S_i,\quad
+ H_i\cap\!\!\bigcap_{d\in\{a_i,b_i\}}
+ \arg\min_{f\in\{0,1\}}(c_i(p,m,f)+fd)\ne\varnothing\right\}.
+\]
+A common minimizer exists for all suffixes exactly when one
+exit minimizes at both endpoints. The differences of two action
+costs are affine in $d$. After observing $m$ the dispatcher must
+commit to one such exit, from which all suffixes remain possible.
+This proves necessity of membership in $H_i$. The same condition
+suffices by continuing with the policy for the selected exit.
+
+A record stores $(a_i,b_i,H_i)$ for each of $J$ profiles and the
+largest product attaining this tuple. After prepending each
+permitted set, multiply the product by $|S_i|$, and retain a
+maximizer and its successor for each new tuple. The initial layout
+must belong to the final set for each profile. Equality of tuples
+preserves the feasibility of every preceding sequence of sets.
+A tuple with no smaller product, narrower intervals and larger
+layout sets also dominates another tuple, allowing equality in
+each comparison. Indeed, narrowing an interval preserves common
+minimizers and cannot widen the image of the interval under any
+fixed map. This property is preserved at the preceding cut.
+
+Let $B_i$ count distinct tuples at cut $i$ before pruning and
+$\mathcal S_i$ denote the menu of allowed sets. Without dominance
+pruning, forming the candidates takes
+$O(J\sum_i B_i\sum_{S\in\mathcal S_i}|S|)$ arithmetic operations
+using expected constant time per fixed-size hash key.
+This counts product arithmetic at unit cost and excludes storing
+successor paths. There is no polynomial bound implied here.
+For three flags a block admits 27 subcubes (each flag is fixed to
+zero, fixed to one or free) and 255 nonempty mask sets.
+
+\subsection{Independent upper bound}
+
+A second computation uses no interval reduction. For each cut,
+enumerate the attainable pairs of minimum prefix prices over the
+unrestricted prefix alphabet. Normalize a pair by subtracting its
+smaller entry. Compute a suffix record containing the literal set
+of normalized suffix price pairs and a subset of compatible prefix
+pairs. A prefix pair is compatible if extending it by the candidate
+suffix sets cannot create a pair of words forcing opposite exits
+at this or a later cut.
+
+Initially all prefix pairs are compatible. To prepend a request
+set, extend each prefix price pair through every allowed request.
+All resulting normalized pairs must be compatible at the next cut.
+Propagate every suffix price pair backwards through every allowed
+request. Reject a prefix pair $(u_0,u_1)$ if
+\[
+ u_0+v_0-u_1-v_1
+\]
+takes both strict signs over the new suffix pairs $(v_0,v_1)$.
+A single reachable layout cannot produce this conflict. The two
+tests account for a first conflicting cut now or later, respectively
+by the sign test and the compatibility test. Each reachable prefix
+can precede every permitted suffix. The two-word certificate of
+the main paper therefore characterizes admissibility at the root.
+
+Merge identical records with the same rule for product counts,
+without dominance pruning. On eight of the sixteen profiles this
+already bounds the product by the attained optima for independent
+flags and unrestricted sets (Table~\ref{tab:synth}). The largest
+number of distinct combined records at a cut was 336 and 1,323,
+respectively. Checks 36--38 in the verification archive reconstruct
+the two bounds and the policies on all sixteen profiles~\cite{artifact}.
+
+\begin{table}[htbp]
+ \caption{Maximum number of ResMLP plans permitting exact dispatch
+ at the current block. Fixed flags may vary by position but are
+ fixed across inputs. The last row permits dependencies within a
+ block.}
+ \label{tab:synth}
+ \centering\small
+ \begin{tabular}{@{}lr@{}}
+ \toprule
+ Precision choices & Maximum plans\\
+ \midrule
+ Independent, fixed flags must be FP32 & 8,192\\
+ Independent, fixed flags must be INT8 & 33,554,432\\
+ Independent, either fixed value & 33,554,432\\
+ Arbitrary sets within each block & 2,418,647,040\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+For another check on a uniform baseline, consider any pair forcing
+opposite exits after a common prefix. Take the union of the positions
+at which either word differs from the baseline. At least one flag
+in that union must remain fixed to exclude the pair. Conversely
+hitting every such union excludes all conflicts. For each normalized
+prefix or suffix price retain only inclusion-minimal supports of
+changes. Extending by the same mask preserves inclusion. Form the
+minimal unions across opposite exits and branch on one flag of an
+unhit union. This reproduces the first two maxima in
+Table~\ref{tab:synth}.
+
+\subsection{Use with changing prices and current activations}
+
+Fixing the first eleven projections to INT8 forces layout 0 after
+each nonfinal block. This leaves 25 independent decisions, including
+the final projection. The final block charges restoration. With
+general sets allow masks $\{2,3,4,5,6,7\}$ at blocks 1 through 11,
+remove mask 3 at block 4, and allow all eight masks at block 12.
+The resulting product is $6^{10}\cdot5\cdot8$. In particular the
+all-FP32 plan is unavailable. The upper bound compares products of
+sets and does not apply to arbitrary subsets of complete words.
+
+The interface was fixed using sixteen profiles. A Xeon 6975P-C
+provided two further captures for each of one and two threads.
+We tested all sequences of current price tables by treating the
+profile index and the current mask as a single request. The final
+conversion uses the last table. Greedy takes the cheapest current
+transition, breaking ties by exit then kernel identifier.
+For each pair of greedy and competing layouts retain the greatest
+accumulated cost difference. Advance both paths with the same
+profile and request, maximizing over the competitor's choices.
+The largest final difference is the exact worst excess. It was
+zero for each of the two winning interfaces, both on the original
+pool and on the expanded pool. For unrestricted masks it was
+536,636 and 545,536 profiled ns, respectively. Constant profile
+sequences are included. Thus the original upper bounds still
+apply even though only current prices are known. The calculation
+allows arbitrary table changes and excludes any cost of switching
+the physical configuration.
+
+In the live test let $z(x)=\max_j |x_j|/
+\sqrt{\sum_j x_j^2/N}$ for the $N$ input elements of a block.
+Divide $z$ by the value at that block on one FP32 calibration
+image. Request mask 7 below 0.9, mask 2 above 1.1 and mask 6
+otherwise. The thresholds exercise a nested sequence of modes
+and carry no quality guarantee. No later input is read.
+
+Each of the twenty profiles was used on the same ten test images,
+giving ten distinct words. All 200 pairs of online and offline
+executions produced identical routes and finite output tensors.
+The offline planner received the realized word after execution.
+This comparison holds that word fixed. Different arithmetic could
+change a later request. The test does not optimize the feedback
+rule or compare its accuracy with FP32. Checks 39 and 40 reprice
+the records and test the mixed price sequences~\cite{artifact}.
+
+\subsection{Limited changes to a nominal precision plan}
+
+The two-word certificate in the main paper applies to any fixed
+nonempty set of admissible words. The proof intersects layouts
+only over permitted continuations. Suppose at most $B$ individual
+precision bits may change from a known word $w_0$. Write $d(w)$
+for the Hamming distance from $w_0$. The smallest such budget
+that defeats a delay limit $h$ is
+\[
+  B_h=\min_{(w,w')\ \mathrm{conflicting\ at}\ h}
+               \max\{d(w),d(w')\},
+\]
+with value $+\infty$ for an empty minimum. Both witnesses must
+be allowed and a single pair suffices. For a known budget the
+endpoint test can index suffix bounds by the remaining number
+of changes, subtracting each revealed mask's distance from it.
+
+Relative to all FP32, $B_2=2$ in ResMLP 2 A and $B_2=1$ in 2 B.
+Of the 37 words within one flip of all FP32 in 2 B, 28 require
+delay three. All 37 near all INT8 permit immediate decisions.
+Starting from all INT8, delay two first fails at ten flips in
+both profiles~\cite{artifact}.

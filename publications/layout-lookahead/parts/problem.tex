@@ -7,14 +7,13 @@ During inference a controller may instead specify precision
 as execution proceeds. The runtime must then decide whether
 to launch a kernel or wait for further requests.
 
-For chains with two boundary layouts, we determine when each
-kernel can first be selected without increasing total cost.
-We distinguish knowledge of future kernel prices from knowledge
-of future precision requests.
-When the controller knows the plan, we determine the least
-initial information needed to meet given deadlines. We then
-derive sharp bounds for transmitting requests and kernel choices
-together and test them on two networks.
+For two boundary layouts we determine when each decision first
+preserves the offline optimum. If the next request depends on
+the current output, waiting may prevent execution. We derive
+the largest sets of precision choices allowing immediate dispatch.
+For plans known upstream we bound the information required by
+each deadline. We evaluate the information bounds on MobileNetV2
+and ResMLP and test activation feedback on ResMLP.
 
 \subsection{Related Work}
 
@@ -22,11 +21,9 @@ Anderson and Gregg~\cite{anderson} optimize primitive choices with pair
 costs for layout conversions. Eisenhofer et al.~\cite{layout} formulate
 layout selection on general dataflow graphs, including conversions
 shared by multiple consumers. Campo~\cite{campo} accounts for conversion
-overheads in mixed-precision training. In the present problem the set of
-legal precisions is supplied externally. We restrict the graph so that
-one layout summarizes all information passed between consecutive
-blocks. The additional variable is the prefix of requests available
-when the runtime must act.
+overheads in mixed-precision training. We assume that a single layout summarizes
+each cut. Our variable is the information available at dispatch.
+The controller chooses the actual precision within the allowed set.
 
 After a change of sign, choosing an optimal path as letters arrive is
 related to regret determinization for weighted automata~\cite{regret}

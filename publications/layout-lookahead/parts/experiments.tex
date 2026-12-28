@@ -70,14 +70,8 @@ in ResMLP 2 A and B. Knowing the next price table reduces the
 maximum to three. One table sufficed for every earliest decision
 on all eight profiles and 24 later captures on an EPYC 7763.
 
-For each reachable prefix, one current layout preserved a
-cheapest path to each next exit for every next request, or
-every continuation price forced a wait. The supplement derives
-the interval test and a family requiring all remaining tables.
-
-If each block takes its prices independently from six two-thread
-EPYC captures, one future table is needed only at cuts 4 through 7
-of ResMLP, excluding switching costs~\cite{artifact}.
+The supplement derives the price test, including cases with
+different measured prices at each block~\cite{artifact}.
 
 \begin{figure}[t]
  \centering
@@ -115,31 +109,52 @@ adds $17\,641$ ns to the cheapest path for $w$. Forcing exit 0
 adds $16\,857$ ns for $w'$. A delay of two leaves the words
 indistinguishable, so one incurs at least $16\,857$ ns of excess.
 
-Relative to all FP32, $B_2=2$ in 2 A and $B_2=1$ in 2 B.
-In 2 B, changing only the projection in block four to INT8 reverses the first
-exit. Layout 0 costs $5\,048$ ns extra for all FP32, layout 1
-$33\,755$ ns extra after the change. Of 37 words within one flip
-of all FP32, 28 require delay three. All 37 near all INT8 permit
-immediate decisions. Starting from all INT8, delay two first
-fails at ten flips in both profiles.
+In 2 B, changing only the projection in block four from an
+all-FP32 plan to INT8 reverses the first exit. Layout 0 costs
+$5\,048$ ns extra before the change, layout 1 costs $33\,755$ ns
+extra afterwards.
 
-\paragraph{Selecting Precision Modes.}
-Keep the uniform FP32 and INT8 masks 0 and 7. With two future
-requests, $\{0,3,5,7\}$ is the unique largest common set across
-16 ResMLP profiles. We compiled a separate policy for every known
-table. In 2 A, each of masks 2, 4 and 6 together with 0 forces a
-wait of three at block seven. Mask 1 does so at block five on a
-later capture. Even with only 0 and 7, profile 2 B requires two
-future requests. The supplement gives all five conflicts~\cite{artifact}.
+\subsection{Immediate Execution with Activation Feedback}
+
+For each product, either fix the precision across inputs or let
+the controller choose it at the current block. Fixing the first
+eleven projections to INT8 forces layout 0 at each intermediate
+cut and leaves 25 flags free. Over the 16 ResMLP profiles,
+Sect.~\ref{sec:design} certifies that no choice of fixed positions
+and values leaves more flags free.
+
+Allowing dependencies within a block gives a larger optimum.
+Permit masks 2 through 7 in the first eleven blocks, excluding
+3 at block four. Allow all eight at the last block. This admits
+$6^{10}\cdot5\cdot8$ plans, over 72 times the independent maximum
+$2^{25}$, but excludes the all-FP32 plan.
+The gain counts legal plans. It does not imply a speedup.
+Even eight profiles suffice for both upper bounds, as verified
+by rejecting pairs of words forcing opposite exits~\cite{artifact}.
+
+We froze both interfaces before adding four captures on a Xeon
+6975P-C. At each block let the current price table be revealed
+with the mask. We maximized greedy excess over all sequences
+of these twenty tables by advancing both paths on the same
+table and mask. On both interfaces the worst excess is zero,
+versus $545\,536$ profiled ns for unrestricted masks. Thus a
+local minimum suffices throughout both interfaces. Constant
+table sequences remain possible, so both upper bounds still
+apply. This calculation excludes switching costs.
+
+On ten images per profile the controller observed the ratio of
+peak magnitude to root mean square at each block input, divided
+by its value for an FP32 calibration image. It requested mask 2
+above 1.1, mask 7 below 0.9 and mask 6 otherwise. The 200 executions
+produced ten distinct words. All kernel sequences and outputs
+matched offline replay of the realized word. This test establishes
+no accuracy guarantee for the controller~\cite{artifact}.
 
 \subsection{Minimum Initial Message Length}
 
-For Table~\ref{tab:messages} we priced each witness by forward and
-backward minimization and checked every pair for conflicting exits.
-The upper test merges equal normalized prices and populations.
-Enumeration confirmed the message counts on 480 small chains
-and packet feasibility on 2,160 instances. Both tie orders
-matched the earliest decisions on 16,128 words~\cite{artifact}.
+For Table~\ref{tab:messages} we checked every witness pair for
+conflicting exits. Enumeration confirmed the counts on 480 small
+chains and packet feasibility on 2,160 instances~\cite{artifact}.
 
 \begin{table}[htbp]
  \caption{Minimum message alphabet at each delay. One message

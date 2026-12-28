@@ -106,34 +106,14 @@ must pay at least $\min\{D(w),-D(w')\}>0$ above the offline cost on
 one of them. Even a perfect continuation cannot undo the decision.
 The bound concerns deterministic choices and the two specified words.
 
-\paragraph{Changes to a Nominal Plan.}
-Corollary~\ref{cor:pair} also holds on any fixed nonempty set of
-admissible words. The proof intersects layouts only over admissible
-continuations. Suppose a controller may change at most $B$ individual
-precision bits from a known word $w_0$. Write $d(w)$ for the Hamming
-distance from $w_0$. The smallest budget that defeats deadline $h$ is
-\[
-  B_h=\min_{(w,w')\ \mathrm{conflicting\ at}\ h}
-               \max\{d(w),d(w')\},
-\]
-with value $+\infty$ for an empty minimum. Indeed, both witnesses
-must be allowed, and a single such pair suffices. For a known budget
-the endpoint test below can index suffix bounds by the remaining
-number of changes, subtracting each revealed mask's distance from it.
+\paragraph{Limits.}
+Any delay up to $n-1$ can be forced by choosing freely at the first
+block, preserving that layout and testing it against a single
+binary request at the desired distance. Charge one for a mismatch
+and zero otherwise.
 
-\paragraph{Sharp Boundaries.}
-An arbitrary delay up to $n-1$ can be necessary. Let the first block
-choose either layout at zero cost. Force every intermediate block to
-preserve it. At block $n$ charge one unit for a mismatch with the last
-binary request and zero otherwise. The first decision must wait for
-the last request. In contrast, if all transition costs and legal exits
-are independent of the incoming layout, only the last block must
-account for $g$, and no future request is needed.
-
-With three layouts the pair test can fail. Let a first block choose
-freely among three layouts. The second request selects a pair from
-$\{0,1\}$, $\{1,2\}$ and $\{0,2\}$. Exiting costs zero from either
-member of that pair and one from the other layout. Every two requests
-admit a common optimal first choice. No choice works for all three.
-Thus the binary restriction has mathematical content even with two
-blocks.
+With three layouts the pair test can fail. Let the first block
+choose freely. The second request permits zero cost from either
+member of a specified pair in $\{0,1\},\{1,2\},\{0,2\}$ and
+charges one otherwise. Every two requests admit a common optimal
+choice but no choice works for all three.
