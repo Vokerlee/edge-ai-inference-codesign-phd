@@ -1,12 +1,11 @@
 \section{Conclusion}
 
-For a fixed search bound, vertex order can change proof work
-exponentially even when discrete costs agree. For a fixed library, we bounded
-the cost of keeping a search on one worker. Pausing reduced the
-worker requirement from seven to five on 4,224 decoder graphs
-at twice the reference work. Distributing graphs gave higher
-throughput than racing orders in the CPU tests. Exact fitting accelerated export
+Identical PBQP tables can conceal exponentially different proof
+work under a residual bound. On 4,224 decoder graphs, pausing
+reduced the number of workers needed to meet all twofold deadlines
+from seven to five. Keeping each search on one worker still met
+those deadlines. For throughput, distributing independent graphs
+was faster than racing orders. Exact fitting accelerated export
 relative to triple search but did not consistently improve image
-quality over descent. Measuring the cost of resuming suspended
-searches remains open. Code and certificates accompany the
+quality over descent. Code and certificates accompany the
 results~\cite{records,graphs}.

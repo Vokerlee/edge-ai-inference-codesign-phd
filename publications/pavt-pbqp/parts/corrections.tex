@@ -1,17 +1,13 @@
 \subsection{Effect of Integer Corrections on Optimality}
 
-We kept one row per model and layer~\cite{records}. On these 66 problems,
-dropping the corrections in Eq.~\eqref{eq:restore} changed ten
-assignments, all ties in the original objective. We then reduced
-the precision of the guide to signed magnitudes of at most 127
-with one power-of-two scale per row. The uncorrected search now
-lost 25 optima. Restoring the corrections recovered every original
-assignment, at the cost of more visited prefixes. The companion compares the guides.
+On 66 graphs, one per layer and model~\cite{records}, omitting
+the corrections in Eq.~\eqref{eq:restore} changed ten assignments,
+all ties. Limiting guide magnitudes to 127 with one power-of-two
+scale per row then lost 25 optima. Restoring corrections recovered
+all original assignments but increased prefix counts.
 
-A second solve tests whether rounding the cost tables themselves
-can change the optimum. For each alternative, subtract one per
-lookup differing from the incumbent. This is the worst shift
-in the cost difference if each entry changes by at most half a unit. Identify
-identical coefficient lookups before applying this test. All
-4,224 decisions in a separate audit remained optimal, allowing
-ties~\cite{graphs}. The companion gives the proof and limitations.
+To test table rounding, subtract one for each lookup differing
+from the incumbent after identifying identical coefficients.
+This is the largest possible decrease in the cost difference
+when each entry can change by half a unit. In a separate audit all 4,224 decisions remained
+optimal, allowing ties~\cite{graphs}.
