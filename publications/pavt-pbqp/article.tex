@@ -14,5 +14,17 @@
 \input{parts/export}
 \input{parts/images}
 \input{parts/evaluation}
+\ifdefined\ccisformat
+    \begin{credits}
+    \subsubsection{Use of AI Tools.}
+\else
+    \paragraph{Use of AI Tools.}
+\fi
+OpenAI Codex assisted with research design, mathematical arguments,
+software implementation, experimental analysis, drafting, editing
+and the preparation of diagrams in \LaTeX.
+\ifdefined\ccisformat
+    \end{credits}
+\fi
 \input{parts/references}
 \end{document}
