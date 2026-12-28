@@ -1,7 +1,7 @@
 \section{From filter proposals to a graph}
 \label{sec:orders}
 
-\subsection{Which choices interact?}
+\subsection{Interactions between filter positions}
 
 We use two pretrained preview decoders, TAESD3 and TAEF1~\cite{taesd}.
 Each maps a 16-channel latent tensor to an RGB image with eight times
@@ -79,7 +79,7 @@ triangular implementation of the group step. Our exactness guarantee
 begins when the proposal set and layer inputs are fixed. It does
 not apply to the choice of proposals or to the whole network.
 
-\subsection{Why search beyond pairs?}
+\subsection{Limits of two-position updates}
 
 We first score each complete row. From each start, visit positions
 in order and take the best strict single-position improvement until
@@ -99,7 +99,7 @@ A restart or a nonimproving step can escape this restriction.
 
 \input{figures/radius}
 
-Why can a pairwise cost require a larger move? Fix a nearest
+To quantify the required move size, fix a nearest
 improvement and let $\Delta(S)$ be the cost change from applying
 a subset $S$ of its edits. Each vertex contributes its individual
 change. An edge contributes the joint change minus the two

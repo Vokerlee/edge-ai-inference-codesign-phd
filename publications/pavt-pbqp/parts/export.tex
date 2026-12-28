@@ -36,7 +36,7 @@ allowing four tensor threads in both cases. Folding alone
 gave $1.04\times$ on each model. The companion reports the
 six schedules and stage timings.
 
-\subsection{Should workers race or solve different graphs?}
+\subsection{Parallel search within and across graphs}
 
 We tested fixed order races on the 66 archived graphs~\cite{graphs}. The library contains nine cyclic
 orders in each direction and 14 seeded random permutations.
@@ -120,7 +120,7 @@ and ToulBar2~\cite{tb,graphs} were 1.51, 82.03 and 3,955.47 on
 TAESD3 and 0.87, 60.18 and 3,223.00 on TAEF1. All 594 assignments
 matched on repricing. The companion gives the timing boundaries.
 
-\subsection{How many search rules, live states and workers?}
+\subsection{Minimum numbers of rules, live states and workers}
 
 Require a proof by round $D_g=2m_g$ for each of the 4,224 graphs
 $g$. Here $m_g$ is its best expansion count among the same 32
@@ -181,7 +181,7 @@ On another TAEF1 fit from eight generated latent crops~\cite{teacher},
 the ranking reverses. Of 2,112 new graphs the static race misses
 nine deadlines and the timetable misses 32.
 
-\paragraph{Can we guarantee never to delay this race?}
+\paragraph{Guarantees relative to a fixed portfolio.}
 For arbitrary positive counts, each protected search must run
 every round. If it skips round $t$, give it count $t$ and
 all other searches larger counts. The static race finishes first.

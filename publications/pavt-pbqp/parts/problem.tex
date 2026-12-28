@@ -2,10 +2,10 @@
 
 Partitioned Boolean quadratic programming (PBQP) chooses one label
 per vertex to minimize individual and pairwise costs. Nine vertices
-with nine labels each admit $9^9$ assignments. Given a batch of such
-graphs, should workers compete on a difficult graph or process
-different graphs? Can the graph producer supply information that
-makes one search more effective than several competing searches?
+with nine labels each admit $9^9$ assignments. For a batch of such graphs,
+workers can explore different vertex orders on one graph or solve
+separate graphs. The relative cost of these strategies depends on
+the information available to select an order.
 
 For squared residuals we retain inner products between mutually
 exclusive labels. These products never enter a discrete pair cost.

@@ -1,4 +1,4 @@
-\section{How far can a fixed order race go?}
+\section{Capabilities and limits of fixed search portfolios}
 \label{sec:portfolios}
 
 These checks concern the family in the main paper. They count
@@ -89,7 +89,7 @@ the underlying residual vectors, the factor for computing bounds or
 a solution. A scheduler allowed to inspect the full residual before
 choosing the order is outside this information restriction.
 
-\subsection{Which order information is useful in practice?}
+\subsection{Empirical comparison of ordering rules}
 
 We used the complete calibration replacement described above.
 For each decoder we solved the 2,112 new graphs in each of 32
@@ -191,7 +191,7 @@ and three rounds. Changing only the volume search from one to four
 workers gave median paired ratios of 2.392 and 2.238 in search or
 1.685 and 1.665 including setup.
 
-\subsection{How many orders protect every graph?}
+\subsection{Minimum number of orders for complete coverage}
 \label{sec:coverage}
 
 Following the performance ratios of Dolan and Mor\'e~\cite{profiles},
@@ -253,7 +253,7 @@ Worst ratios rose to 6.365 and 3.061. This is a finite-batch
 certificate. None of the coverage values guarantees an elapsed
 time or extends automatically to other batches.
 
-\subsection{How many workers suffice if an order can pause?}
+\subsection{Minimum worker count with pausable orders}
 \label{sec:pause}
 
 A worker need not run the same search to completion. Consider
@@ -469,8 +469,8 @@ Twelve uninterrupted attempts on five backups suffice for all
 zero. At time 2,187 it starts over and receives 97,840 rounds.
 The latter attempt cannot finish a graph requiring 97,841 steps.
 Including volume, the minimum peak is therefore six states.
-Can we retain the minimum worker count as well? We next show
-that we can and determine the exact cost in repeated expansions.
+We next attain this minimum with five workers and determine
+the minimum number of repeated expansions.
 
 \subsection{The cost of saving one live state}
 \label{sec:eviction}
@@ -556,7 +556,7 @@ no worker or menu limit, a separate twelve-graph obstruction
 only establishes that five backup slots require at least 267
 repeated expansions~\cite{graphs}.
 
-\subsection{Which proofs are actually delayed?}
+\subsection{Distribution of proof delays}
 \label{sec:stops}
 
 A repeated expansion can be invisible to the first proof. Another
@@ -621,7 +621,7 @@ out of 38,853,676 original rounds. On the later calibration both variants miss 2
 and 15 first proofs move. This retrospective comparison omits memory
 access time and switching costs.
 
-\subsection{How much protection must a fitted schedule give up?}
+\subsection{Protection guarantees for fitted schedules}
 \label{sec:fallback}
 
 Fix eight workers, the number needed for the dedicated TAEF1

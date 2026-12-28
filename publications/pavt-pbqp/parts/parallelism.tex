@@ -10,7 +10,7 @@ For four fitting policies on each decoder all PNG pixels agreed
 with the checked integer implementation on this fixture~\cite{records}.
 The storage budget excludes this working memory.
 
-\subsection{Can label elimination close the timing gap?}
+\subsection{Effect of label elimination on runtime}
 
 The original split search uses fixed loops of length nine.
 We implemented a second version that iterates over the surviving
@@ -65,7 +65,7 @@ $3.34\times$. The schedule study below includes both versions. The machines and 
 between experiments, so only within-experiment ratios isolate
 an algorithmic difference.
 
-\subsection{How does changing the parallel tasks affect export time?}
+\subsection{Export time under alternative task decompositions}
 
 \begin{table}[htbp]
  \caption{Schedule experiment. Median seconds for the graph
@@ -99,7 +99,7 @@ divides channels within each proposal. Both retain up to four
 threads for tensor operations. Distributing orders gave
 $1.41\times$ and $1.26\times$ relative to serial selection.
 
-\subsection{Does the comparison persist on a second host?}
+\subsection{Replication on a second host}
 
 Both hosts ran both decoders on the same eight confirmation images.
 Table~\ref{tab:hostpairs} lists each host's runs in execution order.

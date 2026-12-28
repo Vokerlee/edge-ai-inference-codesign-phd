@@ -70,7 +70,7 @@ decoder's reconstruction error. These measurements assess output
 fidelity on encoded photographs. They do not measure perceived
 quality of images generated from text.
 
-\paragraph{Does choosing the family again matter?}
+\paragraph{Effect of codebook reselection.}
 We repeated fitting on the same initial scales and codes, comparing
 a fixed family to a fresh family decision at every update. The fixed
 variant may still change both positions within the two-slot family.
@@ -144,7 +144,7 @@ storage. Its 449,280 bytes plus the shared table total 464,284 bytes,
 58.3\% below the 1,113,600 bytes for byte weights and scales before
 library packing. These figures concern filter storage, not peak memory.
 
-\section{How does the calibration target affect the delivered file?}
+\section{Effect of the calibration target on the exported file}
 
 The original 35-convolution file keeps biases fixed. At a residual
 addition it fits the last convolution to its original target minus
