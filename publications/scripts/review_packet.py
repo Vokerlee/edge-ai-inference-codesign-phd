@@ -25,18 +25,24 @@ class Paper:
 PAPERS = {
     "layout-lookahead": Paper(
         "article", "sensitivity", "layout", "artifact",
-        "In demos/layout-stream.html change a precision flag and follow each packet.\n"
-        "The initial-message table assumes a producer that knows the plan.\n"
-        "Check 21 verifies coverage of its valid transitions on complete plans.\n"
-        "Checks 28 to 31 verify the 37-bit codes with a three-request sender.\n"
-        "Recorded execution tests compare routes and output tensors.",
+        "Start with Immediate Execution with Activation Feedback.\n"
+        "Checks 36 to 38 certify the maximum number of legal precision plans.\n"
+        "Checks 39 and 40 verify the recorded feedback traces and price changes.\n"
+        "A larger set of plans does not imply a faster or more accurate model.\n\n"
+        "For upstream control, change a precision flag in demos/layout-stream.html.\n"
+        "Check 21 verifies coverage of dispatch entries. Checks 28 to 31 verify\n"
+        "the 37-bit codes when the sender sees three future requests.",
     ),
     "pavt-pbqp": Paper(
         "ccis", "evidence", "pbqp", "graphs",
-        "Use demos/pbqp-witness.html to inspect a local minimum and\n"
-        "demos/pbqp-stopping.html to compare search schedules. Checks 17 and\n"
-        "18 price scheduling in expansion rounds. The export timings compare\n"
-        "two exact methods. Check 15 covers approximate search on a fresh fit.",
+        "Start with the vertex orders in demos/pbqp-witness.html and the\n"
+        "schedules in demos/pbqp-stopping.html. Check 22 compares fixed orders\n"
+        "with optimal child choices. Checks 25 and 26 replay worker assignments\n"
+        "and the measured costs of resuming searches. The proof also uses a\n"
+        "separate C++ enumeration documented in the verification README.\n\n"
+        "The export speedups compare two exact methods at equal worker counts.\n"
+        "Check 24 distinguishes image error from deviation from FP32 output.\n"
+        "Check 15 audits a faster approximate method on a new fit.",
     ),
 }
 ROOT = Path(__file__).resolve().parents[2]
@@ -76,6 +82,39 @@ def collect_proof(folder, stem, files, scratch):
     return name+".pdf"
 
 
+def check_author_space(source, stem):
+    """Estimate page count with missing author material using an isolated copy."""
+    with TemporaryDirectory() as work:
+        with ZipFile(source) as archive:
+            archive.extractall(work)
+        article = Path(work)/"article.tex"
+        text = article.read_text()
+        contents = "\n".join(p.read_text() for p in Path(work).rglob("*.tex"))
+        markers = []
+        if r"\email{" not in contents:
+            markers.append(r"\maketitle")
+        if "Disclosure of Interests" not in contents:
+            markers.append(r"\begin{credits}")
+        if not markers:
+            return
+        for marker in markers:
+            if text.count(marker) != 1:
+                raise ValueError(f"Unknown manuscript structure at {marker}")
+            text = text.replace(marker, marker + "\n" + r"\vspace*{3\baselineskip}")
+        article.write_text(text)
+        build = subprocess.run(
+            ["latexmk", "-pdf", "-no-shell-escape", "-interaction=nonstopmode",
+             "-halt-on-error", stem+".tex"], cwd=work, text=True, timeout=150,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, errors="replace")
+        if build.returncode:
+            raise RuntimeError(build.stdout[-1200:])
+        info = subprocess.check_output(["pdfinfo", stem+".pdf"], cwd=work, text=True)
+        pages = int(re.search(r"^Pages:\s+(\d+)", info, re.MULTILINE)[1])
+        print(f"Author space estimate with {3*len(markers)} extra lines: {pages} pages")
+        if pages > 15:
+            print("::warning::Check the page count when author information is complete")
+
+
 def bundle(folder, paper, kit, destination):
     revision = evidence_revision(folder, paper.evidence_key)
     files = extract_evidence(kit, revision)
@@ -86,6 +125,7 @@ def bundle(folder, paper, kit, destination):
     with TemporaryDirectory() as temp:
         main = collect_proof(folder, paper.main, files, Path(temp))
         extra = collect_proof(folder, paper.companion, files, Path(temp))
+        check_author_space(Path(temp)/(Path(main).stem+"-source.zip"), paper.main)
     entries = json.loads((folder/"figure-descriptions.json").read_bytes())
     used = set()
     for stem, pdf in ((paper.main, main), (paper.companion, extra)):
@@ -100,9 +140,17 @@ Author review copy
 
 Read {main} first. The separate supplement is {extra}.
 The file submission-en.txt contains the title, authors, keywords and abstract.
-Confirm authorship details, declarations and venue instructions before submission.
-Separate Excel files in accessibility/ give alternative text for each PDF.
-Use these if the proceedings editors request figure descriptions.
+The archive is for author review. Upload only the files requested by the venue.
+The main PDF uses the Springer computer science proceedings class.
+The separate Excel files in accessibility/ provide alternative text.
+
+Before submission
+1. Confirm names, order, contributions and affiliations with all authors.
+2. Mark one corresponding author and include the approved email address.
+3. Confirm funding and competing interests. Supply the disclosure of
+   interests and review the description of AI assistance with the authors.
+4. Check the target venue's current template and page count after edits.
+   Submit each work to only one venue at a time.
 
 {paper.scope}
 
