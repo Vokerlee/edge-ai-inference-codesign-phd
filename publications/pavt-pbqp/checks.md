@@ -1,21 +1,24 @@
 # Evidence and submission checklist
 
-[Worst completion and individual proof times](parts/minimax.tex) · [Pooled comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/2351ec576a73bb8cdf0c3c91abb5eff4a414f85e/reports/statistics/2026-12-28-pbqp-geometry/races/schedules/minimax.md)
+[Worst completion and individual proof times](parts/minimax.tex) · [Pooled comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d248f7642b161146eeed63688ed981b2ff6c32a/reports/statistics/2026-12-28-pbqp-geometry/races/schedules/minimax.md)
 
 Check 13 verifies both exact ratios at four, five and six workers without
-an optimizer. Check 14 replays the second five-worker schedule. The lower
-bound of 578 delayed proofs uses a separate CP-SAT run. Its reference
+an optimizer. Check 14 replays the second five-worker schedule. Check 16
+excludes a 443rd preserved deadline using the Python standard library.
+Of 578 unavoidable delays, 526 have fixed identities. Five additional
+timetables show that each of the other 52 can be avoided individually.
+The reference
 is the static portfolio minimizing the worst ratio, distinct from the
 portfolio minimizing the number of missed deadlines.
 
-[Which first proofs finish later?](https://github.com/Vokerlee/tensor-inference-experiments/tree/2351ec576a73bb8cdf0c3c91abb5eff4a414f85e/reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs#when-does-restarting-actually-delay-a-proof)
+[Which first proofs finish later?](https://github.com/Vokerlee/tensor-inference-experiments/tree/9d248f7642b161146eeed63688ed981b2ff6c32a/reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs#when-does-restarting-actually-delay-a-proof)
 
 Check 12 holds all worker slots fixed. In the offline archive, open
 `docs/pbqp-stopping.html` to compare progress on each graph. Keeping
 order 3 gives the largest individual saving. Keeping order 14 saves
 more in total. The single extra state can cover both gaps.
 
-[Sharp slowdown factors for five, six and seven workers](https://github.com/Vokerlee/tensor-inference-experiments/tree/2351ec576a73bb8cdf0c3c91abb5eff4a414f85e/reports/statistics/2026-12-28-pbqp-geometry/latent/protected) · [Proof and construction](parts/protection.tex)
+[Sharp slowdown factors for five, six and seven workers](https://github.com/Vokerlee/tensor-inference-experiments/tree/9d248f7642b161146eeed63688ed981b2ff6c32a/reports/statistics/2026-12-28-pbqp-geometry/latent/protected) · [Proof and construction](parts/protection.tex)
 
 Check 10 reconstructs two schedules for all 195,680 rounds without
 an optimizer. The reported factors compare round counts to the same
@@ -28,7 +31,7 @@ publishing correspondence.
 
 ## Claims and controls
 
-[Calibration transfer](https://github.com/Vokerlee/tensor-inference-experiments/blob/2351ec576a73bb8cdf0c3c91abb5eff4a414f85e/reports/statistics/2026-12-28-pbqp-geometry/latent/README.md) · [Protected race](https://github.com/Vokerlee/tensor-inference-experiments/blob/2351ec576a73bb8cdf0c3c91abb5eff4a414f85e/reports/statistics/2026-12-28-pbqp-geometry/latent/protection.md) · [Proof and controls](parts/protection.tex)
+[Calibration transfer](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d248f7642b161146eeed63688ed981b2ff6c32a/reports/statistics/2026-12-28-pbqp-geometry/latent/README.md) · [Protected race](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d248f7642b161146eeed63688ed981b2ff6c32a/reports/statistics/2026-12-28-pbqp-geometry/latent/protection.md) · [Proof and controls](parts/protection.tex)
 
 - Keep the 2,112 generated-calibration graphs separate from the 4,224 photo graphs.
 - Checks 8 and 9 in the offline archive distinguish the frozen controls from the retrospective designs.
@@ -36,14 +39,14 @@ publishing correspondence.
 - Check 1 separates restart storage from the persistent-state result. Check 11 attains eight rules, six live states and five workers together with restarts. The 1,741 repeats are a minimum on the full timetable under all three resource limits.
 - [Table rounding](parts/certificate.tex) concerns computed entries with equal lookups identified.
 
-[Identical spectra](https://github.com/Vokerlee/tensor-inference-experiments/blob/2351ec576a73bb8cdf0c3c91abb5eff4a414f85e/scripts/pbqp_cube.py) · [Counterexample and decoder control](parts/contrast.tex). Exact arithmetic through five vertices. The nine-vertex count follows from the proof. Report both the theoretical separation and the native losses on the compact sample.
+[Identical spectra](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d248f7642b161146eeed63688ed981b2ff6c32a/scripts/pbqp_cube.py) · [Counterexample and decoder control](parts/contrast.tex). Exact arithmetic through five vertices. The nine-vertex count follows from the proof. Report both the theoretical separation and the native losses on the compact sample.
 
-[Joint order, storage and worker bounds](https://github.com/Vokerlee/tensor-inference-experiments/tree/2351ec576a73bb8cdf0c3c91abb5eff4a414f85e/reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs) use one dedicated volume worker.
+[Joint order, storage and worker bounds](https://github.com/Vokerlee/tensor-inference-experiments/tree/9d248f7642b161146eeed63688ed981b2ff6c32a/reports/statistics/2026-12-28-pbqp-geometry/races/cutoffs) use one dedicated volume worker.
 The unrestricted optimum with that worker may require migration.
 The pinned alternative attains the worker bound, with more state slots.
 Count one persistent state per live order. The proof excludes restarts.
 
-[Capacity and fallback proofs](parts/portfolios.tex) · [Replay and independent lower bounds](https://github.com/Vokerlee/tensor-inference-experiments/tree/2351ec576a73bb8cdf0c3c91abb5eff4a414f85e/reports/statistics/2026-12-28-pbqp-geometry/races/fallback)
+[Capacity and fallback proofs](parts/portfolios.tex) · [Replay and independent lower bounds](https://github.com/Vokerlee/tensor-inference-experiments/tree/9d248f7642b161146eeed63688ed981b2ff6c32a/reports/statistics/2026-12-28-pbqp-geometry/races/fallback)
 
 The unknown-count lower bound is for arbitrary serial work vectors.
 The recorded twofold target is relative to the best library order.
@@ -58,7 +61,7 @@ Do not treat either bound as an elapsed speed ratio.
 | R2.4, R2.6–8, R2.12 | One referenced numerical example with vector and matrix costs. Explicit removal of isolated vertices, message direction and conditional recovery | [Example](parts/objective.tex) and [reduction rules](parts/method.tex). The [R1 and R2 panels](figures/reductions.tex) use the [same numerical instance](figures/choice.tex), show the cost additions and preserve the conditional recovery choices. |
 | R1 loops, R2.10, R2.13 | Separate deterministic R0/R1/R2 and heuristic RN. Explain why R1 appears twice and show the actual stop test | [Pass sequence](parts/method.tex). R2 absent from the prototype. Do not equate terminal RN with exhaustive enumeration. |
 | R2.11, R2.14 | Explain memory indirection, degree scan, inactive vertices and small-graph costs | [Source audit](parts/prototype.tex). Timing and active-only min/max variants remain outside the CPU paper. |
-| R2.16, R3.4 | Record CPU, GPU, OS, compiler, host threads, blocks, launch sizes, device limits, clocks, candidate caps, synchronization and seeds | [Xeon and EPYC, both decoders on each host](https://github.com/Vokerlee/tensor-inference-experiments/tree/2351ec576a73bb8cdf0c3c91abb5eff4a414f85e/reports/statistics/2026-12-28-pbqp-export/crossover). All 16 pairs favored residual search. CPU and run order vary together. File equality holds within each cell. No cross-host bitwise guarantee or GPU performance claim. |
+| R2.16, R3.4 | Record CPU, GPU, OS, compiler, host threads, blocks, launch sizes, device limits, clocks, candidate caps, synchronization and seeds | [Xeon and EPYC, both decoders on each host](https://github.com/Vokerlee/tensor-inference-experiments/tree/9d248f7642b161146eeed63688ed981b2ff6c32a/reports/statistics/2026-12-28-pbqp-export/crossover). All 16 pairs favored residual search. CPU and run order vary together. File equality holds within each cell. No cross-host bitwise guarantee or GPU performance claim. |
 | R2.18, R3.3–4 | Keep paired speedups and image loss separate | [Per-image wins, losses and net effect](parts/verification.tex). |
 | R2 presentation 3, R3.2 | Identify the limits of a device comparison | [Prototype](parts/prototype.tex) documents the reduction policy. No CUDA speed or transfer claim. |
 | R2 presentation 2 and 4, R3.2–4 | Link the exact subdirectory and source revisions. Compare with current search and compiler methods | [Sources](parts/references.tex) and [replay index](README.md). Provide a machine-readable assignment per new run. |
@@ -71,9 +74,9 @@ Do not treat either bound as an elapsed speed ratio.
   local TikZ file. Historical CPU/GPU illustrations and arbitrarily
   labelled function-index axes are excluded. Retain the timing table,
   reference to each numbered float and legend for every plotted quantity.
-- [Open the order coverage example](https://github.com/Vokerlee/tensor-inference-experiments/blob/2351ec576a73bb8cdf0c3c91abb5eff4a414f85e/docs/pbqp-portfolio.html)
+- [Open the order coverage example](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d248f7642b161146eeed63688ed981b2ff6c32a/docs/pbqp-portfolio.html)
   and compare the seven disjoint lists with the main text. The
-  [browser check](https://github.com/Vokerlee/tensor-inference-experiments/blob/2351ec576a73bb8cdf0c3c91abb5eff4a414f85e/scripts/pbqp_portfolio_check.py)
+  [browser check](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d248f7642b161146eeed63688ed981b2ff6c32a/scripts/pbqp_portfolio_check.py)
   rebuilds every entry from graph counts. No web service is needed
   to use either demonstration.
 
@@ -205,7 +208,7 @@ Do not present the smaller file as a working-memory bound.
   distinct inputs to the score. The pilot ranks rounded saved vectors.
   Full fits order the metric before factorization. Timings include
   all rows. Count transfer only on the 2,079 other channels per model.
-- [Full archive](https://github.com/Vokerlee/tensor-inference-experiments/tree/2351ec576a73bb8cdf0c3c91abb5eff4a414f85e/reports/statistics/2026-12-28-pbqp-export)
+- [Full archive](https://github.com/Vokerlee/tensor-inference-experiments/tree/9d248f7642b161146eeed63688ed981b2ff6c32a/reports/statistics/2026-12-28-pbqp-export)
   includes timings for exact solvers, independent ToulBar2 checks,
   graph hashes, prefix counts and the complete audit procedure. The two
   host experiments have different controls. Never combine ratios across
@@ -215,7 +218,7 @@ Do not present the smaller file as a working-memory bound.
   prices under the stated uncertainty set. The shared-code result is
   conditional on equal lookup values before rounding. Check all 33 × 64
   decisions in each audit separately from the timing comparisons.
-- [Exact arithmetic check](https://github.com/Vokerlee/tensor-inference-experiments/blob/2351ec576a73bb8cdf0c3c91abb5eff4a414f85e/scripts/pbqp_separation.py)
+- [Exact arithmetic check](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d248f7642b161146eeed63688ed981b2ff6c32a/scripts/pbqp_separation.py)
   verifies every position from both initial incumbents at sizes 7 through 12. Check [static order races](parts/portfolios.tex) separately from throughput on decoder graphs. Count expanded
   proper prefixes. This compares residual representations under a fixed
   rule, not the general complexity of solving the discrete tables.
@@ -236,7 +239,7 @@ Do not present the smaller file as a working-memory bound.
   fitted files. The 77 and 83 misses condition on pair trajectories,
   the 91 and 94 on exact trajectories. They are separate from the
   88 and 89 radius counts on another fit. The median gains refer only
-  to strict misses. Consult the [complete records](https://github.com/Vokerlee/tensor-inference-experiments/tree/2351ec576a73bb8cdf0c3c91abb5eff4a414f85e/reports/statistics/2026-12-28-pbqp-export/premium)
+  to strict misses. Consult the [complete records](https://github.com/Vokerlee/tensor-inference-experiments/tree/9d248f7642b161146eeed63688ed981b2ff6c32a/reports/statistics/2026-12-28-pbqp-export/premium)
   before discussing the relative importance of fitting and final quality.
 
 - [Per-graph coverage](parts/portfolios.tex) uses one denominator per
