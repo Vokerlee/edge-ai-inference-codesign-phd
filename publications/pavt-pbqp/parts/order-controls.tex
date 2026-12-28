@@ -30,6 +30,7 @@ transfer cancels at each complete assignment.
  \caption{Time in seconds for 99 saved problems per model. Median
  of seven shuffled rounds after one warm-up. TAESD3 ran on a Xeon
  8370C and TAEF1 on an EPYC 9V45.}
+ \label{tab:splits}
  \begin{tabular}{@{}lrrr@{}}
  \toprule
  Bound & Workers & TAESD3 & TAEF1\\
@@ -43,7 +44,7 @@ transfer cancels at each complete assignment.
  \end{tabular}
 \end{table}
 
-Every assignment matched the original search. On the first,
+All methods in Table~\ref{tab:splits} reproduced the original assignments. On the first,
 middle and last sampled layers of the exact trajectory in each
 model we also ran OR-Tools CP-SAT with one worker and five seconds
 per problem. Impose one Boolean per alternative, exactly one per
@@ -57,6 +58,7 @@ We give no speed ratio against these incomplete solves.
  \caption{MSE multiplied by $10^6$ on 200 BSDS500 photographs.
  All files use the same magnitude budget and 524,108 bytes.
  Both hosts were Xeon 6975P-C.}
+ \label{tab:heldphotos}
  \begin{tabular}{@{}lrrrr@{}}
  \toprule
  & \multicolumn{2}{c}{TAESD3} & \multicolumn{2}{c}{TAEF1}\\
@@ -71,7 +73,7 @@ We give no speed ratio against these incomplete solves.
  \end{tabular}
 \end{table}
 
-The error relative to FP32 rose by 1.92\% for TAESD3 against
+In Table~\ref{tab:heldphotos} the error relative to FP32 rose by 1.92\% for TAESD3 against
 descent but fell by 4.53\% for TAEF1. These image comparisons
 describe one fitted file per rule on a previously used test set.
 They do not measure solver time. The TAEF1 file in the paired

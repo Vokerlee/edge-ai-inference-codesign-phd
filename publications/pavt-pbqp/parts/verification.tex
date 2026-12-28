@@ -138,6 +138,7 @@ original objective involves at most two sites.
  \centering
  \caption{Cost changes from the two-position solution on TAESD3.
  One unit corresponds to $10^{-12}$ in the loss.}
+ \label{tab:threechanges}
  \begin{tabular}{@{}lrrr@{}}
  \toprule
  Moves & Individual sum & Edge correction & Net change\\
@@ -150,7 +151,7 @@ original objective involves at most two sites.
  \end{tabular}
 \end{table}
 
-The closest improvement need not be the best. This example has
+The improvement in Table~\ref{tab:threechanges} need not be the best. This example has
 666 improving vectors at distances three through nine. For TAEF1,
 zero-based layer 18, output 30 in the residual archive, only three
 label vectors improved on 444445444. All were at distance eight.
@@ -226,6 +227,7 @@ method in 98 of 2,112 rows.
  \caption{TAEF1 on the reused third shard. Median times over three
  shuffled fitting rounds after one warm-up. Selection includes the
  bound. Errors are MSE multiplied by $10^6$.}
+ \label{tab:descenttimings}
  \begin{tabular}{@{}lrrrr@{}}
  \toprule
  Rule & Selection, s & Complete fit, s & Image & FP32\\
@@ -237,7 +239,7 @@ method in 98 of 2,112 rows.
  \end{tabular}
 \end{table}
 
-Exact recombination reduced mean image MSE by 10.33\% relative
+In Table~\ref{tab:descenttimings} exact recombination reduced mean image MSE by 10.33\% relative
 to single-position descent and 3.65\% relative to two-position
 descent. Against the latter it improved 181 images and worsened
 69, with a paired 95\% interval of 2.64--4.77\% for the reduction
@@ -273,6 +275,7 @@ were used for fitting.
  of $10^{-6}$. Positive gain would favor the exact solution over
  the control on the same calibration set. The four 98.75\% intervals
  use 20,000 paired resamples of the 250 images.}
+ \label{tab:cropfit}
  \begin{tabular}{@{}llrrrr@{}}
  \toprule
  Input & Rule & MSE & Gain & Interval (\%) & Wins of 250\\
@@ -287,7 +290,7 @@ were used for fitting.
  \end{tabular}
 \end{table}
 
-Relative to photo calibration, the generator crops reduced
+In Table~\ref{tab:cropfit} the generator crops reduced
 image MSE by 11.63\%, 7.21\% and 10.56\% for single-position,
 two-position and exact fitting, respectively. These additional
 comparisons change both the source and content of the examples.

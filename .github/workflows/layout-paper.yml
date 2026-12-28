@@ -21,7 +21,7 @@ jobs:
                       publications/scripts
             - run: |
                   sudo apt-get -qq update
-                  sudo apt-get install -y --no-install-recommends latexmk texlive-latex-recommended texlive-latex-extra texlive-pictures lmodern poppler-utils cm-super-minimal
+                  sudo apt-get install -y --no-install-recommends latexmk texlive-latex-recommended texlive-latex-extra texlive-pictures lmodern poppler-utils qpdf cm-super-minimal
             - working-directory: publications/layout-lookahead
               run: |
                   set -eu
