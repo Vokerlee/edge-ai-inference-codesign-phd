@@ -43,3 +43,28 @@ identical lookups share their pre-rounding value. It does not cover
 floating-point errors in obtaining the entries. For example, repeating the TAESD3 fit on another host changed
 the tables and file digest. Pair descent then missed 91 optima
 instead of 88. We compare solvers within each fit.
+
+\subsection{Integer range of the primary solver}
+
+Before rounding the factor, choose the largest allowed multiplier
+that keeps every absolute coordinate at most 4,999,999 and whose
+square times each absolute table entry is at most $10^{15}$.
+Reject the input if no such multiplier exists.
+For this guide, without a subsequent translation, the solver
+checks each scaled input entry against $B=10^{15}$ in absolute
+value and each coordinate against $5\cdot10^6$.
+The 72-term inner product of any two guide vectors therefore
+has magnitude at most $1.8B$. Unary and pair corrections have
+magnitudes at most $6.4B$ and $4.6B$, respectively. The sum of
+these absolute bounds for the nine unary and 36 pair terms is
+$S=223.2B$. Subtraction of table minima charges at most $S$ to
+the initial offset and leaves at most $2S$ in the selected entries.
+The initial negative square costs at most $1.8B$ in magnitude.
+Each settled coordinate contains at most ten summands, including
+the origin. Even if its square is expanded term by term, the
+sum of all absolute products over the 72 coordinates is at most
+$180B$. Hence the bound and the intermediate sums in the folded
+evaluation have magnitude at most $3S+1.8B+180B<10^{18}$, within
+the signed 64-bit range. These estimates apply to inputs accepted
+by the main solver. They do not justify arbitrary integer scaling
+or a larger graph.
