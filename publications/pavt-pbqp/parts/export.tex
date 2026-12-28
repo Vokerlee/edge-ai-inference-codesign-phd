@@ -71,6 +71,13 @@ ratios of four-order to volume time were 4.30 and 3.30. With volume,
 four workers versus one gave $2.39\times$ and $2.24\times$ in search
 or $1.69\times$ and $1.67\times$ including setup~\cite{graphs}.
 
+We repeated the comparison on Xeon 6975P-C hosts, retaining
+volume in every race. Three additional orders reduced ideal
+rounds on TAEF1 from 363,104 to 287,363 but increased batch time
+by a factor of 2.93, or 1.76 for 33 separate calls. Volume alone
+was faster in all 21 rounds for both decoders and all three
+backup counts, even excluding setup~\cite{graphs}.
+
 On the other 2,079 channels per decoder, the frozen volume rule
 reduced expansions relative to physical order on 1,930 and 1,961
 graphs and increased them on 149 and 118. Four-worker speedups
