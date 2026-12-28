@@ -1,63 +1,45 @@
 \section{How far can preview compensate for uncertain costs?}
 \label{sec:shared}
 
-Suppose one of two recorded profiles $A,B$ prices an entire execution.
-The dispatcher knows both tables but never learns which one applies.
-There is no timing feedback. A planner with full preview now solves
-a finite-scenario minmax regret path problem~\cite{robust} for each
-word. With partial preview, decisions must also agree until the words
-can be distinguished. Define
+One profile $A$ or $B$ prices the entire word. Both are known,
+but there is no feedback about which applies. Full preview gives
+a minmax regret path problem~\cite{robust}. At delay $h$ we seek
 \[
  R_h^{AB}=\min_{\pi\in\Pi_h}\ \max_{w\in\words,\ j\in\{A,B\}}
           \bigl(C_{\pi,j}(w)-\opt_j(w)\bigr).
 \]
-Our target is the least $h$ attaining $R_{n-1}^{AB}$, which may be
-positive. We consider two interfaces. A shared \emph{layout} permits
-each profile to choose its cheapest kernel for that transition.
-A shared \emph{kernel} also fixes the implementation. We retain kernels
-that win neither profile alone. For shared kernels the guarantee
-extends to fixed interpolations of the two tables. For a given word, excess
-is the maximum over rival paths of a linear price difference.
-Its maximum on a segment occurs at an endpoint. This requires
-one coefficient across the whole word.
+How much preview attains $R_{n-1}^{AB}$? A shared \emph{layout}
+lets each profile use its cheapest compatible kernel. A shared
+\emph{kernel} fixes the implementation, possibly suboptimal in both.
+Its guarantee covers any fixed interpolation of the tables because
+the cost difference against each rival is linear in the weight.
 
 \paragraph{The delay can span the whole chain.}
-Take one reachable layout. Give the first block two kernels with
-price pairs $(0,1)$ and $(1,0)$. Intermediate blocks are free.
-The final request selects either the menu $\{(0,2),(1,0)\}$ or
-$\{(2,0),(0,1)\}$. Terminal costs vanish. With either profile known,
-greedy is exact without preview. With hidden prices a worst excess
-of one requires the first kernel for the first menu and the second
-for the second menu. The wrong initial choice costs two extra units.
-Thus matching full preview requires $n-1$ future requests even
-though neither profile needs any on its own.
+With one layout, offer $(0,1)$ and $(1,0)$ at the first block.
+Only the final request incurs further costs, offering
+$\{(0,2),(1,0)\}$ or $\{(2,0),(0,1)\}$. With known prices greedy
+is exact. Under hidden prices, limiting excess to one requires
+the first initial kernel for the first menu and the second for
+the other. Otherwise excess reaches two. Thus $h=n-1$ is necessary.
 
 \paragraph{Computing the guarantee.}
-Run the offline prefix recursion of Sect.~\ref{sec:price} separately
-for $A$ and $B$. Retain both normalized pairs. Replace each scalar
-value by the set of excess budget pairs that one continuation policy
-can guarantee. At termination take the coordinatewise terminal
-differences with all larger pairs. At a kernel choice, translate each
-successor set by the two kernel costs minus the respective prefix
-increments. Take the union because the policy selects one action.
-At a request revelation, intersect the sets because the policy must
-handle every letter but may react differently to each. Induction
-on the remaining events proves the recursion. Store only minimal
-pairs. The least $z$ with $(z,z)$ feasible initially is $R_h^{AB}$.
+Track both normalized offline pairs from Sect.~\ref{sec:price}.
+A state stores the minimal excess budgets attainable simultaneously.
+These generate an upward closed set. At the terminal cut use the two terminal differences. At a decision, translate each
+successor set by the kernel prices minus the prefix increments
+and take the union over actions. At a reveal, intersect over letters.
+Induction follows since one action suffices, but every letter must
+be handled. The least feasible initial $(z,z)$ gives $R_h^{AB}=z$.
 
 \paragraph{Compiling the policy.}
-Start with these two budgets. At each reveal choose a kernel and
-a minimal successor pair satisfying both inequalities. Discard unused
-slack and merge identical rows of (kernel, next row) in reverse
-order. After the initial preview, a request selects one cell.
-The last request drains the queue. We verify
-the binary tables by maximizing the difference from a rival path
-in the product of controller rows, pending masks and both layouts.
-This checks every word separately for each profile without using
-the budget recursion~\cite{artifact}. For ResMLP the full-budget
-kernel policies occupy 2,831 and 51,420 bytes, including offsets
-and excluding kernel descriptors. Reducing two-thread preview
-to one request takes 7,394 bytes and adds 7,492 ns of worst excess.
+At each reveal select an action with a feasible minimal successor
+pair. Discard slack. Merge identical rows of (kernel, next row) in
+reverse order. The last request drains the queue. To verify all
+words, maximize excess against any rival path in the product of
+controller rows, pending masks and both layouts~\cite{artifact}.
+The ResMLP tables occupy 2,831 and 51,420 bytes, including offsets
+and excluding kernel descriptors. One-step preview on two threads
+takes 7,394 bytes and adds 7,492 ns of worst excess.
 
 \begin{table}[htbp]
  \caption{Minimum worst excess in ns with an unknown profile.
@@ -82,21 +64,19 @@ to one request takes 7,394 bytes and adds 7,492 ns of worst excess.
 
 \paragraph{Certificates on measured prices.}
 One word certifies each full-preview bound in Table~\ref{tab:profiles}.
-We checked 525 small games by explicit play~\cite{artifact}.
-With two ResMLP threads the shared layout budget is $55\,705$ ns.
-The words \texttt{060202062000} and \texttt{060202062010} force
-the first three exits to be $(0,0,0)$ and $(0,0,1)$ respectively. At block three
-the distinguishing eleventh request requires delay eight. On this
-pair delay seven costs $59\,217$ ns, attainable on all words with
-delay two. Six extra requests save only $3\,512$ ns.
+We also checked 525 small games by explicit play~\cite{artifact}.
+For shared layouts on two ResMLP threads, at $55\,705$ ns the words
+\texttt{060202062000} and \texttt{060202062010} force opposite
+exits at block three. Mask eleven distinguishes them, requiring
+$h=8$. On this pair $h=7$ costs $59\,217$ ns, attainable on all
+words with $h=2$.
 
 \subsection{Can one table of weighted prices suffice?}
 
-Give a competitor the entire word. It minimizes
-$\lambda C_A+(1-\lambda)C_B$ for one fixed $\lambda\in[0,1]$.
-Resolve ties separately for each word in its favor. Subtracting the
-two offline optima leaves the same minimizers. Let $(x,y)$ denote
-the remaining excesses.
+A competitor sees the entire word and minimizes
+$\lambda x+(1-\lambda)y$ for fixed $\lambda\in[0,1]$, with favorable
+ties per word. Here $(x,y)$ are excesses over the two optima.
+Subtracting the optima leaves the minimizers unchanged.
 
 \begin{proposition}
 If no fixed weight guarantees budget $t$ on both profiles for all
@@ -104,16 +84,13 @@ words, one or two words suffice to certify failure.
 \end{proposition}
 
 \begin{proof}
-For one word remove dominated pairs, which cannot improve a favorable
-tie. Each remaining pair minimizes the weighted cost on a closed
-interval, possibly empty or a singleton. For increasing weights,
-adding the two optimality inequalities shows that $x-y$ cannot
-increase. Hence $x$ cannot increase and $y$ cannot decrease on the
-nondominated boundary. The supported pairs satisfying $x,y\le t$
-are consecutive. Their intervals cover one closed interval without
-gaps, since some pair minimizes at every weight. If no pair qualifies,
-this word suffices. Otherwise the largest left endpoint and the
-smallest right endpoint certify any empty intersection across words.
+Discard dominated pairs for each word. Adding the optimality
+inequalities for two weights shows that $x-y$ is nonincreasing
+with $\lambda$, hence $x$ decreases weakly and $y$ increases weakly.
+Thus weights admitting $x,y\le t$ form an interval. It is closed
+since each pair minimizes on a closed set and there are finitely many.
+One empty interval suffices. Otherwise the largest left and smallest
+right endpoints witness any empty intersection.
 \end{proof}
 
 \begin{figure}[htbp]
@@ -171,6 +148,28 @@ the same sets of remaining costs, and the best tied maximum is
 monotone in each offset. We verified the ResMLP lower bounds by independent
 backward path enumeration with dominance pruning~\cite{artifact}.
 On MobileNetV2 a tuned weight suffices.
+
+\paragraph{What price accuracy is needed?}
+Freeze a ResMLP dispatcher and use Mixed as a fixed target $T$.
+Let each recorded price vary by a factor in $[1-r,1+r]$, $0\le r\le1$.
+For any word, profile and rival path, group charges subject to the
+same factor. If $d_g$ is dispatch cost minus rival cost in group $g$,
+the largest excess is $\sum_g d_g+r\sum_g |d_g|$ by choosing each
+endpoint according to the sign. Shared charges cancel. Maximizing
+over rivals includes the perturbed optimum. The product graph above
+therefore finds the first $r$ reaching $T$ by intersecting maximizing
+lines with $T$~\cite{artifact}.
+
+With separate factors per kernel and transpose, this radius is
+$0.701\%$ and $0.320\%$ for one and two threads at $h=1,2$.
+With one factor per block it rises to $24.970\%$ and $18.398\%$.
+For one thread the word \texttt{000110600004} forces the block
+threshold $53591/214621$ even with full preview. At that radius
+propagate each route's worst excess against each rival layout in
+each profile. Keep minimal four-vectors per exit since extension
+is monotone. After the last conversion the minimum largest entry
+on this word equals $T=462\,326$ ns. Full preview cannot increase
+this margin. The target stays nominal throughout.
 
 \paragraph{Later measurements.}
 On an EPYC 7763 we froze each dispatcher after two of six successive

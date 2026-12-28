@@ -73,24 +73,19 @@ unavoidable. At a tie either universally minimizing edge is safe.
 \end{figure}
 
 \paragraph{Streaming complexity.}
-Figure~\ref{fig:stream} makes at most $n$ commitments and $n$ reads.
-Recomputing the endpoints directly takes $O(n(1+h))$ time if the peak
-delay is $h$. A linear-time alternative maintains the min-plus product
-of the matrices of the buffered future requests, in their original
-order. For matrices $A,B$ the entry of this product is
-$(A\otimes B)_{pq}=\min_f(A_{pf}+B_{fq})$. Applying the product to
-$(0,d)^{\mathsf T}$ and subtracting the first component from the second
-evaluates the composed map on $d$.
+Direct endpoint tests in Fig.~\ref{fig:stream} take $O(n(1+h))$ time at peak delay $h$.
+For a linear bound maintain the buffered transition matrices in
+order under $(A\otimes B)_{pq}=\min_f(A_{pf}+B_{fq})$.
+Apply their product to $(0,d)^{\mathsf T}$ and subtract the first
+component from the second to evaluate the composed map on $d$.
 
-Use the two-stack method for ordered aggregates~\cite{queue}. Push new matrices onto the back stack
-and cache its product in insertion order. When the front stack is
-empty, transfer the back stack in reverse order and cache the products
-from the new top to the bottom. Pop the front when its mask becomes
-current. The product of the two cached products always respects the
-order of requests. Each matrix is pushed, transferred and removed at
-most once. Thus a word requires $O(n)$ arithmetic operations after
-preprocessing, with $O(h+1)$ transient storage. This is an amortized
-bound. On every recorded example and 512 seeded words per profile,
+Use two stacks~\cite{queue}. Cache the back product in insertion
+order. When the front empties, transfer the back in reverse order,
+caching front products from top to bottom. Pop each mask when it
+becomes current. Multiplying front by back preserves request order.
+Each matrix is pushed, transferred and removed at most once.
+This costs $O(n)$ arithmetic operations per word after preprocessing
+and $O(h+1)$ transient storage. On every recorded example and 512 seeded words per profile,
 the streaming code matched direct endpoint tests at every decision
 and attained the offline cost~\cite{artifact}.
 
@@ -183,10 +178,8 @@ normalized pair, the window and the current layout. A deterministic
 policy and an adversarial sequence of revelations produce a single
 legal word, as required in Eq.~\eqref{eq:regret}.
 
-We store only reachable states and a maximizing continuation for
-each value. The number of normalized cost pairs need not be small.
-We use this calculation to assess a deadline offline. Exact streaming
-dispatch itself requires only the test in Eq.~\eqref{eq:ends}.
+The offline calculation may visit many normalized cost pairs.
+Exact streaming needs only Eq.~\eqref{eq:ends}.
 
 \subsection{Compiling a dispatcher for repeated queries}
 
