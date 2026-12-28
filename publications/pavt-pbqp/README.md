@@ -1,11 +1,13 @@
 # Parallel PBQP Search with Squared Residuals
 
-[Representation and order](parts/separation.tex) · [Parallel schedules and full export](parts/export.tex) · [Paired records](https://github.com/Vokerlee/tensor-inference-experiments/tree/ffe5c8d0bc4ee4f674a14ea7ee99f74e9e1f2c17/reports/statistics/2026-12-28-pbqp-export)
+[Representation and order](parts/separation.tex) · [Parallel schedules and full export](parts/export.tex) · [Paired records](https://github.com/Vokerlee/tensor-inference-experiments/tree/0f8ce51e0d7ac8e5629e2c972d5cefa6b68ee301/reports/statistics/2026-12-28-pbqp-export)
 
 **Ivan Shumakov, Roman Glaz** · Working manuscript. Preserve this
 order in the conference form, title page, running head and metadata.
 
 ## Start here
+
+[New calibration comparison](figures/confirm.tex) · [Methods and paired timings](parts/export.tex)
 
 [Run the exact solver on 66 compact graphs](https://github.com/Vokerlee/tensor-inference-experiments/tree/633c4c8f938647450c25f816387a19b49dd8f6e7/reports/statistics/2026-12-28-pbqp-geometry/compact).
 The replay uses NumPy and a C++ compiler. It requires no model weights
@@ -15,7 +17,7 @@ or downloads from the upstream decoder repository.
 Run `python3 -B scripts/pbqp_separation.py` from the linked experiment
 revision. It uses only the standard library.
 
-[Export a decoder and interpret its rounding audit](https://github.com/Vokerlee/tensor-inference-experiments/blob/ffe5c8d0bc4ee4f674a14ea7ee99f74e9e1f2c17/docs/pbqp-certified-export.md) ·
+[Export a decoder and interpret its rounding audit](https://github.com/Vokerlee/tensor-inference-experiments/blob/0f8ce51e0d7ac8e5629e2c972d5cefa6b68ee301/docs/pbqp-certified-export.md) ·
 [Certificate](parts/corrections.tex) · [Search trees](figures/separation.tex)
 
 The [English submission abstract](submission-en.txt) and [manuscript](article.tex) lead with

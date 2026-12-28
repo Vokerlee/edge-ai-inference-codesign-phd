@@ -4,9 +4,10 @@ The discrete tables of a squared-residual problem can hide
 information that determines the size of a search tree.
 We used the residual vectors to rank vertices, and an integer
 identity to correct the resulting approximate factorization.
-For two image decoders the complete writer with four workers
-was more than six times as fast as the fixed-loop split control.
-The gain over a simpler ordering by trace was small.
+For two decoders on new calibration inputs, complete export with
+four workers was $5.64\times$ and $4.64\times$ as fast as split
+search after elimination. Ordering by trace gave similar total
+times to ordering by volume.
 Parallel generation of proposals mattered because it accounted
 for a substantial part of the work left after exact search.
 
