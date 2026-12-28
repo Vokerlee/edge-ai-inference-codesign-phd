@@ -28,8 +28,11 @@ The controller chooses the actual precision within the allowed set.
 After a change of sign, choosing an optimal path as letters arrive is
 related to regret determinization for weighted automata~\cite{regret}
 and optimal synthesis from weighted specifications~\cite{synthesis}.
-A bound on the difference of accumulated path weights and a bound on
-the number of unread input letters measure different quantities.
+We bound the number of future letters needed for zero excess cost.
+Brenguier~\cite{assumptions} orders sufficient environmental
+assumptions by language inclusion. For immediate dispatch we
+maximize cardinality over products of per-block request sets.
+Inclusion-maximal products can differ arbitrarily in size.
 Online Viterbi decoding can release past labels when surviving paths
 coalesce~\cite{viterbi}. Our cost tables specify the remaining horizon
 and the legal future transitions. They can rule out a continuation
