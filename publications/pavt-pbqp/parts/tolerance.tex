@@ -142,3 +142,83 @@ and writing the file. The checkpoint study used a separate capture.
 At its recorded limits, recovering $90\%$ of the gain over pair
 descent required over $98\%$ of full ordered search work even
 under the fractional relaxation~\cite{graphs}.
+
+\subsection{Which groups of output channels are covered?}
+\label{sec:channels}
+
+Let $b_j=D_j+C_j>0$ denote the minimum rounded total loss
+of channel $j$ and let $g_j=U_j-C_j\ge0$ be the excess of the
+selected filter. This section fixes the input and alternatives
+of a layer. Any combination of the selected filters is admissible
+because their choices do not constrain one another. The minimum
+weighted total loss for $w_j\ge0$ is therefore $\sum_j w_j b_j$.
+For a relative tolerance $1/r$ define $z_j=r g_j-b_j$.
+The selected combination meets the tolerance exactly when
+\begin{equation}
+                      \sum_j w_j z_j\le0 .
+ \label{eq:weightedmargin}
+\end{equation}
+
+\paragraph{Unknown downstream weights.}
+A fixed channelwise affine transformation applied to both the
+candidate and reference outputs multiplies each squared error
+by the square of its gain. For the unrounded objective this
+gives precisely a nonnegative weighting. We test the same
+weights on the rounded losses, subject to the rounding
+qualification above. If the application has no prior bound
+on relative importance, Eq.~\eqref{eq:weightedmargin} must hold
+for all nonnegative weights. This is equivalent to requiring
+$z_j\le0$ for every channel. Necessity follows by concentrating
+all weight on a single channel. Consequently the filter test
+also handles every subset without knowing the subset in advance.
+For subsets of a specified size $k$, the exact test is whether
+the sum of the $k$ largest margins is nonpositive.
+
+\paragraph{Bounded range.}
+For a known ratio $H\ge1$ between largest and smallest positive
+weights, with all weights positive, normalize the smallest to
+one. The worst margin is nonpositive if and only if
+\begin{equation}
+ \sum_j \phi_H(z_j)\le0,\qquad \phi_H(z)=\max(z,Hz).
+ \label{eq:criticalrange}
+\end{equation}
+Indeed, over the box $[1,H]$ each term attains its maximum
+independently. Any box vector has an admissible ratio and
+positive rescaling leaves the sign unchanged. If any margin is
+positive, the largest safe ratio is
+$-\sum_{z_j<0}z_j/\sum_{z_j>0}z_j$, provided the equal-weight
+test passes. With no positive margin all ratios are safe.
+
+\paragraph{Minimum changes on fixed inputs.}
+If exact alternatives are available, replacing filter $j$ by
+its optimum changes its margin to $-b_j$. The decrease in the
+left side of Eq.~\eqref{eq:criticalrange} is
+$\phi_H(z_j)+b_j\ge0$. At unit replacement cost, sorting these
+decreases in descending order and stopping at the first
+nonpositive total minimizes the number of replacements.
+No subset of the same size can remove more. This calculation
+uses the exact losses retrospectively. It neither predicts
+which filters are cheap to solve nor optimizes successive
+layers after their inputs change.
+
+\paragraph{Results.}
+For the four fits in Table~\ref{tab:relative-filter}, all
+132 layer instances met the one-percent target after pair
+descent with equal weights. The largest relative excess was
+$0.320\%$ or less. In 26 instances at least one channel failed
+the individual test. In one instance a subset of 26 channels
+still failed after summation. The smallest safe weight ratio
+across the 132 instances was approximately 5.44. The four
+fits required 0, 9 and 27 exact substitutions in total for
+$H=4,16,64$, respectively. With unrestricted weights they
+required 59. The one-percent search passed on all 8,448
+channels. Check 29 recomputes these results and verifies the
+subset and replacement rules by enumeration~\cite{graphs}.
+
+\paragraph{Limits of propagation.}
+The weighting argument fails when channels mix before squaring.
+For example, consider two possible error vectors $(1,-1)$
+and $(1,1)$. Their componentwise squared errors agree, yet
+summing the channels gives squared errors zero and four.
+Nonlinearities can also alter the ordering. The guarantee
+therefore cannot replace validation of complete decoder outputs.

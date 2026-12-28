@@ -20,13 +20,15 @@ Apply each comparison to its own inputs.
 
 ## Filter loss guarantees
 
-[Moving cutoff and rounding error](parts/tolerance.tex) · [Data and reproduction](https://github.com/Vokerlee/tensor-inference-experiments/tree/f97368ae5d4a880c1720ba858d42f0d572f59e7e/reports/statistics/2026-12-28-pbqp-export/tolerance)
+[Moving cutoff and rounding error](parts/tolerance.tex) · [Data and reproduction](https://github.com/Vokerlee/tensor-inference-experiments/tree/fc4e7e800be6d3fe64d8388ef2563b13e5d8b29f/reports/statistics/2026-12-28-pbqp-export/tolerance)
 
 Check 27 bounds the work needed for a fraction of the available
 layer gain at recorded checkpoints. Check 28 compares a direct
 per-filter tolerance against exact search on identical frozen
 inputs. The certified quantity includes the reference loss.
-Times cover the graph stage only.
+Times cover the graph stage only. Check 29 covers unknown channel
+weights, fixed-cardinality subsets and the minimum number of filter
+substitutions on frozen inputs.
 
 ## Parallel search controls
 
