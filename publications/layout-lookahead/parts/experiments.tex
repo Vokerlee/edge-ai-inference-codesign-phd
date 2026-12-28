@@ -1,0 +1,264 @@
+\section{Experiments}
+\label{sec:experiments}
+
+We separate three questions. First, how often does exact dispatch
+require information about the future? Second, how much storage and
+planning time does a compiled implementation require? Third, do
+differences in the additive objective survive execution of the selected
+kernels? We use the same request and implementation space for all
+planners in each comparison.
+
+\subsection{Blocks, layouts and requests}
+
+\paragraph{MobileNetV2.}
+We take 16 inverted residual blocks with expansion from a pretrained
+MobileNetV2~\cite{mobile}. Each of the two pointwise products has
+five implementations. Four use single precision (FP32), with convolution
+or an equivalent matrix operation in channels-first or channels-last
+storage. The fifth uses a dynamically quantized linear kernel (INT8).
+The depthwise convolution has two FP32 layouts. A block thus has
+$5\cdot2\cdot5=50$ physical choices before filtering. The request
+$m_i=2e_i+b_i$ specifies whether expansion ($e_i$) and projection
+($b_i$) use INT8, with each indicator in $\layouts$. The chain starts
+and ends in channels-last storage.
+
+We sum measured primitive costs, layout changes and the residual
+addition when present. If both the first product and the skip require
+the same conversion of the input, we charge for one copy and reuse it.
+There are $4^{16}=2^{32}$ request words.
+
+\paragraph{ResMLP-12.}
+Each of 12 blocks mixes 196 tokens and 384 channels~\cite{resmlp}.
+The first product acts on tokens. Two products with a nonlinear
+activation between them act on channels. The two boundary layouts
+store tokens by channels (0) or channels by tokens (1). The initial
+and required final layouts are both 0. For each product, two FP32
+orientations and an INT8 implementation give $3^3=27$ physical choices.
+The three lowest bits of $m_i$ request INT8 for token mixing, channel
+expansion and channel projection, respectively.
+
+We time each block including internal transpositions, affine operations
+and residual additions. We charge a contiguous transpose at a boundary
+if the previous layout differs from the one required for token mixing.
+The final conversion is charged once. This gives
+$8^{12}=2^{36}$ words. Both networks use prepacked signed byte weights
+for INT8 linear operations, with per-output scales, runtime activation
+quantization and FP32 outputs. The experiment fixes the precision
+requests. It does not evaluate how a controller should choose them.
+
+\subsection{Cost measurements and correctness controls}
+
+We use pretrained checkpoints and the block implementations archived
+with the cost data~\cite{artifact}. On an Intel Xeon 6973P-C we obtain
+two profiles per network for each of one and two compute threads,
+using PyTorch 2.11.0 on CPU with FBGEMM. Batch size is one. We use
+one calibration image for pricing. Each timing uses three warm-ups and
+the median of 21 samples. We retain both captures, including cases in
+which the inferred horizon differs. The measurements describe a
+particular set of kernels and runtime settings.
+
+We independently compute all distinct normalized prefix and suffix
+cost pairs, retaining a word for each. Subtracting the least finite
+entry of a pair preserves the minimizing layouts. At each shorter
+candidate delay we combine prefixes, shared intervening masks and
+suffixes to find opposing optimal layouts. This check can be
+exponential and is only used for verification. The certificates agree
+with the compiled policy on all eight profiles.
+
+We additionally check 320 small binary-request chains with two to five
+blocks by enumerating the moves of the dispatcher and all revelations.
+The minimum delays 0 through 4 occur in 155, 100, 47, 16 and 2 cases,
+respectively. A separate set of 384 chains of lengths two through seven
+includes ties and missing exits. For all 16,128 words, we construct
+Eq.~\eqref{eq:common} directly from complete paths' optimal cut sets.
+Both tie orders of the endpoint algorithm attain the earliest reading
+time at every cut and the exact offline cost.
+
+\subsection{How often is waiting necessary?}
+
+\begin{table}[t]
+ \caption{Fraction of all words by minimum peak delay, in percent.
+ A and B denote consecutive captures. The last column is the largest
+ excess cost of the greedy planner in microseconds.}
+ \label{tab:delays}
+ \centering\small
+ \setlength{\tabcolsep}{6pt}
+ \begin{tabular}{@{}llrrrrr@{}}
+ \toprule
+ Network & Threads & 0 & 1 & 2 & 3 & Excess\\
+ \midrule
+ MobileNetV2 & All four & 100 & 0 & 0 & 0 & 0\\
+ ResMLP & 1 A & 100 & 0 & 0 & 0 & 0\\
+        & 1 B & 87.50 & 12.50 & 0 & 0 & 3.689\\
+        & 2 A & 30.696 & 63.023 & 5.987 & 0.293 & 217.016\\
+        & 2 B & 31.581 & 64.400 & 3.824 & 0.195 & 188.798\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Table~\ref{tab:delays} counts complete words by
+$\max_i(r_i^*(w)-i)$. In both two-thread ResMLP profiles, more than
+nine tenths of all words admit decisions with at most one future
+request. Yet no such dispatcher works on every word. Exactly
+201,326,592 and 134,217,728 words, respectively, require three future
+requests. These are counts over the admissible space. A controller
+may assign those words very different probabilities or exclude them.
+
+The greedy control selects the cheapest current transition for its
+incoming layout and includes the exit cost at the final block.
+To maximize its excess, propagate the largest cumulative cost
+difference for each pair of layouts, one on the greedy path and one
+on an unrestricted competing path. Extend both by the same request,
+allowing all legal competitor transitions. Include the difference of
+terminal costs before the final maximum. Maximizing over the second
+path subtracts the offline minimum for that word. This reports the
+loss of a particular rule. It is distinct from the unavoidable penalty
+for all rules at a given delay.
+
+\begin{figure}[t]
+ \centering
+ \begin{tikzpicture}[font=\small,x=.62cm,y=.66cm]
+    \foreach \x in {1,...,12}{
+        \node at (\x,.95) {\x};
+        \foreach \y in {0,-1}{
+            \pgfmathtruncatemacro{\digit}{(\x==6 || (\x==10 && \y==0)) ? 2 : 0}
+            \ifnum\x=10
+               \node[chosen,minimum width=5mm,minimum height=5mm,inner sep=0pt] at (\x,\y) {\digit};
+            \else
+               \node at (\x,\y) {\digit};
+            \fi
+        }
+    }
+    \node[anchor=east] at (.4,.95) {Block};
+    \node[anchor=east] at (.4,0) {$w$};
+    \node[anchor=east] at (.4,-1) {$w'$};
+    \draw[ink,semithick] (7.5,.58) -- (7.5,-1.45);
+    \draw[ink,dashed] (9.5,.58) -- (9.5,-1.45);
+    \node[anchor=west] at (12.65,0) {$\to 0$};
+    \node[anchor=west] at (12.65,-1) {$\to 1$};
+    \draw[flow] (5,-2.05) node[left] {Decision} -| (7.5,-1.5);
+    \draw[flow] (10.4,-2.05) node[right] {Visible end} -| (9.5,-1.5);
+ \end{tikzpicture}
+ \caption{A conflict in ResMLP profile 2 A. With delay two, the
+ output layout at cut seven must be fixed after at most nine masks.
+ Only mask ten changes. Arrows on the right give the required layout
+ at cut seven.}
+ \label{fig:conflict}
+\end{figure}
+
+For example, consider the two words in Fig.~\ref{fig:conflict}.
+The cheapest complete paths through layouts 0 and 1 at cut seven
+cost $(19\,447\,501,19\,465\,142)$ ns for $w$ and
+$(19\,814\,398,19\,797\,541)$ ns for $w'$. Thus one of these words
+incurs at least $16\,857$ ns of excess for every dispatcher
+with delay two. A three-request dispatcher covers both words and
+all other requests in the table. The construction provides a
+reproducible obstruction even if one never observes either word in
+a stream of typical requests.
+
+\subsection{How much would a shorter window cost?}
+
+Table~\ref{tab:price} gives exact minimax excess costs. We checked
+the normalized recursion independently against direct enumeration
+of both players' moves for 700 horizon choices on 200 small chains.
+For each measured profile we also reconstructed a maximizing word
+and recomputed both path costs from the original tables.
+
+\begin{table}[t]
+ \caption{Worst additive excess of the best dispatcher under a hard
+ deadline, in ns. All MobileNetV2 entries are zero.}
+ \label{tab:price}
+ \centering\small
+ \setlength{\tabcolsep}{6pt}
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ ResMLP profile & $R_0$ & $R_1$ & $R_2$ & $R_3$\\
+ \midrule
+ 1 A & 0 & 0 & 0 & 0\\
+ 1 B & 3,689 & 0 & 0 & 0\\
+ 2 A & 183,677 & 34,032 & 16,857 & 0\\
+ 2 B & 170,780 & 12,540 & 5,048 & 0\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+At delay two the pair in Fig.~\ref{fig:conflict} already explains the
+entire worst-case loss for profile 2 A. At delay zero the largest
+single-cut lower bound is only 37,335 ns, compared with the attainable
+minimax cost of 183,677 ns. A single conflict need not capture the
+cost of decisions at several cuts. Even without preview, the best
+worst-case rule improves on greedy in both two-thread profiles.
+
+For instance, a controller that accepts at most $20\,\mu$s of modeled
+excess per word needs two future requests on profile 2 A and only
+one on 2 B. This illustrative tolerance measures excess in the cost model.
+Timing uncertainty and numerical error require separate assessments.
+
+\subsection{Memory and native dispatch cost}
+
+We generate 4,096 words per profile with a fixed seed and uniform
+independent letters. For every word a C++ implementation checks the
+cost of the packed route and of a dense lookup against backward
+dynamic programming with path reconstruction. The baseline uses
+the same prefiltered transitions. All three methods write a complete
+sequence of kernel identifiers. We time batches of words on one
+thread of an AMD EPYC 9V74, with five warm-up batches and 31 rounds
+in shuffled order. The timed region excludes kernel execution,
+table construction and input generation.
+
+\begin{table}[t]
+ \caption{Policy storage in bytes and median batch time divided by
+ 4,096 in ns per complete plan. DP denotes dynamic programming.
+ Ranges cover all four MobileNetV2 profiles.}
+ \label{tab:dispatch}
+ \centering\small
+ \setlength{\tabcolsep}{6pt}
+ \begin{tabular}{@{}lrrrrr@{}}
+ \toprule
+ & \multicolumn{2}{c}{Bytes} & \multicolumn{3}{c}{Time per plan}\\
+ \cmidrule(lr){2-3}\cmidrule(l){4-6}
+ Profile & Dense & Packed & DP & Dense & Packed\\
+ \midrule
+ MobileNetV2 & 128 & 256 & 64.7--65.1 & 32.8--32.9 & 31.0\\
+ ResMLP 1 A & 192 & 384 & 45.7 & 23.3 & 20.6\\
+ ResMLP 1 B & 1,424 & 400 & 45.6 & 31.9 & 21.5\\
+ ResMLP 2 A & 74,896 & 544 & 45.9 & 56.6 & 23.8\\
+ ResMLP 2 B & 74,896 & 496 & 45.7 & 56.6 & 23.5\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The dense table uses one byte per slot, including unused slots.
+The packed table uses two-byte codes for roots and child entries.
+Storage excludes common kernel descriptors and program code.
+At delay zero, the larger codes double the storage. At delay three,
+the ResMLP tables have 192 roots and only ten or seven distinct
+internal nodes with eight children each. A flat table is then slower
+than the DP baseline in both captures (Table~\ref{tab:dispatch}).
+Packing is faster in all 31 rounds on each profile. The median
+paired ratio of DP time to packed time ranges from 1.94 to 2.21.
+These are throughput measurements on buffered words. They exclude
+any waiting for requests.
+
+\subsection{Do the selected kernels run faster?}
+
+For each profile we replay four previously recorded requests and a
+fifth word chosen to maximize the greedy excess in that table. The
+first four come from different calibration error budgets in the
+archive. They provide fixed examples, with no accuracy interpretation
+in this experiment. We include the full model, conversions and dynamic
+quantization. Each distinct route is executed on ten other images,
+using four warm-ups and 50 shuffled rounds with each image reused
+five times. Repeated images are timing repetitions. The archive reports the numerical difference
+against the offline route for each request and the agreement of the
+largest output score's index. Ten images cannot establish classifier
+accuracy.
+
+For the selected stress words of ResMLP 2 A and 2 B, medians for
+offline and greedy execution were 17.678 versus 17.954 ms and 16.594
+versus 16.854 ms, respectively. In profile 1 B, the ranking reversed
+at 19.276 versus 19.094 ms despite a positive modeled excess.
+Even in a favorable case, saving tens of nanoseconds of planning
+does little to millisecond-scale execution. The practical reason to
+use the certificate is to determine when the controller must make a
+request available. A known, fixed word can instead be planned once.

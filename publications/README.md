@@ -1,5 +1,7 @@
 # Publications
 
+[Lookahead for kernel selection](layout-lookahead/README.md) contains the English paper, proof and experiment links.
+
 [PaVT 2027 · Parallel PBQP solving](pavt-pbqp/README.md) contains the English manuscript, application evidence and release checks.
 
 Manuscript sources are kept in one directory per article. The current

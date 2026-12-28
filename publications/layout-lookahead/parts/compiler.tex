@@ -1,0 +1,189 @@
+\section{Computing decisions without the unseen requests}
+\label{sec:algorithm}
+
+Equation~\eqref{eq:common} quantifies over potentially many complete
+words. To implement the earliest dispatcher we need only decide whether
+one outgoing transition of the current path works on all continuations.
+We derive a two-number test and then give a separate implementation for
+repeated queries.
+
+\subsection{Two attainable continuation values}
+
+Let $d_i=V_i(1)-V_i(0)$ be the premium for starting the unseen part
+in layout 1. Given the current request $m$, Eq.~\eqref{eq:back} gives
+$d_{i-1}=F_{i,m}(d_i)$, where
+\begin{equation}
+ F_{i,m}(d)=
+ \min_f\{c_i(1,m,f)+f d\}-
+ \min_f\{c_i(0,m,f)+f d\}.
+ \label{eq:update}
+\end{equation}
+Each minimum is a constant, a line of slope one, or the minimum of
+these two. Its slope can only decrease from one to zero. The difference
+in Eq.~\eqref{eq:update} is therefore monotone, with direction determined
+by the order of the two breakpoints. A missing exit corresponds to a
+breakpoint at infinity. In particular, a change of monotonicity between
+different requests causes no difficulty.
+
+Let $\ell_i$ and $u_i$ denote the least and greatest attainable $d_i$
+over all suffixes after $i$. Start with
+$\ell_n=u_n=g(1)-g(0)$. At block $i$ form the finite set
+\[
+ S_{i-1}=\{F_{i,m}(d): m\in M_i,\ d\in\{\ell_i,u_i\}\}.
+\]
+Then $\ell_{i-1}=\min S_{i-1}$ and $u_{i-1}=\max S_{i-1}$.
+Monotonicity puts every possible value between the two extremes.
+Both extremes occur because each suffix can follow any current
+request. The set between them need not be filled. Preprocessing takes
+$O(\sum_i |M_i|)$ time and $O(n)$ extra space.
+
+Suppose the dispatcher has read through $j\ge i$. Propagate
+$\ell_j,u_j$ backwards through the known requests $m_j,\ldots,m_{i+1}$
+using Eq.~\eqref{eq:update}. Denote the resulting sorted endpoints
+by $a,b$. For the committed incoming layout $p$, an output $f$ works
+exactly when
+\begin{equation}
+ c_i(p,m_i,f)+f d=\min_{q\in\layouts}\{c_i(p,m_i,q)+q d\}
+ \quad\text{for both }d=a,b.
+ \label{eq:ends}
+\end{equation}
+Indeed, every pairwise difference of the trial costs is affine in $d$.
+If the test fails at either endpoint, an actual continuation witnesses
+failure. If both layouts fail, Lemma~\ref{lem:extend} implies that the
+intersection in Eq.~\eqref{eq:common} is empty. The next mask is
+unavoidable. At a tie either universally minimizing edge is safe.
+
+\begin{figure}[t]
+ \centering
+ \begin{tikzpicture}[font=\small,node distance=7mm]
+    \node[box] (mask) {Read current mask\\if still unseen};
+    \node[chosen,right=of mask] (test) {Test both\\endpoints};
+    \node[box,right=of test] (act) {Commit kernel\\and layout};
+    \node[box,below=of test] (more) {Read one more mask};
+    \draw[flow] (mask) -- (test);
+    \draw[flow] (test) -- node[above] {yes} (act);
+    \draw[flow] (test) -- node[right] {no} (more);
+    \draw[flow] (more.west) -| (mask.south);
+    \draw[flow] (act.north) -- ++(0,.45) -| node[pos=.25,above] {next block} (mask.north);
+ \end{tikzpicture}
+ \caption{Adaptive dispatch. A positive test means that the same
+ implementation minimizes cost at both attainable extremes.
+ Revealed future masks remain buffered when the dispatcher advances.}
+ \label{fig:stream}
+\end{figure}
+
+\paragraph{Streaming complexity.}
+Figure~\ref{fig:stream} makes at most $n$ commitments and $n$ reads.
+Recomputing the endpoints directly takes $O(n(1+h))$ time if the peak
+delay is $h$. A linear-time alternative maintains the min-plus product
+of the matrices of the buffered future requests, in their original
+order. For matrices $A,B$ the entry of this product is
+$(A\otimes B)_{pq}=\min_f(A_{pf}+B_{fq})$. Applying the product to
+$(0,d)^{\mathsf T}$ and subtracting the first component from the second
+evaluates the composed map on $d$.
+
+Use the two-stack method for ordered aggregates~\cite{queue}. Push new matrices onto the back stack
+and cache its product in insertion order. When the front stack is
+empty, transfer the back stack in reverse order and cache the products
+from the new top to the bottom. Pop the front when its mask becomes
+current. The product of the two cached products always respects the
+order of requests. Each matrix is pushed, transferred and removed at
+most once. Thus a word requires $O(n)$ arithmetic operations after
+preprocessing, with $O(h+1)$ transient storage. This is an amortized
+bound. The counting implementation below uses direct endpoint updates.
+
+\subsection{Counting delays over a complete request space}
+
+For each cut we collect prefixes with the same incoming layout, already
+read but unconsumed requests, and largest delay so far. The initial
+record has layout $p_0$, an empty buffer and peak zero. Each record
+carries the number of distinct prefixes it represents. A fixed tie
+rule makes the dispatch deterministic.
+
+If a new mask is needed, extend a record by every allowed mask, retaining
+its count in each child. Once Eq.~\eqref{eq:ends} succeeds, remove the
+current mask, update the peak and merge equal successor records by
+addition. A record of count $b$ read through $j$ contributes
+$b\prod_{t=j+1}^{n}|M_t|$ complete words to the current cut histogram.
+Different prefixes at the same decision are disjoint cylinders since
+the dispatcher stops at the first successful test. At the final cut
+each record represents complete words. This gives exact counts without
+assuming a probability distribution. The number of records can grow
+exponentially when the necessary delay is large.
+
+\subsection{The cost of an earlier deadline}
+\label{sec:price}
+
+An exactness failure can be too small to justify waiting. Fix a
+lookahead limit $h$ and let $\Pi_h$ contain deterministic dispatchers
+respecting it, including inexact ones. We measure the worst loss that
+even the best such dispatcher must allow,
+\begin{equation}
+ R_h=\min_{\pi\in\Pi_h}\ \max_{w\in\words}
+       \bigl(C_\pi(w)-\opt(w)\bigr),
+ \label{eq:regret}
+\end{equation}
+where $C_\pi$ includes the terminal cost. A policy can ignore extra
+information. Thus $R_h$ is nonincreasing and becomes zero precisely
+at the minimum exact delay. A conflicting pair bounds $R_h$ from
+below but does not generally determine it.
+
+To compute $R_h$, allow the largest permitted window at each decision.
+Before block $i$, retain the current layout $p$, the visible word
+$v=m_i\cdots m_{\min(n,i+h)}$ and normalized offline prefix costs
+$u=U_{i-1}-\min_q U_{i-1}(q)$. For the current request, write
+\[
+ b(f)=\min_q\{u(q)+c_i(q,m_i,f)\},\qquad
+ t=\min_f b(f),\qquad u'=b-t.
+\]
+Here $t$ is the increase in the cheapest offline prefix cost. The next
+window is obtained by dropping the first letter of $v$ and appending
+every possible next letter if any remains. Let $N_i(v)$ be this set
+of successor windows, a singleton when no letter can be appended.
+
+The following recursion gives the remaining cost difference. The
+dispatcher chooses first and an adversary then supplies the next
+request. Hence
+\begin{align}
+ J_i(p,u,v)&=\min_f\left\{c_i(p,m_i,f)-t+
+     \max_{v'\in N_i(v)} J_{i+1}(f,u',v')\right\},\\
+ J_{n+1}(p,u,\emptyset)&=g(p)-\min_f\{u(f)+g(f)\}.
+\end{align}
+Start with zero at $p_0$ and infinity at the other layout in $u$.
+The maximum of $J_1$ over the possible first windows is $R_h$.
+Indeed, the subtracted increments telescope to the cheapest prefix
+cost, and the final subtraction completes the offline minimum. The
+cost difference already incurred is independent of all remaining
+choices. Backward induction therefore justifies retaining only the
+normalized pair, the window and the current layout. A deterministic
+policy and an adversarial sequence of revelations produce a single
+legal word, as required in Eq.~\eqref{eq:regret}.
+
+We store only reachable states and a maximizing continuation for
+each value. The number of normalized cost pairs need not be small.
+We use this calculation to assess a deadline offline. Exact streaming
+dispatch itself requires only the test in Eq.~\eqref{eq:ends}.
+
+\subsection{Compiling a dispatcher for repeated queries}
+
+An alternative for small $h$ stores an action per block, incoming
+layout and visible word of length $\min(1+h,n-i+1)$. Fill the table
+backwards. For each such entry, retain an action satisfying
+Eq.~\eqref{eq:ends} whose successor entry exists for every possible
+next revelation. At the final block use the exact terminal costs.
+A row without such an action stays undefined. Accept $h$ if all
+initial windows admit an action from $p_0$. Induction from the terminal
+costs verifies the table. Corollary~\ref{cor:pair} supplies a separate
+lower bound on the required window.
+
+For maximum alphabet size $M$, the direct construction uses
+$O(n M^{h+1})$ slots and $O(n M^{h+1}(h+M))$ time for one candidate
+depth. For deployment, organize each row as a tree keyed by successive
+masks. Replace a subtree by a leaf when every defined entry has the
+same action. Merge identical subtrees. An undefined branch is never
+needed from an accepted initial state, since the successor checks
+include every next request. We verify the compressed code of every
+defined slot against the original. Compression of this fixed-window
+policy need not attain the earliest reading times of
+Theorem~\ref{thm:early}. We measure storage and execution of this
+implementation separately from the delay census.

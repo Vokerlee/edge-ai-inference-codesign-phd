@@ -1,0 +1,129 @@
+\section{When a layout can be fixed}
+\label{sec:theorem}
+
+For a complete word $w$, let $U_i(f)$ be the minimum cost of a path
+from $p_0$ to layout $f$ just after block $i$. Set $U_0(p_0)=0$
+and $U_0(1-p_0)=+\infty$. Let $V_i(f)$ be the minimum remaining
+cost starting in $f$ at that cut, with $V_n(f)=g(f)$. Suppressing
+the dependence on $w$, these values satisfy
+\begin{align}
+ U_i(f)&=\min_p \{U_{i-1}(p)+c_i(p,m_i,f)\},\\
+ V_{i-1}(p)&=\min_f \{c_i(p,m_i,f)+V_i(f)\}.
+ \label{eq:back}
+\end{align}
+For every reachable $f$, concatenating two minimizing paths gives the
+cheapest complete path through $f$. Therefore
+\begin{equation}
+ A_i(w)=\argmin_{f\in\layouts}\{U_i(f)+V_i(f)\}
+ \label{eq:optimal}
+\end{equation}
+is precisely the set of layouts occurring at cut $i$ on optimal paths.
+Each $A_i(w)$ is nonempty.
+
+Write $w_{1:j}$ for the prefix through request $j$. For any observed
+prefix $u$ of length at least $i$, define
+\begin{equation}
+ I_i(u)=\bigcap_{w\in\words\,:\,w_{1:|u|}=u} A_i(w).
+ \label{eq:common}
+\end{equation}
+An exact dispatcher has to choose the same output layout for every
+completion still possible when it commits. Hence it must wait while
+$I_i(u)$ is empty. This necessary condition might appear insufficient.
+A layout in the intersection could in principle be available only
+through a predecessor different from the one already chosen.
+
+\begin{lemma}
+\label{lem:extend}
+Suppose the committed path up to block $i-1$ can be completed optimally
+for every word with the observed prefix $u$, where $|u|\ge i$.
+If $I_i(u)$ is nonempty, some transition from the committed layout
+preserves this property at block $i$.
+\end{lemma}
+
+\begin{proof}
+Let $p$ be the committed layout. The prefix ending at $p$ must have
+cost $U_{i-1}(p)$, since a cheaper prefix would improve the complete
+path. The set
+\[
+ B=\{f\in\layouts:\ U_i(f)<+\infty,\quad
+      U_{i-1}(p)+c_i(p,m_i,f)=U_i(f)\}
+\]
+depends only on the observed requests. For each completion $w$, take
+an optimal extension of the committed path. Its next layout belongs
+both to $B$ and to $A_i(w)$. All the $A_i(w)$ also intersect one
+another since $I_i(u)$ is nonempty. A pairwise intersecting family of
+nonempty subsets of $\layouts$ has a common element. Indeed, either
+every set contains both layouts, or some singleton forces its element
+into every other set. Thus $B\cap I_i(u)$ contains a layout $f$.
+The transition to $f$ is shortest up to the cut and admits an optimal
+continuation for every remaining word.\qed
+\end{proof}
+
+\begin{theorem}[Earliest commitments]
+\label{thm:early}
+Set $r_0^*(w)=0$. For each word and cut define
+\begin{equation}
+ r_i^*(w)=\min\{j\in\{\max(i,r_{i-1}^*(w)),\ldots,n\}:
+                    I_i(w_{1:j})\ne\varnothing\}.
+ \label{eq:earliest}
+\end{equation}
+Every exact dispatcher satisfies $r_i(w)\ge r_i^*(w)$.
+A single exact dispatcher attains equality simultaneously for all
+words and cuts.
+\end{theorem}
+
+\begin{proof}
+At $j=n$ only one completion remains, so the minimum exists.
+Any dispatcher exact on all words has to satisfy
+Eq.~\eqref{eq:common} with a nonempty intersection at its decision
+time. Reading is irreversible. Induction therefore gives the lower
+bound in Eq.~\eqref{eq:earliest}.
+
+For attainment, the empty path at $p_0$ permits an optimum for every
+word. At each block read through the current request and, if necessary,
+continue until the intersection becomes nonempty. Reading restricts
+the set of possible completions and preserves optimal extendibility.
+Lemma~\ref{lem:extend} now gives a transition. Fix any deterministic
+tie order among the transitions with this property. Induction gives
+an optimal complete path and exactly the observation times in
+Eq.~\eqref{eq:earliest}.\qed
+\end{proof}
+
+\begin{corollary}[Two-word certificate]
+\label{cor:pair}
+An exact dispatcher with delay at most $h$ exists if and only if there
+is no cut $i$ and pair of words agreeing through $\min(n,i+h)$ with
+$A_i(w)=\{0\}$ and $A_i(w')=\{1\}$.
+\end{corollary}
+
+\begin{proof}
+The pair rules out any common action. In its absence every family in
+Eq.~\eqref{eq:common} at the stated length has a common layout. The
+deadlines $\min(n,i+h)$ are nondecreasing. By induction the earliest
+dispatcher meets every deadline.\qed
+\end{proof}
+
+\paragraph{Magnitude of the obstruction.}
+For two words as in Corollary~\ref{cor:pair}, put
+$D(w)=U_i(1)+V_i(1)-U_i(0)-V_i(0)$. Both cut layouts must be
+reachable since the prefixes agree. A dispatcher restricted to $h$
+must pay at least $\min\{D(w),-D(w')\}>0$ above the offline cost on
+one of them. Even a perfect continuation cannot undo the decision.
+The bound concerns deterministic choices and the two specified words.
+
+\paragraph{Sharp boundaries.}
+An arbitrary delay up to $n-1$ can be necessary. Let the first block
+choose either layout at zero cost. Force every intermediate block to
+preserve it. At block $n$ charge one unit for a mismatch with the last
+binary request and zero otherwise. The first decision must wait for
+the last request. In contrast, if all transition costs and legal exits
+are independent of the incoming layout, only the last block must
+account for $g$, and no future request is needed.
+
+With three layouts the pair test can fail. Let a first block choose
+freely among three layouts. The second request selects a pair from
+$\{0,1\}$, $\{1,2\}$ and $\{0,2\}$. Exiting costs zero from either
+member of that pair and one from the other layout. Every two requests
+admit a common optimal first choice. No choice works for all three.
+Thus the binary restriction has mathematical content even with two
+blocks.

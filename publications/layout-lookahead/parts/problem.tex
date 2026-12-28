@@ -1,0 +1,124 @@
+\section{Introduction}
+
+A convolution can read its input in one memory layout and leave its
+output in another. A subsequent operation may then need a copy, even
+when both kernels are individually fast. If all operations and numerical
+formats are fixed before execution, a compiler can account for these
+copies when it selects a path through the available implementations.
+
+Consider instead a controller that supplies the precision of selected
+products one block at a time. For example, the controller may permit a
+quantized product at one block and request floating-point arithmetic at
+the next. Each request changes the set of available implementations.
+The runtime must then decide whether to start the current kernel or wait
+for another request. A rule that waits for the entire sequence
+has access to all information, but cannot start the first block until
+the final precision choice is known. If that choice depends on an
+intermediate tensor, waiting may even be infeasible.
+
+We ask which future requests are \emph{necessary} to match an offline
+minimum. This question differs from estimating how much latency one
+saves on average. Two continuations can favor different layouts by a
+small amount and still preclude an exact decision. Conversely, a long
+chain of conversions can have a common optimal first action for all
+continuations. Counting conversions alone does not distinguish these cases.
+
+\paragraph{Contribution.}
+For a chain with two boundary layouts we characterize the first instant
+at which each action can be fixed. The same dispatcher attains these
+instants on every input, even if several paths tie. We give an implementable
+test using just two continuation values per cut, show how to count the
+inputs that force a delay, and build a compact dispatcher for repeated
+queries. We evaluate the distinction between necessary and typical
+lookahead on recorded costs and test the selected implementations in
+complete networks.
+
+\subsection{Related work}
+
+Anderson and Gregg~\cite{anderson} optimize primitive choices with pair
+costs for layout conversions. Eisenhofer et al.~\cite{layout} formulate
+layout selection on general dataflow graphs, including conversions
+shared by multiple consumers. Campo~\cite{campo} accounts for conversion
+overheads in mixed-precision training. In the present problem the set of
+legal precisions is supplied externally. We restrict the graph so that
+one layout summarizes all information passed between consecutive
+blocks. The additional variable is the prefix of requests available
+when the runtime must act.
+
+After a change of sign, choosing an optimal path as letters arrive is
+related to regret determinization for weighted automata~\cite{regret}
+and optimal synthesis from weighted specifications~\cite{synthesis}.
+A bound on the difference of accumulated path weights and a bound on
+the number of unread input letters measure different quantities.
+Online Viterbi decoding can release past labels when surviving paths
+coalesce~\cite{viterbi}. Our cost tables specify the remaining horizon
+and the legal future transitions. They can rule out a continuation
+before all surviving paths coalesce. We use the binary boundary to
+obtain a converse for each individual request prefix.
+
+\section{A request stream and an irreversible choice}
+\label{sec:model}
+
+Index the blocks by $i=1,\ldots,n$. Block $i$ receives a request
+$m_i$ from a nonempty finite alphabet $M_i$. A letter describes the
+required precision of each controlled product within the block.
+The input to the dispatcher is a word $w=m_1\cdots m_n$ in
+$\words=\prod_{i=1}^n M_i$. All combinations are allowed. A runtime
+that excludes some combinations by construction may need less information.
+
+The layout before block $i$ is $p\in\layouts$. For a given $(i,p,m_i)$
+each admissible kernel or group of kernels has a nonnegative integer
+cost and an output layout $f\in\layouts$. We include all conversions
+needed by the group in this cost. For each attainable $f$, retain one
+cheapest realization and its identifier. Write its cost as
+$c_i(p,m_i,f)$, with $+\infty$ for an absent transition. At least one
+output is available in every row. This reduction is valid when the
+effect on future cost depends only on $f$. Alternative numerical
+implementations must already meet the requester's acceptance criteria.
+
+For a fixed initial layout $p_0$ and finite terminal costs $g(f)$, the
+offline objective is
+\begin{equation}
+ \opt(w)=\min_{p_1,\ldots,p_n\in\layouts}
+ \left[\sum_{i=1}^{n}c_i(p_{i-1},m_i,p_i)+g(p_n)\right].
+ \label{eq:path}
+\end{equation}
+The terminal term charges the final conversion to the required layout.
+Total profiled cost is additive by assumption. Overlap, interference
+between kernels and storage shared across a cut require more state.
+A residual branch is allowed inside a block if its costs and outputs
+have been resolved before the next cut.
+
+\paragraph{Observation model.}
+The dispatcher knows the tables, terminal costs and alphabets in advance.
+It reads requests in order, never discards information and may read extra
+letters before committing to the next transition. It must read at least
+through $i$ before choosing block $i$. Let $r_i(w)$ be the last index
+read at that time. The indices are nondecreasing. The delay at this
+cut is $r_i(w)-i$, measured in future requests. A dispatcher is exact
+if its path attains Eq.~\eqref{eq:path} for every word. We seek the
+pointwise smallest $r_i(w)$ achievable by an exact dispatcher.
+A second question asks for the least uniform bound $h$ on all delays.
+
+\begin{figure}[t]
+ \centering
+ \begin{tikzpicture}[font=\small]
+    \node[box] (s) at (0,0) {Start};
+    \node[box] (a) at (3,.7) {Layout 0};
+    \node[box] (b) at (3,-.7) {Layout 1};
+    \node[box] (t) at (7.7,0) {Finish};
+    \draw[flow] (s) -- node[above,sloped] {0} (a);
+    \draw[flow] (s) -- node[below,sloped] {1} (b);
+    \draw[flow] (a) -- node[above,sloped] {$A:0\quad B:4$} (t);
+    \draw[flow] (b) -- node[below,sloped] {$A:3\quad B:0$} (t);
+ \end{tikzpicture}
+ \caption{Two possible second requests. Each edge label gives the
+ cost in a common unit. The first request is fixed. With $A$ the
+ two path costs are 0 and 4. With $B$ they are 4 and 1.}
+ \label{fig:tiny}
+\end{figure}
+
+Figure~\ref{fig:tiny} shows a two-block instance. Starting in the
+cheaper layout is correct for one second request and loses three
+units for the other. The issue is the irrevocable choice of the first
+layout. Once the second request arrives there is no uncertainty.
