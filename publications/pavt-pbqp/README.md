@@ -1,27 +1,29 @@
 # Parallel PBQP Search with Squared Residuals
 
-[Representation and order](parts/separation.tex) · [Parallel schedules and full export](parts/export.tex) · [Paired records](https://github.com/Vokerlee/tensor-inference-experiments/tree/e21cd6050f0ec84eaa53441f9211bd01cb2b2e0a/reports/statistics/2026-12-28-pbqp-export)
+[Representation and order](parts/separation.tex) · [Parallel schedules and full export](parts/export.tex) · [Paired records](https://github.com/Vokerlee/tensor-inference-experiments/tree/f16f633ca103a2ff5e4ce864c79525b78616ba94/reports/statistics/2026-12-28-pbqp-export)
 
 **Ivan Shumakov, Roman Glaz** · Working manuscript. Preserve this
 order in the conference form, title page, running head and metadata.
 
 ## Start here
 
-[How many search orders protect every graph?](https://github.com/Vokerlee/tensor-inference-experiments/tree/e21cd6050f0ec84eaa53441f9211bd01cb2b2e0a/reports/statistics/2026-12-28-pbqp-geometry/races/coverage) · [Proof and transfer](parts/portfolios.tex)
+[How many search orders protect every graph?](https://github.com/Vokerlee/tensor-inference-experiments/tree/f16f633ca103a2ff5e4ce864c79525b78616ba94/reports/statistics/2026-12-28-pbqp-geometry/races/coverage) · [Proof and transfer](parts/portfolios.tex)
 
 The minimum includes the order computed from the current residual.
 The comparison uses expansion counts relative to each graph's best
 fixed order in a 32-order library. Wall times are a separate test.
 
-[Interactive graph explorer](https://github.com/Vokerlee/tensor-inference-experiments/blob/e21cd6050f0ec84eaa53441f9211bd01cb2b2e0a/docs/pbqp-witness.html) · [Cost of exact fitting](https://github.com/Vokerlee/tensor-inference-experiments/tree/e21cd6050f0ec84eaa53441f9211bd01cb2b2e0a/reports/statistics/2026-12-28-pbqp-export/premium)
+[Explore order coverage for every graph](https://github.com/Vokerlee/tensor-inference-experiments/blob/f16f633ca103a2ff5e4ce864c79525b78616ba94/docs/pbqp-portfolio.html) · [Interactive filter graph](https://github.com/Vokerlee/tensor-inference-experiments/blob/f16f633ca103a2ff5e4ce864c79525b78616ba94/docs/pbqp-witness.html) · [Cost of exact fitting](https://github.com/Vokerlee/tensor-inference-experiments/tree/f16f633ca103a2ff5e4ce864c79525b78616ba94/reports/statistics/2026-12-28-pbqp-export/premium)
 
-Download the standalone HTML and open it locally. Try removing one
+Download either standalone HTML file and open it locally. In the first,
+remove a fixed order and inspect the uncovered channels. In the second,
+try removing one
 position from the nine-site move, then vary the order information and
 worker count on the separate mathematical example.
 
-[**Reproduce the paper**](https://github.com/Vokerlee/tensor-inference-experiments/blob/e21cd6050f0ec84eaa53441f9211bd01cb2b2e0a/docs/pbqp-paper.md) · [Abstract](submission-en.txt)
+[**Reproduce the paper**](https://github.com/Vokerlee/tensor-inference-experiments/blob/f16f633ca103a2ff5e4ce864c79525b78616ba94/docs/pbqp-paper.md) · [Abstract](submission-en.txt)
 
-[When all nine labels must change](https://github.com/Vokerlee/tensor-inference-experiments/tree/e21cd6050f0ec84eaa53441f9211bd01cb2b2e0a/reports/statistics/2026-12-28-pbqp-export/radii) · [Interaction bound](parts/verification.tex)
+[When all nine labels must change](https://github.com/Vokerlee/tensor-inference-experiments/tree/f16f633ca103a2ff5e4ce864c79525b78616ba94/reports/statistics/2026-12-28-pbqp-export/radii) · [Interaction bound](parts/verification.tex)
 
 [Which tasks should run concurrently?](https://github.com/Vokerlee/tensor-inference-experiments/tree/948e0b750fd7e780ff80b4005eab6d974cb60231/reports/statistics/2026-12-28-pbqp-geometry/races)
 The companion shows why ideal rounds and real batch throughput can
@@ -38,13 +40,13 @@ also includes the two graphs where reduced triples ran faster.
 The companion separates runs on the initial pilot, archived graphs
 and changed calibration images.
 
-[Check the order-separation proof without model downloads](https://github.com/Vokerlee/tensor-inference-experiments/blob/e21cd6050f0ec84eaa53441f9211bd01cb2b2e0a/scripts/pbqp_separation.py).
+[Check the order-separation proof without model downloads](https://github.com/Vokerlee/tensor-inference-experiments/blob/f16f633ca103a2ff5e4ce864c79525b78616ba94/scripts/pbqp_separation.py).
 Run `python3 -B scripts/pbqp_separation.py` from the linked experiment
 revision. It uses only the standard library. The [parallel search bound](parts/portfolios.tex)
 counts expansion rounds in races of independent fixed orders. Do not equate
 these counts with execution time or the speedup of the decoder exporter.
 
-[Export a decoder and interpret its rounding audit](https://github.com/Vokerlee/tensor-inference-experiments/blob/e21cd6050f0ec84eaa53441f9211bd01cb2b2e0a/docs/pbqp-certified-export.md) ·
+[Export a decoder and interpret its rounding audit](https://github.com/Vokerlee/tensor-inference-experiments/blob/f16f633ca103a2ff5e4ce864c79525b78616ba94/docs/pbqp-certified-export.md) ·
 [Certificate](parts/corrections.tex) · [Search trees](figures/separation.tex)
 
 The [English submission abstract](submission-en.txt) and [manuscript](article.tex) lead with

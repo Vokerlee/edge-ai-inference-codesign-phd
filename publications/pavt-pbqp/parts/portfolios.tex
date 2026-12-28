@@ -1,4 +1,5 @@
 \section{How far can a fixed order race go?}
+\label{sec:portfolios}
 
 These checks concern the family in the main paper. They count
 expanded proper prefixes. A worker completes one expansion per
@@ -191,8 +192,12 @@ workers gave median paired ratios of 2.392 and 2.238 in search or
 1.685 and 1.665 including setup.
 
 \subsection{How many orders protect every graph?}
+\label{sec:coverage}
 
-For a library $\mathcal{L}$ of fixed orders and a factor $t\ge1$ put
+Following the performance ratios of Dolan and Mor\'e~\cite{profiles},
+we normalize expansion counts by the best count on each graph.
+The denominator uses a fixed reference library even when an extra
+order is available. For a library $\mathcal{L}$ of fixed orders and a factor $t\ge1$ put
 \[
  A_g(t)=\{\pi\in\mathcal L:W_g(\pi)\le
                      t\min_{\sigma\in\mathcal L}W_g(\sigma)\}.
