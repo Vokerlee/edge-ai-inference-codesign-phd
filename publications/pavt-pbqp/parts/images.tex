@@ -1,5 +1,28 @@
 \subsection{Exact and Approximate Search}
 
+\paragraph{Choosing a guarantee.}
+Averages over a layer can conceal poor fits. For each filter $j$
+retain the rounded loss of proposal zero and add its integer
+PBQP cost. Let $b_j>0$ be the minimum such total and $g_j$ the
+excess of a feasible solution. For tolerance $1/r$ the layer
+passes under nonnegative channel weights $w_j$ precisely when
+\[
+                        \sum_j w_j(rg_j-b_j)\le0 .
+\]
+The optimum separates across filters at fixed inputs. To cover
+every weighting it is necessary and sufficient to pass on each
+filter, since all weight may fall on a single channel.
+
+We tested a one-percent allowance on two sets of eight fitting
+photos per decoder, freezing each layer input along an exact
+export. Pair descent passed on all 132 layer instances with
+equal weights. Yet 59 of 8,448 filters exceeded the allowance,
+across 26 instances. A relaxed cutoff certified the tolerance on
+all filters. The companion gives the cutoff, the rounding bound
+and a test for bounded weight ratios~\cite{graphs}.
+
+\paragraph{Effect on the exported model.}
+
 Two-position descent from nine starts can produce a different file.
 In 12 balanced paired rounds with four workers, exact export cost
 $8.41\%$ more on TAESD3 (Xeon 6973P-C) and $6.56\%$ more on TAEF1

@@ -122,28 +122,19 @@ produces. Figure~\ref{fig:states} shows the first rounds.
 \input{figures/resident}
 
 Volume misses seven graphs with disjoint sets of qualifying
-orders. Thus at least seven backups must appear. With no
-restarts, a state is live from its first to its last expansion.
-If at most $q$ backups are live, move each search to the start
-of its interval. The shortened intervals can use $q$ workers
-without interruptions. No proof finishes later. For eleven
-graphs, exhaustive packing excludes five uninterrupted backups.
-Thus at least six backup states are necessary.
+orders, so at least seven backups must appear. They need not
+all reside in memory at once. Order 15 retires after 18 rounds.
+Orders 0, 3, 6, 14, 17 and 20 share four backup workers.
+Including volume, the schedule meets all deadlines with
+eight rules, seven live states and five workers.
 
-\paragraph{Workers.}
-Fix round $T$ and give each graph a nonnegative weight. For each
-order and each $k$, require the graphs it could finish on time given
-$k$ slots by $T$ to weigh at most $k$ in total. Assign each graph
-to its winning order. Summing bounds total weight by $pT$ on
-$p$ workers. On TAEF1 the weights sum to 30,710 by round 7,306,
-exceeding four workers' capacity of 29,224.
-
-\paragraph{Attaining the Lower Bounds.}
-Order 15 retires after 18 rounds. Orders 0, 3, 6, 14, 17 and 20
-share four backup workers. Including volume, this schedule meets
-all deadlines with eight rules, seven live states and five workers.
-With restarts, six states suffice at a minimum cost of 1,741
-repeated expansions over the complete timetable~\cite{graphs}.
+To prove the worker bound, assign nonnegative weights to graphs.
+For every order, require that all graphs it could finish on time
+using $k$ slots by round $T$ have total weight at most $k$, for
+each $k$. Assign each graph to its winning order and sum. Total
+weight cannot exceed $pT$ on $p$ workers. On TAEF1 the weights
+sum to 30,710 by round 7,306, exceeding four workers' capacity
+of 29,224. The companion proves the storage minimum~\cite{graphs}.
 
 \subsection{Worst Completion at Fixed Parallelism}
 
@@ -160,13 +151,9 @@ requires at least $\max(0,w-\max(0,D-T))$ by $T$. Charge each
 order its largest assigned requirement. On 17 graphs every
 assignment exceeds $4T$. A timetable attains the non-strict bound.
 
-\paragraph{Individual Completion Times.}
-Fix static backups 0, 16, 17 and 20, which attain the static minimum.
-At the migratory minimum, 526 proofs always finish later than this
-control. At least 52 more must be delayed despite individually
-attainable deadlines. One schedule completes 39 proofs earlier,
-3,607 at the same time and 578 later. The companion certifies
-both bounds by enumeration~\cite{graphs}.
+Improving the worst ratio can delay individual proofs. Relative
+to the best static orders 0, 16, 17 and 20, at least 578 proofs
+must finish later at the migratory minimum~\cite{graphs}.
 
 \paragraph{Migration and Proof Time.}
 Let $R_b$ be the optimal worst ratio with $b\ge1$ backup workers
@@ -178,34 +165,16 @@ Partition the orders evenly. Replay each group's expansions
 chronologically on its worker. Each original round contributes
 at most $s$ steps per group.
 
-For sharpness take a positive integer $D$. Enumerate the $b$-subsets of orders as stages
-$h=1,\ldots,H$. For each order in stage $h$ create one instance of
-Eq.~\eqref{eq:family} with a distinct hidden vertex. Put it at
-position $hD$ in that order and beyond $(H+1)D$ in all others,
-including a fixed additional order. Fill gaps with ordinary vertices.
-Starting from zero the designated order needs $w_h=2^{hD}-1$
-expansions. Run each stage's $b$ orders to that count. This takes
-at most $\sum_{i\le h}w_i$ rounds through stage $h$, so
-$R_b\le 1/(1-2^{-D})$.
-
-Assign unused orders arbitrarily. Some worker owns at least
-$\lceil K/q\rceil$ orders. A stage contains $s$ of them. Before
-round $sw_h$ the worker cannot complete all $s$ prefixes, and
-for $2^D>b$ no alternative order can help. Thus $P_q\ge s$.
-Letting $D$ grow proves sharpness. The companion proves the
-same bound with volume using nine labels.
-
-On the 66 development graphs we ran the four-worker schedule
-with permanent assignments. Saving recursive frames at suspension
-instead of maintaining an explicit stack gave median paired search
-speedups of $2.30\times$ and $2.89\times$. Volume alone still won
-all 21 rounds per decoder~\cite{graphs}.
+The factor is sharp. The companion constructs instances with one
+fast order per graph. At successive deadlines every $b$-subset of
+orders in turn must advance. Some worker owns at least
+$\lceil K/q\rceil$ orders. At a deadline requiring $s$ of them,
+that worker must serialize their progress. Geometrically increasing
+deadlines make earlier work negligible~\cite{graphs}.
 
 \paragraph{Transfer to New Graphs.}
-A different static control minimizes misses at $2m_g$, using backups
-0, 14, 17 and 20. It misses eight deadlines against none for the
-original five-worker timetable without restarts. On 2,112 new TAEF1
-graphs from eight generated latent crops~\cite{teacher}, the same
-two schedules miss nine and 32. The companion shows that two extra
-workers suffice and are necessary to retain the original deadlines
-while matching or beating this static control on any count vector.
+The guarantee applies to the measured count matrix. On 2,112 new
+TAEF1 graphs from generated latents~\cite{teacher}, the five-worker
+timetable missed 32 deadlines of $2m_g$. Fixed backups 0, 14, 17
+and 20 missed nine. On the original set these counts were zero
+and eight~\cite{graphs}.
