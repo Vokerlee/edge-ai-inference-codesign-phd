@@ -1,183 +1,168 @@
 \begingroup
 \small
-\begin{thebibliography}{10}
+\begin{thebibliography}{99}
 \setlength{\itemsep}{1pt}
-\ifdefined\companion
-\bibitem{solver} I. Shumakov.
-\href{https://github.com/Zararest/GPU/tree/00da1448c06d542bdb48e007cc2b026c4e8c2e40/PBQP}{PBQP CPU and CUDA solver},
-revision \texttt{00da1448}. See
-\href{https://github.com/Zararest/GPU/blob/00da1448c06d542bdb48e007cc2b026c4e8c2e40/PBQP/lib/GPU-solver.cu}{pass manager and reductions}.
-
-\bibitem{gptq} E. Frantar, S. Ashkboos, T. Hoefler and D. Alistarh.
-\href{https://arxiv.org/abs/2210.17323}{GPTQ: Accurate Post-Training
-Quantization for Generative Pre-trained Transformers}. ICLR, 2023.
-
-\bibitem{stationary} J. Valmadre, S. Sridharan and S. Lucey.
-\href{https://jack.valmadre.net/papers/2014-accv-stationary/paper.pdf}{Learning Detectors Quickly with Stationary Statistics}.
-ACCV, 2014.
-
-\bibitem{taesd} madebyollin.
-\href{https://github.com/madebyollin/taesd/tree/fdbae2df989db95761f482efb8977e1182fb68d2}{Tiny AutoEncoder for Stable Diffusion},
-revision \texttt{fdbae2df}.
-
-\bibitem{opencv} OpenCV contributors.
-\href{https://github.com/opencv/opencv/tree/49486f61fb25722cbcf586b7f4320921d46fb38e/samples/data}{Sample images},
-OpenCV 4.12.0.
-
-\bibitem{records} I. Shumakov and R. Glaz.
-\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-applications}{Code, input revisions,
-counterexamples, file hashes and paired measurements}.
-Experiment archive, revision \texttt{a39afd53}.
-
-\bibitem{bsds} BIDS.
-\href{https://github.com/BIDS/BSDS500/tree/a04b7c6c3a9f0ace74bf205c72a43d32e1c72722/BSDS500/data/images}{Berkeley Segmentation Dataset and Benchmark 500},
-validation and test images, revision \texttt{a04b7c6c}.
-
-\bibitem{quip} A. Tseng, J. Chee, Q. Sun, V. Kuleshov and C. De Sa.
-QuIP\#: Even Better LLM Quantization with Hadamard Incoherence and
-Lattice Codebooks. \href{https://proceedings.mlr.press/v235/tseng24a.html}{ICML}, 2024.
-
-\bibitem{teacher} AbstractPhil.
+\bibitem{teacher} AbstractPhil:
 \href{https://huggingface.co/datasets/AbstractPhil/flux-schnell-teacher-latents/tree/faa32d849127af0f93e3bb774be811faaee30687}{FLUX.1-schnell teacher latents},
 first five shards of \texttt{train\_512}, revision \texttt{faa32d84}.
 
-\bibitem{ssim} Z. Wang, A. C. Bovik, H. R. Sheikh and E. P. Simoncelli.
-\href{https://ece.uwaterloo.ca/~z70wang/research/ssim/}{Image Quality Assessment:
-From Error Visibility to Structural Similarity}.
-IEEE Transactions on Image Processing 13(4), 600--612, 2004.
+\ifdefined\companion\else
+\bibitem{design} Alexanderian, A., Saibaba, A.K.:
+\href{https://arxiv.org/abs/1711.05878}{Efficient D-optimal design of experiments for infinite-dimensional Bayesian linear inverse problems}.
+arXiv:1711.05878 (2017).
 
-\bibitem{nagel} M. Nagel, M. van Baalen, T. Blankevoort and M. Welling.
-\href{https://arxiv.org/abs/1906.04721}{Data-Free Quantization Through
-Weight Equalization and Bias Correction}. ICCV, 2019.
+\bibitem{anderson} Anderson, A., Gregg, D.:
+Optimal DNN Primitive Selection with Partitioned Boolean Quadratic Programming.
+\href{https://arxiv.org/abs/1710.01079v2}{arXiv:1710.01079v2} (2018).
 
-\bibitem{kodak} Kodak Lossless True Color Image Suite.
+\bibitem{quantease} Behdin, K., et al.:
+QuantEase: Optimization-Based Quantization
+for Language Models. \href{https://arxiv.org/abs/2309.01885}{arXiv:2309.01885} (2023).
+
+\fi
+\ifdefined\companion
+\bibitem{bsds} BIDS:
+\href{https://github.com/BIDS/BSDS500/tree/a04b7c6c3a9f0ace74bf205c72a43d32e1c72722/BSDS500/data/images}{Berkeley Segmentation Dataset and Benchmark 500},
+validation and test images, revision \texttt{a04b7c6c}.
+
+\fi
+\ifdefined\companion\else
+\bibitem{mpq} Chen, Y., Liu, C., Shirkavand, R., Huang, H.:
+\href{https://arxiv.org/abs/2610.32127}{MPQ: A Message-Passing View of Post-Training Quantization}.
+arXiv:2610.32127 (2026).
+
+\bibitem{parls} Chen, Z., Lin, P., Hu, H., Cai, S.:
+ParLS-PBO: A Parallel Local Search Solver for Pseudo Boolean Optimization.
+\href{https://doi.org/10.4230/LIPIcs.CP.2024.5}{CP}, art.~5 (2024).
+
+\fi
+\ifdefined\companion
+\bibitem{projection} de Givry, S., Zytnicki, M., Heras, F., Larrosa, J.:
+\href{https://www.cs.upc.edu/~larrosa/PAPERS/PAPER-IJCAI05-edac/827.pdf}{Existential arc consistency: Getting closer to full arc consistency in weighted CSPs}.
+IJCAI (2005).
+
+\fi
+\bibitem{profiles} Dolan, E.D., Mor\'e, J.J.:
+\href{https://arxiv.org/abs/cs/0102001}{Benchmarking Optimization Software with Performance Profiles}.
+\emph{Mathematical Programming} 91, 201--213 (2002).
+
+\bibitem{aqlm} Egiazarian, V., Panferov, A., Kuznedelev, D., Frantar, E., Babenko, A., Alistarh, D.:
+\href{https://proceedings.mlr.press/v235/egiazarian24a.html}{Extreme Compression of Large Language Models via Additive Quantization}.
+In: ICML, PMLR, vol.~235, pp.~12284--12303 (2024).
+
+\ifdefined\companion\else
+\bibitem{sparsegpt} Frantar, E., Alistarh, D.:
+SparseGPT: Massive Language Models Can Be Accurately Pruned in One-Shot.
+\href{https://proceedings.mlr.press/v202/frantar23a.html}{ICML}, PMLR 202, 10323--10337 (2023).
+
+\fi
+\bibitem{gptq} Frantar, E., Ashkboos, S., Hoefler, T., Alistarh, D.:
+\href{https://arxiv.org/abs/2210.17323}{GPTQ: Accurate Post-Training
+Quantization for Generative Pre-trained Transformers}. ICLR (2023).
+
+\bibitem{goldstein} Goldstein, R.F.:
+Efficient rotamer elimination applied to protein side-chains and related
+spin glasses. \emph{Biophysical Journal}, 66(5), 1335--1340, 1994.
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC1275854/}{Full text}.
+
+\ifdefined\companion\else
+\bibitem{chils} Gro{\ss}mann, E., Langedal, K., Schulz, C.:
+Concurrent Iterated Local Search for the Maximum Weight Independent Set Problem.
+\href{https://doi.org/10.4230/LIPIcs.SEA.2025.22}{SEA}, art.~22 (2025).
+
+\bibitem{sphere} Hassibi, B., Vikalo, H.:
+\href{https://doi.org/10.1109/TSP.2005.850352}{On the sphere-decoding algorithm I. Expected complexity}.
+IEEE Trans. Signal Process. 53(8), 2806--2818 (2005).
+
+\bibitem{aspeed} Hoos, H., Kaminski, R., Lindauer, M., Schaub, T.:
+\href{https://arxiv.org/abs/1401.1024}{Solver Scheduling via Answer Set Programming}.
+arXiv:1401.1024 (2014).
+
+\fi
+\ifdefined\companion
+\bibitem{horn} Horn, W.A.:
+\href{https://doi.org/10.1002/nav.3800210113}{Some Simple Scheduling Algorithms}.
+\emph{Naval Research Logistics Quarterly} 21, 177--185 (1974).
+
+\fi
+\bibitem{portfolio} Kashgarani, H., Kotthoff, L.:
+\href{https://doi.org/10.3233/FAIA230398}{Automatic Parallel Portfolio Selection}. ECAI (2023).
+
+\ifdefined\companion
+\bibitem{kodak} Kodak Lossless True Color Image Suite:
 \href{https://r0k.us/graphics/kodak/}{Images 01--24}.
 \href{https://github.com/Vokerlee/tensor-inference-experiments/tree/228001e89080e39e0623884a664ea643ebf4a8bb/reports/statistics/2026-12-27-pbqp-kodak}{Input hashes, evaluation protocol and per-image errors},
 revision \texttt{228001e8}.
 
-\bibitem{goldstein} R. F. Goldstein.
-Efficient rotamer elimination applied to protein side-chains and related
-spin glasses. \emph{Biophysical Journal}, 66(5), 1335--1340, 1994.
-\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC1275854/}{Full text}.
+\fi
+\ifdefined\companion\else
+\bibitem{taef1} madebyollin:
+\href{https://huggingface.co/madebyollin/taef1}{Tiny AutoEncoder for FLUX.1}.
+Model card and use for previews.
 
-\bibitem{projection} S. de Givry, M. Zytnicki, F. Heras and J. Larrosa.
-\href{https://www.cs.upc.edu/~larrosa/PAPERS/PAPER-IJCAI05-edac/827.pdf}{Existential arc consistency: Getting closer to full arc consistency in weighted CSPs}.
-IJCAI, 2005.
+\fi
+\bibitem{taesd} madebyollin:
+\href{https://github.com/madebyollin/taesd/tree/fdbae2df989db95761f482efb8977e1182fb68d2}{Tiny AutoEncoder for Stable Diffusion},
+revision \texttt{fdbae2df}.
 
-\else
-\bibitem{solver} I. Shumakov.
+\ifdefined\companion
+\bibitem{wrap} McNaughton, R.:
+\href{https://doi.org/10.1287/mnsc.6.1.1}{Scheduling with Deadlines and Loss Functions}.
+\emph{Management Science} 6(1), 1--12 (1959).
+
+\bibitem{nagel} Nagel, M., van Baalen, M., Blankevoort, T., Welling, M.:
+\href{https://arxiv.org/abs/1906.04721}{Data-Free Quantization Through
+Weight Equalization and Bias Correction}. ICCV (2019).
+
+\fi
+\bibitem{opencv} OpenCV contributors:
+\href{https://github.com/opencv/opencv/tree/49486f61fb25722cbcf586b7f4320921d46fb38e/samples/data}{Sample images},
+OpenCV 4.12.0.
+
+\ifdefined\companion
+\bibitem{shioura} Shioura, A., Strusevich, V.A., Shakhlevich, N.V.:
+\href{https://doi.org/10.1002/net.22202}{Generalizing Horn's Conditions for Preemptive Scheduling on Identical Parallel Machines via Network Flow Techniques}.
+\emph{Networks} 83(3), 527--546 (2024).
+
+\fi
+\bibitem{solver} Shumakov, I.:
 \href{https://github.com/Zararest/GPU/tree/00da1448c06d542bdb48e007cc2b026c4e8c2e40/PBQP}{PBQP CPU and CUDA solver},
 revision \texttt{00da1448}. See
 \href{https://github.com/Zararest/GPU/blob/00da1448c06d542bdb48e007cc2b026c4e8c2e40/PBQP/lib/GPU-solver.cu}{pass manager and reductions}.
 
-\bibitem{records} I. Shumakov and R. Glaz.
+\bibitem{records} Shumakov, I., Glaz, R.:
 \href{https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-applications}{Code, input revisions,
 counterexamples, file hashes and paired measurements}.
 Experiment archive, revision \texttt{a39afd53}.
 
-\bibitem{teacher} AbstractPhil.
-\href{https://huggingface.co/datasets/AbstractPhil/flux-schnell-teacher-latents/tree/faa32d849127af0f93e3bb774be811faaee30687}{FLUX.1-schnell teacher latents},
-first five shards of \texttt{train\_512}, revision \texttt{faa32d84}.
+\bibitem{graphs} Shumakov, I., Glaz, R.:
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/ff10eff7efc2b819667604076718ae1a3fa7652b/docs/pbqp-paper.md}{Residual PBQP experiments, solver and verification}.
+Tensor Inference Experiments, revision \texttt{ff10eff7} (2026).
 
-\bibitem{goldstein} R. F. Goldstein.
-Efficient rotamer elimination applied to protein side-chains and related
-spin glasses. \emph{Biophysical Journal}, 66(5), 1335--1340, 1994.
-\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC1275854/}{Full text}.
-
-\bibitem{taef1} madebyollin.
-\href{https://huggingface.co/madebyollin/taef1}{Tiny AutoEncoder for FLUX.1}.
-Model card and use for previews.
-
-\bibitem{anderson} A. Anderson and D. Gregg.
-Optimal DNN Primitive Selection with Partitioned Boolean Quadratic Programming.
-\href{https://arxiv.org/abs/1710.01079v2}{arXiv:1710.01079v2}, 2018.
-
-\bibitem{sparsegpt} E. Frantar and D. Alistarh.
-SparseGPT: Massive Language Models Can Be Accurately Pruned in One-Shot.
-\href{https://proceedings.mlr.press/v202/frantar23a.html}{ICML}, 2023.
-
-\bibitem{quantease} K. Behdin, A. Acharya, A. Gupta, Q. Song, S. Zhu,
-S. Keerthi and R. Mazumder. QuantEase: Optimization-Based Quantization
-for Language Models. \href{https://arxiv.org/abs/2309.01885}{arXiv:2309.01885}, 2023.
-
-\bibitem{gptq} E. Frantar, S. Ashkboos, T. Hoefler and D. Alistarh.
-\href{https://arxiv.org/abs/2210.17323}{GPTQ: Accurate Post-Training
-Quantization for Generative Pre-trained Transformers}. ICLR, 2023.
-
-\bibitem{quip} A. Tseng, J. Chee, Q. Sun, V. Kuleshov and C. De Sa.
-QuIP\#: Even Better LLM Quantization with Hadamard Incoherence and
-Lattice Codebooks. \href{https://proceedings.mlr.press/v235/tseng24a.html}{ICML}, 2024.
-
-\bibitem{mpq} Y. Chen, C. Liu, R. Shirkavand and H. Huang.
-\href{https://arxiv.org/abs/2610.32127}{MPQ: A Message-Passing View of Post-Training Quantization}.
-Preprint, 2026.
-
-\bibitem{parls} Z. Chen, P. Lin, H. Hu and S. Cai.
-ParLS-PBO: A Parallel Local Search Solver for Pseudo Boolean Optimization.
-\href{https://doi.org/10.4230/LIPIcs.CP.2024.5}{CP}, 2024.
-
-\bibitem{chils} E. Gro{\ss}mann, K. Langedal and C. Schulz.
-Concurrent Iterated Local Search for the Maximum Weight Independent Set Problem.
-\href{https://doi.org/10.4230/LIPIcs.SEA.2025.22}{SEA}, 2025.
-
-\bibitem{taesd} madebyollin.
-\href{https://github.com/madebyollin/taesd/tree/fdbae2df989db95761f482efb8977e1182fb68d2}{Tiny AutoEncoder for Stable Diffusion},
-revision \texttt{fdbae2df}.
-
-\bibitem{opencv} OpenCV contributors.
-\href{https://github.com/opencv/opencv/tree/49486f61fb25722cbcf586b7f4320921d46fb38e/samples/data}{Sample images},
-OpenCV 4.12.0.
-
-\bibitem{sphere} B. Hassibi and H. Vikalo.
-\href{https://doi.org/10.1109/TSP.2005.850352}{On the sphere-decoding algorithm I. Expected complexity}.
-IEEE Transactions on Signal Processing 53(8), 2005.
-
-\bibitem{sorted} D. W\"ubben, R. B\"ohnke, J. Rinas, V. K\"uhn and K.-D. Kammeyer.
-\href{https://www.ant.uni-bremen.de/en/publications/2044/}{Efficient algorithm for decoding layered space-time codes}.
-Electronics Letters, 2001.
-
-\bibitem{design} A. Alexanderian and A. K. Saibaba.
-\href{https://arxiv.org/abs/1711.05878}{Efficient D-optimal design of experiments for infinite-dimensional Bayesian linear inverse problems}.
-arXiv:1711.05878, 2017.
-
-\fi
-
-\bibitem{aqlm} V. Egiazarian, A. Panferov, D. Kuznedelev, E. Frantar,
-A. Babenko and D. Alistarh.
-\href{https://proceedings.mlr.press/v235/egiazarian24a.html}{Extreme Compression of Large Language Models via Additive Quantization}.
-ICML, 2024.
-
-\bibitem{portfolio} H. Kashgarani and L. Kotthoff.
-\href{https://doi.org/10.3233/FAIA230398}{Automatic Parallel Portfolio Selection}. ECAI, 2023.
-
-\bibitem{tb} ToulBar2 contributors.
+\bibitem{tb} ToulBar2 contributors:
 \href{https://toulbar2.github.io/toulbar2/ref/ref_python.html}{Cost function networks in Python}.
 \href{https://pypi.org/project/pytoulbar2/1.4.0.3/}{PyToulBar2 1.4.0.3}.
 
-\bibitem{profiles} E. D. Dolan and J. J. Mor\'e.
-\href{https://arxiv.org/abs/cs/0102001}{Benchmarking Optimization Software with Performance Profiles}.
-\emph{Mathematical Programming} 91, 201--213 (2002).
+\bibitem{quip} Tseng, A., Chee, J., Sun, Q., Kuleshov, V., De Sa, C.:
+QuIP\#: Even Better LLM Quantization with Hadamard Incoherence and
+Lattice Codebooks. \href{https://proceedings.mlr.press/v235/tseng24a.html}{ICML}, PMLR 235, 48630--48656 (2024).
 
 \ifdefined\companion
-\bibitem{horn} W. A. Horn.
-\href{https://doi.org/10.1002/nav.3800210113}{Some Simple Scheduling Algorithms}.
-\emph{Naval Research Logistics Quarterly} 21, 177--185 (1974).
+\bibitem{stationary} Valmadre, J., Sridharan, S., Lucey, S.:
+\href{https://jack.valmadre.net/papers/2014-accv-stationary/paper.pdf}{Learning Detectors Quickly with Stationary Statistics}.
+ACCV (2014).
 
-\bibitem{shioura} A. Shioura, V. A. Strusevich and N. V. Shakhlevich.
-\href{https://doi.org/10.1002/net.22202}{Generalizing Horn's Conditions for Preemptive Scheduling on Identical Parallel Machines via Network Flow Techniques}.
-\emph{Networks} 83(3), 527--546 (2024).
+\bibitem{ssim} Wang, Z., Bovik, A.C., Sheikh, H.R., Simoncelli, E.P.:
+\href{https://ece.uwaterloo.ca/~z70wang/research/ssim/}{Image Quality Assessment:
+From Error Visibility to Structural Similarity}.
+IEEE Transactions on Image Processing 13(4), 600--612 (2004).
 
-\bibitem{wrap} R. McNaughton.
-\href{https://doi.org/10.1287/mnsc.6.1.1}{Scheduling with Deadlines and Loss Functions}.
-\emph{Management Science} 6(1), 1--12 (1959).
-\else
-\bibitem{aspeed} H. Hoos, R. Kaminski, M. Lindauer and T. Schaub.
-\href{https://arxiv.org/abs/1401.1024}{Solver Scheduling via Answer Set Programming}.
-arXiv:1401.1024, 2014.
 \fi
+\ifdefined\companion\else
+\bibitem{sorted} W\"ubben, D., B\"ohnke, R., Rinas, J., K\"uhn, V., Kammeyer, K.-D.:
+\href{https://doi.org/10.1049/el:20010899}{Efficient algorithm for decoding layered space-time codes}.
+Electron. Lett. 37(22), 1348--1350 (2001).
 
-\bibitem{graphs} I. Shumakov and R. Glaz.
-\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/ff10eff7efc2b819667604076718ae1a3fa7652b/docs/pbqp-paper.md}{Residual PBQP experiments, solver and verification}.
-Tensor Inference Experiments, revision \texttt{ff10eff7} (2026).
+\fi
 \end{thebibliography}
 \endgroup

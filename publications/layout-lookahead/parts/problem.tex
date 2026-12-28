@@ -45,9 +45,12 @@ Online algorithms with advice~\cite{advice} measure how much
 information about an input suffices to attain a target cost.
 Explorable automata~\cite{explore} track several runs so that
 at least one succeeds. We use simultaneous candidate paths
-to compile a single executable route. For two layouts we can
-match the minimum number of candidates with a set of pairwise
-incompatible inputs, for any fixed read deadlines.
+to compile a single executable route. In zero-error coding with
+side information, graph coloring separates inputs that a decoder
+must distinguish~\cite{zero}. Here the decoder must act at successive
+deadlines and several paths may be optimal. We prove that with
+two layouts the largest set of pairwise conflicts determines
+the exact message count for every subset of inputs.
 
 \section{Request Streams and Irreversible Kernel Choices}
 \label{sec:model}
