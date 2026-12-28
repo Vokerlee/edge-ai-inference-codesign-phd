@@ -1,5 +1,25 @@
 # Evidence and submission checklist
 
+## Main results
+
+Use the numbered checks in the [review archive](README.md#review-archive).
+Apply each comparison to its own inputs.
+
+- Checks 6 and 7 verify the analytical examples. Check 22 bounds child
+  ordering on the 66 compact graphs. The comparison uses a fixed order
+  across each decoder. The best order can differ between graphs.
+- Checks 13, 14 and 16 establish the schedule and delay results in rounds.
+  Check 23 compares measured races with the ranking rule still available.
+- Check 5 covers complete export with four workers, including the reduced
+  triple search. Equal files are required within each matched comparison.
+- Check 24 verifies the third and fourth sets of 250 images. For each
+  file use the published RGB image as reference. Gains of 6.37%, −1.00%
+  and −5.50% are relative changes in mean squared error. The second
+  interval includes zero. Error against the FP32 output is a separate
+  quantity. Keep file size, fitting set and test set with the result.
+
+## Parallel search controls
+
 [Scheduling costs](parts/service.tex) · [Periodic dispatch and search changes](https://github.com/Vokerlee/tensor-inference-experiments/blob/5d95cc89c9cd917ff5e050ac79827a5e593980f1/reports/statistics/2026-12-28-pbqp-geometry/races/schedules/service.md)
 
 Check 17 verifies the fourteen batch sizes. Check 18 holds the visit
@@ -152,7 +172,7 @@ Use the [batched control](https://github.com/Vokerlee/tensor-inference-experimen
 for the 1.09 and 1.45 export ratios. They refer to a fixed mixed codebook
 and include writing the file. They do not measure switch optimization.
 
-## Primary application evidence for the abstract
+## Earlier codebook comparisons
 
 [The complete second shard](https://github.com/Vokerlee/tensor-inference-experiments/tree/401bdd9acec7a424fcf69ec8c5c1d321bb79c7e6/reports/statistics/2026-12-27-pbqp-confirmation) has
 250 new records. Check all three overlap keys. The primary metric
@@ -170,11 +190,11 @@ Do not present the smaller file as a working-memory bound.
 
 - [Fifth-shard decision](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-prospective) uses eight selection inputs followed by 120 test inputs. Check both choices, the six pairs of errors in the [ranking diagram](figures/selection.tex), the split hashes and all five contrasts. The zero contrasts use the same file. The 5.55% difference concerns calibration with the search held fixed.
 
-- [Reduced split control](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-reductions) checks all 18 fits per decoder. Compare the reduction with the variable-domain split loop on its own host. Retain the original fixed-loop ratios in the abstract.
+- [Reduced split control](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-reductions) checks all 18 fits per decoder. Compare the reduction with the variable-domain split loop on its own host. The current abstract compares exact export with the reduced triple search. The fixed-loop ratios describe earlier controls.
 - [Backend intervention](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-backend) holds the encoded inputs fixed. The [matched-input replay](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-choice) also compares the earlier fourth-shard files on the same 125 inputs. These are diagnostic samples. Selection windows overlap and supply no new test inputs.
 
-- [Independent enumeration](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-census) certifies all 264 archived scores. Deduplicate costs before counting 226 different tables. Recompute the [witnesses](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-distance) behind Figure 6 from tables 47b8a624 and 2dd71081. Do not equate distances from an incumbent with unavoidable steps for all solvers.
-- [Pairwise search](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-challengers) reuses the third shard. The [fourth shard](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-domain) changes the files and data and reverses the relative error. Keep both signs together in the main results. For the separate codebook result in the abstract retain both baselines and the refitting count. Use the adjusted intervals for the four planned comparisons.
+- [Independent enumeration](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-census) certifies all 264 archived scores. Deduplicate costs before counting 226 different tables. Recompute the [witnesses](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-distance) for the two proposal examples from tables 47b8a624 and 2dd71081. Do not equate distances from an incumbent with unavoidable steps for all solvers.
+- [Pairwise search](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-challengers) reuses the third shard. The [fourth shard](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-domain) changes the files and data and reverses the relative error. Keep both signs together in the main results. For the earlier codebook result retain both baselines and the refitting count. Use the adjusted intervals for the four planned comparisons.
 - [Traversal scheduling](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-parallel) uses distinct hosts from the solver timing experiment. Compare concurrent and serial factor construction within the same library. Never multiply timing ratios from separate experiments.
 
 - [Third-shard test](https://github.com/Vokerlee/tensor-inference-experiments/tree/614cae50b7e6f9ef33f346385906ccfc865255d8/reports/statistics/2026-12-27-pbqp-third). Preserve all four planned contrasts and the 98.75% paired intervals. The 215 wins and 6.37% reduction concern published-image MSE for a fixed TAEF1 fit. The 218 strict cost gains are rows of the local objective under descent inputs.

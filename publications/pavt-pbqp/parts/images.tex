@@ -22,12 +22,14 @@ A width-64 beam with nine starts took 23\% and 31\% of exact
 search time on fixed inputs. The companion gives the controls and
 an exponential width obstruction for one start~\cite{graphs}.
 
-We tested complete TAEF1 files of 524,108 bytes with two disjoint
-sets of 250 FLUX.1-schnell latents~\cite{teacher,records}. We compared
-decoded images with the original floating-point decoder on the
-same latents. Relative to single-position descent, exact fitting
-reduced mean image MSE by 6.37\% on one set and increased it by
-1.00\% on the other. On the second set it increased MSE by 5.50\%
-relative to two-position descent. The fitted files also differed
-between studies, so the change cannot be attributed to the inputs
-alone. The companion gives paired intervals and the refitting controls.
+We evaluated 524,108-byte TAEF1 files on two disjoint sets of 250
+FLUX.1-schnell latents~\cite{teacher,graphs}. We compared the clipped
+RGB output with the published image for each latent. Gain is one
+minus the ratio of exact to control mean image MSE. Against
+single-position descent the gains were $6.37\%$ and $-1.00\%$
+(98.75\% paired bootstrap intervals $[4.74,8.14]\%$ and
+$[-2.59,0.49]\%$). Against two-position descent on the second
+set the gain was $-5.50\%$ ($[-7.63,-3.72]\%$). Intervals use
+20,000 resamples per set with adjustment for four contrasts.
+The fitted files also changed between studies, so the difference
+cannot be attributed to the test inputs alone.
