@@ -15,11 +15,9 @@ including $d_i(0)=0$. Define the centered Gram matrix and score
 \end{align}
 Here $n$ counts vertices, $m$ counts labels per vertex and the
 floor is in the units of the original loss. The scale is common
-to the graph. Use decreasing $S_i$ and break ties in vertex order.
+to the graph. We sort by decreasing $S_i$ and break ties by vertex index.
 The logarithmic determinant is a standard measure of volume in
-experimental design~\cite{design}. We use it to order the label
-sets before triangularization. If $\lambda_j$ are the eigenvalues
-of $G_i$, the score sums $\log(1+\lambda_j/\tau)$. At fixed
+experimental design~\cite{design}. For eigenvalues $\lambda_j$ of $G_i$ the score sums $\log(1+\lambda_j/\tau)$. At fixed
 total spread, dividing a positive eigenvalue between two directions
 increases this sum. For two labels the only possible nonzero
 eigenvalue is half the squared distance between the alternatives.
@@ -58,6 +56,6 @@ integer units. Conditional spread visited fewer prefixes than volume
 but took longer including setup. Volume reduced the aggregate
 count relative to physical order on both decoders. We retained it
 for the full experiment, where the metric is available before
-factorization. Keep the initial descent result if no strict
-improvement exists. Otherwise take the lexicographically first
-minimizer in physical order.
+factorization. Absent strict improvement, we retain the initial descent result.
+After improvement we take the lexicographically first minimizer
+in physical order.

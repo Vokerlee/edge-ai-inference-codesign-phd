@@ -1,23 +1,19 @@
 \section{Introduction}
 
-Partitioned Boolean quadratic programming (PBQP) chooses one label
-per vertex to minimize individual and pairwise costs. Nine vertices
-with nine labels each admit $9^9$ assignments. For a batch of such graphs,
-workers can explore different vertex orders on one graph or solve
-separate graphs. The relative cost of these strategies depends on
-the information available to select an order.
+Partitioned Boolean quadratic programming (PBQP) assigns one
+label per vertex to minimize individual and pairwise costs.
+When solving many graphs, workers can compete to prove the
+optimum of one graph or solve different graphs in parallel.
+The first strategy can reduce the time to a proof but duplicates
+work. The second depends on choosing a good search order for
+each graph.
 
-For squared residuals, inner products of mutually exclusive
-labels can guide the search even though they never enter the
-discrete objective. We use this information to select an order,
-derive resource bounds for parallel search and measure the
-cost of attaining the best worst-case completion ratio.
-
-Our application is compression of image decoders~\cite{taef1}.
-Rounding errors in one filter can reinforce or cancel each other.
-We recombine filter coefficients from several rounding orders.
-Each graph represents one output channel at fixed inputs and
-storage. We assess local optimality and image quality separately.
+We study this trade-off for squared residuals. Inner products
+between mutually exclusive labels affect search bounds even
+though they never enter the discrete cost. We use them to order
+vertices, derive resource bounds for parallel schedules and
+measure throughput when compressing image decoders~\cite{taef1}.
+We evaluate the resulting files separately from graph optimality.
 
 \subsection{The Optimization Problem}
 
