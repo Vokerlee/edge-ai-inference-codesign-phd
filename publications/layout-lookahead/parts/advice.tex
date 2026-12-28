@@ -1,0 +1,140 @@
+\section{Replacing preview by one message}
+\label{sec:advice}
+
+Suppose a producer knows the whole precision plan before launch.
+Sending all kernel identifiers would solve the dispatch problem.
+Can a shorter message suffice if the consumer still sees each
+request as it arrives? This model applies, for example, to a plan
+chosen upstream for an input batch. It requires information that
+may be unavailable when later requests depend on activations
+still to be computed.
+
+Fix nondecreasing read deadlines $i\le d_i\le n$. The producer
+sends one index from $M$ possibilities before the first block.
+The index selects a deterministic dispatcher. It sees requests
+through $d_i$ before choosing block $i$, since reading up to the
+deadline never hurts. Exactness requires that each word have at
+least one index giving an optimal path. Denote the minimum alphabet
+size by $M^*$. A fixed-length code costs $\lceil\log_2 M^*\rceil$
+extra bits. These bits do not replace the precision requests.
+In Fig.~\ref{fig:tiny} a single bit can identify the first exit.
+If no preview is allowed, the two requests force different exits
+and one bit is necessary.
+
+\subsection{The most information any chain can require}
+
+\begin{theorem}[Worst case]
+\label{thm:segments}
+Allow $q$ layouts. Starting at $t_0=0$, put
+$t_{a+1}=d_{t_a+1}$ until $t_s=n$. For any chain, $M^*\le q^{s-1}$.
+For every such calendar some chain attains equality. In particular,
+for $d_i=\min(n,i+h)$ the largest possible $M^*$ is
+$q^{\lfloor(n-1)/(h+1)\rfloor}$.
+\end{theorem}
+
+\begin{proof}
+Divide the chain at $t_1,\ldots,t_{s-1}$. The first decision of
+each segment already sees all requests in it. Send the internal
+boundary layouts of one optimal path. Minimize each segment
+between those boundaries, including the terminal cost in the last
+segment. Any strict improvement would contradict optimality.
+
+For equality, the first block of each segment may freely select
+its exit. All other blocks preserve the layout. Except in the
+first segment, the first block also charges one if its incoming
+layout differs from its request in a $q$-letter alphabet and
+zero otherwise. Set all other costs to zero. An offline path pays
+zero. At the start of segment $a<s$ it must select the request
+at the start of segment $a+1$, still unseen. Fix all other letters.
+Any two distinct sequences of the $s-1$ tests force different
+choices at the segment preceding their first difference. They
+therefore need different messages.\qed
+\end{proof}
+
+\subsection{The minimum for a given two-layout chain}
+
+Return to two layouts. Join words $w,w'$ by an edge if, at some cut
+$i$, they agree through $d_i$ but force opposite layouts in
+Eq.~\eqref{eq:optimal}. Call this the conflict graph. A clique is
+a set of pairwise adjacent words. No two words in a clique can
+share a message.
+
+\begin{theorem}[Message certificate]
+\label{thm:advice}
+For every nonempty word set, $M^*$ is the
+maximum clique size. Thus the conflict graph is perfect. Its
+chromatic and clique numbers agree on every induced subgraph.
+\end{theorem}
+
+\begin{proof}
+Form an observation tree. At depth $i$ a node specifies the
+requests through $d_i$, with $d_0=0$. Each message still in use
+defines one path to the node. We may discard paths that cannot
+help. In particular, keep only prefixes of minimum cost for
+their layout. A costlier prefix cannot be optimal.
+
+For a child $c$ at depth $i+1$ and exit $f$, let $P_c(f)$ contain
+the reachable parent layouts $p$ satisfying
+\[
+ U_i(p)+c_{i+1}(p,m_{i+1},f)=U_{i+1}(f)<+\infty .
+\]
+For a set $F$ of exits, take the union $P_c(F)$.
+Paths arriving in the same layout can substitute for each
+other since future costs depend only on that layout.
+
+At each node compute requirements $L,R,K$. If $x_p$ paths
+end in layout $p$, the supply suffices whenever
+\[
+ x_0\ge L,\qquad x_1\ge R,\qquad x_0+x_1\ge K .
+\]
+At a leaf $K=1$. Set $L=1$ only if layout 0 alone is optimal
+including the final conversion, and $R=1$ only if layout 1 alone
+is optimal. Otherwise the corresponding minimum is zero.
+
+Write $D_c(\{0\})=L_c$, $D_c(\{1\})=R_c$ and
+$D_c(\{0,1\})=K_c$. For $p=0,1$ put
+\[
+ B_p=\max_{c,F:\ P_c(F)=\{p\}}D_c(F),\qquad
+ (L,R,K)=\left(B_0,B_1,\max\{B_0+B_1,\max_c K_c\}\right),
+\]
+where $c$ ranges over children and $F$ over nonempty exit sets.
+An empty maximum is zero.
+Unreachable exits have zero individual requirement.
+
+To prove sufficiency, once a child is observed let
+$z_f=\sum_{p\in P_c(f)}x_p$. The recurrence ensures
+$z_0\ge L_c$, $z_1\ge R_c$ and at least $K_c$ distinct paths in
+their union. Send $\max(L_c,K_c-z_1)$ paths to exit 0 and the
+rest of $K_c$ to exit 1. Each target fits its supply and satisfies
+its individual minimum. Allocate exits with just one possible
+parent first. When both can use the same parent only, the union
+bound covers their sum. All remaining demands can use either
+parent. Reuse the same supply at different children, since these
+observations are distinguishable. At the root all $K$ paths
+start at $p_0$.
+
+For necessity, maintain a clique of size $K$ and two cliques
+of sizes $L,R$ forcing the respective current layout. These
+exist at a leaf. A positive $B_p$ inherits the corresponding
+child clique. Every optimal path for its words passes through
+$p$, since all their allowed child exits require that predecessor.
+The two forced cliques can be united. Every cross pair agrees on
+the observations and forces opposite layouts at this node.
+Taking the larger of that union and a largest child clique
+certifies $K$. At the root the other layout is unreachable,
+so the union introduces no spurious conflict. This proves the
+matching bound. Choosing a valid message for each word therefore gives an optimal
+coloring, and the argument applies to every subset.\qed
+\end{proof}
+
+\paragraph{Encoding and execution.}
+Order the surviving paths within each layout. Each child partitions
+each list into consecutive ranges for exits 0 and 1, dropping unused
+indices. Concatenate incoming ranges in parent order. The encoder
+follows the word and traces the sole surviving index at the leaf
+back to the root. The decoder follows only this index forward.
+Given compiled ranges, each pass takes linear time. Equal normalized
+prefix costs and pending requests permit subtree reuse for the
+product alphabet. Compilation can still require exponentially many
+states. We tabulate the chosen kernel and successor for each
+state and mask, merging identical rows backwards.

@@ -10,9 +10,10 @@ start without sacrificing the best attainable cost?
 
 For chains with two boundary layouts we characterize the earliest
 possible decision at every cut, count the sequences requiring a
-given delay and price shorter deadlines. We ask which flags a
-controller must announce early, how release times affect the answer
-and whether preview can compensate for uncertain costs.
+given delay and price shorter deadlines. When the producer knows
+the request sequence, we determine the least information it must
+send in advance for each allowed delay. The proof gives a compact
+certificate whenever a smaller message is impossible.
 
 \subsection{Related work}
 
@@ -36,6 +37,14 @@ coalesce~\cite{viterbi}. Our cost tables specify the remaining horizon
 and the legal future transitions. They can rule out a continuation
 before all surviving paths coalesce. We use the binary boundary to
 obtain a converse for each individual request prefix.
+
+Online algorithms with advice~\cite{advice} measure how much
+information about an input suffices to attain a target cost.
+Explorable automata~\cite{explore} track several runs so that
+at least one succeeds. We use simultaneous candidate paths
+to compile a single executable route. For two layouts we can
+match the minimum number of candidates with a set of pairwise
+incompatible inputs, for any fixed read deadlines.
 
 \section{A request stream and an irreversible choice}
 \label{sec:model}

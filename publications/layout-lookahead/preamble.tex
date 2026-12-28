@@ -1,0 +1,25 @@
+\documentclass[a4paper,runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+    pdfauthor={Roman Glaz}
+}
+\urlstyle{same}
+\newcommand{\argmin}{\mathop{\mathrm{arg\,min}}}
+\newcommand{\layouts}{\{0,1\}}
+\newcommand{\pref}{\mathcal{P}}
+\newcommand{\words}{\mathcal{W}}
+\newcommand{\opt}{\mathrm{OPT}}
+\definecolor{ink}{HTML}{18384C}
+\definecolor{focus}{HTML}{006957}
+\tikzset{
+    flow/.style={-{Stealth[length=2mm]},draw=ink,semithick},
+    box/.style={draw=ink,rounded corners=1.5pt,inner sep=4pt,align=center},
+    chosen/.style={box,draw=focus,fill=focus!7}
+}

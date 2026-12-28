@@ -28,12 +28,16 @@ jobs:
                   set -eu
                   mkdir proof
                   make || { cp -f build/*.log proof/ || true; exit 1; }
-                  cp ../layout-lookahead.pdf build/article.log proof/
+                  cp ../layout-lookahead{,-sensitivity}.pdf build/{article,sensitivity}.log proof/
                   pdftotext -layout build/article.pdf proof/text.txt
                   python3 -B ../scripts/check_conference_pdf.py build/article.pdf
                   python3 -B ../scripts/package_manuscript.py build/article.pdf proof/layout-lookahead-source.zip
                   pdftoppm -scale-to 940 -png build/article.pdf proof/page
-                  if grep -E 'undefined references|undefined citations|Missing character|Overfull|LaTeX Warning: (Reference|Citation|Label)' build/article.log || grep -F '??' proof/text.txt; then
+                  pdftotext -layout build/sensitivity.pdf proof/sensitivity-text.txt
+                  python3 -B ../scripts/check_conference_pdf.py build/sensitivity.pdf
+                  python3 -B ../scripts/package_manuscript.py build/sensitivity.pdf proof/layout-lookahead-sensitivity-source.zip
+                  pdftoppm -scale-to 940 -png build/sensitivity.pdf proof/sensitivity-page
+                  if grep -E 'undefined references|undefined citations|Missing character|Overfull|LaTeX Warning: (Reference|Citation|Label)' build/{article,sensitivity}.log || grep -F '??' proof/*text.txt; then
                       exit 1
                   fi
             - uses: actions/upload-artifact@v4
