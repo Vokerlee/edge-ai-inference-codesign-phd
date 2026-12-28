@@ -1,0 +1,112 @@
+\section{Protecting a static race after recalibration}
+\label{sec:protect}
+
+\paragraph{The original comparison.}
+We froze the schedules from the preceding section. For a static
+control with $p$ workers, select the $p-1$ fixed orders that
+minimize misses together with volume on the original 4,224 graphs.
+Use the lexicographically first increasing index list in a tie.
+Keep one worker per order. A cyclic control instead walks all
+32 orders repeatedly, serving one expansion each on the $p-1$
+workers before wrapping around. It can keep all backups live.
+These controls match worker counts, with no common storage limit.
+
+For the new capture we kept the TAEF1 decoder and replaced
+the eight encoded photographs with the central $16\times16$
+crops of the first eight generated codes in the archived
+FLUX.1-schnell calibration~\cite{teacher,graphs}. We checked
+their hashes and reran all orders on every output graph.
+These codes had been used for a separate decoder study.
+None of the new expansion counts entered schedule selection.
+A different host can also change the tables.
+
+Table~\ref{tab:changed} counts graphs finishing after $2m$,
+where $m$ is recomputed separately on every graph. Volume alone
+missed 165 original and 92 new deadlines. The cyclic controls
+with volume missed 92 new deadlines at all three worker counts.
+Rotating eight workers through only the 32 fixed orders missed
+all 2,112 new deadlines despite its uniform factor of four.
+At five workers the static control missed fewer deadlines on the
+new capture but its worst ratio was higher. The choice of loss
+matters even on a single collection.
+
+\begin{table}[htbp]
+ \caption{Frozen schedules and their static controls. The ratio is
+ the largest number of rounds divided by $m$ on the new capture.}
+ \label{tab:changed}
+ \centering\small
+ \begin{tabular}{@{}rlrrr@{}}
+ \toprule
+ Workers & Rule & Original misses & New misses & Worst ratio\\
+ \midrule
+ 5 & Resume & 0 & 32 & 4.24\\
+ 5 & Static & 8 & 9 & 5.21\\
+ 6 & Restart & 0 & 15 & 4.24\\
+ 6 & Static & 3 & 7 & 3.73\\
+ 8 & Fallback & 0 & 42 & 3.77\\
+ 8 & Static & 0 & 6 & 3.73\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\paragraph{Design after this comparison.}
+A timetable protects a race if it never takes more rounds on
+any positive integer count vector. Protecting a search in the
+race requires giving it one slot per round. Otherwise it could
+be the sole winner on the first round it misses. Hence, after
+reserving these workers, Eq.~\eqref{eq:forced} need only cover
+graphs that the entire protected race misses.
+
+The protected five use volume and orders 0, 14, 17 and 20.
+Their eight original misses include three TAEF1 graphs with
+the following eligible orders and work requirements. We index
+channels from zero within each decoder~\cite{graphs}.
+\[
+\begin{array}{ccl}
+ \text{Graph}&\text{Deadline}&\text{Order (work)}\\
+ 808&2932&3\,(1466)\\
+ 1375&3476&5\,(2318),\ 6\,(3430),\ 9\,(1738)\\
+ 1646&2586&6\,(2119),\ 7\,(1501),\ 8\,(1578),\ 10\,(2051),\ 11\,(1293)
+\end{array}
+\]
+As shown in the main paper, these graphs rule out just one spare
+worker. Two suffice even when we also protect order 6. Denote
+this six-way race by $S$. Only graphs 105, 808 and 1184 remain.
+Schedule A in Fig.~\ref{fig:seven} meets all three deadlines.
+
+\input{figures/seventh}
+
+\paragraph{Two ties with different guarantees.}
+Keep $S$ protected, allow seven workers and require all original
+deadlines. Compare the number of rounds with the time to the
+first proof in an eight-way reference race. Require a factor
+bound on \emph{every} positive count vector. Both reference
+races below have zero misses on the original graphs.
+
+For $S$ plus orders 3 and 15, one of these two must miss round
+one. Giving it work one and making every rival expensive forces
+a factor of at least two. Schedule A attains two.
+
+For $S$ plus orders 3 and 5, the sharp factor is $19/5$.
+A smaller factor would require ten steps each of 3 and 5
+by round 37, since either could win alone at step ten.
+Graph 105 also needs 35 steps of order 5, 18 of 15, or 31 of
+22 by round 36. Even sharing the first ten steps on 5, these
+options require at least 45, 38 or 51 slots by round 37.
+Only 37 are available.
+
+Schedule B attains the bound. Through $k=9$, orders 3 and 5
+receive step $k$ at rounds $4k-3$ and $4k-2$. Both are at most
+$19k/5$. Their tenth steps arrive at 37 and 38. Subsequent
+steps take at most three additional rounds each. Order 15
+finishes graph 105 by round 36 and order 3 reaches 1,466 and
+1,474 expansions before rounds 2,932 and 2,948 respectively.
+This establishes both the deadline and the comparison guarantee.
+It does not assume that arbitrary count vectors occur in a decoder.
+
+On retrospective replay the two schedules miss six new deadlines
+each, compared with seven for $S$. They improve on $S$ on only
+one and four new graphs respectively. The two eight-way races
+also miss six. The result concerns the cost of a guarantee.
+The counts give little reason to add workers for mean throughput
+on this capture alone.

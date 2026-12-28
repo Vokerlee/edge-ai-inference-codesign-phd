@@ -316,6 +316,51 @@ capacities admit an integral flow. Pack its amounts consecutively
 across worker rows in each interval~\cite{wrap}. A split order
 cannot overlap itself since it fits within one row.
 
+\paragraph{Eliminating all service variables.}
+There is a shorter feasibility test once a winner $j(g)$ is
+selected for each missed graph. Assume $w_{g,j(g)}\le D_g$.
+For each backup order $j$ define
+\[
+ A_j(T)=\max\bigl(\{0\}\cup\{a_{gj}(T):j(g)=j\}\bigr).
+\]
+The minimum number of backup workers with free migration is
+\begin{equation}
+ \max_{T\in\{D_g\}}\left\lceil\frac{\sum_j A_j(T)}{T}\right\rceil,
+ \label{eq:forced}
+\end{equation}
+or zero if there are no misses. Each order pays for its longest
+required prefix only once. Minimizing this expression over eligible
+assignments gives an exact formulation without time slots.
+
+\paragraph{Proof.}
+Necessity follows by counting work forced by $T$. For sufficiency
+we apply the network cut argument for preemptive scheduling~\cite{horn,shioura} to multiple milestones of the same search.
+In the preceding flow network, use one interval per round. Each
+increase in required work has an arc from the source with capacity
+equal to its size, and unbounded arcs to its order's slots through
+its deadline. Each slot sends at most one unit to its round. Every
+round sends at most $b$ units to the sink.
+
+Fix a finite cut with $T$ rounds on the source side.
+For order $j$ let
+$d$ be the latest deadline among its increases on the source side.
+All its slots up to $d$ must also be on that side. At least
+$\max(0,d-T)$ of their unit arcs cross the cut. The sum of the
+source-side increases of $j$ is at most the largest work required
+through $d$. Subtracting $\max(0,d-T)$ leaves at most $A_j(T)$.
+An order without a selected increase contributes zero. The cut
+capacity is therefore at least total demand plus
+$bT-\sum_j A_j(T)$. Between consecutive deadlines, each $A_j$
+is a maximum of constants and affine functions, hence convex.
+The inequality $\sum_j A_j(T)\le bT$ at zero and the deadlines
+implies it at every intermediate round. All cuts thus carry the
+full demand. Integral flow supplies the schedule, with earlier
+milestones consuming the earliest assigned slots.\par
+
+We checked Eq.~\eqref{eq:forced} against direct enumeration on
+10,648 cases with three orders, up to two distinct milestones per
+order and a horizon of three rounds~\cite{graphs}.
+
 \paragraph{Matching bounds.}
 The schedules in Table~\ref{tab:capacity} use a dedicated volume
 worker. The lower bounds allow even that worker to switch. A
@@ -402,6 +447,30 @@ never exceeds the deadline. Serve the increases in deadline
 order. This meets the same twofold target on five workers
 with two storage slots on each backup worker. Only the first
 construction claims minimum storage.
+
+\paragraph{Discarding a state can save a slot.}
+Allow an order to start again from its root. Only progress in
+one attempt can certify a win. Apply the interval argument to
+each attempt separately. Overlapping copies of the same order
+can be replaced by one uninterrupted run over their union,
+which delivers every required prefix no later.
+
+The eleven graphs used above now fit on five backup workers.
+For a lower bound take the fourteen graphs listed in the restart
+record~\cite{graphs}. Assign each graph to an eligible order and
+either an existing attempt of that order or a fresh attempt.
+There is no need to represent attempts with no assigned graph.
+This covers arbitrarily many restarts. Apply the same deadline
+packing test at each step. Four backup workers are impossible
+after enumerating 11,874 distinct assignment states.
+
+Twelve uninterrupted attempts on five backups suffice for all
+4,224 graphs. For example, order 14 runs for 267 rounds at time
+zero. At time 2,187 it starts over and receives 97,840 rounds.
+The latter attempt cannot finish a graph requiring 97,841 steps.
+Including volume, the minimum peak is therefore six states when
+workers are unrestricted. Whether five workers can achieve this
+peak is open.
 
 \subsection{How much protection must a fitted schedule give up?}
 \label{sec:fallback}

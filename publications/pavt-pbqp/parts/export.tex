@@ -164,6 +164,40 @@ exceeding four workers' capacity of 29,224.
 Order 15 retires after 18 rounds. Orders 0, 3, 6, 14, 17 and 20
 share four backup workers. Including volume, this schedule meets
 all deadlines with eight rules, seven live states and five workers.
-A second five-worker schedule avoids migration but uses more
-storage. The companion
-gives the constructions and a bound for unobserved counts~\cite{graphs}.
+Allowing restarts lowers minimum storage to six states with
+enough workers. The companion gives both proofs~\cite{graphs}.
+
+\subsection{Protecting a static race}
+
+Select four fixed backups minimizing misses on these graphs,
+breaking ties lexicographically. With volume, orders 0, 14, 17
+and 20 miss eight deadlines. The five-worker timetable misses none.
+On another TAEF1 fit from eight generated latent crops~\cite{teacher},
+the ranking reverses. Of 2,112 new graphs the static race misses
+nine deadlines and the timetable misses 32.
+
+\paragraph{Can we guarantee never to delay this race?}
+For arbitrary positive counts, each protected search must run
+every round. If it skips round $t$, give it count $t$ and
+all other searches larger counts. The static race finishes first.
+
+One spare worker cannot cover three original TAEF1 graphs.
+Number channels across layers from zero. The eligible orders are
+\[
+\begin{array}{crrl}
+ g & D_g & m_g & \text{Orders meeting }D_g\\
+ 808 & 2932 & 1466 & 3\\
+ 1375 & 3476 & 1738 & 5,\ 6,\ 9\\
+ 1646 & 2586 & 1293 & 6,\ 7,\ 8,\ 10,\ 11
+\end{array}
+\]
+Distinct winners need at least 4,497 rounds by 3,476. Sharing
+order 6 instead needs 3,430 rounds for graph 1375 alone, plus
+1,466 for graph 808.
+
+Two extra workers suffice. Run order 6 continuously. Only three
+deadlines remain. Order 15 needs 18 expansions by round 36 and
+order 3 needs 1,466 by 2,932 and 1,474 by 2,948. Alternating
+the two orders meets all three. This seven-worker schedule was
+designed after the transfer test. On replay it misses six new
+deadlines, as many as the eight-worker static control.
