@@ -1,26 +1,23 @@
 \begin{abstract}
-A neural network runtime may have to select a kernel before the
-next precision request exists. For chains with two tensor layouts,
-we construct a dispatcher that minimizes total profiled cost and
-commits each decision as soon as the observed requests permit.
+A neural network runtime may receive a precision request only
+after the preceding block has produced its output. The fastest
+kernel for that block can then leave the tensor in a layout that
+requires an expensive conversion. We determine when a dispatcher
+can commit to a kernel while matching the minimum total profiled
+cost of a planner that knows every request.
 
-We maximize the number of precision plans permitting immediate
-dispatch. On sixteen ResMLP profiles, independently fixing or
-freeing each of 36 binary precision flags admits at most
-33,554,432 plans. Allowing dependencies within blocks raises the
-maximum to 2,418,647,040. The resulting interface excludes the
-all-FP32 plan. Greedy dispatch is optimal on both interfaces even
-when each block uses any of twenty measured cost tables.
-Online and offline kernel sequences and outputs agreed in 200
-executions with activation-dependent requests.
+For chains with two boundary layouts, a pair of request sequences
+certifies every necessary delay. When the runtime cannot wait, we
+construct conditional menus that maximize the number of
+immediately executable precision plans while preserving the option
+to return to FP32 after any prefix. On all twenty ResMLP profiles,
+the resulting menus contain every feasible plan under this
+requirement. In one two-thread profile a 608-byte table admits
+over 43 billion plans compared with 150 million for independent
+block menus. Both designs admit all plans on seven profiles.
 
-If the sender knows the plan, the minimum number of initial
-messages eliminating preview equals the largest number of
-pairwise conflicting request sequences. At the original bit rate
-after the first packet, joint coding with one redundant bit
-reduces the worst initial read from linear to logarithmic in
-chain length. On two ResMLP profiles,
-increasing the payload from 36 to 37 bits reduces the minimum
-initial read from 12 to 6 and from 11 to 7 bits.
+For plans known before execution, we prove that the minimum number
+of initial messages replacing preview equals the largest number of
+pairwise conflicting plans. Two ResMLP profiles require six bits.
 \keywords{Kernel selection \and Tensor layout \and Online algorithms \and Lookahead}
 \end{abstract}

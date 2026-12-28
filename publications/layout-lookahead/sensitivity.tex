@@ -9,7 +9,7 @@
 \institute{Moscow Institute of Physics and Technology, Dolgoprudny, Russia}
 \maketitle
 
-\noindent\textit{Supplement to Minimum Lookahead and Message Length for Optimal Kernel Selection in Neural Networks}
+\noindent\textit{Supplement to Optimal Kernel Dispatch for Neural Networks with Streaming Precision Requests}
 
 \section{Scope and notation}
 In the main paper the runtime knows the price of each kernel.
@@ -21,6 +21,7 @@ Section~\ref{sec:loss} fixes one known table and varies the message length.
 Section~\ref{sec:repertoires} studies the choice of precision modes.
 Section~\ref{sec:immediate} derives the largest immediate interfaces.
 Section~\ref{sec:recovery} allows requests to depend on earlier choices and derives the fallback test.
+Section~\ref{sec:joint} gives the packet capacity and a sharp initial read bound.
 Section~\ref{sec:bytes} compares two encodings under byte transfers.
 Section~\ref{sec:coverage} tests the compiled initial-message tables.
 Section~\ref{sec:source} bounds the information needed at the sender.
@@ -56,6 +57,7 @@ test checks transfer across time.
 \input{parts/synthesis}
 \input{parts/recovery}
 \input{parts/release}
+\input{parts/packets}
 \input{parts/bytes}
 \input{parts/coverage}
 \input{parts/sender}

@@ -1,19 +1,21 @@
 \section{Introduction}
 
-The fastest kernel for one layer may require a costly layout
-conversion before the next. With a fixed precision plan a compiler
-can minimize the combined cost of kernels and conversions.
-During inference a controller may instead specify precision
-as execution proceeds. The runtime must then decide whether
-to launch a kernel or wait for further requests.
+A mixed-precision runtime may switch a block to single precision
+(FP32) after inspecting its input. Two implementations of the
+preceding block produce the same logical tensor in different
+layouts. The cheaper one can require an extra transpose at the
+next block. An offline compiler can price both paths. At runtime,
+waiting for the next precision request may prevent the very
+computation that would generate it.
 
-For two boundary layouts we determine when each decision first
-preserves the offline optimum. If the next request depends on
-the current output, waiting may prevent execution. We derive
-the largest sets of precision choices allowing immediate dispatch.
-For plans known upstream we bound the information required by
-each deadline. We evaluate the information bounds on MobileNetV2
-and ResMLP and test activation feedback on ResMLP.
+We study how much of a precision plan a dispatcher needs to
+match the offline cost. For two layouts we determine the earliest
+possible decision at each cut. When no preview is possible, we
+derive the largest conditional menus that preserve the option
+to return to FP32 after any prefix. When a producer knows the
+entire plan, a conflict graph determines how many distinct
+messages suffice in place of preview. We evaluate the results
+on MobileNetV2 and ResMLP.
 
 \subsection{Related Work}
 
@@ -30,9 +32,9 @@ related to regret determinization for weighted automata~\cite{regret}
 and optimal synthesis from weighted specifications~\cite{synthesis}.
 We bound the number of future letters needed for zero excess cost.
 Brenguier~\cite{assumptions} orders sufficient environmental
-assumptions by language inclusion. For immediate dispatch we
-maximize cardinality over products of per-block request sets.
-Inclusion-maximal products can differ arbitrarily in size.
+assumptions by language inclusion. We maximize the number of admissible plans and give a test
+for when a single dispatcher accepts every individually feasible
+plan under mandatory fallback.
 Online Viterbi decoding can release past labels when surviving paths
 coalesce~\cite{viterbi}. Our cost tables specify the remaining horizon
 and the legal future transitions. They can rule out a continuation

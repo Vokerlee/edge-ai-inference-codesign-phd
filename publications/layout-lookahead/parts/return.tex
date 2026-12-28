@@ -1,0 +1,60 @@
+\section{Immediate Dispatch with an FP32 Fallback}
+\label{sec:return}
+
+Suppose the controller must remain free to select FP32 for the
+rest of the network. Write 0 for the corresponding request.
+Require that after each allowed prefix $u$, the word
+$u0^{n-|u|}$ also be allowed. This condition permits a later
+return to low precision. It cannot undo earlier rounding.
+
+\paragraph{Example.}
+Use Fig.~\ref{fig:tiny} for first request 0 and identify $A,B$
+with 0 and 1. Add first request 1, which forces layout 1 at cost
+one. To permit 00 the dispatcher must choose layout 0 after 0.
+Then 01 costs four instead of one and must be excluded. After
+1 either continuation is optimal from the forced layout. Thus
+$\{00,10,11\}$ is feasible. A product containing 00 admits at
+most two words. Concatenating $k$ copies with a common reset
+layout gives $3^k$ versus $2^k$. Each copy can be optimized
+separately because a loss in one cannot be offset in another.
+
+\paragraph{Compilation.}
+Fix a profile. Compute $R_i(f)$, the remaining cost for the
+all-zero suffix, by Eq.~\eqref{eq:back}. Suppose the actual
+layout before block $i$ is $p$. Update $U_i$ for a candidate
+request $m$ using all prefix paths. Admit an exit $f$ precisely if
+\begin{equation}
+ U_{i-1}(p)+c_i(p,m,f)+R_i(f)
+ =\min_q\{U_i(q)+R_i(q)\}.
+ \label{eq:return}
+\end{equation}
+The left side commits to the actual prefix and the proposed
+exit. The right side optimizes the same completed word offline.
+
+\begin{theorem}[Largest recoverable menu]
+Start at $p_0$. Among the exits passing Eq.~\eqref{eq:return},
+take the largest continuation count for each mask, with zero
+for an empty set. Sum over masks and use one at the terminal
+cut. The resulting count is the largest possible number of
+plans. If replacing every maximum by a sum gives the same
+root count, the selected language contains every feasible one.
+\end{theorem}
+\begin{proof}
+A valid prefix must be shortest to its layout, or a cheaper
+prefix would improve its required zero completion. Hence the
+test is necessary. It preserves a shortest prefix and a feasible
+zero suffix. At the last block it certifies optimality including
+restoration. For distinct masks the continuations count different
+words, while for a given mask only one exit can be committed.
+This proves the recurrence. Summing over exits counts all pairs
+of words and admissible layout paths. Equality exhausts these
+pairs and proves inclusion.\qed
+\end{proof}
+
+Store the cut, actual layout and normalized prefix costs during
+compilation. Identical continuation tables can share a state.
+At runtime expose only masks with an admissible exit. Index
+the state and selected mask to obtain a kernel and next state.
+An unavailable mask requires a new controller decision.
+If every mask is binding, the application must instead supply
+the required preview or accept excess cost.
