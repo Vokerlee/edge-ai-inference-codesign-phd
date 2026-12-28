@@ -57,23 +57,12 @@ the median of 21 samples. We retain both captures, including cases in
 which the inferred horizon differs. The measurements describe a
 particular set of kernels and runtime settings.
 
-We verified the delay counts by independently simulating the
-dispatcher on groups of prefixes sharing an incoming layout, buffered
-masks and peak delay. The queue recurrence required at most 35
-price, queue and peak records per layer on the unrestricted profiles.
-It matched exhaustive cut intersections in 350 small cases.
-To check $B_h$, we retained the nearest string for each normalized
-prefix or suffix price pair and tried every shared visible window.
-The resulting thresholds matched enumeration on 480 small cases.
-
-We additionally check 320 small binary-request chains with two to five
-blocks by enumerating the moves of the dispatcher and all revelations.
-The minimum delays 0 through 4 occur in 155, 100, 47, 16 and 2 cases,
-respectively. A separate set of 384 chains of lengths two through seven
-includes ties and missing exits. For all 16,128 words, we construct
-Eq.~\eqref{eq:common} directly from complete paths' optimal cut sets.
-Both tie orders of the endpoint algorithm attain the earliest reading
-time at every cut and the exact offline cost.
+We checked delay counts by direct simulation of grouped prefix states.
+The unrestricted recurrence used at most 35 records per layer.
+Enumeration independently checked queue lengths on 350 chains,
+$B_h$ on 480 cases and the minimum delay on 320 chains. On 384 further
+chains with ties and missing exits, both tie orders matched the
+earliest cut times and offline prices on all 16,128 words.
 
 \subsection{How often is waiting necessary?}
 
@@ -105,16 +94,12 @@ request. Yet no such dispatcher works on every word. Exactly
 requests. These are counts over the admissible space. A controller
 may assign those words very different probabilities or exclude them.
 
-The greedy control selects the cheapest current transition for its
-incoming layout and includes the exit cost at the final block.
-To maximize its excess, propagate the largest cumulative cost
-difference for each pair of layouts, one on the greedy path and one
-on an unrestricted competing path. Extend both by the same request,
-allowing all legal competitor transitions. Include the difference of
-terminal costs before the final maximum. Maximizing over the second
-path subtracts the offline minimum for that word. This reports the
-loss of a particular rule. It is distinct from the unavoidable penalty
-for all rules at a given delay.
+Greedy selects the cheapest current transition, including exit
+cost at the last block. Its worst loss is the largest difference
+between a greedy and a competing path on the same word. A forward
+recursion maximizes this difference over pairs of layouts, extending
+both paths by a common request. Maximizing over the competitor
+automatically subtracts the offline minimum.
 
 \begin{figure}[t]
  \centering
@@ -198,10 +183,37 @@ minimax cost of 183,677 ns. A single conflict need not capture the
 cost of decisions at several cuts. Even without preview, the best
 worst-case rule improves on greedy in both two-thread profiles.
 
-For instance, a controller that accepts at most $20\,\mu$s of modeled
-excess per word needs two future requests on profile 2 A and only
-one on 2 B. This illustrative tolerance measures excess in the cost model.
-Timing uncertainty and numerical error require separate assessments.
+\subsection{How long should the first kernel wait?}
+
+Suppose at most one precision bit differs from a known nominal plan. Request $j+1$ arrives at time $a_j$, with $0=a_0\le\cdots
+\le a_{n-1}$. Assume fixed release times, negligible dispatch cost
+and $a_{n-1}$ no larger than the shortest first kernel duration.
+All later decisions can then use the complete word.
+
+Let $S_j$ be the set of allowed words matching the first $j+1$ nominal requests.
+For $w\in S_j$, let $e_w(f)$ be the minimum cost through first
+layout $f$ minus $\opt(w)$. The minimum worst completion time excess
+over the offline price, including waiting, is
+\[
+  \min_{0\le j<n}\left(a_j+\min_f\max_{w\in S_j} e_w(f)\right).
+\]
+Indeed, if a policy launches on the nominal path after request
+$j+1$, every word in $S_j$ forces the same wait and action.
+Conversely, wait until this request or the first change, whichever
+comes first. A change determines the full word. Otherwise use the
+minimizing layout. In either case finish with an optimal suffix.
+
+For ResMLP 2 B near all FP32, set $a_j=jt$ in ns. The shortest
+first block costs 830,232~ns. For $11t\le830{,}232$ the result is
+\[
+  \min\{19{,}805,\ t+5{,}048,\ 3t\}\ \text{ns}.
+\]
+Thus as $t$ increases the optimal maximum wait falls from three
+requests to one at 2,524~ns and to zero at 14,757~ns. At $t=10{,}000$ ns,
+waiting for one reduces the worst excess to 15,048~ns, compared
+with 30,000~ns for exact selection. We verified the formula by
+enumerating stopping decisions on 420 small chains. The release
+times are parameters, not measured controller timings.
 
 \subsection{Memory and native dispatch cost}
 
