@@ -1,0 +1,139 @@
+\section{Coordinate beam search and exact search}
+\label{sec:beam}
+
+AQLM~\cite{aqlm} uses a beam of complete code assignments and
+replaces a single code at a time. We study this update rule on
+the integer PBQP objective of the paper. We do not train additive
+codebooks or reproduce the complete AQLM compressor.
+
+\subsection{An obstruction independent of sweep order}
+
+Let $n\ge7$. Consider the binary example of the main paper, in
+units of its scale $a$. For a label vector $x$ with $j$ zero
+entries its cost is
+\[
+  H(x)=g(j)+\delta(x_1,x_2),\qquad
+  g(j)=n-j+2j(n-j).
+\]
+Here $\delta$ is $4$ on $(1,1)$, $0$ on $(0,0)$ and $-1$ on
+unequal labels. This follows by replacing $2(x_1-x_2)^2$ by
+$(x_1+x_2)^2$ in the sum over disagreeing pairs.
+The all-zero assignment is the unique optimum.
+
+Start from the all-ones assignment. A step chooses a coordinate,
+forms both replacements of that coordinate in each retained
+assignment, removes duplicates and keeps the best $K$ distinct
+assignments, or all if fewer exist. In particular, unchanged
+assignments compete with the replacements.
+
+\paragraph{Proposition.}
+For $r=\lfloor(n-5)/2\rfloor$ and $1\le K\le 2^r$, the optimum
+is unreachable under any sequence of coordinate choices, even
+with adaptive choices and unlimited sweeps.
+
+\paragraph{Proof.}
+For $0\le j\le r$,
+$g(j+1)-g(j)=2n-4j-3\ge7$. Thus every assignment with
+$r+1$ zeros costs strictly more than every assignment with at
+most $r$ zeros. Let $s=\lceil\log_2 K\rceil\le r$. Until the
+$s$th distinct coordinate is updated, the beam retains all
+combinations on the coordinates visited. If fewer are visited,
+the optimum is unreachable. Upon reaching $s$, the beam contains
+$K$ assignments with at most $r$ zeros. For $K=1$ this already
+holds at initialization. One update can increase the number of
+zeros by at most one. Every candidate outside the radius loses
+to all $K$ incumbents, so the property persists by induction.
+
+In contrast, the exact search starting from the same incumbent
+expands $n$ proper prefixes when the distinguished vertex comes
+first and branch zero is visited first. The comparison depends
+on initialization and on knowing this order. A restart closer
+to the optimum, a simultaneous change of several coordinates,
+or an update that discards incumbents can invalidate the obstruction.
+The proof gives a sufficient condition for failure, not a sharp
+threshold for all objectives.
+
+\subsection{Measured performance with multiple starts}
+
+Each fit has 33 layers of 64 graphs. The inputs to each layer are
+fixed by the preceding exact decisions. The same eight image files
+were used as in the scheduling study, but recomputing the costs
+gave different table hashes in both models. The following comparison
+therefore uses its own exact references~\cite{graphs}.
+
+The first control starts at the best assignment after single-position
+descent from the nine intact proposals. The second runs two-position
+descent from all nine local solutions, keeps the best distinct seeds
+up to the specified width and suppresses duplicate labels. Two labels
+are duplicates when their unary costs and all incident cost rows are
+identical. Replacing either label by the first then preserves every
+assignment cost. At a coordinate update we merge assignments that
+agree outside that coordinate before generating all replacements.
+We break cost ties in lexicographic order of physical labels.
+
+A sweep visits every coordinate in physical or decreasing volume
+order. We stop when the sorted beam remains unchanged over a complete
+sweep. Each update can only grow the population or improve its sorted
+list of cost and label pairs. The finite state space guarantees
+termination. Direct indexing into the original tables verified each
+final cost. For the first graph of each model an independent full sort
+also reproduced the single-start search at every tested width in both
+orders.
+
+Table~\ref{tab:beam} counts strict differences from the integer minimum.
+A tied assignment counts as optimal. The combined effect of multiple
+starts, pair descent and duplicate removal is substantial. These
+controls do not identify their individual effects.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Strict misses among 2,112 graphs per decoder after convergence.
+ The single start uses coordinate descent. The nine starts use pair descent
+ and duplicate removal.}
+ \label{tab:beam}
+ \begin{tabular}{@{}llrrrrrr@{}}
+ \toprule
+ Model & Order & Starts & $K=1$ & 4 & 16 & 64 & 256\\
+ \midrule
+ TAESD3 & Physical & 1 & 248 & 212 & 187 & 163 & 144\\
+        & Volume   & 1 & 248 & 211 & 183 & 159 & 132\\
+        & Physical & 9 & 91 & 90 & 87 & 78 & 59\\
+        & Volume   & 9 & 91 & 90 & 82 & 71 & 55\\
+ \midrule
+ TAEF1  & Physical & 1 & 206 & 176 & 158 & 132 & 115\\
+        & Volume   & 1 & 206 & 172 & 148 & 130 & 107\\
+        & Physical & 9 & 77 & 75 & 72 & 59 & 43\\
+        & Volume   & 9 & 77 & 75 & 68 & 58 & 43\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Even a retrospective choice of the best final cost among all 20
+settings on each graph leaves 38 strict misses on TAESD3 and 33
+on TAEF1. Let $C_g^*$ denote the minimum integer cost on graph
+$g$, $P_g$ the best cost after pair descent and $A_g$ the lowest
+final beam cost. The fraction of the remaining aggregate gap,
+\[
+ \frac{\sum_g (A_g-C_g^*)}{\sum_g(P_g-C_g^*)},
+\]
+is 45.17\% and 43.91\%, respectively. This is a fraction of the
+optimization gap, not of total reconstruction error.
+
+\paragraph{Timing scope.}
+With four workers, each layer received two warm-up rounds and twelve
+independent random permutations of four methods. Each measurement
+starts with integer costs and candidate weights available. Exact
+search includes metric construction, volume ordering, factorization,
+corrections and proof. The physical beam includes the nine local
+fits and duplicate removal. Verification is excluded. We sum the 33
+layer times within each repetition before taking medians. These are
+search times on fixed inputs. They exclude proposal generation,
+image processing and writing the file.
+
+On TAESD3 (EPYC 7763) the respective medians for widths 4, 16 and
+64 were 44.31, 76.31 and 272.03 ms against 1,168.75 ms for exact
+search. On TAEF1 (Xeon 6975P-C) they were 31.97, 55.91 and
+210.93 ms against 677.79 ms. Width 256 was tested only for
+objective value. Finite-width search can be preferable when the
+application permits unverified assignments. The reported objective
+gaps do not measure changes in image quality.
