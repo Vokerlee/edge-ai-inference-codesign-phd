@@ -1,23 +1,21 @@
 \begin{abstract}
 A partitioned Boolean quadratic program (PBQP) chooses a label at
 each vertex and charges costs for individual labels and adjacent pairs.
-For squared residuals, the graph tables omit inner products between
-mutually exclusive alternatives. We show that this missing information
-can change the work of a triangular search from linear to exponential
-on identical tables. We reconstruct the search bound from compact
-additional data, correct rounding in integer arithmetic and distribute
-independent graphs among workers.
+For a sum of squared residuals, the graph omits inner products between
+mutually exclusive alternatives. We show that two representations
+of identical cost tables can require linear and exponential work
+under the same triangular search rule. We recover the missing
+products from a compact record, correct the approximate factorization
+in integer arithmetic and distribute independent graphs among workers.
 
 We apply the method to fitting compressed filters for two image decoders.
-On 66 graphs, storing 324 extra integers per graph reproduced every
-decision with four additional prefix expansions in total.
-On a separate calibration set, the graph stage including setup was
-76 and 107 times as fast as exact search over triples after eliminating
-dominated and duplicate labels. With four workers for both algorithms,
-complete file preparation was 5.64 and 4.64 times as fast, respectively.
-The files matched byte for byte within each comparison. A second PBQP
-certified all 4,224 filter decisions in a rounding audit. Exact local
-fitting did not consistently improve the final image.
+On one logical processor, the reconstructed search took less time
+on 64 of 66 graphs than exact search over triples after label
+elimination. An independent solver confirmed all 66 minima.
+With new calibration inputs and four workers per method, complete file
+preparation was 5.64 and 4.64 times as fast as with triple search,
+respectively. Files matched byte for byte within each comparison.
+Exact local fitting did not consistently improve the final image.
 \ifdefined\ccisformat
     \keywords{Partitioned Boolean quadratic programming \and Parallel search
     \and Branch and bound \and Weight quantization}

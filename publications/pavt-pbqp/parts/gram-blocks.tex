@@ -99,6 +99,101 @@ only information needed for reconstruction. The reader still builds
 a working factor. These counts concern exchange between a graph
 producer and a solver, not the memory footprint of inference.
 
+\subsection{Reconstructing all graphs on replacement inputs}
+
+We changed all eight calibration images and checked all 64 channels
+in each of the 33 compressed layers of each model~\cite{packets}.
+The producer formed the nine missing blocks using only the diagonal
+blocks of the patch second-moment matrix and the changes in the filters.
+Given the graph and the 324 additional integers, the consumer
+recovered the metric and linear field. It ranked positions by volume
+and built a new guide. The comparison used the original metric
+before rounding to choose the order and form the guide independently.
+
+For each graph, we compared the three costs and 27 labels for the
+intact, descent and exact solutions. All agreed. We repriced the
+consumer's assignments in the original tables, propagated them to
+the next layer, and checked that the file reproduced the calibration
+output after reload. Table~\ref{tab:transport} gives work counts.
+The positions include the development channels under changed inputs.
+
+\begin{table}[htbp]
+ \caption{Expanded prefixes on 2,112 graphs per decoder. The last
+ two columns count graphs on which reconstruction raised or lowered
+ the number of prefixes, respectively.}
+ \label{tab:transport}
+ \centering\small
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ Model & Original & Reconstructed & More & Fewer\\
+ \midrule
+ TAESD3 & 25,026,070 & 25,026,082 & 45 & 27\\
+ TAEF1  & 16,265,432 & 16,265,266 & 53 & 89\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\subsection{Three solvers on the same development graphs}
+
+The archived graphs in Table~\ref{tab:completion} permit an
+independent cost comparison with ToulBar2~\cite{tb,packets}.
+We subtracted each table's minimum and set a strict upper bound
+one unit above the adjusted cost of a feasible descent answer.
+All adjusted entries are nonnegative, so clipping at this bound
+cannot remove a minimum. This incumbent was supplied to ToulBar2
+without charging for descent. Both native solvers compute it.
+
+We used one logical CPU per process, including each child. The
+TAESD3 host reported a Xeon Platinum 8573C, and the TAEF1 host
+an EPYC 7763. Each graph was solved separately in three shuffled
+rounds. For the residual search we included decoding the 324 extra
+integers, constructing the physical-order guide and solving.
+The reduced triple search includes its elimination pass.
+For ToulBar2 we included building the model through the Python
+binding and solving it in a fresh process. We excluded launch,
+imports, input generation and file access. No child reached the
+90-second wall limit. The earlier five-second check on another
+capture completed 55 of 66 instances~\cite{export}. We do not
+pool the captures.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Single-processor comparison. For each graph take the
+ median setup-plus-search time of three runs. Report its median
+ across graphs and the number of graphs at or below each time
+ threshold out of 33. All times are in milliseconds.}
+ \label{tab:single}
+ \begin{tabular}{@{}llrrrrrr@{}}
+ \toprule
+ Model & Search & Median & 1 & 10 & 100 & 1,000 & 5,000\\
+ \midrule
+ TAESD3 & Residual & 1.512 & 12 & 32 & 33 & 33 & 33\\
+ & Reduced triples & 82.025 & 0 & 5 & 21 & 33 & 33\\
+ & ToulBar2 & 3955.469 & 0 & 0 & 0 & 6 & 22\\
+ \midrule
+ TAEF1 & Residual & 0.872 & 19 & 33 & 33 & 33 & 33\\
+ & Reduced triples & 60.183 & 0 & 4 & 23 & 33 & 33\\
+ & ToulBar2 & 3223.000 & 0 & 0 & 0 & 5 & 21\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Table~\ref{tab:single} compares implementations with different
+information and setup costs. The thresholds describe the samples,
+without implying deadlines for new graphs. All 594 solutions were
+repriced using the original costs. Equal minimum costs allow
+different choices when labels tie.
+
+Compared with reduced triples, the residual method saved a summed
+2.687~s over 31 TAESD3 graphs and lost 3.494~ms over the other two.
+On TAEF1 it saved 2.697~s over all 33 graphs with no losses. The
+per-graph medians for the residual method were below those of
+ToulBar2 in every case. The median setup times alone, in TAESD3
+and TAEF1 order, were 0.479 and 0.446~ms for reconstruction and
+1.481 and 1.667~ms for the external model. Elimination in the
+triple method is timed inside the search. Summed medians are
+descriptive and do not measure throughput for a batch.
+
 \subsection{Ordering an existing guide}
 
 On 33 saved graphs per decoder we compared the trace and volume rules with the

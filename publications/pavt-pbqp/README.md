@@ -9,9 +9,13 @@ order in the conference form, title page, running head and metadata.
 
 [New calibration comparison](figures/confirm.tex) · [Methods and paired timings](parts/export.tex)
 
-[Run the exact solver on 66 compact graphs](https://github.com/Vokerlee/tensor-inference-experiments/tree/633c4c8f938647450c25f816387a19b49dd8f6e7/reports/statistics/2026-12-28-pbqp-geometry/compact).
+[Run the exact solver on 66 compact graphs](https://github.com/Vokerlee/tensor-inference-experiments/tree/f30e7f1bd7b2bcee68f0823d2787a71d4e381857/reports/statistics/2026-12-28-pbqp-geometry/compact).
 The replay uses NumPy and a C++ compiler. It requires no model weights
 or downloads from the upstream decoder repository.
+The [one-core trial](https://github.com/Vokerlee/tensor-inference-experiments/tree/f30e7f1bd7b2bcee68f0823d2787a71d4e381857/reports/statistics/2026-12-28-pbqp-geometry/compact#one-logical-processor-three-solvers)
+also includes the two graphs where reduced triples ran faster.
+The companion separates runs on the initial pilot, archived graphs
+and changed calibration images.
 
 [Check the order-separation proof without model downloads](https://github.com/Vokerlee/tensor-inference-experiments/blob/715eb2a9e4ee5396fb474a45643bb73a4c20e7e5/scripts/pbqp_separation.py).
 Run `python3 -B scripts/pbqp_separation.py` from the linked experiment
@@ -30,7 +34,7 @@ the search bound, parallel schedules and file preparation measurements. The
 
 **What can be claimed?** The [complete export comparison](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-repeated) shows faster fitting at identical assignments and bytes against projection and split search. [Dominance pruning](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-reductions) also helps the split search. The main result retains the original fixed-loop comparison. [Parallel orders](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-parallel) share the work of constructing new proposals. The [command-line example](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-reader) fits and applies a complete file.
 
-**Why solve a joint problem?** An [independent census](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-census) checked every assignment for the 264 archived problems. [Nine real counterexamples](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-distance) give the distances to the nearest strict improvements. Figure 6 uses two of these records, including a real filter that needs eight changes.
+**Why solve a joint problem?** An [independent census](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-census) checked every assignment for the 264 archived problems. [Nine real counterexamples](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-distance) give the distances to the nearest strict improvements. One of these filters needs eight changes for a strict improvement.
 
 **Which file should someone use?** Read the [third](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-third) and [fourth](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-domain) complete shards together. The sign of the gain in image MSE changed across fits. The [two-position and refitting controls](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-challengers) document where local search is competitive. The [backend intervention](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-backend) and [matched inputs](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-choice) show why changing the image set alone cannot explain the reversal. Full checks are in [verification](parts/verification.tex).
 
