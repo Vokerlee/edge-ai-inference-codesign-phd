@@ -82,20 +82,12 @@ earliest cut times and offline prices on all 16,128 words.
  \end{tabular}
 \end{table}
 
-Table~\ref{tab:delays} counts complete words by
-$\max_i(r_i^*(w)-i)$. In both two-thread ResMLP profiles, more than
-nine tenths of all words admit decisions with at most one future
-request. Yet no such dispatcher works on every word. Exactly
-201,326,592 and 134,217,728 words, respectively, require three future
-requests. These are counts over the admissible space. A controller
-may assign those words very different probabilities or exclude them.
-
-Greedy selects the cheapest current transition, including exit
-cost at the last block. Its worst loss is the largest difference
-between a greedy and a competing path on the same word. A forward
-recursion maximizes this difference over pairs of layouts, extending
-both paths by a common request. Maximizing over the competitor
-automatically subtracts the offline minimum.
+Table~\ref{tab:delays} counts words by $\max_i(r_i^*(w)-i)$.
+In ResMLP 2 A and B, 201,326,592 and 134,217,728 words require
+three future requests. These counts imply no workload probabilities.
+Greedy minimizes current cost including the final exit. To find its
+worst excess, maximize the cost difference from a competing path by
+extending both layouts with each common letter.
 
 \begin{figure}[t]
  \centering
@@ -179,64 +171,19 @@ minimax cost of 183,677 ns. A single conflict need not capture the
 cost of decisions at several cuts. Even without preview, the best
 worst-case rule improves on greedy in both two-thread profiles.
 
-\paragraph{When to launch.}
-Suppose at most one precision bit differs from a known plan.
-On the unchanged prefix through block $j+1$, let $r_j$ be the
-least worst excess from fixing the first layout over the remaining
-possible words. Requests arrive every $t$ ns and all arrive before
-the shortest first block would finish. Ignoring dispatch overhead,
-the optimal worst excess including idle time is $\min_j(jt+r_j)$.
-Launching between arrivals cannot improve the nominal path.
-Conversely, wait until this time or the first change, which reveals
-the entire word. Finish with the optimal suffix. In ResMLP 2 B near
-all FP32, $11t\le830\,232$ gives $\min\{19\,805,t+5\,048,3t\}$
-ns~\cite{artifact}. The arrival times are parameters.
-
 \subsection{Memory and native dispatch cost}
 
-We generate 4,096 words per profile with a fixed seed and uniform
-independent letters. For every word a C++ implementation checks the
-cost of the packed route and of a dense lookup against backward
-dynamic programming with path reconstruction. The baseline uses
-the same prefiltered transitions. All three methods write a complete
-sequence of kernel identifiers. We time batches of words on one
-thread of an AMD EPYC 9V74, with five warm-up batches and 31 rounds
-in shuffled order. The timed region excludes kernel execution,
-table construction and input generation.
-
-\begin{table}[t]
- \caption{Policy storage in bytes and median batch time divided by
- 4,096 in ns per complete plan. DP denotes dynamic programming.
- Ranges cover all four MobileNetV2 profiles.}
- \label{tab:dispatch}
- \centering\small
- \setlength{\tabcolsep}{6pt}
- \begin{tabular}{@{}lrrrrr@{}}
- \toprule
- & \multicolumn{2}{c}{Bytes} & \multicolumn{3}{c}{Time per plan}\\
- \cmidrule(lr){2-3}\cmidrule(l){4-6}
- Profile & Dense & Packed & DP & Dense & Packed\\
- \midrule
- MobileNetV2 & 128 & 256 & 64.7--65.1 & 32.8--32.9 & 31.0\\
- ResMLP 1 A & 192 & 384 & 45.7 & 23.3 & 20.6\\
- ResMLP 1 B & 1,424 & 400 & 45.6 & 31.9 & 21.5\\
- ResMLP 2 A & 74,896 & 544 & 45.9 & 56.6 & 23.8\\
- ResMLP 2 B & 74,896 & 496 & 45.7 & 56.6 & 23.5\\
- \bottomrule
- \end{tabular}
-\end{table}
-
-The dense table uses one byte per slot, including unused slots.
-The packed table uses two-byte codes for roots and child entries.
-Storage excludes common kernel descriptors and program code.
-At delay zero, the larger codes double the storage. At delay three,
-the ResMLP tables have 192 roots and only ten or seven distinct
-internal nodes with eight children each. A flat table is then slower
-than the DP baseline in both captures (Table~\ref{tab:dispatch}).
-Packing is faster in all 31 rounds on each profile. The median
-paired ratio of DP time to packed time ranges from 1.94 to 2.21.
-These are throughput measurements on buffered words. They exclude
-any waiting for requests.
+For 4,096 independent uniform words per profile, the C++ packed and
+dense dispatchers match backward dynamic programming (DP) in path
+cost. All three emit kernel identifiers from prefiltered options.
+On one EPYC 9V74 thread, five warm-up batches precede 31 shuffled
+rounds. For ResMLP 2 A and B, a dense one-byte table takes 74,896
+bytes and 56.6 ns per plan in both profiles. Two-byte codes with
+192 roots and ten or seven internal nodes take 544 or 496 bytes.
+At zero delay they double storage. Median packed times of 23.8 and
+23.5 ns compare with 45.9 and 45.7 ns for DP. These buffered
+measurements exclude construction, input generation, waiting and
+kernel execution~\cite{artifact}.
 
 \subsection{Do the selected kernels run faster?}
 

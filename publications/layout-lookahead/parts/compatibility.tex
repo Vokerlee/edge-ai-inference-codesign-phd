@@ -44,21 +44,21 @@ Frontiers can grow. This computation assesses a deadline offline.
 
 \begin{table}[htbp]
  \caption{Minimum worst excess in ns with an unknown profile.
- The last column gives the least preview matching the full-word budget.}
+ Mixed gives the best fixed weighting with full preview.}
  \label{tab:profiles}
  \centering\small
- \setlength{\tabcolsep}{4pt}
- \begin{tabular}{@{}llrrrrr@{}}
+ \setlength{\tabcolsep}{3pt}
+ \begin{tabular}{@{}llrrrrrr@{}}
  \toprule
- Model, threads & Shared & $h=0$ & $h=1$ & $h=2$ & Full & Least $h$\\
+ Model, threads & Shared & $h=0$ & $h=1$ & $h=2$ & Full & Least $h$ & Mixed\\
  \midrule
- MobileNetV2, 1 or 2 & Layout & 0 & 0 & 0 & 0 & 0\\
- MobileNetV2, 1 & Kernel & 4,127 & 4,127 & 4,127 & 4,127 & 0\\
- MobileNetV2, 2 & Kernel & 3,054 & 3,054 & 3,054 & 3,054 & 0\\
- ResMLP, 1 & Layout & 246,135 & 208,798 & 208,798 & 208,798 & 1\\
- ResMLP, 1 & Kernel & 362,522 & 358,833 & 358,833 & 358,833 & 1\\
- ResMLP, 2 & Layout & 206,426 & 78,579 & 59,217 & 55,705 & 8\\
- ResMLP, 2 & Kernel & 323,207 & 221,528 & 214,036 & 214,036 & 2\\
+ MobileNetV2, both & Layout & 0 & 0 & 0 & 0 & 0 & 0\\
+ MobileNetV2, 1 & Kernel & 4,127 & 4,127 & 4,127 & 4,127 & 0 & 4,127\\
+ MobileNetV2, 2 & Kernel & 3,054 & 3,054 & 3,054 & 3,054 & 0 & 3,054\\
+ ResMLP, 1 & Layout & 246,135 & 208,798 & 208,798 & 208,798 & 1 & 208,798\\
+ ResMLP, 1 & Kernel & 362,522 & 358,833 & 358,833 & 358,833 & 1 & 462,326\\
+ ResMLP, 2 & Layout & 206,426 & 78,579 & 59,217 & 55,705 & 8 & 59,217\\
+ ResMLP, 2 & Kernel & 323,207 & 221,528 & 214,036 & 214,036 & 2 & 264,714\\
  \bottomrule
 \end{tabular}
 \end{table}
@@ -86,3 +86,85 @@ budget. The extra six requests therefore save only $3\,512$ ns.
 Requiring a common kernel raises the budget and can shorten the
 preview needed to match it. These are exact comparisons of recorded
 tables. Two captures do not establish a timing distribution.
+
+\subsection{Can one table of weighted prices suffice?}
+
+Give a competitor the entire word. It minimizes
+$\lambda C_A+(1-\lambda)C_B$ for one fixed $\lambda\in[0,1]$.
+Resolve ties separately for each word in its favor. Subtracting the
+two offline optima leaves the same minimizers. Let $(x,y)$ denote
+the remaining excesses.
+
+\begin{proposition}
+If no fixed weight guarantees budget $t$ on both profiles for all
+words, one or two words suffice to certify failure.
+\end{proposition}
+
+\begin{proof}
+For one word remove dominated pairs, which cannot improve a favorable
+tie. Each remaining pair minimizes the weighted cost on a closed
+interval, possibly empty or a singleton. For increasing weights,
+adding the two optimality inequalities shows that $x-y$ cannot
+increase. Hence $x$ cannot increase and $y$ cannot decrease on the
+nondominated boundary. The supported pairs satisfying $x,y\le t$
+are consecutive. Their intervals cover one closed interval without
+gaps, since some pair minimizes at every weight. If no pair qualifies,
+this word suffices. Otherwise the largest left endpoint and the
+smallest right endpoint certify any empty intersection across words.
+\end{proof}
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[font=\footnotesize]
+ \begin{scope}[x=.00455cm,y=.00455cm]
+  \draw[flow] (0,0) -- (889,0) node[below] {$x$};
+  \draw[flow] (0,0) -- (0,845) node[left] {$y$};
+  \foreach \z in {350,700}{
+     \draw (\z,0)--(\z,-9) node[below,inner sep=1pt] {\z};
+     \draw (0,\z)--(-9,\z) node[left,inner sep=1pt] {\z};
+  }
+  \draw[ink,semithick] (0,752.744) -- (158.017,528.519)
+     -- (462.326,134.608) -- (796.442,0);
+  \foreach \a/\b in {0/752.744,158.017/528.519,462.326/134.608,796.442/0}
+    \fill[ink] (\a,\b) circle(1.7pt);
+  \draw[focus,dashed] (0,358.833) -| (358.833,0);
+  \fill[focus] (304.309,358.833) circle(2.1pt);
+  \draw[focus] (304.309,358.833) -- (465,538)
+       node[above right,inner sep=1pt] {Minimax};
+  \node[below] at (397,-108) {(a) One word, $\mu$s};
+ \end{scope}
+ \begin{scope}[xshift=5.7cm,x=5cm]
+  \draw[flow] (0,0) -- (1.07,0) node[below] {$\lambda$};
+  \foreach \p in {0,0.5,1} \draw (\p,.05)--(\p,-.05) node[below] {$\p$};
+  \foreach \l/\u/\h/\lab in {0.51005/0.5777/2.1/u,0.33928/0.42677/0.92/v}{
+    \draw[ink!60,dashed] (\l,0)--(\l,\h) (\u,0)--(\u,\h);
+    \draw[line width=1.6pt,focus] (\l,\h)--(\u,\h);
+    \node[above] at ({(\l+\u)/2},\h) {Word $\lab$};
+  }
+  \node[below] at (.5,-.51) {(b) Admissible weights};
+ \end{scope}
+ \end{tikzpicture}
+ \caption{Two obstructions for ResMLP kernels. (a) The dashed square
+ contains one efficient pair, above the lower convex hull.
+ (b) Two words permit disjoint weight intervals at 264,713 ns.}
+ \label{fig:weights}
+\end{figure}
+
+For one thread the word \texttt{000000600004} yields the five
+efficient pairs in Fig.~\ref{fig:weights}a. The best maximum is
+358,833 ns at $(304\,309,358\,833)$. Every weighted minimizer incurs
+at least 462,326 ns of excess in one profile. Even immediate dispatch improves
+this bound. With two threads $u=\texttt{050277767127}$ requires
+$\lambda\ge125231/245527$ and $v=\texttt{167202062000}$ requires
+$\lambda\le9053/21213$ to beat 264,714 ns (Fig.~\ref{fig:weights}b).
+One future request already suffices to beat this bound.
+
+The column Mixed in Table~\ref{tab:profiles} gives matching upper
+bounds. At a fixed rational weight, propagate all efficient tied
+prices per layout together with the two independent offline minima.
+Merge equal normalized states, retaining maximal accumulated excess
+pairs for the adversary. This is safe because the same suffix adds
+the same sets of remaining costs, and the best tied maximum is
+monotone in each offset. We verified the ResMLP lower bounds by independent
+backward path enumeration with dominance pruning~\cite{artifact}.
+On MobileNetV2 a tuned weight suffices.

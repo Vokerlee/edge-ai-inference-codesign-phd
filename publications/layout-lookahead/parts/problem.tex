@@ -1,39 +1,21 @@
 \section{Introduction}
 
-A convolution can read its input in one memory layout and leave its
-output in another. A subsequent operation may then need a copy, even
-when both kernels are individually fast. If all operations and numerical
-formats are fixed before execution, a compiler can account for these
-copies when it selects a path through the available implementations.
+A convolution can read one memory layout and produce another.
+The next kernel may then need a copy. Given a fixed precision
+schedule, a compiler can account for these copies when selecting
+implementations. Suppose instead that a controller specifies
+floating-point or quantized products one block at a time. Each
+request restricts the available kernels. How soon can execution
+start without sacrificing the best attainable cost?
 
-Consider instead a controller that supplies the precision of selected
-products one block at a time. For example, the controller may permit a
-quantized product at one block and request floating-point arithmetic at
-the next. Each request changes the set of available implementations.
-The runtime must then decide whether to start the current kernel or wait
-for another request. A rule that waits for the entire sequence
-has access to all information, but cannot start the first block until
-the final precision choice is known. If that choice depends on an
-intermediate tensor, waiting may even be infeasible.
-
-We ask which future requests are \emph{necessary} to match an offline
-minimum. This question differs from estimating how much latency one
-saves on average. Two continuations can favor different layouts by a
-small amount and still preclude an exact decision. Conversely, a long
-chain of conversions can have a common optimal first action for all
-continuations. Counting conversions alone does not distinguish these cases.
-
-\paragraph{Contribution.}
-For a chain with two boundary layouts we characterize the first instant
-at which each action can be fixed. The same dispatcher attains these
-instants on every input, even if several paths tie. We give an implementable
-test using just two continuation values per cut, show how to count the
-inputs that force a delay, and build a compact dispatcher for repeated
-queries. We evaluate the distinction between necessary and typical
-lookahead on recorded costs and test the selected implementations in
-complete networks. Finally, with two possible price profiles, we
-separate the cost of missing requests from the cost of not knowing
-which profile applies.
+A small conversion cost can force a wait if two possible futures
+require different layouts. Conversely, many conversions may leave
+the first optimal action unchanged. We characterize the earliest
+decision at every cut of a chain with two boundary layouts. We
+construct a dispatcher attaining these times even with ties, count
+the words requiring a given delay and price shorter deadlines.
+On measured costs we also test whether preview can compensate
+for uncertainty about which cost profile applies.
 
 \subsection{Related work}
 
