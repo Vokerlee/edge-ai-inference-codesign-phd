@@ -1,0 +1,151 @@
+\section{Conditional requests and a guaranteed fallback}
+\label{sec:recovery}
+
+\subsection{The cost of accepting one more request}
+
+Consider a controller that can abandon low precision after inspecting
+any block input. Its fallback is mask 0 at every remaining block.
+An interface is a nonempty language $L$ of complete request words.
+It permits recovery if every prefix $u$ of a word in $L$, including
+the empty prefix, satisfies
+\[
+             u0^{n-|u|}\in L.
+\]
+Only the precision of future operations changes. Recovery neither
+recomputes previous outputs nor restores the numerical result of an
+entirely FP32 execution. We require an immediate deterministic policy
+attaining the offline cost on every word in $L$.
+
+Fix the prices. Write $U_u(p)$ for the minimum prefix cost ending in
+layout $p$, and $R_i(f)$ for the cheapest remaining cost after block
+$i$ under the zero suffix. Initialize $R_n=g$ and propagate backwards
+using request 0. For a prefix $u$ of length $i-1$, let $p$ be the
+layout already committed. Define
+\begin{align}
+ B(um)&=\min_f\{U_{um}(f)+R_i(f)\},\\
+ \Delta(u,p,m)&=U_u(p)+\min_f\{c_i(p,m,f)+R_i(f)\}-B(um).
+ \label{eq:forcedloss}
+\end{align}
+Here $U_{um}$ uses \emph{all} offline paths through the extended
+prefix, including paths the dispatcher can no longer take.
+
+\begin{lemma}
+Let an exact policy permitting recovery reach $p$ on $u$.
+The least excess for accepting $m$ and then requesting only zeros
+is $\Delta(u,p,m)$. This completion can be added at the current
+state if and only if the excess vanishes.
+\end{lemma}
+\begin{proof}
+The actual cost so far must be $U_u(p)$, since replacing a more
+expensive prefix would improve the required zero completion. The
+first two terms in Eq.~\eqref{eq:forcedloss} minimize cost subject
+to that prefix, and $B(um)$ is the unconstrained optimum. If the
+difference vanishes, choose a minimizing exit and follow an optimal
+zero continuation. Every prefix along this continuation has the
+same required completion. Other requests at $u$ are unaffected.
+Conversely adding $m$ requires precisely this completion.\qed
+\end{proof}
+
+\subsection{Maximum size and a certificate of inclusion}
+
+For a prefix $u$ define $E(u,p,m)$ as the exits attaining the
+minimum in Eq.~\eqref{eq:forcedloss} when $\Delta=0$, and the
+empty set otherwise. For any $f\in E(u,p,m)$ the extended prefix
+is shortest to $f$, since a cheaper one would contradict the
+minimum $B(um)$. The same property holds initially. Hence it
+suffices to remember the cut, the actual layout and the vector
+$U_u$ after subtracting its least finite entry. No decision
+depends on the removed constant.
+
+Let $N(u,p)$ be the largest number of continuations consistent
+with the commitment. At reachable terminal states set $N=1$.
+With $\max\varnothing=0$ for these counts,
+\begin{equation}
+ N(u,p)=\sum_{m\in M_i}\ \max_{f\in E(u,p,m)}N(um,f).
+ \label{eq:recovercount}
+\end{equation}
+An optimal zero continuation always provides a legal action for
+mask 0. Different requests give disjoint sets of words. For the
+same request the dispatcher must choose a single exit before
+seeing the suffix. These facts give the sum and maximum, respectively.
+They also construct a policy by retaining a maximizing exit for
+each available request. At the final cut the zero suffix is empty
+and $R_n=g$, so every retained path is optimal. The argument
+applies to any finite layout set. With $K$ distinct reachable
+states, at most $M$ masks and $s$ layouts, dense transitions
+require $O(KMs^2)$ arithmetic operations, excluding state indexing
+and integer bit lengths. The number of states can grow exponentially.
+
+\begin{proposition}
+Replace each maximum in Eq.~\eqref{eq:recovercount} recursively
+by a sum and call the resulting count $P$. If $P=N$ at the root,
+the compiled language contains every language admitting exact
+immediate recovery. Every accepted prefix has a unique feasible
+layout history, up to interchangeable kernels with the same exit.
+\end{proposition}
+\begin{proof}
+$P$ counts pairs of words and layout paths passing all prefix
+tests. Every valid policy uses only such pairs. The compiled policy
+uses $N$ distinct pairs, one per word. Equality exhausts all pairs.
+Two distinct feasible histories reaching the same prefix could
+both finish with zeros, contradicting uniqueness for that word.\qed
+\end{proof}
+
+Consequently, when the counts agree, a positive
+$\Delta(u,p,m)$ certifies an unavoidable refusal at that prefix,
+even if other words can be discarded. Without equality, local ties
+can matter. Suppose the only first request leads to either layout
+at zero cost. The final fallback costs zero in both layouts.
+Two other final requests each cost zero from their preferred layout
+and one from the other, with opposite preferences. Either first
+choice accepts two words. No immediate choice accepts all three.
+
+\subsection{Precision menus shared across changing prices}
+
+In a second model, a price table is revealed with each request and
+can change independently at each block. The set of permitted next
+requests may depend on past requests alone. The dispatcher sees
+the prices revealed so far. We seek the largest language that
+works on every sequence of tables, counting each request word once.
+
+Use the suffix records $(a,b,H)$ of Sect.~\ref{sec:immediate}.
+For each possible first mask choose its own continuation record.
+Prepend the mask by treating all its possible current prices as
+the alternatives in the endpoint and layout tests. Each alternative
+can use a different exit. To unite branches with distinct masks
+take the minimum lower endpoint, maximum upper endpoint and
+intersection of admissible entry sets. Add the word counts.
+A nonmandatory mask can be omitted. For recovery retain the
+zero branch at every visited prefix. To require only a single
+constant word, retain its next mask along its own branch.
+
+This recurrence is exhaustive by decomposition on the first
+request. The extrema are attainable because future tables are
+unconstrained. An interval contained in another, a superset of
+safe layouts and a count at least as large suffice to discard
+the latter record under identical obligations. Indeed, any exit
+optimal at the two outer endpoints remains optimal throughout,
+and each monotone update maps a subinterval into a subinterval.
+This argument also holds for partially united records when
+processing masks one at a time.
+
+\paragraph{Impossibility with changing prices.}
+On the all-FP32 word use profile 2 A at the first ResMLP block.
+The prefix cost difference $U_1(0)-U_1(1)$ is $3\,612$ ns.
+In the zero-based profile order of check 42, select either 3 or
+6 at the second block and use $1,2,3,2,2,2,15,15,9,0$ thereafter.
+The remaining differences $V_1(1)-V_1(0)$ are $-31\,644$ and
+$52\,719$ ns. Committing to layout 0 loses $35\,256$ ns in the
+first case. Layout 1 loses $49\,107$ ns in the second. Even
+knowing all masks cannot resolve this conflict. The example
+charges restoration at the last profile and excludes switching costs.
+
+\paragraph{Reproduction.}
+Checks 41--43 in the verification archive~\cite{artifact} compare
+forward and backward counts, test small exhaustive instances and
+maximize the excess of each packed table against all competing
+paths. On each of the 20 fixed profiles the path count equals
+the word count at the root. When prices can change, the largest
+language without mandatory fallback has $13\,395\,928\,112$ words
+on the first 16 profiles and the same maximum on all 20, optimized
+separately. No nonempty recoverable language exists in either pool.
