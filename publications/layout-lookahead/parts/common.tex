@@ -1,0 +1,109 @@
+\subsection{The cost of using a single controller}
+\label{sec:singlecontroller}
+
+Let $\tau\ge0$ be a budget for excess cost over the offline optimum
+of each realized word. Every allowed prefix must still permit a
+zero suffix within that budget. Write $\mathcal{L}_\tau$ for the
+family of languages satisfying these conditions under immediate
+dispatch. Distinguish two thresholds,
+\begin{align}
+ \alpha&=\min\{\tau:\ \bigcup_{L\in\mathcal{L}_\tau}L=\words\},\\
+ \beta&=\min\{\tau:\ \words\in\mathcal{L}_\tau\}.
+ \label{eq:commonprice}
+\end{align}
+For $\alpha$, every word must belong to \emph{some} admissible
+language. For $\beta$, a single dispatcher must serve all words.
+Clearly $\alpha\le\beta$. The full language already permits every
+zero continuation, so $\beta=R_0$ in Sect.~\ref{sec:known}.
+For $\alpha\le\tau<\beta$ there is no greatest feasible language.
+A greatest language would have to contain the entire union.
+
+\paragraph{Example with two layouts.}
+The first request is fixed at 0 and either exit is free. The
+second block has three requests whose costs from layouts 0 and 1
+are $(0,d)$, $(0,M)$ and $(M,0)$ respectively, where the first is
+the fallback and $0<d<M$. The block resets the layout at no
+additional cost. At zero excess, immediate recovery forces layout 0.
+The greatest language is $\{00,01\}$. At allowance $d$, the
+language $\{00,02\}$ also becomes feasible, by committing to
+layout 1. Together these two languages cover every word. Serving
+both nonzero requests with one policy costs $M$ in the worst
+case. Thus $\alpha=d$ and $\beta=M$. A greater allowance can
+destroy the existence of a greatest language and later restore
+it. The ratio $\beta/\alpha$ is unbounded even at two blocks.
+
+\paragraph{Accumulation along the chain.}
+A gap can also grow with the number of blocks using only binary
+requests and unit penalties. Concatenate $k$ pairs of blocks.
+In each pair either first exit is free. The second block charges
+one if the entry layout differs from its request and resets the
+layout. Every word has offline cost zero. For any one word,
+choose each first exit to match its specified second request.
+A switch to all zeros at any cut can incur at most one mismatch.
+A word requesting 1 at the first test needs at least one unit
+of allowance, since its fallback requires the opposite prediction.
+Thus $\alpha=1$. Against a common deterministic controller, choose
+each second request to contradict the preceding exit. This defines
+one fixed word for that controller and gives $\beta=k$.
+
+\paragraph{Exact test for individual coverage.}
+Maintain two vectors after reading prefix $u$. $U_u$ contains
+the unrestricted offline prefix minima. $W_u$ contains the
+minimum prefix cost at each layout over paths that have passed
+all recovery checks so far. Both vectors start at zero on the
+initial layout and infinity elsewhere. For current request $m$
+apply the same shortest-path update to both vectors, obtaining
+$U_{um}$ and a preliminary vector $W'$. Set
+\[
+ W_{um}(f)=
+ \begin{cases}
+ W'(f),&W'(f)+R_i(f)\le B(um)+\tau,\\
+ +\infty,&\text{otherwise}.
+ \end{cases}
+\]
+A cheaper surviving prefix in the same layout can substitute
+for a more expensive one in all future tests. Consequently the
+update loses no feasible word. Failure of both entries certifies
+that no controller can serve the prefix. Conversely a surviving
+path for a complete word defines a controller accepting that word
+and its required zero completions. Follow the path while requests
+agree. On the first deviation accept only a zero suffix, using
+the cheapest such continuation. Earlier prefixes have already
+passed the corresponding tests.
+
+\paragraph{Computation.}
+Subtract $\min_f U_{um}(f)$ from both updated vectors. For a
+fixed normalized $U$, retain only componentwise maximal $W$
+when checking universal individual coverage. Indeed, extension
+and filtering preserve the componentwise order, with infinity
+as the largest value. A failing suffix for a discarded vector
+also fails for a retained one. This pruning is unsuitable for
+counting. For counts, instead merge identical vector pairs and
+add their prefix multiplicities. Binary search on $[0,\beta]$
+gives $\alpha$ in integer units. There is no polynomial bound
+assumed on the number of surviving vectors.
+
+\paragraph{Observed separation.}
+Check 44 compares both thresholds with exhaustive path
+enumeration and direct policy recursion on 120 short chains.
+Table~\ref{tab:union} gives the original ResMLP profiles.
+On all ten two-thread profiles $\alpha<\beta$. All ten
+one-thread profiles had equality. These are properties of the
+recorded tables. The processors and capture conditions also vary.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Minimum excess in profiled nanoseconds for coverage
+ by a family of policies and by a single policy.}
+ \label{tab:union}
+ \begin{tabular}{@{}lrrr@{}}
+ \toprule
+ Profile & Individual $\alpha$ & Common $\beta$ & Difference\\
+ \midrule
+ 1 A & 0 & 0 & 0\\
+ 1 B & $3\,689$ & $3\,689$ & 0\\
+ 2 A & $54\,696$ & $183\,677$ & $128\,981$\\
+ 2 B & $60\,886$ & $170\,780$ & $109\,894$\\
+ \bottomrule
+ \end{tabular}
+\end{table}
