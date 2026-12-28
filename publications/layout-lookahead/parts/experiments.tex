@@ -183,6 +183,16 @@ For each of 135 profile--message pairs, we encoded one witness
 and ran its dispatcher on ten images, requesting the next mask only
 after emitting the current kernel. All 1,350 routes and output
 tensors matched offline execution.
+
+Those words exercised only 629 of 5,440 reachable entries across
+eight tables. Using minimum-flow testing~\cite{testing}, we constructed
+complete suites with 1,764 plans in total. Every emitted sequence
+and output tensor matched offline execution on one image per plan.
+On ResMLP 2 B the minimum suite covers all 2,661 entries with
+1,056 plans. The same number of uniform random words covers
+1,039 entries in expectation. The supplement gives the calculation
+and a matching cut for each minimum.
+
 With only five bits, the least worst excess at zero preview is
 20,871 ns in 2 A and 19,805 ns in 2 B. The supplement derives
 all seven budgets by tracking accumulated loss for each message

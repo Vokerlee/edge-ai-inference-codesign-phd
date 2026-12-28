@@ -9,17 +9,18 @@ point at every block, including in the presence of ties.
 If the producer knows the complete request sequence, an initial
 message can replace lookahead. We prove that the minimum number
 of distinct messages equals the maximum number of pairwise
-conflicting sequences. For fixed-width requests we prove a sharp bound on
-the initial read. At the original delivery rate after launch,
-one extra bit per plan reduces the worst initial read from linear
-to logarithmic in the number of blocks.
+conflicting sequences. For jointly encoded requests and kernel choices,
+we derive a sharp initial read bound. When later blocks can each
+read up to the fixed request width, one extra bit per plan reduces
+the worst initial read from linear to logarithmic in chain length.
 
 For two measured ResMLP profiles, optimal selection requires up to
 three future requests or a six-bit initial message. With at most
 three additional bits per subsequent block, increasing the joint
 code length from 36 to 37 bits reduces the minimum initial read
-from 12 to 6 bits and from 11 to 7 bits, respectively. In 1,350
-paired executions, the separate-message dispatcher reproduced
-the offline kernel choices and output tensors.
+from 12 to 6 bits and from 11 to 7 bits, respectively. Across
+eight compiled dispatchers, minimum test suites exercised all
+5,440 reachable entries in 1,764 complete plans. All executions
+reproduced the offline kernel sequences and output tensors.
 \keywords{Kernel selection \and Tensor layout \and Online algorithms \and Lookahead}
 \end{abstract}

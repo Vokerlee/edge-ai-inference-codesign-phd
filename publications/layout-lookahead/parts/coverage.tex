@@ -1,0 +1,92 @@
+\section{Minimum Test Suites for Compiled Dispatch}
+\label{sec:coverage}
+
+The word count grows exponentially with the number of blocks.
+A different quantity determines the cost of checking the compiled
+decoder. One valid table entry consists of a block index, a state
+and a request occurring together in at least one accepted execution.
+We require every such entry to emit its prescribed kernel during a
+complete inference. This detects a change to any one reachable
+kernel identifier when the emitted sequence is observed. It does
+not certify every possible change of state or every numerical input.
+
+\subsection{Optimality Certificate}
+
+Use the minimum-flow formulation of structural
+testing~\cite{testing}. View a table entry as a directed edge to
+the state at the next block. Parallel edges represent distinct
+requests. Add a source connected to each initial message and use
+one terminal state. Remove edges outside complete executions.
+Every message starts at least one valid path. Each test specifies
+a message and a complete request word. Its path contributes one
+unit of flow. Conversely, integral flow with at least one unit per
+edge decomposes into tests, since the graph is acyclic.
+
+Begin with paths covering all edges. To reduce the total flow,
+traverse an edge forward if its current flow exceeds one, or
+backwards without restriction. Along a source-to-terminal path
+of such steps, subtract one unit on forward edges and add one
+on reversed edges. Internal conservation is preserved. If the
+terminal becomes unreachable, let $S$ contain the vertices still
+reachable from the source. No original edge enters $S$, because
+it could have been traversed backwards. Every edge leaving $S$
+carries exactly one unit. Each complete path must cross this cut
+exactly once. Its edge count is therefore both a lower bound and
+the attained number of tests. We publish the paths and the set
+$S$ for each profile~\cite{artifact}.
+
+\subsection{Uniform Random Requests}
+
+Let $A(u)$ count paths from the source to state $u$ and $B(v)$
+count paths from state $v$ to the terminal. Since the compiled
+table accepts precisely one message per word, the probability of
+exercising entry $e=(u,v)$ under a uniform word is
+$p_e=A(u)B(v)/|\words|$. With $T$ independent draws with
+replacement, the expected entry count is
+\[
+  \sum_e \bigl(1-(1-p_e)^T\bigr).
+\]
+The sum excludes the auxiliary source edges. This calculation
+does not require independence of entries within a test.
+Table~\ref{tab:suite} compares test selection at equal plan counts.
+The witness column instead reports the coverage obtained earlier
+with one word per message.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Valid decoder entries reached by the original witnesses,
+ expected under uniform sampling, and covered by the minimum suite.
+ $T$ counts complete plans. The MobileNetV2 row applies to each of
+ four profiles separately.}
+ \label{tab:suite}
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ Profile & Witnesses & Uniform at $T$ & All entries & $T$\\
+ \midrule
+ MobileNetV2 & 16 & 43.75 & 64 & 4\\
+ ResMLP 1 A & 12 & 63.01 & 96 & 8\\
+ ResMLP 1 B & 17 & 94.96 & 129 & 20\\
+ ResMLP 2 A & 284 & 881.17 & 2,298 & 664\\
+ ResMLP 2 B & 252 & 1,039.26 & 2,661 & 1,056\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+In ResMLP 2 B a least frequent entry occurs in only 216 of the
+$2^{36}$ words. Thus the probability that 1,056 uniform draws
+cover \emph{all} entries is at most the probability of hitting
+that one entry,
+\[
+ 1-(1-216/2^{36})^{1056}<3.32\cdot10^{-6}.
+\]
+This bound concerns the specified uniform sampler. A sampler
+using the compiled graph need not have this limitation.
+
+We tested one image per plan, cycling through the same ten images
+within each profile on a Xeon 6973P-C. The live dispatcher requested
+each new mask only after emitting the preceding kernel. The offline
+planner received the entire word. Across eight profiles all 1,764
+kernel sequences agreed. The output tensors were finite and equal
+in every pair. The minimum applies to this compiled table and this
+coverage criterion. Another state representation or tie rule can
+change the number of required tests.
