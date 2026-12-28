@@ -1,30 +1,85 @@
-\section{Combining proposals without changing the reader}
+\section{From filter proposals to a graph}
 \label{sec:orders}
 
-In Eq.~\eqref{eq:extension} the last group of four has no remaining
-weights to absorb its rounding error. To test whether the same
-effect is visible across spatial positions, we rotated the nine taps,
-keeping the scales and layer inputs fixed. For each order we tested
-which positions would benefit from a four-bit replacement under the
-same limit on their number. The last position attracted the most
-replacements in all nine orders on both models~\cite{records}.
-The companion describes the constraint and the experiment.
+\subsection{Which choices interact?}
 
-This observation suggests varying the order while keeping the
-codebook fixed. Use the vectors from Eq.~\eqref{eq:ball} throughout. For each
-output channel compute nine complete rows by cyclically shifting
-the starting position of feedback. Restore the original spatial
-order. At each position, choose one of the nine proposed vectors
-of 64 integers. The file stores only the resulting codes. The
-decoder need not know which traversal produced them.
+We use two pretrained preview decoders, TAESD3 and TAEF1~\cite{taesd}.
+Each maps a 16-channel latent tensor to an RGB image with eight times
+the spatial resolution in each direction. We compress 33 of the 35
+convolutions. Each compressed filter has nine spatial positions
+and 64 input channels. For one output channel a complete filter
+is a vector $w$ of 576 coefficients. A position, also called a tap,
+contributes 64 of these coefficients.
 
-Let $d_i(a)$ be the change at position $i$ relative to traversal
-zero when using proposal $a$. Set $d_i(0)=0$. Substituting these
-changes into Eq.~\eqref{eq:tap-pbqp} gives the unary and pair
-tables for up to $9^9$ possible rows. We round each entry to the
-nearest multiple of $10^{-12}$ and use the resulting integer
-counts as costs. Every assignment sums 45 entries, so the rounding
-error per row is bounded by $22.5\cdot10^{-12}$ in the loss units.
+Consider a set of proposed filters. At each position take the
+64 coefficients from any one proposal. This recombination does
+not change the file format, since the decoder reads only the
+chosen coefficients. But the quality of a replacement depends
+on the other eight choices. All positions contribute to the same
+convolution output, where their errors may cancel or reinforce.
+
+Let $Y$ contain one input patch per row and let $P$ be the number
+of patches. The target $t$ contains the original convolution outputs
+with bias removed. If a changed shortcut is added to the output,
+subtract the change in that shortcut from $t$ as well. This makes
+the squared error refer to the sum of the two branches. Define
+\begin{equation}
+ L(w)=P^{-1}\|Yw-t\|^2,\quad H=Y^\mathsf{T}Y/P,\quad
+ f=Hw_0-Y^\mathsf{T}t/P ,
+ \label{eq:field}
+\end{equation}
+where $w_0$ denotes the first proposal. Write $d_i(a)$ for the
+change in $w_0$ when proposal $a$ supplies position $i$. It vanishes
+outside that position and $d_i(0)=0$. Substituting
+$w=w_0+\sum_i d_i(x_i)$ in $L(w)-L(w_0)$ gives the real costs
+\begin{align}
+ \hat c_i(a)&=2d_i(a)^\mathsf{T}f+d_i(a)^\mathsf{T}H d_i(a),\\
+ \hat C_{ij}(a,b)&=2d_i(a)^\mathsf{T}H d_j(b).
+ \label{eq:tap-pbqp}
+\end{align}
+Thus the spatial positions are vertices and the labels are proposal
+indices. Each edge charges exactly one cross term. The same expansion
+applies to any squared residual with additive label contributions.
+
+Multiply each cost by $10^{12}$ and round to the nearest integer to
+obtain the tables in Eq.~\eqref{eq:cost}. Each assignment sums nine
+unary and 36 pair entries, so table rounding changes its cost by at
+most $22.5\cdot10^{-12}$ in loss units. This bound covers the
+rounding step alone. We solve the resulting integer problem exactly.
+
+\subsection{Producing the alternatives}
+
+We process eight OpenCV sample images with the original encoder
+of each model~\cite{opencv}. We fit one layer at a time, retaining
+the current compressed inputs for $Y$ and the original network
+for the targets. Inputs to the fitted convolutions are rounded to eight bits per image.
+Biases remain in single precision. Each
+group of four weights is represented by a scale times an integer
+vector $z$ with $\sum_{j=1}^4 |z_j|\le8$. The 3,649 possible
+vectors fit in a 12-bit index. Each position has a scale shared across the 64 input channels.
+We hold the scale grid and initial codes fixed across proposals~\cite{records}.
+
+A proposal is one pass through the groups. When choosing a group,
+hold earlier codes fixed and relax later weights to real values.
+Minimize the resulting four-variable quadratic over the codebook.
+For this proposal step alone, regularize the loss toward the trained
+weights with a coefficient of one percent of the mean diagonal
+of $H$, following the damping convention in GPTQ~\cite{gptq}.
+Compare the resulting row with the initial row under the unregularized
+loss and keep the better. Earlier decisions have more free weights
+available to compensate for their errors. We therefore rotate the
+starting position through all nine taps and restore the original
+spatial order after each pass. This gives nine proposals and as
+many as $9^9$ possible recombinations per graph.
+
+The complete file uses 524,108 bytes. Neither traversal identifiers
+nor graph tables are required at inference.
+The companion specifies code enumeration, scale selection and the
+triangular implementation of the group step. Our exactness guarantee
+begins when the proposal set and layer inputs are fixed. It does
+not apply to the choice of proposals or to the whole network.
+
+\subsection{Why search beyond pairs?}
 
 We first score each complete row. From each start, visit positions
 in order and take the best strict single-position improvement until
@@ -33,7 +88,6 @@ For a stronger control, continue from each of the nine local solutions.
 Test all 81 choices for each of the 36 pairs and take the best strict
 improvement. Repeat until no pair improves the row.
 
-\paragraph{Why search beyond pairs?}
 We retained one output channel per layer from four fitting
 trajectories for each model~\cite{records}. This gave 264 records
 with 226 distinct integer objectives. An independent enumerator
@@ -51,129 +105,3 @@ In Fig.~\ref{fig:trapped}(b), only three vectors beat the two-position
 solution. Each differs from it at eight positions. These distances
 describe the endpoints. A solver could pass through intermediate
 vectors with equal or higher cost.
-
-\subsection{An exact integer bound from an approximate factorization}
-
-The integer PBQP contains interactions between different
-positions. It has no entries for two alternatives at the same
-position, since they cannot be chosen together. Yet their inner
-products are available from the convolution. We use them to
-construct a triangular factor that guides the search.
-
-Stack $d_i(a)^\mathsf{T}$ for $a=1,\ldots,8$ in a matrix $D$
-with eight rows per position. Compute an upper triangular factor
-$V$ and a vector $q$ from
-\begin{equation}
- VV^\mathsf{T}=10^{12}(DHD^\mathsf{T}+\eta I),
- \qquad Vq=10^{12}Df .
- \label{eq:guide}
-\end{equation}
-Here $H$ and $f$ are evaluated at traversal zero as in
-Eq.~\eqref{eq:field}. To handle coincident alternatives set
-$\eta$ to $10^{-8}$ times the largest diagonal of $DHD^\mathsf{T}$,
-with a floor of $10^{-18}$. Multiply $V$ and $q$ by the same
-power of two (at most $2^{10}$), round to integers and denote the resulting rows by
-$v_i(a)^\mathsf{T}$ and the vector by $p$. Set $v_i(0)=0$ and let
-$s$ be the square of the multiplier.
-
-A search on the rounded factor alone would change the problem.
-For the integer costs of Eq.~\eqref{eq:cost}, define remainders
-\begin{align}
- r_i(a)&=s c_i(a)-2p^\mathsf{T}v_i(a)-\|v_i(a)\|^2,\\
- r_{ij}(a,b)&=s C_{ij}(a,b)-2v_i(a)^\mathsf{T}v_j(b).
-\end{align}
-Expanding the square proves the identity
-\begin{equation}
- s\cost(x)=\Big\|p+\sum_i v_i(x_i)\Big\|^2-\|p\|^2
-       +\sum_i r_i(x_i)+\sum_{i<j}r_{ij}(x_i,x_j).
- \label{eq:restore}
-\end{equation}
-It holds for any integer approximation in Eq.~\eqref{eq:guide}.
-We cap each absolute integer component at $5\cdot10^6$ and each
-scaled table entry at $10^{15}$ by limiting the multiplier. These
-checks keep the sums within signed 64-bit range.
-
-\paragraph{Lower bound.}
-Subtract each remainder table's minimum from every entry and add
-it to the constant $-\|p\|^2$. After assigning $k$ positions, keep
-this constant, all adjusted terms with fixed arguments and the
-first $8k$ squared components of the sum vector. Triangular support
-prevents later choices from affecting these components, as in
-sphere decoding~\cite{sphere}. All omitted terms are nonnegative.
-The bound therefore increases or stays fixed along a path and
-becomes the exact scaled cost at a leaf. Skip a branch when it
-cannot improve the incumbent. The integer remainders preserve
-the objective even if the numerical guide is inaccurate. A poor
-guide can still force exhaustive search.
-
-\input{parts/separation}
-\input{parts/volume}
-
-\subsection{Checks on complete decoder fits}
-
-We compared the bound with a search that uses only the integer
-cost tables. This baseline projects each pair table's row and
-column minima onto its endpoints~\cite{projection}. At a prefix
-it adds costs from fixed positions to the remaining unary costs.
-The sum of their minima bounds the suffix because the remaining
-pair costs are nonnegative. Both solvers use the same incumbent
-and visit choices in the same order. For the residual bound, if
-two options have identical costs for every possible neighbor,
-the earlier one suffices. We check that the returned cost equals
-the sum of the original entries.
-
-\paragraph{Why keep the remainders?}
-We saved one row per model and layer. On these 66 problems,
-dropping the corrections in Eq.~\eqref{eq:restore} changed ten
-assignments, all ties in the original objective. We then reduced
-the precision of the guide to signed magnitudes of at most 127
-with one power-of-two scale per row. The uncorrected search now
-lost 25 optima. Restoring the corrections recovered every original
-assignment, at the cost of more visited prefixes. The companion compares the guides.
-
-\input{parts/export}
-
-\subsection{Does completing the search improve previews?}
-
-We tested TAEF1 on two disjoint shards of 250 images each, with
-no identifiers, latent hashes or image hashes in common with the
-development data~\cite{teacher,records}. Before loading each shard,
-we fitted all files and fixed four comparisons. Each method used
-its own preceding outputs. For the fourth shard we also tried
-replacing the eight encoded photos with $16\times16$ central
-crops from the eight pilot generator tensors.
-
-\begin{table}[H]
- \centering
- \caption{Exact selection versus local descent at 524,108 bytes.
- Gain is one minus the ratio of exact to control mean image MSE.
- Errors are multiplied by $10^6$. Intervals use 20,000 paired
- image resamples with adjustment for four contrasts per test.
- The companion gives all contrasts.}
- \label{tab:cohorts}
- \begin{tabular}{@{}llllrr@{}}
- \toprule
- Shard & Calibration & Control & Exact / control & Gain & 98.75\% interval\\
- \midrule
- 3 & Photos & Single & 1361 / 1454 & 6.37\% & 4.74 to 8.14\%\\
- 4 & Photos & Single & 1495 / 1480 & $-1.00$\% & $-2.59$ to 0.49\%\\
- 4 & Photos & Pair & 1495 / 1417 & $-5.50$\% & $-7.63$ to $-3.72$\%\\
- 4 & Generator & Single & 1337 / 1308 & $-2.22$\% & $-3.86$ to $-0.37$\%\\
- 4 & Generator & Pair & 1337 / 1315 & $-1.70$\% & $-2.93$ to $-0.21$\%\\
- \bottomrule
- \end{tabular}
-\end{table}
-
-Both the files and images changed between the Xeon 6975P-C
-and EPYC 9V45 studies (Table~\ref{tab:cohorts}). The ranking of
-exact and pair search also reversed across hosts on the same
-125 images. On the third shard, files prepared on an EPYC 7763
-favored exact search by 3.65\% over pair descent, at 31.90
-versus 29.10~s of fitting.
-
-On a fifth shard we selected one of six files by agreement with
-the original FP32 decoder on eight inputs. Pair descent fitted
-on generator crops won with or without the exact candidates.
-On 120 other images its MSE was 5.55\% below pair descent fitted
-on photos but 2.81\% above the best of the six files. The
-companion reports the selection cost and all five comparisons.

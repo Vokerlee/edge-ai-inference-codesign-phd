@@ -9,7 +9,7 @@ publishing correspondence.
 
 | Gate | Required evidence | Current scope |
 |---|---|---|
-| R1 science, R3.1–3 | Specify dependence and work sharing | [Order generation and channel tasks](parts/recombination.tex). |
+| R1 science, R3.1–3 | Specify dependence and work sharing | [Order generation and channel tasks](parts/export.tex). |
 | R1 CPU suggestion, R3.2 and R3.4 | Separate algorithmic and worker-count gains | Compare residual search on one and four workers against two exact controls, with the same file check. |
 | R1 sample, R3.3–4 | Disclose the sampling frame and failures | [Enumeration](parts/verification.tex) covers 264 rows, 226 distinct tables and all nine misses. |
 | R2.1–3, R2.5 | Distinguish formulating, solving and running. Define objective, minimizer, domains and option indices. Remove unused vertices | [Objective](parts/objective.tex). |
@@ -117,7 +117,7 @@ Do not present the smaller file as a working-memory bound.
 - [Reader](https://github.com/Vokerlee/tensor-inference-experiments/tree/614cae50b7e6f9ef33f346385906ccfc865255d8/reports/statistics/2026-12-27-pbqp-reader). A native process without the training checkpoint reproduced all eight reference outputs for one fixture. The floating-point path uses different activation arithmetic.
 
 - [Location and scheduling](https://github.com/Vokerlee/tensor-inference-experiments/tree/da1ba71040143b690a024a9fbea2b4955875ea38/reports/statistics/2026-12-27-pbqp-order) distinguishes cyclic order from a fixed spatial effect. [Allocation checks](https://github.com/Vokerlee/tensor-inference-experiments/tree/da1ba71040143b690a024a9fbea2b4955875ea38/reports/statistics/2026-12-27-pbqp-components) certify 66 small capacity problems, not the nine-choice problems.
-- Check every term in the [integer bound](parts/recombination.tex) and [implementation](https://github.com/Vokerlee/tensor-inference-experiments/tree/da1ba71040143b690a024a9fbea2b4955875ea38/reports/statistics/2026-12-27-pbqp-squares). A guide alone never certifies the original integer minimum. Tie handling must retain the initial incumbent or the first strictly better optimum.
+- Check every term in the [integer bound](parts/guide.tex) and [implementation](https://github.com/Vokerlee/tensor-inference-experiments/tree/da1ba71040143b690a024a9fbea2b4955875ea38/reports/statistics/2026-12-27-pbqp-squares). A guide alone never certifies the original integer minimum. Tie handling must retain the initial incumbent or the first strictly better optimum.
 - Treat the [198-row comparison](parts/order-controls.tex) as saved-table throughput. All six CP-SAT checks timed out with feasible solutions. For layer-at-a-time timing include the guide. Never infer whole-export speed from the two solver timers.
 - [Image errors](https://github.com/Vokerlee/tensor-inference-experiments/tree/da1ba71040143b690a024a9fbea2b4955875ea38/reports/statistics/2026-12-27-pbqp-rotations) compare each method on its own forward trajectory. The TAEF1 calibration digest can change across hosts. Keep the negative TAESD3 result visible.
 

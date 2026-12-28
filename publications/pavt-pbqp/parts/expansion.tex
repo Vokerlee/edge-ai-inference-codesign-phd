@@ -81,7 +81,7 @@ distributing the decoder also needs the other five convolutions.
 We fitted the three $64$-channel convolutions after upsampling with
 the same rules, using unsigned inputs after rectification. We stored
 the first and last filters in binary16, converting them to FP32 at
-load time. Table~\ref{tab:file} accounts for all decoder parameters.
+load time. Table~\ref{tab:expanded-file} accounts for all decoder parameters.
 The format assumes a reader that knows the architecture and generates
 the code table. It contains no encoder or runtime code.
 
@@ -89,7 +89,7 @@ the code table. It contains no encoder or runtime code.
  \centering
  \caption{File layout for either model. Entries include all 35 convolutions.
  The illustrative 512 KiB limit applies to storage, not working memory.}
- \label{tab:file}
+ \label{tab:expanded-file}
  \begin{tabular}{@{}llr@{}}
  \toprule
  Field & Calculation & Bytes\\

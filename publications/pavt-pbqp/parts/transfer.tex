@@ -1,0 +1,74 @@
+\section{Additional checks on proposal recombination}
+\label{sec:orders}
+
+
+
+In Eq.~\eqref{eq:extension} the last group of four has no remaining
+weights to absorb its rounding error. To test whether the same
+effect is visible across spatial positions, we rotated the nine taps,
+keeping the scales and layer inputs fixed. For each order we tested
+which positions would benefit from a four-bit replacement under the
+same limit on their number. The last position attracted the most
+replacements in all nine orders on both models~\cite{records}.
+The following controls describe the constraint and the experiment.
+
+This observation suggests varying the order while keeping the
+codebook fixed. Use the vectors from Eq.~\eqref{eq:ball} throughout. For each
+output channel compute nine complete rows by cyclically shifting
+the starting position of feedback. Restore the original spatial
+order. At each position, choose one of the nine proposed vectors
+of 64 integers. The file stores only the resulting codes. The
+decoder need not know which traversal produced them.
+
+Let $d_i(a)$ be the change at position $i$ relative to traversal
+zero when using proposal $a$. Set $d_i(0)=0$. Substituting these
+changes into Eq.~\eqref{eq:tap-pbqp} gives the unary and pair
+tables for up to $9^9$ possible rows. We round each entry to the
+nearest multiple of $10^{-12}$ and use the resulting integer
+counts as costs. Every assignment sums 45 entries, so the rounding
+error per row is bounded by $22.5\cdot10^{-12}$ in the loss units.
+
+\subsection{Does completing the search improve previews?}
+
+We tested TAEF1 on two disjoint shards of 250 images each, with
+no identifiers, latent hashes or image hashes in common with the
+development data~\cite{teacher,records}. Before loading each shard,
+we fitted all files and fixed four comparisons. Each method used
+its own preceding outputs. For the fourth shard we also tried
+replacing the eight encoded photos with $16\times16$ central
+crops from the eight pilot generator tensors.
+
+\begin{table}[H]
+ \centering
+ \caption{Exact selection versus local descent at 524,108 bytes.
+ Gain is one minus the ratio of exact to control mean image MSE.
+ Errors are multiplied by $10^6$. Intervals use 20,000 paired
+ image resamples with adjustment for four contrasts per test.
+ The companion gives all contrasts.}
+ \label{tab:cohorts}
+ \begin{tabular}{@{}llllrr@{}}
+ \toprule
+ Shard & Calibration & Control & Exact / control & Gain & 98.75\% interval\\
+ \midrule
+ 3 & Photos & Single & 1361 / 1454 & 6.37\% & 4.74 to 8.14\%\\
+ 4 & Photos & Single & 1495 / 1480 & $-1.00$\% & $-2.59$ to 0.49\%\\
+ 4 & Photos & Pair & 1495 / 1417 & $-5.50$\% & $-7.63$ to $-3.72$\%\\
+ 4 & Generator & Single & 1337 / 1308 & $-2.22$\% & $-3.86$ to $-0.37$\%\\
+ 4 & Generator & Pair & 1337 / 1315 & $-1.70$\% & $-2.93$ to $-0.21$\%\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Both the files and images changed between the Xeon 6975P-C
+and EPYC 9V45 studies (Table~\ref{tab:cohorts}). The ranking of
+exact and pair search also reversed across hosts on the same
+125 images. On the third shard, files prepared on an EPYC 7763
+favored exact search by 3.65\% over pair descent, at 31.90
+versus 29.10~s of fitting.
+
+On a fifth shard we selected one of six files by agreement with
+the original FP32 decoder on eight inputs. Pair descent fitted
+on generator crops won with or without the exact candidates.
+On 120 other images its MSE was 5.55\% below pair descent fitted
+on photos but 2.81\% above the best of the six files. The
+companion reports the selection cost and all five comparisons.

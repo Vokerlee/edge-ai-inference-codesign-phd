@@ -49,12 +49,8 @@ SparseGPT~\cite{sparsegpt}. QuantEase~\cite{quantease} uses coordinate
 descent for discrete weight choices. GPTQ~\cite{gptq} compensates for
 scalar rounding errors through the remaining weights.
 QuIP\#~\cite{quip} uses block feedback and structured vector codes
-after a change of basis. Here each
-four-coordinate update can switch between dense and two-position codes
-in the original channel order at a fixed index size. The quadratic within each group uses
-the four-coordinate metric induced by the remaining patches.
-We isolate the choice of alphabet, feedback and search in the same
-two pretrained decoders. Chen et al.~\cite{mpq} retain alternatives
+after a change of basis. We use a fixed codebook and keep
+multiple proposals for an entire group of weights. Chen et al.~\cite{mpq} retain alternatives
 through message passing in language model quantization. We obtain
 alternative vectors by rotating spatial positions and search
 their combinations under a fixed scale grid.
@@ -65,6 +61,7 @@ CHILS~\cite{chils} focuses concurrent work on differences between
 solutions to a weighted independent-set problem. Shumakov's CUDA
 prototype~\cite{solver} replaces edge matrices with identifiers in
 an adjacency array. The companion analyzes its reduction passes.
-For the large four-weight alphabets we compute costs from the
-convolution on demand. For the nine-way choices we store every
-pair matrix.
+Our solver
+targets batches of small dense graphs on CPU. It shares a residual
+representation among labels within a graph and distributes whole
+graphs across workers.

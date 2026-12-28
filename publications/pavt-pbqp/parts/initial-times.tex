@@ -5,6 +5,21 @@ The following experiments preceded the complete comparisons with
 matched proposal schedules. Each comparison is internal to its own
 host. Use the tables in the main paper to assess the final solver.
 
+\subsection{Baseline for the first timing comparison}
+
+
+
+We compared the bound with a search that uses only the integer
+cost tables. This baseline projects each pair table's row and
+column minima onto its endpoints~\cite{projection}. At a prefix
+it adds costs from fixed positions to the remaining unary costs.
+The sum of their minima bounds the suffix because the remaining
+pair costs are nonnegative. Both solvers use the same incumbent
+and visit choices in the same order. For the residual bound, if
+two options have identical costs for every possible neighbor,
+the earlier one suffices. We check that the returned cost equals
+the sum of the original entries.
+
 \subsection{How much time does the complete writer save?}
 
 A stronger table-only bound splits the nine positions into triples.

@@ -1,26 +1,50 @@
 \begingroup
 \small
 \begin{thebibliography}{10}
-\setlength{\itemsep}{2pt}
+\setlength{\itemsep}{1pt}
 \ifdefined\companion
 \bibitem{solver} I. Shumakov.
 \href{https://github.com/Zararest/GPU/tree/00da1448c06d542bdb48e007cc2b026c4e8c2e40/PBQP}{PBQP CPU and CUDA solver},
 revision \texttt{00da1448}. See
 \href{https://github.com/Zararest/GPU/blob/00da1448c06d542bdb48e007cc2b026c4e8c2e40/PBQP/lib/GPU-solver.cu}{pass manager and reductions}.
 
-\bibitem{bsds} BIDS.
-\href{https://github.com/BIDS/BSDS500/tree/a04b7c6c3a9f0ace74bf205c72a43d32e1c72722/BSDS500/data/images}{Berkeley Segmentation Dataset and Benchmark 500},
-validation and test images, revision \texttt{a04b7c6c}.
+\bibitem{gptq} E. Frantar, S. Ashkboos, T. Hoefler and D. Alistarh.
+\href{https://arxiv.org/abs/2210.17323}{GPTQ: Accurate Post-Training
+Quantization for Generative Pre-trained Transformers}. ICLR, 2023.
 
-\bibitem{ssim} Z. Wang, A. C. Bovik, H. R. Sheikh and E. P. Simoncelli.
-\href{https://ece.uwaterloo.ca/~z70wang/research/ssim/}{Image Quality Assessment:
-From Error Visibility to Structural Similarity}.
-IEEE Transactions on Image Processing 13(4), 600--612, 2004.
+\bibitem{stationary} J. Valmadre, S. Sridharan and S. Lucey.
+\href{https://jack.valmadre.net/papers/2014-accv-stationary/paper.pdf}{Learning Detectors Quickly with Stationary Statistics}.
+ACCV, 2014.
+
+\bibitem{taesd} madebyollin.
+\href{https://github.com/madebyollin/taesd/tree/fdbae2df989db95761f482efb8977e1182fb68d2}{Tiny AutoEncoder for Stable Diffusion},
+revision \texttt{fdbae2df}.
+
+\bibitem{opencv} OpenCV contributors.
+\href{https://github.com/opencv/opencv/tree/49486f61fb25722cbcf586b7f4320921d46fb38e/samples/data}{Sample images},
+OpenCV 4.12.0.
 
 \bibitem{records} I. Shumakov and R. Glaz.
 \href{https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-applications}{Code, input revisions,
 counterexamples, file hashes and paired measurements}.
 Experiment archive, revision \texttt{a39afd53}.
+
+\bibitem{bsds} BIDS.
+\href{https://github.com/BIDS/BSDS500/tree/a04b7c6c3a9f0ace74bf205c72a43d32e1c72722/BSDS500/data/images}{Berkeley Segmentation Dataset and Benchmark 500},
+validation and test images, revision \texttt{a04b7c6c}.
+
+\bibitem{quip} A. Tseng, J. Chee, Q. Sun, V. Kuleshov and C. De Sa.
+QuIP\#: Even Better LLM Quantization with Hadamard Incoherence and
+Lattice Codebooks. \href{https://proceedings.mlr.press/v235/tseng24a.html}{ICML}, 2024.
+
+\bibitem{teacher} AbstractPhil.
+\href{https://huggingface.co/datasets/AbstractPhil/flux-schnell-teacher-latents/tree/faa32d849127af0f93e3bb774be811faaee30687}{FLUX.1-schnell teacher latents},
+first five shards of \texttt{train\_512}, revision \texttt{faa32d84}.
+
+\bibitem{ssim} Z. Wang, A. C. Bovik, H. R. Sheikh and E. P. Simoncelli.
+\href{https://ece.uwaterloo.ca/~z70wang/research/ssim/}{Image Quality Assessment:
+From Error Visibility to Structural Similarity}.
+IEEE Transactions on Image Processing 13(4), 600--612, 2004.
 
 \bibitem{nagel} M. Nagel, M. van Baalen, T. Blankevoort and M. Welling.
 \href{https://arxiv.org/abs/1906.04721}{Data-Free Quantization Through
@@ -31,6 +55,25 @@ Weight Equalization and Bias Correction}. ICCV, 2019.
 \href{https://github.com/Vokerlee/tensor-inference-experiments/tree/228001e89080e39e0623884a664ea643ebf4a8bb/reports/statistics/2026-12-27-pbqp-kodak}{Input hashes, evaluation protocol and per-image errors},
 revision \texttt{228001e8}.
 
+\bibitem{goldstein} R. F. Goldstein.
+Efficient rotamer elimination applied to protein side-chains and related
+spin glasses. \emph{Biophysical Journal}, 66(5), 1335--1340, 1994.
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC1275854/}{Full text}.
+
+\bibitem{projection} S. de Givry, M. Zytnicki, F. Heras and J. Larrosa.
+\href{https://www.cs.upc.edu/~larrosa/PAPERS/PAPER-IJCAI05-edac/827.pdf}{Existential arc consistency: Getting closer to full arc consistency in weighted CSPs}.
+IJCAI, 2005.
+\else
+\bibitem{solver} I. Shumakov.
+\href{https://github.com/Zararest/GPU/tree/00da1448c06d542bdb48e007cc2b026c4e8c2e40/PBQP}{PBQP CPU and CUDA solver},
+revision \texttt{00da1448}. See
+\href{https://github.com/Zararest/GPU/blob/00da1448c06d542bdb48e007cc2b026c4e8c2e40/PBQP/lib/GPU-solver.cu}{pass manager and reductions}.
+
+\bibitem{records} I. Shumakov and R. Glaz.
+\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-applications}{Code, input revisions,
+counterexamples, file hashes and paired measurements}.
+Experiment archive, revision \texttt{a39afd53}.
+
 \bibitem{teacher} AbstractPhil.
 \href{https://huggingface.co/datasets/AbstractPhil/flux-schnell-teacher-latents/tree/faa32d849127af0f93e3bb774be811faaee30687}{FLUX.1-schnell teacher latents},
 first five shards of \texttt{train\_512}, revision \texttt{faa32d84}.
@@ -39,7 +82,7 @@ first five shards of \texttt{train\_512}, revision \texttt{faa32d84}.
 Efficient rotamer elimination applied to protein side-chains and related
 spin glasses. \emph{Biophysical Journal}, 66(5), 1335--1340, 1994.
 \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC1275854/}{Full text}.
-\else
+
 \bibitem{taef1} madebyollin.
 \href{https://huggingface.co/madebyollin/taef1}{Tiny AutoEncoder for FLUX.1}.
 Model card and use for previews.
@@ -76,15 +119,6 @@ ParLS-PBO: A Parallel Local Search Solver for Pseudo Boolean Optimization.
 Concurrent Iterated Local Search for the Maximum Weight Independent Set Problem.
 \href{https://doi.org/10.4230/LIPIcs.SEA.2025.22}{SEA}, 2025.
 
-\bibitem{solver} I. Shumakov.
-\href{https://github.com/Zararest/GPU/tree/00da1448c06d542bdb48e007cc2b026c4e8c2e40/PBQP}{PBQP CPU and CUDA solver},
-revision \texttt{00da1448}. See
-\href{https://github.com/Zararest/GPU/blob/00da1448c06d542bdb48e007cc2b026c4e8c2e40/PBQP/lib/GPU-solver.cu}{pass manager and reductions}.
-
-\bibitem{stationary} J. Valmadre, S. Sridharan and S. Lucey.
-\href{https://jack.valmadre.net/papers/2014-accv-stationary/paper.pdf}{Learning Detectors Quickly with Stationary Statistics}.
-ACCV, 2014.
-
 \bibitem{taesd} madebyollin.
 \href{https://github.com/madebyollin/taesd/tree/fdbae2df989db95761f482efb8977e1182fb68d2}{Tiny AutoEncoder for Stable Diffusion},
 revision \texttt{fdbae2df}.
@@ -93,26 +127,9 @@ revision \texttt{fdbae2df}.
 \href{https://github.com/opencv/opencv/tree/49486f61fb25722cbcf586b7f4320921d46fb38e/samples/data}{Sample images},
 OpenCV 4.12.0.
 
-\bibitem{records} I. Shumakov and R. Glaz.
-\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-applications}{Code, input revisions,
-counterexamples, file hashes and paired measurements}.
-Experiment archive, revision \texttt{a39afd53}.
-
-\bibitem{bsds} BIDS.
-\href{https://github.com/BIDS/BSDS500/tree/a04b7c6c3a9f0ace74bf205c72a43d32e1c72722/BSDS500/data/images}{Berkeley Segmentation Dataset and Benchmark 500},
-validation and test images, revision \texttt{a04b7c6c}.
-
-\bibitem{teacher} AbstractPhil.
-\href{https://huggingface.co/datasets/AbstractPhil/flux-schnell-teacher-latents/tree/faa32d849127af0f93e3bb774be811faaee30687}{FLUX.1-schnell teacher latents},
-first five shards of \texttt{train\_512}, revision \texttt{faa32d84}.
-
 \bibitem{sphere} B. Hassibi and H. Vikalo.
 \href{https://doi.org/10.1109/TSP.2005.850352}{On the sphere-decoding algorithm I. Expected complexity}.
 IEEE Transactions on Signal Processing 53(8), 2005.
-
-\bibitem{projection} S. de Givry, M. Zytnicki, F. Heras and J. Larrosa.
-\href{https://www.cs.upc.edu/~larrosa/PAPERS/PAPER-IJCAI05-edac/827.pdf}{Existential arc consistency: Getting closer to full arc consistency in weighted CSPs}.
-IJCAI, 2005.
 
 \bibitem{sorted} D. W\"ubben, R. B\"ohnke, J. Rinas, V. K\"uhn and K.-D. Kammeyer.
 \href{https://www.ant.uni-bremen.de/en/publications/2044/}{Efficient algorithm for decoding layered space-time codes}.
@@ -126,10 +143,6 @@ arXiv:1711.05878, 2017.
 \href{https://github.com/Vokerlee/tensor-inference-experiments/tree/db744eacdaa9556f1a2d77c4f60d307448e50c9d/reports/statistics/2026-12-28-pbqp-geometry}{PBQP vertex orders and prefix evaluation}.
 Experiment archive, revision \texttt{db744eac}.
 
-\bibitem{goldstein} R. F. Goldstein.
-Efficient rotamer elimination applied to protein side-chains and related
-spin glasses. \emph{Biophysical Journal}, 66(5), 1335--1340, 1994.
-\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC1275854/}{Full text}.
 \bibitem{export} I. Shumakov and R. Glaz.
 \href{https://github.com/Vokerlee/tensor-inference-experiments/tree/f875bcb832b7cc5813b0957851724b3c95fc9c1b/reports/statistics/2026-12-28-pbqp-export}{Full export timings, nonpilot prefix counts and validation}.
 Experiment archive, revision \texttt{f875bcb8}.
