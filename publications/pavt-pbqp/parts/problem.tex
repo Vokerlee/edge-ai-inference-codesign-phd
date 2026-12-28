@@ -40,7 +40,9 @@ that update on the same integer costs as our exact search.
 Kashgarani and Kotthoff~\cite{portfolio} evaluate competing
 parallel solvers. Hoos et al.~\cite{aspeed} allocate solver time
 under a common limit. We impose graph-specific deadlines and
-bound the number of workers and the resulting individual delays.
+bound the effect of assigning each search to one worker. Different
+graphs may require different amounts of the same search by
+different deadlines.
 ParLS-PBO~\cite{parls} exchanges solutions between threads.
 CHILS~\cite{chils} searches differences between independent sets.
 We compare independent searches within and across small dense
