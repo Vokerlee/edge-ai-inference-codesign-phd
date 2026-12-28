@@ -1,0 +1,116 @@
+\subsection{Access to future prices}
+\label{sec:horizon}
+
+After reading $j$ requests the dispatcher can know the prices of
+the next $k$ blocks without knowing their requests. If $j+k\ge n$,
+include the final restoration. Otherwise require optimality for every
+continuation price at the end of the known segment. All request words
+remain legal. The question is whether reducing $k$ postpones any
+decision of the earliest dispatcher.
+
+With $k=0$ and $j<n$ a prefix may be released only if it preserves
+a shortest path to each reachable layout at cut $j$. This test
+allows every tied predecessor, whereas keeping just one path per
+layout can delay coalescence. With $k>0$, apply the same test to
+each possible word in the next $k$ blocks, considering only decisions
+through $j$. The queue recurrence still holds. Every later observation
+restricts the set of possible completions, and minimizers through the
+observed prefix are unchanged. To compute its two premium endpoints start with
+$-M,M$ at the unknown boundary and propagate through the known
+tables. Here $M$ exceeds the sum of the within-block price ranges
+over the known prefix and segment. Thus either endpoint layout,
+if reachable, can be forced by making the other $M$ more expensive.
+Preserving both reachable optima suffices for arbitrary terminal
+prices. At the actual end use the specified restoration instead.
+
+\paragraph{Exact local test.}
+Suppose both layouts are reachable at $j$ and only the next
+table is available. For request $m$, let $a_{pf}(m)$ be $U_j(p)$
+plus the least cost from $p$ to $f$, or $+\infty$ for an absent
+transition. Normalize the prices beyond that table to $(0,d)$.
+To release layout $p$ for every possible $d$, it is necessary
+and sufficient that
+\[
+  a_{pf}(m)\le a_{1-p,f}(m)\qquad\text{for all }m,f .
+\]
+Sufficiency follows by taking minima after adding $fd$.
+For necessity force any violating destination by a sufficiently
+large price difference.
+
+A second question is whether \emph{every} downstream model
+requires waiting. For a fixed $p$ intersect the conditions
+\[
+ \min\{a_{p0}(m),a_{p1}(m)+d\}
+       \le a_{1-p,f}(m)+fd
+\]
+over all $m,f$ with a finite right-hand coefficient. Each condition
+is vacuous if $a_{pf}(m)\le a_{1-p,f}(m)$. Otherwise the
+opposite destination must be reachable from $p$. For $f=0$ it
+gives $d\le a_{1-p,0}(m)-a_{p1}(m)$, and for $f=1$ it gives
+$d\ge a_{p0}(m)-a_{1-p,1}(m)$. The resulting intersection $D_p$ is
+therefore an interval, possibly empty.
+
+If both intervals are empty, fix any common request suffix after
+the next block. Its premium is the same for all next requests.
+Neither layout works for all those requests, so two requests force
+opposite layouts. Conversely, if $d\in D_p$, a continuation with
+constant premium $d$ admits immediate release of $p$. Such a
+continuation can add the nonnegative costs $\max(0,-d)$ and
+$\max(0,d)$ to its two inputs and merge them. This proves necessity
+and sufficiency over arbitrary downstream tables, including the
+choice of restoration cost. In this test the final restoration
+is left free even at the last unread table.
+
+\paragraph{Worst case.}
+Take $n\ge2$ blocks with identical prices for all requests.
+The first allows either exit for free. Each subsequent block
+charges zero to stay and two to switch. Restoration costs are
+$(0,1)$. Full prices select the constant zero route immediately.
+Until $j+k\ge n$, each constant route is the unique shortest
+layout path to its own destination. Thus the first decision waits
+exactly $n-1-k$ requests for $0\le k<n$. This is the largest possible
+extra wait relative to full prices. By read $n-k$ the two
+information sets coincide, and no output can be due before read one.
+
+\paragraph{Profile results.}
+We grouped prefixes by normalized prices, the length of the
+current run of distinct unique parents and the largest depth
+required so far. At a fixed read, the queue has one positive
+length for all depths that force a wait. The smallest depth
+matching the full queue is therefore the first matching depth
+for every pending decision at that read. Taking the maximum over
+reads gives the least depth for a complete word.
+We checked the recurrence by enumerating every path on 120 small
+games. The interval tests agreed with enumerating terminal
+premiums on another 1,000 integer cases~\cite{artifact}.
+
+\begin{table}[htbp]
+ \caption{Maximum delay in requests at two price horizons.
+ The last column counts words on which the rule at $k=0$
+ matches full prices at every read. One future table gives
+ every decision time on every word.}
+ \label{tab:price-horizon}
+ \centering\small
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ Profile & $k=0$ & $k=1$ & Total words & Matching words\\
+ \midrule
+ MobileNetV2, each & 1 & 0 & $2^{32}$ & 131,072\\
+ ResMLP 1 A & 1 & 0 & $2^{36}$ & 33,554,432\\
+ ResMLP 1 B & 1 & 1 & $2^{36}$ & 41,943,040\\
+ ResMLP 2 A & 4 & 3 & $2^{36}$ & 290,816,000\\
+ ResMLP 2 B & 4 & 3 & $2^{36}$ & 264,335,360\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The maximum alone conceals earlier decisions on ResMLP 1 B
+(Table~\ref{tab:price-horizon}). For each of the eight original
+and 24 later captures, $k=1$ was necessary on some words and
+sufficient on all. At each reachable proper prefix, one layout
+was unreachable, one layout was safe for all downstream prices,
+or both $D_p$ were empty. Thus the local tests also certify
+the decision to release or wait for any change of the prices
+\emph{after} the next block. This holds pointwise. It gives no
+protection against changing the observed prefix prices or the
+next table itself.
