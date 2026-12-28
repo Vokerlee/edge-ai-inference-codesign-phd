@@ -164,8 +164,13 @@ exceeding four workers' capacity of 29,224.
 Order 15 retires after 18 rounds. Orders 0, 3, 6, 14, 17 and 20
 share four backup workers. Including volume, this schedule meets
 all deadlines with eight rules, seven live states and five workers.
-Allowing restarts lowers minimum storage to six states with
-enough workers. The companion gives both proofs~\cite{graphs}.
+With restarts, six states suffice. Orders 14 and 3 repeat 267
+and 1,474 steps. Holding the worker slots fixed, a seventh state
+saves 1,474 rounds on one graph by preserving order 3 and 9,730
+rounds across 34 others by preserving order 14. Both gaps fit
+in that state. The companion proves that no feasible six-state
+schedule at the same budgets repeats fewer steps or has a smaller
+worst delay~\cite{graphs}.
 
 \subsection{Protecting a static race}
 
