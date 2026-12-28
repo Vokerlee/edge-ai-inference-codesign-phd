@@ -13,9 +13,9 @@ Four measured MobileNetV2 profiles require no preview. Two ResMLP
 profiles require three future requests in the worst case, although
 fewer than 0.3\% of all sequences need that many. In one profile the same delay is necessary for
 28 of the 37 sequences allowing at most one precision change from
-all FP32. With the same allowance from all INT8, none needs preview.
-One future request reduces worst modeled excess from 171 to 13
-microseconds.
+32-bit floating point. Starting from 8-bit integers, none needs
+preview. We derive two thresholds for the time between requests
+at which the optimal first launch changes in this profile.
 We also identify conflicts between repeated timing measurements
 that even complete knowledge of the requests cannot resolve.
 \keywords{Kernel selection \and Tensor layout \and Online algorithms \and Lookahead}
