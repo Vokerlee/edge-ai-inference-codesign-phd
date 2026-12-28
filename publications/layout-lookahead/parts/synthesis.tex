@@ -16,6 +16,21 @@ but each profile may have its own compiled policy.
 The utility $\prod_i|S_i|$ counts the distinct plans that remain
 available. No distribution or accuracy ranking of plans is assumed.
 
+\paragraph{Maximality and cardinality.}
+The usual inclusion order on sufficient assumptions~\cite{assumptions}
+may admit incomparable maximal products. Consider two blocks.
+At the first, request 0 forces exit 0 while each of $r-1$ other
+requests permits either exit at equal cost, with $r>2$. At the
+second, request $b\in\{0,1\}$ costs one for entering in layout
+$1-b$ and zero otherwise. There are no other costs.
+Keeping request 0 alone at the first block admits both second
+requests with optimal immediate execution. Adding any other first
+request then forces a wait on that request. This product is
+inclusion-maximal and contains two words. Keeping every first
+request and only second request 0 is also maximal and contains
+$r$ words. The cardinality ratio is unbounded, even with two layouts.
+
+\paragraph{Suffix records.}
 At the cut following block $i$ let $[a_i,b_i]$ be the interval
 spanned by the attainable remaining cost differences
 $V_i(1)-V_i(0)$. Let $H_i$ contain each layout from which some
