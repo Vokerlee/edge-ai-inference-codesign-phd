@@ -62,8 +62,14 @@ cost pairs, retaining a word for each. Subtracting the least finite
 entry of a pair preserves the minimizing layouts. At each shorter
 candidate delay we combine prefixes, shared intervening masks and
 suffixes to find opposing optimal layouts. This check can be
-exponential and is only used for verification. The certificates agree
-with the compiled policy on all eight profiles.
+exponential. The certificates agree with the compiled policy on
+all eight profiles.
+
+To compute $B_h$, keep a nearest string per normalized pair. At a
+fixed cut, prefix pair and common visible window, both witnesses pay
+the same prefix and window distances. Each remaining suffix can be
+minimized separately subject to forcing its layout. We checked these
+thresholds by enumeration on 480 small cases.
 
 We additionally check 320 small binary-request chains with two to five
 blocks by enumerating the moves of the dispatcher and all revelations.
@@ -151,10 +157,16 @@ The cheapest complete paths through layouts 0 and 1 at cut seven
 cost $(19\,447\,501,19\,465\,142)$ ns for $w$ and
 $(19\,814\,398,19\,797\,541)$ ns for $w'$. Thus one of these words
 incurs at least $16\,857$ ns of excess for every dispatcher
-with delay two. A three-request dispatcher covers both words and
-all other requests in the table. The construction provides a
-reproducible obstruction even if one never observes either word in
-a stream of typical requests.
+with delay two. Relative to all FP32, these words differ in two
+and one bits, respectively. We found $B_2=2$ for this nominal plan.
+
+In profile 2 B, $B_2=1$. Changing only the channel projection in
+block four to INT8 reverses the preferred layout after block one.
+Layout 0 costs $5\,048$ ns extra for all FP32, while layout 1 costs
+$33\,755$ ns extra after the change. Thus the worst delay can arise
+even if only one of 36 products may switch precision. Starting from
+all INT8 instead, both profiles need a budget of ten changes before
+delay two fails. A fixed plan known in advance needs no preview.
 
 \subsection{How much would a shorter window cost?}
 
@@ -183,7 +195,8 @@ and recomputed both path costs from the original tables.
 \end{table}
 
 At delay two the pair in Fig.~\ref{fig:conflict} already explains the
-entire worst-case loss for profile 2 A. At delay zero the largest
+entire worst-case loss for profile 2 A. The single change in profile
+2 B also attains its full lower bound of $5\,048$ ns. At delay zero the largest
 single-cut lower bound is only 37,335 ns, compared with the attainable
 minimax cost of 183,677 ns. A single conflict need not capture the
 cost of decisions at several cuts. Even without preview, the best
