@@ -1,0 +1,31 @@
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[pbqp,x=.91cm,y=.43cm]
+    \node[detail,anchor=east] at (-.39,1.05) {Round};
+    \foreach \x/\time in {0/0,1/9,2/18,3/23,4/48,5/88,6/122,7/150,8/176,9/216}{
+        \node[detail] at (\x,1.05) {\time};
+        \draw[ink,thin] (\x,.66) -- (\x,.46);
+    }
+    \foreach \y/\name in {0/Worker 1,-1/Worker 2,-2/Worker 3,-3/Worker 4,-4/Worker 5}{
+        \node[anchor=east] at (-.1,\y) {\name};
+    }
+    \foreach \a/\b/\y/\order in {
+        0/9/0/Volume,
+        0/2/-1/15,2/5/-1/0,5/6/-1/3,6/9/-1/0,
+        0/2/-2/0,2/4/-2/3,4/6/-2/6,6/7/-2/3,7/9/-2/6,
+        0/4/-3/6,4/6/-3/17,6/7/-3/6,7/8/-3/17,8/9/-3/14,
+        0/1/-4/17,1/2/-4/20,2/3/-4/17,3/9/-4/20}{
+        \path[draw=ink,fill=soft,thin] (\a,\y-.48) rectangle (\b,\y+.48);
+        \node at ({(\a+\b)/2},\y) {\order};
+    }
+    \node[anchor=east] at (-.1,-5.22) {Paused};
+    \foreach \x/\paused in {0/--,1/17,2/20,3/17,4/3,5/0,6/17,7/3,8/{3, 17}}{
+        \node[detail] at (\x+.5,-5.22) {\paused};
+    }
+    \draw[focus,thick] (8,-4.72) rectangle (9,-5.75);
+ \end{tikzpicture}
+ \caption{First 216 rounds of the common schedule. Columns show
+ intervals of unequal duration. Order 15 retires at round 18.
+ From 176 to 216, five searches run and two remain paused.}
+ \label{fig:states}
+\end{figure}

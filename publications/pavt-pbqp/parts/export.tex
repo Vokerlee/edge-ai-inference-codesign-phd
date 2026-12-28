@@ -29,38 +29,12 @@ calibration outputs. All exact methods within a timing comparison
 agreed on the digests of graphs, assignments and files. We report
 median times and the median of within-round speed ratios.
 
-\subsection{Where parallelism helps}
-
-\begin{table}[htbp]
- \caption{Schedule experiment. Median seconds for the graph
- stage including its setup and for complete export. TAESD3 ran
- on a Xeon 6973P-C and TAEF1 on an EPYC 9V74.}
- \label{tab:schedules}
- \centering\small
- \begin{tabular}{@{}lrrrr@{}}
- \toprule
- & \multicolumn{2}{c}{TAESD3} & \multicolumn{2}{c}{TAEF1}\\
- \cmidrule(lr){2-3}\cmidrule(lr){4-5}
- Search and schedule & Graph & Total & Graph & Total\\
- \midrule
- Split triples & 68.92 & 80.61 & 97.38 & 117.00\\
- Split after elimination & 54.35 & 65.88 & 71.67 & 91.45\\
- Direct squares & 3.14 & 14.80 & 2.37 & 22.03\\
- Folded squares & 2.65 & 14.36 & 1.68 & 21.10\\
- Folded, serial selection & 5.14 & 20.19 & 3.15 & 26.88\\
- Folded, parallel rows & 2.61 & 16.92 & 1.68 & 24.69\\
- \bottomrule
- \end{tabular}
-\end{table}
-
-The first four rows of Table~\ref{tab:schedules} use four workers
-across orders and then across graphs. Direct and folded searches
-visit the same prefixes in physical order. Folding cuts graph time,
-but speeds up complete export only $1.04\times$ on each model.
-Serial selection uses one worker in both stages. The row schedule
-divides channels within each proposal. Both retain up to four
-threads for tensor operations. Distributing orders gave
-$1.41\times$ and $1.26\times$ relative to serial selection.
+We parallelized the proposal and graph stages separately.
+Distributing proposals and graphs over four workers gave
+$1.41\times$ and $1.26\times$ relative to serial selection,
+allowing four tensor threads in both cases. Folding alone
+gave $1.04\times$ on each model. The companion reports the
+six schedules and stage timings.
 
 \subsection{Should workers race or solve different graphs?}
 
@@ -143,48 +117,50 @@ and ToulBar2~\cite{tb,graphs} were 1.51, 82.03 and 3,955.47 on
 TAESD3 and 0.87, 60.18 and 3,223.00 on TAEF1. All 594 assignments
 matched on repricing. The companion gives the timing boundaries.
 
-\subsection{How many workers protect every graph?}
+\subsection{How many search rules, live states and workers?}
 
-For graph $g$ let $m_g$ be the fewest expansions among the 32 fixed
-orders~\cite{profiles}. Require a proof by round $D_g=2m_g$.
-The volume order may compete but never changes this reference.
-Here a round gives each worker and each order at most one expansion.
-The same timetable applies to every graph until the first proof.
-Setup, pauses and migration cost no rounds.
+Require a proof by round $D_g=2m_g$ for each of the 4,224 graphs
+$g$. Here $m_g$ is its best expansion count among the same 32
+fixed orders~\cite{profiles}. Use one common timetable until the
+first proof. Each worker and each order can perform one expansion
+per round. Switching is free. One worker always follows the
+volume rule. It counts as one rule, whatever permutation it
+produces. Figure~\ref{fig:states} shows the first rounds.
 
-With one worker per order, a portfolio must intersect every graph's
-set of qualifying orders. Minimum sizes were 14 and 18, or 5 and 8
-with volume. On TAEF1, seven graphs missed by volume require
-backups from disjoint sets of zero-based order IDs,
+\input{figures/resident}
+
+\paragraph{Rules.}
+Seven graphs missed by volume have disjoint sets of qualifying
+fixed orders,
 \[
  \{20\},\ \{17\},\ \{14\},\ \{3\},\ \{0,13\},\
  \{5,15,22\},\ \{6,11,24,31\}.
 \]
-Taking each smallest ID covers every miss. Allowing orders to
-resume on any worker lowers the minima to four and five.
-One five-worker schedule covers both collections.
+Thus at least seven backups must appear somewhere in the schedule.
 
-\paragraph{Capacity proof.}
-Fix a round $T$ and give each graph a nonnegative weight. For
-each order and $k$ slots by $T$, require the graphs it could
-finish on time to weigh at most $k$ in total. Assign each graph
-to a winning order. Summing bounds the total weight by $pT$ on
+\paragraph{States.}
+A backup state is live from its first to its last expansion.
+Restarts are excluded. If at most $q$ backups are live at once,
+move each search to the start of its own interval without pauses.
+No proof finishes later. Assign the shortened intervals in start
+order to $q$ workers. One must be free since overlap never exceeds
+$q$. Conversely, $q$ uninterrupted workers need only $q$ states.
+For eleven graphs, exhaustive assignment to qualifying orders
+and packing by deadline exclude five uninterrupted backups.
+Thus at least six backup states are necessary.
+
+\paragraph{Workers.}
+Fix round $T$ and give each graph a nonnegative weight. For each
+order and each $k$, require the graphs it could finish on time given
+$k$ slots by $T$ to weigh at most $k$ in total. Assign each graph
+to its winning order. Summing bounds total weight by $pT$ on
 $p$ workers. On TAEF1 the weights sum to 30,710 by round 7,306,
 exceeding four workers' capacity of 29,224.
 
-\paragraph{Protection on unseen counts.}
-Keep eight workers as in the dedicated TAEF1 race. Require a proof
-by $Rm_g$ for \emph{arbitrary} positive integer work counts.
-Every fixed order must receive $k$ slots by round $Rk$, since
-it alone might finish in $k$ expansions. This also suffices.
-Cycling through 32 orders gives the minimum integer $R=4$.
-
-Requiring the recorded deadlines as well raises the minimum to
-eight. For $R=7$, by round 7,306 each fixed order must receive
-1,043 slots. Charging only work beyond this reserve gives a
-verified additional weight of 25,604. Hence
-$32\cdot1\,043+25\,604>8\cdot7\,306$.
-A schedule using eight-round frames with cumulative service guarantees attains
-$R=8$. The companion gives the construction and independent
-checks~\cite{graphs}. The lower bound allows adversarial counts
-that may never arise from a filter.
+\paragraph{One matching schedule.}
+Order 15 retires after 18 rounds. Orders 0, 3, 6, 14, 17 and 20
+share four backup workers. Including volume, this schedule meets
+all deadlines with eight rules, seven live states and five workers.
+A second five-worker schedule avoids migration but uses more
+storage. The companion
+gives the constructions and a bound for unobserved counts~\cite{graphs}.
