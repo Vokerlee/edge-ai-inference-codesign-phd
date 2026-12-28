@@ -54,6 +54,7 @@ jobs:
                       /scripts/review_*.py
                       /scripts/review_stops.html
                       /scripts/layout_*.py
+                      /scripts/layout_source_time.cpp
                       /scripts/layout_joint_view.html
                       /scripts/pbqp_*.py
                       /scripts/pbqp_*.cpp
