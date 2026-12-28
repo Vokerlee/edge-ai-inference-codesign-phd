@@ -1,5 +1,14 @@
 # Parallel PBQP Search with Squared Residuals
 
+[Build the author review archive](../../.github/workflows/review-packets.yml) · [Run workflow](https://github.com/Vokerlee/energy-efficient-inference-phd/actions/workflows/review-packets.yml)
+
+Select the manuscript revision in GitHub Actions. The workflow reads
+the experimental commit from the bibliography, replays its checks and
+rebuilds the paper and supplement from isolated source archives.
+Download `pavt-pbqp-review` and extract the inner ZIP. This copy includes
+interactive examples and verification records for author review. Send
+only the files required by the chosen venue.
+
 [Beam width and exact search](parts/beam.tex) · [Costs and verification](https://github.com/Vokerlee/tensor-inference-experiments/tree/ff10eff7efc2b819667604076718ae1a3fa7652b/reports/statistics/2026-12-28-pbqp-geometry/races/beams/README.md)
 
 Check 15 uses a separate calibration run. The same image identifiers
