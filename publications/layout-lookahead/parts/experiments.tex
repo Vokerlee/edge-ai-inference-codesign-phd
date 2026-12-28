@@ -63,6 +63,17 @@ probabilities. Greedy minimizes current cost including the final exit.
 We maximize its excess over a rival path by extending both layouts
 with common letters.
 
+\paragraph{Unknown Prices and Unknown Requests.}
+A policy preserving shortest paths to both reachable layouts,
+including ties, waits up to four requests on ResMLP 2 A and B.
+Giving it the next block's price table without revealing the
+next request reduces this maximum to three. On all eight profiles
+and 24 later captures, that one table recovers the earliest decision
+times at every prefix. Indeed, either one current layout preserves
+the cheapest path to each next exit for every next request, or
+every continuation price forces a wait. The supplement gives the
+interval test and a family requiring all remaining price tables~\cite{artifact}.
+
 \begin{figure}[t]
  \centering
  \begin{tikzpicture}[font=\small,x=.62cm,y=.66cm]

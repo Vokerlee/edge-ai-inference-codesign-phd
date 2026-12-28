@@ -1,26 +1,23 @@
 \begin{abstract}
-A kernel's output layout affects the cost of subsequent operations.
-In mixed-precision inference the runtime may have to select a
-kernel before all precision requests are known. For chains with
-two boundary layouts, we construct a dispatcher that matches
-the offline optimum and commits at the earliest feasible point
-at every block, even with ties.
+A neural network runtime may have to select a kernel before
+it receives the precision requests of subsequent blocks.
+For chains with two tensor layouts, we construct a dispatcher
+that matches the offline optimum and commits each decision
+as soon as the observed requests permit. We distinguish access
+to future kernel prices from access to future requests. In
+32 profiles of MobileNetV2 and ResMLP, knowing one additional
+price table suffices to attain every earliest decision time,
+although some decisions require three future requests.
 
-When a sender knows the plan, the minimum number of initial
-messages needed to replace lookahead equals the largest number
-of pairwise conflicting request sequences. With joint coding
-at a fixed subsequent rate, one redundant bit reduces the worst
-initial read from linear to logarithmic in chain length.
-
-On two ResMLP profiles, increasing the payload from 36 to 37 bits
-at three bits per subsequent block reduces the minimum initial
-read from 12 to 6 bits and from 11 to 7 bits. Both codes attain
-the minimum sender lookahead of three requests. With five
-byte transfers, joint coding reduces the required lookahead from four
-requests to three on one profile compared with transmitting the
-raw flags and four auxiliary bits. The other profile shows no
-reduction. Separate tests of eight dispatchers
-covered all 5,440 reachable entries and reproduced the offline
-kernel sequences and output tensors.
+If the sender knows the plan, the minimum number of initial
+messages that eliminate receiver lookahead equals the largest
+number of pairwise conflicting request sequences. With joint
+coding at a fixed subsequent rate, one redundant bit reduces
+the worst initial read from linear to logarithmic in chain
+length. On two ResMLP profiles, increasing the payload from
+36 to 37 bits reduces the minimum initial read from 12 to 6
+and from 11 to 7 bits at three bits per subsequent block.
+Tests of eight dispatchers covered all 5,440 reachable entries
+and reproduced the offline kernel sequences and output tensors.
 \keywords{Kernel selection \and Tensor layout \and Online algorithms \and Lookahead}
 \end{abstract}
