@@ -3,32 +3,25 @@
 
 \subsection{Task Boundaries and Controls}
 
-Figure~\ref{fig:stages} shows the parallel tasks. Workers either
-divide the 64 channels of one proposal or prepare entire proposals
-concurrently. After a barrier they solve independent graphs.
-The next layer uses the selected filters' outputs.
+Workers split either the 64 channels of a proposal or the proposals
+themselves (Fig.~\ref{fig:stages}). After a barrier they solve
+independent graphs. The selected filters feed the next layer.
 
 \input{figures/stages}
 
-The table-only solver partitions the nine vertices into three
-triples. For each pair of fixed triples it bounds the remaining
-cost by allowing separate choices of the third triple for the
-two interactions. It progressively restores agreement until
-both interactions use the same labels. A second implementation
-eliminates strictly dominated labels and merges identical ones
-before iterating over surviving triples~\cite{goldstein}.
-All solvers start from the same descent answer. The companion
-derives both controls.
+The table-only control splits nine vertices into three triples.
+For two fixed triples it bounds the third by relaxing agreement
+between the two interactions, then restores agreement. The reduced
+version first removes strictly dominated labels and merges duplicates~\cite{goldstein}. All solvers start from the same descent answer.
 
-On one host per decoder we shuffled methods within rounds after
-warm-up (five rounds per scheduling or ordering experiment, twelve
-for confirmation)~\cite{graphs}. We timed export from weights and eight
-encoded photographs to file close, then reloaded the files to check
-outputs. Within each trial, exact methods matched graph, assignment
-and file digests. We report median times and paired speed ratios.
-With four tensor threads, distributing proposals and graphs across
-four workers gave $1.41\times$ and $1.26\times$ over serial
-selection. The companion compares six schedules.
+We shuffled methods within rounds after warm-up (five rounds per
+schedule or order, twelve for confirmation)~\cite{graphs}.
+Export starts with weights and eight encoded photographs and ends
+at file close. We reloaded each file. Exact methods matched graph,
+assignment and file digests within each trial. With four tensor
+threads, parallel proposal and graph selection on four workers
+gave median paired speedups of $1.41\times$ and $1.26\times$
+over serial selection.
 
 \subsection{Parallel Search within and across Graphs}
 
@@ -57,52 +50,42 @@ seeded random permutations.
  \end{tabular}
 \end{table}
 
-We prepared all guides, then queued graph--order pairs on four
-OpenMP workers. The first completed proof cancels its competitors.
-On EPYC 9V74 hosts we shuffled schedules in 15 rounds after warm-up.
-On TAEF1, four orders reduced ideal rounds relative to volume
-(Table~\ref{tab:racebatch}), yet the workers performed a median
-1,302,537 expansions including cancelled work. Volume won all rounds.
-Median paired ratios of four-order to volume batch time were 4.30
-and 3.30. Holding the volume order fixed, four workers versus one
-gave $2.39\times$ and $2.24\times$ in search, or $1.69\times$ and
-$1.67\times$ including setup. Each host exposed two cores with two
-logical threads per core~\cite{graphs}.
+Four OpenMP workers drew graph--order pairs from a queue after
+guide construction. The first proof cancelled competitors. Over
+15 shuffled rounds after warm-up on EPYC 9V74 hosts (two cores,
+two threads each), volume won every round. On TAEF1, four orders
+reduced ideal rounds but required a median 1,302,537 expansions
+including cancelled work (Table~\ref{tab:racebatch}). Median paired
+ratios of four-order to volume time were 4.30 and 3.30. With volume,
+four workers versus one gave $2.39\times$ and $2.24\times$ in search
+or $1.69\times$ and $1.67\times$ including setup~\cite{graphs}.
 
-\paragraph{Original Calibration Inputs.}
-We fixed the scoring rule before checking the other 2,079 channels
-per decoder. Against physical order, volume reduced expansions on
-1,930 and 1,961 graphs and increased them on 149 and 118.
-Search with four workers was $5.40\times$ and $3.54\times$ as fast.
-Including score, permutation and factorization reduced these
-ratios to $2.92\times$ and $1.94\times$. The companion reports
-absolute times, peak work and one-worker controls.
+On the other 2,079 channels per decoder, the frozen volume rule
+reduced expansions relative to physical order on 1,930 and 1,961
+graphs and increased them on 149 and 118. Four-worker speedups
+fell from $5.40\times$ and $3.54\times$ to $2.92\times$ and
+$1.94\times$ after including scoring, permutation and factorization.
 
 \subsection{Comparison on New Inputs}
 
-We replaced all eight calibration photographs, keeping the ordering
-rule fixed. The resulting 2,112 graphs per decoder include the pilot
-positions with newly computed costs. All four methods used four
-workers in both stages. Figure~\ref{fig:confirmed} reports the results
-on a Xeon 6975P-C for TAESD3 and an EPYC 9V74 for TAEF1.
+With eight new calibration photos each decoder yielded 2,112 new
+graphs. All four methods used four workers per stage on a Xeon
+6975P-C for TAESD3 and an EPYC 9V74 for TAEF1 (Fig.~\ref{fig:confirmed}).
 
 \input{figures/confirm}
 
-Compared with split after elimination, the graph stage including
-setup was $76.49\times$ and $107.37\times$ as fast.
-The full export ratios were $5.64\times$ (range 5.51--5.80)
-and $4.64\times$ (4.57--4.73). All 24 pairs favored residual search.
-A separate replay ran both decoders on both a Xeon 8370C and an
-EPYC 9V74. All 16 pairs favored residual search (four medians
-from $4.56\times$ to $5.47\times$). For each decoder the two
-solvers agreed within each host. Regenerated cost tables and
-files differed between hosts.
+Against reduced triples, residual search including setup gave
+$76.49\times$ and $107.37\times$ at the graph stage. Full export
+gave $5.64\times$ (range 5.51--5.80) and $4.64\times$ (4.57--4.73).
+All 24 pairs favored residual search. Repeating both models on
+a Xeon 8370C and an EPYC 9V74 confirmed all 16 comparisons
+(four medians between $4.56\times$ and $5.47\times$). Files agreed
+between solvers within hosts but differed across hosts, as did
+the regenerated costs.
 
-Changing only the physical order to volume gave much smaller
-full export ratios of $1.104\times$ and $1.035\times$.
-Trace was faster than volume in four and three rounds out of twelve.
-The dominant gain came from the search bound, not from resolving
-the choice between two geometric orders.
+Replacing physical order by volume alone gave $1.104\times$ and
+$1.035\times$ in full export. Trace beat volume in four and three
+of twelve rounds. The main gain came from the search bound.
 
 \paragraph{Independent Comparison.}
 On one logical CPU we shuffled three solvers on all 66 development
@@ -167,21 +150,17 @@ worst delay~\cite{graphs}.
 
 \subsection{Worst Completion at Fixed Parallelism}
 
-We now remove the factor of two. For a common timetable let $T_g$
-be the first proof round on graph $g$. Minimize $\max_g T_g/m_g$
-over all 4,224 graphs. Keep one worker on volume, allow unlimited
-states and compare fixed workers with pausable backups. Testing
-a candidate ratio $r$ sets deadlines $\lfloor r m_g\rfloor$.
-Replacing each by $\lceil r m_g\rceil-1$ tests all smaller ratios
-at once.
+Minimize $\max_g T_g/m_g$ for first proof round $T_g$, with one
+common schedule, one worker on volume and unlimited storage.
+Deadlines $\lfloor r m_g\rfloor$ test ratio $r$, while
+$\lceil r m_g\rceil-1$ tests all smaller ratios at once.
 
-With five workers the best static ratio is $3645/1466$.
-Pausing reduces it to $4607/2333$. For the strict test, just 17
-graphs force more than four backups can supply by round 7,266.
-For each candidate winning order needing $w$ expansions by $D$,
-at least $\max(0,w-\max(0,D-7266))$ must be available then.
-Charge each order its largest assigned requirement. Every assignment
-exceeds $4\cdot7266$. A timetable attains the non-strict bound.
+With five workers the optimum falls from $3645/1466$ for static
+orders to $4607/2333$ with pauses. To beat the latter, consider
+round $T=7266$. A winning order needing $w$ expansions by $D$
+requires at least $\max(0,w-\max(0,D-T))$ by $T$. Charge each
+order its largest assigned requirement. On 17 graphs every
+assignment exceeds $4T$. A timetable attains the non-strict bound.
 
 \paragraph{Individual Completion Times.}
 Fix static backups 0, 16, 17 and 20, which attain the static minimum.
@@ -192,6 +171,14 @@ despite individually attainable deadlines. One schedule completes
 39 proofs earlier,
 3,607 at the same time and 578 later. The companion certifies both
 bounds by enumeration at selected rounds~\cite{graphs}.
+
+\paragraph{Scheduling Costs.}
+At $D_g=2m_g$, charge $s$ integral rounds per synchronized batch
+of $Q$ backup expansions, stopping at the first proof. Among 14
+powers of two from 1 to 8,192, only $Q=128$ permits $s>0$.
+Its maximum is one. Keeping the same worker and order sequences,
+removing barriers leaves this limit unchanged. Charging only
+changes of order raises it to 16~\cite{graphs}.
 
 \paragraph{Transfer to New Graphs.}
 A different static control minimizes misses at $2m_g$, using backups
