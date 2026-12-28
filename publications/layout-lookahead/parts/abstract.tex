@@ -3,11 +3,11 @@ A neural network runtime may have to select a kernel before
 it receives the precision requests of subsequent blocks.
 For chains with two tensor layouts, we construct a dispatcher
 that matches the offline optimum and commits each decision
-as soon as the observed requests permit. We distinguish access
-to future kernel prices from access to future requests. In
-32 profiles of MobileNetV2 and ResMLP, knowing one additional
-price table suffices to attain every earliest decision time,
-although some decisions require three future requests.
+as soon as the observed requests permit. On 32 profiles of MobileNetV2 and
+ResMLP, one future price table suffices even when decisions
+require three future precision requests. With two future requests
+and both uniform precision modes retained, we identify the unique
+largest set of four modes supported across 16 ResMLP profiles.
 
 If the sender knows the plan, the minimum number of initial
 messages that eliminate receiver lookahead equals the largest
