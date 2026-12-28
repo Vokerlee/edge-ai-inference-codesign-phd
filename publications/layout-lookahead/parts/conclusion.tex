@@ -1,0 +1,39 @@
+\section{Implications and limitations}
+
+A designer can use the minimum delay as an interface requirement.
+If the precision controller can supply only the current request, a
+zero-delay profile permits exact dispatch without speculation. For
+the two-thread ResMLP profiles, a controller that can buffer two
+future masks still cannot guarantee the offline minimum. The example
+in Fig.~\ref{fig:conflict} identifies a specific dependency to resolve.
+Options include requesting the mask earlier, restricting admissible
+words, or accepting excess cost. If the future request itself depends
+on the result of the pending kernel, additional buffering alone cannot
+supply it.
+
+The result is sensitive to the sign of a cost difference. If every
+finite transition and terminal cost changes by at most $\epsilon$
+and the available transitions stay fixed, each complete path cost
+changes by at most $(n+1)\epsilon$. The same bound holds for a
+minimum over paths constrained to one cut layout. Therefore a
+two-word conflict with both margins greater than $2(n+1)\epsilon$
+survives such perturbations. This sufficient condition does not give
+an empirical noise model. The change between profiles 1 A and 1 B
+illustrates the need to repeat measurements before fixing an interface.
+
+Finally, two layouts can represent a chain of grouped residual blocks
+but need not describe a general network cut. A second live tensor
+may introduce additional states. The three-layout example shows why
+the proof cannot be extended by simply adding more output choices.
+
+\section{Conclusion}
+
+For a chain with two boundary layouts, optimal execution under a
+fixed additive cost model has an exact information requirement.
+Opposing optimal layouts certify the need to wait. In their absence
+one can commit without delaying any later decision. In the measured
+examples the maximum necessary delay varied from zero to three
+requests. The observed rarity of the longest delay makes the choice
+between a fixed interface and occasional waiting a concrete design
+decision. The guarantee applies to the captured costs and the
+allowed request set.
