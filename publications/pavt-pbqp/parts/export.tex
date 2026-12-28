@@ -3,14 +3,10 @@
 
 \subsection{Task boundaries and controls}
 
-Each layer admits two ways of generating the nine proposals.
-One schedule processes traversal orders sequentially and divides
-the 64 output channels of each order among workers. Another
-distributes complete orders, including their factorizations.
-A barrier collects proposals in the original order. Workers then
-solve independent graphs, one per output channel. The next layer
-requires the actual output of the selected filters. Neither
-schedule runs a later layer speculatively.
+Figure~\ref{fig:stages} shows the parallel tasks. Workers either
+divide the 64 channels of one proposal or prepare entire proposals
+concurrently. After a barrier they solve independent graphs.
+The next layer uses the selected filters' outputs.
 
 \input{figures/stages}
 
@@ -29,7 +25,7 @@ After a warm-up, we shuffled methods within each round. The schedule
 and order experiments used five rounds each, the confirmation twelve.
 Timing starts with the original weights and eight encoded photographs
 and ends at file close. We then reload the decoder and check its
-calibration outputs. All methods within each experiment and model
+calibration outputs. All exact methods within a timing comparison
 agreed on the digests of graphs, assignments and files. We report
 median times and the median of within-round speed ratios.
 
@@ -57,22 +53,14 @@ median times and the median of within-round speed ratios.
  \end{tabular}
 \end{table}
 
-The first four rows of Table~\ref{tab:schedules} use four
-proposal workers across orders and four search workers across
-graphs. Both residual searches use the original vertex order.
-The direct and folded forms visit the same prefixes. Folding
-accelerated the graph stage by $1.19\times$ and $1.42\times$,
-and complete export by $1.04\times$ on each model. Relative to
-split search after elimination, complete export with folded
-squares was $4.60\times$ and $4.31\times$ as fast.
-
-Serial selection assigns one worker to proposals and one to the
-subsequent search. Common tensor operations still use up to four
-threads. Parallel rows uses four workers within each proposal and
-four for search. Distributing whole orders instead of rows improved
-complete export by $1.19\times$ and $1.16\times$. Relative to serial
-selection the gains were $1.41\times$ and $1.26\times$. These
-comparisons isolate scheduling from the choice of search bound.
+The first four rows of Table~\ref{tab:schedules} use four workers
+across orders and then across graphs. Direct and folded searches
+visit the same prefixes in physical order. Folding cuts graph time,
+but speeds up complete export only $1.04\times$ on each model.
+Serial selection uses one worker in both stages. The row schedule
+divides channels within each proposal. Both retain up to four
+threads for tensor operations. Distributing orders gave
+$1.41\times$ and $1.26\times$ relative to serial selection.
 
 \subsection{Should workers race or solve different graphs?}
 
@@ -114,7 +102,7 @@ gave $2.39\times$ and $2.24\times$ in search, or $1.69\times$ and
 $1.67\times$ including setup. Each host exposed two cores with two
 logical threads per core~\cite{graphs}.
 
-\paragraph{Transfer.}
+\paragraph{Original calibration inputs.}
 We fixed the scoring rule before checking the other 2,079 channels
 per decoder. Against physical order, volume reduced expansions on
 1,930 and 1,961 graphs and increased them on 149 and 118.
@@ -146,15 +134,33 @@ Trace was faster than volume in four and three rounds out of twelve.
 The dominant gain came from the search bound, not from resolving
 the choice between two geometric orders.
 
-\paragraph{Independent comparison on one logical processor.}
-On the 66 development graphs from the compact replay, we compared
-the reconstructed physical-order search, reduced triples and
-ToulBar2~\cite{tb,graphs}. Only the first receives the 324 extra
-integers. Each process was pinned to one logical CPU. We shuffled
-graph and solver order in three rounds. Each time includes solver
-setup and search on one graph, excluding input generation, interpreter
-startup and file access. ToulBar2 received the feasible descent cost
-for free. All 594 assignments matched on repricing.
-Residual search beat reduced triples on 64 graphs by median time. Median
-times on TAESD3 were 1.51, 82.03 and 3,955.47~ms respectively,
-and on TAEF1 were 0.87, 60.18 and 3,223.00~ms.
+\paragraph{Independent comparison.}
+On one logical CPU we shuffled three solvers on all 66 development
+graphs in three rounds. Times include setup and search. Residual
+search with 324 extra integers beat reduced triples on 64 graphs
+by median time. Median times in milliseconds for residual, reduced
+and ToulBar2~\cite{tb,graphs} were 1.51, 82.03 and 3,955.47 on
+TAESD3 and 0.87, 60.18 and 3,223.00 on TAEF1. All 594 assignments
+matched on repricing. The companion gives the timing boundaries.
+
+\paragraph{A guarantee for every graph.}
+Minimizing the sum can hide a poor choice on a single graph.
+For each graph $g$ let $A_g(t)$ contain the library orders taking
+at most $t$ times the fewest expansions among the 32. A fixed
+portfolio meets this target on every graph exactly when it intersects
+every $A_g(t)$. With one compulsory volume order, only graphs on
+which it misses the target need a fixed backup.
+
+At $t=2$ on the new graphs, the minimum portfolio sizes were
+14 and 18. Including volume reduced
+them to 5 and 8. For TAEF1, seven graphs missed by volume require
+a backup from each of the disjoint sets
+\[
+ \{20\},\ \{17\},\ \{14\},\ \{3\},\ \{0,13\},\
+ \{5,15,22\},\ \{6,11,24,31\}.
+\]
+Order IDs start at zero. Taking the smallest ID in each set suffices
+for every miss. The companion reports independent checks and thresholds
+one and four~\cite{graphs}. With volume and three backups chosen on the other
+decoder, 12 and 17 graphs exceeded twice the minimum.
+These are ideal rounds, excluding the cost of competing work.
