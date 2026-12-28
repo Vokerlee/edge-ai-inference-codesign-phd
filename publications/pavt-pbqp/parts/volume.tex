@@ -8,15 +8,15 @@ represents a set of vectors rather than a single direction. Several
 large changes may point in almost the same direction. We distinguish
 this case from changes spread across many directions.
 
-For each vertex $i$ let $\bar d_i$ be the mean of its $L$ changes,
+For each vertex $i$ let $\bar d_i$ be the mean of its $m$ changes,
 including $d_i(0)=0$. Define the centered Gram matrix and score
 \begin{align}
  G_i(a,b)&=(d_i(a)-\bar d_i)^\mathsf{T}H(d_i(b)-\bar d_i),\\
  S_i&=\log\det(I+G_i/\tau),\qquad
- \tau=\max\left(10^{-18},\frac{\sum_i\operatorname{tr}G_i}{nL}\right).
+ \tau=\max\left(10^{-18},\frac{\sum_i\operatorname{tr}G_i}{nm}\right).
  \label{eq:volume}
 \end{align}
-Here $n$ counts vertices, $L$ counts labels per vertex and the
+Here $n$ counts vertices, $m$ counts labels per vertex and the
 floor is in the units of the original loss. The scale is common
 to the graph. Use decreasing $S_i$ and break ties in vertex order.
 The logarithmic determinant is a standard measure of volume in

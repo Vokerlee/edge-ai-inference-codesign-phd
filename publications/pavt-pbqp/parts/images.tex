@@ -1,0 +1,18 @@
+\subsection{Does a smaller graph cost improve the image?}
+
+Exact search supplies a reference against which to measure local
+search. The squared error for one output channel remains a proxy
+for final image quality. Nonlinear operations and the refitting
+of later layers can change the ranking of two solutions.
+
+We tested complete TAEF1 files of 524,108 bytes with two disjoint
+sets of 250 FLUX.1-schnell latents~\cite{teacher,records}. We compared
+decoded images with the original floating-point decoder on the
+same latents. Relative to single-position descent, exact fitting
+reduced mean image MSE by 6.37\% on one set and increased it by
+1.00\% on the other. On the second set it increased MSE by 5.50\%
+relative to two-position descent. The fitted files also differed
+between studies, so the change cannot be attributed to the inputs
+alone. On a further test, including exact candidates did not
+change which file was selected on eight calibration examples.
+The companion gives paired intervals and the refitting controls.

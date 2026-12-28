@@ -1,0 +1,54 @@
+\section{An exact integer bound from an approximate factorization}
+
+The rounded form of Eq.~\eqref{eq:tap-pbqp} contains interactions between different
+positions. It has no entries for two alternatives at the same
+position, since they cannot be chosen together. Yet their inner
+products are available from the convolution. We use them to
+construct a triangular factor that guides the search.
+
+Stack $d_i(a)^\mathsf{T}$ for $a=1,\ldots,8$ in a matrix $D$
+with eight rows per position. Compute an upper triangular factor
+$V$ and a vector $q$ from
+\begin{equation}
+ VV^\mathsf{T}=10^{12}(DHD^\mathsf{T}+\eta I),
+ \qquad Vq=10^{12}Df .
+ \label{eq:guide}
+\end{equation}
+Here $H$ and $f$ are evaluated at proposal zero as in
+Eq.~\eqref{eq:field}. To handle coincident alternatives set
+$\eta$ to $10^{-8}$ times the largest diagonal of $DHD^\mathsf{T}$,
+with a floor of $10^{-18}$. Multiply $V$ and $q$ by the same
+power of two (at most $2^{10}$), round to integers and denote the resulting rows by
+$v_i(a)^\mathsf{T}$ and the vector by $p$. Set $v_i(0)=0$ and let
+$s$ be the square of the multiplier.
+
+A search on the rounded factor alone would change the problem.
+For the integer costs of Eq.~\eqref{eq:cost}, define remainders
+\begin{align}
+ r_i(a)&=s c_i(a)-2p^\mathsf{T}v_i(a)-\|v_i(a)\|^2,\\
+ r_{ij}(a,b)&=s C_{ij}(a,b)-2v_i(a)^\mathsf{T}v_j(b).
+\end{align}
+Expanding the square proves the identity
+\begin{equation}
+ s\cost(x)=\Big\|p+\sum_i v_i(x_i)\Big\|^2-\|p\|^2
+       +\sum_i r_i(x_i)+\sum_{i<j}r_{ij}(x_i,x_j).
+ \label{eq:restore}
+\end{equation}
+It holds for any integer approximation in Eq.~\eqref{eq:guide}.
+We cap each absolute integer component at $5\cdot10^6$ and each
+scaled table entry at $10^{15}$ by limiting the multiplier. These
+checks keep the sums within signed 64-bit range.
+
+\paragraph{Lower bound.}
+Subtract each remainder table's minimum from every entry and add
+it to the constant $-\|p\|^2$. After assigning $k$ positions, keep
+this constant, all adjusted terms with fixed arguments and the
+first $8k$ squared components of the sum vector. Triangular support
+prevents later choices from affecting these components, as in
+sphere decoding~\cite{sphere}. All omitted terms are nonnegative.
+The bound therefore increases or stays fixed along a path and
+becomes the exact scaled cost at a leaf. Skip a branch when it
+cannot improve the incumbent, retaining ties when necessary.
+The integer remainders preserve
+the objective even if the numerical guide is inaccurate. A poor
+guide can still force exhaustive search.
