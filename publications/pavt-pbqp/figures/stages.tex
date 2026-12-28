@@ -1,0 +1,28 @@
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[pbqp,font=\small]
+    \node[vertex] (input) at (0,0) {Fixed layer\\inputs};
+    \foreach \y/\t in {1.1/0,0/1,-1.1/8}{
+        \node[pb value,minimum width=20mm,minimum height=7mm] (p\t)
+            at (2.95,\y) {Order \t};
+        \draw[pb edge] (input.east) -- (p\t.west);
+    }
+    \node at (2.95,-.53) {$\vdots$};
+    \coordinate (join) at (4.38,0);
+    \draw[ink,very thick] (4.38,-1.52) -- (4.38,1.52);
+    \node at (4.38,1.87) {Join};
+    \node[vertex] (tables) at (6,0) {Build\\graphs};
+    \foreach \y/\t in {1.1/0,0/1,-1.1/63}{
+        \node[selected,minimum width=21mm,minimum height=7mm] (c\t)
+            at (9.25,\y) {Row \t};
+        \draw[pb flow] (tables.east) -- (c\t.west);
+    }
+    \node at (9.25,-.53) {$\vdots$};
+    \foreach \t in {0,1,8} \draw[pb flow] (p\t.east) -- (join |- p\t.east);
+    \draw[pb flow] (4.38,0) -- (tables.west);
+ \end{tikzpicture}
+ \caption{Two sources of parallel work for one convolution.
+ Each of nine proposal orders produces all 64 rows. After the join,
+ each row has its own PBQP graph and incumbent.}
+ \label{fig:stages}
+\end{figure}

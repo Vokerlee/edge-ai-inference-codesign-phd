@@ -1,11 +1,11 @@
-Parallel Exact Search for PBQP Graphs with Squared Residual Costs
+Parallel PBQP Search with Squared Residuals
 
 Ivan Shumakov, Roman Glaz
 
 Keywords
-Partitioned Boolean quadratic programming, graph optimization, parallel search, branch and bound, weight quantization
+Partitioned Boolean quadratic programming, parallel search, branch and bound, weight quantization
 
 Abstract
-A partitioned Boolean quadratic program (PBQP) selects one label at each vertex of a graph. Pair costs couple the decisions, so independent vertex updates may miss the optimum. We consider batches of graphs whose costs come from squared residuals. Inner products between mutually exclusive labels are available during construction but absent from the objective tables. We use these products to guide a parallel search. Integer corrections preserve the exact minimum of each rounded objective even with an approximate triangular factor.
+A partitioned Boolean quadratic program (PBQP) chooses a label at each vertex and charges costs for individual labels and adjacent pairs. When these costs come from squared residuals, the graph tables omit inner products between mutually exclusive alternatives. We show that this information can determine whether a triangular search bound closes the problem at the root or expands every proper prefix. We use it to rank vertices by the volume of their label vectors. Integer corrections preserve the exact objective despite rounding the factor. Independent graphs and proposal orders expose two levels of parallelism.
 
-We evaluate the method by fitting compressed filters for two image decoders. Exhaustive enumeration confirmed that two-vertex descent missed the minimum on nine of 226 distinct graphs. On one graph every improvement required at least eight of nine labels to change. With four CPU workers, median file preparation time fell from 76.6 to 34.4 seconds for TAESD3 and from 72.8 to 33.0 seconds for TAEF1 relative to exact search over triples. The files were identical. Increasing the residual search from one worker to four accelerated that stage by factors of 1.96 and 1.84. The corresponding gains for complete file preparation were 1.13 and 1.08. Exact graph solutions did not consistently improve the final image over local search.
+We evaluate the method by fitting compressed filters for two image decoders. Across 4,158 channels outside the pilot set, volume ordering reduced the number of expanded prefixes on 3,891 graphs. Compared with a fixed order, the four-worker solver was 5.40 and 3.54 times as fast. Including proposal generation, factorization and file writing, preparation was 6.43 and 6.33 times as fast as an exact solver based on triples. All exact methods produced identical files within each comparison. Exact local minima did not consistently improve the final image over heuristic search.

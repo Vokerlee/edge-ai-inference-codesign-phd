@@ -118,7 +118,7 @@ Do not present the smaller file as a working-memory bound.
 
 - [Location and scheduling](https://github.com/Vokerlee/tensor-inference-experiments/tree/da1ba71040143b690a024a9fbea2b4955875ea38/reports/statistics/2026-12-27-pbqp-order) distinguishes cyclic order from a fixed spatial effect. [Allocation checks](https://github.com/Vokerlee/tensor-inference-experiments/tree/da1ba71040143b690a024a9fbea2b4955875ea38/reports/statistics/2026-12-27-pbqp-components) certify 66 small capacity problems, not the nine-choice problems.
 - Check every term in the [integer bound](parts/recombination.tex) and [implementation](https://github.com/Vokerlee/tensor-inference-experiments/tree/da1ba71040143b690a024a9fbea2b4955875ea38/reports/statistics/2026-12-27-pbqp-squares). A guide alone never certifies the original integer minimum. Tie handling must retain the initial incumbent or the first strictly better optimum.
-- Treat the [198-row comparison](parts/order-controls.tex) as saved-table throughput. All six external checks timed out with feasible solutions. For layer-at-a-time timing include the guide. Never infer whole-export speed from the two solver timers.
+- Treat the [198-row comparison](parts/order-controls.tex) as saved-table throughput. All six CP-SAT checks timed out with feasible solutions. For layer-at-a-time timing include the guide. Never infer whole-export speed from the two solver timers.
 - [Image errors](https://github.com/Vokerlee/tensor-inference-experiments/tree/da1ba71040143b690a024a9fbea2b4955875ea38/reports/statistics/2026-12-27-pbqp-rotations) compare each method on its own forward trajectory. The TAEF1 calibration digest can change across hosts. Keep the negative TAESD3 result visible.
 
 ## Publication checks
@@ -139,3 +139,18 @@ Do not present the smaller file as a working-memory bound.
   proposals. Preserve all counterexamples and scope restrictions.
 - Confirm author consent, contribution attribution, rights, affiliations,
   conference track, format, page limit and PDF metadata before submission.
+
+## Residual representations and exact export
+
+- [Representation separation](parts/separation.tex) uses an exact
+  undamped triangular factor and the zero incumbent. Its exponential
+  comparison concerns the settled-square bound for a prescribed order.
+- [Pilot](parts/volume.tex) and [full export](parts/export.tex) use
+  distinct inputs to the score. The pilot ranks rounded saved vectors.
+  Full fits order the metric before factorization. Timings include
+  all rows. Count transfer only on the 2,079 other channels per model.
+- [Full archive](https://github.com/Vokerlee/tensor-inference-experiments/tree/f875bcb832b7cc5813b0957851724b3c95fc9c1b/reports/statistics/2026-12-28-pbqp-export)
+  includes timings for exact solvers, independent ToulBar2 checks,
+  graph hashes, prefix counts and the complete audit procedure. The two
+  host experiments have different controls. Never combine ratios across
+  them. Keep all 11 timeouts in the description of the 66 pilot checks.

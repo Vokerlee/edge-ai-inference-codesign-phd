@@ -1,4 +1,6 @@
-# Parallel Exact Search for PBQP Graphs with Squared Residual Costs
+# Parallel PBQP Search with Squared Residuals
+
+[Representation and order](parts/separation.tex) · [Parallel schedules and full export](parts/export.tex) · [Paired records](https://github.com/Vokerlee/tensor-inference-experiments/tree/f875bcb832b7cc5813b0957851724b3c95fc9c1b/reports/statistics/2026-12-28-pbqp-export)
 
 **Ivan Shumakov, Roman Glaz** · Working manuscript. Preserve this
 order in the conference form, title page, running head and metadata.
@@ -9,7 +11,9 @@ The [English submission abstract](submission-en.txt) and [manuscript](article.te
 the search bound, parallel schedules and file preparation measurements. The
 [companion](evidence.tex) documents graph reductions and the decoder controls.
 
-**Check the numbers.** At [this experiment revision](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-applications), run `python3 -B scripts/pbqp_check_results.py` with Python 3.10 or later. The [script](https://github.com/Vokerlee/tensor-inference-experiments/blob/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/scripts/pbqp_check_results.py) uses only the standard library and archived results. It also separates total savings from losses and tests the influence of removing each image in turn. It does not rerun inference or the search.
+**Check the full comparisons.** Use `python3 -B scripts/pbqp_export_check.py reports/statistics/2026-12-28-pbqp-export` at the paired revision above.
+
+**Check the earlier controls.** At [this experiment revision](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-applications), run `python3 -B scripts/pbqp_check_results.py` with Python 3.10 or later. The [script](https://github.com/Vokerlee/tensor-inference-experiments/blob/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/scripts/pbqp_check_results.py) uses only the standard library and archived results. It also separates total savings from losses and tests the influence of removing each image in turn. It does not rerun inference or the search.
 
 **What can be claimed?** The [complete export comparison](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-repeated) shows faster fitting at identical assignments and bytes against projection and split search. [Dominance pruning](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-reductions) also helps the split search. The main result retains the original fixed-loop comparison. [Parallel orders](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-parallel) share the work of constructing new proposals. The [command-line example](https://github.com/Vokerlee/tensor-inference-experiments/tree/a39afd53501b3c44e105a41c1f5551f9bb10b7e0/reports/statistics/2026-12-27-pbqp-reader) fits and applies a complete file.
 
