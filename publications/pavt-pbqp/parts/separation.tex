@@ -46,18 +46,6 @@ shows both extremes for three vertices.
 
 \input{figures/separation}
 
-\paragraph{Why the longest vector can fail.}
-The squared distance between the two residual alternatives is
-$a^2+n-1$ at $d$ and $a+n-1$ elsewhere. Ranking by decreasing distance
-therefore finds the best first vertex in this family. Yet largest distance can
-also fail. Replace $(M-a x_d)^2$ by $(M+x_d)^2$. All binary
-costs stay fixed, but $d$ now has the smallest distance. With $d$
-last, take $x_d=-M/n$ and set free ordinary labels to zero.
-The resulting cost is at most
-$(n-1)a+2n(n-1)-M^2/n<0$, since the terms linear in
-$x_d$ from the pair squares are nonpositive. Again the full
-tree survives. Choosing $d$ first still closes both branches.
-
 \paragraph{Starting from a strict local minimum.}
 In the preceding example the tables alone certify zero by inspection.
 The separation persists when neither label can be eliminated by
@@ -76,19 +64,37 @@ $n$. Thus the nearest improvement changes $n-1$ labels. Both constant
 vectors are strict local minima, so at every vertex each label is
 strictly preferable in some context.
 
-Use depth-first search from the all-ones incumbent and try zero first. With $d$ first, the all-zero
-path establishes the optimum after $n$ expansions. All other branches
-have a nonnegative bound once $d$ is fixed. With $d$ last, the same
-half-integral completion as above costs at most
+Try zero first in depth-first search from the all-ones incumbent.
+Until $d$ is fixed, setting $x_d=1/2$ and the other free labels
+to zero again gives a negative bound. The cost is at most
 \[
  a(n-1)(2n+1)+\tfrac14-M^2<0 .
 \]
-Thus all $2^n-1$ prefixes are expanded. Even for a randomized order
-chosen from the tables alone, some $d$ is last with probability at
-least $1/n$. For that representation the expected work is at least
-$(2^n-1)/n$ expansions. This claim is specific to the stated bound
-and branching rule. It is not a hardness result for PBQP.
+Once $d$ is fixed the bound is nonnegative. If $d$ has position
+$k$, every prefix at depths zero through $k-1$ is expanded.
+At greater depths only the first path down to the zero optimum
+is expanded. The exact count is $W(k)=2^k-1+n-k$.
 
-We checked the construction for $7\le n\le12$ by eliminating real
-suffixes with rational arithmetic~\cite{exactcheck}. At $n=12$ the
-same tables and local incumbent required 12 or 4,095 expansions.
+\paragraph{A tradeoff between order information and parallel search.}
+Let a producer that knows $d$ send $b$ bits to a scheduler.
+Using only the message and the common tables, the scheduler starts
+$p$ independent searches with fixed orders. Workers evaluate
+bounds with the actual residual. Count one expansion per worker
+per round until the first search finishes. The minimum worst-case
+number of rounds among deterministic schedules is
+\[
+  W\!\left(\left\lceil n/(p2^b)\right\rceil\right).
+\]
+Indeed, at most $p2^b$ orders are available across messages.
+Their first $t$ positions cover at most $tp2^b$ vertices.
+Conversely, distribute vertices cyclically across these orders,
+append missing vertices and group orders by message. Send the
+message for the group containing the order assigned $d$.
+The coverage bound is attained because $W$ increases with $k$.
+
+For $n=12$ one worker needs 4,095 rounds in the worst case.
+Four workers without a message and one worker with two bits
+both need 16. The companion gives the randomized result and
+exact arithmetic checks~\cite{exactcheck}. This compares fixed
+order races, excluding setup. The decoder uses a different parallel
+schedule, assigning a separate graph to each worker.
