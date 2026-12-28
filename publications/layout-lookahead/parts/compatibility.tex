@@ -181,3 +181,15 @@ the same sets of remaining costs, and the best tied maximum is
 monotone in each offset. We verified the ResMLP lower bounds by independent
 backward path enumeration with dominance pruning~\cite{artifact}.
 On MobileNetV2 a tuned weight suffices.
+
+\paragraph{Later measurements.}
+On an EPYC 7763 we froze each dispatcher after two of six successive
+captures~\cite{artifact}. With one and two threads the fitted bounds
+and maxima on the next four captures were $0\to0$ and $0\to19\,086$ ns
+for MobileNetV2 ($h=0$), $173\,453\to271\,828$ and
+$61\,526\to1\,274\,677$ ns for ResMLP ($h=1,2$).
+All four tables matched the lexicographically first offline kernel
+path at mean training prices on every word. We counted matches by
+grouping suffixes by their layout cost difference and tracking
+optimality and tie choices. Streaming one maximizing word per capture
+on ten further images reproduced all 240 materialized outputs exactly.

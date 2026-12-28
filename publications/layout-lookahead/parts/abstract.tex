@@ -1,23 +1,21 @@
 \begin{abstract}
-A neural network runtime may receive precision requests one block
-at a time. Choosing a kernel fixes the output layout and can change
-later conversion costs. How far ahead must the runtime read to
-match a planner that knows every request? For chains with two
-boundary layouts we prove that one dispatcher can make every
-decision at its earliest possible time, even with ties. Two request
-sequences forcing opposite layouts certify that a decision must wait.
-We give a linear-time streaming algorithm and compute the least
+A neural network runtime receives precision requests one block at a
+time. Each kernel fixes the output layout and affects later conversion
+costs. How far ahead must the runtime read to match a planner that
+knows every request? For chains with two boundary layouts we prove that
+one dispatcher can make every decision at its earliest possible time,
+even with ties. Two sequences forcing opposite layouts certify the need
+to wait. We give a linear-time streaming algorithm and compute the least
 worst-case excess cost for shorter deadlines.
 
-Four measured MobileNetV2 profiles require no preview. Two ResMLP
-profiles each require three future requests in the worst case, but
-fewer than 0.3\% of all sequences need that many. If the applicable
-cost profile is hidden, the delay needed to match full preview can
-span an entire chain even when each profile separately needs none.
-We show how one or two request sequences can rule out every fixed
-weighting of two profiles. On ResMLP, a dispatcher with one or two
-future requests reduces worst modeled excess by 22\% or 19\% relative
-to the best fixed weighting with full preview. On MobileNetV2 the
-two methods tie.
+Four MobileNetV2 profiles require no preview. Two ResMLP profiles
+require three future requests on fewer than 0.3\% of sequences.
+Hiding the cost profile can force a wait for the entire chain.
+One or two sequences can rule out every fixed weighting of two
+profiles. On ResMLP, dispatch with one or two future requests reduces
+worst modeled excess by 22\% or 19\% against the best fixed weighting
+with full preview. On MobileNetV2 they tie. In a separate chronological
+test all four dispatchers reproduce the offline mean-price choices,
+but three fitted bounds fail on later measurements.
 \keywords{Kernel selection \and Tensor layout \and Online algorithms \and Lookahead}
 \end{abstract}
