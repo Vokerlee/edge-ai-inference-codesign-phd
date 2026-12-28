@@ -468,9 +468,158 @@ Twelve uninterrupted attempts on five backups suffice for all
 4,224 graphs. For example, order 14 runs for 267 rounds at time
 zero. At time 2,187 it starts over and receives 97,840 rounds.
 The latter attempt cannot finish a graph requiring 97,841 steps.
-Including volume, the minimum peak is therefore six states when
-workers are unrestricted. Whether five workers can achieve this
-peak is open.
+Including volume, the minimum peak is therefore six states.
+Can we retain the minimum worker count as well? We next show
+that we can and determine the exact cost in repeated expansions.
+
+\subsection{The cost of saving one live state}
+\label{sec:eviction}
+
+Fix eight rules, six live states and five workers, including volume.
+Let $a_{jr}$ be the number of expansions assigned to attempt $r$
+of backup $j$ in the full common timetable. Put
+\[
+ E=\sum_j\biggl(\sum_r a_{jr}-\max_r a_{jr}\biggr).
+\]
+The attempts repeat the same deterministic search from its root.
+Their distinct prefixes therefore cover only the longest run.
+$E$ counts duplicate expansions before truncation at a particular
+graph's first proof. It need not predict average runtime.
+
+\paragraph{Claim.}
+The minimum $E$ for the 4,224 twofold deadlines is 1,741.
+
+\paragraph{Construction.}
+Figure~\ref{fig:discard} displays all state lifetimes in one
+feasible timetable. The archived intervals also identify the worker
+and attempt for every expansion~\cite{graphs}. For each graph the
+replay checks that a single attempt reaches the required count
+by the deadline or that volume finishes in time.
+At the end of round 471 order 14 has delivered 267 steps.
+Retiring this attempt leaves space for order 3. Its 1,474th
+step completes at round 2,187. Order 14 then starts again and
+order 3 returns after order 0 retires.
+Thus $E=267+1{,}474=1{,}741$.
+
+\input{figures/discard}
+
+\paragraph{Lower bound.}
+Choose one backup from each of the seven disjoint eligibility
+sets in the main paper. Requiring coverage of all graphs leaves
+only the four rows of Table~\ref{tab:menus}. For each row a small
+subset of graphs rules out $E\le 1{,}740$.
+
+Assign each graph in the subset to one qualifying order and
+one attempt. Reuse an existing attempt of that order or open a
+new one. Trim each attempt to its longest assigned prefix.
+Neither trimming nor deleting unused attempts increases $E$.
+If one obligation already implies another on the same attempt,
+the weaker one needs no separate assignment.
+
+Three necessary conditions prune this enumeration. First, $E$
+cannot exceed the budget, since extending an attempt or adding
+one never decreases $E$. Second, the interval packing test above
+must permit five backup states. Third, if an attempt has obligations
+$(w,d)$ of $w$ expansions by deadline $d$, it must receive at least
+\[
+ \max_{(w,d)}\max\{0,w-\max(0,d-T)\}
+\]
+steps by round $T$. Indeed, it can perform at most one step per
+remaining round. Sum this bound over attempts, including discarded
+ones. The sum cannot exceed $4T$ on the four backup workers.
+It suffices for rejection to find a violation at any one assigned
+deadline $T$.
+
+\begin{table}[htbp]
+ \centering
+ \caption{The only possible sets of seven backups. The last column
+ counts distinct partial assignments visited before rejection.
+ Check 11 reconstructs the obligations from the original counts.}
+ \label{tab:menus}
+ \begin{tabular}{@{}lrr@{}}
+ \toprule
+ Orders & Witness graphs & Assignments\\
+ \midrule
+ 0, 3, 5, 6, 14, 17, 20  & 14 & 130\\
+ 0, 3, 5, 11, 14, 17, 20 & 13 & 32\\
+ 0, 3, 6, 14, 15, 17, 20 & 14 & 256\\
+ 0, 3, 6, 14, 17, 20, 22 & 14 & 224\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Every branch fails a necessary condition. This proves the claim
+without assuming a particular grid of retirement times, a fixed
+number of attempts or sufficiency of the three tests.
+The bound concerns this joint resource limit. For example, with
+no worker or menu limit, a separate twelve-graph obstruction
+only establishes that five backup slots require at least 267
+repeated expansions~\cite{graphs}.
+
+\subsection{Which proofs are actually delayed?}
+\label{sec:stops}
+
+A repeated expansion can be invisible to the first proof. Another
+order may finish first. To isolate the effect of losing progress,
+fix every worker slot in a schedule $S$. Write $F_g(S)$ for the
+first proof round on graph $g$. Let $S^{+j}$ retain order $j$ across
+all its pauses, including gaps that used to separate attempts.
+It uses at most one extra slot for a live state. All expansion
+times remain fixed. On the original graph set $G$ define
+\[
+ D(S)=\max_{j,\,g\in G}\bigl(F_g(S)-F_g(S^{+j})\bigr).
+\]
+Here $j$ ranges over the backup orders. This is also the largest
+delay relative to retaining every state on the same timetable.
+Indeed, each proof time is the minimum over orders. Preserving
+the one winning order from that comparison already suffices.
+
+\paragraph{From a storage bound to a delay bound.}
+Choose a first winner on each graph, breaking ties arbitrarily.
+For each attempt keep only the prefix through its last assigned
+win and leave unused slots idle. This still meets every deadline.
+For a fixed order, the retained lengths of its winning attempts
+strictly increase in chronological order. Otherwise the earlier
+attempt would have finished the later graph sooner.
+
+Let $E_j$ be the sum of those lengths except the last, zero if
+there are fewer than two winning attempts. Pick a graph assigned
+to the last winning attempt. By its first proof round the original
+slots of order $j$ have supplied at least $E_j$ steps in earlier
+attempts in addition to the steps needed for that proof.
+In $S^{+j}$ the necessary prefix therefore ends at least $E_j$
+rounds earlier, since the order takes at most one step per round.
+This argument uses the original slots even though the lower
+bound uses the trimmed assignments. Thus $D(S)\ge\max_j E_j$.
+The witness graphs for distinct winning orders are distinct.
+Against retaining all states the sum of delays is at least
+$\sum_j E_j$.
+
+\paragraph{Sharp worst delay.}
+Repeat the four subset checks of Table~\ref{tab:menus} with
+a different constraint. Permit each order up to 1,473 repeated
+expansions regardless of their total. All four searches fail in
+107, 46, 194 and 148 assignment states respectively~\cite{graphs}.
+Thus every feasible eight-rule, six-state, five-worker schedule
+has $D(S)\ge 1{,}474$. Figure~\ref{fig:discard} attains equality.
+On TAEF1 graph 1,022, retaining order 3 advances the first proof
+from round 42,048 to 40,574. This is the largest observed difference
+over all orders and graphs. The bound compares identical worker slots. Replanning the
+assignments would pose a different problem.
+
+\paragraph{Frequency and magnitude.}
+In Fig.~\ref{fig:discard} the gaps in the lifetimes of orders
+3 and 14 do not overlap. A seventh state can therefore preserve
+both. Of 4,224 inputs, 2,525 reach a repeated step and 428 incur
+all 1,741. Only 35 first proofs move. Retaining order 3 alone
+helps one graph by 1,474 rounds. Retaining order 14 alone helps
+34 by 9,730 rounds in total, at most 925 on any one. Pauses can
+make the time saved exceed the number of repeated steps. The
+order with the largest single delay and the one with the largest
+aggregate delay thus differ. Together the savings are 11,204
+out of 38,853,676 original rounds. On the later calibration both variants miss 28 of 2,112 deadlines
+and 15 first proofs move. This retrospective comparison omits memory
+access time and switching costs.
 
 \subsection{How much protection must a fitted schedule give up?}
 \label{sec:fallback}
