@@ -1,0 +1,98 @@
+\subsection{Can even the full local spectrum hide a useful order?}
+\label{sec:contrast}
+
+Volume distinguishes changes concentrated along one direction from
+changes spread across several. It discards the direction of the
+linear term relative to those changes. Figure~\ref{fig:contrast}
+shows why this can matter.
+
+\paragraph{Claim.}
+At every size $n\ge2$ there is a complete graph with nine labels per
+vertex and $n$ residual representations sharing the same discrete
+tables, labeled squared lengths, linear terms and local Gram spectra.
+Even the spectra after centering agree. For one order per graph chosen
+from this information alone, some representation forces
+$(9^n-1)/8$ expansions. A single score per vertex reduces the count
+to $n$. We use the exact triangular bound with real suffixes and
+zero-first depth-first search, pruning at equality.
+
+\paragraph{Construction.}
+Index eight coordinates by triples $(x,y,z)\in\{-1,1\}^3$.
+Let $X$ have these triples as columns, and write $u=(xy)$ and
+$v=(yz)$ for two vectors in $\mathbb R^8$. Summing over signs gives
+$Xu=Xv=0$, $u^\mathsf{T}v=0$ and $\|u\|^2=\|v\|^2=8$.
+A vertex chooses $t_i=0$ or one of the eight unit vectors.
+Put $L=8n$, $\varepsilon=1/(8n^3)$ and
+$B(w)=LI+(\varepsilon-L)ww^\mathsf{T}/8$.
+Use $w_d=u$ at one distinguished vertex and $w_i=v$ elsewhere.
+The cost is
+\[
+ \sum_i\left(t_i^\mathsf{T}B(w_i)t_i+2u^\mathsf{T}t_i\right)
+ + L\sum_{i<j}\|Xt_i-Xt_j\|^2 .
+\]
+Each $B$ is positive definite, so completing the square gives a
+residual up to a constant. Multiplication by $64n^3$ clears all
+denominators.
+
+\paragraph{Indistinguishable data.}
+The diagonals of $B$ equal $(7L+\varepsilon)/8$. Only these
+diagonals enter a discrete cost. At a single vertex the full Gram
+block is $K_i=B(w_i)+L(n-1)X^\mathsf{T}X$. Swapping $x$ and $z$
+permutes $u$ into $v$ and preserves $X^\mathsf{T}X$.
+This permutation fixes the reference label and commutes with
+centering all nine alternatives. Thus even a volume score computed
+at any common positive scale ties on all vertices. The same swap
+does not preserve the linear term $u$.
+
+\input{figures/contrast}
+
+\paragraph{Two starting costs.}
+Every nonzero choice costs between $7n-2$ and $7n+3$ before the
+pair squares. A nonconstant assignment has at least $n-1$
+disagreeing pairs. Each adds at least $3L$, giving
+$3L(n-1)>n(7n+3)$. All nine constant assignments are therefore
+strict one-vertex minima. Only zero improves on the cheapest nonzero
+constant. Use either as the initial incumbent.
+
+\paragraph{Counting expansions.}
+While $d$ is free, set $t_d=-u/\varepsilon$ and all other free
+vectors to zero. This saves $8/\varepsilon$ with $Xt_d=0$.
+The remaining terms total at most
+$n(7n+3)+6Ln(n-1)<8/\varepsilon$.
+Hence every prefix before $d$ has a negative bound. After fixing
+$d$, dropping all pair squares lets each free vertex save at most
+$8/L$. A single fixed nonzero choice outweighs all these savings.
+A proper zero prefix still has negative bound by taking one free
+$t_i=-u/L$. The search tests the zero assignment first and hence
+uses zero as its incumbent on every subsequent branch. For $d$ in
+position $k$, the exact count is
+\[
+ \sum_{j=0}^{k-1}9^j+n-k=(9^k-1)/8+n-k .
+\]
+Any fixed order can place $d$ last. At $n=9$ the extremes are
+9 and 48,427,561. This is a separation for a particular search bound.
+The discrete optimum itself is easy to identify.
+
+\paragraph{A score and a countercheck.}
+With all other choices zero, the largest decrease along the
+negative linear term $-h$ of a block $K$ equals
+\[
+ \max_{\alpha\ge0}\left(2\alpha h^\mathsf{T}h
+       -\alpha^2 h^\mathsf{T}Kh\right)
+ =\frac{(h^\mathsf{T}h)^2}{h^\mathsf{T}Kh}
+ \qquad(h^\mathsf{T}Kh>0).
+\]
+Here $h=u$, so the score is $8/\varepsilon$ at $d$ and $8/L$
+elsewhere. Decreasing score finds $d$ first. Rational elimination
+confirmed the counts at all positions for $n=2,\ldots,5$ from
+both incumbents~\cite{graphs}.
+
+On 33 compact graphs per decoder we used the stored reference label
+and the recovered field and Gram blocks. We gave zero score to a
+zero field. All other curvatures were positive. Ties followed
+physical order. The new order lost to volume on 32 TAESD3 and
+31 TAEF1 graphs. Total expansions rose from 456,468 to 1,524,962
+and from 363,104 to 892,796. Assigning each graph its predecessor's
+order cyclically raised these totals further to 1,930,412 and
+1,432,126. All decisions agreed. The construction identifies
+a limitation of volume but gives no reason to replace it here.

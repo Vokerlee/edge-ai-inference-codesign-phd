@@ -1,12 +1,9 @@
 \subsection{Ranking vertices and sharing work across alternatives}
 \label{sec:volume}
 
-The preceding example motivates a vertex score that depends on the
-residual representation. Ordering before factorization has also been
-used in layered signal detection~\cite{sorted}. Here one vertex
-represents a set of vectors rather than a single direction. Several
-large changes may point in almost the same direction. We distinguish
-this case from changes spread across many directions.
+Before factorization, we rank sets of displacement vectors.
+Ordering also occurs in layered signal detection~\cite{sorted}.
+Here several changes may point in nearly the same direction.
 
 For each vertex $i$ let $\bar d_i$ be the mean of its $m$ changes,
 including $d_i(0)=0$. Define the centered Gram matrix and score
@@ -26,7 +23,16 @@ of $G_i$, the score sums $\log(1+\lambda_j/\tau)$. At fixed
 total spread, dividing a positive eigenvalue between two directions
 increases this sum. For two labels the only possible nonzero
 eigenvalue is half the squared distance between the alternatives.
-The score is a heuristic. Exactness comes from Eq.~\eqref{eq:restore}.
+Exactness comes from Eq.~\eqref{eq:restore}, not the score.
+
+\paragraph{What volume misses.}
+A rotation relative to the linear term can change the bound while
+preserving every eigenvalue. The companion constructs nine-label
+graphs with identical tables, lengths and local spectra but
+$(9^k-1)/8+n-k$ expansions for a hidden vertex in position $k$.
+Ranking by the decrease along the negative linear term puts it
+first. On decoder graphs that rule lost to volume on 63 of 66
+development cases~\cite{graphs}.
 
 \paragraph{One square per prefix.}
 At depth $i$, denote the block of coordinates settled at this

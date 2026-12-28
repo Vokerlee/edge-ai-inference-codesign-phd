@@ -1,0 +1,23 @@
+\begin{figure}[H]
+ \centering
+ \begin{tikzpicture}[pbqp]
+  \foreach \x/\titletext/\rx/\ry/\gain in
+      {0/Ordinary vertex/.48/1.26/L,6.8/Distinguished vertex/1.26/.48/\varepsilon}{
+    \begin{scope}[shift={(\x,0)}]
+      \node[heading] at (0,1.98) {\titletext};
+      \draw[fill=soft] (0,0) ellipse [x radius=\rx cm,y radius=\ry cm];
+      \draw[->] (-1.75,0) -- (1.75,0) node[right] {$u$};
+      \draw[->] (0,-1.43) -- (0,1.52) node[right] {$v$};
+      \draw[focus,line width=1.5pt] (-\rx,0) -- (\rx,0);
+      \fill[focus] (-\rx,0) circle (2pt);
+      \fill[focus] (\rx,0) circle (2pt);
+      \node at (0,-1.84) {Cost decrease $8/\gain$};
+    \end{scope}
+  }
+ \end{tikzpicture}
+ \caption{Two local quadratic forms with the same eigenvalues.
+ Ellipses show equal-cost contours of the quadratic term in the
+ plane of the two contrasts (aspect ratio compressed). The
+ highlighted diameter follows the linear term in both panels.}
+ \label{fig:contrast}
+\end{figure}
