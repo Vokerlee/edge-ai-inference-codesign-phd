@@ -1,23 +1,23 @@
 \begin{abstract}
-A partitioned Boolean quadratic program (PBQP) chooses a label at
-each vertex and charges costs for individual labels and adjacent pairs.
-For a sum of squared residuals, the graph omits inner products between
-mutually exclusive alternatives. We show that two representations
-of identical cost tables can require linear and exponential work
-under the same triangular search rule. For this family we derive
-the exact tradeoff between order information and parallel searches.
-We recover the missing
-products from a compact record, correct the approximate factorization
-in integer arithmetic and distribute independent graphs among workers.
+When many small graphs must be solved, should workers try different
+search orders on one graph or solve different graphs? We study
+partitioned Boolean quadratic programming (PBQP), where the total
+cost includes individual labels and interactions between adjacent
+labels. For squared residuals, the graph omits inner products between
+mutually exclusive alternatives. We construct identical cost tables
+for which the choice of order changes triangular search from linear
+to exponential work. We derive an exact tradeoff between order
+information and parallel searches for this family.
 
-We apply the method to fitting compressed filters for two image decoders.
-On one logical processor, the reconstructed search took less time
-on 64 of 66 graphs than exact search over triples after label
-elimination. An independent solver confirmed all 66 minima.
-With new calibration inputs and four workers per method, complete file
-preparation was 5.64 and 4.64 times as fast as with triple search,
-respectively. Files matched byte for byte within each comparison.
-Exact local fitting did not consistently improve the final image.
+We retain the missing products, correct the approximate factorization
+in integer arithmetic and order vertices by the volume of their label
+sets. On two batches of filter graphs, assigning separate graphs to
+four workers was 4.30 and 3.30 times as fast as racing four fixed
+orders. An independent solver confirmed all 66 minimum costs.
+For the TAESD3 and TAEF1 image decoders, complete file preparation
+was 5.64 and 4.64 times as fast as exact triple search after label
+elimination at the same worker count. Files matched byte for byte
+within each comparison.
 \ifdefined\ccisformat
     \keywords{Partitioned Boolean quadratic programming \and Parallel search
     \and Branch and bound \and Weight quantization}

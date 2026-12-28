@@ -173,3 +173,5 @@ Do not present the smaller file as a working-memory bound.
 
 - [Single-core replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/f30e7f1bd7b2bcee68f0823d2787a71d4e381857/scripts/pbqp_check_single.py) reprices 594 assignments. Count the two losses to reduced triples as well as the 64 wins. Distinguish the three-round replay from the earlier five-second checks.
 - [Reconstructed transfer](parts/gram-blocks.tex) counts all channels on changed inputs, including the development positions. The consumer sees 324 additional entries per graph. Do not equate this with a smaller deployed model or cheaper transmission without measurement.
+
+- [Order races](parts/portfolios.tex) charge the minimum expansion count in the ideal calculation. The native driver charges all setup and work until cancellation. Keep the 33-graph timings separate from the 2,112-graph order-transfer counts.

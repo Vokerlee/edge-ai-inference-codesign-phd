@@ -86,7 +86,7 @@ For each of two new fits we retained channel $(23j)\bmod64$ in
 convolution $j=0,\ldots,32$. These are development positions.
 All methods in Table~\ref{tab:completion} used the same physical
 vertex order and four workers. Every graph gave the same decisions
-and objective values~\cite{packets}. The guard increased on 33
+and objective values~\cite{graphs}. The guard increased on 33
 and 31 graphs with lengths or a uniform diagonal and on one graph
 per model with pairwise singular value decompositions. No increase
 was necessary with complete blocks. Completion and guard effects
@@ -102,7 +102,7 @@ producer and a solver, not the memory footprint of inference.
 \subsection{Reconstructing all graphs on replacement inputs}
 
 We changed all eight calibration images and checked all 64 channels
-in each of the 33 compressed layers of each model~\cite{packets}.
+in each of the 33 compressed layers of each model~\cite{graphs}.
 The producer formed the nine missing blocks using only the diagonal
 blocks of the patch second-moment matrix and the changes in the filters.
 Given the graph and the 324 additional integers, the consumer
@@ -136,7 +136,7 @@ The positions include the development channels under changed inputs.
 \subsection{Three solvers on the same development graphs}
 
 The archived graphs in Table~\ref{tab:completion} permit an
-independent cost comparison with ToulBar2~\cite{tb,packets}.
+independent cost comparison with ToulBar2~\cite{tb,graphs}.
 We subtracted each table's minimum and set a strict upper bound
 one unit above the adjusted cost of a feasible descent answer.
 All adjusted entries are nonnegative, so clipping at this bound
@@ -153,7 +153,7 @@ For ToulBar2 we included building the model through the Python
 binding and solving it in a fresh process. We excluded launch,
 imports, input generation and file access. No child reached the
 90-second wall limit. The earlier five-second check on another
-capture completed 55 of 66 instances~\cite{export}. We do not
+capture completed 55 of 66 instances~\cite{graphs}. We do not
 pool the captures.
 
 \begin{table}[htbp]
@@ -211,7 +211,7 @@ layer when several workers share a queue.
  \caption{Pilot on an EPYC 9V45 with four workers. Counts are
  thousands of expanded prefixes across 33 graphs and for the
  largest graph. Times are medians of nine shuffled rounds
- after one warm-up, including ordering and search~\cite{orders}.}
+ after one warm-up, including ordering and search~\cite{graphs}.}
  \label{tab:pilot}
  \begin{tabular}{@{}lrrrrrr@{}}
  \toprule
@@ -274,3 +274,44 @@ control. Median paired ratios for complete export were
 $6.43\times$ and $6.33\times$ (ranges 6.35--6.66 and 6.02--6.55).
 These are comparisons of exact solvers. They do not measure the
 speedup from adding three workers.
+
+\subsection{Does the order transfer beyond the pilot?}
+
+We fixed the volume score before measuring the remaining channels.
+For each decoder the pilot used channel $(23j)\bmod 64$ of layer
+$j=0,\ldots,32$. Omitting these positions leaves 2,079 graphs per
+model. This checks transfer across channels in the same architectures.
+We counted expanded prefixes separately from elapsed time.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Search work outside the pilot in millions of expanded
+ prefixes. Peak denotes the largest graph.}
+ \label{tab:outside}
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ & \multicolumn{2}{c}{TAESD3} & \multicolumn{2}{c}{TAEF1}\\
+ \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ Order & Total & Peak & Total & Peak\\
+ \midrule
+ Physical & 179.32 & 7.993 & 87.87 & 2.085\\
+ Trace & 31.38 & 0.422 & 21.04 & 0.462\\
+ Volume & 26.62 & 0.359 & 18.10 & 0.564\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Volume reduced work relative to the physical order on 1,930
+and 1,961 graphs and increased it on the remaining 149 and 118.
+Summed over the 63 retained channels, every layer benefited in
+both models. Compared with trace, volume reduced aggregate visits
+but increased the largest search on TAEF1 (Table~\ref{tab:outside}).
+
+For the order experiment we used a Xeon 6973P-C and a Xeon
+Platinum 8573C, each reporting two cores with two threads per core.
+We used GCC 13.3 with \texttt{-O3}, native instructions, OpenMP and
+disabled floating-point contraction, NumPy 2.5.4 and PyTorch 2.11.0
+on CPU. With four workers, changing physical order to volume sped up
+search by $5.40\times$ and $3.54\times$. Including the score, permutation
+and factorization reduced these ratios to $2.92\times$ and $1.94\times$.
+The preceding comparisons use complete fits for timing and omit pilot channels only when counting prefixes.

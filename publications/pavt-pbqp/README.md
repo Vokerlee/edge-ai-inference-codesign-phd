@@ -7,6 +7,13 @@ order in the conference form, title page, running head and metadata.
 
 ## Start here
 
+[**Reproduce the paper**](https://github.com/Vokerlee/tensor-inference-experiments/blob/23ab4769c3cb1bb0e2c780fabb9ecc2dbf8ebd2e/docs/pbqp-paper.md) · [Abstract](submission-en.txt)
+
+[Which tasks should run concurrently?](https://github.com/Vokerlee/tensor-inference-experiments/tree/948e0b750fd7e780ff80b4005eab6d974cb60231/reports/statistics/2026-12-28-pbqp-geometry/races)
+The companion shows why ideal rounds and real batch throughput can
+rank schedules differently. It also checks how much changes if a
+neighboring channel or a previous fit supplies the order.
+
 [New calibration comparison](figures/confirm.tex) · [Methods and paired timings](parts/export.tex)
 
 [Run the exact solver on 66 compact graphs](https://github.com/Vokerlee/tensor-inference-experiments/tree/f30e7f1bd7b2bcee68f0823d2787a71d4e381857/reports/statistics/2026-12-28-pbqp-geometry/compact).

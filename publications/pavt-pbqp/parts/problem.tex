@@ -58,6 +58,9 @@ alternative vectors by rotating spatial positions and search
 their combinations under a fixed scale grid.
 
 There are several ways to expose parallelism in discrete search.
+Kashgarani and Kotthoff~\cite{portfolio} measure the cost of
+running competing solvers in parallel. We compare competing vertex
+orders in one solver with independent graph tasks.
 ParLS-PBO~\cite{parls} shares feasible solutions among search threads.
 CHILS~\cite{chils} focuses concurrent work on differences between
 solutions to a weighted independent-set problem. Shumakov's CUDA
