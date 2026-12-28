@@ -94,24 +94,46 @@ bound. On every recorded example and 512 seeded words per profile,
 the streaming code matched direct endpoint tests at every decision
 and attained the offline cost~\cite{artifact}.
 
-\subsection{Counting delays over a complete request space}
+\subsection{Counting delays without storing request windows}
 
-For each cut we collect prefixes with the same incoming layout, already
-read but unconsumed requests, and largest delay so far. The initial
-record has layout $p_0$, an empty buffer and peak zero. Each record
-carries the number of distinct prefixes it represents. A fixed tie
-rule makes the dispatch deterministic.
+Let $q_j$ count uncommitted outputs after the earliest dispatcher has
+read $j$ requests and made all currently possible decisions. Set
+$q_0=0$. For each reachable layout $f$, let $P_j(f)$ be the set of
+minimizing parents in the recurrence for $U_j(f)$. Call cut $j$
+ambiguous if both layouts are reachable and
+\[
+  \ell_j < U_j(0)-U_j(1) < u_j .
+\]
+These strict inequalities mean that two admissible completions force
+opposite layouts. At equality a tied optimum permits a common choice.
 
-If a new mask is needed, extend a record by every allowed mask, retaining
-its count in each child. Once Eq.~\eqref{eq:ends} succeeds, remove the
-current mask, update the peak and merge equal successor records by
-addition. A record of count $b$ read through $j$ contributes
-$b\prod_{t=j+1}^{n}|M_t|$ complete words to the current cut histogram.
-Different prefixes at the same decision are disjoint cylinders since
-the dispatcher stops at the first successful test. At the final cut
-each record represents complete words. This gives exact counts without
-assuming a probability distribution. The number of records can grow
-exponentially when the necessary delay is large.
+\begin{proposition}
+If the cut is unambiguous then $q_j=0$. Otherwise $q_j=1$ when the
+parent sets intersect and $q_j=q_{j-1}+1$ when they are disjoint.
+The minimum peak delay on a word is $\max_j q_j$.
+\end{proposition}
+
+\begin{proof}
+A common optimal destination admits one shortest prefix for all
+completions, resolving every earlier cut. Opposite forced destinations
+leave the current output unresolved. A shared optimal parent then
+resolves all preceding cuts. Otherwise the two parents are distinct
+singletons, so both parents are forced by the same two completions.
+Thus the ambiguity passes back through every consecutive permutation
+of parents and stops at the first shared parent. This run through
+$j-1$ was already present before reading request $j$, since the two
+completions were available then. Theorem~\ref{thm:early} gives the
+stated queue lengths. With $q_j>0$, output $j-q_j+1$ must wait until
+at least $j+1$. Conversely, just before any delayed output is issued,
+the queue contains it and all later outputs through the previous
+read. Its delay cannot exceed that queue length.\qed
+\end{proof}
+
+After each request, merge prefixes by the pair $U_j$ minus its
+minimum, queue length and peak, adding their multiplicities.
+For a change budget include the remaining allowance and use the
+corresponding suffix endpoints. This counts complete words even with
+long delays. The number of distinct price pairs can still be exponential.
 
 \subsection{The cost of an earlier deadline}
 \label{sec:price}
@@ -168,24 +190,16 @@ dispatch itself requires only the test in Eq.~\eqref{eq:ends}.
 
 \subsection{Compiling a dispatcher for repeated queries}
 
-An alternative for small $h$ stores an action per block, incoming
-layout and visible word of length $\min(1+h,n-i+1)$. Fill the table
-backwards. For each such entry, retain an action satisfying
-Eq.~\eqref{eq:ends} whose successor entry exists for every possible
-next revelation. At the final block use the exact terminal costs.
-A row without such an action stays undefined. Accept $h$ if all
-initial windows admit an action from $p_0$. Induction from the terminal
-costs verifies the table. Corollary~\ref{cor:pair} supplies a separate
-lower bound on the required window.
+For small $h$, tabulate actions by block, incoming layout and visible
+word of length $\min(1+h,n-i+1)$. Work backwards, retaining an action
+that satisfies Eq.~\eqref{eq:ends} and leads to a defined entry on
+every possible next revelation. Leave an entry undefined if no action
+qualifies. Coverage of all initial windows certifies feasibility by
+induction. A conflicting pair certifies infeasibility.
 
-For maximum alphabet size $M$, the direct construction uses
-$O(n M^{h+1})$ slots and $O(n M^{h+1}(h+M))$ time for one candidate
-depth. For deployment, organize each row as a tree keyed by successive
-masks. Replace a subtree by a leaf when every defined entry has the
-same action. Merge identical subtrees. An undefined branch is never
-needed from an accepted initial state, since the successor checks
-include every next request. We verify the compressed code of every
-defined slot against the original. Compression of this fixed-window
-policy need not attain the earliest reading times of
-Theorem~\ref{thm:early}. We measure storage and execution of this
-implementation separately from the delay census.
+With alphabet size at most $M$, this costs $O(n M^{h+1})$ slots and
+$O(n M^{h+1}(h+M))$ time. For deployment, index each row by a tree of
+masks, collapse subtrees with a single defined action and merge
+identical subtrees. Undefined branches are unreachable from accepted
+initial windows. We check every defined slot against the original.
+This fixed-window policy can read more than the earliest dispatcher.
