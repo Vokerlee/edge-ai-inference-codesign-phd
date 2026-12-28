@@ -30,6 +30,17 @@ retrospectively to minimize the sum of first proof counts~\cite{graphs}.
 The library comprises nine cyclic orders in each direction and 14
 seeded random permutations.
 
+\paragraph{Perfect Child Order.}
+Hold the vertex order fixed and visit the labels of an optimal
+assignment first. This minimizes expansions under our bound and
+tie rule. Every prefix below the optimum must be explored, as
+must ties after a strict improvement. The companion proves the
+count and verifies it on all 2,178 graph--order pairs~\cite{graphs}.
+Even with perfect children the best single library order per
+decoder required 1,177,732 and 609,968 expansions, versus 456,468
+and 363,104 for volume in label order. Choosing a library
+order separately per graph in hindsight gave 564,848 and 278,077.
+
 \begin{table}[htbp]
  \caption{Ideal rounds in thousands, summed over graphs, and
  median milliseconds per batch including setup. All schedules
@@ -172,13 +183,9 @@ despite individually attainable deadlines. One schedule completes
 3,607 at the same time and 578 later. The companion certifies both
 bounds by enumeration at selected rounds~\cite{graphs}.
 
-\paragraph{Scheduling Costs.}
-At $D_g=2m_g$, charge $s$ integral rounds per synchronized batch
-of $Q$ backup expansions, stopping at the first proof. Among 14
-powers of two from 1 to 8,192, only $Q=128$ permits $s>0$.
-Its maximum is one. Keeping the same worker and order sequences,
-removing barriers leaves this limit unchanged. Charging only
-changes of order raises it to 16~\cite{graphs}.
+For a target of $2m_g$ we charged one round per synchronized
+backup batch. Of 14 powers of two from 1 to 8,192, only batches
+of 128 expansions met every deadline~\cite{graphs}.
 
 \paragraph{Transfer to New Graphs.}
 A different static control minimizes misses at $2m_g$, using backups

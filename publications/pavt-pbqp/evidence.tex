@@ -26,6 +26,7 @@ own inputs and reference solution.
  \hyperref[sec:fallback]{Guarantees on unseen inputs} & \pageref{sec:fallback}\\
  \hyperref[sec:protect]{Protection with seven workers after recalibration} & \pageref{sec:protect}\\
  \hyperref[sec:contrast]{Opposite orders with identical spectra} & \pageref{sec:contrast}\\
+ \hyperref[sec:children]{Minimum work under perfect label ordering} & \pageref{sec:children}\\
  \hyperref[sec:packets]{Information lost in discrete costs} & \pageref{sec:packets}\\
  \hyperref[sec:files]{Conditions for byte-identical files} & \pageref{sec:files}\\
  \hyperref[sec:orders]{Evaluation on unseen images} & \pageref{sec:orders}\\
@@ -42,16 +43,16 @@ in a race excludes work by other orders in the ideal calculation.
 Measured batch time includes that contention. Export timing includes
 the rest of fitting and ends at file close. None of these quantities
 measures inference speed. Use the accompanying
-\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/2351ec576a73bb8cdf0c3c91abb5eff4a414f85e/docs/pbqp-paper.md}{reproduction guide}
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/eb89deac3c424b743025dd342e082ebc53e2d591/docs/pbqp-paper.md}{reproduction guide}
 for input files and executable checks.
 
 \paragraph{Two interactive checks.}
-The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/2351ec576a73bb8cdf0c3c91abb5eff4a414f85e/docs/pbqp-witness.html}{filter explorer}
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/eb89deac3c424b743025dd342e082ebc53e2d591/docs/pbqp-witness.html}{filter explorer}
 recomputes the cost of each subset of a proposed change. Start
 with the nine-position example. Adding the missing change gives
 an improvement. Undoing any one position removes it.
 
-The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/2351ec576a73bb8cdf0c3c91abb5eff4a414f85e/docs/pbqp-portfolio.html}{order explorer}
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/eb89deac3c424b743025dd342e082ebc53e2d591/docs/pbqp-portfolio.html}{order explorer}
 shows which filters meet the twofold expansion target. Try disabling
 the graph-dependent order. On TAEF1 the smallest set grows from
 eight orders to eighteen. Each explorer runs as a standalone HTML file.
@@ -93,6 +94,7 @@ image errors should be interpreted within each individual comparison.
 \input{parts/protection}
 \input{parts/certificate}
 \input{parts/gram-blocks}
+\input{parts/children}
 \input{parts/contrast}
 \input{parts/initial-times}
 \input{parts/parallelism}

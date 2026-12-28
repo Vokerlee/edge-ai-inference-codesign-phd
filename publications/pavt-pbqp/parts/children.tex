@@ -1,0 +1,68 @@
+\subsection{Minimum work attainable by ordering the children}
+\label{sec:children}
+
+Vertex order changes the triangular bound. Child order changes
+when an incumbent is found. To isolate the latter effect, fix
+the vertex permutation, the guide, the active labels and the
+incumbent $P$ from single-position descent. Let $O$ denote the
+minimum cost and $B(u)$ the bound at a proper prefix $u$, in the
+same units. We count the root unconditionally. The solver rejects
+ties with $P$ and retains ties with a strict improvement to select
+the first optimal assignment in the original label order.
+
+\paragraph{Claim.}
+Among all permutations of the children, even if a different
+permutation can be chosen at each prefix, the smallest expansion
+count under this rule is
+\[
+  1+\#\{u: 0<|u|<n,\ B(u)<P,\ B(u)\le O\}.
+\]
+The strict inequality $B(u)<O$ is the usual critical subproblem
+condition~\cite{critical}. Retaining the other prefixes in the
+formula depends on the specified tie rule.
+
+\paragraph{Proof.}
+All ancestors of a counted prefix pass the same bound tests by
+monotonicity. No incumbent can fall below $O$. Thus every counted
+prefix must be expanded. If $P=O$, the initial threshold already
+gives exactly this count. Otherwise visit a path to an optimum
+first. Every proper prefix of that path satisfies both tests.
+All remaining visits use the final threshold. This proves
+attainment even when each vertex has only one fixed priority list
+of labels throughout the search.
+
+\paragraph{Two checks of attainment.}
+The first traversal sets the threshold to $O$ but uses $P$ for
+its equality rule. The second starts with $P$ and promotes the
+labels of an optimal path after constructing the guide. It permutes
+all contributions together, preserving the bound at each physical
+assignment. The two counts agree on all $66\cdot33=2\,178$
+graph--order pairs. We use 32 fixed permutations and the volume
+rule on each compact graph~\cite{graphs}.
+
+\begin{table}[htbp]
+ \caption{Expanded prefixes on 33 development graphs per model.
+ Optimal child priorities may use a different solution on each graph.}
+ \label{tab:perfect-children}
+ \centering\small
+ \begin{tabular}{@{}lrr@{}}
+ \toprule
+ Vertex order and child policy & TAESD3 & TAEF1\\
+ \midrule
+ Physical, ordinary & 2,304,545 & 844,055\\
+ Physical, optimal & 2,206,847 & 799,792\\
+ Best single library order, optimal & 1,177,732 & 609,968\\
+ Volume, ordinary & 456,468 & 363,104\\
+ Volume, optimal & 441,676 & 335,290\\
+ Best library order per graph, optimal & 564,848 & 278,077\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Table~\ref{tab:perfect-children} separates the two choices.
+Over the 32 fixed orders, the mandatory fractions of ordinary work
+were 96.19\% and 94.32\%.
+The best single order minimizes the sum for each decoder. Allowing
+a different order on every graph changes the comparison on TAEF1.
+Neither oracle estimates runtime. Changing the bound or the pruning
+rules changes the set of mandatory prefixes.
