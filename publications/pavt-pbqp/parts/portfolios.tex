@@ -342,6 +342,67 @@ no optimality claim for these last two bounds.
  \end{tabular}
 \end{table}
 
+\paragraph{A lower bound from uninterrupted runs.}
+Keep volume on one dedicated worker. Give every fixed backup
+order at most one uninterrupted interval. Once each graph missed
+by volume has been assigned to a qualifying order, the latest
+start and minimum length for each used order are
+\[
+  S_j=\min_{g\mapsto j}(D_g-w_{gj}),\qquad
+  L_j=\max_{g\mapsto j} w_{gj}.
+\]
+It suffices to use length $L_j$ with completion deadline
+$S_j+L_j$. A shorter attempt would fail on a graph attaining
+the maximum. A longer one cannot relax the latest start.
+On each worker run the assigned attempts in order of increasing
+completion deadlines. Swapping two adjacent attempts with
+inverted deadlines preserves feasibility since both finish by
+the former completion time of the more urgent attempt.
+
+The verifier enumerates assignments, then packs these jobs in
+deadline order on every possible worker, identifying workers of
+equal load. It discards a partial assignment as soon as the jobs
+no longer fit. Further assignments can only shorten latest starts
+or increase lengths. A subset of eleven graphs from the two
+decoders excludes five backup workers in 191 assignment states.
+The archived intervals meet the deadlines using six backups
+for every graph~\cite{graphs}.
+
+\paragraph{Why this also bounds storage.}
+Consider an arbitrary schedule with pauses and migration. Each
+backup has one persistent state from its first expansion through
+its last. Truncate the timetable at the latest first proof and
+left-justify each order within its own live interval. Its prefix
+service can only increase at every round. The new intervals
+therefore meet the same deadlines. If at most $q$ states were
+live at once, allocate intervals to $q$ workers in start order.
+When any interval begins, at most $q-1$ previously allocated
+intervals still run. The converse follows by keeping a single
+state per uninterrupted worker. Thus the least peak number of
+live backup states with unrestricted workers equals the least
+number of uninterrupted backup workers. This counts states
+independent of their byte sizes and excludes restarts.
+
+\paragraph{Attaining all three minima.}
+The joint schedule in the main paper runs order 15 for 18 rounds
+on one of four backup workers. During these rounds we pack
+at most three other orders at a time. We then exclude order 15
+and use only six other orders. Choose integer service increments
+as in the preceding construction with a cut at round 18.
+Require each missed deadline to have a qualifying backup with
+sufficient cumulative work. Pack each interval across worker
+rows. The archived replay checks both the resulting live intervals
+and the actual round of the first proof on every graph.
+
+A second construction assigns each order permanently to a
+worker. For each winning backup, the required service by a
+deadline is the maximum work among its assigned graphs due
+by then. Check that the sum of these maxima on each worker
+never exceeds the deadline. Serve the increases in deadline
+order. This meets the same twofold target on five workers
+with two storage slots on each backup worker. Only the first
+construction claims minimum storage.
+
 \subsection{How much protection must a fitted schedule give up?}
 \label{sec:fallback}
 

@@ -61,7 +61,40 @@ The assignment and file hashes agreed over all 18 fits per
 decoder~\cite{records}. Elimination reduced the cost of splitting
 (Table~\ref{tab:elimination}). Relative to reduced splitting,
 the median paired ratios of total times were $3.98\times$ and
-$3.34\times$. The separate schedule study in the main paper includes
-both versions. The machines and loop structures changed
+$3.34\times$. The schedule study below includes both versions. The machines and loop structures changed
 between experiments, so only within-experiment ratios isolate
 an algorithmic difference.
+
+\subsection{How does changing the parallel tasks affect export time?}
+
+\begin{table}[htbp]
+ \caption{Schedule experiment. Median seconds for the graph
+ stage including its setup and for complete export. TAESD3 ran
+ on a Xeon 6973P-C and TAEF1 on an EPYC 9V74.}
+ \label{tab:schedules}
+ \centering\small
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ & \multicolumn{2}{c}{TAESD3} & \multicolumn{2}{c}{TAEF1}\\
+ \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ Search and schedule & Graph & Total & Graph & Total\\
+ \midrule
+ Split triples & 68.92 & 80.61 & 97.38 & 117.00\\
+ Split after elimination & 54.35 & 65.88 & 71.67 & 91.45\\
+ Direct squares & 3.14 & 14.80 & 2.37 & 22.03\\
+ Folded squares & 2.65 & 14.36 & 1.68 & 21.10\\
+ Folded, serial selection & 5.14 & 20.19 & 3.15 & 26.88\\
+ Folded, parallel rows & 2.61 & 16.92 & 1.68 & 24.69\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+After warm-up we shuffled the six variants in five paired rounds.
+The first four rows of Table~\ref{tab:schedules} use four workers
+across orders and then across graphs. Direct and folded searches
+visit the same prefixes in physical order. Folding cuts graph time,
+but speeds up complete export only $1.04\times$ on each model.
+Serial selection uses one worker in both stages. The row schedule
+divides channels within each proposal. Both retain up to four
+threads for tensor operations. Distributing orders gave
+$1.41\times$ and $1.26\times$ relative to serial selection.
