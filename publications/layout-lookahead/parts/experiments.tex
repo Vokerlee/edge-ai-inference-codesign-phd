@@ -116,39 +116,54 @@ extra afterwards.
 
 \subsection{Immediate Execution with Activation Feedback}
 
-For each product, either fix the precision across inputs or let
-the controller choose it at the current block. Fixing the first
-eleven projections to INT8 forces layout 0 at each intermediate
-cut and leaves 25 flags free. Over the 16 ResMLP profiles,
-Sect.~\ref{sec:design} certifies that no choice of fixed positions
-and values leaves more flags free.
+\paragraph{Independent menus.}
+On 16 ResMLP profiles the largest interface with independent
+flags permits $2^{25}$ plans. Fix the first eleven projections
+to INT8 and allow all other flags. Allowing dependencies within
+blocks raises the maximum to $6^{10}\cdot5\cdot8$. Both designs
+exclude the all-FP32 plan. Their upper bounds and 200 executions
+with activation feedback appear in the supplement~\cite{artifact}.
 
-Allowing dependencies within a block gives a larger optimum.
-Permit masks 2 through 7 in the first eleven blocks, excluding
-3 at block four. Allow all eight at the last block. This admits
-$6^{10}\cdot5\cdot8$ plans, over 72 times the independent maximum
-$2^{25}$, but excludes the all-FP32 plan.
-The gain counts legal plans. It does not imply a speedup.
-Even eight profiles suffice for both upper bounds, as verified
-by rejecting pairs of words forcing opposite exits~\cite{artifact}.
+\paragraph{Conditional menus.}
+We compiled the fallback policy of Sect.~\ref{sec:return} for
+each profile separately, including four further captures on
+a Xeon 6975P-C. On every profile the path and word counts
+coincided. Thus every rejected prefix is impossible under the
+specified fallback, even if other plans could be discarded.
+The tables occupy 192 to 656 bytes, with one byte each for the
+kernel and successor in each of eight slots per state. This
+excludes the kernels, weights and compiler.
 
-We froze both interfaces before adding four captures on a Xeon
-6975P-C. At each block let the current price table be revealed
-with the mask. We maximized greedy excess over all sequences
-of these twenty tables by advancing both paths on the same
-table and mask. On both interfaces the worst excess is zero,
-versus $545\,536$ profiled ns for unrestricted masks. Thus a
-local minimum suffices throughout both interfaces. Constant
-table sequences remain possible, so both upper bounds still
-apply. This calculation excludes switching costs.
+Table~\ref{tab:return} compares interfaces with identical fallback
+requirements and access to the same fixed profile. The conditional
+dispatcher admits both uniform plans on every profile. Independent
+menus cannot do so on five profiles. On seven profiles both
+approaches already admit all $2^{36}$ words. Counts measure
+available choices, without assuming how often they occur.
 
-On ten images per profile the controller observed the ratio of
-peak magnitude to root mean square at each block input, divided
-by its value for an FP32 calibration image. It requested mask 2
-above 1.1, mask 7 below 0.9 and mask 6 otherwise. The 200 executions
-produced ten distinct words. All kernel sequences and outputs
-matched offline replay of the realized word. This test establishes
-no accuracy guarantee for the controller~\cite{artifact}.
+\begin{table}[htbp]
+ \caption{Maximum numbers of plans allowing an FP32 suffix at
+ every cut. Each profile is compiled separately.}
+ \label{tab:return}
+ \centering\small
+ \begin{tabular}{@{}lrrr@{}}
+ \toprule
+ ResMLP & Independent block menus & Conditional menus & Bytes\\
+ \midrule
+ 1 A & $68\,719\,476\,736$ & $68\,719\,476\,736$ & 192\\
+ 1 B & $60\,129\,542\,144$ & $64\,424\,509\,440$ & 208\\
+ 2 A & $150\,000\,000$ & $43\,957\,391\,658$ & 608\\
+ 2 B & $360\,000\,000$ & $45\,941\,387\,248$ & 560\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\paragraph{Changing prices.}
+If the price profile can change arbitrarily between blocks and
+is revealed only with each mask, two price sequences differing
+at block two force opposite first exits even for the all-FP32
+word. The supplement proves this obstruction. Select the profile
+before launch and retain it throughout inference.
 
 \subsection{Minimum Initial Message Length}
 
@@ -191,41 +206,14 @@ one image per plan. All routes and output tensors matched offline
 execution. In 2 B, 1,056 plans cover 2,661 entries against 1,039
 expected for as many uniform random words~\cite{artifact}.
 
-\paragraph{Joint Coding.}
-Send $r$ bits initially and three more per block until the payload
-ends. For 2 A and 2 B the minimum $r$ falls from 12 and 11 at
-36 bits to six and seven at 37 bits (Theorem~\ref{thm:packet}).
-At 37 bits the hardest table needs
-eight initial bits by Eq.~\eqref{eq:uniform}. A separate six-bit
-index with raw masks needs nine initially and 42 in total.
-
-Our first 37-bit codes needed nine and ten future requests at the
-sender. For a three-request limit, histories at a prefix admitting
-the same two subsequent requests must share a parent. Packing
-these groups along shortest paths attains both minimum initial
-reads~\cite{artifact}. We verified the deadlines on all $2^{36}$
-words and recovered all 128 archived routes. Shorter sender preview
-would contradict Table~\ref{tab:delays} by composing the endpoints.
-With 36 unchanged flags in fixed positions and one arbitrary
-hint, 86 conflicting triples of words give initial lower bounds
-of nine and eight bits, respectively~\cite{artifact}.
-
-\paragraph{Whole Bytes.}
-Both 36 and 37 bits occupy five bytes. We therefore
-allowed five byte transfers at distinct blocks, fixed across words.
-A systematic code sends the 36 flags unchanged in fixed positions
-by their deadlines, plus four arbitrary hints. We tested all 330
-calendars starting at block one. In 2 A the systematic code needs
-four future requests. A joint code needs only three, using blocks
-1, 3, 6, 7 and 9. In 2 B both need three. The supplement gives the
-obstruction for the systematic code and both constructions~\cite{artifact}.
+\paragraph{Packet coding.}
+Allowing the producer to recode the 36 precision bits with one
+extra bit reduces the minimum initial read from 12 to 6 bits
+in 2 A and from 11 to 7 in 2 B, at three bits per subsequent
+block until exhaustion. The supplement derives the capacity and
+compares full-byte transfers~\cite{artifact}.
 
 \subsection{Planning and Execution}
-
-On one Xeon 6975P-C thread the 37-bit receivers took 9.9 ns per
-plan. Direct dispatch took 24.4 and 25.0 ns. Both endpoints
-together took 53.3 and 53.0 ns, excluding transfer and waiting
-(4,096 words, 31 shuffled rounds).
 
 Without advice, the delay-three planner for ResMLP 2 A and B
 packs 74,896 bytes into 544 and 496 bytes, respectively.

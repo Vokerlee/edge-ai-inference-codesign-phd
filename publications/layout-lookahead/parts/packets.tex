@@ -1,7 +1,7 @@
-\subsection{Joint Coding of Requests and Kernel Choices}
+\section{Joint Coding of Requests and Kernel Choices}
 \label{sec:joint}
 
-Now let the producer recode the entire word. At block $i$ the
+A producer knows the full precision word in advance and may recode it. At block $i$ the
 decoder receives a packet with $q_i$ possible values. From the
 packets so far it must recover $m_i$ and issue an optimal transition.
 The packet sizes are fixed across words. The code need only
@@ -10,7 +10,12 @@ provide one valid encoding per word.
 \begin{theorem}[Packet capacity]
 \label{thm:packet}
 Use the request-prefix tree with one child $c$ per next request.
-Keep the leaf demands from Theorem~\ref{thm:advice}. At depth $i-1$
+For each child $c$, let $P_c(F)$ contain every entry layout
+on a shortest prefix to some exit in $F$. Write $L_c,R_c,K_c$
+for minimum supplies in layouts 0 and 1 and in total.
+Set $D_c(\{0\})=L_c$, $D_c(\{1\})=R_c$ and $D_c(\{0,1\})=K_c$.
+At a leaf put $K=1$. Each layout needs one path if it alone is
+optimal including restoration, and zero otherwise. At depth $i-1$
 put $b_{cp}=\max_{F:P_c(F)=\{p\}}D_c(F)$, again taking an empty
 maximum as zero. Compute
 \[
@@ -31,8 +36,8 @@ from each layout $p$. Summing gives necessity.
 For sufficiency, reserve those forced extensions first. For each
 child $b_{c0}+b_{c1}\le K_c$, since demands forcing different
 parents use disjoint exits. Fill each child to $K_c$ from either
-remaining supply. The two-exit allocation in Theorem~\ref{thm:advice}
-routes these extensions to the required layouts. Assign each
+remaining supply. The two-exit allocation in the message certificate of the main
+paper routes these extensions to the required layouts. Assign each
 extension its packet value and kernel. Tracing a surviving leaf
 backwards gives the encoding. At the root only the initial layout
 is reachable and the empty prefix supplies one path.\qed
@@ -83,3 +88,41 @@ therefore needs $B_1$ distinct packets.\qed
 Without redundancy the worst case requires the entire word.
 With one extra bit, $a=\lceil\log_2 n\rceil$ suffices.
 This bounds the initial read, not the memory needed for the code.
+
+\subsection{Transmission on ResMLP profiles}
+
+\paragraph{Joint Coding.}
+Send $r$ bits initially and three more per block until the payload
+ends. For 2 A and 2 B the minimum $r$ falls from 12 and 11 at
+36 bits to six and seven at 37 bits (Theorem~\ref{thm:packet}).
+At 37 bits the hardest table needs
+eight initial bits by Eq.~\eqref{eq:uniform}. A separate six-bit
+index with raw masks needs nine initially and 42 in total.
+
+Our first 37-bit codes needed nine and ten future requests at the
+sender. For a three-request limit, histories at a prefix admitting
+the same two subsequent requests must share a parent. Packing
+these groups along shortest paths attains both minimum initial
+reads~\cite{artifact}. We verified the deadlines on all $2^{36}$
+words and recovered all 128 archived routes. Shorter sender preview
+would contradict the delay-three witnesses in the main paper by composing the endpoints.
+With 36 unchanged flags in fixed positions and one arbitrary
+hint, 86 conflicting triples of words give initial lower bounds
+of nine and eight bits, respectively~\cite{artifact}.
+
+\paragraph{Whole Bytes.}
+Both 36 and 37 bits occupy five bytes. We therefore
+allowed five byte transfers at distinct blocks, fixed across words.
+A systematic code sends the 36 flags unchanged in fixed positions
+by their deadlines, plus four arbitrary hints. We tested all 330
+calendars starting at block one. In 2 A the systematic code needs
+four future requests. A joint code needs only three, using blocks
+1, 3, 6, 7 and 9. In 2 B both need three. The supplement gives the
+obstruction for the systematic code and both constructions~\cite{artifact}.
+
+\paragraph{Encoder and decoder timings.}
+
+On one Xeon 6975P-C thread the 37-bit receivers took 9.9 ns per
+plan. Direct dispatch took 24.4 and 25.0 ns. Both endpoints
+together took 53.3 and 53.0 ns, excluding transfer and waiting
+(4,096 words, 31 shuffled rounds).

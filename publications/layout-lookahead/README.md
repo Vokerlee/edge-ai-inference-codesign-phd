@@ -1,4 +1,4 @@
-# Minimum Lookahead and Message Length for Optimal Kernel Selection in Neural Networks
+# Optimal Kernel Dispatch for Neural Networks with Streaming Precision Requests
 
 **Roman Glaz** · Working manuscript.
 
@@ -78,6 +78,8 @@ for any fixed interpolation of the two captures. This record includes
 the live input command, the byte format and the scope of the guarantee.
 
 ## Immediate execution
+
+[FP32 fallback](parts/return.tex) · [Conditional requests](parts/recovery.tex)
 
 [Recurrence and verification](parts/synthesis.tex) · [Measured controller](https://github.com/Vokerlee/tensor-inference-experiments/tree/a10599ad9127cceb52cd8411db15c6295475f21c/reports/statistics/2026-12-28-layout-dispatch/immediate/README.md)
 
