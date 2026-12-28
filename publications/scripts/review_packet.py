@@ -10,6 +10,8 @@ import subprocess
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+from figure_text import ordered_figures, workbook
+
 
 @dataclass(frozen=True)
 class Paper:
@@ -26,14 +28,15 @@ PAPERS = {
         "In demos/layout-stream.html change a precision flag and follow each packet.\n"
         "The initial-message table assumes a producer that knows the plan.\n"
         "Check 21 verifies coverage of its valid transitions on complete plans.\n"
+        "Checks 28 to 31 verify the 37-bit codes with a three-request sender.\n"
         "Recorded execution tests compare routes and output tensors.",
     ),
     "pavt-pbqp": Paper(
         "ccis", "evidence", "pbqp", "graphs",
         "Use demos/pbqp-witness.html to inspect a local minimum and\n"
-        "demos/pbqp-stopping.html to compare search schedules. Expansion\n"
-        "rounds exclude switching costs. The export timings compare two\n"
-        "exact methods. Check 15 covers approximate search on a fresh fit.",
+        "demos/pbqp-stopping.html to compare search schedules. Checks 17 and\n"
+        "18 price scheduling in expansion rounds. The export timings compare\n"
+        "two exact methods. Check 15 covers approximate search on a fresh fit.",
     ),
 }
 ROOT = Path(__file__).resolve().parents[2]
@@ -83,12 +86,23 @@ def bundle(folder, paper, kit, destination):
     with TemporaryDirectory() as temp:
         main = collect_proof(folder, paper.main, files, Path(temp))
         extra = collect_proof(folder, paper.companion, files, Path(temp))
+    entries = json.loads((folder/"figure-descriptions.json").read_bytes())
+    used = set()
+    for stem, pdf in ((paper.main, main), (paper.companion, extra)):
+        labels = ordered_figures(folder/"build"/(stem+".aux"))
+        used.update(labels)
+        descriptions = [entries[label] for label in labels]
+        files["accessibility/"+Path(pdf).stem+"-figures.xlsx"] = workbook(pdf, descriptions)
+    if unused := set(entries) - used:
+        raise ValueError(f"Unmatched figure descriptions: {sorted(unused)}")
     files["README.txt"] = f"""{heading}
 Author review copy
 
 Read {main} first. The separate supplement is {extra}.
 The file submission-en.txt contains the title, authors, keywords and abstract.
 Confirm authorship details, declarations and venue instructions before submission.
+Separate Excel files in accessibility/ give alternative text for each PDF.
+Use these if the proceedings editors request figure descriptions.
 
 {paper.scope}
 

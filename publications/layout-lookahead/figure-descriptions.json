@@ -1,0 +1,8 @@
+{
+    "fig:tiny": "Two paths pass through layouts 0 and 1. Request A gives total costs 0 and 4, while B gives 4 and 1. The second request reverses the optimal first exit.",
+    "fig:stream": "Test the same kernel at both extremes of the possible future cost difference. If it is optimal at both, commit and advance. Otherwise read another request and repeat.",
+    "fig:clique": "The four words form a complete graph except for the edge between 10 and 11. Those two can share a message. The triangle on 00, 01 and 10 requires three distinct messages.",
+    "fig:conflict": "Both sequences contain mask 2 at block 6. Only the upper one also has mask 2 at block 10. Their first nine masks agree, yet the seventh exits must be 0 and 1 respectively.",
+    "fig:weights": "An efficient pair lies above the lower convex hull of cost pairs. Two request words have disjoint feasible weight intervals at 264,713 nanoseconds, ruling out a shared weight.",
+    "fig:mistakes": "The policy predicts zero for the first bit and repeats the observed bit for the second. Costs for 00, 01, 10 and 11 are 0, 1, 2 and 1 respectively. Only 10 exceeds the budget."
+}

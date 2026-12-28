@@ -1,0 +1,19 @@
+{
+    "fig:choice": "The four label pairs cost 8 and 5 in the first row, 6 and 10 in the second. Choosing label 1 for the first vertex and 2 for the second minimizes the total.",
+    "fig:radius": "Three changes raise the loss individually but lower it together. Of 177 suboptimal filters, 48 require exactly three edits, and 13 require all nine.",
+    "fig:separation": "Putting the distinguished vertex first prunes both branches at the root. Putting it last expands the root and every prefix of lengths one and two, seven nodes in all.",
+    "fig:stages": "Nine ordering tasks read the same layer inputs and produce candidate filters. After a barrier, 64 independent tasks select labels, one per output channel.",
+    "fig:confirmed": "Median export time falls from 69.03 to 12.23 seconds on TAESD3 and from 94.89 to 20.48 on TAEF1 when volume-ordered search replaces reduced triples. Trace and volume have similar times.",
+    "fig:states": "One worker follows volume continuously. Four others share seven orders. Order 15 stops after 18 rounds. Between rounds 176 and 216, orders 3 and 17 are paused.",
+    "fig:reduce": "Eliminating a vertex with one neighbor updates that neighbor’s costs. With two neighbors the least cost for each remaining pair becomes an edge table. Stored choices recover the eliminated label.",
+    "fig:quartet": "One 12-bit index decodes to four scaled weights. Indices 0 through 2400 identify dense codes. Indices 2401 through 3750 identify sparse codes.",
+    "fig:skip": "The shortcut passes its input error into the sum before rectification. Subtracting that error from the target of the other branch lets its fitted product compensate.",
+    "fig:bound": "Choosing 4 first fills the two nonzero slots with 4 and 1, giving cost 2. Starting with 3 permits the dense tuple 3, 1, 1, 1 with cost 1.",
+    "fig:workers": "Workers share the triangular factor and process disjoint output rows. Within each row, each chosen group updates later targets before the next group is fitted.",
+    "fig:runtime": "Packed indices and scales expand into a 40.5 KiB layer buffer. The input is rounded to padded byte rows. Integer products are corrected and rescaled for floating-point output.",
+    "fig:trapped": "A TAESD3 filter improves after three label changes with interacting costs. For a TAEF1 filter the grid shows eight changed positions and one unchanged position.",
+    "fig:unlabeled": "Among six files, the generator pair file moves from first on eight selection inputs to third on 120 images. The generator single file moves from second to first.",
+    "fig:discard": "Seven backup orders share four workers. Discarding partial searches for orders 14 and 3 frees storage but requires 267 and 1474 repeated expansions, respectively.",
+    "fig:seven": "The seventh worker begins with nine repetitions of a four-step sequence. Schedule A then alternates orders 3 and 15. Schedule B repeats orders 3, 5 and 3.",
+    "fig:contrast": "Two ellipses have identical axis lengths but different orientations. A fixed linear term points along the weak direction of one quadratic form and the strong direction of the other."
+}
