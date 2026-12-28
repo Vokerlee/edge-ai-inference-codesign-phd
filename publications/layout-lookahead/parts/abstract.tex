@@ -1,21 +1,23 @@
 \begin{abstract}
-A neural network runtime receives precision requests one block at a
-time. Each kernel fixes the output layout and affects later conversion
-costs. How far ahead must the runtime read to match a planner that
-knows every request? For chains with two boundary layouts we prove that
-one dispatcher can make every decision at its earliest possible time,
-even with ties. Two sequences forcing opposite layouts certify the need
-to wait. We give a linear-time streaming algorithm and compute the least
-worst-case excess cost for shorter deadlines.
+A neural network runtime receives precision requests one block
+at a time. Each kernel fixes the output layout and affects later
+conversion costs. How far ahead must the runtime read to match
+a planner that knows every request? For chains with two boundary
+layouts we prove that one dispatcher can commit at the earliest
+possible time at every block, even with ties. Two sequences forcing
+opposite layouts certify the need to wait. We give a linear-time
+streaming algorithm and compute the least worst-case excess cost
+for shorter deadlines.
 
 Four MobileNetV2 profiles require no preview. Two ResMLP profiles
 require three future requests on fewer than 0.3\% of sequences.
-Hiding the cost profile can force a wait for the entire chain.
-One or two sequences can rule out every fixed weighting of two
-profiles. On ResMLP, dispatch with one or two future requests reduces
-worst modeled excess by 22\% or 19\% against the best fixed weighting
-with full preview. On MobileNetV2 they tie. In a separate chronological
-test all four dispatchers reproduce the offline mean-price choices,
-but three fitted bounds fail on later measurements.
+We identify individual precision flags that a controller must
+announce early. In one ResMLP profile a single bit released one
+block early suffices for every sequence. With hidden prices,
+dispatch reduces worst modeled excess by 22\% and 19\% against the
+best fixed weighting of two profiles on ResMLP. In a separate
+chronological test all four dispatchers reproduce offline
+mean-price choices, but three fitted bounds fail on later
+measurements.
 \keywords{Kernel selection \and Tensor layout \and Online algorithms \and Lookahead}
 \end{abstract}
