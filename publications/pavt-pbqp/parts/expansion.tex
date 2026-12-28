@@ -1,6 +1,6 @@
 \section{Earlier comparisons without aligned scales}
 
-\subsection{Which part of the saving comes from parallelism?}
+\subsection{Contribution of parallel execution}
 
 
 We compare two C++ updates on all 30 TAESD3 layers. Both maintain
@@ -74,7 +74,7 @@ in signed 32-bit integers. We accumulate the
 nine scaled contributions into the bias using fused FP32 operations.
 
 
-\subsection{Can an entire decoder fit in a 512 KiB weight file?}
+\subsection{Decoder compression under a 512 KiB limit}
 
 The 30-layer experiment isolated the residual branches. A user
 distributing the decoder also needs the other five convolutions.
@@ -170,7 +170,7 @@ order. It beat the dense control on all 24 images for both models.
 The preceding Kodak results include a case where an alternative
 calibration improves most images but loses on the mean.
 
-\paragraph{Could correcting the bias replace the search?}
+\paragraph{Comparison with bias correction.}
 For each layer with a bias, subtract the mean error measured after
 rounding, following the principle of bias correction~\cite{nagel}.
 We applied this step to the mixed format both with and without

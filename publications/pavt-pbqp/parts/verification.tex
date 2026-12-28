@@ -1,4 +1,4 @@
-\section{How far can local improvements go?}
+\section{Limits of local search}
 \label{sec:localmoves}
 
 \subsection{Exhaustive verification}
@@ -31,7 +31,7 @@ label vectors improved on the best descent solution (median 31.5).
 This is a count of label vectors. Some labels encode the same
 weights.
 
-\subsection{Which interactions can force a coordinated move?}
+\subsection{Interactions requiring coordinated changes}
 
 Fix one candidate replacement at each vertex in a set $S$, with
 $r=|S|\ge2$. All other choices remain fixed. Let $u_i$ be the
@@ -160,7 +160,7 @@ $-1\,074\,888$ to $-2\,281\,207$. The negative costs measure
 changes relative to a fixed row. They do not represent negative
 squared errors.
 
-\subsection{Does completing the search improve previews?}
+\subsection{Effect of exact search on preview quality}
 
 For TAEF1 we fixed four comparisons before loading the third
 shard~\cite{teacher,records}. Its 250 identifiers, latent hashes
@@ -408,7 +408,7 @@ loading. Each method was fitted once. Adding the two exact files
 cost extra fitting time without changing the decision. Only one
 file is needed after selection.
 
-\subsection{How much does one image influence a comparison?}
+\subsection{Influence of individual test images}
 
 For image $i$, let $b_i$ and $a_i$ be the baseline and candidate
 MSE, respectively. Split their difference into a saving and a loss.
