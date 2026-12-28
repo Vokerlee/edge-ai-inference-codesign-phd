@@ -6,10 +6,61 @@
 \begin{document}
 \maketitle
 
-We give the reduction rules, the limits of the CUDA prototype and
-the CPU controls for the graph search. The decoder studies cover
-file construction, alternative bounds, exhaustive checks and transfer
-to held-out inputs. Each timing refers to the specified workload.
+This companion separates experiments on exact graph search from
+earlier development of the filter format. The same layer and channel
+can yield different graphs after refitting. Each comparison uses its
+own inputs and reference solution.
+
+\begin{center}
+\begin{tabular}{@{}p{.70\linewidth}r@{}}
+ \toprule
+ Question & Page\\
+ \midrule
+ \hyperref[sec:localmoves]{Why can all nine positions have to change?} & \pageref{sec:localmoves}\\
+ \hyperref[sec:portfolios]{When do order information and extra workers help?} & \pageref{sec:portfolios}\\
+ \hyperref[sec:coverage]{How many orders protect every graph?} & \pageref{sec:coverage}\\
+ \hyperref[sec:packets]{What information is missing from the discrete costs?} & \pageref{sec:packets}\\
+ \hyperref[sec:files]{When do two solvers produce identical files?} & \pageref{sec:files}\\
+ \hyperref[sec:orders]{How is error measured on new images?} & \pageref{sec:orders}\\
+ \hyperref[sec:quartet]{How are the candidate filter values generated?} & \pageref{sec:quartet}\\
+ \hyperref[sec:reductions]{Which graph reductions preserve the optimum?} & \pageref{sec:reductions}\\
+ \hyperref[sec:prototype]{What did the earlier CUDA solver implement?} & \pageref{sec:prototype}\\
+ \bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Reading the measurements.}
+Expansion counts describe search work. The time to the first proof
+in a race excludes work by other orders in the ideal calculation.
+Measured batch time includes that contention. Export timing includes
+the rest of fitting and ends at file close. None of these quantities
+measures inference speed. Use the accompanying
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/f16f633ca103a2ff5e4ce864c79525b78616ba94/docs/pbqp-paper.md}{reproduction guide}
+for input files and executable checks.
+
+\paragraph{Two interactive checks.}
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/f16f633ca103a2ff5e4ce864c79525b78616ba94/docs/pbqp-witness.html}{filter explorer}
+recomputes the cost of each subset of a proposed change. Start
+with the nine-position example. Adding the missing change gives
+an improvement. Undoing any one position removes it.
+
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/f16f633ca103a2ff5e4ce864c79525b78616ba94/docs/pbqp-portfolio.html}{order explorer}
+shows which filters meet the twofold expansion target. Try disabling
+the graph-dependent order. On TAEF1 the smallest set grows from
+eight orders to eighteen. Each explorer runs as a standalone HTML file.
+
+\paragraph{Study boundaries.}
+The development replay has one graph per layer and decoder.
+The complete comparison includes all 64 channels of each layer.
+The confirmation replaces every calibration photograph. Earlier
+experiments on the file format and fitting rules provide controls
+for how the final candidates were constructed. Their timings and
+image errors should be interpreted within each individual comparison.
+
+\clearpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+\clearpage
 
 \section{Notation}
 \input{parts/objective}

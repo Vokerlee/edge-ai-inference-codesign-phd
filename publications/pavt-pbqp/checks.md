@@ -10,8 +10,8 @@ publishing correspondence.
 | Gate | Required evidence | Current scope |
 |---|---|---|
 | R1 science, R3.1–3 | Specify dependence and work sharing | [Order generation and channel tasks](parts/export.tex). |
-| R1 CPU suggestion, R3.2 and R3.4 | Separate algorithmic and worker-count gains | Compare residual search on one and four workers against two exact controls, with the same file check. |
-| R1 sample, R3.3–4 | Disclose the sampling frame and failures | [Enumeration](parts/verification.tex) covers 264 rows, 226 distinct tables and all nine misses. |
+| R1 CPU suggestion, R3.2 and R3.4 | Separate algorithmic and worker-count gains | [Time with fixed order on one and four workers](parts/portfolios.tex). The [file comparison](parts/export.tex) holds worker count fixed and checks matching bytes between exact solvers. |
+| R1 sample, R3.3–4 | Disclose the sampling frame and failures | [Enumeration](parts/verification.tex) covers all 177 strict misses in 4,224 channel occurrences. The earlier 264 rows (226 distinct tables and nine misses) form a separate study. |
 | R2.1–3, R2.5 | Distinguish formulating, solving and running. Define objective, minimizer, domains and option indices. Remove unused vertices | [Objective](parts/objective.tex). |
 | R2.4, R2.6–8, R2.12 | One referenced numerical example with vector and matrix costs. Explicit removal of isolated vertices, message direction and conditional recovery | [Example](parts/objective.tex) and [reduction rules](parts/method.tex). The [R1 and R2 panels](figures/reductions.tex) use the [same numerical instance](figures/choice.tex), show the cost additions and preserve the conditional recovery choices. |
 | R1 loops, R2.10, R2.13 | Separate deterministic R0/R1/R2 and heuristic RN. Explain why R1 appears twice and show the actual stop test | [Pass sequence](parts/method.tex). R2 absent from the prototype. Do not equate terminal RN with exhaustive enumeration. |
@@ -20,6 +20,20 @@ publishing correspondence.
 | R2.18, R3.3–4 | Keep paired speedups and image loss separate | [Per-image wins, losses and net effect](parts/verification.tex). |
 | R2 presentation 3, R3.2 | Identify the limits of a device comparison | [Prototype](parts/prototype.tex) documents the reduction policy. No CUDA speed or transfer claim. |
 | R2 presentation 2 and 4, R3.2–4 | Link the exact subdirectory and source revisions. Compare with current search and compiler methods | [Sources](parts/references.tex) and [replay index](README.md). Provide a machine-readable assignment per new run. |
+
+## Figures and source integrity
+
+- R1 presentation and R2.9, R2.15, R2.17, R3.4–6. Inspect both
+  [the paper](article.tex) and [the supporting document](evidence.tex)
+  in the compiled proofs. Source of each schematic is the corresponding
+  local TikZ file. Historical CPU/GPU illustrations and arbitrarily
+  labelled function-index axes are excluded. Retain the timing table,
+  reference to each numbered float and legend for every plotted quantity.
+- [Open the order coverage example](https://github.com/Vokerlee/tensor-inference-experiments/blob/f16f633ca103a2ff5e4ce864c79525b78616ba94/docs/pbqp-portfolio.html)
+  and compare the seven disjoint lists with the main text. The
+  [browser check](https://github.com/Vokerlee/tensor-inference-experiments/blob/f16f633ca103a2ff5e4ce864c79525b78616ba94/scripts/pbqp_portfolio_check.py)
+  rebuilds every entry from graph counts. No web service is needed
+  to use either demonstration.
 
 ## Filter code experiment
 
@@ -149,7 +163,7 @@ Do not present the smaller file as a working-memory bound.
   distinct inputs to the score. The pilot ranks rounded saved vectors.
   Full fits order the metric before factorization. Timings include
   all rows. Count transfer only on the 2,079 other channels per model.
-- [Full archive](https://github.com/Vokerlee/tensor-inference-experiments/tree/e21cd6050f0ec84eaa53441f9211bd01cb2b2e0a/reports/statistics/2026-12-28-pbqp-export)
+- [Full archive](https://github.com/Vokerlee/tensor-inference-experiments/tree/f16f633ca103a2ff5e4ce864c79525b78616ba94/reports/statistics/2026-12-28-pbqp-export)
   includes timings for exact solvers, independent ToulBar2 checks,
   graph hashes, prefix counts and the complete audit procedure. The two
   host experiments have different controls. Never combine ratios across
@@ -159,7 +173,7 @@ Do not present the smaller file as a working-memory bound.
   prices under the stated uncertainty set. The shared-code result is
   conditional on equal lookup values before rounding. Check all 33 × 64
   decisions in each audit separately from the timing comparisons.
-- [Exact arithmetic check](https://github.com/Vokerlee/tensor-inference-experiments/blob/e21cd6050f0ec84eaa53441f9211bd01cb2b2e0a/scripts/pbqp_separation.py)
+- [Exact arithmetic check](https://github.com/Vokerlee/tensor-inference-experiments/blob/f16f633ca103a2ff5e4ce864c79525b78616ba94/scripts/pbqp_separation.py)
   verifies every position from both initial incumbents at sizes 7 through 12. Check [static order races](parts/portfolios.tex) separately from throughput on decoder graphs. Count expanded
   proper prefixes. This compares residual representations under a fixed
   rule, not the general complexity of solving the discrete tables.
@@ -180,7 +194,7 @@ Do not present the smaller file as a working-memory bound.
   fitted files. The 77 and 83 misses condition on pair trajectories,
   the 91 and 94 on exact trajectories. They are separate from the
   88 and 89 radius counts on another fit. The median gains refer only
-  to strict misses. Consult the [complete records](https://github.com/Vokerlee/tensor-inference-experiments/tree/e21cd6050f0ec84eaa53441f9211bd01cb2b2e0a/reports/statistics/2026-12-28-pbqp-export/premium)
+  to strict misses. Consult the [complete records](https://github.com/Vokerlee/tensor-inference-experiments/tree/f16f633ca103a2ff5e4ce864c79525b78616ba94/reports/statistics/2026-12-28-pbqp-export/premium)
   before discussing the relative importance of fitting and final quality.
 
 - [Per-graph coverage](parts/portfolios.tex) uses one denominator per
