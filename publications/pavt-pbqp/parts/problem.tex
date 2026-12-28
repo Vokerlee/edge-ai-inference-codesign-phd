@@ -37,7 +37,9 @@ after a change of basis. We use a fixed codebook and keep
 multiple proposals for an entire group of weights. Chen et al.~\cite{mpq} retain alternatives
 through message passing in language model quantization. We obtain
 alternative vectors by rotating spatial positions and search
-their combinations under a fixed scale grid.
+their combinations under a fixed scale grid. AQLM~\cite{aqlm}
+updates complete assignments by coordinate beam search. We test
+that update on the same integer costs as our exact search.
 
 Kashgarani and Kotthoff~\cite{portfolio} evaluate competing
 parallel solvers. Hoos et al.~\cite{aspeed} allocate solver time
