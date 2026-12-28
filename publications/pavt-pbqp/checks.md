@@ -159,8 +159,8 @@ Do not present the smaller file as a working-memory bound.
   prices under the stated uncertainty set. The shared-code result is
   conditional on equal lookup values before rounding. Check all 33 × 64
   decisions in each audit separately from the timing comparisons.
-- [Exact arithmetic check](https://github.com/Vokerlee/tensor-inference-experiments/blob/715eb2a9e4ee5396fb474a45643bb73a4c20e7e5/scripts/pbqp_separation.py)
-  verifies both initial incumbents at sizes 7 through 12. Count expanded
+- [Exact arithmetic check](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d4bd62ad04a9d39be9a6d75590297e370f55335/scripts/pbqp_separation.py)
+  verifies every position from both initial incumbents at sizes 7 through 12. Check [static order races](parts/portfolios.tex) separately from throughput on decoder graphs. Count expanded
   proper prefixes. This compares residual representations under a fixed
   rule, not the general complexity of solving the discrete tables.
 - [Reconstruction](https://github.com/Vokerlee/tensor-inference-experiments/tree/f30e7f1bd7b2bcee68f0823d2787a71d4e381857/reports/statistics/2026-12-28-pbqp-geometry/compact) compares search work on matched development

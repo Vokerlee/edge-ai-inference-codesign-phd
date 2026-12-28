@@ -1,0 +1,89 @@
+\section{How far can a fixed order race go?}
+
+These checks concern the family in the main paper. They count
+expanded proper prefixes. A worker completes one expansion per
+idealized round. Each searches independently with a fixed order and
+the race ends at the first completed proof. There is no sharing of
+bounds or splitting of a common frontier. Each worker can use the
+metric for bounds once its order is fixed.
+
+\paragraph{A limitation of ranking by length.}
+For $M=4n^2$, $a=2M+1$, consider the simpler family
+\[
+ a\sum_{i\ne d}x_i^2+(M-a x_d)^2-M^2
+       +\sum_{i<j}(x_i+x_j)^2 .
+\]
+The squared distance between the two residual alternatives is
+$a^2+n-1$ at $d$ and $a+n-1$ elsewhere. Ranking by decreasing distance
+therefore finds the best first vertex in this family. Yet largest distance can
+also fail. Replace $(M-a x_d)^2$ by $(M+x_d)^2$. All binary
+costs stay fixed, but $d$ now has the smallest distance. With $d$
+last, take $x_d=-M/n$ and set free ordinary labels to zero.
+The resulting cost is at most
+$(n-1)a+2n(n-1)-M^2/n<0$, since the terms linear in
+$x_d$ from the pair squares are nonpositive. Again the full
+tree survives. Choosing $d$ first still closes both branches.
+
+\paragraph{Randomized schedules.}
+Now consider the strict local minimum family of the main paper.
+Let $q=p2^b$, with $p$ workers and a message of $b$ bits chosen
+by the producer. For a fixed schedule including the choice of
+message for each distinguished vertex $d$, sort the positions
+at which the fastest worker for each $d$ encounters that vertex.
+At most $kq$ vertices can appear within the first $k$ positions
+of the union of orders over all messages. Thus the $j$th sorted
+position is at least $\lceil j/q\rceil$.
+
+The expansion count $W(k)=2^k-1+n-k$ is increasing. Average over
+uniform $d$. Every fixed schedule has mean at least
+\[
+  \frac1n\sum_{j=1}^n W(\lceil j/q\rceil).
+\]
+Fixing the coins of any randomized scheme gives a fixed schedule,
+so for some fixed $d$ the expected count is at least this mean.
+With shared randomness between producer and workers, uniformly
+shuffle the vertices and distribute them cyclically to the $q$
+orders. Complete each order with its missing vertices. Send the
+message selecting the group that contains the order assigned $d$.
+Each $d$ is uniform in the shuffled list, and its first position
+is exactly the stated ceiling. This attains the lower bound on
+worst-case expected rounds. Empty slots may use any full order.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Expansion rounds for the strict local minimum family
+ with $n=12$. One more bit and twice as many workers have the same
+ effect on the number of available orders.}
+ \label{tab:race}
+ \begin{tabular}{@{}rrrrr@{}}
+ \toprule
+ Workers & Bits & Orders & Worst, deterministic & Worst expected\\
+ \midrule
+ 1 & 0 & 1 & 4095 & 687\\
+ 1 & 1 & 2 & 69 & $57/2$\\
+ 2 & 0 & 2 & 69 & $57/2$\\
+ 1 & 2 & 4 & 16 & $41/3$\\
+ 2 & 1 & 4 & 16 & $41/3$\\
+ 4 & 0 & 4 & 16 & $41/3$\\
+ 4 & 2 & 16 & 12 & 12\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\paragraph{Finite checks.}
+We eliminated the unassigned variables by rational Schur complements
+at each prefix for sizes seven through twelve~\cite{exactcheck}.
+We checked all distinguished positions, both starting costs and the
+binary objective on every assignment. For sizes seven to nine we
+also permuted the variables before elimination. For two orders
+it suffices to fix one and enumerate all relative permutations
+once the expansion count depends only on the position of $d$.
+The best worst-case counts were 18, 19 and 35. The corresponding
+minimum sums over $d$ were 70, 96 and 139. Table~\ref{tab:race}
+gives the formulas at twelve vertices, without enumerating all
+permutations at that size.
+
+A bit here selects a fixed collection of orders. It does not encode
+the underlying residual vectors, the factor for computing bounds or
+a solution. A scheduler allowed to inspect the full residual before
+choosing the order is outside this information restriction.

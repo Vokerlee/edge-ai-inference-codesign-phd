@@ -17,9 +17,11 @@ also includes the two graphs where reduced triples ran faster.
 The companion separates runs on the initial pilot, archived graphs
 and changed calibration images.
 
-[Check the order-separation proof without model downloads](https://github.com/Vokerlee/tensor-inference-experiments/blob/715eb2a9e4ee5396fb474a45643bb73a4c20e7e5/scripts/pbqp_separation.py).
+[Check the order-separation proof without model downloads](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d4bd62ad04a9d39be9a6d75590297e370f55335/scripts/pbqp_separation.py).
 Run `python3 -B scripts/pbqp_separation.py` from the linked experiment
-revision. It uses only the standard library.
+revision. It uses only the standard library. The [parallel search bound](parts/portfolios.tex)
+counts expansion rounds in races of independent fixed orders. Do not equate
+these counts with execution time or the speedup of the decoder exporter.
 
 [Export a decoder and interpret its rounding audit](https://github.com/Vokerlee/tensor-inference-experiments/blob/0f8ce51e0d7ac8e5629e2c972d5cefa6b68ee301/docs/pbqp-certified-export.md) ·
 [Certificate](parts/corrections.tex) · [Search trees](figures/separation.tex)
