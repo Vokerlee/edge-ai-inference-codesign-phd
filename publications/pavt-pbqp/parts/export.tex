@@ -1,0 +1,159 @@
+\section{Parallel search and complete export}
+\label{sec:full}
+
+\subsection{Task boundaries and controls}
+
+Each layer admits two ways of generating the nine proposals.
+One schedule processes traversal orders sequentially and divides
+the 64 output channels of each order among workers. Another
+distributes complete orders, including their factorizations.
+A barrier collects proposals in the original order. Workers then
+solve independent graphs, one per output channel. The next layer
+requires the actual output of the selected filters. Neither
+schedule runs a later layer speculatively.
+
+\input{figures/stages}
+
+The table-only solver partitions the nine vertices into three
+triples. For each pair of fixed triples it bounds the remaining
+cost by allowing separate choices of the third triple for the
+two interactions. It progressively restores agreement until
+both interactions use the same labels. A second implementation
+eliminates strictly dominated labels and merges identical ones
+before iterating over surviving triples~\cite{goldstein}.
+All solvers start from the same descent answer. The companion
+derives both controls.
+
+We used two separate experiments. In each, a single host per
+model executed one warm-up and five rounds with method order
+shuffled within each round~\cite{export}. Each fit begins with
+the original weights, uses the same eight encoded photographs
+and stops after closing the file. Each file was reloaded
+and its calibration outputs checked. All methods within each
+experiment and model agreed on the digests of the integer
+tables, selected assignments and complete files. We report
+median elapsed times. A speedup is the median of the five
+within-round ratios, with the method under test in the denominator.
+
+\subsection{Where parallelism helps}
+
+\begin{table}[htbp]
+ \caption{Schedule experiment. Median seconds for the graph
+ stage including its setup and for complete export. TAESD3 ran
+ on a Xeon 6973P-C and TAEF1 on an EPYC 9V74.}
+ \label{tab:schedules}
+ \centering\small
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ & \multicolumn{2}{c}{TAESD3} & \multicolumn{2}{c}{TAEF1}\\
+ \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ Search and schedule & Graph & Total & Graph & Total\\
+ \midrule
+ Split triples & 68.92 & 80.61 & 97.38 & 117.00\\
+ Split after elimination & 54.35 & 65.88 & 71.67 & 91.45\\
+ Direct squares & 3.14 & 14.80 & 2.37 & 22.03\\
+ Folded squares & 2.65 & 14.36 & 1.68 & 21.10\\
+ Folded, serial selection & 5.14 & 20.19 & 3.15 & 26.88\\
+ Folded, parallel rows & 2.61 & 16.92 & 1.68 & 24.69\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The first four rows of Table~\ref{tab:schedules} use four
+proposal workers across orders and four search workers across
+graphs. Both residual searches use the original vertex order.
+The direct and folded forms visit the same prefixes. Folding
+accelerated the graph stage by $1.19\times$ and $1.42\times$,
+and complete export by $1.04\times$ on each model. Relative to
+split search after elimination, complete export with folded
+squares was $4.60\times$ and $4.31\times$ as fast.
+
+Serial selection assigns one worker to proposals and one to the
+subsequent search. Common tensor operations still use up to four
+threads. Parallel rows uses four workers within each proposal and
+four for search. Distributing whole orders instead of rows improved
+complete export by $1.19\times$ and $1.16\times$. Relative to serial
+selection the gains were $1.41\times$ and $1.26\times$. These
+comparisons isolate scheduling from the choice of search bound.
+
+\subsection{Does the order transfer beyond the pilot?}
+
+We fixed the volume score before measuring the remaining channels.
+For each decoder the pilot used channel $(23j)\bmod 64$ of layer
+$j=0,\ldots,32$. Omitting these positions leaves 2,079 graphs per
+model. This checks transfer across channels in the same architectures.
+We counted expanded prefixes separately from elapsed time.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Search work outside the pilot in millions of expanded
+ prefixes. Peak denotes the largest graph.}
+ \label{tab:outside}
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ & \multicolumn{2}{c}{TAESD3} & \multicolumn{2}{c}{TAEF1}\\
+ \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ Order & Total & Peak & Total & Peak\\
+ \midrule
+ Physical & 179.32 & 7.993 & 87.87 & 2.085\\
+ Trace & 31.38 & 0.422 & 21.04 & 0.462\\
+ Volume & 26.62 & 0.359 & 18.10 & 0.564\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Volume reduced work relative to the physical order on 1,930
+and 1,961 graphs and increased it on the remaining 149 and 118.
+Summed over the 63 retained channels, every layer benefited in
+both models. Compared with trace, volume reduced aggregate visits
+but increased the largest search on TAEF1 (Table~\ref{tab:outside}).
+
+\begin{table}[htbp]
+ \caption{Order experiment, in seconds for all 2,112 graphs per
+ model. Each cell gives C++ search, graph time including setup,
+ and complete export. The hosts were a Xeon 6973P-C for TAESD3
+ and a Xeon Platinum 8573C for TAEF1.}
+ \label{tab:writer}
+ \centering\small
+ \begin{tabular}{@{}lrr@{}}
+ \toprule
+ Order or control & TAESD3 & TAEF1\\
+ \midrule
+ Physical & 1.941 / 2.341 / 14.586 & 1.224 / 1.684 / 16.329\\
+ Trace & 0.415 / 0.856 / 13.225 & 0.379 / 0.883 / 15.628\\
+ Volume & 0.365 / 0.809 / 13.037 & 0.344 / 0.863 / 15.418\\
+ Volume, one worker & 0.815 / 1.273 / 13.648 & 0.752 / 1.261 / 15.718\\
+ Split triples & 72.002 / 72.002 / 84.204 & 84.626 / 84.626 / 99.358\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+All methods in Table~\ref{tab:writer} distribute proposal orders
+among four workers. Four workers solve graphs except in the
+one-worker control. Each host reports two cores with two threads
+per core. We used GCC 13.3 with \texttt{-O3}, native instructions,
+OpenMP and disabled floating-point contraction, NumPy 2.5.4 and
+PyTorch 2.11.0 on CPU. The graph stage includes computing the score,
+permuting the metric and constructing the triangular guide. C++
+search includes the correction tables and the initial incumbent.
+
+Compared with physical order, volume accelerated C++ search by
+$5.40\times$ and $3.54\times$. Including setup, the ratios fall to
+$2.92\times$ and $1.94\times$. For complete export they are
+$1.11\times$ and $1.06\times$. Against trace, total times overlap,
+with paired ratios of 0.99--1.05 and 0.98--1.03, respectively.
+The largest differences are relative to the table-only split
+control. Median paired ratios for complete export were
+$6.43\times$ and $6.33\times$ (ranges 6.35--6.66 and 6.02--6.55).
+These are comparisons of exact solvers. They do not measure the
+speedup from adding three workers.
+
+\paragraph{Independent cost checks.}
+We encoded the 66 pilot tables as finite-domain cost functions
+for ToulBar2~\cite{tb}. Shift each table by its minimum and set a
+strict upper bound one unit above the adjusted feasible descent
+cost. All entries are now nonnegative, so clipping at this bound
+cannot remove a minimum. With a five-second process limit including
+startup, 55 searches finished. Repricing their labels in the original
+tables gave identical minimum costs in all 55 cases. The other
+11 runs reached the limit. No speed ratio is inferred from this check.

@@ -1,22 +1,23 @@
 \section{Conclusion}
 
-Inner products between mutually exclusive alternatives yield
-a triangular search bound. Integer corrections preserve the
-PBQP objective. Relative to the fixed-loop split search, this
-method more than halved fitting time for both decoders.
-The advantage persisted in a separate test with dominated
-labels removed. All timings measure CPU work.
+The discrete tables of a squared-residual problem can hide
+information that determines the size of a search tree.
+We used the residual vectors to rank vertices, and an integer
+identity to correct the resulting approximate factorization.
+For two image decoders the complete writer with four workers
+was more than six times as fast as the fixed-loop split control.
+The gain over a simpler ordering by trace was small.
+Parallel generation of proposals mattered because it accounted
+for a substantial part of the work left after exact search.
 
-Most sampled problems were solved by local changes. Others
-required changing up to eight of nine positions to improve the
-local solution. Exact search resolves these cases, but cannot
-guarantee smaller output errors after nonlinear layers and
-refitting. In our final test, matching the calibration inputs
-to the generator improved the selected preview. Adding exact
-candidates did not change which file was deployed.
+The practical result is a reproducible minimum of each rounded
+graph at fixed inputs. Some minima required coordinated changes
+to eight labels. Replacing local search by exact search did not
+consistently improve the final image. The size of a search tree,
+the value of the graph objective and the quality of the executed
+network are distinct outcomes.
 
 \paragraph{Reproducibility.}
-A standalone script in the experiment archive~\cite{records}
-recomputes the headline counts, paired timing ratios, image
-errors and deployment decision from the stored records.
-The companion describes how to repeat the measurements.
+The experiment archives contain the cost tables for pilot graphs,
+source revisions, executable checks and matched timing records
+for the full export~\cite{records,orders,export}.
