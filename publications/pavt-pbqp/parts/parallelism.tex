@@ -98,3 +98,36 @@ Serial selection uses one worker in both stages. The row schedule
 divides channels within each proposal. Both retain up to four
 threads for tensor operations. Distributing orders gave
 $1.41\times$ and $1.26\times$ relative to serial selection.
+
+\subsection{Does the comparison persist on a second host?}
+
+Both hosts ran both decoders on the same eight confirmation images.
+Table~\ref{tab:hostpairs} lists each host's runs in execution order.
+After one warm-up pair per cell, volume ran first in pairs 1 and 4
+for TAESD3 and pairs 2 and 3 for TAEF1. Both solvers used four
+workers. Compute the ratio within each pair before taking the median.
+
+\begin{table}[htbp]
+ \caption{Full export. Median seconds with triples after label
+ elimination and with volume, followed by paired speed ratios.}
+ \label{tab:hostpairs}
+ \centering\small
+ \begin{tabular}{@{}llrrrr@{}}
+ \toprule
+ Host & Decoder & Triples & Volume & Ratio & Range\\
+ \midrule
+ Xeon Platinum 8370C & TAESD3 & 111.736 & 20.400 & 5.47 & 5.43--5.60\\
+ & TAEF1 & 103.336 & 21.277 & 4.86 & 4.80--4.89\\
+ EPYC 9V74 & TAEF1 & 95.392 & 20.902 & 4.56 & 4.42--4.59\\
+ & TAESD3 & 103.946 & 21.643 & 4.81 & 4.76--4.86\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+All 16 pairs favored volume. Within each row both solvers agreed
+on table, assignment and file digests throughout. Across hosts
+all three digests differed for each decoder. The logs do not
+locate the first numerical difference. These trials test full
+regeneration from photographs. Replaying a fixed integer graph
+isolates the search. With one decoder order per host we cannot
+separate processor effects from run order.
