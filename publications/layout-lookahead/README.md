@@ -88,6 +88,17 @@ own current table. The optimum counts choices within the permitted
 sets. The new interface excludes the all-FP32 plan. It makes no
 prediction of classification accuracy or physical latency.
 
+### Return to FP32 after any prefix
+
+[Proof and counterexample](parts/recovery.tex) · [Two-block Python example and measured tables](https://github.com/Vokerlee/tensor-inference-experiments/tree/f97368ae5d4a880c1720ba858d42f0d572f59e7e/reports/statistics/2026-12-28-layout-dispatch/recovery)
+
+For a fixed execution configuration, query the compiled menu before
+selecting precision. Mask 0 always remains legal. Check 41 allows
+conditional choices, check 42 compares independent constructions and
+check 43 verifies the actual two-byte dispatch slots against competing
+layout paths. The guarantee concerns the realized precision plan.
+A change of execution configuration during the run can invalidate it.
+
 ## Precision modes
 
 [Four modes at delay two](https://github.com/Vokerlee/tensor-inference-experiments/blob/a10599ad9127cceb52cd8411db15c6295475f21c/reports/statistics/2026-12-28-layout-dispatch/alphabets.md) · [Proof and profiles](parts/repertoires.tex)
