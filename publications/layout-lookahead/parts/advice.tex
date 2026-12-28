@@ -2,12 +2,10 @@
 \label{sec:advice}
 
 Suppose a producer knows the whole precision plan before launch.
-Sending all kernel identifiers would solve the dispatch problem.
-Can a shorter message suffice if the consumer still sees each
-request as it arrives? This model applies, for example, to a plan
-chosen upstream for an input batch. It requires information that
-may be unavailable when later requests depend on activations
-still to be computed.
+For example, the producer may select precisions for an input batch.
+We minimize the length of an initial message that allows dispatch
+as each request arrives. This option requires advance knowledge of
+requests and may be unavailable for activation-dependent decisions.
 
 Fix nondecreasing read deadlines $i\le d_i\le n$. The producer
 sends one index from $M$ possibilities before the first block.

@@ -5,9 +5,9 @@ how much information can replace waiting. One conflicting pair
 prevents an early decision. A largest pairwise conflicting set
 determines the exact number of initial messages. On two ResMLP
 profiles this replaces three future requests with six initial
-bits. A producer that lacks the full plan can instead use the
-earliest exact rule or accept a bounded excess under a shorter
-deadline.
+bits. Joint coding exchanges one additional bit per plan for a
+smaller initial read. Both approaches require a producer that
+knows the word. Otherwise the earliest exact rule still applies.
 
 The guarantees concern a specified price table. A separate
 sensitivity analysis~\cite{artifact} considers hidden profiles.

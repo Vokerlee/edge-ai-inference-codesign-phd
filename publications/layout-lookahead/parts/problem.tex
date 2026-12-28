@@ -1,19 +1,20 @@
 \section{Introduction}
 
-A convolution can read one memory layout and produce another.
-The next kernel may then need a copy. Given a fixed precision
-schedule, a compiler can account for these copies when selecting
-implementations. Suppose instead that a controller specifies
-floating-point or quantized products one block at a time. Each
-request restricts the available kernels. How soon can execution
-start without sacrificing the best attainable cost?
+The execution cost of a neural network depends on the tensor layouts
+passed between kernels. A locally faster implementation may require
+an additional conversion at the next block. With a fixed precision
+schedule, a compiler can account for all such conversions. During
+inference, however, a controller may specify the precision of each
+product as execution proceeds. A kernel choice can then depend on
+requests that the runtime has yet to receive.
 
 For chains with two boundary layouts we characterize the earliest
 possible decision at every cut, count the sequences requiring a
 given delay and price shorter deadlines. When the producer knows
 the request sequence, we determine the least information it must
-send in advance for each allowed delay. The proof gives a compact
-certificate whenever a smaller message is impossible.
+send in advance for each allowed delay. We then let it encode
+requests and decisions together and determine how many bits must
+arrive before the first block.
 
 \subsection{Related work}
 

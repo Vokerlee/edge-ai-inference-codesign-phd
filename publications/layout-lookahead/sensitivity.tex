@@ -9,14 +9,13 @@
 \institute{Moscow Institute of Physics and Technology, Dolgoprudny, Russia}
 \maketitle
 
-\noindent\textit{Supplement to How Much Lookahead Does Optimal Kernel
-Selection Require?}
+\noindent\textit{Supplement to Minimum Lookahead and Message Length for Optimal Kernel Selection in Neural Networks}
 
 \section{Scope and notation}
 In the main paper the runtime knows the price of each kernel.
-In the first study it knows two possible price tables. We ask whether extra
-requests can compensate for not knowing which prices apply. The
-runtime receives no initial message or price feedback in this study.
+Section~\ref{sec:known} gives the associated minimax recurrence.
+Section~\ref{sec:shared} studies two possible price profiles without
+an initial message or feedback on the active profile.
 Section~\ref{sec:loss} fixes one known table and varies the message length.
 
 For request word $w=m_1\cdots m_n$ a deterministic policy $\pi$
@@ -40,7 +39,9 @@ The flags select FP32 or INT8 independently. Each profile pair
 uses the same physical implementations. A separate six-capture
 test checks transfer across time.
 
+\input{parts/regret}
 \input{parts/compatibility}
 \input{parts/message-loss}
+\input{parts/release}
 \input{parts/references}
 \end{document}
