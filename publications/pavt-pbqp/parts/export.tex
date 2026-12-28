@@ -138,12 +138,15 @@ Trace was faster than volume in four and three rounds out of twelve.
 The dominant gain came from the search bound, not from resolving
 the choice between two geometric orders.
 
-\paragraph{Independent cost checks.}
-We encoded the 66 pilot tables as finite-domain cost functions
-for ToulBar2~\cite{tb}. Shift each table by its minimum and set a
-strict upper bound one unit above the adjusted feasible descent
-cost. All entries are now nonnegative, so clipping at this bound
-cannot remove a minimum. With a five-second process limit including
-startup, 55 searches finished. Repricing their labels in the original
-tables gave identical minimum costs in all 55 cases. The other
-11 runs reached the limit. No speed ratio is inferred from this check.
+\paragraph{Independent comparison on one logical processor.}
+On the 66 development graphs from the compact replay, we compared
+the reconstructed physical-order search, reduced triples and
+ToulBar2~\cite{tb,packets}. Only the first receives the 324 extra
+integers. Each process was pinned to one logical CPU. We shuffled
+graph and solver order in three rounds. Each time includes solver
+setup and search on one graph, excluding input generation, interpreter
+startup and file access. ToulBar2 received the feasible descent cost
+for free. All 594 assignments matched their reference costs on repricing. The residual method
+had lower median time than reduced triples on 64 graphs. At a median time of at most 10~ms, the three methods
+covered 65, 9 and 0 graphs, respectively. All searches completed.
+The companion reports absolute times and other thresholds.

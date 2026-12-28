@@ -163,10 +163,13 @@ Do not present the smaller file as a working-memory bound.
   verifies both initial incumbents at sizes 7 through 12. Count expanded
   proper prefixes. This compares residual representations under a fixed
   rule, not the general complexity of solving the discrete tables.
-- [Reconstruction](https://github.com/Vokerlee/tensor-inference-experiments/tree/633c4c8f938647450c25f816387a19b49dd8f6e7/reports/statistics/2026-12-28-pbqp-geometry/compact) compares search work on matched development
+- [Reconstruction](https://github.com/Vokerlee/tensor-inference-experiments/tree/f30e7f1bd7b2bcee68f0823d2787a71d4e381857/reports/statistics/2026-12-28-pbqp-geometry/compact) compares search work on matched development
   graphs. The missing entries change preparation data. Neither packet
   size nor prefix counts are measures of inference latency.
 - [Confirmation](figures/confirm.tex) compares algorithms on the same
   worker budget over 12 paired rounds per model. The two calibration
   sets have disjoint image hashes. Distinguish graph and export ratios
   from scaling with worker count and from latency during inference.
+
+- [Single-core replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/f30e7f1bd7b2bcee68f0823d2787a71d4e381857/scripts/pbqp_check_single.py) reprices 594 assignments. Count the two losses to reduced triples as well as the 64 wins. Distinguish the three-round replay from the earlier five-second checks.
+- [Reconstructed transfer](parts/gram-blocks.tex) counts all channels on changed inputs, including the development positions. The consumer sees 324 additional entries per graph. Do not equate this with a smaller deployed model or cheaper transmission without measurement.
