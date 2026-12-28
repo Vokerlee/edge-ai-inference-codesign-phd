@@ -84,11 +84,55 @@ independently between rounds. At the 18 rounds
 the relaxed minimum is 578. A second formulation permits any
 nonempty set of qualifying winners for each retained target.
 Both use OR-Tools CP-SAT 9.14.6206 with one worker and return the
-same integer optimum. The lower bound here relies on that solver.
+same integer optimum.
 
 Check 14 independently constructs a timetable preserving 442 of the
 1,020 targets. It uses nine distinct backups, with at most four active
 per round. On replay, 39 proofs finish earlier, 3,607 tie and 578
 finish later. The result is relative to the indicated static IDs.
-It need not hold for other tied static portfolios. The next comparison
-uses a different static objective and measures transfer to new inputs.
+It need not hold for other tied static portfolios.
+
+\paragraph{Independent lower bound.}
+For a proof independent of the integer solver, associate each
+eligible order with its vector of lower demands at the 18 cuts.
+At round 7,266 first enumerate the vectors forced by all hard
+deadlines. Start with zero service. If a target is already met
+at this cut, proceed to the next target. Otherwise branch on each
+possible winner and raise its service to the required level.
+Discard totals above $4\cdot7266$. Every feasible timetable
+dominates at least one of the resulting 43 vectors. Indeed, the
+actual winner gives a surviving branch whenever an increase is
+required.
+
+A lower bound $x$ on service at round $u$ implies at least
+$\max(0,x-\max(0,u-t))$ expansions at round $t$. Subtracting the
+other orders' lower bounds from $4t$ limits the service of each
+order. Enforce monotonicity and a unit rate on these upper bounds.
+An order that cannot meet a target at one cut cannot be its winner.
+For each hard target with only one possible winner, impose that
+order's demand at every cut and repeat. Eight cases survive.
+
+Suppose 443 static deadlines can be retained. If $N$ remain
+possible, reject $N<443$. For a given order, consider the targets
+that only it can meet. At most $N-443$ may be lost. At each cut,
+the demand of rank $N-442$ in decreasing order, if present, is therefore
+compulsory. After propagation, branch on retaining an undecided
+target with each possible winner or dropping it. For a hard
+deadline only the winner branches are allowed. Each branch
+consumes a target or raises a service bound. All branches fail
+in check 16 of the archive~\cite{graphs}.
+
+\paragraph{Individual and joint losses.}
+An individual loss means that no timetable attaining the optimal
+worst ratio can meet this particular static deadline. The eight
+cases already exclude 522 targets from their union. Requiring each
+remaining target in turn excludes one more by propagation. Three
+further exclusions follow by checking 50 cuts and branching on
+hard deadlines. Conversely, in addition to the 442 targets attained
+together, five further timetables attain disjoint lists of 36, 8,
+4, 2 and 2 additional targets. Each timetable meets every hard
+deadline and is applied unchanged across all graphs. Thus 526
+losses have fixed identities. Of the 494 individually attainable
+targets at least 52 must be lost jointly. The sum is the observed
+minimum of 578. The five timetables certify individual feasibility.
+We do not claim a minimum number of such timetables.
