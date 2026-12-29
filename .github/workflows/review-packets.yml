@@ -93,6 +93,27 @@ jobs:
                   cd check
                   sha256sum -c SHA256SUMS
                   python reproduce_table.py | diff -u comparison.csv -
+            - name: Check the two-block example from the dispatch supplement
+              if: matrix.kit == 'layout'
+              run: |
+                  unzip -q check/verification/layout-verification.zip -d demo
+                  cd demo
+                  python -B -S scripts/layout_apply.py docs/layout-prices.json \
+                      --profile demo --votes 10 --policy feedback --output policy.bin > trace.json
+                  python -I -S - <<'PY'
+                  import json
+                  from pathlib import Path
+
+                  trace = json.loads(Path("trace.json").read_text())
+                  assert trace["feedback"]["kernels"] == [0, 4]
+                  assert trace["feedback"]["price"] == 7
+                  assert trace["matched"]["price"] == 6
+                  assert trace["matched"]["reference_floor"] == 4
+                  assert Path("policy.bin").read_bytes() == bytes([
+                      0, 0, 1,   0, 0, 1,
+                      0, 4, 255, 1, 5, 255,
+                  ])
+                  PY
             - uses: actions/upload-artifact@v4
               with:
                   name: ${{ matrix.paper }}-review
