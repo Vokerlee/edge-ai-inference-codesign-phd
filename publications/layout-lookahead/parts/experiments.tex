@@ -142,32 +142,29 @@ coincided on all 20, certifying maximality. With eight mask slots
 per state, each storing a kernel and successor byte, the tables
 require 192--656 bytes excluding kernels and weights.
 
-Profile 2 A illustrates the effect of conditioning the menu on
-earlier requests. It admits $43\,957\,391\,658$ plans, about
-293 times the $150\,000\,000$ plans from independent menus.
+Profile 2 A admits $43\,957\,391\,658$ plans, about 293 times
+the $150\,000\,000$ from independent menus.
 On seven profiles both approaches admit all $2^{36}$ plans.
 
 \subsection{Limits of Schedule Changes}
 \label{sec:priceapplication}
 
-Four further captures (pilot and primary at one and two threads)
-gave 24 ResMLP profiles. Each dispatcher admits every feasible word.
-We minimize the fixed schedule's total cost over the profiles
-and all $2^{12}=4\,096$ equally weighted vote streams~\cite{artifact}.
+Four further ResMLP captures gave 24 profiles. We minimized
+the fixed price across them and all $2^{12}=4\,096$ equally
+weighted vote streams~\cite{artifact}.
 
-With whole-block masks 0 and 7, the reference uses INT8 on approval
-at blocks 1 and 6 only. Shared votes permit changes on $2\,368$
-streams (matched policy). The feedback policy allows votes to diverge.
-It first changes block 7 exactly when blocks 6 and 7 both
-receive approval. The other ten votes are free, giving $2^{10}=1\,024$
-streams. With all eight masks the reference changes and the counts
-fall to $2\,176$ and zero, respectively.
+With masks 0 and 7 the reference selects INT8 on approval at
+blocks 1 and 6. Shared votes permit changes on $2\,368$ streams.
+Allowing feedback, the first change occurs at block 7 exactly
+when blocks 6 and 7 both receive approval, giving $2^{10}=1\,024$
+streams. With all eight masks the reference changes and these
+counts fall to $2\,176$ and zero.
 
 \subsection{From Profile Prices to Inference}
 
 \paragraph{Activation criterion.}
 We approve INT8 if the ratio of peak absolute input to root mean
-square does not exceed the block's 75th smallest ratio on 100 FP32
+square (RMS) does not exceed the block's 75th smallest ratio on 100 FP32
 calibration images (first ten training filenames per class of
 Imagenette2-320~\cite{imagenette}). Predictions may change. We score
 all 1,000 ImageNet classes using WordNet labels.
@@ -319,8 +316,36 @@ we propagated the largest price difference (with BF16 minus
 without) per pair of states and layouts. Its maximum was zero
 on every network under profile A. Yet on DeiT with $h=0$, live
 execution raised the price on 21 inputs and took longer on 20 of them.
-In each case bands diverged after the first BF16 kernel.
-Replaying fixed permissions misses this effect (Sect.~\ref{sec:changes}).
+In each case the bands diverged after the first BF16 kernel
+(Fig.~\ref{fig:bands}).
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[font=\small,
+     band step/.style={box,minimum width=21mm,minimum height=5.7mm,inner sep=2pt},
+     peak ratio/.style={minimum width=32mm,inner sep=1pt}]
+    \foreach \x/\titletext in {0/Block 1,3.2/Peak to RMS at block 2,6.4/Block 2,9.3/Chain price}{
+        \node[font=\small\bfseries] at (\x,.56) {\titletext};
+    }
+    \foreach \i/\y/\tone/\firstop/\testval/\secondop/\price in {
+        0/0/ink/Partial INT8/{21.8215>21.8021}/Partial INT8/37.434,
+        1/-.74/focus/BF16/{21.7238<21.8021}/Full INT8/42.942}{
+        \node[band step,draw=\tone,fill=\tone!6] (first\i) at (0,\y) {\firstop};
+        \node[peak ratio,text=\tone] (test\i) at (3.2,\y) {$\testval$};
+        \node[band step,draw=\tone,fill=\tone!6] (second\i) at (6.4,\y) {\secondop};
+        \node[text=\tone] (price\i) at (9.3,\y) {\price\,ms};
+        \draw[flow,draw=\tone] (first\i) -- (test\i);
+        \draw[flow,draw=\tone] (test\i) -- (second\i);
+        \draw[flow,draw=\tone,densely dotted] (second\i) -- (price\i);
+    }
+ \end{tikzpicture}
+ \Description{On one DeiT input, partial INT8 at block 1 gives a peak to RMS ratio of 21.8215, above 21.8021. BF16 gives 21.7238, below that threshold. Block 2 switches from partial to full INT8. The complete prices are 37.434 and 42.942 milliseconds.}
+ \caption{One DeiT input. The first block changes the second
+ decision. Dotted arrows span the remaining blocks. Replaying
+ the original bands predicts a 4.199\,ms saving instead of the
+ 5.508\,ms increase in profiled cost.}
+ \label{fig:bands}
+\end{figure}
 
 \paragraph{Observation cost.}
 On 100 further images per model (Xeon 6975P-C), skipping

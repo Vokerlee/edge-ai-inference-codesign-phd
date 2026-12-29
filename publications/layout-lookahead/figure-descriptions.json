@@ -7,5 +7,6 @@
     "fig:mistakes": "The policy predicts zero for the first bit and repeats the observed bit for the second. Costs for 00, 01, 10 and 11 are 0, 1, 2 and 1 respectively. Only 10 exceeds the budget.",
     "fig:price-cut": "The prefix gap is −99.739 microseconds. For source 4 both extremes lie to the right, so layout 0 is safe. For source 3 the range straddles the gap, requiring another request.",
     "fig:trade": "Time and top-one accuracy on 5,000 images. The fixed schedule and one change both give 4,079 correct, at ratios 1 and 1.049. Further changes give 4,038 at 1.108. FP32 gives 4,083 at 0.913. Greedy INT8 gives 3,972 at 1.554.",
-    "fig:runtime": "The compiler takes profiled execution costs and the reference schedule. At run time a test of the current activations supplies a vote. The state and vote select the mask, kernel and next state. The runtime converts the input and executes the kernel. Its output activations determine the next vote."
+    "fig:runtime": "The compiler takes profiled execution costs and the reference schedule. At run time a test of the current activations supplies a vote. The state and vote select the mask, kernel and next state. The runtime converts the input and executes the kernel. Its output activations determine the next vote.",
+    "fig:bands": "On one DeiT input, partial INT8 at block 1 gives a peak to RMS ratio of 21.8215, above 21.8021. BF16 gives 21.7238, below that threshold. Block 2 switches from partial to full INT8. The complete prices are 37.434 and 42.942 milliseconds."
 }
