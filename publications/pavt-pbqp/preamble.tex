@@ -13,15 +13,19 @@
 \input{figures/style}
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdfauthor={Ivan Shumakov, Roman Glaz}}
+\hypersetup{pdfauthor={Roman Glaz, Ivan Shumakov}}
 \newcommand{\pbqp}{\textsc{pbqp}}
 \newcommand{\cost}{\mathcal{C}}
 \newcommand{\argmin}{\operatorname*{arg\,min}}
-\author{Ivan Shumakov \and Roman Glaz}
+\newcommand{\affiliationname}{Moscow Institute of Physics and Technology, Dolgoprudny, Russia}
 
 \ifdefined\ccisformat
+    \author{Roman Glaz \and Ivan Shumakov}
     \titlerunning{Parallel PBQP Search with Squared Residuals}
-    \authorrunning{I. Shumakov and R. Glaz}
-    \institute{}
+    \authorrunning{R. Glaz and I. Shumakov}
+    \institute{\affiliationname}
     \setlength{\tabcolsep}{4pt}
+\else
+    \author{Roman Glaz, Ivan Shumakov\\[3pt]
+            \normalsize\affiliationname}
 \fi
