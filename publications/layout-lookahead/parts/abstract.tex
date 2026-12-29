@@ -1,28 +1,27 @@
 \begin{abstract}
-A neural network runtime may need to choose the storage layout
-of a block's output before it knows the precision of the next
-kernel. Choosing the wrong layout can force a transpose.
+During neural network inference, a sequence of operations
+can be divided into blocks. Each block passes its output to the next. Choosing a storage layout that
+avoids a conversion may require knowing the next block's
+numerical precision before the current block executes.
 
 For chains with two layouts per boundary, we derive the minimum
-number of future precision requests needed to match the offline
-optimum for profiled execution cost. A pair of request sequences
-can certify insufficient lookahead. We prove that the minimum
-worst-case excess cost can follow any nonincreasing integer
-sequence ending in zero as lookahead grows. When precision changes
-are optional, we compile a dispatch table that preserves an
-optimal continuation in single precision.
+lookahead needed to match the profiled cost of an optimal schedule
+that knows all requests. Two sequences suffice to prove that a
+given lookahead is insufficient. The worst-case penalty under
+optimal dispatch can follow any nonincreasing integer sequence
+ending in zero. For optional changes we compile a dispatch table
+that preserves an optimal path if all remaining blocks revert
+to their default modes.
 
-We tested four image classifiers using single precision, bfloat16
-and 8-bit integer quantization of some or all eligible products.
-One ConvNeXt profile required four future requests. With one
-optional quantized block, local kernel selection exceeded the
-reference cost on 135 of 500 inputs. Compiled dispatch prevented
-all such violations at similar median speed.
-Adding bfloat16 to the available modes gave a median paired
-speedup of 1.114 on ConvNeXt with identical predictions on all
-300 inputs. For DeiT, adding bfloat16 never raised the profiled
-cost under any fixed sequence of activation ranges. Recomputing
-the ranges from each policy's activations revealed cost increases
-on 21 of 300 inputs.
+We tested four image classifiers. One ConvNeXt profile required
+four future requests. With one optional quantized block, local
+kernel selection exceeded the reference cost on 135 of 500 inputs.
+Compiled dispatch prevented all such violations at similar median
+speed. Adding bfloat16 to single precision and 8-bit integer
+quantization gave a median paired speedup of 1.114 on ConvNeXt
+with identical predictions on all 300 inputs. On DeiT, adding
+bfloat16 never raised the profiled cost when both policies used
+the same activation ranges. Recomputing the ranges during inference
+revealed cost increases on 21 of 300 inputs.
 \keywords{Neural network inference \and Dynamic quantization \and Kernel selection \and Tensor layout \and Online algorithms}
 \end{abstract}

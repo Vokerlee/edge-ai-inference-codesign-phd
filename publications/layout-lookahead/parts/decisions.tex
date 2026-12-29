@@ -1,11 +1,11 @@
 \section{Earliest Feasible Layout Decisions}
 \label{sec:theorem}
 
-Raise the entry cost of layout 1 in Fig.~\ref{fig:tiny} from 1 to 4.
-The two totals become 0 and 7 for $A$, 4 and 4 for $B$.
-Paths ending at distinct layouts after block one still disagree,
-so the coalescence test~\cite{viterbi} waits. Yet layout 0 is
-optimal in both cases.
+Waiting for all surviving paths to agree can delay dispatch.
+Raise the cost of entering layout 1 in Fig.~\ref{fig:tiny} to 4.
+The totals become 0 and 7 for $A$, 4 and 4 for $B$. Even though
+the paths through the two layouts still differ, layout 0 is now
+optimal for either request.
 
 For a complete word $w$, let $U_i(f)$ be the minimum cost of a path
 from $p_0$ to layout $f$ just after block $i$. Set $U_0(p_0)=0$
@@ -24,15 +24,16 @@ layouts on optimal paths,
  \label{eq:optimal}
 \end{equation}
 
-Write $w_{1:j}$ for the prefix through request $j$. For any observed
-prefix $u$ of length at least $i$, define
+Before seeing the full word, the dispatcher needs an exit that is
+optimal for every possible continuation. For an observed prefix $u$
+of length $|u|\ge i$, collect these exits by intersection:
 \begin{equation}
  I_i(u)=\bigcap_{w\in\words\,:\,w_{1:|u|}=u} A_i(w).
  \label{eq:common}
 \end{equation}
-An exact dispatcher must wait while $I_i(u)$ is empty. When
-it is nonempty, we must still show that a common exit can be
-reached from the layout already committed.
+Here $w_{1:j}$ denotes the first $j$ requests. An empty intersection
+forces a wait. Otherwise we must show that a common exit remains
+reachable after earlier decisions.
 
 \begin{lemma}
 \label{lem:extend}
@@ -105,10 +106,8 @@ For two words as in Corollary~\ref{cor:pair}, put
 $D(w)=U_i(1)+V_i(1)-U_i(0)-V_i(0)$. Both cut layouts must be
 reachable since the prefixes agree. A dispatcher restricted to $h$
 must pay at least $\min\{D(w),-D(w')\}>0$ above the offline cost on
-one of them. Even a perfect continuation cannot undo the decision.
-Adding requests while retaining the old costs preserves every
-such conflict. The minimum preview can therefore only stay the
-same or increase.
+one of them. Adding request options at unchanged costs preserves
+every conflict, so the required lookahead cannot decrease.
 
 With three layouts the pair test can fail. Let the first block
 choose freely. The second request permits zero cost from either

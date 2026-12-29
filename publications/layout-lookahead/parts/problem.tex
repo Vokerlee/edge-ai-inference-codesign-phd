@@ -1,21 +1,30 @@
 \section{Introduction}
 
-A neural network runtime chooses a kernel, or implementation,
-for each block. Suppose the first block can store its output
-matrix by rows or by columns. The next block can use an 8-bit
-integer (INT8) kernel if the activation range permits it.
-Otherwise it requires single precision (FP32). If the two kernels
-expect different layouts, the first choice may force a transpose.
+During inference, a neural network executes groups of operations
+called blocks. We study chains in which the output values of each
+block, its activations, feed the next. Choosing the fastest
+implementation (kernel) for each operation can slow down the
+chain if successive kernels require different storage layouts.
 
-If precision requests are binding, the runtime chooses only the
-kernels and layouts. With all requests known it minimizes total
-kernel and conversion cost. For streaming requests we derive how
-far ahead it must read to match this minimum (Sects.~2--4).
-When the next request depends on the current output, preview can be impossible.
-We then allow the runtime to decline a precision change. We derive which options
-preserve an FP32 fallback and how to extend a reference schedule
-(Sects.~5--6). We test both settings on convolutional networks, multilayer perceptrons (MLPs)
-and transformers with two layouts per boundary (Sects.~7--9).
+The available kernels depend on numerical precision. Our CPU
+tests use the original single-precision floating-point (FP32)
+operations as a baseline. For selected matrix products,
+an 8-bit integer (INT8) kernel quantizes the input at each call
+and returns FP32 values. This lets us change one product at a
+time while preserving the data types of adjacent operations.
+
+Consider two such products in successive blocks. Suppose the
+second product's FP32 kernel expects rows and its INT8 kernel
+expects columns. To avoid a transpose, the first block must then
+know the precision requested for the second before storing its output.
+
+A precision request specifies which arithmetic a block must use.
+For requests arriving in sequence, we derive how far ahead the
+runtime must read to minimize total kernel and conversion cost
+(Sects.~2--4). If the next request depends on activations yet to
+be computed, waiting would prevent execution. We therefore also
+study optional changes that the runtime can decline (Sects.~5--6)
+and evaluate both settings on four classifiers (Sects.~7--9).
 
 \subsection{Related Work}
 
@@ -31,31 +40,28 @@ Regret determinization and weighted synthesis~\cite{regret,synthesis}
 compare an online path with the optimum. The delay in
 \cite{regret} bounds a difference in cumulative weights. Here
 delay counts future requests read before committing to a kernel.
-We also ask whether one policy admits every feasible plan, using
-language inclusion~\cite{assumptions}. A comparison on a common
-stream~\cite{dominance} need not survive changes in later approvals.
+We use language inclusion~\cite{assumptions} to compare the sets of
+request sequences that dispatchers can handle. Comparing costs on
+a common stream~\cite{dominance} can miss the effect of a kernel
+change on later precision requests.
 
 \section{Request Streams and Irreversible Kernel Choices}
 \label{sec:model}
 
-Index the blocks by $i=1,\ldots,n$. Block $i$ receives a request
-$m_i$ from a nonempty finite alphabet $M_i$. Each request specifies the
-precision of the matrix products under runtime control. For
-FP32 and INT8 we use one bit per product (zero and one, respectively).
-Other formats can have separate labels.
-A request sequence is a word $w=m_1\cdots m_n$ in
-$\words=\prod_{i=1}^n M_i$. All combinations are allowed. Restricting
-the word set can reduce the information required.
+Each block $i=1,\ldots,n$ receives a request $m_i$ specifying the
+precision of each controlled matrix product. For example, a bit
+mask assigns FP32 (0) or INT8 (1) per product. More generally
+the set $M_i$ of requests can be any nonempty finite set. We
+initially allow every sequence (word) $w=m_1\cdots m_n\in
+\words=\prod_i M_i$.
 
-The layout before block $i$ is $p\in\layouts$. For a given $(i,p,m_i)$
-each admissible kernel or group of kernels has a nonnegative integer
-cost and an output layout $f\in\layouts$. We include all conversions
-needed by the group in this cost. For each attainable $f$, retain one
-cheapest realization and its identifier. Write its cost as
-$c_i(p,m_i,f)$, with $+\infty$ for an absent transition. At least one
-output is available in every row. This reduction is valid when the
-effect on future cost depends only on $f$. Alternative numerical
-implementations must already meet the requester's acceptance criteria.
+We limit storage to two layouts at each boundary (cut).
+For input layout $p\in\layouts$ and request $m_i$, retain the
+cheapest implementation for each output layout $f\in\layouts$.
+Its cost $c_i(p,m_i,f)$ includes conversions and is a nonnegative
+integer, or $+\infty$ if unavailable. Each input and request must allow at least one output layout (exit).
+This reduction assumes that all candidates meet the requested
+numerical criteria and only $f$ affects future costs for fixed requests.
 
 For a fixed initial layout $p_0$ and finite terminal costs $g(f)$, the
 offline objective is
@@ -64,20 +70,18 @@ offline objective is
  \left[\sum_{i=1}^{n}c_i(p_{i-1},m_i,p_i)+g(p_n)\right].
  \label{eq:path}
 \end{equation}
-A profile specifies all these costs for one configuration, including
-the final conversion $g$. They are additive by assumption. Cut $i$
-is the boundary after block $i$. Overlap, interference or storage
-shared across a cut can require more state. A residual branch may
-be internal to a block if resolved before its output cut.
+A profile lists the costs for one configuration. We call their
+sum, including the final conversion $g$, the path price. A residual
+branch may close within a block. Overlap or sharing across cuts
+can invalidate this additive model.
 
-\paragraph{Observation Model.}
-A deterministic dispatcher knows the profile and alphabets.
-It reads requests in order. Let $r_i(w)\ge i$
-be the last index read when committing to block $i$. These indices are
-nondecreasing. The delay at this cut is $r_i(w)-i$, measured in future requests. A dispatcher is exact
-if its path attains Eq.~\eqref{eq:path} for every word. We seek the
-pointwise smallest $r_i(w)$ achievable by an exact dispatcher.
-A second question asks for the least uniform bound $h$ on all delays.
+The dispatcher selects kernels deterministically given the profile,
+request sets and requests read so far. Before committing to block
+$i$ it reads through index $r_i(w)\ge i$. These indices cannot
+decrease. Exact dispatch attains
+Eq.~\eqref{eq:path} for every word. We seek the earliest exact
+decisions and the least uniform bound $h$ on the number of future
+requests read, or delay $r_i(w)-i$.
 
 \begin{figure}[t]
  \centering
@@ -92,13 +96,12 @@ A second question asks for the least uniform bound $h$ on all delays.
     \draw[flow] (b) -- node[below,sloped] {$A:3\quad B:0$} (t);
  \end{tikzpicture}
  \Description{Two paths pass through layouts 0 and 1. Request A gives total costs 0 and 4, while B gives 4 and 1. The second request reverses the optimal first exit.}
- \caption{Two possible second requests. Each edge label gives the
- cost in a common unit. The first request is fixed. With $A$ the
- two path costs are 0 and 4. With $B$ they are 4 and 1.}
+ \caption{Two blocks with a fixed first request. The second requires
+ FP32 ($A$) or INT8 ($B$). Edge costs use a common unit.}
  \label{fig:tiny}
 \end{figure}
 
-Figure~\ref{fig:tiny} represents two blocks. The first can store its
-output in either layout. Choosing layout 0 saves one unit initially
-but costs three extra units overall if the next request is $B$.
+In Fig.~\ref{fig:tiny}, layouts 0 and 1 store rows and columns.
+The paths cost 0 and 4 for $A$, but 4 and 1 for $B$.
+The cheaper first step thus costs three extra units overall for $B$.
 One future request therefore suffices and is necessary.

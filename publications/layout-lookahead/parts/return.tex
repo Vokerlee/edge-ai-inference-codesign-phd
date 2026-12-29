@@ -1,24 +1,21 @@
-\section{Immediate Dispatch with an FP32 Fallback}
+\section{Immediate Dispatch with a Fallback Mode}
 \label{sec:return}
 
-Section~\ref{sec:design} fixed each menu before launch. Now let
-earlier requests determine the menu, always allowing FP32
-(mask 0) for all remaining blocks. For every allowed prefix $u$,
-including the empty prefix, require $u0^{n-|u|}$ to be allowed.
-Returning to FP32 cannot undo earlier rounding.
+A request excluded by a fixed menu may be safe after some
+prefixes. We let menus depend on earlier requests but reserve a
+fallback at each block. Label that request 0, even if its precision
+varies by block. Every allowed prefix $u$, including the empty one,
+must admit $u0^{n-|u|}$. Reverting cannot undo earlier rounding.
+Call a complete word a plan and a policy's set of plans its language.
 
 \paragraph{Example.}
-Use Fig.~\ref{fig:tiny} for a first request of 0, with $A=0$
-and $B=1$. Add a first request of 1 that forces layout 1 at
-unit cost. After 0, fallback requires 00, hence layout 0.
-Allowing 01 as well would cost four instead of one. After 1,
-both 10 and 11 are possible because the first layout is forced.
-Thus the second block can offer INT8 only after 1. This gives
-$\{00,10,11\}$. An independent menu must exclude the second
-INT8 option everywhere to prevent 01, leaving two plans.
-Concatenating $k$ copies with a common reset
-layout gives $3^k$ versus $2^k$. Each copy can be optimized
-separately because a loss in one cannot be offset in another.
+In Fig.~\ref{fig:tiny} let 0 request FP32 and 1 request INT8.
+The first request is 0. Add an alternative first request 1 that
+forces layout 1 at unit cost. After 0, fallback requires 00, hence
+layout 0. Executing 01 from there costs four instead of one.
+After 1 the layout is forced, so both 10 and 11 are feasible.
+The conditional menu admits $\{00,10,11\}$. Independent menus
+must exclude the second INT8 option to prevent 01, leaving two plans.
 
 \paragraph{Compilation.}
 Fix a profile. Compute $R_i(f)$, the remaining cost for the
@@ -35,8 +32,8 @@ exit. The right side optimizes the same completed word offline.
 
 \begin{theorem}[Largest recoverable menu]
 Start at $p_0$. Among the exits passing Eq.~\eqref{eq:return},
-take the largest continuation count for each mask, with zero
-for an empty set. Sum over masks and use one at the terminal
+take the largest continuation count for each request, with zero
+for an empty set. Sum over requests and use one at the terminal
 cut. The resulting count is the largest possible number of
 plans. If replacing every maximum by a sum gives the same
 root count, the selected language contains every feasible one.
@@ -46,8 +43,8 @@ A valid prefix must be shortest to its layout, or a cheaper
 prefix would improve its required zero completion. Hence the
 test is necessary. It preserves a shortest prefix and a feasible
 zero suffix. At the last block it certifies optimality including
-restoration. For distinct masks the continuations count different
-words, while for a given mask only one exit can be committed.
+restoration. For distinct requests the continuations count different
+words, while for a given request only one exit can be committed.
 This proves the recurrence. Summing over exits counts all pairs
 of words and admissible layout paths. Equality exhausts these
 pairs and proves inclusion.\qed
@@ -59,16 +56,14 @@ selects a kernel and successor state.
 
 \paragraph{Optional precision choices.}
 Suppose a test of the current tensor permits several requests,
-always including FP32. Among retained entries choose one minimizing
+including the fallback. Among retained entries choose one minimizing
 $c_i(p,m,f)+R_i(f)$. The saving
 \[
  s_i=R_{i-1}(p)-c_i(p,m,f)-R_i(f)
 \]
-is nonnegative since the FP32 entry attains $R_{i-1}(p)$.
-Along the executed path these savings telescope to the difference
-between the optimal all-FP32 price and the selected price, including
-restoration. Thus accepting an option never increases the price of
-finishing in FP32. Charge tests separately. Omit a test if every outcome selects
-the same kernel and successor. Otherwise, when all outcomes
-remain possible, a decision based only on the current state
+is nonnegative since the fallback entry attains $R_{i-1}(p)$.
+Summing cancels intermediate $R_i$ terms, leaving the fallback
+plan cost minus the selected cost, including restoration but excluding
+tests. A test can be skipped if every possible result selects the
+same kernel and successor. Otherwise the state alone
 cannot reproduce that table entry for every input.

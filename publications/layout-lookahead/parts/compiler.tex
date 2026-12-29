@@ -54,10 +54,10 @@ fails until the second request is known.
 \begin{figure}[t]
  \centering
  \begin{tikzpicture}[font=\small,node distance=7mm]
-    \node[box] (mask) {Read current mask\\if still unseen};
+    \node[box] (mask) {Read request\\if still unseen};
     \node[chosen,right=of mask] (test) {Test both\\endpoints};
     \node[box,right=of test] (act) {Commit kernel\\and layout};
-    \node[box,below=of test] (more) {Read one more mask};
+    \node[box,below=of test] (more) {Read next request};
     \draw[flow] (mask) -- (test);
     \draw[flow] (test) -- node[above] {yes} (act);
     \draw[flow] (test) -- node[right] {no} (more);
@@ -67,7 +67,7 @@ fails until the second request is known.
  \Description{Test the same kernel at both extremes of the possible future cost difference. If it is optimal at both, commit and advance. Otherwise read another request and repeat.}
  \caption{Adaptive dispatch. A positive test means that the same
  implementation minimizes cost at both attainable extremes.
- Revealed future masks remain buffered when the dispatcher advances.}
+ Revealed future requests remain buffered when the dispatcher advances.}
  \label{fig:stream}
 \end{figure}
 
@@ -78,28 +78,23 @@ order under $(A\otimes B)_{pq}=\min_f(A_{pf}+B_{fq})$.
 Apply their product to $(0,d)^{\mathsf T}$ and subtract the first
 component from the second to evaluate the composed map on $d$.
 
-A queue with two stacks~\cite{queue} stores the products from
-the front to the middle and from the middle to the rear.
-Append to the rear stack. When the front empties, reverse the
-rear stack and rebuild its products in request order. Each matrix
-enters, transfers and leaves at most once, giving $O(n)$ work
-per word and $O(h+1)$ transient storage. On 512 seeded words
-per profile in Table~\ref{tab:delays}, this implementation matched
-direct tests at every decision and attained the offline cost~\cite{artifact}.
+A two-stack queue~\cite{queue} maintains the product in order.
+Each matrix enters, transfers and leaves once, giving $O(n)$ work
+per word and $O(h+1)$ transient storage. On 512 seeded words per
+profile in Table~\ref{tab:delays}, the queue and direct tests agreed
+at every decision and attained the offline cost~\cite{artifact}.
 
-\paragraph{Counting Delays.}
-Counting pending decisions after each read and all possible
-commitments gives the minimum peak delay as their maximum. We count words by merging prefixes with equal normalized
-costs, backlog and peak (see supplement). A fixed window of
-$h+1$ requests allows precomputation in $O(nM^{h+1})$ slots
-for at most $M$ masks per block, but may delay commitment.
+To count words by peak delay, record how many decisions remain
+pending after each read and all possible commitments. The maximum
+is the peak delay. The supplement gives the counting algorithm.
 
 \subsection{Synthesis of Precision Choices without Preview}
 \label{sec:design}
 
-A controller reading the current activation may be unable to
-supply the next mask. To avoid waiting, restrict the menu before
-launch. Choose a nonempty set $S_i\subseteq M_i$ per block to
+When the next request depends on the current output, waiting for
+it would prevent execution. Instead, restrict the set of requests
+allowed at each block, its menu, before launch. Choose nonempty
+menus $S_i\subseteq M_i$ to
 maximize $\prod_i |S_i|$ subject to exact immediate dispatch
 for all words in $\prod_i S_i$. Profiles share the menus but may use
 different kernels.
