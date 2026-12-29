@@ -1,9 +1,9 @@
-Optimal Kernel Dispatch for Neural Networks with Streaming Precision Requests
+Kernel Dispatch for Neural Network Inference with Limited Precision Lookahead
 
 Roman Glaz
 
 Keywords
-Kernel selection, Tensor layout, Online algorithms, Lookahead
+Neural network inference, Dynamic quantization, Kernel selection, Tensor layout, Online algorithms
 
 Abstract
 An inference runtime may need the output of one neural network block to decide whether the next can use 8-bit integer (INT8) arithmetic. The first block must then choose a memory layout before the preferred input layout of the next kernel is known. A poor choice can require a transpose. For chains with two layouts per boundary, we derive the minimum number of future precision requests needed to match the offline optimum for profiled execution cost. If integer arithmetic is optional, we identify the earliest opportunity to modify a reference schedule without increasing this cost even when later approvals diverge. Greedy dispatch was optimal on all four MobileNetV2 profiles. Two ResMLP profiles required up to three future requests. On 1,369 images, we allowed one extra INT8 block in ResMLP. Compiling kernel choices in advance and choosing the cheapest kernel at each block gave median paired speedups of 1.023 and 1.024 over the reference. Both methods agreed on all predictions. Local selection exceeded the reference cost on 483 images and compiled selection on none. The guarantee concerns profiled cost.
