@@ -9,6 +9,7 @@ recorded graphs. The deadlines did not transfer to every new graph.
 If a layer average suffices, pair descent met the one-percent
 target on all frozen layers tested. A per-filter requirement
 changes the choice. Retain the reference loss and certify each
-filter again after recalibration. The companion supplies a
-64-filter example with six mandatory changes. Test decoded
-images separately. A certified fit can worsen image error.
+filter again after recalibration. The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e9eba2d583ccaa82d45fa530940be881c5edb778/docs/pbqp-fitting.md}{filter fitting guide}
+shows how to supply patches and proposals and verify six required
+changes in a 64-filter layer. Test decoded images separately.
+A certified fit can worsen image error.
