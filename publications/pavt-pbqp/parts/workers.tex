@@ -86,6 +86,109 @@ identical labels, costs and expansion counts. The example
 prepares graphs serially and parallelizes their solution.
 The export timings below use the full pipeline.
 
+\subsection{Repairing a fitted layer}
+\label{sec:repairsample}
+
+Use Sect.~\ref{sec:retain} when a layer already has fitted
+coefficients. The following diagnostic keeps the inputs produced
+by pair descent. The repairs are evaluated on each layer
+separately and do not feed subsequent layers. Both the exact and
+tolerance searches receive the same integer graphs. Each fit
+has 33 layers of 64 filters. Layer and filter indices start at zero.
+
+\begin{table}[htbp]
+ \caption{Minimum replacements on fixed inputs. The last column
+ counts layers requiring at least one change at one percent.
+ Each row uses eight fitting images. Fit 1 exchanges the two
+ sets of photographs used in fit 0.}
+ \label{tab:retain-minimum}
+ \centering\small
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ Decoder & Fit & Exact & One percent & Layers\\
+ \midrule
+ TAESD3 & 0 & 73 & 12 & 5\\
+ TAESD3 & 1 & 80 & 24 & 5\\
+ TAEF1 & 0 & 88 & 9 & 3\\
+ TAEF1 & 1 & 86 & 9 & 3\\
+ \midrule
+ Total & & 327 & 54 & 16\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\paragraph{Example with no exact search required.}
+The first affected layer of TAEF1 fit 0 is layer 4.
+Table~\ref{tab:retain-minimum} includes its six mandatory changes at
+positions 2, 12, 14, 19, 20 and 33 in the list of output channels.
+Consider channel 2. Add the reference offset to all costs.
+The starting loss is $120\,833\,417$. Its one-percent threshold
+is $119\,637\,047$. The worker finds an assignment with loss
+$119\,503\,351$, strictly below this threshold. Thus retaining
+the original is impossible. The new lower bound is $118\,320\,150$.
+Since
+\[
+ 100(119\,503\,351-118\,320\,150)
+ =118\,320\,100 \le 118\,320\,150,
+\]
+the new assignment qualifies. An exact search for comparison found
+$119\,333\,246$. The replacement is admissible but suboptimal.
+
+\paragraph{Reproduction.}
+The verification archive includes the initial assignments,
+tables, within-position blocks and offsets for this layer. Run
+the commands below from its root with Python and NumPy.
+\begin{verbatim}
+d=reports/statistics/2026-12-28-pbqp-export/compact/taef1
+python -B scripts/pbqp_retain.py "$d/layer.npz" \
+    --reciprocal 100 --check "$d/answer.json"
+\end{verbatim}
+The checker uses integer elimination to verify the retained
+and replacement costs without compiling the native solver.
+To solve the layer, replace the last option and its argument by
+\texttt{--workers 4} and redirect the result to a new file.
+For a custom layer add the matrix of incumbent indices of
+shape $(C,9)$ to the exported graph archive as
+\texttt{incumbent}. Only install rows marked \texttt{replaced}.
+Check 32 compares the decisions with exact minima for all
+$8\,448$ filters using the saved costs. The independent graph
+verification above covers the 64-channel example.
+
+\paragraph{Reusing a list after recalibration.}
+We compared three captures on the same pair-descent protocol.
+Each includes both decoders and both fitting sets. The timed
+export audit required 66 changes. The diagnostic of
+Table~\ref{tab:retain-minimum} required 54 and a repeat required 65.
+Each uses its own exact controls. A key is the tuple of decoder,
+fitting set, layer and channel. Of the 101 keys requiring a change
+at least once, only 26 did so in all three captures.
+
+For the three groups in this order, the union of the other
+two lists would reserve work for 86, 80 and 94 filters and
+still miss 15, 21 and 7 necessary edits respectively. The
+TAESD3 fit 1 exported the same file and the same 33 layer
+table digests each time. That fit alone accounts for 24 of
+the 26 common keys. Thus aggregate counts conceal both stable
+and unstable inputs. Check 33~\cite{graphs} compares the
+per-layer digests and required changes.
+
+The captures varied in host and in how the fit was invoked.
+The comparisons cannot attribute the differences to any one
+cause. Even a recurring key need not admit the same replacement.
+Save the costs, offset, incumbent and proposal mapping. Recheck
+the bound when the graph changes. Repeating the exact check on
+a stored integer graph is distinct from reproducing that graph
+by recalibration.
+
+\paragraph{Do gains persist on other images?}
+A separate comparison used TAESD3 and TAEF1, in that order.
+On fixed inputs from the two descent runs, exact search
+improved 77 and 83 filter costs. Among these wins, the median
+preactivation mean squared error (MSE) fell by $0.187\%$ and
+$0.094\%$ on the eight fitting photos. Only 36 and 40 improvements
+persisted on eight other photos. With inputs from the exact runs,
+46 of 91 and 55 of 94 improvements persisted~\cite{graphs}.
+
 \subsection{A controlled change to the parallel implementation}
 
 For each decoder we fit the complete model twice, exchanging

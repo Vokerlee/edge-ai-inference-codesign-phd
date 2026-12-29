@@ -17,10 +17,12 @@ to five. Assigning independent graphs to workers gave higher
 measured throughput. On two decoders residual search accelerated
 complete export by factors of 5.64 and 4.64 over exact search on
 triples after label elimination. Files matched within each trial.
-In four additional fits, pair descent exceeded a one-percent local
-loss allowance on 66 of 8,448 filters. A certified stopping rule
-met it on every filter. Exact local optimization did not
-consistently improve the decoded images.
+
+The same bound identifies which existing filters violate a
+specified tolerance. At fixed layer inputs, exact optimality
+required changing 327 of 8,448 filters. A one-percent allowance
+required 54. Exact local optimization did not consistently improve
+the decoded images.
 \ifdefined\ccisformat
     \keywords{Partitioned Boolean quadratic programming \and Parallel search \and Branch and bound \and Weight quantization}
 \fi

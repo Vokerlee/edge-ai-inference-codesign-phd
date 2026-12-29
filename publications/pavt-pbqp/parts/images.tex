@@ -17,12 +17,22 @@ exactly when $\sum_j w_j(rg_j-b_j)\le0$. The filters separate
 at fixed inputs. To cover every weighting each must pass, since
 one filter can carry all the weight.
 
-We tested a one-percent allowance on two sets of eight fitting
-photos per decoder, freezing each layer input along an exact
-export. Pair descent passed on all 132 layer instances with
-equal weights. Yet 59 of 8,448 filters exceeded the allowance,
-across 26 instances. A relaxed cutoff certified the tolerance on
-all filters. The companion covers rounding and bounded weight ratios~\cite{graphs}.
+We use one percent as an illustrative local tolerance. With
+inputs from exact export, pair descent passed on all 132 layers
+under equal weights but failed for individual filters in
+26 layers~\cite{graphs}.
+
+\paragraph{Preserving fitted filters.}
+Start from the existing filter and accept only leaves strictly
+below the cutoff. The first update proves a violation. Completion
+without an update certifies the original. This changes exactly
+the filters that must change at fixed inputs.
+
+We froze inputs from pair descent for two fitting sets per decoder.
+Of 8,448 filters, exact optimality required 327 replacements.
+Allowing one percent required 54. Two other captures on the
+same images gave 66 and 65. Only 26 filters required a change in all
+three captures. Recheck each graph after refitting~\cite{graphs}.
 
 \paragraph{Effect on the exported model.}
 
@@ -31,26 +41,17 @@ guide on each worker from 324 extra integers preserved all four
 files. Relative to separate preparation this accelerated the graph
 stage by $1.68$--$2.12\times$ and full export by $1.01$--$1.03\times$.
 
-We checked each method against the exact optima on its own
-inputs. Pair descent exceeded the one-percent allowance on 66
-of 8,448 filters. The worst excess over the optimum was $8.53\%$.
-The certified mode met the allowance on every filter. Descent
-was faster at the graph stage in all 48 paired rounds. For
-complete export the median paired ratio of descent time to
-certified time ranged from 0.978 to 0.988 across the four
-fits (12 rounds each)~\cite{graphs}.
-
-On fixed inputs from the two descent runs, exact search
-improved 77 and 83 filter costs. Among these wins, the median
-preactivation mean squared error (MSE) fell by $0.187\%$ and
-$0.094\%$ on the eight fitting photos. Only 36 and 40 improvements
-persisted on eight other photos. With inputs from the exact runs,
-46 of 91 and 55 of 94 improvements persisted~\cite{graphs}.
+In the capture with 66 violations, the worst excess was
+$8.53\%$. Certified search met the tolerance on all filters
+on its own inputs. Pair descent solved the graphs faster in
+all 48 paired rounds. For full export, median paired ratios of
+descent time to certified time ranged from 0.978 to 0.988
+across the four fits (12 rounds each)~\cite{graphs}.
 
 We evaluated 524,108-byte TAEF1 files on two disjoint sets of 250
 FLUX.1-schnell latents~\cite{teacher,graphs}. We compared the clipped
 RGB output with the published image for each latent. Gain is one
-minus the ratio of exact to control mean image MSE. Against
+minus the ratio of exact to control mean squared error (MSE). Against
 single-position descent the gains were $6.37\%$ and $-1.00\%$
 (98.75\% paired bootstrap intervals $[4.74,8.14]\%$ and
 $[-2.59,0.49]\%$). Against two-position descent on the second

@@ -222,3 +222,65 @@ and $(1,1)$. Their componentwise squared errors agree, yet
 summing the channels gives squared errors zero and four.
 Nonlinearities can also alter the ordering. The guarantee
 therefore cannot replace validation of complete decoder outputs.
+
+\subsection{Which existing filters must change?}
+\label{sec:retain}
+
+A user with fitted coefficients may prefer to keep them wherever
+the tolerance allows. Freeze the layer inputs, the target values
+and the alternatives. Assume independent choices for the output
+channels. The incumbent on each channel must be one of the
+assignments represented by its graph. Charge one change for
+replacing any part of a filter.
+
+\paragraph{Proposition.}
+Let $B_j$ be the incumbent cost on channel $j$. For each channel
+use Eq.~\eqref{eq:relcut} with its own offset $D_j$. With a
+per-channel tolerance $1/r$, the unique smallest set of filters
+to replace is
+\[
+  \mathcal R=\{j:C_j<T_r(B_j)\}.
+\]
+It also minimizes any nonnegative cost for opening a filter,
+including unequal costs that do not depend on the chosen repair.
+
+\paragraph{Proof.}
+For $C_j\le B_j$, the condition
+$r(B_j-C_j)\le\max(0,D_j+C_j)$ is equivalent to
+$C_j\ge T_r(B_j)$. If $C_j=B_j$, both hold. Otherwise the left
+side of the first inequality is positive and the condition becomes
+$(r+1)(B_j-C_j)\le D_j+B_j$. Integrality gives the threshold.
+Every feasible repair must therefore replace every member of
+$\mathcal R$. Conversely, keep all other assignments and take
+one certified alternative for each member. Independence makes
+these choices jointly feasible. Every feasible set of changed
+filters contains $\mathcal R$, proving both claims.
+
+\paragraph{A certificate without the exact optimum.}
+Let $L_j$ be a proved lower bound and $U_j$ the cost of a new
+feasible assignment that meets the tolerance. If $L_j\ge T_r(B_j)$,
+keep the incumbent even when the new assignment is cheaper.
+If $U_j<T_r(B_j)$, the new assignment itself witnesses the
+necessity of replacement. The interval
+$L_j<T_r(B_j)\le U_j$ is inconclusive. The implementation then
+repeats only this channel with the exact cutoff. For example, with
+an incumbent total loss of $1\,010$ and an optimum of $1\,000$,
+the incumbent is admissible at one percent. Returning the cheaper
+assignment would violate the minimum-change requirement.
+
+When the search starts from the specified incumbent and accepts
+only leaves strictly below its current cutoff, refinement is
+unnecessary upon normal completion. Before the first update the
+cutoff is $T_r(B_j)$. The first accepted leaf proves that the
+old filter fails. Further updates only improve that witness. If
+there is no update, the search proves that the incumbent passes.
+A search interrupted without a separating bound gives no such
+decision. These statements concern the integer objective.
+
+\paragraph{What is preserved.}
+Replacing six filters need not change only six spatial positions.
+The result does not minimize the size of a binary patch. Applying
+a repair to one layer can change the input of another. Recompute
+the latter's graphs on the updated activations before claiming a
+guarantee there. Coupled constraints on total bytes or on a sum
+of channel losses would also change this problem.
