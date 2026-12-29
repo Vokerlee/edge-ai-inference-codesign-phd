@@ -54,12 +54,16 @@ jobs:
                   sparse-checkout: |
                       /LICENSE
                       /docs/pbqp-*.html
+                      /docs/pbqp-fitting.md
+                      /docs/layout-prices.json
+                      /docs/layout-apply.md
                       /docs/layout-flag.html
                       /scripts/review_*.py
                       /scripts/review_stops.html
                       /scripts/layout_*.py
                       /scripts/layout_source_time.cpp
                       /scripts/layout_joint_view.html
+                      /scripts/layout_guard_view.html
                       /scripts/pbqp_*.py
                       /scripts/pbqp_*.cpp
                       /reports/statistics/2026-12-27-pbqp-third/*.json

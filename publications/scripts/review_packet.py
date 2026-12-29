@@ -25,24 +25,51 @@ class Paper:
 PAPERS = {
     "layout-lookahead": Paper(
         "article", "sensitivity", "layout", "artifact",
-        "Start with Immediate Execution with Activation Feedback.\n"
-        "Checks 36 to 38 certify the maximum number of legal precision plans.\n"
-        "Checks 39 and 40 verify the recorded feedback traces and price changes.\n"
-        "A larger set of plans does not imply a faster or more accurate model.\n\n"
-        "For upstream control, change a precision flag in demos/layout-stream.html.\n"
-        "Check 21 verifies coverage of dispatch entries. Checks 28 to 31 verify\n"
-        "the 37-bit codes when the sender sees three future requests.",
+        "Start with the three cases below. Run commands from the extracted\n"
+        "verification directory. They need only Python 3.12.\n\n"
+        "1. A fixed sequence of requests. In demos/layout-stream.html change\n"
+        "   one precision bit. Compare when the dispatcher can select a kernel.\n"
+        "2. The application may veto INT8. Open demos/layout-recovery.html,\n"
+        "   then run python -B -S scripts/layout_deploy.py --votes 100001111000\n"
+        "   to compare two policies with identical votes.\n"
+        "3. Earlier kernels can change later votes. Run\n"
+        "   python -B -S scripts/layout_feedback_table.py --output guarded.bin\n"
+        "   and repeat without --output but with --mode mixed. The whole-block policy\n"
+        "   can change, while the mixed policy retains the original schedule.\n"
+        "   For your own cost tables, start with docs/layout-apply.md.\n"
+        "   It includes a two-block input and the runtime byte format.\n\n"
+        "Checks 50 and 51 establish the price comparisons and fixed controls.\n"
+        "Check 52 distinguishes changes in predictions from changes in price.\n"
+        "Check 53 permits different votes after a change. Check 54 tests the\n"
+        "effect of protecting the last block on separate images.\n"
+        "Checks 55 and 56 test whether greedy suffices and charge preparation.\n"
+        "Checks 57 and 58 compare one extra activation test with continuing.\n"
+        "Check 59 allows tests before and between fixed commitments.\n"
+        "On the same 5,000 inputs, one change preserved the total number\n"
+        "correct but changed 16 top predictions. Check both quantities.\n"
+        "The prices certify an additive model. Measure latency and quality\n"
+        "on your deployment before adopting the compiled table.",
     ),
     "pavt-pbqp": Paper(
         "ccis", "evidence", "pbqp", "graphs",
-        "Start with the vertex orders in demos/pbqp-witness.html and the\n"
-        "schedules in demos/pbqp-stopping.html. Check 22 compares fixed orders\n"
-        "with optimal child choices. Checks 25 and 26 replay worker assignments\n"
-        "and the measured costs of resuming searches. The proof also uses a\n"
-        "separate C++ enumeration documented in the verification README.\n\n"
-        "The export speedups compare two exact methods at equal worker counts.\n"
-        "Check 24 distinguishes image error from deviation from FP32 output.\n"
-        "Check 15 audits a faster approximate method on a new fit.",
+        "Start with demos/pbqp-witness.html. Try omitting one position from\n"
+        "the nine-position edit. Then use demos/pbqp-stopping.html to compare\n"
+        "proof deadlines with the number of workers.\n\n"
+        "To verify the reported optima before building any native code, run\n"
+        "python -B scripts/pbqp_integer_check.py with NumPy 2.5.4 from the\n"
+        "extracted verification directory. To try your own filter, read\n"
+        "docs/pbqp-fitting.md and run python -B scripts/pbqp_fit.py on Linux\n"
+        "with GCC 13 and OpenMP. The example checks 19,683 assignments.\n\n"
+        "Check 24 compares image errors with different targets. Checks 25 and\n"
+        "26 separate scheduling bounds from CPU timings. Check 30 compares\n"
+        "complete exports on each method's own inputs. Check 31 bounds the\n"
+        "benefit of starting additional orders when the queue drains.\n"
+        "For an existing layer, open Keep admissible filters in\n"
+        "docs/pbqp-fitting.md. Check 32 identifies necessary edits. On the\n"
+        "enclosed 64-channel layer, six assignments require replacement.\n"
+        "Check 33 shows why an old list can miss violations after refitting.\n"
+        "The reported export speedups compare exact methods. A certified\n"
+        "fit alone cannot establish image quality on new inputs.",
     ),
 }
 ROOT = Path(__file__).resolve().parents[2]
@@ -143,6 +170,7 @@ The file submission-en.txt contains the title, authors, keywords and abstract.
 The archive is for author review. Upload only the files requested by the venue.
 The main PDF uses the Springer computer science proceedings class.
 The separate Excel files in accessibility/ provide alternative text.
+Extract verification/{kit.name} in a fresh directory before running commands.
 
 Before submission
 1. Confirm names, order, contributions and affiliations with all authors.
@@ -154,7 +182,6 @@ Before submission
 
 {paper.scope}
 
-Extract verification/{kit.name} in a fresh directory.
 With Python 3.12 run python verify.py --list or python verify.py.
 These tests use archived measurements. See the enclosed README.md.
 Extract each source archive separately and follow BUILD.txt.
