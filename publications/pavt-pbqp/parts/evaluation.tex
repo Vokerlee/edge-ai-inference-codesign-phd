@@ -11,11 +11,11 @@ value of local certificates for image quality.
 
 \section{Conclusion}
 
-For batch export, the results support retaining within-position
-inner products and assigning independent graphs to workers.
-Pair descent met the mean loss tolerance on all tested layers.
-A per-filter constraint requires verification after recalibration.
+For these decoders, residual search using within-tap products
+accelerated exact export relative to reduced triples with the
+same worker count. When many filters were ready, solving several
+at once reduced batch time. Pair descent sufficed for a 1\%
+aggregate tolerance on the tested layers. If the limit applies
+to every filter, check each one on the inputs it will receive.
 The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e9eba2d583ccaa82d45fa530940be881c5edb778/docs/pbqp-fitting.md}{filter fitting guide}
 illustrates six required replacements in a 64-filter layer.
-Future work will incorporate cancellation costs and queue length
-into the allocation of workers to individual graphs.

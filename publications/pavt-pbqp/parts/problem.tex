@@ -1,19 +1,28 @@
 \section{Introduction}
 
-A convolutional filter combines contributions from different
-positions in an image patch. Rounding its weights in different
-orders produces several compressed versions of the same size.
-An exporter can take the centre from one version and the corners
-from another. Their errors may cancel or reinforce each other.
-We seek the combination with the lowest reconstruction loss.
+A convolution sums contributions from different positions in
+an input patch. Quantization rounds the filter weights, so the
+errors at two positions can reinforce or cancel each other.
+Given several compressed filters of equal size, a model exporter
+can take the centre from one and the corners from another.
+For nine positions and nine candidate filters this gives up to
+$9^9$ combinations. We minimize the mean squared difference from the
+original outputs on a set of calibration inputs.
 
-We formulate this choice as partitioned Boolean quadratic
-programming (PBQP) and derive a lower bound to certify the
-solution (Sects.~2--3). With several workers, one can solve
-different filters in parallel or search the same filter in
-different orders. We compare both strategies and measure the
-cost of certifying a loss limit for every filter (Sects.~4--5).
-We test image quality separately.
+A graph records the cost of each choice and its interactions
+with choices at other positions. Two alternatives at the same
+position never occur together. Their inner product can therefore
+be discarded when scoring a complete solution. We show why it
+is useful to keep it during search (Fig.~\ref{fig:stages}).
+
+\input{figures/stages}
+
+We derive a branch-and-bound algorithm and construct
+a family in which identical cost tables hide exponentially different
+search costs for this bound (Sects.~2--3). We then compare two uses
+of parallelism, solving independent filters and trying several
+orders on one filter. We measure the cost of certifying a loss limit
+and evaluate image quality separately (Sects.~4--5).
 
 \subsection{The Optimization Problem}
 
@@ -39,5 +48,4 @@ common limit. Here each graph imposes its own proof deadline.
 ParLS-PBO~\cite{parls} exchanges solutions between threads and
 CHILS~\cite{chils} searches differences between independent sets.
 Our workers search in independent orders and stop at the first
-proof. The companion examines
-the earlier CUDA prototype~\cite{solver}.
+proof. The companion examines the earlier CUDA prototype~\cite{solver}.

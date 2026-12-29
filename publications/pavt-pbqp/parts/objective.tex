@@ -4,7 +4,7 @@ set $D_i$. Its cost is $c_i(x_i)$. For an edge $\{i,j\}$ with $i<j$,
 the entry $C_{ij}(k,l)$ is the additional cost of choosing $k\in D_i$
 and $l\in D_j$. For reversed indices set $C_{ji}(l,k)=C_{ij}(k,l)$.
 Costs may be negative. A positive infinite entry forbids a choice.
-A feasible assignment has finite total cost. The PBQP objective is to find
+A feasible assignment has finite total cost. Partitioned Boolean quadratic programming (PBQP) seeks
 \begin{equation}
  x^\star\in\argmin_{x\in\prod_{i\in V}D_i}\cost(x),\qquad
  \cost(x)=\sum_{i\in V}c_i(x_i)+

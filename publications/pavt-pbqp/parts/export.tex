@@ -3,13 +3,9 @@
 
 \paragraph{Unit of work.}
 Each decoder has 33 fitted layers~\cite{taesd,taef1}. Workers
-partition either 64 output filters (rows) or nine proposals.
-After synchronization, each row defines an independent graph
-(Fig.~\ref{fig:stages}). The selected rows determine the next
-layer's inputs. One fit per decoder gives $2\cdot33\cdot64=4\,224$
-graphs.
-
-\input{figures/stages}
+divide either the 64 output filters or the nine rounding orders
+among themselves (Fig.~\ref{fig:stages}). Fitting both decoders
+once yields $2\cdot33\cdot64=4\,224$ graphs.
 
 \paragraph{Parallel alternatives.}
 An OpenMP queue supplies one graph and one vertex order per
@@ -60,41 +56,52 @@ Using four workers instead of one with this order accelerated
 search by $2.39\times$ and $2.24\times$, or $1.69\times$ and
 $1.67\times$ including setup~\cite{graphs}.
 
-On the remaining 2,079 graphs per decoder the frozen volume rule
-reduced expansions relative to physical order on 1,930 and 1,961
-graphs and increased them on 149 and 118. Four-worker speedups
-fell from $5.40\times$ and $3.54\times$ to $2.92\times$ and
-$1.94\times$ after scoring, permutation and factorization.
+Excluding the pilot channel from each layer leaves 2,079 graphs
+per decoder. Volume reduced the number of expanded prefixes
+relative to physical order on 1,930 and 1,961 of them, respectively.
+In timed fits including the pilot channels, the corresponding
+search speedups of $5.40\times$ and $3.54\times$ fell to
+$2.92\times$ and $1.94\times$ with setup.
 
 \subsection{Complete Export and Solver Controls}
 
-\paragraph{Effect of parallelism.}
-With four tensor threads throughout, using four workers for
-proposal generation and graph selection instead of one gave
-$1.41\times$ and $1.26\times$ on full export~\cite{graphs}.
+Table~\ref{tab:sources} separates three changes. First, we
+varied the worker count for proposal generation and selection
+while keeping four tensor threads and physical order. We then
+used eight new calibration photos and four workers per method
+to isolate the effects of ordering and of the complete solver
+on 2,112 new graphs per decoder (Fig.~\ref{fig:confirmed}).
 
-\paragraph{Effect of the search algorithm.}
-With eight new calibration photos each decoder yielded 2,112 new
-graphs. We held the worker count at four per stage on Xeon 6975P-C
-for TAESD3 and EPYC 9V74 for TAEF1 (Fig.~\ref{fig:confirmed}).
+\begin{table}[htbp]
+ \caption{Median paired speedups. The first comparison uses five
+ paired rounds and the others twelve. Each factor divides the baseline time by
+ the revised time. Baselines differ across rows.}
+ \label{tab:sources}
+ \centering\small
+ \begin{tabular}{@{}llrr@{}}
+ \toprule
+ Change & Timed work & TAESD3 & TAEF1\\
+ \midrule
+ One to four workers & Export & 1.41 & 1.26\\
+ Physical to volume order & Export & 1.104 & 1.035\\
+ Reduced triples to residual search & Graphs with setup & 76.49 & 107.37\\
+ Reduced triples to residual search & Export & 5.64 & 4.64\\
+ \bottomrule
+ \end{tabular}
+\end{table}
 
 \input{figures/confirm}
 
-For example, the median export time for TAESD3 fell from 69.03
-to 12.23~s (Fig.~\ref{fig:confirmed}). Against reduced triples,
-the volume order with residual search and setup yielded
-$76.49\times$ and $107.37\times$ at the graph stage. Over twelve
-paired rounds per decoder, full export gave $5.64\times$
-(range 5.51--5.80) and $4.64\times$ (4.57--4.73).
-All 24 pairs favored residual search. Repeating both models on
-a Xeon 8370C and an EPYC 9V74 confirmed all 16 comparisons
-(four medians between $4.56\times$ and $5.47\times$). Files matched
-between exact solvers within hosts but differed across hosts,
-as did the regenerated costs.
-
-Replacing physical order by volume alone gave $1.104\times$ and
-$1.035\times$ in full export. Trace ordering was faster than volume ordering in four and
-three of twelve rounds, respectively. The speedup from ordering alone was therefore smaller.
+On the Xeon 6975P-C, TAESD3 export fell from 69.03 to 12.23~s.
+On the EPYC 9V74, TAEF1 export fell from 94.89 to 20.48~s.
+Proposal generation and file preparation remain even when graph
+search takes under a second. Relative to reduced triples the full
+export speedups ranged from 5.51 to 5.80 and 4.57 to 4.73.
+Trace beat volume in four and three of the twelve rounds.
+Both decoders also favored residual search in all 16 paired
+exports on a Xeon 8370C and an EPYC 9V74 (four median ratios
+between 4.56 and 5.47). Within each host the exact methods wrote
+identical files. Across hosts, both costs and files differed.
 
 \paragraph{Independent comparison.}
 On one logical CPU, we measured setup and search over three
@@ -108,41 +115,29 @@ and imports. Residual search outperformed reduced triples on
 
 \subsection{Proof Deadlines on Individual Graphs}
 
-We next minimize the number of workers required to certify each
-graph $g$ by round $D_g=2m_g$, where $m_g$ is the minimum expansion
-count over 32 fixed orders~\cite{profiles}. All 4,224 graphs use the
-same schedule until the first proof. Each worker and each order
-can perform at most one expansion per round. Switching incurs no
-cost. Suspension preserves the search state, whereas retirement
-is irreversible. One worker follows the volume order throughout
-(Fig.~\ref{fig:states}).
+For a single urgent filter the objective changes. Let $m_g$ be
+the fewest expansions among 32 fixed orders on graph $g$. We
+seek one schedule that certifies each of the 4,224 graphs within
+$2m_g$ ideal rounds~\cite{profiles}. Each worker and each order can
+perform at most one expansion per round. Switching is free.
+One worker follows volume throughout (Fig.~\ref{fig:states}).
 
 \input{figures/resident}
 
-For seven graphs on which volume misses the deadline, the sets
-of qualifying orders are disjoint. Thus at least eight rules are
-necessary, including volume. Without pauses
-seven workers are necessary and sufficient. With pauses, five workers suffice.
-In Fig.~\ref{fig:states}, order 17 runs on worker 5 until round 9,
-pauses until round 18 and resumes on that worker. In the last
-interval five active and two suspended orders require seven states.
+With uninterrupted searches seven workers are necessary and
+sufficient. Retaining paused searches reduces the minimum to
+five workers but still requires seven stored states. For example,
+order 17 pauses on worker 5 between rounds 9 and 18.
 
-To prove the worker bound, assign nonnegative weights to graphs.
-For every order, require that all graphs it could finish on time
-using $k$ slots by round $T$ have total weight at most $k$, for
-each $k$. Assign each graph to its winning order and sum. Total
-weight cannot exceed $pT$ on $p$ workers. On TAEF1 the weights
-sum to 30,710 by round 7,306, exceeding four workers' capacity
-of 29,224. Packing each order at the start of its live interval shows why
-$q$ live states imply feasibility on $q$ uninterrupted workers~\cite{graphs}.
-
-For five workers the optimal worst-case ratios to $m_g$ were
-2.486 without suspension, 1.999 with same-worker resumption and
-1.975 with migration~\cite{graphs}. The last policy delayed at
-least 578 proofs relative to the optimal static schedule.
+The companion gives both schedules and the lower bounds~\cite{graphs}.
+For the worker bound, weight the graphs so that each order given
+$k$ expansions by round $T$ can finish graphs of total weight at
+most $k$ among those due by $T$. Charging each graph to its first
+successful order bounds the due weight by $pT$ on $p$ workers.
+At $T=7\,306$ the due weight is 30,710, exceeding $4T=29\,224$.
 
 These guarantees depend on the input graphs. On 2,112 new TAEF1
 graphs from generated latents~\cite{teacher}, the five-worker
-schedule missed 32 deadlines, compared with nine for volume
-and four fixed alternatives. The corresponding counts on the
+schedule missed 32 deadlines, whereas running volume with four
+uninterrupted alternatives missed nine. The corresponding counts on the
 original graphs were zero and eight.
