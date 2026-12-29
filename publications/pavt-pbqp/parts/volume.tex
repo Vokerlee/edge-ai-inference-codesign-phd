@@ -1,9 +1,9 @@
 \subsection{Ranking Vertices and Sharing Work across Alternatives}
 \label{sec:volume}
 
-Before factorization, we rank sets of displacement vectors.
-Ordering also occurs in layered signal detection~\cite{sorted}.
-Here several changes may point in nearly the same direction.
+To fix influential taps early, we rank them by the spread of
+their alternatives in output space before factorization. Related
+orderings arise in layered detection~\cite{sorted}.
 
 For each vertex $i$ let $\bar d_i$ be the mean of its $m$ changes,
 including $d_i(0)=0$. Define the centered Gram matrix and score
@@ -13,10 +13,9 @@ including $d_i(0)=0$. Define the centered Gram matrix and score
  \tau=\max\left(10^{-18},\frac{\sum_i\operatorname{tr}G_i}{nm}\right).
  \label{eq:volume}
 \end{align}
-Here $n$ counts vertices, $m$ counts labels per vertex and the
-floor is in the units of the original loss. The scale is common
-to the graph. We sort by decreasing $S_i$ and break ties by vertex index.
-The logarithmic determinant is a standard measure of volume in
+With $n$ vertices and $m$ labels each, $\tau$ is common to the
+graph and measured in loss units. Sort by decreasing $S_i$, breaking
+ties by vertex index. The logarithmic determinant is a standard measure of volume in
 experimental design~\cite{design}. For eigenvalues $\lambda_j$ of $G_i$ the score sums $\log(1+\lambda_j/\tau)$. At fixed
 total spread, dividing a positive eigenvalue between two directions
 increases this sum. For two labels the only possible nonzero
@@ -48,10 +47,9 @@ The modified tables can contain negative values. Test the bound
 only after reconstructing the entire increment.
 
 \paragraph{Pilot Selection.}
-We compared physical order, trace ($\operatorname{tr}G_i$), volume
-and spread after projection away from the remaining groups on one
-graph per layer~\cite{graphs}. For rounded factors, $\tau$ was at
-least one integer unit. Projected spread reduced expansions relative
-to volume but increased total time. We selected volume because it
-reduced expansions relative to physical order on both decoders and
-can be evaluated before factorization.
+On one graph per layer we compared physical order, trace
+($\operatorname{tr}G_i$), volume and spread projected away from
+remaining groups~\cite{graphs}. For rounded factors $\tau$ was at
+least one integer unit. Projection saved expansions but cost time
+relative to volume. Volume saved expansions over physical order
+on both decoders and needs no factorization.

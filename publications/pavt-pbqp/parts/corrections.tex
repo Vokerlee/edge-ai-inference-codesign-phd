@@ -6,8 +6,9 @@ all ties. Limiting guide magnitudes to 127 with one power-of-two
 scale per row then lost 25 optima. Restoring corrections recovered
 all original assignments but increased prefix counts.
 
-To test table rounding, subtract one for each lookup differing
-from the incumbent after identifying identical coefficients.
-This is the largest possible decrease in the cost difference
-when each entry can change by half a unit. In a separate audit all 4,224 decisions remained
-optimal, allowing ties~\cite{graphs}.
+Rounding the input tables is a separate source of error. Shared
+entries cancel in a cost difference. For each distinct lookup,
+opposite half-unit shifts can reduce the gap by one. We therefore
+subtract one per differing lookup and solve again. After merging
+identical coefficients, all 4,224 decisions remained optimal,
+allowing ties~\cite{graphs}.

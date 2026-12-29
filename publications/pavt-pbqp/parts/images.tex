@@ -6,22 +6,22 @@ fits of 2,112 filters each. Four-worker search alone took 272 and
 211~ms versus 1,169 and 678~ms for exact search~\cite{graphs}.
 
 \paragraph{Relative loss tolerance.}
-Add the rounded loss $A_j$ of proposal zero to the incumbent
-and optimal graph costs $U,C$ to recover filter losses $A_j+U$
-and $A_j+C$. For tolerance $1/r$ with positive integer $r$, prune
-when the scaled lower bound reaches
+Graph costs omit $A$, the rounded loss of proposal zero in table
+units. For incumbent cost $U$ and optimum $C$ with $A+C>0$, require
+$A+U\le(1+1/r)(A+C)$ for integer $r\ge1$ ($r=100$ for 1\%).
+Prune when the scaled lower bound reaches
 \[
- s\left(U-\left\lfloor\max(0,A_j+U)/(r+1)\right\rfloor\right).
+ s\left(U-\left\lfloor\max(0,A+U)/(r+1)\right\rfloor\right).
 \]
 Decreasing $U$ by one reduces the floor by at most one.
 The cutoff never rises, so $sC$ cannot lie below its final value.
-For $A_j+U>0$ this gives $(r+1)(U-C)\le A_j+U$, hence
-$r(U-C)\le A_j+C$. Otherwise the cutoff forces $U=C$.
+For $A+U>0$ this gives $(r+1)(U-C)\le A+U$, hence
+$r(U-C)\le A+C$. Otherwise the cutoff forces $U=C$.
 
-At fixed inputs the filters are independent. For positive optimal
-losses, summing the inequalities with nonnegative weights protects
-any weighted total. Concentrating the weight on one filter requires
-its individual bound. On exact export inputs, pair descent met 1\%
+For independent filters at fixed inputs with positive optimal
+losses, the same bound holds for every nonnegative weighted sum.
+A weight on just one filter requires its individual bound.
+On exact export inputs, pair descent met 1\%
 in aggregate on all 132 layers but violated the individual limit
 on 59 filters in 26 layers~\cite{graphs}.
 
@@ -54,8 +54,8 @@ about 1.2--2.3\% to export time.
 
 \subsection{Image Quality}
 
-We compared 524,108-byte TAEF1 files calibrated on photos.
-Each disjoint set contains 250 FLUX.1-schnell latents~\cite{teacher,graphs}.
+We evaluated 524,108-byte TAEF1 files fitted on photos using
+disjoint test sets 3 and 4 of 250 FLUX.1-schnell latents each~\cite{teacher,graphs}.
 We measured mean squared error (MSE) of clipped RGB outputs
 against the published images. Gain is one minus the ratio of
 exact to control mean MSE.
@@ -63,7 +63,7 @@ exact to control mean MSE.
 \begin{table}[H]
  \caption{Wins count images with lower MSE under exact fitting.
  Intervals use 20,000 paired resamples with Bonferroni adjustment
- for four comparisons per set.}
+ for the four comparisons per set in the companion.}
  \label{tab:imgbenefit}
  \centering\small
  \begin{tabular}{@{}llrrr@{}}
@@ -77,6 +77,6 @@ exact to control mean MSE.
  \end{tabular}
 \end{table}
 
-Against pair descent, exact fitting increased mean image MSE by
-5.50\% (Table~\ref{tab:imgbenefit}). Both files and images varied
-between sets.
+Exact fitting increased mean image MSE by 5.50\% over pair
+descent on set 4 (Table~\ref{tab:imgbenefit}). Both files and images
+varied between sets.
