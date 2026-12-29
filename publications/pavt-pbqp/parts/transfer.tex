@@ -34,7 +34,14 @@ We tested TAEF1 on two disjoint shards of 250 images each, with
 no identifiers, latent hashes or image hashes in common with the
 development data~\cite{teacher,records}. Before loading each shard,
 we fitted all files and fixed four comparisons. Each method used
-its own preceding outputs. For the fourth shard we also tried
+its own preceding outputs. For shard 3 the controls were fixed
+order, the best intact proposal, single-position descent and a
+choice of codebooks. Relative to these four controls, exact
+selection reduced mean image MSE by $8.95\%$, $10.16\%$,
+$6.37\%$ and $4.83\%$, respectively. Table~\ref{tab:cohorts}
+keeps the descent comparison from this set and gives all four
+contrasts for shard 4, crossing two calibration sources with
+two descent methods. For the fourth shard we also tried
 replacing the eight encoded photos with $16\times16$ central
 crops from the eight pilot generator tensors.
 
