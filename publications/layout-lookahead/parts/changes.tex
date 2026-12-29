@@ -53,14 +53,9 @@ fixed vote distribution, regardless of the amount saved.
 Checking both branches can require exponential work offline.
 
 \paragraph{Divergence of activation-dependent decisions.}
-Changing a kernel can change the input to the next approval test.
-For example, consider two blocks with a single layout and zero
-terminal cost. Their respective (FP32, INT8) prices are $(3,2)$
-and $(4,1)$. The reference offers INT8 only at block 2. Accepting
-INT8 at block 1 saves one unit under either shared second vote.
-But if only the changed path receives a veto at block 2, it costs
-$2+4=6$ against $3+1=4$. Replaying the original votes misses this
-violation.
+A changed kernel can alter the next vote and cancel an initial
+saving (Fig.~\ref{fig:bands}). Replaying the original votes
+cannot detect this effect.
 
 For identical inputs, deterministic tests and the same mapping
 from mask prefixes to kernels, votes agree through the first
@@ -72,19 +67,13 @@ test at every $i\ge k$ by the fixed ceiling
                  \opt_j(v_{1:k}z_{k+1:n}).
  \label{eq:ceiling}
 \end{equation}
-This compares the revised route with the cheapest possible
-continuation of the original route. Compute it by backward
-planning with both reference actions available. No reference
-inference is needed.
+Backward planning over both reference actions gives this ceiling.
+It is necessary since the new route could receive only vetoes
+while the reference attains the minimum. At a leaf it bounds
+the price against every reference continuation. Thus the same
+recursion and first-change proof apply. The test is conservative
+if the actual activations exclude some pairs of votes. Bit
+inclusion uses the revised policy's own approvals.
 
-This test is necessary under independent future votes because
-the new execution could receive only vetoes while the reference
-attains the minimum. At a leaf it bounds the price against every
-reference continuation. Thus the same recursion and first-change
-proof apply. A specific activation test may rule out some pairs,
-making the bound conservative. The bit inclusion constraint still
-uses the approvals actually observed by the revised policy.
-
-If validation requires FP32 at a block with $h_i=0$, a forced veto
-preserves the reference. The supplement analyzes this restriction
-and the number of activation tests required.
+Forcing FP32 at a block with $h_i=0$ preserves the reference.
+The supplement analyzes this restriction and the test count.
