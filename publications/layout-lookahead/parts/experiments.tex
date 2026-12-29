@@ -1,7 +1,13 @@
-\section{Experiments}
+\section{Implementation and Evaluation Protocol}
 \label{sec:experiments}
 
-\subsection{Cost Measurements and Controls}
+We price two networks with different layout choices.
+For live feedback we compile a binary approval table per profile
+before launch. Starting at state $s=0$, read the mask, kernel index
+and successor at byte offset $6s+3a_i$. Execute the kernel with its
+input conversion and follow the successor. Code 255 terminates the
+chain before the final conversion. This table needs no future votes.
+The larger menus below expose all allowed masks to the caller.
 
 \paragraph{MobileNetV2.}
 We take 16 inverted residual blocks with expansion from a pretrained
@@ -34,6 +40,7 @@ profiles on a Xeon 6973P-C (PyTorch 2.11.0, FBGEMM, one calibration
 image, batch one). Prices are medians of 21 samples after three
 warm-ups~\cite{artifact}.
 
+\section{Experimental Results}
 \subsection{Distribution of Required Lookahead}
 
 \begin{table}[t]
@@ -59,7 +66,7 @@ warm-ups~\cite{artifact}.
 Table~\ref{tab:delays} groups words by $\max_i(r_i^*(w)-i)$ using
 at most 35 records per layer. In ResMLP 2 A and B, 201,326,592 and
 134,217,728 words require delay three. The counts imply no workload
-probabilities. Greedy minimizes current cost including the final exit.
+probabilities. Greedy minimizes current cost, adding the exit cost at the last block.
 We maximize its excess over a rival path by extending both layouts
 with common letters.
 
@@ -99,15 +106,14 @@ adds $17\,641$ ns to the cheapest path for $w$. Forcing exit 0
 adds $16\,857$ ns for $w'$. A delay of two leaves the words
 indistinguishable, so one incurs at least $16\,857$ ns of excess.
 
-\subsection{Immediate Execution with Activation Feedback}
+\subsection{Immediate Execution with an FP32 Fallback}
 
 \paragraph{Conditional menus.}
-We compiled the fallback policy of Sect.~\ref{sec:return} for
-each profile separately, including four further captures on
-a Xeon 6975P-C. On every profile the path and word counts
-coincided. Thus every rejected prefix is impossible under the
+We compiled Sect.~\ref{sec:return} separately for 20 ResMLP profiles,
+including the four in Table~\ref{tab:delays} and four additional
+captures on a Xeon 6975P-C. Path and word counts agreed on all 20. Thus every rejected prefix is impossible under the
 specified fallback, even if other plans could be discarded.
-The tables occupy 192 to 656 bytes, with one byte each for the
+These menus occupy 192 to 656 bytes, with one byte each for the
 kernel and successor in each of eight slots per state. This
 excludes the kernels, weights and compiler.
 
@@ -284,6 +290,6 @@ streams. On the $1\,369$ images rerun on an EPYC 9V74 (three
 repeats), 322 more inputs switched. The ratio of total times at zero and
 positive allowance was 1.011 including tests~\cite{artifact}.
 
-With continued switching Xeon and EPYC disagreed on 20 predictions,
+With continued switching, Xeon and EPYC disagreed on 20 predictions,
 19 despite identical masks and kernel IDs. Validate the outputs
 even when the paths agree.

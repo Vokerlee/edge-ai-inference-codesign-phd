@@ -1,59 +1,46 @@
 \section{Introduction}
 
-An inference engine can inspect a block's input and disable
-integer arithmetic when the activation is unsuitable for
-quantization. The decision changes which kernels can run.
-It may also change the best memory layout for the preceding
-block. A transpose can then erase the saving from a cheaper
-kernel. Waiting for the next decision can prevent the very
-computation that would generate it.
+A runtime can test the input of a neural network block before
+allowing an integer kernel. Yet the cheapest layout for the
+preceding block may depend on the result of that test. Converting
+the layout afterwards can erase the saving. Waiting for the test
+is impossible if its input is precisely the output still to be
+computed.
 
-We study two interfaces. In the first, the application specifies
-the precision of every product and the dispatcher must comply.
-For two boundary layouts we characterize the earliest decision
-that matches a planner with full knowledge of future requests.
-In the second, the application can veto low precision but permits
-some choice on approval. We compile a table that retains the
-option to use single precision (FP32) for the rest of the network.
+We minimize the sum of profiled kernel and conversion costs on
+a chain with two boundary layouts. We first ask how far ahead
+a runtime must read binding precision requests to match an
+offline planner (Sects.~2--4). When requests depend on execution,
+this bound diagnoses whether the interface can work at all.
 
-We then use this table to revise an existing schedule. The revised
-policy must retain every approved integer product and never
-increase the total profiled price for the same stream of vetoes
-on any specified configuration. We derive the earliest safe
-change on every stream. If the application reads intermediate
-activations, a change may itself alter later votes. We show how
-to retain a price bound without a second inference.
+We then allow the runtime to decline an approved integer product.
+We construct conditional menus with an immediate return to single
+precision (FP32) and derive the earliest safe extension of an
+existing schedule (Sects.~5--6). Safety here bounds profiled cost
+even if a change alters later approvals. We test separately whether
+the resulting kernels save time and preserve predictions (Sects.~7--9).
 
 \subsection{Related Work}
 
 Anderson and Gregg~\cite{anderson} optimize primitive choices with pair
-costs for layout conversions. Eisenhofer et al.~\cite{layout} formulate
-layout selection on general dataflow graphs, including conversions
-shared by multiple consumers. Campo~\cite{campo} accounts for conversion
-overheads in mixed-precision training. We assume that a single layout summarizes
-each cut. Our variable is the information available at dispatch.
-The precision interface specifies which choices remain open.
+costs for layout conversions. Eisenhofer et al.~\cite{layout} include
+conversions shared by multiple consumers. Campo~\cite{campo} accounts
+for conversions in mixed-precision training. We assume a single layout
+summarizes each cut and study the information available at dispatch.
 
-After a change of sign, choosing an optimal path as letters arrive is
-related to regret determinization for weighted automata~\cite{regret}
-and optimal synthesis from weighted specifications~\cite{synthesis}.
-We bound the number of future letters needed for zero excess cost.
-Brenguier~\cite{assumptions} orders sufficient environmental
-assumptions by language inclusion. We maximize the number of admissible plans and give a test
-for when a single dispatcher accepts every individually feasible
-plan under mandatory fallback.
-Online Viterbi decoding can release past labels when surviving paths
-coalesce~\cite{viterbi}. Our cost tables specify the remaining horizon
-and the legal future transitions. They can rule out a continuation
-before all surviving paths coalesce. We use the binary boundary to
-obtain a converse for each individual request prefix.
+Reading requests while minimizing path cost relates to regret
+determinization of weighted automata~\cite{regret} and synthesis
+from weighted specifications~\cite{synthesis}. Online Viterbi
+decoding can release past labels when paths coalesce~\cite{viterbi}.
+Known future transition sets can rule out a path before coalescence.
+Two layouts let us prove a matching lower bound for each prefix.
 
-The comparison of two policies on a common stream is related to
-dominance in reactive synthesis~\cite{dominance}. Our criterion
-requires both product inclusion and a separate price inequality
-on each configuration. It does not impose an order on prediction
-quality. We distinguish common votes from approvals that
-can diverge after a change of kernel.
+Brenguier~\cite{assumptions} orders environmental assumptions by
+language inclusion. We maximize the count of admissible plans under
+mandatory fallback and test whether one policy admits every feasible
+plan. Unlike a comparison on a common stream~\cite{dominance},
+revising a live policy requires handling divergent approvals.
+We require product inclusion and a price bound on each configuration.
 
 \section{Request Streams and Irreversible Kernel Choices}
 \label{sec:model}

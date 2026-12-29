@@ -1,25 +1,20 @@
 \begin{abstract}
-Inspecting a neural network block's input can determine whether
-integer arithmetic is permitted. The decision can affect the
-cheapest memory layout for the preceding block, which has already
-run.
+An inference engine may test a block's input before allowing integer arithmetic. This decision can affect the cheapest memory layout for the preceding block, which has already run.
 
-For chains with two boundary layouts we characterize when a
-dispatcher can match the minimum profiled cost attainable with all
-requests known. We derive the earliest permissible change to an
-existing schedule even when earlier choices alter later approvals.
-With mandatory decisions fixed by a rule and extra activation
-tests limited, switching at most one optional block to integer
-arithmetic maximizes the number of streams admitting a change.
+For chains with two boundary layouts we derive the minimum preview
+of precision requests needed to match the total profiled cost of a
+planner with full information. When requests depend on execution,
+we instead allow the runtime to decline an approved integer
+kernel. We derive the earliest change to a fixed schedule that
+preserves a cost bound even when subsequent approvals diverge.
 
-For ResMLP across 24 profiles, allowing 4.074 microseconds above
-the optimum for revised requests increased coverage from 1,024 to
-2,560 of 4,096 streams without increasing the original profiled
-cost. With zero allowance and a final block in single precision,
-the single-change and fixed schedules each gave 4,079 correct
-predictions on 5,000 images but disagreed on 16. Continued
-switching gave 4,038 correct predictions. Relative to the fixed
-schedule, the median paired speedup was 1.049 for one change and
+Greedy dispatch attained the offline price on all four MobileNetV2
+profiles. Two ResMLP profiles required up to three future
+requests. With live approvals and the last block restricted to
+single precision, the fixed and single-change schedules each
+classified 4,079 of 5,000 images correctly but disagreed on 16.
+Continued switching gave 4,038 correct predictions. Median paired
+speedups over the fixed schedule were 1.049 for one change and
 1.108 for continued switching.
 \keywords{Kernel selection \and Tensor layout \and Online algorithms \and Lookahead}
 \end{abstract}
