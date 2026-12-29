@@ -115,6 +115,13 @@ To audit the four-network study, extract the verification kit and run
 optimality after every possible activation band and compares the
 per-image latency ratios with the archived summary. The full-network
 controls compare observation, execution and numerical quality separately.
+To check timing sensitivity without running any networks, download the
+[standalone repeat audit](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/24e4414d09ca0ea06654c31aa28aeae9e270824a/scripts/layout_repeat_check.py)
+and run `python3 -B -S layout_repeat_check.py reports/statistics/2026-12-28-layout-dispatch/transfer`
+from the extracted verification kit. It reads the same saved times as
+check 64. Each selection range covers all ways of retaining one measured
+time per method and image on that host.
+
 For the BF16 feedback test in the supplement, check 64 compares
 the same two compiled tables first with shared activation bands and
 then with separate bands after the first differing kernel. The

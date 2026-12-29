@@ -333,6 +333,47 @@ profiled savings by the number of tests gives break-even fees of
 of Table~\ref{tab:qualitytransfer}. Actual speedups include other
 runtime effects. The additive model alone cannot identify their causes.
 
+\paragraph{Sensitivity to repeat selection.}
+For each image $j$, let $P_j$ and $G_j$ contain the positive
+times recorded for Partial and Graded. Choose any one time
+$p_j\in P_j$ and $g_j\in G_j$ independently. Then
+\[
+ \operatorname{median}_j\frac{\min P_j}{\max G_j}
+ \ \le\ \operatorname{median}_j\frac{p_j}{g_j}
+ \ \le\ \operatorname{median}_j\frac{\max P_j}{\min G_j}.
+\]
+Coordinatewise monotonicity of the median gives both bounds.
+Both are attained by the indicated selections.
+The reported ratio of within-image medians also lies between them.
+These are ranges over the saved timings, not confidence intervals.
+
+\begin{table}[htbp]
+ \caption{Post hoc timing checks for adding BF16. The last column
+ restricts the paired median to the 134 inputs where the two programs
+ exchanged their relative order between rounds.}
+ \label{tab:repeats}
+ \centering\small
+ \begin{tabular}{@{}lrrr@{}}
+ \toprule
+ Network & Selection range & Faster in both rounds & Order changed\\
+ \midrule
+ MobileNetV2 & 0.979--1.024 & 79/300 & 1.001\\
+ ConvNeXt & 1.103--1.128 & 296/300 & 1.114\\
+ ResMLP & 1.055--1.078 & 239/300 & 1.071\\
+ DeiT & 1.028--1.065 & 206/300 & 1.042\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+For 292 ConvNeXt inputs even the slowest Graded run was faster
+than the fastest Partial run. MobileNetV2 was the only network
+whose selection range included one (Table~\ref{tab:repeats}).
+The \href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/24e4414d09ca0ea06654c31aa28aeae9e270824a/scripts/layout_repeat_check.py}{repeat audit}
+uses the recorded times of check 64. It also compares compiled
+with local dispatch in the binary study. All four corresponding
+ranges include one. For the observation control below, only
+MobileNetV2 has a lower endpoint above one (1.134).
+
 \subsection{Cost of observing the input}
 
 A separate capture on a Xeon 6975P-C compares three executions of

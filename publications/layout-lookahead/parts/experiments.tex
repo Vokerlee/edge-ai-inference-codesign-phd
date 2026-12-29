@@ -308,9 +308,10 @@ time. The baseline uses FP32 alone for $S$ and disables only BF16
 for $S_B$. Both ratios include changes in arithmetic.
 
 Adding BF16 shortened 298 of 300 ConvNeXt runs without changing
-a predicted class. Only ResMLP still used partial INT8. It never
-chose full INT8 and changed 30 predictions relative to FP32,
-with five fewer correct.
+a prediction. Even pairing each image's fastest time without BF16
+with its slowest time with BF16 gave a median ratio of 1.103.
+Only ResMLP retained partial INT8. It never chose full INT8 and
+changed 30 predictions relative to FP32, with five fewer correct.
 
 \paragraph{Activation feedback.}
 The three thresholds define four bands. For a common band stream,
