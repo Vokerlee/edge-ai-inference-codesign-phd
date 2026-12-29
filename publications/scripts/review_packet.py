@@ -28,8 +28,9 @@ class Paper:
 PAPERS = {
     "layout-lookahead": Paper(
         "article", "sensitivity", "layout", "artifact", "experiments.tex", "tab:localprice",
-        "Start with the three cases below. Run commands from the extracted\n"
-        "verification directory. They need only Python 3.12.\n\n"
+        "Start with the three cases below. Open demos/ in the outer directory.\n"
+        "Run the scripts/ commands inside the extracted verification kit.\n"
+        "They need only Python 3.12.\n\n"
         "1. A fixed sequence of requests. In demos/layout-stream.html change\n"
         "   one precision bit. Compare when the dispatcher can select a kernel.\n"
         "2. The application may veto INT8. Open demos/layout-recovery.html,\n"
@@ -105,15 +106,28 @@ def extract_evidence(kit, revision):
                 for name in manifest["sha256"] if name.startswith("docs/") and name.endswith(".html")}
 
 
-def published_rows(folder, paper):
+def published_rows(folder, source_name, table_label):
     """Read the plain-text cells in the measured comparison, including the header."""
-    source = (folder/"parts"/paper.table_source).read_text()
-    label = r"\label{" + paper.table_label + "}"
+    source = (folder/"parts"/source_name).read_text()
+    label = r"\label{" + table_label + "}"
     if source.count(label) != 1:
-        raise ValueError(f"Expected one comparison table with label {paper.table_label}")
+        raise ValueError(f"Expected one comparison table with label {table_label}")
     table = source.split(label)[1].split(r"\end{table}")[0]
     return [[cell.strip() for cell in line.strip()[:-2].split("&")]
             for line in table.splitlines() if line.rstrip().endswith(r"\\")]
+
+
+def check_vote_groups(folder, command, root):
+    """Match the supplement's nine numerical columns, including unobserved votes."""
+    result = subprocess.check_output([*command, "--by-vote"], cwd=root, timeout=60)
+    records = list(csv.reader(result.decode().splitlines()))[1:]
+    table = published_rows(folder, "vetoes.tex", "tab:voteaudit")
+    # The two heading rows name the grouped columns, then individual fields.
+    expected = [[cell.strip("$").replace("--", "-") for cell in row] for row in table[2:]]
+    if not records or records != expected:
+        raise ValueError(f"Dispatch comparison disagrees with tab:voteaudit: {records}")
+    print(f"Matched {len(records)} decision groups in tab:voteaudit")
+    return result
 
 
 def check_table(folder, paper, kit, files):
@@ -128,8 +142,10 @@ def check_table(folder, paper, kit, files):
         command = ["python3", "-I", "-S", script]
         result = subprocess.check_output(command, cwd=root, timeout=60)
         rows = list(csv.reader(result.decode().splitlines()))
-        if rows != published_rows(folder, paper):
+        if rows != published_rows(folder, paper.table_source, paper.table_label):
             raise ValueError(f"Measured rows disagree with {paper.table_label}: {rows}")
+        if paper.kit == "layout":
+            files["vote-groups.csv"] = check_vote_groups(folder, command, root)
         subprocess.run([*command, "--pairs"], cwd=root, check=True, timeout=60,
                        stdout=subprocess.DEVNULL)
     files["comparison.csv"] = result
@@ -203,6 +219,12 @@ def bundle(folder, paper, kit, destination):
         files["accessibility/"+Path(pdf).stem+"-figures.xlsx"] = workbook(pdf, descriptions)
     if unused := set(entries) - used:
         raise ValueError(f"Unmatched figure descriptions: {sorted(unused)}")
+    extra_check = ""
+    if paper.kit == "layout":
+        extra_check = """Run python reproduce_table.py --by-vote to reproduce vote-groups.csv.
+A dash indicates a skipped test. Price differences are in nanoseconds.
+The last two columns count measured slowdowns relative to the fixed schedule.
+"""
     files["README.txt"] = f"""{heading}
 Author review copy
 
@@ -211,12 +233,19 @@ The file submission-en.txt contains the title, authors, keywords and abstract.
 The archive is for author review. Upload only the files requested by the venue.
 The main PDF uses the Springer computer science proceedings class.
 The separate Excel files in accessibility/ provide alternative text.
-Quick check with Python 3.12 from this directory
+
+Quick check from the outer directory with Python 3.12
 Run python reproduce_table.py to regenerate comparison.csv from the enclosed ZIP.
 Run python reproduce_table.py --pairs > pairs.csv to inspect the paired timings.
-These commands read archived measurements and require no external packages.
-For the full checks below, extract verification/{kit.name} into a fresh
-directory and run the commands there.
+{extra_check}These commands read archived measurements and require no external packages.
+To verify this package on Linux, run sha256sum -c SHA256SUMS here.
+
+Full verification
+Extract verification/{kit.name} into a fresh directory.
+Inside it run python verify.py --list, then python verify.py for all checks.
+See its README.md for dependencies of the optional examples.
+Open demos/ in the outer directory to try the interactive examples.
+Extract each source archive separately and follow its BUILD.txt.
 
 Before submission
 1. Confirm names, order, contributions and affiliations with all authors.
@@ -228,16 +257,10 @@ Before submission
 
 {paper.scope}
 
-With Python 3.12 run python verify.py --list or python verify.py.
-These tests use archived measurements. See the enclosed README.md.
-Extract each source archive separately and follow BUILD.txt.
-
 Manuscript
 https://github.com/Vokerlee/edge-ai-inference-codesign-phd/tree/{commit}/publications/{folder.name}
 Evidence
 https://github.com/Vokerlee/inference-tensor-graph-experiments/tree/{revision}
-
-Verify the extracted files with sha256sum -c SHA256SUMS.
 """.encode()
     files["SHA256SUMS"] = "".join(
         f"{sha256(content).hexdigest()}  {name}\n" for name, content in sorted(files.items())

@@ -90,6 +90,23 @@ Download `pavt-pbqp-review` and extract the inner ZIP. This copy includes
 interactive examples and verification records for author review. Send
 only the files required by the chosen venue.
 
+**Quick check.** From the directory containing `comparison.csv`, run
+`python reproduce_table.py` with Python 3.12. This reads the bundled
+measurements without installing dependencies or running a model.
+Use `python reproduce_table.py --pairs > pairs.csv` for the individual
+observations. The two opening pages of the supplement map each main
+result to its evidence and numbered check.
+
+Read the [four-row rounding example](parts/rounding-example.tex) to
+see which cost is certified. For the timing comparison, keep the same
+baseline and timed interval within each row. The largest ratios concern
+search alone. The export rows include proposal generation and file output.
+
+**Full check.** Extract `verification/pbqp-verification.zip` separately.
+In the extracted directory, run `python verify.py --list` to select a
+check or `python verify.py` to verify every stored result in the kit.
+The interactive HTML examples are under `demos/` in the outer directory.
+
 [Explore order coverage for every graph](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/e9eba2d583ccaa82d45fa530940be881c5edb778/docs/pbqp-portfolio.html) · [Interactive filter graph](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/e9eba2d583ccaa82d45fa530940be881c5edb778/docs/pbqp-witness.html) · [Cost of exact fitting](https://github.com/Vokerlee/inference-tensor-graph-experiments/tree/e9eba2d583ccaa82d45fa530940be881c5edb778/reports/statistics/2026-12-28-pbqp-export/premium)
 
 Download a standalone HTML file and open it locally. In the first,

@@ -96,7 +96,7 @@ jobs:
             - name: Check the two-block example from the dispatch supplement
               if: matrix.kit == 'layout'
               run: |
-                  python check/reproduce_table.py --by-vote
+                  python check/reproduce_table.py --by-vote | diff -u check/vote-groups.csv -
                   unzip -q check/verification/layout-verification.zip -d demo
                   cd demo
                   python -B -S scripts/layout_apply.py docs/layout-prices.json \
