@@ -10,9 +10,9 @@ new profiles and optimize a different reference for each model.
 
 \begin{table}[htbp]
  \centering\small
- \caption{ResMLP on 1,369 separate images (Xeon 6975P-C). For
- each image we divide the median fixed time by the median method
- time over three repeats. Excess counts images whose profiled
+ \caption{ResMLP on 1,369 separate images (Xeon 6975P-C). Speedup divides
+ median fixed time by median method time over three repeats per image.
+ Correct counts top-one matches. Excess counts images whose profiled
  cost exceeded that of the fixed schedule.}
  \label{tab:localprice}
  \setlength{\tabcolsep}{6pt}
@@ -117,10 +117,10 @@ issued request including any incoming conversion and, on the last
 block, restoration.
 
 \begin{table}[htbp]
- \caption{One extra position, 500 images per network. The Uses column
- counts images on which the extra request was accepted. Speedups compare the fixed time with each other time.
- Extra optimizes a static plan with one more slot. Aggressive applies
- the test at every nonfinal block with local kernel selection.}
+ \caption{One extra INT8 position on 500 images. Block gives its index and
+ Uses counts acceptances. The last four columns give median paired
+ speedups over Fixed. Extra adds one static slot. Aggressive tests every
+ nonfinal block with local kernel selection.}
  \label{tab:binarytransfer}
  \centering\small
  \begin{tabular}{@{}lrrrrrr@{}}
@@ -275,9 +275,9 @@ Dividing two medians in Table~\ref{tab:precisiontransfer} would
 discard the pairing.
 
 \begin{table}[htbp]
- \caption{Adding BF16. Each ratio divides Partial time by Graded
- time on one image. Faster counts ratios above one. Changes count
- different top predictions between these two policies.}
+ \caption{Adding BF16 on 300 images. Median and quartiles summarize
+ Partial time divided by Graded time per image. Faster counts ratios
+ above one. Changes count different top predictions.}
  \label{tab:bfcomparison}
  \centering\small
  \begin{tabular}{@{}lrrrr@{}}
@@ -302,9 +302,10 @@ over a less restrictive threshold. On DeiT, 75 was faster than Graded
 and gave four more correct predictions (Table~\ref{tab:precisiontransfer}).
 
 \begin{table}[htbp]
- \caption{Graded versus FP32. Times are medians in ms. The interval
- contains the middle half of paired speedups. Changes count different
- predicted labels. Gains and losses count changes in correctness.}
+ \caption{Graded and FP32 on 300 images. Times are medians in ms.
+ Quartiles bound the middle half of paired FP32-to-Graded time ratios.
+ Changes count different predictions. Gains count newly correct answers
+ and Losses count newly incorrect ones.}
  \label{tab:qualitytransfer}
  \centering\small
  \begin{tabular}{@{}lrrrrrr@{}}
@@ -348,9 +349,10 @@ The reported ratio of within-image medians also lies between them.
 These are ranges over the saved timings, not confidence intervals.
 
 \begin{table}[htbp]
- \caption{Post hoc timing checks for adding BF16. The last column
- restricts the paired median to the 134 inputs where the two programs
- exchanged their relative order between rounds.}
+ \caption{Adding BF16. Selection range spans possible median speedups
+ over Partial when selecting one repeat per method and image. Faster
+ counts images faster with BF16 in both rounds. The last column reports median speedup on the 134 inputs
+ where the policies exchanged execution order between rounds.}
  \label{tab:repeats}
  \centering\small
  \begin{tabular}{@{}lrrr@{}}
@@ -385,9 +387,8 @@ The live to replay ratio includes differences in control flow and
 cell lookup. Replay requires advance information.
 
 \begin{table}[htbp]
- \caption{Activation tests on 100 images per network. Counts are
- live and eager tests. Each ratio divides the time of the first
- policy by the second. Static is optimized without activation limits.}
+ \caption{Activation tests on 100 images per network. Test counts cover live and eager execution, in that order. Each ratio divides the
+ first policy's time by the second's. Static ignores activation limits.}
  \label{tab:costtransfer}
  \centering\small
  \begin{tabular}{@{}lrrrrr@{}}

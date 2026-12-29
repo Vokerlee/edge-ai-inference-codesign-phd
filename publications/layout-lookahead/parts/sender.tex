@@ -154,8 +154,9 @@ prefix is still ambiguous. Merging equal partitions preserves
 the count of words at each disclosure time.
 
 \begin{table}[htbp]
- \caption{Maximum sender lookahead and serialized table sizes.
- The last column pair gives storage for the final method on each row.
+ \caption{Bits and Initial give total payload and first packet width in bits.
+ Original, Fixed and Flexible give maximum sender lookahead in requests.
+ Table sizes in bytes refer to the final method on each row.
  Only the last two rows use the component penalty search.}
  \label{tab:sender}
  \centering\small
@@ -195,7 +196,9 @@ request. Consider cuts $i<j$ and sets of future flags $A$ and $B$
 at the respective cuts (Table~\ref{tab:triples}).
 
 \begin{table}[htbp]
- \caption{Future flags forming conflict triples at two cuts.}
+ \caption{Conflict triples at cuts $i$ and $j$. Sets $A$ and $B$ give
+ future flag indices at the respective cuts, numbered from zero with
+ the low bit first within each request.}
  \label{tab:triples}
  \centering\small
 \begin{tabular}{@{}lrrll@{}}
@@ -248,8 +251,9 @@ benchmark. The two hosts preclude a timing comparison across
 payloads.
 
 \begin{table}[htbp]
- \caption{Control time in nanoseconds per plan. Parentheses give
- the range of round means around the median.}
+ \caption{Control time (ns per plan) on ResMLP profiles 2 A and 2 B,
+ measured with one controller thread.
+ Parentheses give the range of round means around the median.}
  \label{tab:time-source}
  \centering\small
  \begin{tabular}{@{}lrr@{}}
