@@ -1,43 +1,37 @@
 \section{Introduction}
 
-During inference, a neural network passes intermediate values
-(activations) between groups of operations called blocks. We study
-chains in which each block feeds the next. The runtime selects
-implementations, or kernels, for these operations. Even a fast
-kernel can slow down the chain if the next kernel needs the same
-values in a different memory order (layout).
+We study inference in chains of neural network blocks. Each block
+groups operations and passes its output (activations) to the next.
+A fast implementation (kernel) can slow the chain if the next
+kernel requires a different memory order (layout).
 
 Consider two successive matrix products. Suppose the second
-has a floating-point kernel that reads contiguous rows and an
-integer kernel that reads contiguous columns. To avoid rearranging
-the matrix, the runtime must know which kernel will read it
-before the first product writes it. In this example, a request
-specifying the arithmetic of the second product settles that choice.
+reads contiguous rows in floating point and contiguous columns
+in integer arithmetic. To avoid a layout conversion, the runtime
+must know the second product's precision request before storing
+the first product's output.
 
-We study how many future precision requests the runtime must
-see to minimize total kernel and conversion cost (Sects.~2--4).
-If a test of the first product's output determines whether the
-second may use lower precision, that information arrives too late.
-We therefore also study which optional changes the runtime can
-accept without exceeding a reference cost (Sects.~5--6).
+We derive how many future requests suffice to minimize kernel
+and conversion costs (Sects.~2--4). If the first output determines
+whether the second product may use lower precision, that decision
+comes too late. We then derive which optional changes preserve
+a reference cost bound (Sects.~5--6).
 
 \subsection{Related Work}
 
-Anderson and Gregg~\cite{anderson} model kernel choices and
-conversion costs by partitioned Boolean quadratic programming.
-With known requests our baseline is a chain instance of that
-problem. Other optimizers handle shared outputs~\cite{layout}
-and mixed-precision training~\cite{campo}. Here the runtime
-must commit before all requests are known.
+With known requests our baseline is a chain instance of Anderson
+and Gregg's kernel selection problem in partitioned Boolean quadratic
+programming~\cite{anderson}. Other optimizers handle shared
+outputs~\cite{layout} and mixed-precision training~\cite{campo}.
+We must commit before all requests are known.
 
-Online Viterbi decoding~\cite{viterbi} can commit when surviving
-paths agree on their initial steps. Section~3 shows why this can
-wait longer than necessary. Work on weighted synthesis~\cite{regret,synthesis}
-compares online choices with an optimum. Delay in~\cite{regret}
-bounds a cost difference. We count future requests instead.
-We compare policies by the request sequences they admit~\cite{assumptions}
-and examine when a common input stream~\cite{dominance} fails
-to capture the effect of earlier decisions on later requests.
+Online Viterbi decoding~\cite{viterbi} can wait for surviving paths
+to agree on initial steps. Section~3 shows when earlier choices are
+safe. Weighted synthesis~\cite{regret,synthesis} compares online
+choices with an optimum. Delay in~\cite{regret} bounds a cost
+difference. We count future requests, compare the sequences
+policies admit~\cite{assumptions} and show when a shared input
+stream~\cite{dominance} hides the effect of earlier decisions.
 
 \section{Request Streams and Irreversible Kernel Choices}
 \label{sec:model}
