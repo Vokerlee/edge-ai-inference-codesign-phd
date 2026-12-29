@@ -95,15 +95,11 @@ outputs. Its maximum is the minimum peak delay. Merging prefixes
 with the same normalized costs, queue length and peak lets us count
 words without enumerating the request sequences.
 
-\paragraph{Fixed-window compilation.}
-For repeated queries, tabulate actions by block, incoming layout
-and visible window of length $\min(1+h,n-i+1)$. Working backwards,
-retain an action satisfying Eq.~\eqref{eq:ends} with a defined
-successor for every next request. Coverage of all initial windows
-certifies feasibility. For alphabet size at most $M$, this takes
-$O(nM^{h+1})$ slots and $O(nM^{h+1}(h+M))$ time. Identical subtrees
-can share storage. A fixed window may read more requests than
-the earliest dispatcher.
+For a feasible delay $h$, precompute an optimal exit for each
+block, reachable input layout and visible window of $h+1$
+requests (shorter at the end). With at most $M$ masks per block
+this takes $O(nM^{h+1})$ slots. Always waiting for the entire
+window can delay a decision even when one exit is already optimal.
 
 \subsection{Synthesis of Precision Choices without Preview}
 \label{sec:design}

@@ -95,18 +95,10 @@ proof apply. A specific activation test may rule out some pairs,
 making the bound conservative. The bit inclusion constraint still
 uses the approvals actually observed by the revised policy.
 
-\paragraph{Protecting optional positions.}
-Suppose validation excludes integer products at some positions
-where $h_i=0$. Clear the corresponding votes in the compiled
-policy. Both comparisons remain valid since the reference masks
-are unchanged. The earliest-change property also survives.
-Indeed, fix a stream and a competitor obeying these restrictions.
-Fix the protected bits to their values on this stream.
-This defines an admissible unrestricted policy since it always
-outputs zero there. Apply the theorem to the cleared stream.
-Thus a runtime can disable optional changes without recompilation.
-This argument fails at a position with $h_i\ne0$, where a veto
-could remove a required product.
+\paragraph{Protecting sensitive blocks.}
+To retain FP32 after validation, force a veto at a position with
+$h_i=0$. This leaves the reference unchanged, preserving both cost
+tests. At $h_i\ne0$ it could instead suppress a required operation.
 
 \paragraph{Bounded number of activation tests.}
 Consider the case where at every $h_i\ne0$ each policy must use
@@ -121,14 +113,11 @@ This test is necessary even if many insertions are permitted.
 Veto all later optional positions. This forces the fixed rule
 with independent future votes on the two paths. Conversely,
 one eligible insertion followed by that rule suffices.
-Fix the mandatory votes $u$. Let $s(u)$ count eligible positions
-on the unchanged path. With at most $r$ extra tests per input,
-the maximum number of changed streams is
-\[
-  \sum_{u\in\{0,1\}^{n-q}}(2^q-2^{q-\min(r,s(u))}).
-\]
-Indeed, veto all optional tests. At most $r$ bits are inspected.
-All streams agreeing on those bits remain unchanged, as do
-all those vetoing every eligible position. Testing eligible
-positions until the first approval or budget exhaustion attains
-the bound for every $u$ without seeing future votes.
+With a budget of $r$ extra tests, test eligible positions until
+the first approval or budget exhaustion. This maximizes the
+number of vote streams with a change. For fixed mandatory votes
+and $s$ eligible positions, at least $2^{q-\min(r,s)}$ of the
+$2^q$ optional streams must remain unchanged. Indeed, the path
+of all vetoes inspects at most $r$ bits. Moreover, vetoing all
+$s$ eligible positions suffices to prevent a first change. The
+stated rule attains the larger of these two lower bounds.

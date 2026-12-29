@@ -1,10 +1,11 @@
 \section{Discussion and Conclusion}
 
-Two ResMLP profiles required up to three future requests.
-If these depend on the current output, immediate dispatch cannot
-always be optimal. Optional INT8 preserved the price bound under
-divergent votes, yet repeated changes reduced the correct count.
+If current choices already attain the offline cost, no preview
+is needed. Otherwise, check whether future requests can arrive
+before the layout decision. When INT8 is optional, a compiled
+policy can enforce a cost ceiling despite changes in later
+approvals. Predictions still require independent validation.
 
-If greedy dispatch is already optimal, use it. Otherwise the \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/eb9e52c2c86e661f02562ae4d191ab5f3d072ba9/docs/layout-apply.md}{two-block example}
-illustrates compilation. Validate predictions on new inputs and
-charge setup to deployment. Shared conversions require more state.
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/eb9e52c2c86e661f02562ae4d191ab5f3d072ba9/docs/layout-apply.md}{two-block example}
+illustrates compilation. Include setup when evaluating a new
+deployment. Shared conversions across branches need more state.
