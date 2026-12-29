@@ -9,9 +9,10 @@ times the spatial resolution in each direction. We compress 33
 of 35 convolutions. Each output filter $w$ has 576 coefficients
 in nine spatial positions (taps) of 64 channels each.
 
-Each tap can take its coefficients from a different proposal
-without changing the file format. All taps contribute to the
-same output, so their errors may cancel or reinforce.
+Each tap is a vertex as in Fig.~\ref{fig:choice}. Choosing label 2
+at the centre and 1 at the upper left copies 64 coefficients from
+proposal 2 and 64 from proposal 1. Their errors interact because
+both taps contribute to the same output.
 
 Let $Y$ contain one input patch per row and let $P$ be the number
 of patches. The target $t$ contains the original convolution outputs
@@ -74,12 +75,12 @@ applies to the graph at fixed inputs and proposals.
 
 \subsection{Limits of Two-Position Updates}
 
-We first score each complete row. From each start, visit positions
-in order and take the best strict single-position improvement until
-none remains. We keep the lowest cost found as an upper bound.
-For a stronger control, continue from each of the nine local solutions.
-Test all 81 choices for each of the 36 pairs and take the best strict
-improvement. Repeat until no pair improves the row.
+Starting from each proposal, we visit taps in order and apply
+strict single-tap improvements until convergence. The best
+result initializes the incumbent, the lowest cost found so far.
+Pair descent extends each of the nine solutions by testing 81
+assignments for each of 36 pairs and repeating the best strict
+improvement until none remains.
 
 We applied both controls at fixed inputs along one exact fitting
 trajectory per decoder~\cite{graphs}. Pair descent attained the

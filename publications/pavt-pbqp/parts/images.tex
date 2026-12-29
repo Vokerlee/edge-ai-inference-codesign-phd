@@ -1,6 +1,6 @@
 \subsection{Exact and Approximate Search}
 
-\paragraph{Choosing a guarantee.}
+\paragraph{Relative loss tolerance.}
 For each filter $j$ retain the rounded loss $A_j$ of proposal zero.
 Write $U$ for the current integer PBQP cost and $C$ for its
 minimum. To certify a relative tolerance $1/r$ for positive
@@ -23,30 +23,24 @@ under equal weights but failed for individual filters in
 26 layers~\cite{graphs}.
 
 \paragraph{Preserving fitted filters.}
-Start from the existing filter and accept only leaves strictly
-below the cutoff. The first update proves a violation. Completion
-without an update certifies the original. This changes exactly
-the filters that must change at fixed inputs.
+With the original filter as incumbent, a strict improvement over
+the cutoff proves a violation. Otherwise the search certifies the
+filter. Only necessary replacements occur at fixed inputs.
 
 We froze inputs from pair descent for two fitting sets per decoder.
 Of 8,448 filters, exact optimality required 327 replacements.
 Allowing one percent required 54. Two other captures on the
 same images gave 66 and 65. Only 26 filters required a change in all
-three captures. Recheck each graph after refitting~\cite{graphs}.
+three captures~\cite{graphs}.
 
 \paragraph{Cost of certification.}
 
-Each exporter propagated its own outputs. Reconstructing the
-guide on each worker from 324 extra integers preserved all four
-files. Relative to separate preparation this accelerated the graph
-stage by $1.68$--$2.12\times$ and full export by $1.01$--$1.03\times$.
-
-In the capture with 66 violations, the worst excess was
-$8.53\%$. Certified search met the tolerance on all filters
-on its own inputs. Pair descent solved the graphs faster in
-all 48 paired rounds. For full export, median paired ratios of
-descent time to certified time ranged from 0.978 to 0.988
-across the four fits (12 rounds each)~\cite{graphs}.
+With each method propagating its own outputs, pair descent
+solved the graphs faster in all 48 paired rounds. Across four
+fits (12 rounds each), the median ratio of total export time
+for descent to that for certified search was 0.978--0.988.
+Only certified search met the tolerance on all its inputs.
+The companion reports the guide reconstruction costs~\cite{graphs}.
 
 \subsection{Image Quality}
 

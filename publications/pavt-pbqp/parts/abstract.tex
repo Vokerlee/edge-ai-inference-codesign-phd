@@ -1,26 +1,24 @@
 \begin{abstract}
-A compression tool can combine parts of several quantized filters
-at fixed file size. Errors from different positions interact, so
-choosing the best part at each position separately can miss the
-best combination. We study how to certify the resulting fit and
-distribute the search across CPU workers.
+At a fixed bit width, recombining quantized filters by spatial
+position can reduce reconstruction error. The squared loss couples
+these decisions. We formulate the joint selection problem as
+partitioned Boolean quadratic programming (PBQP) and propose a
+parallel branch-and-bound algorithm.
 
-We formulate each filter as a partitioned Boolean quadratic
-program (PBQP). Retaining inner products between mutually
-exclusive alternatives gives a lower bound for pruning partial
-assignments. Integer corrections preserve the original discrete
-objective. For this bound, identical cost tables can conceal
-exponentially different search trees under the same vertex order.
+Retaining inner products between mutually exclusive alternatives
+yields a lower bound for partial assignments. Integer corrections
+preserve the discrete objective. With a fixed vertex order,
+identical PBQP tables can induce exponentially different search
+tree sizes under this bound.
 
-Across 4,224 filter graphs, pausing competing searches reduced the
-minimum worker count for specified proof deadlines from seven to
-five under free switching. In timed batches, assigning different
-filters to workers gave higher throughput. With four workers per
-method, residual search accelerated complete export of two image
-decoders by factors of 5.64 and 4.64 over exact search on triples
-after label elimination. Files matched within every paired trial.
-Certifying the local fit did not consistently improve the decoded
-images.
+On 4,224 filter graphs, cost-free suspension and resumption
+reduced the minimum worker count for prescribed proof deadlines
+from seven to five. In timed batches, parallel processing of
+independent filters achieved higher throughput than concurrent
+searches within filters. With four workers per method, residual
+search reduced total export time for two image decoders by factors
+of 5.64 and 4.64 relative to exact search over vertex triples with
+label elimination. Files were identical within each paired trial.
 \ifdefined\ccisformat
     \keywords{Partitioned Boolean quadratic programming \and Parallel search \and Branch and bound \and Weight quantization}
 \fi

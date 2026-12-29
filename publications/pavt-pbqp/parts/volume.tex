@@ -29,7 +29,7 @@ preserving every eigenvalue. The companion constructs nine-label
 graphs with identical tables, lengths and local spectra but
 $(9^k-1)/8+n-k$ expansions for a hidden vertex in position $k$.
 Ranking by the decrease along the negative linear term puts it
-first. On decoder graphs that rule lost to volume on 63 of 66
+first. Volume ordering performed better in 63 of 66
 development cases~\cite{graphs}.
 
 \paragraph{One Squared Norm per Prefix.}
@@ -48,14 +48,12 @@ The modified tables can contain negative values. Test the bound
 only after reconstructing the entire increment.
 
 \paragraph{Pilot Selection.}
-On one graph per layer we evaluated physical order, total spread
-$\operatorname{tr}G_i$, volume and a conditional spread score
-after projecting away the remaining groups~\cite{graphs}. We used
-the saved, rounded factors and floored $\tau$ at one in their
-integer units. Conditional spread visited fewer prefixes than volume
-but took longer including setup. Volume reduced the aggregate
-count relative to physical order on both decoders. We retained it
-for the full experiment, where the metric is available before
-factorization. Absent strict improvement, we retain the initial descent result.
-After improvement we take the lexicographically first minimizer
-in physical order.
+We compared physical order, trace ($\operatorname{tr}G_i$), volume
+and spread after projection away from the remaining groups on one
+graph per layer~\cite{graphs}. For rounded factors, $\tau$ was at
+least one integer unit. Projected spread reduced expansions relative
+to volume but increased total time. We selected volume because it
+reduced expansions relative to physical order on both decoders and
+can be evaluated before factorization. Ties retain the incumbent
+unless its initial cost improves, in which case we select the
+lexicographically first minimizer in physical order.

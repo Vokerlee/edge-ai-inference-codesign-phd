@@ -1,20 +1,17 @@
 \section{Introduction}
 
-When exporting a neural network at a fixed storage budget, a
-compression tool can generate several quantized versions of each
-convolution filter. The versions can be recombined one spatial
-position at a time. The errors at different positions add before
-squaring, so the best choice at one position depends on the others.
-We study how to certify the fit of each filter and how to divide
-this work among CPU workers.
+At fixed bit width, different rounding procedures yield alternative
+approximations of a convolutional filter. Recombining them by spatial
+position increases the number of candidates at constant file size.
+The squared reconstruction loss couples these decisions.
 
-We formulate the choice as partitioned Boolean quadratic
-programming (PBQP). Sections~\ref{sec:orders}
-and~\ref{sec:residual} show why local improvements can stop early
-and derive a search bound from information lost in the PBQP
-tables. We then compare two uses of a worker, solving another
-filter or helping to prove the current optimum. We measure the
-cost through file export and test the resulting images separately.
+We formulate the joint selection problem as partitioned Boolean
+quadratic programming (PBQP). Sections~\ref{sec:orders}
+and~\ref{sec:residual} establish a limitation of local search and
+derive a lower bound using information absent from the PBQP tables.
+We compare parallel execution across filters with concurrent
+searches within each filter. The evaluation distinguishes search
+time, complete export time and reconstruction quality.
 
 \subsection{The Optimization Problem}
 
@@ -22,10 +19,9 @@ cost through file export and test the resulting images separately.
 
 \subsection{Related Work}
 
-Anderson and Gregg~\cite{anderson} use PBQP to select implementations
-with layout conversion costs. Here a label selects weights.
-Interactions follow from a squared residual, which supplies
-additional information for pruning.
+Anderson and Gregg~\cite{anderson} use PBQP for kernel selection
+with layout conversion costs. In our formulation, labels denote
+weights and a squared residual determines their interactions.
 
 SparseGPT~\cite{sparsegpt} enforces sparsity during reconstruction.
 QuantEase~\cite{quantease} uses coordinate descent, GPTQ~\cite{gptq}
