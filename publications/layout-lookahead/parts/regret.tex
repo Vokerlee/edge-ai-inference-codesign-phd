@@ -42,6 +42,56 @@ normalized pair, the window and the current layout. A deterministic
 policy and an adversarial sequence of revelations produce a single
 legal word, as required in Eq.~\eqref{eq:regret}.
 
+\subsection{The marginal value of increasing the window}
+\label{sec:windowcost}
+
+For preview $d$, the main paper writes $E_d$ for $R_d$ in
+Eq.~\eqref{eq:regret}. Its two-layout construction realizes every
+nonincreasing sequence of nonnegative integers ending at zero.
+After a free initial choice, each request determines a unique
+exit, preserving or resetting the layout. We now show that both
+exits can instead have positive finite costs.
+
+To remove the missing exits, give each previously forbidden
+transition the price $H=(n+1)a_0+1$. Every original complete
+path costs at most $na_0$, allowing one terminal charge and at most
+$n-1$ resets. A path using a new transition therefore exceeds the
+offline minimum by more than $a_0$. An original dispatcher achieves
+worst excess at most $a_0$ without preview. Thus neither the offline
+optimum nor the minimax excess can improve. Adding one to every
+block price makes all transitions strictly positive and adds $n$
+to both prices on every word. One may also add a constant to all
+terminal charges.
+
+\paragraph{Finite check.}
+For each length from one through six and each nonincreasing
+integer sequence with entries in $\{0,1,2,3\}$ ending in zero,
+the \href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/72648b89c7da8237dd73b678606281bc48cd1ee1/tests/test_layout_transfer.py}{exhaustive test}
+constructs the positive finite prices. Direct enumeration and the
+normalized recursion agreed with the prescribed values on 126
+sequences and 630 combinations of sequence and delay.
+This construction describes an extremal class of price tables.
+It does not assert that a particular processor can exhibit every
+such sequence.
+
+\paragraph{Choosing a window.}
+Suppose allocating one more slot of preview has a specified
+nonnegative charge $\lambda$ in the same units as excess.
+For an objective $E_d+\lambda d$, no larger window improves
+on $d<n-1$ precisely when
+\[
+  \lambda\ \ge\ \max_{d<k<n}\frac{E_d-E_k}{k-d}.
+\]
+This follows by comparing $d$ with each $k$ separately. Comparing
+only with $d+1$ can stop too early. In the second binary ConvNeXt
+profile of Sect.~\ref{sec:transferdata}, $E_2=E_3=15\,099$ ns
+and $E_4=0$. Even though the third slot alone has no value,
+increasing the window from two to four improves this objective
+for every $\lambda<7\,549.5$ ns per slot. The charge is a design
+parameter. The experiment did not measure the time needed to
+supply future requests. For activation-dependent requests the
+future values may be unavailable at any price.
+
 \subsection{Worst-case cost of limited lookahead}
 
 Table~\ref{tab:price} reports the minimax values. We repriced

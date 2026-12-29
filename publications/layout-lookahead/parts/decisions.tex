@@ -1,13 +1,11 @@
 \section{Earliest Feasible Layout Decisions}
 \label{sec:theorem}
 
-In Fig.~\ref{fig:tiny} the optimal first layouts for $A$ and $B$ are
-disjoint. Now raise only the cost of entering layout 1 from 1 to 4.
-The two complete costs become 0 and 7 for $A$, and 4 and 4 for $B$.
-The best paths to the two layouts after block one still disagree,
-so the coalescence test~\cite{viterbi} cannot release that decision.
-Yet layout 0 minimizes both totals. The dispatcher can therefore
-choose it immediately.
+Raise the entry cost of layout 1 in Fig.~\ref{fig:tiny} from 1 to 4.
+The two totals become 0 and 7 for $A$, 4 and 4 for $B$.
+Paths ending at distinct layouts after block one still disagree,
+so the coalescence test~\cite{viterbi} waits. Yet layout 0 is
+optimal in both cases.
 
 For a complete word $w$, let $U_i(f)$ be the minimum cost of a path
 from $p_0$ to layout $f$ just after block $i$. Set $U_0(p_0)=0$
@@ -19,14 +17,12 @@ the dependence on $w$, these values satisfy
  V_{i-1}(p)&=\min_f \{c_i(p,m_i,f)+V_i(f)\}.
  \label{eq:back}
 \end{align}
-For every reachable $f$, concatenating two minimizing paths gives the
-cheapest complete path through $f$. Therefore
+Joining shortest paths at cut $i$ gives the nonempty set of
+layouts on optimal paths,
 \begin{equation}
- A_i(w)=\argmin_{f\in\layouts}\{U_i(f)+V_i(f)\}
+ A_i(w)=\argmin_{f\in\layouts}\{U_i(f)+V_i(f)\}.
  \label{eq:optimal}
 \end{equation}
-is precisely the set of layouts occurring at cut $i$ on optimal paths.
-Each $A_i(w)$ is nonempty.
 
 Write $w_{1:j}$ for the prefix through request $j$. For any observed
 prefix $u$ of length at least $i$, define
@@ -34,11 +30,9 @@ prefix $u$ of length at least $i$, define
  I_i(u)=\bigcap_{w\in\words\,:\,w_{1:|u|}=u} A_i(w).
  \label{eq:common}
 \end{equation}
-An exact dispatcher has to choose the same output layout for every
-completion still possible when it commits. Hence it must wait while
-$I_i(u)$ is empty. This necessary condition might appear insufficient.
-A layout in the intersection could in principle be available only
-through a predecessor different from the one already chosen.
+An exact dispatcher must wait while $I_i(u)$ is empty. When
+it is nonempty, we must still show that a common exit can be
+reached from the layout already committed.
 
 \begin{lemma}
 \label{lem:extend}
@@ -116,14 +110,40 @@ Adding requests while retaining the old costs preserves every
 such conflict. The minimum preview can therefore only stay the
 same or increase.
 
-\paragraph{Limits.}
-Any delay up to $n-1$ can be forced by choosing freely at the first
-block, preserving that layout and testing it against a single
-binary request at the desired distance. Charge one for a mismatch
-and zero otherwise.
-
 With three layouts the pair test can fail. Let the first block
 choose freely. The second request permits zero cost from either
 member of a specified pair in $\{0,1\},\{1,2\},\{0,2\}$ and
 charges one otherwise. Every two requests admit a common optimal
 choice but no choice works for all three.
+
+\paragraph{Value of further requests.}
+Let $\Pi_d$ be the deterministic dispatchers with delay at most
+$d$ and $C_\pi(w)$ the price paid by $\pi$. The minimum worst excess
+\[
+ E_d=\min_{\pi\in\Pi_d}\max_{w\in\words}
+       \bigl(C_\pi(w)-\opt(w)\bigr)
+\]
+cannot increase with $d$ since extra information can be ignored.
+It first reaches zero at the exact preview $h$.
+
+\begin{theorem}[Prescribed cost of limited preview]
+\label{thm:curve}
+Every integer sequence $a_0\ge\cdots\ge a_{n-1}=0$ occurs as
+$E_0,\ldots,E_{n-1}$ with two layouts and two requests per block.
+\end{theorem}
+\begin{proof}
+Block 1 allows either exit for free. At block $i\ge2$ request 0
+preserves the layout for free. Request 1 resets it to 0 at cost
+$a_{i-2}$ from layout 0 and zero from layout 1. Set $g(0)=0$
+and $g(1)=a_0$. No other transitions are allowed. The first reset erases the initial choice.
+
+With delay $d$, choose layout 1 exactly when a reset is visible
+at the first decision. A missed first reset occurs at $i\ge d+2$
+and costs at most $a_d$ extra. Conversely, for $d<n-1$ the
+all-zero word and the word with a single 1 at $d+2$ look identical.
+Choosing 1 costs $a_0$ extra on the former, choosing 0 costs $a_d$
+extra on the latter. This proves equality.\qed
+\end{proof}
+
+Thus a step with no improvement cannot justify stopping the search
+for useful preview (Sect.~\ref{sec:transfer}).

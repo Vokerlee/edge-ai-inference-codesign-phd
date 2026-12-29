@@ -33,6 +33,17 @@ requests. The count over all words is separate from the benchmark on seeded word
 The native dispatcher timings exclude neural computation. The full model
 replay measures execution of selected routes, including conversions.
 
+## Cost of limited preview
+
+A plateau is insufficient evidence to stop expanding the window. The
+[construction](parts/decisions.tex) realizes every nonincreasing integer
+loss sequence ending in zero. The [finite-price proof and window choice](parts/regret.tex)
+show how to compare all larger windows when preview has a specified cost.
+In the second binary ConvNeXt profile, two and three future requests both
+leave 15,099 ns of worst excess while four remove it.
+The [exhaustive control](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/72648b89c7da8237dd73b678606281bc48cd1ee1/tests/test_layout_transfer.py)
+covers 126 small sequences separately from the inference records.
+
 ## Choose the dispatch contract
 
 | What is known at the next block | Decision | Check |

@@ -5,8 +5,7 @@
 
 Directly testing Eq.~\eqref{eq:common} may require exponentially many
 completions. With two layouts, one cost difference captures the effect
-of each suffix. Let $d_i=V_i(1)-V_i(0)$ be the additional cost of starting the
-remaining suffix in layout 1 relative to layout 0. Given the current request $m$, Eq.~\eqref{eq:back} gives
+of each suffix. Write $d_i=V_i(1)-V_i(0)$. For request $m$, Eq.~\eqref{eq:back} gives
 $d_{i-1}=F_{i,m}(d_i)$, where
 \begin{equation}
  F_{i,m}(d)=
@@ -79,28 +78,21 @@ order under $(A\otimes B)_{pq}=\min_f(A_{pf}+B_{fq})$.
 Apply their product to $(0,d)^{\mathsf T}$ and subtract the first
 component from the second to evaluate the composed map on $d$.
 
-Two stacks maintain this product~\cite{queue}. The rear stack
-stores products in insertion order. When the front stack empties,
-entries transfer in reverse order, with products accumulated
-from top to bottom. Multiplying the front and rear products
-after removing the current mask preserves request order.
-Each matrix is pushed, transferred and removed at most once.
-This costs $O(n)$ arithmetic operations per word after preprocessing
-and $O(h+1)$ transient storage. On every recorded example and 512 seeded words per profile,
-the streaming code matched direct endpoint tests at every decision
-and attained the offline cost~\cite{artifact}.
+A queue with two stacks~\cite{queue} stores the products from
+the front to the middle and from the middle to the rear.
+Append to the rear stack. When the front empties, reverse the
+rear stack and rebuild its products in request order. Each matrix
+enters, transfers and leaves at most once, giving $O(n)$ work
+per word and $O(h+1)$ transient storage. On 512 seeded words
+per profile in Table~\ref{tab:delays}, this implementation matched
+direct tests at every decision and attained the offline cost~\cite{artifact}.
 
 \paragraph{Counting Delays.}
-The supplement derives a recurrence for the number of uncommitted
-outputs. Its maximum is the minimum peak delay. Merging prefixes
-with the same normalized costs, queue length and peak lets us count
-words without enumerating the request sequences.
-
-For a feasible delay $h$, one can precompute an optimal exit for each
-block, reachable input layout and visible window of $h+1$
-requests (shorter at the end). With at most $M$ masks per block
-this takes $O(nM^{h+1})$ slots. Always waiting for the entire
-window can delay a decision even when one exit is already optimal.
+Counting pending decisions after each read and all possible
+commitments gives the minimum peak delay as their maximum. We count words by merging prefixes with equal normalized
+costs, backlog and peak (see supplement). A fixed window of
+$h+1$ requests allows precomputation in $O(nM^{h+1})$ slots
+for at most $M$ masks per block, but may delay commitment.
 
 \subsection{Synthesis of Precision Choices without Preview}
 \label{sec:design}
@@ -112,20 +104,13 @@ maximize $\prod_i |S_i|$ subject to exact immediate dispatch
 for all words in $\prod_i S_i$. Profiles share the menus but may use
 different kernels.
 
-\paragraph{Recurrence.}
-For each suffix retain its attainable endpoints and the set of
-incoming layouts admitting exact immediate dispatch. Initially
-both layouts are admissible and both endpoints equal $g(1)-g(0)$.
-Prepend a candidate set $S_i$. Update the endpoints by
-Eq.~\eqref{eq:update} over $m\in S_i$. Retain input $p$ exactly
-when every such $m$ has an exit satisfying Eq.~\eqref{eq:ends}
-at the old endpoints and belonging to the old admissible set.
-
-Indeed, the chosen exit must minimize cost for every suffix
-and allow all later decisions without preview. Conversely these
-two properties give an exact policy by induction. Hence suffixes
-with identical triples on every profile admit the same prefixes.
-Keep the largest product per tuple of triples, multiplying by
-$|S_i|$ at each step. Accept only if every initial layout is
-admissible. The supplement gives the complexity and a second
-test using conflicting paths.
+For each suffix retain its attainable endpoints and incoming
+layouts admitting immediate dispatch. Initially both layouts
+qualify and the endpoints equal $g(1)-g(0)$. Prepend a set
+$S_i$ and update the endpoints by Eq.~\eqref{eq:update}.
+Input $p$ qualifies if every $m\in S_i$ admits an exit satisfying
+Eq.~\eqref{eq:ends} at the old endpoints and qualifying for the
+suffix. This test is necessary and sufficient by induction.
+Identical summaries on every profile admit the same prefixes,
+so retain only the largest product per summary tuple. Require
+each initial layout to qualify. The supplement gives details.

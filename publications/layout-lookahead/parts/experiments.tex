@@ -1,12 +1,10 @@
 \section{Implementation and Evaluation Protocol}
 \label{sec:experiments}
 
-We count request sequences for both networks. For live feedback
-on ResMLP, the compiler stores two three-byte entries per state
-(Fig.~\ref{fig:runtime}). In state $s$, initially zero, vote $a_i$
-selects the entry at byte offset $6s+3a_i$. State 2 uses bytes
-12--14 on veto and 15--17 on approval. Equal entries let the
-runtime skip the test. State 255 triggers final conversion.
+We vary products within blocks, then compare four networks
+(Sect.~\ref{sec:transfer}). For ResMLP each state stores a
+three-byte entry per vote (Fig.~\ref{fig:runtime}). Identical
+entries make the test redundant.
 
 \begin{figure}[htbp]
  \centering
@@ -38,12 +36,12 @@ runtime skip the test. State 255 triggers final conversion.
 
 \paragraph{MobileNetV2.}
 We select 16 inverted residual blocks with expansion from a pretrained
-MobileNetV2~\cite{mobile}. Each pointwise product admits convolution
-or matrix multiplication in either channels-first or channels-last
-storage at FP32, or a quantized linear kernel (INT8). The depthwise convolution permits both FP32 layouts.
-Of $5\cdot2\cdot5=50$ physical choices we retain those matching
-$m_i=2e_i+b_i$, where $e_i,b_i\in\layouts$ request INT8 for expansion
-and projection. This gives $4^{16}=2^{32}$ words. Both endpoints
+MobileNetV2~\cite{mobile}. For each pointwise product, choose FP32 convolution or
+matrix multiplication in either channel layout, or an INT8 linear
+kernel. The depthwise convolution supports both FP32 layouts.
+Among $5\cdot2\cdot5=50$ choices retain those matching
+$m_i=2e_i+b_i$, where bits $e_i,b_i$ select INT8 for expansion
+and projection. This yields $4^{16}=2^{32}$ words. Both endpoints
 use channels-last storage. Prices sum primitive costs, conversions
 and residual additions. The first product and skip reuse any
 common input conversion.
@@ -222,13 +220,10 @@ the block 7 test, 3,142 triggered a switch.
  \label{fig:trade}
 \end{figure}
 
-Figure~\ref{fig:trade} separates time savings from changes in
-classification. Allowing one change gave a median ratio of 1.049
-(1.042--1.051 across 25 consecutive groups of 200 images in
-one run). Of 16 altered predictions, five became correct and
-five incorrect. Further changes yielded 1.108 and changed 285
-predictions, with 41 fewer correct. Greedy reached 1.554 at
-a cost of 107 fewer correct classifications.
+One change gave a median ratio of 1.049
+(Fig.~\ref{fig:trade}). Of 16 altered predictions, five became
+correct and five incorrect. Further changes yielded 1.108 with
+41 fewer correct predictions. Greedy reached 1.554 with 107 fewer.
 
 On $1\,369$ other images (Xeon 6975P-C) local and compiled
 kernel choices gave identical masks and predictions. When the
@@ -239,36 +234,24 @@ speedups were similar (1.024 and 1.023).
 \subsection{Transfer across Networks and Precision Modes}
 \label{sec:transfer}
 
-We added ConvNeXt-Tiny~\cite{convnext} (18 blocks) and
-DeiT-Small~\cite{deit} (12 blocks). The former varies channel
-storage, the latter the orientation of token matrices.
-We priced complete blocks with conversions on two threads. We varied the precision of pointwise products,
-ResMLP mixing layers and transformer projections, keeping attention
-scores and nonlinearities in floating point.
+ConvNeXt-Tiny~\cite{convnext} varies channel storage across 18
+blocks, DeiT-Small~\cite{deit} token orientation across 12.
+We timed whole blocks with conversions on two threads, varying
+pointwise products, ResMLP mixers and transformer projections.
+Attention scores and nonlinearities remained in floating point.
 
 \paragraph{Cost of insufficient preview.}
-Let $\Pi_d$ be the deterministic dispatchers with delay at most
-$d$ and $C_\pi(w)$ the price paid by $\pi$ for word $w$. Define
-\[
- E_d=\min_{\pi\in\Pi_d}\max_{w\in\words}
-       \bigl(C_\pi(w)-\opt(w)\bigr).
-\]
-The least $d$ with $E_d=0$ is the exact preview $h$.
-To compute $E_d$, alternate minimizing over exits and maximizing
-over the next revealed request. Retain the layout, visible requests
-and normalized offline prefix costs (see supplement).
-
 On EPYC 7763 the binary choice of FP32 or INT8 for all
 controlled products required two future requests on one ConvNeXt
 profile and four on another. In the latter, requesting INT8 only
 at blocks 10 and 16 or only at 10 and 15 forces opposite exits
-at block 11. The words agree through block 14. From zero to four
-future requests, the worst excess falls from 243.998 to 99.116,
-15.099, 15.099 and zero~$\mu$s. Thus two future requests suffice
-if the allowed excess is 16~$\mu$s, while three fail at 15~$\mu$s.
+at block 11. The words agree through block 14. For $d=0,\ldots,4$ the excess
+$E_d$ is 243.998, 99.116, 15.099, 15.099 and zero~$\mu$s,
+respectively. The third request has no marginal value, yet the
+fourth eliminates the loss (Theorem~\ref{thm:curve}).
 
-On 500 validation images per network we also tested one optional
-INT8 insertion into a fixed mixed schedule. On ConvNeXt, local
+On 500 images per network we allowed one extra INT8 block in a
+fixed mixed schedule. On ConvNeXt, local
 kernel selection exceeded the fixed price on 135 images and
 compiled selection on none, with identical requests and predictions.
 
@@ -276,7 +259,7 @@ compiled selection on none, with identical requests and predictions.
 On EPYC 9V74 we retained both binary modes.
 We added partial INT8 (projection in convolutional blocks,
 channel or feed-forward MLP elsewhere) and bfloat16 (BF16) with
-FP32 outputs. The original prices stay fixed. Neither addition,
+FP32 outputs. At unchanged prices neither addition,
 alone or in combination, changed the required preview within a
 capture (Table~\ref{tab:transfer}).
 
@@ -305,8 +288,7 @@ one future request reduced the four-mode excess to 1.774~$\mu$s.
 
 For optional dispatch, the 50th, 75th and 90th calibration ratios
 were upper limits for full INT8, partial INT8 and BF16, respectively.
-We applied Sect.~\ref{sec:return} online, keeping the final block
-in FP32. We divided median FP32 time by median policy time
+We applied Sect.~\ref{sec:return} with a final FP32 block. We divided median FP32 time by median policy time
 over two shuffled rounds per image. The median of these ratios
 includes changes in arithmetic. All four networks selected BF16.
 Only ResMLP used partial INT8 in this run. Its net loss of five
