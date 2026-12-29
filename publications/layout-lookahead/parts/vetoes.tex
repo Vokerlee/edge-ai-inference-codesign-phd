@@ -1094,6 +1094,269 @@ data after choosing a policy. Check 58~\cite{artifact} reconstructs
 the tested positions and prices from the saved programs, votes
 and image records. It does not regenerate the logits.
 
+\subsection{Separating a mask rule from its physical implementation}
+\label{sec:localrules}
+
+The single-change policy for the 24 profiles has a short
+description. Ask for approvals at 1 and 6. Only if 6 used INT8,
+ask again at 7. Use the approved masks. A developer can write
+this condition by hand. The remaining question is which kernels
+to use. We compared the compiled choice with the cheapest current
+transition including the terminal fee at the last block.
+
+\paragraph{Inputs.}
+After fixing these rules, we used all $1\,369$ remaining training
+filenames, those ranked above 810 within each Imagenette class.
+Check 60~\cite{artifact} verifies disjointness by filename and
+the ranks. The ten classes contribute 48 to 183 images each.
+There is no claim of independence from model pretraining.
+On a two-thread Xeon 6975P-C we ran three separately shuffled
+orders of all eight methods per image after six warm-up images.
+The test thresholds, model, input transformation and two-thread
+price table were unchanged. We checked the recorded votes,
+top predictions and prices across repeats before taking the
+median time for each method on each image.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Manual controls on a separate image list.
+ Ratio is the median paired ratio of fixed to method time.
+ Different counts top predictions differing from the fixed
+ program. Higher counts price increases over that program.
+ Above compares with the optimum for the issued word.}
+ \label{tab:manualchoices}
+ \setlength{\tabcolsep}{4pt}
+ \begin{tabular}{@{}lrrrrrr@{}}
+ \toprule
+ Program & ms & Ratio & Correct & Different & Higher & Above\\
+ \midrule
+ Fixed & 20.83 & 1.000 & 1,106 & 0 & 0 & 0\\
+ Fixed, local & 20.79 & 1.002 & 1,106 & 0 & 1,369 & 1,369\\
+ One change & 20.40 & 1.023 & 1,108 & 3 & 0 & 0\\
+ One change, local & 20.36 & 1.024 & 1,108 & 3 & 483 & 1,369\\
+ Always ask at 7, local & 20.35 & 1.025 & 1,108 & 3 & 372 & 1,369\\
+ Continue & 19.70 & 1.049 & 1,092 & 75 & 0 & 0\\
+ Greedy, mask 7 & 17.30 & 1.209 & 1,080 & 124 & 0 & 442\\
+ FP32 & 21.86 & 0.949 & 1,109 & 25 & 1,313 & 0\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\paragraph{Fixed or conditional rule.}
+For each of these rules the local and compiled programs
+issued identical masks and predicted the same top label on
+every image (Table~\ref{tab:manualchoices}). Relative to the
+fixed control, the compiled insertion changed three labels,
+two from incorrect to correct. Continuing changed 75 labels,
+35 from correct to incorrect and 21 in the other direction.
+These small samples do not establish an accuracy improvement.
+
+For the conditional rule the median paired ratio of compiled
+to local time was 1.0013. We find no timing advantage from
+compiling the path in this comparison. With local paths the
+conditional price exceeded the fixed price on 483 images.
+Enumerating the eight settings of the three relevant bits
+gives a worst excess of $195\,186$ ns over the fixed price
+across the 24 profiles. This is a difference of table costs.
+The result supports compilation for a price requirement, not
+a claim that the compiled kernels execute faster.
+
+\paragraph{Dropping the condition.}
+The alternative that always tests block 7 on the local path
+changes another 111 mask sequences but no further top prediction.
+For each of its words separately, an offline optimum is no more
+expensive than the corresponding fixed schedule on every profile.
+Nevertheless, on one profile the words cannot all be served
+optimally without preview. The distinction between an optimum
+for each word and a single program for all words is essential.
+
+
+\subsection{The cost of keeping the executed prefix}
+\label{sec:prefixprice}
+
+An engineer may have a limit on the price of deviating from
+the offline optimum as well as a strict requirement to preserve
+the original cost. We now relax exactness alone. Hence the new
+word need not belong to the exact dispatcher's language.
+We require a legal kernel at every step and charge conversions
+and final restoration as before.
+
+\paragraph{An observed conflict.}
+Take profile \texttt{later-axis-2-5} from the pool of 24.
+Suppose blocks 1 and 6 have both received vetoes. Compare
+the all-FP32 word with a word that uses INT8 only at 7.
+Table~\ref{tab:prefixprice} gives the minimum complete cost
+through each layout at the end of block 6. The words are
+indistinguishable at this cut. Retaining layout 0 costs
+$33\,654$ ns above the second optimum on approval. Choosing
+layout 1 in advance would instead lose $104\,477$ ns on veto.
+Thus a policy serving both words cannot be exact. Yet the first
+choice still saves $1\,055\,866$ ns relative to the original
+plan when approval arrives.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Minimum profiled prices in ns through a prescribed
+ layout after block 6, including terminal restoration. Each
+ column minimum is the cost with advance knowledge of block 7.}
+ \label{tab:prefixprice}
+ \begin{tabular}{@{}lrr@{}}
+ \toprule
+ Layout & FP32 throughout & INT8 only at 7\\
+ \midrule
+ 0 & $37\,469\,324$ & $36\,413\,458$\\
+ 1 & $37\,573\,801$ & $36\,379\,804$\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\paragraph{Exact thresholds for a single insertion.}
+Fix a reference dispatcher attaining $\opt_j(b)$ on every
+reference word $b$ and follow it up to the first change.
+After the last mandatory block the full word $b$ is known.
+It ends in FP32 blocks. Denote by $w_i$ the result of
+switching just one of these blocks, at position $i$, to INT8.
+For each profile $j$, let $P_j$ be the price
+already paid and $p_j$ the resulting layout. Let $V^j_{i-1}(p_j)$
+be the optimal cost of completing $w_i$ from that layout, including
+the new kernel and terminal restoration. Put
+\[
+  F_j=P_j+V^j_{i-1}(p_j),\quad
+  e_i=\max_j\{F_j-\opt_j(w_i)\},\quad
+  \Delta_i=\max_j\{F_j-\opt_j(b)\}.
+\]
+An allowance $\epsilon\ge0$ above the new optimum and a cap at
+the old price are jointly feasible exactly when
+$e_i\le\epsilon$ and $\Delta_i\le0$. Necessity follows because for each
+profile $F_j$ is a lower bound once the prefix has run.
+Sufficiency follows by storing the minimizing suffix for each
+launch profile. The remaining requests after an insertion are
+fixed, so the dispatcher can execute that suffix immediately. The criterion
+uses only the approvals already seen. In the counting argument
+of Sect.~\ref{sec:paid} use these conditions for eligibility.
+The test fees themselves remain outside both caps. In
+particular, $\epsilon=0$ requires an optimal kernel path.
+It still permits paid observations under the separate budget
+of Sect.~\ref{sec:paid}.
+
+\paragraph{Using the thresholds.}
+Keep block 12 in FP32 and use whole-block masks. Check 61~\cite{artifact} enumerates the
+two decisions at each of blocks 1 and 6 and all five possible
+insertion positions, 7 through 11. All 20 opportunities satisfy
+$\Delta_i\le-556\,995$ ns. This refers to changes, with zero savings
+if none occurs. Under exactness only block 7 after INT8 at 6
+qualifies. At $\epsilon=4\,074$ ns, block 8 qualifies after
+every prefix. For two of the four prefixes there are now two
+eligible positions and for the others just one. With two extra
+tests the fraction of streams allowing a change is
+$\tfrac12(\tfrac34+\tfrac12)=\tfrac58$, up from $\tfrac14$.
+With one test it is $\tfrac12$.
+
+To reproduce the calculation, run
+\texttt{scripts/layout\_prefix\_loss.py} on the price file and
+select the allowed excess in \texttt{scripts/layout\_switch\_table.py}.
+The two-block input \texttt{docs/layout-switch.json} illustrates
+both signs. Changing block 1 is optimal for its own word but
+raises the reference price by 8. Changing block 2 with the
+original prefix costs 4 instead of 6, although the informed
+optimum for the changed word is 1. The minimum allowance is 3.
+
+\paragraph{Replaying each admissible price threshold.}
+The 20 opportunities give six distinct allowances. For each
+allowance we compiled one table per profile, using the first
+approved eligible block, then stopping. Check 62~\cite{artifact}
+compares each program with all $4\,096$ input streams. It
+recomputes the price of every distinct path and both inequalities.
+Each row of Table~\ref{tab:switchcost} attains its stated bound
+on at least one profile.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{One change after the last mandatory block.
+ The second and third columns count departures from the fixed
+ schedule among $4\,096$ streams and $1\,369$ images, respectively.
+ Test counts include both mandatory observations per image.
+ Excess denotes the number of images exceeding the optimum for
+ their new word on the profile used for inference.}
+ \label{tab:switchcost}
+ \setlength{\tabcolsep}{4pt}
+ \begin{tabular}{@{}rrrrrrr@{}}
+ \toprule
+ Allowance (ns) & Streams & Images & Tests & Excess & Correct & Time (ms)\\
+ \midrule
+ 0 & 1,024 & 886 & 3,755 & 0 & 1,108 & 31.29\\
+ 4,074 & 2,560 & 1,208 & 4,238 & 0 & 1,110 & 31.20\\
+ 13,380 & 3,328 & 1,310 & 4,399 & 0 & 1,109 & 31.15\\
+ 33,654 & 3,584 & 1,321 & 4,618 & 0 & 1,108 & 31.13\\
+ 56,056 & 3,840 & 1,334 & 4,661 & 0 & 1,109 & 31.15\\
+ 72,771 & 3,968 & 1,349 & 4,697 & 0 & 1,109 & 31.13\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+We reused the image list of Sect.~\ref{sec:localrules}, now
+on an EPYC 9V74 with two threads. We ran three shuffled rounds
+per image including the fixed, FP32 and continued policies.
+Table~\ref{tab:switchcost} gives the median of the per-image
+median times. The column of zeros for excess is consistent with
+the positive allowances. A different profile can determine which
+changes the common policy permits. Neither vote probabilities
+nor elapsed times enter the coverage calculation.
+
+\paragraph{How to evaluate the extra work.}
+The fixed schedule took 32.83 ms with $1\,106$ correct answers.
+The median paired ratios relative to this schedule ranged only
+from 1.052 to 1.053. For the incremental decision, compare with
+zero allowance. The first relaxation added 483 tests and switched
+322 more images. On these images the median paired ratio of
+zero-allowance to relaxed time was 1.049 and five top predictions
+changed. The ratio of total times over all images and repeats
+was 1.011. The three round totals separately gave ratios from
+1.010 to 1.012. At the largest allowance the overall ratio was
+1.017. Thus the additional opportunity was measurable on this
+capture but considerably smaller than the increase in coverage.
+The extra tests are included in these times. Profiling and
+preparation are excluded. The small differences in correct counts
+on this reused sample do not justify selecting a tolerance
+for prediction quality.
+
+\paragraph{What to compare after deployment on another host.}
+The two runs on $1\,369$ images allow three distinct checks.
+First, compare the dispatch programs on all vote streams.
+For each of the fixed, single-change (zero allowance) and
+continued rules, the two programs agree on the positions tested,
+the masks and the kernel identifiers for every stream. Second,
+match images by filename, class and rank and compare their
+executed commands. Third, compare the top predictions independently.
+The model digest, recorded calibration statistics and Python
+package versions agree across the two runs.
+
+For the continued rule even the program bytes agree. Yet
+Table~\ref{tab:hosttransfer} shows that 19 of the 20 changed
+predictions occurred with identical commands. Conversely, 21
+of the 22 changed paths retained the same top prediction.
+For the fixed, single-change and FP32 controls all top predictions
+agreed. This comparison uses two specific captures. It does not
+isolate the cause of the discrepancies. In particular a kernel
+identifier names a library operation and its layout, without
+specifying the native instructions executed on each host.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Transfer from the Xeon to the EPYC on the same images
+ under continued switching. A path records the mask and kernel
+ identifier at every block. The entries count images.}
+ \label{tab:hosttransfer}
+ \begin{tabular}{@{}lrr@{}}
+ \toprule
+ Path & Same prediction & Different prediction\\
+ \midrule
+ Same & 1,328 & 19\\
+ Different & 21 & 1\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
 \subsection{Earlier controls with local rather than common menus}
 \label{sec:localdeploy}
 

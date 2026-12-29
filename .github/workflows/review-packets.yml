@@ -56,6 +56,7 @@ jobs:
                       /docs/pbqp-*.html
                       /docs/pbqp-fitting.md
                       /docs/layout-prices.json
+                      /docs/layout-switch.json
                       /docs/layout-apply.md
                       /docs/layout-flag.html
                       /scripts/review_*.py

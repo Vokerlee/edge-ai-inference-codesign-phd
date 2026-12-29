@@ -191,7 +191,7 @@ Imagenette2-320~\cite{imagenette}. This rule generates requests
 and carries no accuracy guarantee. We retain all 1,000 classifier
 outputs and map labels to ImageNet indices by WordNet identifier.
 
-We ran each policy once per image in shuffled order after
+Unless specified, we ran each policy once per image in shuffled order after
 six warm-ups. Timing includes the network and controller at
 batch one on two threads. It excludes loading, preprocessing,
 compilation and verification. We reused the same price tables
@@ -227,8 +227,8 @@ tables on an EPYC 9V45.
 \begin{table}[htbp]
  \centering\small
  \caption{Live inference on 5,000 separate images. Time is the
- median per image. Ratio is the median paired time of the fixed
- schedule divided by the indicated time. Higher counts price
+ median per image. Ratio is the median of fixed time divided by policy time
+ for each image. Higher counts price
  increases relative to the live fixed schedule.}
  \label{tab:held}
  \setlength{\tabcolsep}{6pt}
@@ -245,39 +245,45 @@ tables on an EPYC 9V45.
  \end{tabular}
 \end{table}
 
-Protecting block 12 alters the feedback table's output on just
-96 of $4\,096$ possible vote streams. Yet it affected $1\,376$
-of $5\,000$ images. Of these, 208 became correct and 18 became
-incorrect. The resulting 190 additional correct predictions
-still left a deficit of 41 relative to the fixed schedule. The
-matched policy retained its eight price regressions. All-FP32
-inference took 30.41 ms with $4\,083$ correct predictions.
+Protecting block 12 altered just 96 of $4\,096$ possible feedback
+streams but affected $1\,376$ images. Of these, 208 became
+correct and 18 incorrect, leaving a deficit of 41 relative to
+the fixed schedule. FP32 took 30.41~ms with $4\,083$ correct.
 
-On an EPYC 9V74 with one thread the five programs in
-Table~\ref{tab:held} reproduced their masks and top-ranked
-predictions on every image. Protected feedback was $1.126\times$
-faster than the fixed schedule by median paired time ratio.
+On one thread of an EPYC 9V74 all five programs reproduced
+their masks and top predictions. Protected feedback gave
+a paired ratio of 1.126.
 
 \paragraph{One change or several.}
-For the protected 24-profile policy, only block 7 is eligible,
-and only after an INT8 block 6. We revisited the same images on a two-thread EPYC
-9V74. Both a single extra test and continued feedback switched
-block 7 on the same $3\,142$ images. Stopping there gave a median
-paired speedup of $1.049\times$ over the fixed schedule. Of 16
-changed predictions, five became correct and five incorrect.
-Continuing gave $1.108\times$ with 285 changed predictions
-and 41 fewer correct answers. Greedy dispatch with the same
-final veto was faster ($1.554\times$ for mask 7) but
-gave 107 fewer correct answers and exceeded the offline price on
-$1\,435$ images~\cite{artifact}.
+Only block 7 after INT8 at 6 is eligible for a first change
+under the protected rule. On two threads of an EPYC 9V74,
+$3\,142$ of the same $5\,000$ images switched there.
+Stopping after that change gave a paired ratio of 1.049.
+Of 16 changed predictions, five became correct and five
+incorrect. Continuing gave 1.108 with 285 changes and 41
+fewer correct answers. Greedy dispatch with mask 7 and
+the same final veto gave 1.554 but lost 107 correct answers.
 
-\paragraph{When the simple rule suffices.}
-We then measured both thread settings on one EPYC 9V45 and
-tested 1,000 further images. With only these two profiles and a
-common final veto, the fixed, feedback and greedy programs for
-whole blocks were byte-identical at each thread count. All gave 802 correct answers
-against 828 for FP32. Charging both profiles, preparation cost
-46.32 s. The total savings relative to FP32 were only 28.86
-and 14.22 s. No saving came from feedback synthesis.
-The supplement gives the greedy optimality test and cost
-breakdown~\cite{artifact}.
+\paragraph{When a simple rule suffices.}
+On $1\,369$ other images (Xeon 6975P-C, three repeats),
+choosing each kernel locally for the single-change rule
+reproduced the compiled predictions with similar time ratios
+(1.024 versus 1.023).
+Local choices exceeded the fixed price on 483 images.
+
+On an EPYC 9V45, fixed, feedback and greedy programs with the final veto coincided
+on two new profiles. Savings over FP32 on $1\,000$ more inputs
+(28.86 and 14.22~s) fell short of setup (46.32~s)~\cite{artifact}.
+
+\paragraph{Retaining earlier kernels.}
+After block 6 we priced the cheapest suffix with one INT8
+insertion. Keeping the original cap but allowing $4\,074$~ns
+above the revised optimum admits block 8 after any prefix.
+With two extra tests coverage rises from $1\,024$ to $2\,560$
+streams. On the $1\,369$ images rerun on an EPYC 9V74 (three
+repeats), 322 more inputs switched. The ratio of total times at zero and
+positive allowance was 1.011 including tests~\cite{artifact}.
+
+With continued switching Xeon and EPYC disagreed on 20 predictions,
+19 despite identical masks and kernel IDs. Validate the outputs
+even when the paths agree.

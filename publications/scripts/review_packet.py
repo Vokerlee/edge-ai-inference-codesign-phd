@@ -45,7 +45,12 @@ PAPERS = {
         "Checks 55 and 56 test whether greedy suffices and charge preparation.\n"
         "Checks 57 and 58 compare one extra activation test with continuing.\n"
         "Check 59 allows tests before and between fixed commitments.\n"
-        "On the same 5,000 inputs, one change preserved the total number\n"
+        "Check 60 compares local and compiled choices on separate images.\n"
+        "Checks 61 and 62 price a change after earlier layouts are fixed.\n"
+        "To try it, run python -B -S scripts/layout_switch_table.py\n"
+        "docs/layout-switch.json --profile demo --mask 1 --allowance 3 --votes 01\n"
+        "as one command. With an allowance of 2 the program stays in FP32.\n"
+        "In check 58, one change on 5,000 inputs preserved the total number\n"
         "correct but changed 16 top predictions. Check both quantities.\n"
         "The prices certify an additive model. Measure latency and quality\n"
         "on your deployment before adopting the compiled table.",
