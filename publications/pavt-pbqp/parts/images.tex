@@ -31,22 +31,21 @@ guide on each worker from 324 extra integers preserved all four
 files. Relative to separate preparation this accelerated the graph
 stage by $1.68$--$2.12\times$ and full export by $1.01$--$1.03\times$.
 
-Across four fits of 2,112 filters each, descent exceeded the
-one-percent allowance on 66 filters. The certified mode met it
-on every filter. Each comparison used the exact minimum on that
-method's own inputs. In 12 shuffled rounds per fit the median
-ratio of descent to compact exact export time was 0.977--0.985.
-The companion gives the worker interface and reproduction
-procedure~\cite{graphs}.
+We checked each method against the exact optima on its own
+inputs. Pair descent exceeded the one-percent allowance on 66
+of 8,448 filters. The worst excess over the optimum was $8.53\%$.
+The certified mode met the allowance on every filter. Descent
+was faster at the graph stage in all 48 paired rounds. For
+complete export the median paired ratio of descent time to
+certified time ranged from 0.978 to 0.988 across the four
+fits (12 rounds each)~\cite{graphs}.
 
-To isolate local effects we froze the inputs to each layer along
-the descent trajectory. Exact search improved 77 and 83 of 2,112
-filter costs. Among these strict wins the median reduction in
-preactivation mean squared error (MSE) was $0.187\%$ and $0.094\%$
-on eight fitting photos. On eight other photos, without refitting,
-only 36 and 40 improvements persisted. Freezing the exact trajectory
-instead gave 46 of 91 and 55 of 94. Each trajectory defines its own
-graphs. A certified fit need not generalize to new inputs.
+On fixed inputs from the two descent runs, exact search
+improved 77 and 83 filter costs. Among these wins, the median
+preactivation mean squared error (MSE) fell by $0.187\%$ and
+$0.094\%$ on the eight fitting photos. Only 36 and 40 improvements
+persisted on eight other photos. With inputs from the exact runs,
+46 of 91 and 55 of 94 improvements persisted~\cite{graphs}.
 
 We evaluated 524,108-byte TAEF1 files on two disjoint sets of 250
 FLUX.1-schnell latents~\cite{teacher,graphs}. We compared the clipped
@@ -57,5 +56,4 @@ single-position descent the gains were $6.37\%$ and $-1.00\%$
 $[-2.59,0.49]\%$). Against two-position descent on the second
 set the gain was $-5.50\%$ ($[-7.63,-3.72]\%$). Intervals use
 20,000 resamples per set with adjustment for four contrasts.
-The fitted files also changed between studies, so the difference
-cannot be attributed to the test inputs alone.
+Both files and test inputs varied across studies.

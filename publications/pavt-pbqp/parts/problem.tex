@@ -1,18 +1,18 @@
 \section{Introduction}
 
-A compression tool must choose one weight vector at each
-position of a convolutional filter. Errors from different
-positions can cancel or reinforce. The best individual choices
-can therefore give a poor joint fit. We express this interaction
-as partitioned Boolean quadratic programming (PBQP).
+A compression tool can generate several quantized versions of
+a filter at the same storage cost. Taking the best version at
+each spatial position can give a poor fit because the errors add
+before squaring. We express their interaction as partitioned
+Boolean quadratic programming (PBQP).
 
-For fixed inputs, workers can solve different filters or race
-several vertex orders on one filter. Both decisions depend on
-the cost of proving optimality. We show why identical PBQP
-tables can hide different search costs, derive a bound using
-information available during compression and determine when
-sharing workers reduces proof times. Two image decoders~\cite{taef1}
-provide the graphs and the complete export workload.
+For a batch of filters, workers can solve different graphs or
+race several vertex orders on one graph. The key cost is proving
+that no better assignment exists. We show what information to
+retain during compression to reduce this cost and when to share
+workers. Two image decoders~\cite{taef1} let us measure the
+effect on complete export and check whether a certified fit
+also improves the decoded images.
 
 \subsection{The Optimization Problem}
 

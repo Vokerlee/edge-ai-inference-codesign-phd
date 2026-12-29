@@ -60,6 +60,32 @@ loss with the selected coefficients and test complete outputs
 separately. This example assumes that every proposed vector
 already fits the deployed format.
 
+\paragraph{From a filter to a layer.}
+With $C$ independent output channels, store the $P$ input patches
+as \texttt{patches} of shape $(P,9,64)$ and the adjusted targets as
+\texttt{targets} of shape $(P,C)$. In \texttt{weights} of shape
+$(C,9,9,64)$, the first three indices select channel, spatial
+position and proposal. The last index selects the input channel.
+Use a fresh extraction of the verification kit.
+The first command creates a four-channel test case. Omit it
+when supplying these arrays in your own \texttt{layer.npz}.
+\begin{verbatim}
+python -B scripts/pbqp_layer_test.py
+python -B scripts/pbqp_fit.py layer.npz --layer --workers 4 \
+    --reciprocal 100 --save-tables graphs.npz > rows.json
+python -B scripts/pbqp_integer_check.py --input graphs.npz \
+    --answer rows.json --reciprocal 100
+\end{verbatim}
+For each channel $c$, take the vector at position $i$ from
+proposal \texttt{labels[$i$]} in row $c$. The archive stores the
+rounded graphs and reference offsets. The last command checks
+the loss interval for each graph independently of the arrays.
+It cannot verify that the graphs represent the intended inputs.
+On the 66 development graphs, one to four workers returned
+identical labels, costs and expansion counts. The example
+prepares graphs serially and parallelizes their solution.
+The export timings below use the full pipeline.
+
 \subsection{A controlled change to the parallel implementation}
 
 For each decoder we fit the complete model twice, exchanging
@@ -117,6 +143,33 @@ but exceeded its allowance on none. The earlier count of 59
 concerns descent evaluated on frozen exact inputs. The change
 in count illustrates why a local audit cannot replace a complete
 export. It does not isolate a causal effect of earlier layers.
+
+\begin{table}[htbp]
+ \caption{Cost of certifying a one-percent allowance. The peak
+ is the largest relative excess over the local optimum on each
+ method's inputs. Time ratios are medians of paired descent
+ times divided by the corresponding certified times.}
+ \label{tab:costofproof}
+ \centering\small
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ Comparison & TAESD3 A & TAESD3 B & TAEF1 A & TAEF1 B\\
+ \midrule
+ Descent peak (\%) & 6.9484 & 6.5380 & 8.5341 & 2.0453\\
+ Certified peak (\%) & 0.9998 & 0.9813 & 0.9736 & 0.9548\\
+ Graph stage ratio & 0.1044 & 0.0998 & 0.1339 & 0.1329\\
+ Full export ratio & 0.9785 & 0.9776 & 0.9845 & 0.9877\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The graph timer charges each solver for its own preparation
+and search. Descent won this comparison in every round and
+won 44 of 48 complete exports (Table~\ref{tab:costofproof}).
+The gap narrows because both methods still have to generate
+the proposals and construct the tables. Thus a caller receiving
+ready-made graphs faces a different trade-off from a caller
+paying for the full fit.
 
 Check 30 verifies the four sets of traces, recorded objectives, bounds,
 file identities and paired timings~\cite{graphs}. The agreement
