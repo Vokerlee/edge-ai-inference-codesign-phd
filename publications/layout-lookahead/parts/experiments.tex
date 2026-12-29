@@ -1,10 +1,12 @@
 \section{Implementation and Evaluation Protocol}
 \label{sec:experiments}
 
-We first vary individual products in MobileNetV2 and ResMLP-12,
-then compare four networks. In ResMLP-12, a multilayer perceptron
-(MLP), each state stores three bytes per vote (Fig.~\ref{fig:runtime}).
-Identical entries make the activation test redundant.
+We chose two arithmetic modes that let us replace individual
+matrix products on the CPU. The original models use
+single-precision floating point (FP32). The 8-bit integer (INT8)
+alternative quantizes activations at each call and returns FP32.
+This preserves the interface but can change the next activation
+test (Fig.~\ref{fig:runtime}).
 
 \begin{figure}[htbp]
  \centering
@@ -28,17 +30,17 @@ Identical entries make the activation test redundant.
         (test.south);
  \end{tikzpicture}
  \Description{The compiler takes profiled execution costs and the reference schedule. At run time a test of the current activations supplies a vote. The state and vote select the mask, kernel and next state. The runtime converts the input and executes the kernel. Its output activations determine the next vote.}
- \caption{A separate table for each launch profile. The lookup
- returns the mask, kernel identifier and next state. Changing the
- kernel can change the next vote.}
+ \caption{Dispatch for one profile. In state $s$, vote $a_i$ selects the
+ mask, kernel and next state (three bytes in ResMLP). Identical entries
+ for both votes let the runtime skip the test.}
  \label{fig:runtime}
 \end{figure}
 
 \paragraph{MobileNetV2.}
 We select 16 inverted residual blocks with expansion from a pretrained
-MobileNetV2~\cite{mobile}. For each pointwise product, choose FP32 convolution or
-matrix multiplication in either channel layout, or an INT8 linear
-kernel. The depthwise convolution supports both FP32 layouts.
+MobileNetV2~\cite{mobile}. For each pointwise product we consider FP32 convolution or
+matrix multiplication with channels first or last, and one INT8
+linear kernel. The depthwise convolution supports both FP32 layouts.
 Among $5\cdot2\cdot5=50$ choices retain those matching
 $m_i=2e_i+b_i$, where bits $e_i,b_i$ select INT8 for expansion
 and projection. This yields $4^{16}=2^{32}$ words. Both endpoints
@@ -47,7 +49,8 @@ and residual additions. The first product and skip reuse any
 common input conversion.
 
 \paragraph{ResMLP-12.}
-Each of 12 blocks mixes 196 tokens and 384 channels~\cite{resmlp}.
+Each of 12 blocks in this multilayer perceptron (MLP) mixes 196 tokens
+and 384 channels~\cite{resmlp}.
 Layouts 0 and 1 store tokens by channels and channels by tokens,
 respectively. Both endpoints use layout 0. Bits 0, 1 and 2 of
 $m_i$ request INT8 for token mixing, channel expansion and projection.
@@ -57,9 +60,8 @@ blocks including internal transpositions, affine operations, nonlinear
 activation and residual additions. Each layout mismatch at a boundary
 or the final output adds one contiguous transpose.
 
-INT8 products use prepacked signed byte weights with per-output
-scales, dynamic activation quantization with reduced range and
-FP32 outputs. For each network and thread count we recorded two
+INT8 uses prepacked signed byte weights, per-output scales and
+the reduced activation range option. For each network and thread count we recorded two
 profiles on a Xeon 6973P-C (PyTorch 2.11.0, FBGEMM, one calibration
 image, batch one). Prices are medians of 21 samples after three
 warm-ups~\cite{artifact}.
@@ -68,15 +70,17 @@ warm-ups~\cite{artifact}.
 \subsection{Distribution of Required Lookahead}
 
 \begin{table}[t]
- \caption{Fraction of all words by minimum peak delay, in percent.
- 1 and 2 give thread counts. A and B mark consecutive captures. The last column is the largest
- excess cost of the greedy planner in microseconds.}
+ \caption{Share of sequences (\%) by number of future requests needed.
+ Profiles give threads (1 or 2) and repeat (A or B). Worst excess is the
+ largest gap between local cost and the optimum for the same requests.}
  \label{tab:delays}
  \centering\small
  \setlength{\tabcolsep}{6pt}
  \begin{tabular}{@{}llrrrrr@{}}
  \toprule
- Network & Profile & 0 & 1 & 2 & 3 & Excess\\
+ & & \multicolumn{4}{c}{Share (\%) by lookahead} & Worst excess\\
+ \cmidrule(lr){3-6}
+ Network & Profile & 0 & 1 & 2 & 3 & ($\mu$s)\\
  \midrule
  MobileNetV2 & All four & 100 & 0 & 0 & 0 & 0\\
  ResMLP & 1 A & 100 & 0 & 0 & 0 & 0\\
@@ -87,11 +91,11 @@ warm-ups~\cite{artifact}.
  \end{tabular}
 \end{table}
 
-Table~\ref{tab:delays} groups words by peak delay $\max_i(r_i^*(w)-i)$. In ResMLP 2 A and B, 201,326,592 and
-134,217,728 words require delay three. The counts imply no workload
-probabilities. Greedy minimizes current cost, adding the exit cost at the last block.
-We find its worst excess by extending the greedy and competing
-paths with the same requests.
+Table~\ref{tab:delays} counts all words equally, irrespective of how
+often they occur. For example, 0.293\% of ResMLP words in 2 A need
+three future requests. Local selection minimizes each block's cost including
+input conversion, adding restoration at the last block.
+We maximize its excess by extending both paths with identical requests.
 
 \begin{figure}[t]
  \centering
@@ -151,7 +155,8 @@ Four further ResMLP captures gave 24 profiles. We minimized
 the fixed price across them and all $2^{12}=4\,096$ equally
 weighted vote streams~\cite{artifact}.
 
-With masks 0 and 7 the reference selects INT8 on approval at
+With masks 0 (FP32) and 7 (all three products quantized), the
+reference selects INT8 on approval at
 blocks 1 and 6. Shared votes permit changes on $2\,368$ streams.
 Allowing feedback, the first change occurs at block 7 exactly
 when blocks 6 and 7 both receive approval, giving $2^{10}=1\,024$
@@ -174,11 +179,10 @@ at batch one, excluding setup, preprocessing and verification.
 In this subsection all hosts used the same primary prices.
 
 \paragraph{Feedback and prediction quality.}
-The eight-mask policy assumed shared votes.
-On $3\,925$ validation images (EPYC 9V74) it met its cost limit
-when replaying the reference votes. Recomputing votes from each
-execution's activations revealed seven violations. On EPYC 7763 the whole-block policy for the final
-two profiles could change only block 12. It met the price bound,
+On $3\,925$ validation images (EPYC 9V74) the eight-mask policy met its cost limit
+when replaying the reference votes. Testing each execution's own
+activations revealed seven violations. On EPYC 7763 the policy quantizing whole blocks
+for the final two profiles could change only block 12. It met the price bound,
 yet changed 475 predictions, losing 288 correct answers and
 gaining 38. We therefore kept block 12 in FP32.
 
@@ -223,8 +227,8 @@ correct and five incorrect. Continuing to test later blocks after
 the switch yielded 1.108 with
 41 fewer correct predictions. Greedy reached 1.554 with 107 fewer.
 
-For the same precision requests, local dispatch minimizes each
-block's cost and compiled dispatch accounts for later conversions.
+We next held precision requests fixed to isolate the cost of
+ignoring later conversions.
 On $1\,369$ other images (Xeon 6975P-C), predictions agreed.
 Local dispatch exceeded the reference cost on all 483 images with
 unchanged masks and compiled dispatch on none. Median paired
@@ -257,7 +261,7 @@ For 500 images per network we minimized the reference price with
 at most $\lfloor n/4\rfloor$ INT8 blocks, keeping the last in FP32.
 Among extra INT8 positions with a common optimal prefix for
 both outcomes, we chose the largest positive saving and used
-the 75th calibration threshold. ConvNeXt accepted block 12 on 365 images.
+the 75th smallest calibration ratio. ConvNeXt accepted block 12 on 365 images.
 On the other 135 images, only local selection exceeded the fixed
 price. It saved $39.985~\mu$s in block 14 but the resulting layout
 cost $144.891~\mu$s more in block 15. The same penalty applied
@@ -276,17 +280,19 @@ alone or in combination, changed the required preview within a
 capture (Table~\ref{tab:transfer}).
 
 \begin{table}[htbp]
- \caption{Two price captures (A/B) and 300 images per network.
- Binding requests give $h$ and $E_0$ (in $\mu$s) for four modes.
- For optional dispatch on A, $S$ compares all four modes with
- FP32 and $S_B$ isolates the addition of BF16. Correct gives
- FP32 and four-mode counts.}
+ \caption{Two cost profiles (A/B) with FP32, partial and full INT8, and
+ BF16. The three-mode baseline disables BF16. For fixed requests,
+ $h$ is the minimum lookahead in requests and $E_0$ the minimum worst-case
+ excess cost without lookahead. On profile A, speedup divides each baseline
+ time by four-mode time on the same image. Correct counts are out of 300.}
  \label{tab:transfer}
  \centering\small
- \setlength{\tabcolsep}{5pt}
+ \setlength{\tabcolsep}{3.5pt}
  \begin{tabular}{@{}lccrrr@{}}
  \toprule
- Network & $h$ (A/B) & $E_0$ (A/B) & $S$ & $S_B$ & Correct\\
+ & \multicolumn{2}{c}{Requests (A/B)} & \multicolumn{2}{c}{Median speedup ($\times$)} & Correct (of 300)\\
+ \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ Network & $h$ & $E_0$ ($\mu$s) & vs FP32 & vs 3 modes & FP32 / 4 modes\\
  \midrule
  MobileNetV2 & 0/0 & 0/0 & 0.966 & 1.002 & 216/218\\
  ConvNeXt-Tiny & 2/0 & 52.688/0 & 1.541 & 1.114 & 261/261\\
@@ -296,25 +302,27 @@ capture (Table~\ref{tab:transfer}).
  \end{tabular}
 \end{table}
 
-In ResMLP B, adding BF16 to the binary alphabet raised $E_0$
+In ResMLP B, adding BF16 to the two original modes raised $E_0$
 from 15.272 to 119.096~$\mu$s. In ConvNeXt A, one future request
 reduced the four-mode excess to 1.774~$\mu$s.
 
-For optional dispatch the 50th, 75th and 90th smallest calibration
-ratios were upper limits for full INT8, partial INT8 and BF16,
-respectively. We applied Sect.~\ref{sec:return} with a final FP32
-block. Table~\ref{tab:transfer} divides baseline time by four-mode
-time. The baseline uses FP32 alone for $S$ and disables only BF16
-for $S_B$. Both ratios include changes in arithmetic.
+In live inference FP32 was always available and compulsory at
+the last block. The 50th, 75th and 90th smallest calibration ratios
+were upper limits for full INT8, partial INT8 and BF16, respectively.
+The rule in Sect.~\ref{sec:return} selects among permitted modes.
+Table~\ref{tab:transfer} compares this policy with FP32 alone and
+with three modes (same thresholds, BF16 disabled).
 
 Adding BF16 shortened 298 of 300 ConvNeXt runs without changing
 a prediction. Even pairing each image's fastest time without BF16
 with its slowest time with BF16 gave a median ratio of 1.103.
-Only ResMLP retained partial INT8. It never chose full INT8 and
+With BF16 available, only ResMLP selected partial INT8.
+It never chose full INT8 and
 changed 30 predictions relative to FP32, with five fewer correct.
 
 \paragraph{Activation feedback.}
-The three thresholds define four bands. For a common band stream,
+The thresholds divide input ratios into four bands, each allowing
+a different set of modes. For identical band sequences,
 we propagated the largest price difference (with BF16 minus
 without) per pair of states and layouts. Its maximum was zero
 on every network under profile A. Yet on DeiT with $h=0$, live

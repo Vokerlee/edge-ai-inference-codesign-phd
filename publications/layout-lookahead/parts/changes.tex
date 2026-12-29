@@ -6,14 +6,15 @@ one precision policy across profiles $j$, let $L$ be the intersection
 of their largest feasible languages when these exist. Every shared
 plan must belong to $L$, and intersection preserves fallback.
 
-Consider a reference schedule with FP32 as fallback. Before block
-$i$, a test of its input activations can issue a binary vote $a_i$.
-A veto ($a_i=0$) forces FP32. Approval ($a_i=1$) activates the
-reference INT8 mask $h_i$. We require the resulting plan
-$b(a)=(a_1 h_1,\ldots,a_n h_n)$ to belong to $L$ for every vote
-stream $a$. On approval the new policy may set additional bits.
-For the same votes, it must retain all original bits and choose
-a plan $m\in L$ no more expensive than the reference.
+Suppose we want to quantize more products without raising the
+price of an existing schedule. Its reference mask $h_i$ uses one
+bit per product, 0 for the original arithmetic and 1 for quantization.
+An input test supplies a vote $a_i$ before block $i$. A veto
+($a_i=0$) forces the all-zero fallback. Approval ($a_i=1$) permits
+$h_i$. We require the reference plan $b(a)=(a_1 h_1,\ldots,a_n h_n)$
+to belong to $L$ for every vote stream $a$. Given the same votes,
+a new plan $m\in L$ may add set bits on approval, must retain
+the original set bits and must satisfy
 \begin{equation}
  \opt_j(m)\le\opt_j(b(a))\qquad\text{for every profile }j.
  \label{eq:replacement}
@@ -72,5 +73,5 @@ recursion and first-change proof apply. The test is conservative
 if the actual activations exclude some pairs of votes. Bit
 inclusion uses the revised policy's own approvals.
 
-Forcing FP32 at a block with $h_i=0$ preserves the reference.
+Requiring the fallback wherever $h_i=0$ preserves the reference.
 The supplement analyzes this restriction and the test count.

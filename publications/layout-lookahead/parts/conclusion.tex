@@ -1,11 +1,12 @@
 \section{Discussion and Conclusion}
 
-A conflict between two request sequences certifies insufficient
-lookahead for two layouts. Exact layout selection for a given
-sequence cannot predict how a new kernel changes future requests.
-For deployment, first check whether local selection meets the
-profiled cost tolerance. If it fails, compute the required preview
-or restrict optional changes. Test the resulting policy with live
-activations, check prediction quality and time a static plan when
-permitted. On ResMLP and ConvNeXt, enforcing a price limit gave
-no corresponding median speed advantage over local selection.
+For two layouts, a pair of request sequences requiring opposite
+choices proves that more lookahead is necessary. When future
+requests depend on activations, restricting optional changes can
+keep the profiled cost within budget. On ResMLP and ConvNeXt
+this protection gave no median speed advantage over local selection.
+
+For deployment, time a static plan first if it is admissible.
+For adaptive execution, recompute permissions on each policy's
+own activations and check both latency and prediction quality.
+Replaying recorded permissions can conceal regressions.

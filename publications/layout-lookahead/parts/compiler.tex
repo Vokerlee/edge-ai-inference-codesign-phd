@@ -5,7 +5,9 @@
 
 Directly testing Eq.~\eqref{eq:common} may require exponentially many
 completions. With two layouts, one cost difference captures the effect
-of each suffix. Write $d_i=V_i(1)-V_i(0)$. For request $m$, Eq.~\eqref{eq:back} gives
+of each suffix. Subtracting $V_i(0)$ from both remaining costs leaves
+0 for layout 0 and $d_i=V_i(1)-V_i(0)$ for layout 1. Thus
+Eq.~\eqref{eq:back} for request $m$ gives
 $d_{i-1}=F_{i,m}(d_i)$, where
 \begin{equation}
  F_{i,m}(d)=
@@ -79,7 +81,7 @@ Apply their product to $(0,d)^{\mathsf T}$ and subtract the first
 component from the second to evaluate the composed map on $d$.
 
 A two-stack queue~\cite{queue} maintains the product in order.
-Each matrix enters, transfers and leaves once, giving $O(n)$ work
+Each matrix enters, transfers and leaves at most once, giving $O(n)$ work
 per word and $O(h+1)$ transient storage. On 512 seeded words per
 profile in Table~\ref{tab:delays}, the queue and direct tests agreed
 at every decision and attained the offline cost~\cite{artifact}.

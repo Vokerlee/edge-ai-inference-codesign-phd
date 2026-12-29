@@ -9,13 +9,14 @@ must admit $u0^{n-|u|}$. Reverting cannot undo earlier rounding.
 Call a complete word a plan and a policy's set of plans its language.
 
 \paragraph{Example.}
-In Fig.~\ref{fig:tiny} let 0 request FP32 and 1 request INT8.
+Encode the requests in Fig.~\ref{fig:tiny} as $A=0$ and $B=1$.
+These digits specify arithmetic, independently of layout labels.
 The first request is 0. Add an alternative first request 1 that
 forces layout 1 at unit cost. After 0, fallback requires 00, hence
 layout 0. Executing 01 from there costs four instead of one.
 After 1 the layout is forced, so both 10 and 11 are feasible.
 The conditional menu admits $\{00,10,11\}$. Independent menus
-must exclude the second INT8 option to prevent 01, leaving two plans.
+must exclude 1 at block two to prevent 01, leaving two plans.
 
 \paragraph{Compilation.}
 Fix a profile. Compute $R_i(f)$, the remaining cost for the
