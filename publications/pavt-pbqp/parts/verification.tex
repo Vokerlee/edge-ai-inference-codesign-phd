@@ -1,7 +1,55 @@
 \section{Limits of local search}
 \label{sec:localmoves}
 
-\subsection{Exhaustive verification}
+\subsection{Minimum number of changes starting from pair descent}
+\label{sec:radiusdata}
+
+In the full fit, pair descent starts from each of nine proposals
+and keeps the best result. The input patches for each layer come
+from the preceding exact fits. For each filter on which this best
+assignment is suboptimal, count the fewest positions that must
+change to obtain any strictly lower integer cost.
+
+Let $x$ denote the selected assignment and let $L_k$ be the lowest
+cost among assignments differing from $x$ at exactly $k$ positions.
+The first $k$ with $L_k<L_0$ measures the distance to an improvement.
+This may be smaller than the distance to an optimum. An independent
+enumeration of all $9^9$ assignments for each of the 177 suboptimal
+filters gave the counts in Table~\ref{tab:radiusdata}~\cite{graphs}.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Minimum distance to a strict improvement. The optimal
+ column counts filters with no such change. No distance of one
+ or two occurs because the initial search has exhausted both.}
+ \label{tab:radiusdata}
+ \begin{tabular}{@{}lrrrrrrrr@{}}
+ \toprule
+ Decoder & Optimal & 3 & 4 & 5 & 6 & 7 & 8 & 9\\
+ \midrule
+ TAESD3 & 2,024 & 25 & 11 & 17 & 10 & 14 & 6 & 5\\
+ TAEF1  & 2,023 & 23 & 21 & 13 & 7 & 10 & 7 & 8\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The last column contains 13 cases where fixing even one of the
+nine labels to its current value prevents a strict improvement.
+The statement concerns one assignment per filter. A restart can
+reach a different assignment, and a sequence can start with a
+neutral or uphill step.
+
+Check 5 verifies the recorded costs by distance and the subsets
+of the stored improving moves. It does not rerun the exhaustive
+enumeration. The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/e9eba2d583ccaa82d45fa530940be881c5edb778/reports/statistics/2026-12-28-pbqp-export/radii}{distance experiment}
+provides the enumeration source and the capture procedure.
+The separate rounding audit in Sect.~\ref{sec:rounding} regenerated
+the TAESD3 fit on another host. Its graph and file digests differ.
+Pair descent missed 91 optima in that audit and 88 here.
+The TAEF1 count was 89 in both fits.
+
+\subsection{Exhaustive verification on the earlier development sample}
 
 We used all 198 records from the three trajectories of
 Section~\ref{sec:tablecontrols} and the 66 records with stored
