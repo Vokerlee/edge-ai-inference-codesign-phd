@@ -1,0 +1,332 @@
+\section{Dispatch across four image classifiers}
+\label{sec:transferdata}
+
+\paragraph{Link to the earlier comparison.}
+Table~\ref{tab:localprice} reproduces the local and compiled choices
+in the main paper (check 60). The reference requests INT8 at blocks
+1 and 6 on approval. The one-change rule can add block 7. These prices
+and images are separate from the comparisons below, which start with
+new profiles and optimize a different reference for each model.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{ResMLP on 1,369 separate images (Xeon 6975P-C). For
+ each image we divide the median fixed time by the median method
+ time over three repeats. Excess counts images whose profiled
+ cost exceeded that of the fixed schedule.}
+ \label{tab:localprice}
+ \setlength{\tabcolsep}{6pt}
+ \begin{tabular}{@{}lrrr@{}}
+ \toprule
+ Kernel selection & Median speedup & Correct & Excess\\
+ \midrule
+ Fixed schedule & 1.000 & 1,106 & 0\\
+ One change, local & 1.024 & 1,108 & 483\\
+ One change, compiled & 1.023 & 1,108 & 0\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\paragraph{Models and inputs.}
+Check 64 covers four pretrained networks. We used
+MobileNetV2~\cite{mobile},
+ConvNeXt-Tiny~\cite{convnext}, ResMLP-12~\cite{resmlp} and
+DeiT-Small~\cite{deit}. In each study the four backbones see the same
+images. The first ten training filenames per class in Imagenette2-320
+set the activation thresholds. Table~\ref{tab:transferinputs} lists
+validation ranks within class. These slices are disjoint from one
+another. The full validation set was previously used to diagnose
+the last ResMLP block. Neither the slices nor the pretrained models
+constitute an independent test of generalization to other datasets.
+We classify among 1,000 labels, without restricting predictions to
+the ten represented classes.
+
+\begin{table}[htbp]
+ \caption{Transfer studies. Ranks are one-based in filename order.
+ The image count applies to each network. Each round shuffles the
+ methods on the same image. All tests use two CPU threads.}
+ \label{tab:transferinputs}
+ \centering\small
+ \begin{tabular}{@{}llrrl@{}}
+ \toprule
+ Comparison & Ranks & Images & Rounds & Host\\
+ \midrule
+ Extra INT8 position & 1--50 & 500 & 3 & EPYC 7763\\
+ Four precision modes & 51--80 & 300 & 2 & EPYC 9V74\\
+ Cost of observation & 81--90 & 100 & 3 & Xeon 6975P-C\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\paragraph{Operations.}
+For each of 16 MobileNetV2 blocks we control its expansion and
+projection. The 18 ConvNeXt blocks expose the two linear maps of their
+channel MLP. A stage transition is included in the following block.
+The two layouts use channels first or last in storage. In ResMLP,
+each of 12 blocks exposes token mixing and both channel maps. In the
+12 DeiT blocks we control the joint query, key and value projection,
+the output projection and the two feed-forward products. Attention
+scores, weighted sums and normalization remain in floating point.
+The two matrix layouts use rows of tokens or of channels. Residual
+branches rejoin inside a block. All four models return to their
+initial storage convention before the classifier.
+
+\paragraph{Arithmetic and profiling.}
+Each kernel runs on the same logical input in both physical layouts.
+We charge the median of 21 whole-block times after three warm-ups on
+one calibration input. The FP32 control minimizes the price within the profiled FP32
+kernels. The first capture defines the policy. Where
+available, a second capture changes the order of profiling and prices
+the original paths without recompiling. A change of profile can also
+change the optimal policy. We include the last conversion if needed.
+
+INT8 uses FBGEMM dynamic linear operations with signed byte weights
+and per-output scales. We enable the reduced activation range option. The operation
+computes its activation scale during execution. This is separate
+from the optional observation of peak divided by root mean square
+at the input of a block. BF16 rounds weights and biases once and
+casts each controlled input at execution. Each controlled product
+returns FP32. We make no assumption about the internal accumulator
+or the instruction set used by the backend.
+
+Each measurement times a full batch-one forward call, including
+the controller and conversions. It excludes preparing the image,
+compiling the table, checking the result and scoring the prediction.
+First take the median over repeats for each image and method.
+Reported speedups are medians of the resulting paired time ratios.
+All timing comparisons are within the same study and host.
+
+\subsection{One extra INT8 position}
+
+In the first study a binary request applies to all controlled
+products of one block. The reference minimizes the first profile's
+price using at most $\lfloor n/4\rfloor$ INT8 blocks with the last
+block in FP32. We use a shortest path over layout and number of
+INT8 requests. The budget limits changes to arithmetic. It provides
+no bound on classification error.
+
+At each remaining nonterminal FP32 position consider accepting one
+extra INT8 request or keeping the reference. Require both outcomes
+to admit a common optimal kernel prefix up to that test. Use the
+immediate dispatcher on this pair of words. Choose the largest
+strict price decrease upon acceptance, breaking ties by earliest
+position. If none exists, retain the reference and skip observation.
+Threshold each tested input by the block's 75th smallest calibration
+ratio. Local selection takes the cheapest current kernel for the
+issued request including any incoming conversion and, on the last
+block, restoration.
+
+\begin{table}[htbp]
+ \caption{One extra position, 500 images per network. The Uses column
+ counts images on which the extra request was accepted. Speedups compare the fixed time with each other time.
+ Extra optimizes a static plan with one more slot. Aggressive applies
+ the test at every nonfinal block with local kernel selection.}
+ \label{tab:binarytransfer}
+ \centering\small
+ \begin{tabular}{@{}lrrrrrr@{}}
+ \toprule
+ Network & Block & Uses & Local & Compiled & Extra & Aggressive\\
+ \midrule
+ MobileNetV2 & -- & 0 & 0.999 & 0.998 & 1.000 & 0.763\\
+ ConvNeXt & 12 & 365 & 1.015 & 1.014 & 1.019 & 1.080\\
+ ResMLP & 5 & 379 & 1.025 & 1.025 & 1.030 & 1.174\\
+ DeiT & 10 & 417 & 1.026 & 1.027 & 1.031 & 1.253\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Table~\ref{tab:transferaccuracy} reports correct classifications.
+Local and compiled execution agreed on every issued request and
+predicted class. On ConvNeXt the former exceeded the reference
+price on 135 images, the latter on none. The other models had no
+violations in either method. Repricing on the second capture
+retained those counts. The extra static slot and unconditional
+insertion gave the same profiled price for all models. On
+MobileNetV2 no beneficial insertion existed, so small differences
+between identical programs reflect timing variation.
+
+\begin{table}[htbp]
+ \caption{Correct predictions out of 500 for Table~\ref{tab:binarytransfer}.
+ Changed gives the number of top predictions that differ between
+ Aggressive and Fixed.}
+ \label{tab:transferaccuracy}
+ \centering\small
+ \begin{tabular}{@{}lrrrrrr@{}}
+ \toprule
+ Network & FP32 & Fixed & Compiled & Extra & Aggressive & Changed\\
+ \midrule
+ MobileNetV2 & 383 & 378 & 378 & 378 & 378 & 12\\
+ ConvNeXt & 424 & 424 & 424 & 424 & 423 & 1\\
+ ResMLP & 392 & 393 & 393 & 392 & 386 & 52\\
+ DeiT & 435 & 434 & 433 & 432 & 428 & 21\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+For binding binary requests on ConvNeXt, exact dispatch requires
+two and four future requests on the two profiles. On the second
+profile $8\,192$ of $2^{18}$ possible words require the full four.
+These are counts of possible words, not observed frequencies.
+The two words with INT8 at blocks 10 and 16 or 10 and 15 and
+FP32 elsewhere agree through block 14. Forcing layout 1 after
+block 11 costs 31,179 additional ns on the first word. Forcing
+layout 0 costs 15,099 extra ns on the second. The latter loss
+equals the minimum worst excess at delay three. From no preview
+through delay four these excesses are 243,998, 99,116, 15,099,
+15,099 and zero ns, respectively. Observing a third future
+request does not improve the worst-case price in this profile.
+
+\subsection{Binding requests and the cost of insufficient preview}
+
+We compare four alphabets taken from the same raw measurements.
+The binary alphabet offers FP32 and INT8 on all controlled products.
+Partial INT8 changes only the second pointwise product on the
+convolutional networks, the channel MLP on ResMLP or the feed-forward
+sublayer on DeiT. BF16 covers all controlled products. We add each
+label separately and then both. For binding requests every combination
+at every block is allowed, including at the last block.
+
+\begin{table}[htbp]
+ \caption{Worst additive price excess in $\mu$s with no preview,
+ minimized over dispatchers. Each column retains both binary modes.
+ The last two columns give the minimum excess with one future request
+ and the minimum preview for zero excess, both with all four modes.}
+ \label{tab:bindingtransfer}
+ \centering\small
+ \begin{tabular}{@{}lrrrrrr@{}}
+ \toprule
+ Profile & Binary & +Partial & +BF16 & Both & $R_1$ & $h$\\
+ \midrule
+ ConvNeXt A & 38.266 & 50.975 & 49.553 & 52.688 & 1.774 & 2\\
+ ResMLP B & 15.272 & 15.272 & 119.096 & 119.096 & 0 & 1\\
+ Other six & 0 & 0 & 0 & 0 & 0 & 0\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The recursion in Sect.~\ref{sec:known} gives
+Table~\ref{tab:bindingtransfer}. Its zero-preview value $R_0$ is
+denoted by $E_0$ in the main comparison to distinguish it from
+the FP32 continuation cost. For ConvNeXt A the all-FP32 word
+and its variant with BF16 only at block 17 disagree on the optimal
+exit at block 15. Forcing exit 0 on the former costs 1,774 extra ns.
+Forcing exit 1 on the latter costs 5,367 extra ns. One future request
+cannot distinguish the two. The smaller penalty attains $R_1$.
+For ResMLP B the all-FP32 word and BF16 only at block 5 require
+opposite layouts at block 4. The conflict disappears in capture A.
+These are statements about profiled prices. They do not measure a
+latency penalty on every input.
+
+\subsection{Optional modes selected from live activations}
+
+All optional policies keep the last block in FP32.
+The graded policy permits INT8 on all controlled products up to
+the 50th smallest calibration ratio, partial INT8 up to the 75th
+and BF16 up to the 90th. FP32 remains available. At each state
+minimize the price of the block and its all-FP32 tail among admitted
+entries as in Sect.~\ref{sec:observationprice}. Ties prefer FP32,
+then full INT8, partial INT8 and BF16. If every range gives the
+same entry, omit the test. The cutoffs define workloads. They do
+not impose a bound on classification error.
+
+\begin{table}[htbp]
+ \caption{Paired speedup over FP32 and number correct out of 300.
+ Columns 50 and 75 permit only full INT8 as an alternative at the
+ respective threshold. Partial adds partial INT8 to 50. Graded adds
+ BF16 to Partial. Open removes thresholds but retains the dispatcher.}
+ \label{tab:precisiontransfer}
+ \centering\small
+ \begin{tabular}{@{}lrrrrrr@{}}
+ \toprule
+ Network & FP32 & 50 & 75 & Partial & Graded & Open\\
+ \midrule
+MobileNetV2 & 1.000/216 & 0.960/217 & 0.985/219 & 0.966/219 & 0.966/218 & 1.072/218\\
+ConvNeXt & 1.000/261 & 1.213/261 & 1.511/261 & 1.350/261 & 1.541/261 & 1.976/261\\
+ResMLP & 1.000/240 & 1.377/234 & 1.694/234 & 1.757/234 & 1.875/235 & 2.251/227\\
+DeiT & 1.000/253 & 1.343/254 & 1.854/258 & 1.581/255 & 1.720/254 & 2.108/258\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The change from Partial to Graded keeps the other admission rules
+fixed. BF16 was selected on 791 MobileNetV2 blocks, 1,982 ConvNeXt
+blocks, 440 ResMLP blocks and 1,330 DeiT blocks across the 300 inputs.
+Only ResMLP selected partial INT8 under Graded (2,524 blocks).
+The other networks selected full INT8, BF16 and FP32 alone.
+Adding a label does not guarantee its selection or a speed advantage
+over a less restrictive threshold. On DeiT, 75 was faster than Graded
+and gave four more correct predictions (Table~\ref{tab:precisiontransfer}).
+
+\begin{table}[htbp]
+ \caption{Graded versus FP32. Times are medians in ms. The interval
+ contains the middle half of paired speedups. Changes count different
+ predicted labels. Gains and losses count changes in correctness.}
+ \label{tab:qualitytransfer}
+ \centering\small
+ \begin{tabular}{@{}lrrrrrr@{}}
+ \toprule
+ Network & FP32 & Graded & Quartiles & Changes & Gains & Losses\\
+ \midrule
+ MobileNetV2 & 7.51 & 7.78 & 0.951--0.984 & 6 & 4 & 2\\
+ ConvNeXt & 61.25 & 39.92 & 1.443--1.623 & 0 & 0 & 0\\
+ ResMLP & 35.61 & 18.98 & 1.712--2.049 & 30 & 9 & 14\\
+ DeiT & 57.79 & 33.77 & 1.476--1.877 & 4 & 2 & 1\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+For example, the ResMLP net decrease of five correct predictions
+hides 30 changed labels (Table~\ref{tab:qualitytransfer}). The sampled
+ratios describe within-run variation. Shared images, checkpoints
+and hosts preclude interpreting each repetition as an independent
+replication.
+
+Under the first prices no graded path exceeded the FP32 price.
+Repricing both unchanged paths under the second prices produced
+one exception in MobileNetV2 and none elsewhere. Dividing aggregate
+profiled savings by the number of tests gives break-even fees of
+29.4, 1,335.4, 1,410.9 and 1,892.8~$\mu$s per test in the row order
+of Table~\ref{tab:qualitytransfer}. Actual speedups include other
+runtime effects. The additive model alone cannot identify their causes.
+
+\subsection{Cost of observing the input}
+
+A separate capture on a Xeon 6975P-C compares three executions of
+the same policy. Eager tests each nonfinal block. Live tests only
+when some outcome would select a different entry. Replay obtains
+those outcomes from an untimed pass on the same input. It still
+executes the selected arithmetic, including dynamic quantization.
+The live to replay ratio includes differences in control flow and
+cell lookup. Replay requires advance information.
+
+\begin{table}[htbp]
+ \caption{Activation tests on 100 images per network. Counts are
+ live and eager tests. Each ratio divides the time of the first
+ policy by the second. Static is optimized without activation limits.}
+ \label{tab:costtransfer}
+ \centering\small
+ \begin{tabular}{@{}lrrrrr@{}}
+ \toprule
+ Network & Tests & Eager/live & Live/replay & FP32/live & FP32/static\\
+ \midrule
+ MobileNetV2 & 400/1,500 & 1.152 & 1.040 & 0.958 & 0.987\\
+ ConvNeXt & 1,700/1,700 & 0.999 & 1.120 & 1.379 & 1.625\\
+ ResMLP & 1,100/1,100 & 0.999 & 1.060 & 1.600 & 1.732\\
+ DeiT & 1,100/1,100 & 1.001 & 1.042 & 1.732 & 1.821\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+For every input the three methods selected identical kernels and
+agreed exactly on all 1,000 output scores. On MobileNetV2 live was
+faster than eager on all 100 images (paired quartiles 1.147 and
+1.159). Elsewhere no test was redundant under the table criterion.
+Table~\ref{tab:costtransfer} uses a fresh price capture. Its selected
+modes need not agree with the EPYC study.
+
+Static jointly minimizes kernel price over all layouts and modes
+except for the protected final block. It ignores per-input permissions.
+It was faster in the median than live on every network. FP32, static
+and live all classified 71, 84, 83 and 83 images correctly in table
+order. Live changed one MobileNetV2 prediction relative to FP32.
+Equal totals on this subset do not certify equal accuracy.

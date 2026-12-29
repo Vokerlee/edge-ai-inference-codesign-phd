@@ -17,8 +17,9 @@ Both guarantees concern an additive price table.
 
 | Result | Interpretation | Verification |
 | --- | --- | --- |
+| [Four classifiers](parts/transfer.tex) | ConvNeXt needed up to four requests. BF16 increased the cost of missing information in ResMLP without increasing the minimum preview. On MobileNetV2, skipping 1,100 tests improved latency over testing every block, yet FP32 remained faster. | [Profiles, all paths and paired measurements, check 64](https://github.com/Vokerlee/inference-tensor-graph-experiments/tree/fb2fc4e07bc341b3778e7739996d3fff7d7d6717/reports/statistics/2026-12-28-layout-dispatch/transfer) |
 | [Optional changes](#choose-the-dispatch-contract) | One extra test covered every eligible stream for the protected 24-profile example. On 5,000 images 16 top predictions changed with no net change in correct answers. | Analyze the votes and validate predictions separately, checks 54 and 57–59 |
-| [Stability of one change](parts/vetoes.tex) | Across 24 profiles the cost ordering of the fixed paths survived independent price errors of 5%. Across three captures on the same 1,369 images the median paired speedup ranged from 1.023 to 1.052. | [Price margins and repeated executions, check 63](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/bdd0281b8b931d369ac042bd7f221d5c0186eedd/reports/statistics/2026-12-28-layout-dispatch/labeled/policies/README.md#stability-of-the-price-comparison-and-repeated-execution) |
+| [Stability of one change](parts/vetoes.tex) | Across 24 profiles the cost ordering of the fixed paths survived independent price errors of 5%. Across three captures on the same 1,369 images the median paired speedup ranged from 1.023 to 1.052. | [Price margins and repeated executions, check 63](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/fb2fc4e07bc341b3778e7739996d3fff7d7d6717/reports/statistics/2026-12-28-layout-dispatch/labeled/policies/README.md#stability-of-the-price-comparison-and-repeated-execution) |
 | [Keeping earlier layouts](parts/vetoes.tex) | Allowing 4,074 ns above the new optimum raised coverage from 1,024 to 2,560 of 4,096 streams while keeping the fixed price as an upper bound. | Compare total runtime, decisions and predictions across hosts, checks 60–62 |
 | [Immediate execution](#immediate-execution) | Optimize the precision sets when the next activation is unavailable. Within-block dependencies support over 72 times as many plans as independent flags. | Two optimality checks, 200 paired executions and all blockwise price combinations |
 | [Release times](#release-times) | Future prices and future requests carry different information. In 32 captures a single extra price table recovers the earliest release times, while some decisions still need three future requests. | Exact prefix counts and local certificates |
@@ -26,7 +27,7 @@ Both guarantees concern an additive price table.
 | [Joint transmission](#joint-transmission) | At 37 bits and three subsequent bits per block, two profiles need initial reads of six and seven bits. The sender needs three future requests. | Matching lower bounds and encoder tables |
 | [Executable coverage](#executable-coverage) | 1,764 complete runs cover all 5,440 reachable entries across eight tables. | Minimum flows and replay against offline plans |
 
-The first two rows cover the live application. The supplement also
+The first three rows cover the live application. The supplement also
 analyzes preview, message size and verification for externally given
 requests. The count over all words is separate from the benchmark on seeded words.
 The native dispatcher timings exclude neural computation. The full model
@@ -97,6 +98,12 @@ Run `python reproduce_table.py --by-vote` to recreate `vote-groups.csv`.
 It separates skipped tests from vetoes on the 1,369 images in the
 [single-change comparison](parts/vetoes.tex). The last two columns count
 measured slowdowns. The middle columns give differences in profiled cost.
+
+To audit the four-network study, extract the verification kit and run
+`python verify.py 64`. It reprices the recorded paths, checks
+optimality after every possible activation band and compares the
+per-image latency ratios with the archived summary. The full-network
+controls compare observation, execution and numerical quality separately.
 
 **Full check.** Extract `verification/layout-verification.zip` separately.
 In the extracted directory, run `python verify.py --list` to select a

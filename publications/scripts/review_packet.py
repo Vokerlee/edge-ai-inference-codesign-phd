@@ -27,7 +27,7 @@ class Paper:
 
 PAPERS = {
     "layout-lookahead": Paper(
-        "article", "sensitivity", "layout", "artifact", "experiments.tex", "tab:localprice",
+        "article", "sensitivity", "layout", "artifact", "transfer.tex", "tab:localprice",
         "Start with the three cases below. Open demos/ in the outer directory.\n"
         "Run the scripts/ commands inside the extracted verification kit.\n"
         "They need only Python 3.12.\n\n"
@@ -52,6 +52,7 @@ PAPERS = {
         "Check 60 compares local and compiled choices on separate images.\n"
         "Checks 61 and 62 price a change after earlier layouts are fixed.\n"
         "Check 63 tests price margins on frozen paths and replays paired times.\n"
+        "Check 64 covers four networks, partial INT8, BF16 and activation test costs.\n"
         "To try the switch rule, run python -B -S scripts/layout_switch_table.py\n"
         "docs/layout-switch.json --profile demo --mask 1 --allowance 3 --votes 01\n"
         "as one command. With an allowance of 2 the program stays in FP32.\n"

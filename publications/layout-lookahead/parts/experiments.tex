@@ -60,7 +60,8 @@ activation and residual additions. Each layout mismatch at a boundary
 or the final output adds one contiguous transpose.
 
 INT8 products use prepacked signed byte weights with per-output
-scales, dynamic activation quantization and FP32 outputs. For each network and thread count we recorded two
+scales, dynamic activation quantization with reduced range and
+FP32 outputs. For each network and thread count we recorded two
 profiles on a Xeon 6973P-C (PyTorch 2.11.0, FBGEMM, one calibration
 image, batch one). Prices are medians of 21 samples after three
 warm-ups~\cite{artifact}.
@@ -143,28 +144,10 @@ coincided on all 20, certifying maximality. With eight mask slots
 per state, each storing a kernel and successor byte, the tables
 require 192--656 bytes excluding kernels and weights.
 
-Conditioning the menu on earlier requests admits about 293
-times as many plans for profile 2 A (Table~\ref{tab:return}).
-This measures flexibility. Conditional menus retain the two
-uniform plans on all profiles, independent menus on only 15.
-Both methods admit all $2^{36}$ plans on seven profiles.
-
-\begin{table}[htbp]
- \caption{Maximum numbers of plans allowing an FP32 suffix at
- every cut. Bytes measure the conditional dispatch table.}
- \label{tab:return}
- \centering\small
- \begin{tabular}{@{}lrrr@{}}
- \toprule
- Profile & Independent & Conditional & Bytes\\
- \midrule
- 1 A & $68\,719\,476\,736$ & $68\,719\,476\,736$ & 192\\
- 1 B & $60\,129\,542\,144$ & $64\,424\,509\,440$ & 208\\
- 2 A & $150\,000\,000$ & $43\,957\,391\,658$ & 608\\
- 2 B & $360\,000\,000$ & $45\,941\,387\,248$ & 560\\
- \bottomrule
- \end{tabular}
-\end{table}
+Profile 2 A illustrates the effect of conditioning the menu on
+earlier requests. It admits $43\,957\,391\,658$ plans, about
+293 times the $150\,000\,000$ plans from independent menus.
+On seven profiles both approaches admit all $2^{36}$ plans.
 
 \subsection{Limits of Schedule Changes}
 \label{sec:priceapplication}
@@ -194,28 +177,19 @@ all 1,000 ImageNet classes using WordNet labels.
 After six warm-ups we timed each policy once per image in random
 order unless specified. Two threads ran the network and controller
 at batch one, excluding setup, preprocessing and verification.
-All hosts used the same primary two-thread prices.
+In this subsection all hosts used the same primary prices.
 
-\paragraph{Effect of activation feedback.}
-On $3\,925$ validation images (EPYC 9V74), the matched policy
-with all eight masks met its cost limit under replayed votes but
-exceeded it on seven live inputs. On one, using INT8 at block 2 preceded new vetoes
-at 7 and 12 and a price increase of $673\,204$~ns~\cite{artifact}.
+\paragraph{Feedback and prediction quality.}
+On $3\,925$ validation images (EPYC 9V74) the matched eight-mask
+policy met its cost limit under replay but violated it on seven
+live inputs. On EPYC 7763 the whole-block policy for the final
+two profiles could change only block 12. It met the price bound,
+yet changed 475 predictions, losing 288 correct answers and
+gaining 38. We therefore kept block 12 in FP32.
 
-\paragraph{Sensitivity to the final block.}
-With only the final one- and two-thread profiles, the whole-block
-feedback policy could change only block 12. On the same images
-(EPYC 7763), it met the price bound but changed 475 predictions.
-The reference alone was correct on 288 images and the revision
-alone on 38. We therefore kept block 12 in FP32.
-
-\paragraph{Evaluation on separate inputs.}
-We then tested the 24-profile whole-block policy on 5,000 training
-images held out from policy selection (ranks 211--710 per class).
-Actual votes need not be equally frequent. On EPYC 9V74, block 6
-used INT8 on $3\,680$ images. Only these reached the block 7 test,
-with 538 vetoes and $3\,142$ switches. We compared resuming the
-reference after one switch with allowing further changes.
+We tested the 24-profile policy on 5,000 separate training images
+(ranks 211--710 per class, EPYC 9V74). Of 3,680 inputs reaching
+the block 7 test, 3,142 triggered a switch.
 
 \begin{figure}[htbp]
  \centering
@@ -256,51 +230,93 @@ five incorrect. Further changes yielded 1.108 and changed 285
 predictions, with 41 fewer correct. Greedy reached 1.554 at
 a cost of 107 fewer correct classifications.
 
-\paragraph{Sensitivity to profile errors.}
-Freeze the two routes. For price entry $g$ let $\Delta_g$ be its
-charge on the single-change path minus its charge on the fixed
-path, zero for shared entries. Under independent relative price
-errors of at most $\rho$, the worst excess is
-$\sum_g \Delta_g+\rho\sum_g|\Delta_g|$.
-Across 24 profiles, the limit held at 5\%. At 10\% it could fail
-on one profile. This comparison excludes activation tests~\cite{artifact}.
+On $1\,369$ other images (Xeon 6975P-C) local and compiled
+kernel choices gave identical masks and predictions. When the
+masks stayed unchanged, local dispatch exceeded the fixed
+price on all 483 images. Compilation preserved it. Median paired
+speedups were similar (1.024 and 1.023).
 
-\paragraph{Comparison with local kernel selection.}
-We kept the one-change rule and varied only kernel selection.
-Both methods issued identical masks and agreed on every prediction
-(Table~\ref{tab:localprice}).
-Both lowered the profiled price on all 886 inputs that switched
-block 7 to INT8. The other 483 inputs skipped that test (352)
-or vetoed INT8 (131). On all 483 the masks matched the reference, leaving only
-layout and kernel choices to affect price. Compilation preserved
-the reference price. Choosing the cheapest current kernel including
-conversion added $28\,804$ to $195\,186$~ns per image.
-Compilation gave no median speed advantage.
+\subsection{Transfer across Networks and Precision Modes}
+\label{sec:transfer}
+
+We added ConvNeXt-Tiny~\cite{convnext} (18 blocks) and
+DeiT-Small~\cite{deit} (12 blocks). The former varies channel
+storage, the latter the orientation of token matrices.
+We priced complete blocks with conversions on two threads. We varied the precision of pointwise products,
+ResMLP mixing layers and transformer projections, keeping attention
+scores and nonlinearities in floating point.
+
+\paragraph{Cost of insufficient preview.}
+Let $\Pi_d$ be the deterministic dispatchers with delay at most
+$d$ and $C_\pi(w)$ the price paid by $\pi$ for word $w$. Define
+\[
+ E_d=\min_{\pi\in\Pi_d}\max_{w\in\words}
+       \bigl(C_\pi(w)-\opt(w)\bigr).
+\]
+The least $d$ with $E_d=0$ is the exact preview $h$.
+To compute $E_d$, alternate minimizing over exits and maximizing
+over the next revealed request. Retain the layout, visible requests
+and normalized offline prefix costs (see supplement).
+
+On EPYC 7763 the binary choice of FP32 or INT8 for all
+controlled products required two future requests on one ConvNeXt
+profile and four on another. In the latter, requesting INT8 only
+at blocks 10 and 16 or only at 10 and 15 forces opposite exits
+at block 11. The words agree through block 14. From zero to four
+future requests, the worst excess falls from 243.998 to 99.116,
+15.099, 15.099 and zero~$\mu$s. Thus two future requests suffice
+if the allowed excess is 16~$\mu$s, while three fail at 15~$\mu$s.
+
+On 500 validation images per network we also tested one optional
+INT8 insertion into a fixed mixed schedule. On ConvNeXt, local
+kernel selection exceeded the fixed price on 135 images and
+compiled selection on none, with identical requests and predictions.
+
+\paragraph{Additional precision modes.}
+On EPYC 9V74 we retained both binary modes.
+We added partial INT8 (projection in convolutional blocks,
+channel or feed-forward MLP elsewhere) and bfloat16 (BF16) with
+FP32 outputs. The original prices stay fixed. Neither addition,
+alone or in combination, changed the required preview within a
+capture (Table~\ref{tab:transfer}).
 
 \begin{table}[htbp]
+ \caption{Two price captures (A/B) and 300 images per network.
+ Binding requests give $h$ and $E_0$ (in $\mu$s) for four modes.
+ The last columns compare optional dispatch with FP32 at batch one
+ on profile A.}
+ \label{tab:transfer}
  \centering\small
- \caption{ResMLP on 1,369 separate images (Xeon 6975P-C). For
- each image we divide the median fixed time by the median method
- time over three repeats. Excess counts images whose profiled
- cost exceeded that of the fixed schedule.}
- \label{tab:localprice}
- \setlength{\tabcolsep}{6pt}
- \begin{tabular}{@{}lrrr@{}}
+ \begin{tabular}{@{}lccrr@{}}
  \toprule
- Kernel selection & Median speedup & Correct & Excess\\
+ Network & $h$ (A/B) & $E_0$ (A/B) & Speedup & Correct (FP32/policy)\\
  \midrule
- Fixed schedule & 1.000 & 1,106 & 0\\
- One change, local & 1.024 & 1,108 & 483\\
- One change, compiled & 1.023 & 1,108 & 0\\
+ MobileNetV2 & 0/0 & 0/0 & 0.966 & 216/218\\
+ ConvNeXt-Tiny & 2/0 & 52.688/0 & 1.541 & 261/261\\
+ ResMLP-12 & 0/1 & 0/119.096 & 1.875 & 240/235\\
+ DeiT-Small & 0/0 & 0/0 & 1.720 & 253/254\\
  \bottomrule
  \end{tabular}
 \end{table}
 
-On the same images, compiled dispatch gave 1.052 on EPYC
-9V74 and 1.023 on EPYC 7763. With further changes, Xeon and EPYC 9V74 disagreed on
-20 predictions, 19 despite identical masks and kernel identifiers.
+In ResMLP B, adding BF16 raised $E_0$ from 15.272 to 119.096~$\mu$s. In ConvNeXt A,
+one future request reduced the four-mode excess to 1.774~$\mu$s.
 
-On two new EPYC 9V45 profiles, fixed, feedback and greedy
-(mask 7) produced identical programs. Savings over FP32 on
-1,000 inputs (28.86 and 14.22~s for one and two threads) did
-not cover setup (46.32~s)~\cite{artifact}.
+
+For optional dispatch, the 50th, 75th and 90th calibration ratios
+were upper limits for full INT8, partial INT8 and BF16, respectively.
+We applied Sect.~\ref{sec:return} online, keeping the final block
+in FP32. We divided median FP32 time by median policy time
+over two shuffled rounds per image. The median of these ratios
+includes changes in arithmetic. All four networks selected BF16.
+Only ResMLP used partial INT8 in this run. Its net loss of five
+correct classifications hides 30 changes in the predicted label.
+
+To isolate the benefit of skipping redundant tests, we used
+100 further images per network (Xeon 6975P-C). On MobileNetV2,
+only 400 of $1\,500$ tests could affect the selected entry.
+Omitting the others gave a median paired speedup of 1.152 over
+testing every nonfinal block, with identical output scores.
+FP32 was still faster. No tests could be skipped on the other
+networks. Static plans optimized without activation limits were
+faster than the adaptive policy on all four networks.
