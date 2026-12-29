@@ -1,11 +1,10 @@
 \section{Earliest Feasible Layout Decisions}
 \label{sec:theorem}
 
-Waiting for all surviving paths to agree can delay dispatch.
-Raise the cost of entering layout 1 in Fig.~\ref{fig:tiny} to 4.
-The totals become 0 and 7 for $A$, 4 and 4 for $B$. Even though
-the paths through the two layouts still differ, layout 0 is now
-optimal for either request.
+A tie can remove the need for lookahead. Raise the cost of
+entering layout 1 in Fig.~\ref{fig:tiny} to 4. The totals become
+0 and 7 for $A$, 4 and 4 for $B$. Layout 0 is now optimal for
+both requests, even though $B$ still permits two optimal paths.
 
 For a complete word $w$, let $U_i(f)$ be the minimum cost of a path
 from $p_0$ to layout $f$ just after block $i$. Set $U_0(p_0)=0$
@@ -89,22 +88,22 @@ order. Induction yields an optimum at the specified times.\qed
 
 \begin{corollary}[Two-word certificate]
 \label{cor:pair}
-An exact dispatcher with delay at most $h$ exists if and only if there
-is no cut $i$ and pair of words agreeing through $\min(n,i+h)$ with
+A delay bound $d$ permits exact dispatch if and only if no cut
+$i$ admits words $w,w'$ agreeing through $\min(n,i+d)$ with
 $A_i(w)=\{0\}$ and $A_i(w')=\{1\}$.
 \end{corollary}
 
 \begin{proof}
 The pair rules out any common action. In its absence every family in
 Eq.~\eqref{eq:common} at the stated length has a common layout. The
-deadlines $\min(n,i+h)$ are nondecreasing. By induction the earliest
+deadlines $\min(n,i+d)$ are nondecreasing. By induction the earliest
 dispatcher meets every deadline.\qed
 \end{proof}
 
-\paragraph{Magnitude of the Obstruction.}
+\paragraph{Cost of a wrong layout.}
 For two words as in Corollary~\ref{cor:pair}, put
 $D(w)=U_i(1)+V_i(1)-U_i(0)-V_i(0)$. Both cut layouts must be
-reachable since the prefixes agree. A dispatcher restricted to $h$
+reachable since the prefixes agree. A dispatcher restricted to $d$
 must pay at least $\min\{D(w),-D(w')\}>0$ above the offline cost on
 one of them. Adding request options at unchanged costs preserves
 every conflict, so the required lookahead cannot decrease.

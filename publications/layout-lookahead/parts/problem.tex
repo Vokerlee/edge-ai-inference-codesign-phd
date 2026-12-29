@@ -1,59 +1,51 @@
 \section{Introduction}
 
-During inference, a neural network executes groups of operations
-called blocks. We study chains in which the output values of each
-block, its activations, feed the next. Choosing the fastest
-implementation (kernel) for each operation can slow down the
-chain if successive kernels require different storage layouts.
+During inference, a neural network passes intermediate values
+(activations) between groups of operations called blocks. We study
+chains in which each block feeds the next. The runtime selects
+implementations, or kernels, for these operations. Even a fast
+kernel can slow down the chain if the next kernel needs the same
+values in a different memory order (layout).
 
-The available kernels depend on numerical precision. Our CPU
-tests use the original single-precision floating-point (FP32)
-operations as a baseline. For selected matrix products,
-an 8-bit integer (INT8) kernel quantizes the input at each call
-and returns FP32 values. This lets us change one product at a
-time while preserving the data types of adjacent operations.
+Consider two successive matrix products. Suppose the second
+has a floating-point kernel that reads contiguous rows and an
+integer kernel that reads contiguous columns. To avoid rearranging
+the matrix, the runtime must know which kernel will read it
+before the first product writes it. In this example, a request
+specifying the arithmetic of the second product settles that choice.
 
-Consider two such products in successive blocks. Suppose the
-second product's FP32 kernel expects rows and its INT8 kernel
-expects columns. To avoid a transpose, the first block must then
-know the precision requested for the second before storing its output.
-
-A precision request specifies which arithmetic a block must use.
-For requests arriving in sequence, we derive how far ahead the
-runtime must read to minimize total kernel and conversion cost
-(Sects.~2--4). If the next request depends on activations yet to
-be computed, waiting would prevent execution. We therefore also
-study optional changes that the runtime can decline (Sects.~5--6)
-and evaluate both settings on four classifiers (Sects.~7--9).
+We study how many future precision requests the runtime must
+see to minimize total kernel and conversion cost (Sects.~2--4).
+If a test of the first product's output determines whether the
+second may use lower precision, that information arrives too late.
+We therefore also study which optional changes the runtime can
+accept without exceeding a reference cost (Sects.~5--6).
 
 \subsection{Related Work}
 
-Layout optimizers can account for conversions between kernels
-\cite{anderson}, reuse by several consumers~\cite{layout} and
-mixed-precision training~\cite{campo}. Here one layout summarizes
-each boundary. Offline selection assumes known requests.
-Online Viterbi decoding~\cite{viterbi} can commit when surviving
-paths agree on a prefix. Section~3 shows why this can delay
-a decision even when one layout is optimal for every completion.
+Anderson and Gregg~\cite{anderson} model kernel choices and
+conversion costs by partitioned Boolean quadratic programming.
+With known requests our baseline is a chain instance of that
+problem. Other optimizers handle shared outputs~\cite{layout}
+and mixed-precision training~\cite{campo}. Here the runtime
+must commit before all requests are known.
 
-Regret determinization and weighted synthesis~\cite{regret,synthesis}
-compare an online path with the optimum. The delay in
-\cite{regret} bounds a difference in cumulative weights. Here
-delay counts future requests read before committing to a kernel.
-We use language inclusion~\cite{assumptions} to compare the sets of
-request sequences that dispatchers can handle. Comparing costs on
-a common stream~\cite{dominance} can miss the effect of a kernel
-change on later precision requests.
+Online Viterbi decoding~\cite{viterbi} can commit when surviving
+paths agree on their initial steps. Section~3 shows why this can
+wait longer than necessary. Work on weighted synthesis~\cite{regret,synthesis}
+compares online choices with an optimum. Delay in~\cite{regret}
+bounds a cost difference. We count future requests instead.
+We compare policies by the request sequences they admit~\cite{assumptions}
+and examine when a common input stream~\cite{dominance} fails
+to capture the effect of earlier decisions on later requests.
 
 \section{Request Streams and Irreversible Kernel Choices}
 \label{sec:model}
 
-Each block $i=1,\ldots,n$ receives a request $m_i$ specifying the
-precision of each controlled matrix product. For example, a bit
-mask assigns FP32 (0) or INT8 (1) per product. More generally
-the set $M_i$ of requests can be any nonempty finite set. We
-initially allow every sequence (word) $w=m_1\cdots m_n\in
-\words=\prod_i M_i$.
+At block $i=1,\ldots,n$, a request $m_i$ specifies the precision
+of each controlled matrix product. The set $M_i$ of possible requests
+is finite and nonempty. Initially we allow every request sequence
+(word) $w=m_1\cdots m_n\in\words=\prod_i M_i$.
 
 We limit storage to two layouts at each boundary (cut).
 For input layout $p\in\layouts$ and request $m_i$, retain the
@@ -63,25 +55,24 @@ integer, or $+\infty$ if unavailable. Each input and request must allow at least
 This reduction assumes that all candidates meet the requested
 numerical criteria and only $f$ affects future costs for fixed requests.
 
-For a fixed initial layout $p_0$ and finite terminal costs $g(f)$, the
-offline objective is
+Let $p_0$ be the initial layout, $p_i$ the layout after block $i$
+and $g(p_n)$ the finite cost of restoring the required final layout.
+Given the full word, the minimum total cost is
 \begin{equation}
  \opt(w)=\min_{p_1,\ldots,p_n\in\layouts}
  \left[\sum_{i=1}^{n}c_i(p_{i-1},m_i,p_i)+g(p_n)\right].
  \label{eq:path}
 \end{equation}
-A profile lists the costs for one configuration. We call their
-sum, including the final conversion $g$, the path price. A residual
-branch may close within a block. Overlap or sharing across cuts
-can invalidate this additive model.
+A profile lists the costs for one configuration. We call the sum
+along a path its price. Overlap across cuts can invalidate additivity.
 
-The dispatcher selects kernels deterministically given the profile,
-request sets and requests read so far. Before committing to block
-$i$ it reads through index $r_i(w)\ge i$. These indices cannot
-decrease. Exact dispatch attains
-Eq.~\eqref{eq:path} for every word. We seek the earliest exact
-decisions and the least uniform bound $h$ on the number of future
-requests read, or delay $r_i(w)-i$.
+The dispatcher selects kernels using the profile and requests read
+so far. It reads in order through index $r_i(w)\ge i$ before fixing
+block $i$, so these indices cannot decrease. We seek a deterministic
+dispatcher that attains Eq.~\eqref{eq:path} for every word (exact
+dispatch) as early as possible. Its delay is $r_i(w)-i$, the number
+of future requests read. Let $h$ be the smallest achievable uniform
+bound on this delay.
 
 \begin{figure}[t]
  \centering
@@ -96,8 +87,8 @@ requests read, or delay $r_i(w)-i$.
     \draw[flow] (b) -- node[below,sloped] {$A:3\quad B:0$} (t);
  \end{tikzpicture}
  \Description{Two paths pass through layouts 0 and 1. Request A gives total costs 0 and 4, while B gives 4 and 1. The second request reverses the optimal first exit.}
- \caption{Two blocks with a fixed first request. The second requires
- FP32 ($A$) or INT8 ($B$). Edge costs use a common unit.}
+ \caption{Two blocks with a fixed first request. The second requests
+ floating-point ($A$) or integer ($B$) arithmetic. Costs are illustrative.}
  \label{fig:tiny}
 \end{figure}
 
