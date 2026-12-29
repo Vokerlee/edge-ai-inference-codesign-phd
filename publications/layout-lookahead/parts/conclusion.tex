@@ -1,9 +1,10 @@
 \section{Conclusion}
 
 First test whether greedy dispatch already attains the offline
-price. Otherwise, separate binding requests that may require
-preview from optional approvals that may depend on past choices.
-For the latter, compare against the cheapest reference continuation.
+price. Binding requests may require preview. For live approvals,
+compare with the cheapest reference continuation. The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e9eba2d583ccaa82d45fa530940be881c5edb778/docs/layout-apply.md}{two-block example}
+shows how to convert a kernel price table into a dispatcher.
 Protect sensitive blocks on validation data. Compare one change
-with continued switching, checking both total time including setup
-and predictions on separate inputs.
+with continued switching on separate inputs, checking predictions
+and total time including setup.
