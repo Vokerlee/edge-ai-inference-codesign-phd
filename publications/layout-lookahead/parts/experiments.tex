@@ -167,27 +167,27 @@ Both methods admit all $2^{36}$ plans on seven profiles.
 \subsection{Limits of Schedule Changes}
 \label{sec:priceapplication}
 
-Adding pilot and primary captures at one and two threads gave
-24 ResMLP profiles. Each dispatcher
-admits every feasible word. We select the fixed schedule minimizing
-total cost over the specified profiles and all $4\,096$ equally
-weighted vote streams~\cite{artifact}.
+Four further captures (pilot and primary at one and two threads)
+gave 24 ResMLP profiles. Each dispatcher admits every feasible word.
+We minimize the fixed schedule's total cost over the profiles
+and all $2^{12}=4\,096$ equally weighted vote streams~\cite{artifact}.
 
-For whole blocks (masks 0 and 7) the 24-profile reference uses
-INT8 only on approval at blocks 1 and 6. Shared votes permit
-changes on $2\,368$ streams (matched policy). Allowing votes to
-diverge leaves $1\,024$ (feedback policy). Using all eight masks
-changes the reference. The corresponding counts fall from
-$2\,176$ to zero. A wider menu can leave less room for improvement.
+With whole-block masks 0 and 7, the reference uses INT8 on approval
+at blocks 1 and 6 only. Shared votes permit changes on $2\,368$
+streams (matched policy). The feedback policy allows votes to diverge.
+It first changes block 7 exactly when blocks 6 and 7 both
+receive approval. The other ten votes are free, giving $2^{10}=1\,024$
+streams. With all eight masks the reference changes and the counts
+fall to $2\,176$ and zero, respectively.
 
 \subsection{From Profile Prices to Inference}
 
 \paragraph{Activation criterion.}
-We approve INT8 when the maximum absolute input divided by its
-root mean square is at most the 75th smallest ratio on 100 FP32
+We approve INT8 if the ratio of peak absolute input to root mean
+square does not exceed the block's 75th smallest ratio on 100 FP32
 calibration images (first ten training filenames per class of
-Imagenette2-320~\cite{imagenette}). This test allows prediction
-changes. We score all 1,000 ImageNet classes using WordNet labels.
+Imagenette2-320~\cite{imagenette}). Predictions may change. We score
+all 1,000 ImageNet classes using WordNet labels.
 
 After six warm-ups we timed each policy once per image in random
 order unless specified. Two threads ran the network and controller
@@ -195,9 +195,9 @@ at batch one, excluding setup, preprocessing and verification.
 All hosts used the same primary two-thread prices.
 
 \paragraph{Effect of activation feedback.}
-On $3\,925$ validation images (EPYC 9V74), the matched mixed
-policy met its cost limit in replay but exceeded it on seven
-live inputs. On one, using INT8 at block 2 preceded new vetoes
+On $3\,925$ validation images (EPYC 9V74), the matched policy
+with all eight masks met its cost limit under replayed votes but
+exceeded it on seven live inputs. On one, using INT8 at block 2 preceded new vetoes
 at 7 and 12 and a price increase of $673\,204$~ns~\cite{artifact}.
 
 \paragraph{Sensitivity to the final block.}
@@ -208,12 +208,12 @@ The reference alone was correct on 288 images and the revision
 alone on 38. We therefore kept block 12 in FP32.
 
 \paragraph{Evaluation on separate inputs.}
-We fixed this restriction before evaluating the 24-profile policy
-on 5,000 training images (ranks 211--710 per class, held out from
-policy selection). On EPYC 9V74 only the $3\,680$ images using
-INT8 at block 6 qualified for a test at block 7. Of those, 538
-received a veto and $3\,142$ switched. We compared returning to
-the reference afterwards with allowing further changes.
+We then tested the 24-profile whole-block policy on 5,000 training
+images held out from policy selection (ranks 211--710 per class).
+Actual votes need not be equally frequent. On EPYC 9V74, block 6
+used INT8 on $3\,680$ images. Only these reached the block 7 test,
+with 538 vetoes and $3\,142$ switches. We compared resuming the
+reference after one switch with allowing further changes.
 
 \begin{figure}[htbp]
  \centering
@@ -263,13 +263,15 @@ Across 24 profiles, the limit held at 5\%. At 10\% it could fail
 on one profile. This comparison excludes activation tests~\cite{artifact}.
 
 \paragraph{Comparison with local kernel selection.}
-With the same precision rule, local and compiled choices agreed
-on all masks and predictions (Table~\ref{tab:localprice}).
+We kept the one-change rule and varied only kernel selection.
+Both methods issued identical masks and agreed on every prediction
+(Table~\ref{tab:localprice}).
 Both lowered the profiled price on all 886 inputs that switched
 block 7 to INT8. The other 483 inputs skipped that test (352)
-or vetoed INT8 (131). Compilation preserved the reference price
-on all 483. Choosing the cheapest current kernel including
-conversion added $28\,804$ to $195\,186$~ns on each of them.
+or vetoed INT8 (131). On all 483 the masks matched the reference, leaving only
+layout and kernel choices to affect price. Compilation preserved
+the reference price. Choosing the cheapest current kernel including
+conversion added $28\,804$ to $195\,186$~ns per image.
 Compilation gave no median speed advantage.
 
 \begin{table}[htbp]
