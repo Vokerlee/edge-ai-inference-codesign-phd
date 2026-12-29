@@ -264,10 +264,14 @@ Across 24 profiles, the limit held at 5\%. At 10\% it could fail
 on one profile. This comparison excludes activation tests~\cite{artifact}.
 
 \paragraph{Comparison with local kernel selection.}
-For the same single-change rule, taking the cheapest current
-kernel including conversion matched all compiled masks and
-predictions. Only compilation consistently met the cost limit
-(Table~\ref{tab:localprice}).
+With the same precision rule, local and compiled choices agreed
+on all masks and predictions (Table~\ref{tab:localprice}).
+Both lowered the profiled price on all 886 inputs that switched
+block 7 to INT8. The other 483 inputs skipped that test (352)
+or vetoed INT8 (131). Compilation preserved the reference price
+on all 483. Choosing the cheapest current kernel including
+conversion added $28\,804$ to $195\,186$~ns on each of them.
+This price difference gave no median speed advantage.
 
 \begin{table}[htbp]
  \centering\small
