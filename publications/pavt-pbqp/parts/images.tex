@@ -1,29 +1,32 @@
 \subsection{Exact and Approximate Search}
 
 \paragraph{Relative loss tolerance.}
-For each filter $j$ retain the rounded loss $A_j$ of proposal zero.
-Write $U$ for the current integer PBQP cost and $C$ for its
-minimum. To certify a relative tolerance $1/r$ for positive
-integer $r$, prune when the scaled lower bound reaches
+The graph stores changes in loss. To bound relative error,
+restore the rounded loss $A_j$ of proposal zero for filter $j$.
+The incumbent and optimum then have losses $A_j+U$ and $A_j+C$,
+where $U,C$ are their integer graph costs. For a tolerance
+$1/r$ with positive integer $r$, prune at a scaled bound of
 \[
  s\left(U-\left\lfloor\max(0,A_j+U)/(r+1)\right\rfloor\right).
 \]
-The cutoff cannot increase as $U$ falls. Thus at termination $sC$
-is at least the final cutoff, giving $r(U-C)\le\max(0,A_j+C)$.
+Decreasing $U$ by one reduces the floor by at most one.
+The cutoff never rises, so $sC$ cannot lie below its final value.
+For $A_j+U>0$ this gives $(r+1)(U-C)\le A_j+U$, hence
+$r(U-C)\le A_j+C$. Otherwise the cutoff forces $U=C$.
 
-An average can hide a violation. If two optimal filter losses
-are 100 each and a solver returns 102 and 100, their sum exceeds
-the optimum by 1\%, but the first filter exceeds it by 2\%.
-On inputs from exact export, updating two positions at a time
-(pair descent) met a 1\% aggregate tolerance on all 132 fitted layers yet violated it for individual
-filters in 26 layers~\cite{graphs}.
+Fix layer inputs and suppose all optimal losses are positive.
+Since filters can be chosen independently, their individual limits
+also protect any nonnegative weighted sum of losses. Multiply each inequality by its weight and
+add. Conversely, placing all weight on one filter requires its own
+limit. A single aggregate test can miss failures. On inputs from
+exact export, pair descent met a 1\% aggregate tolerance on all
+132 layers but violated it on 59 filters in 26 layers~\cite{graphs}.
 
 \paragraph{Cost of certification.}
-We next ran each method through the entire decoder, propagating
-its own outputs. For each of two calibration sets per decoder
-(A and B), we measured 12 paired exports. An independent exact
-search outside the timer supplied each filter's optimum on the
-inputs encountered by that method.
+Each method now propagates its own outputs, changing subsequent
+graphs. For each of two calibration sets per decoder (A and B)
+we timed 12 paired exports. An untimed exact search supplied
+the optimum on each method's actual inputs.
 
 \begin{table}[htbp]
  \caption{Peak excess over optimal filter loss and median paired
