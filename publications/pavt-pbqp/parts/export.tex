@@ -9,11 +9,11 @@ once yields $2\cdot33\cdot64=4\,224$ graphs.
 
 \paragraph{Parallel alternatives.}
 An OpenMP queue supplies one graph and one vertex order per
-task. With one order per graph, workers process distinct filters.
-Concurrent orders maintain distinct incumbents. The first task to prove optimality
-claims the graph atomically. Other tasks check for
-cancellation at entry and every 128 expansions. Reported times include preparation
-of all orders, including those subsequently cancelled.
+task. With one order per graph, workers solve distinct filters.
+Competing orders keep separate incumbents. The first proof
+claims the graph atomically. Rivals check for cancellation at
+entry and every 128 expansions. Batch setup prepares all orders
+and factors, including those of cancelled tasks.
 
 \paragraph{Exact baseline.}
 The comparison changes both the representation and the search
@@ -51,9 +51,10 @@ Figure~\ref{fig:batch} shows why fewer rounds can imply longer
 execution. On TAEF1, four competing orders reduced the
 round count from 623 to 328 thousand but occupied all workers
 on one filter. Batch time rose from 14.42 to 37.29~ms.
-With a queue of filters, volume ordering was fastest in all 15
-timing trials on EPYC 9V74 hosts (two cores with two threads each).
-Using four workers instead of one with this order accelerated
+On both decoders, volume beat the four-order race in all 15 trials
+on EPYC 9V74 hosts (two cores, two threads each). On TAEF1 the
+single fixed order beat volume twice. With volume, four workers
+instead of one accelerated
 search by $2.39\times$ and $2.24\times$, or $1.69\times$ and
 $1.67\times$ including setup~\cite{graphs}.
 
@@ -121,7 +122,7 @@ the fewest expansions among 32 fixed orders on graph $g$. We
 seek one schedule that certifies each of the 4,224 graphs within
 $2m_g$ ideal rounds~\cite{profiles}. Each worker and each order can
 perform at most one expansion per round. Switching is free.
-One worker follows volume throughout (Fig.~\ref{fig:states}).
+One worker runs the additional volume order throughout (Fig.~\ref{fig:states}).
 
 \input{figures/resident}
 

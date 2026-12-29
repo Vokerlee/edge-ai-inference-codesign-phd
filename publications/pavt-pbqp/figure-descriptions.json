@@ -16,5 +16,5 @@
     "fig:discard": "Seven backup orders share four workers. Discarding partial searches for orders 14 and 3 frees storage but requires 267 and 1474 repeated expansions, respectively.",
     "fig:seven": "The seventh worker begins with nine repetitions of a four-step sequence. Schedule A then alternates orders 3 and 15. Schedule B repeats orders 3, 5 and 3.",
     "fig:contrast": "Two ellipses have identical axis lengths but different orientations. A fixed linear term points along the weak direction of one quadratic form and the strong direction of the other.",
-    "fig:batch": "With four workers on TAEF1, racing four orders reduces the sum of ideal rounds from 623 to 328 thousand but increases measured batch time from 14.42 to 37.29 ms. One volume order per filter gives the shortest times for both decoders."
+    "fig:batch": "With four workers on TAEF1, racing four orders reduces the sum of ideal rounds from 623 to 328 thousand but increases measured batch time from 14.42 to 37.29 ms. One volume order per filter gives the lowest median batch time for each decoder."
 }
