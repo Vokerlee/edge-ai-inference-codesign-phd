@@ -1,24 +1,23 @@
 \begin{abstract}
-A neural network runtime may decide whether to use integer
-arithmetic only after inspecting a block's input. That decision
-can change the best memory layout for the preceding block. A
-dispatcher must then commit before it knows the next precision
-request.
+A neural network runtime may choose a product's precision only
+after observing the input to its block. Yet that choice can
+determine the cheapest memory layout for the preceding block. A
+dispatcher must then act before it knows the next request.
 
 For chains with two boundary layouts we characterize the earliest
-kernel choices that match the minimum total profiled cost of a
-planner with full knowledge of the requests. When preview is
-unavailable, we construct conditional menus that preserve the
-option to return to single precision after every prefix.
+kernel choices attaining the minimum total profiled cost with full
+knowledge of the requests. When the application can veto integer
+arithmetic, we derive the earliest safe change to a fixed schedule
+while retaining the option to return to single precision.
 
-We apply the menus to revise fixed schedules under runtime vetoes.
-A single policy identifies and realizes every stream on which
-additional integer products can be used without increasing the
-price on any specified profile. For a twelve-block ResMLP and 24
-launch profiles, the replacement strictly reduced the price on
-2,176 of 4,096 streams and preserved it on the rest. For two
-profiles the cheapest fixed schedule already admitted no change.
-Labeled inference tests show why a guarantee for identical vetoes
-must be complemented by measurements of prediction quality.
+A change may alter the activations that determine later votes. We
+derive a price bound that remains valid under independent future
+votes without a second inference. On 24 profiles of a twelve-block
+ResMLP, mixed changes were possible on 2,176 of 4,096 streams
+under identical votes and on none under independent future votes.
+Whole-block changes remained possible on 1,024 streams. In a
+labeled test the mixed policy for identical votes reduced elapsed
+time by a median paired factor of 1.11 but changed 123 of 3,925
+top-ranked predictions.
 \keywords{Kernel selection \and Tensor layout \and Online algorithms \and Lookahead}
 \end{abstract}

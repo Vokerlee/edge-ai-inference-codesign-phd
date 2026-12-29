@@ -1,13 +1,15 @@
 \section{Conclusion}
 
-First decide whether precision requests are binding. If they
-are, a pair of conflicting plans can certify that a decision
-requires preview. If the application can instead veto INT8 and
-allow additional integer products on approval, test the fixed
-schedule before adding conditional logic. In one two-profile
-case the existing channel-only choice admitted no safe change.
-Across 24 profiles we found a common replacement that strictly
-reduced the price on 2,176 of 4,096 streams and preserved it
-on the rest. The guarantee compares identical votes at fixed
-prices. Changes in later activations and measured execution
-times require separate checks on the target workload.
+First determine whether precision requests are binding. For a
+binding stream, conflicting optimal exits certify when a preview
+is necessary. If approval instead permits a choice, compare
+against the existing schedule one prefix at a time. An executable
+fallback to FP32 is necessary but does not by itself protect price.
+
+Use the matched comparison for an external stream that can be
+held fixed. If the controller observes changing tensors, the
+cheapest reference continuation supplies a stronger test. On
+the 24 profiles this distinction removed every mixed change but
+retained a whole-block change after two consecutive approvals.
+Then compare the predictions and elapsed times of both programs
+on the target workload before replacing the original schedule.
