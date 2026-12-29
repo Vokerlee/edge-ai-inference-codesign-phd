@@ -74,7 +74,11 @@ ideal rounds on TAEF1 from 363,104 to 287,363 but increased batch
 time by a factor of 2.93. Volume alone won all 21 rounds for
 each decoder with one to three backups~\cite{graphs}.
 
-On the other 2,079 channels per decoder, the frozen volume rule
+With four workers processing filters in channel order, launching
+all 32 backups on every unfinished graph at first idleness saves
+at most $3.11\%$ and $1.52\%$ of batch rounds over 33 layers~\cite{graphs}.
+
+On the 2,079 channels per decoder outside the development set, the frozen volume rule
 reduced expansions relative to physical order on 1,930 and 1,961
 graphs and increased them on 149 and 118. Four-worker speedups
 fell from $5.40\times$ and $3.54\times$ to $2.92\times$ and
@@ -114,19 +118,18 @@ on 64 of 66 development graphs by median time. Repricing all
 Require a proof by round $D_g=2m_g$ for each of the 4,224 graphs
 $g$. Here $m_g$ is its best expansion count among the same 32
 fixed orders~\cite{profiles}. Use one common timetable until the
-first proof. Each worker and each order can perform one expansion
-per round. Switching is free. One worker always follows the
-volume rule. It counts as one rule, whatever permutation it
-produces. Figure~\ref{fig:states} shows the first rounds.
+first proof, with at most one expansion per worker and per order
+in a round. Switching is free. A paused order retains its state until
+resumption. Retired orders cannot restart. One worker always
+follows volume, which counts as one rule. Figure~\ref{fig:states} shows the first rounds.
 
 \input{figures/resident}
 
-Volume misses seven graphs with disjoint sets of qualifying
-orders, so at least seven backups must appear. They need not
-all reside in memory at once. Order 15 retires after 18 rounds.
-Orders 0, 3, 6, 14, 17 and 20 share four backup workers.
-Including volume, the schedule meets all deadlines with
-eight rules, seven live states and five workers.
+Seven graphs missed by volume have disjoint sets of qualifying
+orders. This requires eight rules including volume. Without pauses
+seven workers are necessary and sufficient. With pauses five workers
+suffice for seven live states. Orders 3 and 17 occupy storage but
+no execution slots in the last interval shown.
 
 To prove the worker bound, assign nonnegative weights to graphs.
 For every order, require that all graphs it could finish on time
@@ -134,7 +137,8 @@ using $k$ slots by round $T$ have total weight at most $k$, for
 each $k$. Assign each graph to its winning order and sum. Total
 weight cannot exceed $pT$ on $p$ workers. On TAEF1 the weights
 sum to 30,710 by round 7,306, exceeding four workers' capacity
-of 29,224. The companion proves the storage minimum~\cite{graphs}.
+of 29,224. Packing each order at the start of its live interval shows why
+$q$ live states imply feasibility on $q$ uninterrupted workers~\cite{graphs}.
 
 \subsection{Worst Completion at Fixed Parallelism}
 
