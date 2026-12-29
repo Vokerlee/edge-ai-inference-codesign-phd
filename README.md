@@ -1,4 +1,4 @@
-# Energy-Efficient Inference PhD
+# Edge AI Inference Co-Design PhD
 
 **[Dissertation map](research/program/README.md)** · [Current question and plan](research/program/PLAN.md) · [Findings and limits](research/program/SYNTHESIS.md)
 
@@ -459,13 +459,14 @@ a separate serialized input read costs 2,304 model ticks against only
 ## Reproducing a repository snapshot
 
 The submodule at `code/tensor-inference-experiments` records one revision of
-the experiment code. For a particular result, follow the versioned report
+[Inference Tensor Graph Experiments](https://github.com/Vokerlee/inference-tensor-graph-experiments).
+For a particular result, follow the versioned report
 linked from the note or [comparison](code/README.md).
 
 Clone the repository with its submodules:
 
 ```sh
-git clone --recurse-submodules https://github.com/Vokerlee/energy-efficient-inference-phd.git
+git clone --recurse-submodules https://github.com/Vokerlee/edge-ai-inference-codesign-phd.git
 ```
 
 For an existing checkout, or after checking out a historical revision:
