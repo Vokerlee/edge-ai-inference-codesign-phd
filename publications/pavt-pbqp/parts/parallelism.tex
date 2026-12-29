@@ -99,7 +99,70 @@ divides channels within each proposal. Both retain up to four
 threads for tensor operations. Distributing orders gave
 $1.41\times$ and $1.26\times$ relative to serial selection.
 
-\subsection{Replication on a second host}
+\subsection{Matched export times with new calibration images}
+\label{sec:confirmexport}
+
+We replaced the eight photographs used for fitting with eight
+OpenCV photographs with distinct file hashes. Some had appeared
+in other studies. This tests the same rule on new calibration
+inputs for the same decoders. Image quality is evaluated separately
+in Sect.~\ref{sec:orders}.
+
+Both proposal construction and graph search used four workers.
+After one warm-up round, each host ran 12 rounds with all four
+methods in shuffled order. Within a host the hashes of the cost
+tables, assignments and files agreed in all trials. Each export
+solved $33\cdot64=2\,112$ graphs. Table~\ref{tab:confirmexport}
+separates three nested timing intervals.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Median seconds per decoder. Graph time includes search
+ and setup. Export includes graph time and all other stages through
+ file close. The three columns must not be added.}
+ \label{tab:confirmexport}
+ \begin{tabular}{@{}llrrr@{}}
+ \toprule
+ Decoder and host & Method & Search & Graph & Export\\
+ \midrule
+ TAESD3 & Elimination and split & 57.581 & 57.581 & 69.033\\
+ Xeon 6975P-C & Physical & 1.585 & 1.945 & 13.453\\
+ & Trace & 0.396 & 0.796 & 12.258\\
+ & Volume & 0.340 & 0.753 & 12.234\\
+ \midrule
+ TAEF1 & Elimination and split & 75.093 & 75.093 & 94.895\\
+ EPYC 9V74 & Physical & 1.016 & 1.383 & 21.188\\
+ & Trace & 0.317 & 0.729 & 20.506\\
+ & Volume & 0.275 & 0.699 & 20.479\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\paragraph{Reproducing the ratios.}
+In \texttt{confirm/} open the decoder's \texttt{volume.json}
+and skip its first record. In each remaining record divide the
+baseline time by the volume time for the same interval. Report
+the median of these 12 ratios. Dividing the two medians in
+Table~\ref{tab:confirmexport} need not give the same answer.
+
+For elimination and split (\texttt{reduced}), the graph time
+(\texttt{allocation}) ratios were 76.49 (range 75.46--77.32)
+on TAESD3 and 107.37 (105.93--108.04) on TAEF1.
+The export (\texttt{total}) ratios were 5.64 (5.51--5.80)
+and 4.64 (4.57--4.73). Even if search took no time,
+the exporter would still have to construct proposals, form
+tables and write the file.
+
+\paragraph{Changing only the position order.}
+Within residual search the physical order (\texttt{fixed}) gave
+export ratios of 1.104 and 1.035 relative to volume. Replacing
+physical order by trace (\texttt{spread}) as the baseline gave
+1.002 and 1.005. Both ranges for trace included one. These data
+support the choice of residual search over elimination and split
+on the measured fits. They do not establish that volume consistently
+gives faster exports than trace.
+
+\subsection{Replication with both decoders on each host}
 
 Both hosts ran both decoders on the same eight confirmation images.
 Table~\ref{tab:hostpairs} lists each host's runs in execution order.

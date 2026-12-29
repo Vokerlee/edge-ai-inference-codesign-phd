@@ -11,62 +11,125 @@ earlier development of the filter format. The same layer and channel
 can yield different graphs after refitting. Each comparison uses its
 own inputs and reference solution.
 
+\newcommand{\topicpage}[2]{\hyperref[#1]{#2} & \pageref{#1}\\}
 \begin{center}
-\begin{tabular}{@{}p{.70\linewidth}r@{}}
+\begin{tabular}{@{}p{.82\linewidth}r@{}}
  \toprule
- Topic & Page\\
+ \textbf{Solving a filter problem} & Page\\
  \midrule
- \hyperref[sec:localmoves]{Simultaneous changes at all nine positions} & \pageref{sec:localmoves}\\
- \hyperref[sec:beam]{Beam search and exact verification} & \pageref{sec:beam}\\
- \hyperref[sec:filtergap]{Stopping at a prescribed filter loss} & \pageref{sec:filtergap}\\
- \hyperref[sec:repairsample]{Verifying a minimum set of filter replacements} & \pageref{sec:repairsample}\\
- \hyperref[sec:worker]{Fitting a filter and measuring complete exports} & \pageref{sec:worker}\\
- \hyperref[sec:portfolios]{Order information and parallel search} & \pageref{sec:portfolios}\\
- \hyperref[sec:coverage]{Minimum number of orders for complete coverage} & \pageref{sec:coverage}\\
- \hyperref[sec:pause]{Minimum worker count with pausable orders} & \pageref{sec:pause}\\
- \hyperref[sec:minimax]{Worst completion and individual proof times} & \pageref{sec:minimax}\\
- \hyperref[sec:service]{Batch size and charges at search changes} & \pageref{sec:service}\\
- \hyperref[sec:fallback]{Guarantees on unseen inputs} & \pageref{sec:fallback}\\
- \hyperref[sec:protect]{Protection with seven workers after recalibration} & \pageref{sec:protect}\\
- \hyperref[sec:contrast]{Opposite orders with identical spectra} & \pageref{sec:contrast}\\
- \hyperref[sec:children]{Minimum work under perfect label ordering} & \pageref{sec:children}\\
- \hyperref[sec:packets]{Information lost in discrete costs} & \pageref{sec:packets}\\
- \hyperref[sec:files]{Conditions for byte-identical files} & \pageref{sec:files}\\
- \hyperref[sec:orders]{Evaluation on unseen images} & \pageref{sec:orders}\\
- \hyperref[sec:quartet]{Construction of filter candidates} & \pageref{sec:quartet}\\
- \hyperref[sec:reductions]{Reductions preserving optimality} & \pageref{sec:reductions}\\
- \hyperref[sec:prototype]{Scope of the CUDA prototype} & \pageref{sec:prototype}\\
+ \topicpage{sec:worker}{Filter inputs, data format and an executable example}
+ \topicpage{sec:packets}{Inner products missing from the discrete costs}
+ \topicpage{sec:localmoves}{Limits of changing two positions at a time}
+ \topicpage{sec:beam}{Beam search and exact verification}
+ \topicpage{sec:contrast}{Different orders for identical local spectra}
+ \topicpage{sec:children}{Minimum work under perfect label ordering}
+ \midrule
+ \textbf{Allocating parallel work} & \\
+ \midrule
+ \topicpage{sec:portfolios}{Several orders competing on one graph}
+ \topicpage{sec:coverage}{Number of orders needed to meet all deadlines}
+ \topicpage{sec:pause}{Minimum worker count with suspended searches}
+ \topicpage{sec:minimax}{Worst completion and individual proof times}
+ \topicpage{sec:service}{Batch size and switching costs}
+ \topicpage{sec:fallback}{Fallback guarantees on new inputs}
+ \topicpage{sec:protect}{Protecting an existing schedule after recalibration}
+ \midrule
+ \textbf{Exporting and validating a decoder} & \\
+ \midrule
+ \topicpage{sec:filtergap}{Stopping at a prescribed filter loss}
+ \topicpage{sec:repairsample}{Minimum number of filter replacements}
+ \topicpage{sec:confirmexport}{Complete export with new calibration images}
+ \topicpage{sec:orders}{Image quality on separate evaluation inputs}
+ \topicpage{sec:files}{Conditions for byte-identical files}
+ \midrule
+ \textbf{Earlier designs and controls} & \\
+ \midrule
+ \topicpage{sec:quartet}{Construction of filter candidates}
+ \topicpage{sec:reductions}{Simultaneous changes and conditions for exact reductions}
+ \topicpage{sec:prototype}{Scope of the CUDA prototype}
  \bottomrule
 \end{tabular}
 \end{center}
 
-\paragraph{Reading the measurements.}
-Expansion counts describe search work. The time to the first proof
-in a race excludes work by other orders in the ideal calculation.
-Measured batch time includes that contention. Export timing includes
-the rest of fitting and ends at file close. None of these quantities
-measures inference speed. Use the accompanying
-\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e9eba2d583ccaa82d45fa530940be881c5edb778/docs/pbqp-paper.md}{reproduction guide}
-for input files and executable checks.
+\paragraph{Interpreting the results.}
+A count of expansions describes search work. Completion time in
+an ideal race counts rounds up to the first proof. Actual batch
+time includes contention. Export time includes the rest of fitting
+through file close. None measures inference speed.
 
-\paragraph{Two interactive checks.}
-The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e9eba2d583ccaa82d45fa530940be881c5edb778/docs/pbqp-witness.html}{filter explorer}
-recomputes the cost of each subset of a proposed change. Start
-with the nine-position example. Adding the missing change gives
-an improvement. Undoing any one position removes it.
+\paragraph{Inspecting examples.}
+Download the \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e9eba2d583ccaa82d45fa530940be881c5edb778/docs/pbqp-witness.html}{filter explorer}
+and undo any one change in the nine-position example. The
+improvement disappears. In the
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e9eba2d583ccaa82d45fa530940be881c5edb778/docs/pbqp-portfolio.html}{order explorer},
+disabling the graph-dependent order increases the smallest set
+meeting the TAEF1 target from eight orders to eighteen. Both files
+run offline. The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e9eba2d583ccaa82d45fa530940be881c5edb778/docs/pbqp-paper.md}{reproduction guide}
+lists the inputs and commands.
 
-The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e9eba2d583ccaa82d45fa530940be881c5edb778/docs/pbqp-portfolio.html}{order explorer}
-shows which filters meet the twofold expansion target. Try disabling
-the graph-dependent order. On TAEF1 the smallest set grows from
-eight orders to eighteen. Each explorer runs as a standalone HTML file.
+\clearpage
+\section*{How to verify the main results}
+\label{sec:readproofs}
 
-\paragraph{Study boundaries.}
-The development replay has one graph per layer and decoder.
-The complete comparison includes all 64 channels of each layer.
-The confirmation replaces every calibration photograph. Earlier
-experiments on the file format and fitting rules provide controls
-for how the final candidates were constructed. Their timings and
-image errors should be interpreted within each individual comparison.
+Use the verification archive accompanying the article~\cite{graphs}.
+After extraction, run \texttt{python verify.py 5} with Python 3.12
+to check the export records. Replace 5 by the number in the last
+column below to select another check. These checks validate stored examples and measurements
+without retiming the exporter.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llr@{}}
+ \toprule
+ Claim under review & Supporting material & Check\\
+ \midrule
+ Limits of pair descent & \hyperref[sec:radiusdata]{Distance to improvement} & 5\\
+ Identical spectra and different trees & \hyperref[sec:contrast]{Order ambiguity} & 7\\
+ Export with a compact representation & Table~\ref{tab:worker} & 30\\
+ Five workers with paused orders & \hyperref[sec:pause]{Worker lower bound} & 3\\
+ New calibration inputs & \hyperref[sec:confirmexport]{Matched export times} & 5\\
+ Image error against two targets & Table~\ref{tab:cohorts} & 24\\
+ One-percent limit on fixed inputs & Table~\ref{tab:relative-filter} & 28\\
+ One-percent limit during refitting & Table~\ref{tab:costofproof} & 30\\
+ Minimum replacements in one layer & Table~\ref{tab:retain-minimum} & 32\\
+ \bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{One comparison at a time.}
+The same pair of model names occurs in several experiments.
+A speedup is meaningful only after fixing the input set, host,
+baseline and timed interval. For example, the worker comparison
+in Table~\ref{tab:schedules} uses physical order in both runs.
+The solver comparison in Table~\ref{tab:confirmexport} holds the
+worker count at four. A solver change cannot be credited to
+an increase in workers.
+
+\paragraph{A filter count depends on the input.}
+A decoder contributes $33\cdot64=2\,112$ filter decisions.
+Replaying the same filter index after refitting earlier layers
+can produce a different graph. In particular, two experiments
+with $8\,448$ decisions each answer different questions.
+
+\begin{itemize}
+ \item On inputs from exact fitting, pair descent violated the
+  one-percent limit on $16+22+10+11=59$ filters.
+ \item When pair descent supplied the inputs to subsequent layers,
+  it violated that limit on $24+24+15+3=66$ filters. Each violation
+  was checked against an independently computed optimum for the
+  inputs actually encountered.
+\end{itemize}
+
+The counts must not be added or interpreted as a causal estimate
+of the effect of replacing one layer. The 177 cases in the
+\hyperref[sec:radiusdata]{distance study} are strict misses of the
+optimum, with no tolerance applied. That study uses two decoders and counts every positive gap.
+
+\paragraph{Choosing an output file.}
+The local certificate controls a rounded filter objective. To select
+a file for its image quality, compare the candidate files on common
+latents and specify the reference images. Section~\ref{sec:orders}
+examines that separate decision.
 
 \clearpage
 \setcounter{tocdepth}{1}
