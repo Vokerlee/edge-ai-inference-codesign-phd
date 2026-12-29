@@ -13,20 +13,20 @@ still has its zero completion on each profile. Restrict each
 dispatcher to the common choices. Its optimal routes are unchanged.
 
 \paragraph{Admissible schedule modifications.}
-An option in a menu still requires permission to use INT8.
-Before block $i$, the application supplies a vote $a_i$.
+The dispatcher can now realize each word in $L$ optimally.
+To select a word, the application supplies a vote $a_i$ before block $i$.
 A veto ($a_i=0$) forces FP32. On approval ($a_i=1$) the existing
 schedule uses a fixed mask $h_i$. Thus its issued word is
 $b(a)=(a_1 h_1,\ldots,a_n h_n)$. Require $b(a)\in L$ for
-every bit stream $a$. A revised dispatcher may set additional
-bits on approval if the application permits them. It must
-retain all set bits of $b(a)$ and issue $m\in L$ satisfying
+every bit stream $a$. On approval the dispatcher may add permitted INT8
+products. For the same votes it must keep all set bits of $b(a)$
+and issue $m\in L$ satisfying
 \begin{equation}
  \opt_j(m)\le\opt_j(b(a))\qquad\text{for every profile }j.
  \label{eq:replacement}
 \end{equation}
-First suppose both policies receive the same votes. We seek a
-change on every stream where some admissible policy can make one.
+We first seek a change on every shared vote stream where some
+admissible policy can make one.
 
 \paragraph{Construction.}
 At cut $i$ keep the issued prefix $u$ and the reference prefix

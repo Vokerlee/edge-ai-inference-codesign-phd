@@ -3,7 +3,9 @@
 
 \subsection{Two Attainable Continuation Values}
 
-Let $d_i=V_i(1)-V_i(0)$ be the additional cost of starting the
+Directly testing Eq.~\eqref{eq:common} may require exponentially many
+completions. With two layouts, one cost difference captures the effect
+of each suffix. Let $d_i=V_i(1)-V_i(0)$ be the additional cost of starting the
 remaining suffix in layout 1 relative to layout 0. Given the current request $m$, Eq.~\eqref{eq:back} gives
 $d_{i-1}=F_{i,m}(d_i)$, where
 \begin{equation}
@@ -12,12 +14,10 @@ $d_{i-1}=F_{i,m}(d_i)$, where
  \min_f\{c_i(0,m,f)+f d\}.
  \label{eq:update}
 \end{equation}
-Each minimum is a constant, a line of slope one, or the minimum of
-these two. Its slope can only decrease from one to zero. The difference
-in Eq.~\eqref{eq:update} is therefore monotone, with direction determined
-by the order of the two breakpoints. A missing exit corresponds to a
-breakpoint at infinity. In particular, a change of monotonicity between
-different requests causes no difficulty.
+Each minimum has slope one or zero, with at most one drop
+from one to zero. Their difference is monotone, with direction
+set by the order of the breakpoints. A missing exit puts a
+breakpoint at infinity. The direction may vary by request.
 
 Let $\ell_i$ and $u_i$ denote the least and greatest attainable $d_i$
 over all suffixes after $i$. Start with
@@ -108,8 +108,8 @@ A controller reading the current activation may be unable to
 supply the next mask. To avoid waiting, restrict the menu before
 launch. Choose a nonempty set $S_i\subseteq M_i$ per block to
 maximize $\prod_i |S_i|$ subject to exact immediate dispatch
-for all words in $\prod_i S_i$. Each known price table (profile) uses
-the same menus but may select different kernels.
+for all words in $\prod_i S_i$. Profiles share the menus but may use
+different kernels.
 
 \paragraph{Recurrence.}
 For each suffix retain its attainable endpoints and the set of

@@ -7,15 +7,15 @@ integer (INT8) kernel if the activation range permits it.
 Otherwise it requires single precision (FP32). If the two kernels
 expect different layouts, the first choice may force a transpose.
 
-With all precisions known, the runtime can minimize the sum of
-kernel and conversion costs in advance. If requests arrive in
-sequence, we determine exactly how many future requests suffice
-to match this minimum (Sects.~2--4). When the next request
-depends on the current output, even one step of lookahead can
-be impossible. We then derive which INT8 choices to offer while
-preserving an FP32 fallback and how to extend a reference schedule
-(Sects.~5--6). We evaluate both decisions on chains with two layouts
-per boundary (Sects.~7--9).
+If precision requests are binding, the runtime chooses only the
+kernels and layouts. With all requests known it minimizes total
+kernel and conversion cost. For streaming requests we derive how
+far ahead it must read to match this minimum (Sects.~2--4).
+When the next request depends on the current output, preview can be impossible.
+We then allow the runtime to decline INT8, deriving which options
+preserve an FP32 fallback and how to extend a reference schedule
+(Sects.~5--6). We evaluate both settings on chains with two
+layouts per boundary (Sects.~7--9).
 
 \subsection{Related Work}
 
@@ -76,19 +76,17 @@ offline objective is
  \left[\sum_{i=1}^{n}c_i(p_{i-1},m_i,p_i)+g(p_n)\right].
  \label{eq:path}
 \end{equation}
-The terminal term charges the final conversion to the required layout.
-Total profiled cost is additive by assumption. Overlap, interference
-between kernels and storage shared across a cut require more state.
-A residual branch is allowed inside a block if its costs and outputs
-have been resolved before the next cut.
+A profile specifies all these costs for one configuration, including
+the final conversion $g$. They are additive by assumption. Cut $i$
+is the boundary after block $i$. Overlap, interference or storage
+shared across a cut can require more state. A residual branch may
+be internal to a block if resolved before its output cut.
 
 \paragraph{Observation Model.}
 The dispatcher knows the tables, terminal costs and alphabets in advance.
-It reads requests in order, never discards information and may read extra
-letters before committing to the next transition. It must read at least
-through $i$ before choosing block $i$. Let $r_i(w)$ be the last index
-read at that time. The indices are nondecreasing. The delay at this
-cut is $r_i(w)-i$, measured in future requests. A dispatcher is exact
+It reads requests in order and retains the prefix. Let $r_i(w)\ge i$
+be the last index read when committing to block $i$. These indices are
+nondecreasing. The delay at this cut is $r_i(w)-i$, measured in future requests. A dispatcher is exact
 if its path attains Eq.~\eqref{eq:path} for every word. We seek the
 pointwise smallest $r_i(w)$ achievable by an exact dispatcher.
 A second question asks for the least uniform bound $h$ on all delays.

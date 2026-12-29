@@ -1,12 +1,11 @@
 \section{Immediate Dispatch with an FP32 Fallback}
 \label{sec:return}
 
-Suppose the controller must remain free to select FP32 for the
-rest of the network. Write 0 for the corresponding request.
-Require that after every allowed prefix $u$, including the empty
-prefix, the word
-$u0^{n-|u|}$ also be allowed. This condition permits a later
-return to low precision. It cannot undo earlier rounding.
+Section~\ref{sec:design} fixed each menu before launch. Now let
+earlier requests determine the menu, always allowing FP32
+(mask 0) for all remaining blocks. For every allowed prefix $u$,
+including the empty prefix, require $u0^{n-|u|}$ to be allowed.
+Returning to FP32 cannot undo earlier rounding.
 
 \paragraph{Example.}
 Use Fig.~\ref{fig:tiny} for a first request of 0, with $A=0$

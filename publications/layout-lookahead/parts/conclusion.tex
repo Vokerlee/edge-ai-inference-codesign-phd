@@ -5,7 +5,8 @@ agree up to a decision deadline but require opposite layouts.
 With optional INT8, the
 \href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/eb9e52c2c86e661f02562ae4d191ab5f3d072ba9/docs/layout-apply.md}{two-block example}
 shows how to preserve a price bound despite divergent votes.
-On ResMLP compilation avoided 483 violations without improving
-median speedup. Test latency and predictions separately.
+On ResMLP, compilation avoided 483 profiled cost violations
+without improving median speedup over local selection. Latency
+and prediction quality require separate measurements.
 Extending the conflict test to branches would require tracking
 the layouts of all live tensors.
