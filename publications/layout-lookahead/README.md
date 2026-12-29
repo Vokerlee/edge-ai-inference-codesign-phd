@@ -17,9 +17,9 @@ Both guarantees concern an additive price table.
 
 | Result | Interpretation | Verification |
 | --- | --- | --- |
-| [Four classifiers](parts/transfer.tex) | ConvNeXt needed up to four requests. BF16 increased the cost of missing information in ResMLP without increasing the minimum preview. On MobileNetV2, skipping 1,100 tests improved latency over testing every block, yet FP32 remained faster. | [Profiles, all paths and paired measurements, check 64](https://github.com/Vokerlee/inference-tensor-graph-experiments/tree/fb2fc4e07bc341b3778e7739996d3fff7d7d6717/reports/statistics/2026-12-28-layout-dispatch/transfer) |
+| [Four classifiers](parts/transfer.tex) | ConvNeXt needed up to four requests. BF16 increased the cost of missing information in ResMLP without increasing the minimum preview. On MobileNetV2, skipping 1,100 tests improved latency over testing every block, yet FP32 remained faster. | [Profiles, all paths and paired measurements, check 64](https://github.com/Vokerlee/inference-tensor-graph-experiments/tree/e5c825bea8ccf37278ecda74b6e7a461423b7722/reports/statistics/2026-12-28-layout-dispatch/transfer) |
 | [Optional changes](#choose-the-dispatch-contract) | One extra test covered every eligible stream for the protected 24-profile example. On 5,000 images 16 top predictions changed with no net change in correct answers. | Analyze the votes and validate predictions separately, checks 54 and 57–59 |
-| [Stability of one change](parts/vetoes.tex) | Across 24 profiles the cost ordering of the fixed paths survived independent price errors of 5%. Across three captures on the same 1,369 images the median paired speedup ranged from 1.023 to 1.052. | [Price margins and repeated executions, check 63](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/fb2fc4e07bc341b3778e7739996d3fff7d7d6717/reports/statistics/2026-12-28-layout-dispatch/labeled/policies/README.md#stability-of-the-price-comparison-and-repeated-execution) |
+| [Stability of one change](parts/vetoes.tex) | Across 24 profiles the cost ordering of the fixed paths survived independent price errors of 5%. Across three captures on the same 1,369 images the median paired speedup ranged from 1.023 to 1.052. | [Price margins and repeated executions, check 63](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/e5c825bea8ccf37278ecda74b6e7a461423b7722/reports/statistics/2026-12-28-layout-dispatch/labeled/policies/README.md#stability-of-the-price-comparison-and-repeated-execution) |
 | [Keeping earlier layouts](parts/vetoes.tex) | Allowing 4,074 ns above the new optimum raised coverage from 1,024 to 2,560 of 4,096 streams while keeping the fixed price as an upper bound. | Compare total runtime, decisions and predictions across hosts, checks 60–62 |
 | [Immediate execution](#immediate-execution) | Optimize the precision sets when the next activation is unavailable. Within-block dependencies support over 72 times as many plans as independent flags. | Two optimality checks, 200 paired executions and all blockwise price combinations |
 | [Release times](#release-times) | Future prices and future requests carry different information. In 32 captures a single extra price table recovers the earliest release times, while some decisions still need three future requests. | Exact prefix counts and local certificates |
@@ -115,6 +115,14 @@ To audit the four-network study, extract the verification kit and run
 optimality after every possible activation band and compares the
 per-image latency ratios with the archived summary. The full-network
 controls compare observation, execution and numerical quality separately.
+For the BF16 feedback test in the supplement, check 64 compares
+the same two compiled tables first with shared activation bands and
+then with separate bands after the first differing kernel. The
+`bands/replay.json` record contains the bounds under both price
+captures and the image and threshold for the largest reversal.
+On DeiT, using the original bands would predict a saving for that
+image. Recomputing the bands during inference reversed its sign.
+
 For Table 2, `bands.<network>.graded` in the archived `summary.json`
 gives the paired ratio against FP32 and `graded_vs_partial` gives the
 ratio against the same INT8 thresholds without BF16. For the ConvNeXt

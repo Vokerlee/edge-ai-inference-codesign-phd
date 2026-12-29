@@ -374,3 +374,99 @@ It was faster in the median than live on every network. FP32, static
 and live all classified 71, 84, 83 and 83 images correctly in table
 order. Live changed one MobileNetV2 prediction relative to FP32.
 Equal totals on this subset do not certify equal accuracy.
+
+\subsection{When replay understates the cost of a new mode}
+\label{sec:bandreplay}
+
+Consider adding BF16 to Partial while keeping the two INT8 thresholds.
+We compare the prices of the resulting policies. A frozen replay
+supplies both programs with the same sequence of bands. Here a band
+is one of the four intervals determined by the three thresholds.
+The live programs compute their bands separately. Their inputs
+to a later test can differ.
+
+\paragraph{Exact comparison on a common sequence.}
+For each program, a state $x$ includes its table row and input
+layout. At block $i$ and band $a$, let $T_i(x,a)$ and $c_i(x,a)$
+denote its successor and kernel price. Superscripts $P$ and $G$
+denote Partial and Graded. For a state pair $(x,y)$ let
+$D_i(x,y)$ be the largest remaining Graded price minus Partial
+price on a common band sequence. With $g$ denoting layout
+restoration,
+\begin{align*}
+ D_{n+1}(x,y)&=g^G(y)-g^P(x),\\
+ D_i(x,y)&=\max_a\bigl\{c_i^G(y,a)-c_i^P(x,a)
+      +D_{i+1}(T_i^P(x,a),T_i^G(y,a))\bigr\}.
+\end{align*}
+At a fixed band the next state pair is determined. Induction
+therefore gives both an attainable maximum and an upper bound
+on every allowed sequence. This is attainment in the finite
+model. A given network need not produce every band sequence.
+The forward implementation in check 64 retains the two extreme
+prefix differences per state pair. Its work is proportional to the
+number of reachable pairs times the number of bands.
+
+For a specific recorded Partial path, fix each observed band and
+leave every omitted test unrestricted. This bounds all completions
+without imputing values. If the upper bound is nonpositive but the
+live difference is positive, no common completion explains that
+increase. Conversely a positive lower bound means a price increase
+already occurs on every common completion. In the remaining case
+the interval alone does not distinguish the explanations.
+
+\paragraph{A bound allowing feedback.}
+Before the first differing kernel, identical input tensors and
+deterministic execution imply equal bands. After it, maximize
+over separate bands for the two tables. A Boolean state records
+whether the kernels have differed. The same induction applies.
+A nonpositive maximum certifies dominance even with feedback.
+A positive maximum can overestimate the live difference since
+independent future bands may be physically impossible.
+
+\begin{table}[htbp]
+ \caption{Graded minus Partial on profile A in ms. Maxima use
+ a common stream, separate streams after divergence, or the 300 live
+ inputs. The last columns count live price increases and how many
+ of those inputs also took longer in the paired timing.}
+ \label{tab:bandreplay}
+ \centering\small
+ \begin{tabular}{@{}lrrrrr@{}}
+ \toprule
+ Network & Common & Separate & Live & Increases & Slower\\
+ \midrule
+ MobileNetV2 & 0 & 0.389 & 0.036 & 2 & 2\\
+ ConvNeXt & 0 & 27.188 & 0 & 0 & 0\\
+ ResMLP & 0 & 15.398 & 0 & 0 & 0\\
+ DeiT & 0 & 24.583 & 5.508 & 21 & 20\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The common maximum in Table~\ref{tab:bandreplay} is zero on
+all four networks, yet 23 live differences are positive. Each of
+those pairs records a different band at a later block tested by
+both programs. The bound allowing independent bands does cover
+all live paths but also permits large losses on networks where we
+observed none. These differences exclude the cost of observing an
+activation. Both programs remain within the separate FP32 price
+bound at the original prices.
+
+\paragraph{Tracing the largest increase.}
+On DeiT input \texttt{n02102040\_1782.JPEG}, block 1 used partial
+INT8 under Partial and BF16 under Graded. At block 2 the input
+ratios were 21.8215 and 21.7238. They straddled the first
+threshold, 21.8021. The respective choices were partial and
+full INT8. Graded returned to FP32 for the last seven blocks.
+Replaying the Partial bands gave Graded a saving of 4.199~ms.
+With live bands its price instead rose from 37.434 to 42.942~ms.
+Both programs predicted the same class. The figures summarize
+the full paths and cannot isolate the effect of just block 2.
+
+Repricing those same paths on capture B left 21 DeiT increases,
+all requiring different bands. On MobileNetV2 it raised the
+count to 25. For 23 of those, every completion of the Partial
+observations already gave an increase at the new prices.
+The remaining two required different bands. Thus a change in
+prices can break common-stream dominance without changing the
+executed paths. Check 64 records both comparisons in
+\texttt{bands/replay.json}~\cite{artifact}.

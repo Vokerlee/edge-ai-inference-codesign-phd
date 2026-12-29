@@ -1,12 +1,11 @@
 \section{Discussion and Conclusion}
 
-For two layouts, two indistinguishable sequences requiring
-opposite exits certify insufficient preview. With optional modes,
-a runtime can retain an optimal FP32 continuation and omit tests
-whose outcomes cannot change dispatch. These guarantees concern
-a fixed cost table. They prevented price violations on ResMLP
-and ConvNeXt without a corresponding median speed advantage over
-local selection. When deploying a new model, first check whether
-the local rule already meets the price tolerance. If it does,
-compilation may still eliminate observations. Validate predictions
-separately and include a static timing control whenever admissible.
+A conflict between two request sequences certifies insufficient
+lookahead for two layouts. Exact layout selection for a given
+sequence cannot predict how a new kernel changes future requests.
+For deployment, first check whether local selection meets the
+profiled cost tolerance. If it fails, compute the required preview
+or restrict optional changes. Test the resulting policy with live
+activations, check prediction quality and time a static plan when
+permitted. On ResMLP and ConvNeXt, enforcing a price limit gave
+no corresponding median speed advantage over local selection.
