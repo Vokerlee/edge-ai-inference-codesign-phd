@@ -33,7 +33,7 @@ jobs:
             - name: Install the template fonts and TeX packages
               run: |
                   sudo apt-get -qq update
-                  sudo apt-get install -y --no-install-recommends latexmk texlive-latex-recommended texlive-latex-extra texlive-pictures texlive-fonts-recommended texlive-fonts-extra poppler-utils qpdf cm-super-minimal
+                  sudo apt-get install -y --no-install-recommends latexmk texlive-latex-recommended texlive-latex-extra texlive-pictures texlive-fonts-recommended texlive-fonts-extra texlive-plain-generic tex-gyre poppler-utils qpdf cm-super-minimal
             - name: Check manuscript text, references, fonts and descriptions
               run: |
                   make intels
