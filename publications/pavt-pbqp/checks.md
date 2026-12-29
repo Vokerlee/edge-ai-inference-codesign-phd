@@ -30,7 +30,28 @@ Times cover the graph stage only. Check 29 covers unknown channel
 weights, fixed-cardinality subsets and the minimum number of filter
 substitutions on frozen inputs.
 
+## Reusing an existing layer
+
+[Inputs and proof procedure](parts/workers.tex) · [Capture records](https://github.com/Vokerlee/tensor-inference-experiments/tree/e9eba2d583ccaa82d45fa530940be881c5edb778/reports/statistics/2026-12-28-pbqp-export/compact)
+
+Check 30 follows each method through its own export. The 66 violations
+of the one-percent filter limit refer to the pair-descent inputs in
+that run. The 59 in check 28 belong to an earlier frozen comparison.
+Check 32 fixes the inputs for each layer and finds the minimum set of
+edits to a given assignment. The count falls from 327 at exactness to
+54 at one percent. The independent integer audit covers all 64 channels
+of the worked example. For the other layers check 32 uses saved costs.
+
+Check 33 compares channel identities across three captures. The sets of
+66, 54 and 65 edits have only 26 entries in common. Recheck a changed
+input before reusing a list. A layer certificate does not cover later
+layers after updating their inputs.
+
 ## Parallel search controls
+
+Check 31 bounds the potential benefit of starting additional searches
+only once a worker becomes idle. Its unit is an expansion round. Use
+check 5 for elapsed export time.
 
 [Scheduling costs](parts/service.tex) · [Periodic dispatch and search changes](https://github.com/Vokerlee/tensor-inference-experiments/blob/5d95cc89c9cd917ff5e050ac79827a5e593980f1/reports/statistics/2026-12-28-pbqp-geometry/races/schedules/service.md)
 
