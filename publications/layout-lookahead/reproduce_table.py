@@ -1,6 +1,7 @@
 """Reproduce the kernel selection comparison from paired image records."""
 
 import argparse
+from collections import defaultdict
 import csv
 import gzip
 import json
@@ -53,11 +54,40 @@ def compare_images(archive, pairs):
         yield [name, f"{median(ratios[key]):.3f}", f"{correct[key]:,}", f"{excess[key]:,}"]
 
 
+def vote_groups(archive):
+    """Distinguish a skipped test from a veto, then compare price and time."""
+    yield ["Block 1", "Block 6", "Block 7", "Images", "Fixed price ns",
+           "Local minus fixed ns", "Compiled minus fixed ns",
+           "Local slower", "Compiled slower"]
+    groups = defaultdict(list)
+    for filename, _, methods in image_records(archive):
+        votes, tests = methods["once"][:2]
+        decisions = tuple(str((votes >> i) & 1) if tests & (1 << i) else "-"
+                          for i in (0, 5, 6))
+        first, sixth, seventh = decisions
+        if "-" in (first, sixth) or (seventh == "-") != (sixth == "0"):
+            raise ValueError(f"Unexpected activation tests for {filename}")
+        fixed, local, compiled = (methods[k] for k in ("fixed", "hand", "once"))
+        key = (*decisions, fixed[3], local[3] - fixed[3], compiled[3] - fixed[3])
+        baseline = median(fixed[-1])
+        groups[key].append((median(local[-1]) > baseline, median(compiled[-1]) > baseline))
+    for (first, sixth, seventh, fixed, local, compiled), times in sorted(groups.items()):
+        local_slower, compiled_slower = zip(*times)
+        yield [first, sixth, seventh, len(times), fixed, local, compiled,
+               sum(local_slower), sum(compiled_slower)]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pairs", action="store_true", help="show individual image comparisons")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--by-vote", action="store_true", help="compare paths by approval history")
+    mode.add_argument("--pairs", action="store_true", help="show individual image comparisons")
     args = parser.parse_args()
     output = csv.writer(sys.stdout, lineterminator="\n")
+    if args.by_vote:
+        with ZipFile(KIT) as archive:
+            output.writerows(vote_groups(archive))
+        return
     if args.pairs:
         output.writerow(["Image", "Method", "Label", "Prediction", "Round 1 ns", "Round 2 ns",
                          "Round 3 ns", "Ratio", "Reference price ns", "Price ns", "Optimum ns"])
