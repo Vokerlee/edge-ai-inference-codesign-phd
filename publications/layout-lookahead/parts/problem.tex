@@ -1,19 +1,21 @@
 \section{Introduction}
 
-Consider two consecutive blocks of a neural network. The first
-can store its output matrix by rows or by columns. The second
-can use an 8-bit integer (INT8) kernel if the activation range
-permits it. If this kernel needs a different layout from the
-single-precision (FP32) kernel, choosing the wrong layout in
-the first block can force a transpose. Yet the range is known
-only after the first block has produced its output.
+A neural network runtime chooses a kernel, or implementation,
+for each block. Suppose the first block can store its output
+matrix by rows or by columns. The next block can use an 8-bit
+integer (INT8) kernel if the activation range permits it.
+Otherwise it requires single precision (FP32). If the two kernels
+expect different layouts, the first choice may force a transpose.
 
-Two requirements lead to different dispatch problems. For binding requests we derive how far ahead the runtime must
-read to match the cheapest offline path (Sects.~2--4). For
-optional INT8 we determine when it can act immediately without
-increasing the profiled cost of an existing schedule
-(Sects.~5--6). We consider two layouts per boundary and measure
-the effects on time and predictions (Sects.~7--9).
+With all precisions known, the runtime can minimize the sum of
+kernel and conversion costs in advance. If requests arrive in
+sequence, we determine exactly how many future requests suffice
+to match this minimum (Sects.~2--4). When the next request
+depends on the current output, even one step of lookahead can
+be impossible. We then derive which INT8 choices to offer while
+preserving an FP32 fallback and how to extend a reference schedule
+(Sects.~5--6). We evaluate both decisions on chains with two layouts
+per boundary (Sects.~7--9).
 
 \subsection{Related Work}
 
@@ -52,9 +54,9 @@ approvals.
 
 Index the blocks by $i=1,\ldots,n$. Block $i$ receives a request
 $m_i$ from a nonempty finite alphabet $M_i$. Each request specifies the
-precision of every controlled product in the block. We encode it
+precision of the matrix products under runtime control. We encode it
 as a bit mask, with one for INT8 and zero for FP32.
-A complete plan is a word $w=m_1\cdots m_n$ in
+A request sequence is a word $w=m_1\cdots m_n$ in
 $\words=\prod_{i=1}^n M_i$. All combinations are allowed. Restricting
 the word set can reduce the information required.
 

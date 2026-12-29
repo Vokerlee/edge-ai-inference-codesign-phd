@@ -1,22 +1,42 @@
 \section{Implementation and Evaluation Protocol}
 \label{sec:experiments}
 
-We first count request sequences using measured cost tables.
-We then run the compiled policies on images to assess latency
-and prediction changes.
-For activation feedback, each profile has a precompiled table.
-From state $s$ (initially zero), the dispatcher reads three bytes
-at offset $6s+3a_i$ specifying the mask, kernel and next state.
-It performs the input conversion and kernel operation before
-advancing. State 255 triggers the final conversion. No future
-requests are required.
+We count request sequences for both networks and test live
+feedback on ResMLP (Fig.~\ref{fig:runtime}). Starting in state $s=0$,
+read three bytes at zero-based offset $6s+3a_i$. For example, state 2 uses
+bytes 12--14 on veto and 15--17 on approval. Identical entries
+allow the test to be skipped. State 255 ends the chain and
+triggers the final conversion.
+
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[font=\small,
+     dispatch stage/.style={box,minimum width=24mm,minimum height=9mm,inner sep=2pt}]
+    \node[anchor=east] at (-1.52,1.35) {Offline};
+    \node[anchor=east] at (-1.52,0) {Runtime};
+    \node[dispatch stage] (cost) at (0,1.35) {Kernel and\\conversion costs};
+    \node[dispatch stage] (compile) at (3.15,1.35) {Compile\\policy};
+    \node[dispatch stage] (base) at (6.4,1.35) {Reference\\schedule};
+    \draw[flow] (cost) -- (compile);
+    \draw[flow] (base) -- (compile);
+    \node[dispatch stage] (test) at (0,0) {Test current\\activations};
+    \node[dispatch stage,fill=focus!7,draw=focus] (read) at (3.15,0) {Table lookup\\$(s,a_i)$};
+    \node[dispatch stage] (run) at (6.4,0) {Convert input\\and run kernel};
+    \draw[flow] (compile) -- (read);
+    \draw[flow] (test) -- node[above] {$a_i$} (read);
+    \draw[flow] (read) -- (run);
+ \end{tikzpicture}
+ \caption{Optional INT8. The compiler builds a table for each
+ profile. Each lookup returns a precision mask, a kernel identifier
+ and the state for the next block.}
+ \label{fig:runtime}
+\end{figure}
 
 \paragraph{MobileNetV2.}
 We select 16 inverted residual blocks with expansion from a pretrained
 MobileNetV2~\cite{mobile}. Each pointwise product admits convolution
 or matrix multiplication in either channels-first or channels-last
-storage at single precision (FP32), or a quantized linear kernel
-(INT8). The depthwise convolution permits both FP32 layouts.
+storage at FP32, or a quantized linear kernel (INT8). The depthwise convolution permits both FP32 layouts.
 Of $5\cdot2\cdot5=50$ physical choices we retain those matching
 $m_i=2e_i+b_i$, where $e_i,b_i\in\layouts$ request INT8 for expansion
 and projection. This gives $4^{16}=2^{32}$ words. Both endpoints
@@ -65,7 +85,7 @@ warm-ups~\cite{artifact}.
  \end{tabular}
 \end{table}
 
-Table~\ref{tab:delays} groups words by $\max_i(r_i^*(w)-i)$ using
+Table~\ref{tab:delays} groups plans by $\max_i(r_i^*(w)-i)$ using
 at most 35 records per layer. In ResMLP 2 A and B, 201,326,592 and
 134,217,728 words require delay three. The counts imply no workload
 probabilities. Greedy minimizes current cost, adding the exit cost at the last block.
@@ -118,14 +138,11 @@ coincided on all 20, certifying maximality. With eight mask slots
 per state, each storing a kernel and successor byte, the tables
 require 192--656 bytes excluding kernels and weights.
 
-Independent menus offer the same choices at a block regardless of
-past requests. A conditional menu can exclude an option after a
-conflicting prefix while retaining it after other prefixes. For profile 2 A this admits about 293 times
-as many plans (Table~\ref{tab:return}) with a 608-byte table.
-This ratio counts choices, not elapsed time. Under identical fallback constraints,
-conditional menus admit both uniform plans (FP32 and INT8) on
-every profile. Independent menus fail to admit both on five.
-Both methods admit all $2^{36}$ words on seven profiles.
+Conditioning the menu on earlier requests admits about 293
+times as many plans for profile 2 A (Table~\ref{tab:return}).
+This measures flexibility. Conditional menus retain the two
+uniform plans on all profiles, independent menus on only 15.
+Both methods admit all $2^{36}$ plans on seven profiles.
 
 \begin{table}[htbp]
  \caption{Maximum numbers of plans allowing an FP32 suffix at
@@ -165,46 +182,37 @@ to zero. A wider menu can leave less room for improvement.
 \subsection{From Profile Prices to Inference}
 
 \paragraph{Activation criterion.}
-On each block input we divide the largest absolute activation
-by its root mean square. We approve INT8 if the ratio does not
-exceed the 75th smallest value on 100 FP32 calibration images,
-the first ten training filenames per class of
-Imagenette2-320~\cite{imagenette}. This rule generates requests
-and carries no accuracy guarantee. We retain all 1,000 classifier
-outputs and map labels to ImageNet indices by WordNet identifier.
+We approve INT8 when the maximum absolute input divided by its
+root mean square is at most the 75th smallest ratio on 100 FP32
+calibration images (first ten training filenames per class of
+Imagenette2-320~\cite{imagenette}). This test allows prediction
+changes. We score all 1,000 ImageNet classes using WordNet labels.
 
-We shuffled policies per image after six warm-ups and timed
-one execution per policy unless stated otherwise. Timing includes the network and controller at
-batch one on two threads. It excludes loading, preprocessing,
-compilation and verification. We reused the price tables across hosts.
+After six warm-ups we shuffled policies per image, timing each
+once unless specified. We timed the network and controller at
+batch one on two threads, excluding setup, preprocessing and
+verification. Prices stayed fixed across hosts.
 
 \paragraph{Effect of activation feedback.}
-On $3\,925$ validation images (EPYC 9V74), the mixed
-policy compiled for identical votes met its price limit in replay.
-With live votes it exceeded that price on seven images. On one, using INT8 at block 2 was
-followed by vetoes at blocks 7 and 12 absent in the original
-execution. The increase was $673\,204$ profiled nanoseconds.
-The median paired speedup over the fixed schedule was 1.110. Three more predictions were correct in total
-but 123 top-ranked predictions changed~\cite{artifact}.
+On $3\,925$ validation images (EPYC 9V74), the matched mixed
+policy met its cost limit in replay but exceeded it on seven
+live inputs. On one, using INT8 at block 2 preceded new vetoes
+at 7 and 12 and a price increase of $673\,204$~ns~\cite{artifact}.
 
 \paragraph{Sensitivity to the final block.}
-We compared the fixed and feedback policies for whole
-blocks on an EPYC 7763. Using just the final one- and two-thread
-profiles permitted a change only at block 12. The price bound
-held on every image, yet 475 predictions changed. The fixed
-policy alone was correct on 288 images and the feedback policy
-alone on 38. We therefore kept block 12 in FP32 in the
-subsequent whole-block study with 24 profiles.
+With only the final one- and two-thread profiles, the whole-block
+feedback policy could change only block 12. On the same images
+(EPYC 7763), it met the price bound but changed 475 predictions.
+The reference alone was correct on 288 images and the revision
+alone on 38. We therefore kept block 12 in FP32.
 
 \paragraph{Evaluation on separate inputs.}
-We froze the block 12 restriction before testing on training
-filenames 211 through 710 per class. These images were held out
-for policy selection, not for model pretraining. On a two-thread
-EPYC 9V74, the reference used INT8 at block 6 for $3\,680$
-of the $5\,000$ images. Only these inputs qualified for an extra
-test at block 7. Of those, 538 received a veto and $3\,142$
-switched to INT8. The single-change policy follows the reference thereafter.
-The continued policy may also switch at later blocks.
+We fixed this restriction before evaluating the 24-profile policy
+on 5,000 training images (ranks 211--710 per class, held out from
+policy selection). On EPYC 9V74 only the $3\,680$ images using
+INT8 at block 6 qualified for a test at block 7. Of those, 538
+received a veto and $3\,142$ switched. We compared returning to
+the reference afterwards with allowing further changes.
 
 \begin{figure}[htbp]
  \centering
@@ -245,25 +253,42 @@ predictions, with 41 fewer correct. Greedy reached 1.554 at
 a cost of 107 fewer correct classifications.
 
 \paragraph{Sensitivity to profile errors.}
-Freeze both routes. If each distinct transition price can vary
-independently by a fraction $\rho$, a shared charge cancels.
-Let $\Delta_g$ be the single-change cost minus the fixed cost for
-entry $g$, counting unused entries as zero. The worst excess
-is $\sum_g \Delta_g+\rho\sum_g|\Delta_g|$, attained by raising prices
-with positive differences and lowering those with negative ones.
-Across 24 profiles, the ordering held at 5\%. At 10\% it could
-reverse on one profile. The test covers frozen path prices only,
-excluding activation tests and timing variation~\cite{artifact}.
+Freeze the two routes. For price entry $g$ let $\Delta_g$ be its
+charge on the single-change path minus its charge on the fixed
+path, zero for shared entries. Under independent relative price
+errors of at most $\rho$, the worst excess is
+$\sum_g \Delta_g+\rho\sum_g|\Delta_g|$.
+Across 24 profiles, the limit held at 5\%. At 10\% it could fail
+on one profile. This comparison excludes activation tests~\cite{artifact}.
 
 \paragraph{Comparison with local kernel selection.}
-On $1\,369$ other images (Xeon 6975P-C, three repeats),
-choosing kernels locally for the single-change policy reproduced
-the compiled predictions at similar speed (1.024 versus 1.023).
-Local choices exceeded the fixed price on 483 images.
-On these inputs the compiled rule gave 1.052 on EPYC 9V74
-and 1.023 on EPYC 7763. With further changes,
-Xeon and EPYC 9V74 disagreed on 20 predictions, 19 despite
-identical masks and kernel identifiers.
+For the same single-change rule, taking the cheapest current
+kernel including conversion matched all compiled masks and
+predictions. Only compilation consistently met the cost limit
+(Table~\ref{tab:localprice}).
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{ResMLP on 1,369 separate images (Xeon 6975P-C). For
+ each image we divide the median fixed time by the median method
+ time over three repeats. Excess counts images whose profiled
+ cost exceeded that of the fixed schedule.}
+ \label{tab:localprice}
+ \setlength{\tabcolsep}{6pt}
+ \begin{tabular}{@{}lrrr@{}}
+ \toprule
+ Kernel selection & Median speedup & Correct & Excess\\
+ \midrule
+ Fixed schedule & 1.000 & 1,106 & 0\\
+ One change, local & 1.024 & 1,108 & 483\\
+ One change, compiled & 1.023 & 1,108 & 0\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The compiled ratio was 1.052 on EPYC 9V74 and 1.023 on EPYC
+7763. With further changes, Xeon and EPYC 9V74 disagreed on
+20 predictions, 19 despite identical masks and kernel identifiers.
 
 On two fresh EPYC 9V45 profiles, fixed, feedback and greedy
 (mask 7) produced identical programs. Savings over FP32 on
