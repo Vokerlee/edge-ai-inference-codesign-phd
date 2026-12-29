@@ -1,34 +1,52 @@
-\section{Parallel Search and Complete Export}
+\section{Parallel Implementation and Evaluation Protocol}
 \label{sec:full}
 
-\subsection{Task Boundaries and Controls}
-
-Workers split either the 64 channels of a proposal or the proposals
-themselves (Fig.~\ref{fig:stages}). After a barrier they solve
-independent graphs. The selected filters feed the next layer.
+\paragraph{Unit of work.}
+For each of 33 layers in each decoder~\cite{taesd,taef1},
+workers divide either the 64 output channels of a proposal or
+the nine proposals. After a barrier, each filter defines an
+independent graph (Fig.~\ref{fig:stages}). The selected filters
+determine the inputs to the next layer. One fit per decoder
+therefore gives $2\cdot33\cdot64=4\,224$ graph instances.
 
 \input{figures/stages}
 
-The table-only control splits nine vertices into three triples.
-For two fixed triples it bounds the third by relaxing agreement
-between the two interactions, then restores agreement. The reduced
-version first removes strictly dominated labels and merges duplicates~\cite{goldstein}. All solvers start from the same descent answer.
+\paragraph{Parallel alternatives.}
+An OpenMP queue supplies one graph and one vertex order per
+task. With one order per graph, workers process distinct filters.
+In a race, each task has its own incumbent. After proving optimality a task claims the graph atomically. Competitors check for
+cancellation at entry and every 128 expansions. We charge
+preparation of all orders, including those cancelled.
 
-We shuffled methods within rounds after warm-up (five rounds per
-schedule or order, twelve for confirmation)~\cite{graphs}.
-Export starts with weights and eight encoded photographs and ends
-at file close. We reloaded each file. Exact methods matched graph,
-assignment and file digests within each trial. With four tensor
-threads, parallel proposal and graph selection on four workers
-gave median paired speedups of $1.41\times$ and $1.26\times$
-over serial selection.
+\paragraph{Exact baseline.}
+To isolate the benefit of the residual representation, we also
+solve the same discrete tables directly. Group the nine vertices
+into three triples $a,b,c$. Allocate each cost once to write
+$\cost=P(a,b)+Q(a,c)+R(b,c)$. For fixed $a,b$, minimizing
+$Q$ and $R$ over separate choices of $c$ gives a lower bound.
+For surviving pairs minimize their sum over one common $c$.
+Reduced triple search first eliminates strictly dominated labels
+and merges duplicates~\cite{goldstein}. Both exact solvers start
+from the same descent answer.
 
-\subsection{Parallel Search within and across Graphs}
+\paragraph{Timing.}
+We compare complete export separately from graph search. Export
+starts with weights and eight encoded photographs and ends at
+file close. We reload the file and compare graph, assignment and
+file digests within each exact trial. After warm-up we shuffle
+methods within rounds. We report median paired speedups, always
+in TAESD3 and TAEF1 order~\cite{graphs}.
 
-On 33 development graphs per decoder we selected portfolios
-retrospectively to minimize the sum of first proof counts~\cite{graphs}.
-The library comprises nine cyclic orders in each direction and 14
-seeded random permutations.
+\section{Experimental Results}
+\label{sec:results}
+
+\subsection{Throughput across Filters}
+
+On one development graph per layer we selected groups of orders
+retrospectively to minimize the sum of expansions to the first
+proof assuming one expansion per active order per round. The 32 fixed orders comprise
+nine cyclic orders in each direction and 14 seeded random
+permutations. The volume rule computes an order for each graph.
 
 \paragraph{Perfect Child Order.}
 Hold the vertex order fixed and visit the labels of an optimal
@@ -61,61 +79,69 @@ order separately per graph in hindsight gave 564,848 and 278,077.
  \end{tabular}
 \end{table}
 
-Four OpenMP workers drew graph--order pairs from a queue.
-The first proof cancelled competitors. Volume won all 15 rounds
-on EPYC 9V74 hosts (two cores, two threads each). Median paired
-ratios of four-order to volume time were 4.30 and 3.30
-(Table~\ref{tab:racebatch}). With volume, four workers versus
-one gave $2.39\times$ and $2.24\times$ in search or $1.69\times$
-and $1.67\times$ including setup~\cite{graphs}.
+Table~\ref{tab:racebatch} compares the ideal count with elapsed
+time on four workers. Volume was fastest in all 15 rounds on EPYC 9V74
+hosts (two cores, two threads each). The paired ratios of
+four-order to volume time were 4.30 and 3.30. With volume,
+four workers versus one gave $2.39\times$ and $2.24\times$
+in search or $1.69\times$ and $1.67\times$ including setup.
 
-On Xeon 6975P-C hosts, adding three orders to volume reduced
-ideal rounds on TAEF1 from 363,104 to 287,363 but increased batch
-time by a factor of 2.93. Volume alone won all 21 rounds for
-each decoder with one to three backups~\cite{graphs}.
+Adding three orders to volume on Xeon 6975P-C reduced ideal
+rounds on TAEF1 from 363,104 to 287,363 but increased batch time
+by a factor of 2.93. Other orders consume worker slots that could
+serve waiting filters. Even starting all 32 backups at the first
+idle worker saves at most $3.11\%$ and $1.52\%$ of batch rounds
+with four workers and channel order~\cite{graphs}.
 
-With four workers processing filters in channel order, launching
-all 32 backups on every unfinished graph at first idleness saves
-at most $3.11\%$ and $1.52\%$ of batch rounds over 33 layers~\cite{graphs}.
-
-On the 2,079 channels per decoder outside the development set, the frozen volume rule
+On the remaining 2,079 graphs per decoder the frozen volume rule
 reduced expansions relative to physical order on 1,930 and 1,961
 graphs and increased them on 149 and 118. Four-worker speedups
 fell from $5.40\times$ and $3.54\times$ to $2.92\times$ and
-$1.94\times$ after including scoring, permutation and factorization.
+$1.94\times$ after scoring, permutation and factorization.
 
-\subsection{Comparison on New Inputs}
+\subsection{Complete Export and Solver Controls}
 
+\paragraph{Effect of parallelism.}
+With four tensor threads throughout, using four workers for
+proposal generation and graph selection instead of one gave
+$1.41\times$ and $1.26\times$ on full export~\cite{graphs}.
+
+\paragraph{Effect of the search algorithm.}
 With eight new calibration photos each decoder yielded 2,112 new
-graphs. All four methods used four workers per stage on a Xeon
-6975P-C for TAESD3 and an EPYC 9V74 for TAEF1 (Fig.~\ref{fig:confirmed}).
+graphs. We held the worker count at four per stage on Xeon 6975P-C
+for TAESD3 and EPYC 9V74 for TAEF1 (Fig.~\ref{fig:confirmed}).
 
 \input{figures/confirm}
 
-Against reduced triples, residual search including setup gave
-$76.49\times$ and $107.37\times$ at the graph stage. Full export
-gave $5.64\times$ (range 5.51--5.80) and $4.64\times$ (4.57--4.73).
+Against reduced triples, volume search including setup gave
+$76.49\times$ and $107.37\times$ at the graph stage. Over twelve
+paired rounds per decoder, full export gave $5.64\times$
+(range 5.51--5.80) and $4.64\times$ (4.57--4.73).
 All 24 pairs favored residual search. Repeating both models on
 a Xeon 8370C and an EPYC 9V74 confirmed all 16 comparisons
-(four medians between $4.56\times$ and $5.47\times$). Files agreed
-between solvers within hosts but differed across hosts, as did
-the regenerated costs.
+(four medians between $4.56\times$ and $5.47\times$). Files matched
+between exact solvers within hosts but differed across hosts,
+as did the regenerated costs.
 
 Replacing physical order by volume alone gave $1.104\times$ and
 $1.035\times$ in full export. Trace beat volume in four and three
 of twelve rounds. The main gain came from the search bound.
 
-\paragraph{Independent Comparison.}
-On one logical CPU, median times including setup in three shuffled
-rounds were 1.51, 82.03 and 3,955.47 ms for residual search, reduced
-triples and ToulBar2~\cite{graphs,tb} on TAESD3 and 0.87, 60.18
-and 3,223.00 ms on TAEF1. Residual search beat reduced triples
-on 64 of 66 development graphs by median time. Repricing all
-594 solutions gave the same cost per graph. A separate integer
-elimination check certified all 66 minima without the native solver.
+\paragraph{Independent comparison.}
+On one logical CPU we took the median setup and search time per
+graph over three shuffled runs, then the median over 33 graphs.
+Residual search, reduced triples and ToulBar2~\cite{graphs,tb}
+took 1.51, 82.03 and 3,955.47~ms on TAESD3 and 0.87, 60.18
+and 3,223.00~ms on TAEF1. ToulBar2 timings include model
+construction via Python but exclude process launch and imports.
+Residual search beat reduced triples on 64 of 66 development
+graphs. All 594 answers gave the same cost per graph.
+A separate integer audit certified all 66 minima.
 
-\subsection{Minimum Counts of Rules, Live States and Workers}
+\subsection{Proof Deadlines on Individual Graphs}
 
+An urgent filter poses a different problem. We now count rounds
+to the first proof on one graph, allowing other filters to wait.
 Require a proof by round $D_g=2m_g$ for each of the 4,224 graphs
 $g$. Here $m_g$ is its best expansion count among the same 32
 fixed orders~\cite{profiles}. Use one common timetable until the
@@ -141,45 +167,12 @@ sum to 30,710 by round 7,306, exceeding four workers' capacity
 of 29,224. Packing each order at the start of its live interval shows why
 $q$ live states imply feasibility on $q$ uninterrupted workers~\cite{graphs}.
 
-\subsection{Worst Completion at Fixed Parallelism}
-
-Minimize $\max_g T_g/m_g$ for first proof round $T_g$, with one
-common schedule, one worker on volume and unlimited storage.
-Deadlines $\lfloor r m_g\rfloor$ test ratio $r$, while
-$\lceil r m_g\rceil-1$ tests all smaller ratios at once.
-
-With five workers the minimum is $3645/1466$ for static orders,
-$2840/1421$ with pauses on the same worker and $4607/2333$
-with migration~\cite{graphs}. To exclude smaller ratios with
-migration, take $T=7266$. A winning order needing $w$ expansions by $D$
-requires at least $\max(0,w-\max(0,D-T))$ by $T$. Charge each
-order its largest assigned requirement. On 17 graphs every
-assignment exceeds $4T$. A timetable attains the non-strict bound.
-
-Improving the worst ratio can delay individual proofs. Relative
-to the best static orders 0, 16, 17 and 20, at least 578 proofs
-must finish later at the migratory minimum~\cite{graphs}.
-
-\paragraph{Migration and Proof Time.}
-Let $R_b$ be the optimal worst ratio with $b\ge1$ backup workers
-sharing $K\ge b$ orders. Let $P_q$ be the optimum with $q\ge1$
-backups and each order assigned to one worker. Pauses are free.
-Keep the same additional worker in both cases. Then
-$P_q\le sR_b$, where $s=\min\{b,\lceil K/q\rceil\}$.
-Partition the orders evenly. Replay each group's expansions
-chronologically on its worker. Each original round contributes
-at most $s$ steps per group.
-
-The factor is sharp. The companion constructs instances with one
-fast order per graph. At successive deadlines every $b$-subset of
-orders in turn must advance. Some worker owns at least
-$\lceil K/q\rceil$ orders. At a deadline requiring $s$ of them,
-that worker must serialize their progress. Geometrically increasing
-deadlines make earlier work negligible~\cite{graphs}.
-
-\paragraph{Transfer to New Graphs.}
-The guarantee applies to the measured count matrix. On 2,112 new
-TAEF1 graphs from generated latents~\cite{teacher}, the five-worker
-timetable missed 32 deadlines of $2m_g$. Fixed backups 0, 14, 17
-and 20 missed nine. On the original set these counts were zero
-and eight~\cite{graphs}.
+For five workers, the smallest worst ratio of completion round
+to $m_g$ was 2.486 with fixed orders, 1.999 with pauses on the
+same worker and 1.975 with migration. At least 578 individual proofs finish later at the migration
+optimum than under the best static schedule. The companion
+gives the schedules and lower bounds~\cite{graphs}. These ratios describe
+the recorded graph set. On 2,112 new TAEF1 graphs from generated
+latents~\cite{teacher}, the five-worker timetable missed 32
+twofold deadlines and four fixed backups alongside volume missed
+nine. On the original set they missed zero and eight, respectively.

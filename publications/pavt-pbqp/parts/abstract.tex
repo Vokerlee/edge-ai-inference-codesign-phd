@@ -1,28 +1,26 @@
 \begin{abstract}
-Combining parts of several quantized versions of a filter can
-reduce its error at fixed file size. We model interactions between
-filter positions by partitioned Boolean quadratic programming
-(PBQP).
+A compression tool can combine parts of several quantized filters
+at fixed file size. Errors from different positions interact, so
+choosing the best part at each position separately can miss the
+best combination. We study how to certify the resulting fit and
+distribute the search across CPU workers.
 
-We derive an integer lower bound from a triangular factorization
-of squared residuals. Identical discrete costs and local Gram
-spectra can lead to linear or exponential search under the same
-vertex order. On 66 graphs our order based on label inner products
-expanded fewer prefixes in total than any of 32 fixed orders, even
-when each fixed order tried optimal labels first.
+We formulate each filter as a partitioned Boolean quadratic
+program (PBQP). Retaining inner products between mutually
+exclusive alternatives gives a lower bound for pruning partial
+assignments. Integer corrections preserve the original discrete
+objective. For this bound, identical cost tables can conceal
+exponentially different search trees under the same vertex order.
 
-On 4,224 graphs, allowing free pauses in competing searches
-reduced the worker count for prescribed proof deadlines from seven
-to five. Assigning independent graphs to workers gave higher
-measured throughput. On two decoders residual search accelerated
-complete export by factors of 5.64 and 4.64 over exact search on
-triples after label elimination. Files matched within each trial.
-
-The same bound identifies which existing filters violate a
-specified tolerance. At fixed layer inputs, exact optimality
-required changing 327 of 8,448 filters. A one-percent allowance
-required 54. Exact local optimization did not consistently improve
-the decoded images.
+Across 4,224 filter graphs, pausing competing searches reduced the
+minimum worker count for specified proof deadlines from seven to
+five under free switching. In timed batches, assigning different
+filters to workers gave higher throughput. With four workers per
+method, residual search accelerated complete export of two image
+decoders by factors of 5.64 and 4.64 over exact search on triples
+after label elimination. Files matched within every paired trial.
+Certifying the local fit did not consistently improve the decoded
+images.
 \ifdefined\ccisformat
     \keywords{Partitioned Boolean quadratic programming \and Parallel search \and Branch and bound \and Weight quantization}
 \fi
