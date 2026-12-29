@@ -53,8 +53,9 @@ stream~\cite{dominance} need not survive changes in later approvals.
 
 Index the blocks by $i=1,\ldots,n$. Block $i$ receives a request
 $m_i$ from a nonempty finite alphabet $M_i$. Each request specifies the
-precision of the matrix products under runtime control. We encode it
-as a bit mask, with one for INT8 and zero for FP32.
+precision of the matrix products under runtime control. For
+FP32 and INT8 we use one bit per product (zero and one, respectively).
+Other formats can have separate labels.
 A request sequence is a word $w=m_1\cdots m_n$ in
 $\words=\prod_{i=1}^n M_i$. All combinations are allowed. Restricting
 the word set can reduce the information required.
@@ -83,8 +84,8 @@ shared across a cut can require more state. A residual branch may
 be internal to a block if resolved before its output cut.
 
 \paragraph{Observation Model.}
-The dispatcher knows the tables, terminal costs and alphabets in advance.
-It reads requests in order and retains the prefix. Let $r_i(w)\ge i$
+A deterministic dispatcher knows the profile and alphabets.
+It reads requests in order. Let $r_i(w)\ge i$
 be the last index read when committing to block $i$. These indices are
 nondecreasing. The delay at this cut is $r_i(w)-i$, measured in future requests. A dispatcher is exact
 if its path attains Eq.~\eqref{eq:path} for every word. We seek the

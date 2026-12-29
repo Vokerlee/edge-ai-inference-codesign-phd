@@ -112,7 +112,9 @@ $D(w)=U_i(1)+V_i(1)-U_i(0)-V_i(0)$. Both cut layouts must be
 reachable since the prefixes agree. A dispatcher restricted to $h$
 must pay at least $\min\{D(w),-D(w')\}>0$ above the offline cost on
 one of them. Even a perfect continuation cannot undo the decision.
-The bound concerns deterministic choices and the two specified words.
+Adding requests while retaining the old costs preserves every
+such conflict. The minimum preview can therefore only stay the
+same or increase.
 
 \paragraph{Limits.}
 Any delay up to $n-1$ can be forced by choosing freely at the first

@@ -100,6 +100,57 @@ Two other final requests each cost zero from their preferred layout
 and one from the other, with opposite preferences. Either first
 choice accepts two words. No immediate choice accepts all three.
 
+\subsection{Pricing optional observations}
+\label{sec:observationprice}
+
+A binding request fixes the arithmetic and leaves only its implementation
+to the dispatcher. Here a test returns a set of permitted requests. Every
+set contains the fallback 0. For each request retain its selected exit
+from Eq.~\eqref{eq:recovercount}. Ignore unavailable entries. From the
+remaining entries minimize the cost of this block plus the optimal
+all-zero tail. Resolve ties by a fixed order. The test can be skipped
+when all outcomes select the same entry.
+
+\begin{proposition}
+Write $p_{i-1}$ and $p_i$ for the layouts before and after a selected
+entry at block $i$. For a realized prefix of length $k$, define
+$P_k=\sum_{i=1}^k c_i(p_{i-1},m_i,p_i)$ and
+\[
+ s_i = R_{i-1}(p_{i-1})-c_i(p_{i-1},m_i,p_i)-R_i(p_i).
+\]
+Then each $s_i\ge 0$, and the saving relative to the optimal all-FP32
+path on returning to FP32 after block $k$ equals
+\[
+ R_0(p_0)-P_k-R_k(p_k)=\sum_{i=1}^{k}s_i .
+\]
+This holds even when earlier arithmetic affects later observations.
+\end{proposition}
+\begin{proof}
+Before the choice, completing the current prefix with zeros attains
+the offline optimum by recovery. The retained zero entry continues
+that optimum at cost $R_{i-1}(p_{i-1})$, allowing ties. A cheaper zero
+continuation would contradict optimality. Minimization over a set
+containing that entry proves the inequality. The intermediate tail
+costs cancel in the sum. At $k=n$, $R_n=g$ includes restoration.\qed
+\end{proof}
+
+For a trace with $q$ tests charged a common fee $t$, the net saving is
+$\sum_i s_i-qt$. Summing over traces gives an exact break-even fee
+$\sum s_i/\sum q$ for their aggregate additive price when at least
+one test occurs. This ratio does not estimate the time of a test.
+For an individual guarantee, if every block admits a test outcome
+that permits only FP32, a positive fee cannot be covered on the path
+of repeated refusals whenever that path requires a test.
+
+\paragraph{A limitation of the selection rule.}
+With one layout, FP32 costs two at each of two blocks and INT8 costs
+one and zero, respectively. Both modes are initially permitted.
+If only a first FP32 operation leaves the next activation eligible
+for INT8, the rule takes INT8 then FP32 at cost three. FP32 followed
+by INT8 costs two. Each path is optimal for its issued requests.
+Recoverability does not solve the separate problem of predicting
+which requests a future activation will permit.
+
 \subsection{Precision menus shared across changing prices}
 
 In a second model, a price table is revealed with each request and

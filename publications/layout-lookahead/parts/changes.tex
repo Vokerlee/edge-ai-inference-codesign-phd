@@ -13,7 +13,7 @@ still has its zero completion on each profile. Restrict each
 dispatcher to the common choices. Its optimal routes are unchanged.
 
 \paragraph{Admissible schedule modifications.}
-The dispatcher can now realize each word in $L$ optimally.
+We now compare FP32/INT8 bit masks with a mixed reference.
 To select a word, the application supplies a vote $a_i$ before block $i$.
 A veto ($a_i=0$) forces FP32. On approval ($a_i=1$) the existing
 schedule uses a fixed mask $h_i$. Thus its issued word is
@@ -104,24 +104,12 @@ To retain FP32 after validation, force a veto at a position with
 $h_i=0$. This leaves the reference unchanged, preserving both cost
 tests. At $h_i\ne0$ it could instead suppress a required operation.
 
-\paragraph{Bounded number of activation tests.}
-Consider the case where at every $h_i\ne0$ each policy must use
-its own vote times $h_i$. At each of the $q$ remaining positions
-the revised policy may test for one specified alternative to FP32. After any
-unchanged prefix, call an insertion eligible if returning to
-the fixed rule afterwards always stays in $L$ and the largest
-resulting price on each profile is at most the smallest reference
-price. Backward minima and maxima on the fixed table suffice.
-
-This test is necessary even if many insertions are permitted.
-Veto all later optional positions. This forces the fixed rule
-with independent future votes on the two paths. Conversely,
-one eligible insertion followed by that rule suffices.
-With a budget of $r$ extra tests, test eligible positions until
-the first approval or budget exhaustion. This maximizes the
-number of vote streams with a change. For fixed mandatory votes
-and $s$ eligible positions, at least $2^{q-\min(r,s)}$ of the
-$2^q$ optional streams must remain unchanged. Indeed, the path
-of all vetoes inspects at most $r$ bits. Moreover, vetoing all
-$s$ eligible positions suffices to prevent a first change. The
-stated rule attains the larger of these two lower bounds.
+\paragraph{A single optional test.}
+For a practical restriction, keep the reference rule at all but one
+FP32 position. There, allow one specified INT8 mask on approval.
+After the change, each policy follows the fixed rule on its own
+votes. The change is safe precisely when all resulting words belong
+to $L$ and the greatest revised price on each profile is at most
+$B_j$. Indeed, independent votes can realize both extrema together.
+Backward optimization of the two continuations suffices. The
+supplement covers several optional tests.
