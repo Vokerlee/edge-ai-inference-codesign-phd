@@ -100,6 +100,29 @@ Two other final requests each cost zero from their preferred layout
 and one from the other, with opposite preferences. Either first
 choice accepts two words. No immediate choice accepts all three.
 
+\paragraph{Practical table sizes.}
+Table~\ref{tab:return} gives the counts for the original ResMLP profiles
+of the main paper. Independent sets are chosen before launch, while
+a conditional set can depend on the previously issued requests.
+Each state takes two bytes per mask across eight masks.
+
+\begin{table}[htbp]
+ \caption{Maximum numbers of plans allowing an FP32 suffix at
+ every cut. Bytes measure the conditional dispatch table.}
+ \label{tab:return}
+ \centering\small
+ \begin{tabular}{@{}lrrr@{}}
+ \toprule
+ Profile & Independent & Conditional & Bytes\\
+ \midrule
+ 1 A & $68\,719\,476\,736$ & $68\,719\,476\,736$ & 192\\
+ 1 B & $60\,129\,542\,144$ & $64\,424\,509\,440$ & 208\\
+ 2 A & $150\,000\,000$ & $43\,957\,391\,658$ & 608\\
+ 2 B & $360\,000\,000$ & $45\,941\,387\,248$ & 560\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
 \subsection{Pricing optional observations}
 \label{sec:observationprice}
 

@@ -99,17 +99,6 @@ proof apply. A specific activation test may rule out some pairs,
 making the bound conservative. The bit inclusion constraint still
 uses the approvals actually observed by the revised policy.
 
-\paragraph{Protecting sensitive blocks.}
-To retain FP32 after validation, force a veto at a position with
-$h_i=0$. This leaves the reference unchanged, preserving both cost
-tests. At $h_i\ne0$ it could instead suppress a required operation.
-
-\paragraph{A single optional test.}
-For a practical restriction, keep the reference rule at all but one
-FP32 position. There, allow one specified INT8 mask on approval.
-After the change, each policy follows the fixed rule on its own
-votes. The change is safe precisely when all resulting words belong
-to $L$ and the greatest revised price on each profile is at most
-$B_j$. Indeed, independent votes can realize both extrema together.
-Backward optimization of the two continuations suffices. The
-supplement covers several optional tests.
+If validation requires FP32 at a block with $h_i=0$, a forced veto
+preserves the reference. The supplement analyzes this restriction
+and the number of activation tests required.

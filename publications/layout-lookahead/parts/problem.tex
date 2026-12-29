@@ -12,33 +12,20 @@ kernels and layouts. With all requests known it minimizes total
 kernel and conversion cost. For streaming requests we derive how
 far ahead it must read to match this minimum (Sects.~2--4).
 When the next request depends on the current output, preview can be impossible.
-We then allow the runtime to decline INT8, deriving which options
+We then allow the runtime to decline a precision change. We derive which options
 preserve an FP32 fallback and how to extend a reference schedule
-(Sects.~5--6). We evaluate both settings on chains with two
-layouts per boundary (Sects.~7--9).
+(Sects.~5--6). We test both settings on convolutional networks, multilayer perceptrons (MLPs)
+and transformers with two layouts per boundary (Sects.~7--9).
 
 \subsection{Related Work}
 
 Layout optimizers can account for conversions between kernels
 \cite{anderson}, reuse by several consumers~\cite{layout} and
 mixed-precision training~\cite{campo}. Here one layout summarizes
-each boundary. Table~\ref{tab:timingbasis} compares when a decision can be made.
-
-\begin{table}[htbp]
-\caption{Information used to select the next layout.}
-\label{tab:timingbasis}
-\centering\small
-\begin{tabular}{@{}ll@{}}
-\toprule
-Approach & Basis for committing to a choice\\
-\midrule
-Offline selection~\cite{anderson} & Complete cost graph for a known task\\
-Online Viterbi~\cite{viterbi} & Surviving paths agree on a prefix\\
-Binding requests (Sect.~3) & One reachable exit serves all suffixes\\
-Optional INT8 (Sect.~6) & Both approval and veto remain feasible\\
-\bottomrule
-\end{tabular}
-\end{table}
+each boundary. Offline selection assumes known requests.
+Online Viterbi decoding~\cite{viterbi} can commit when surviving
+paths agree on a prefix. Section~3 shows why this can delay
+a decision even when one layout is optimal for every completion.
 
 Regret determinization and weighted synthesis~\cite{regret,synthesis}
 compare an online path with the optimum. The delay in

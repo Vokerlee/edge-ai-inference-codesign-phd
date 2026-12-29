@@ -68,4 +68,7 @@ is nonnegative since the FP32 entry attains $R_{i-1}(p)$.
 Along the executed path these savings telescope to the difference
 between the optimal all-FP32 price and the selected price, including
 restoration. Thus accepting an option never increases the price of
-finishing in FP32. Test costs must be deducted separately.
+finishing in FP32. Charge tests separately. Omit a test if every outcome selects
+the same kernel and successor. Otherwise, when all outcomes
+remain possible, a decision based only on the current state
+cannot reproduce that table entry for every input.

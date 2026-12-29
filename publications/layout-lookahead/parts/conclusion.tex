@@ -1,12 +1,12 @@
 \section{Discussion and Conclusion}
 
-For two layouts, preview is insufficient exactly when two streams
-agree up to a decision deadline but require opposite layouts.
-With optional INT8, the
-\href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/bdd0281b8b931d369ac042bd7f221d5c0186eedd/docs/layout-apply.md}{two-block example}
-shows how to preserve a price bound despite divergent votes.
-On ResMLP, compilation avoided 483 profiled cost violations
-without improving median speedup over local selection. Latency
-and prediction quality require separate measurements.
-Extending the conflict test to branches would require tracking
-the layouts of all live tensors.
+For two layouts, two indistinguishable sequences requiring
+opposite exits certify insufficient preview. With optional modes,
+a runtime can retain an optimal FP32 continuation and omit tests
+whose outcomes cannot change dispatch. These guarantees concern
+a fixed cost table. They prevented price violations on ResMLP
+and ConvNeXt without a corresponding median speed advantage over
+local selection. When deploying a new model, first check whether
+the local rule already meets the price tolerance. If it does,
+compilation may still eliminate observations. Validate predictions
+separately and include a static timing control whenever admissible.

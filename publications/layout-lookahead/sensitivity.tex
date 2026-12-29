@@ -49,8 +49,8 @@ kernel and conversion costs, including final layout restoration.
  \resultpage{sec:paid}{Choosing which activation tests to pay for}
  \resultpage{sec:livequeries}{Separating the cost of a test from the effect of acting on it}
  \resultpage{sec:localrules}{Compiled and local kernels for the same precision rule}
- \resultpage{sec:priceerrors}{Sensitivity to errors in the profiled prices}
- \resultpage{sec:repeathost}{Reusing the compiled program on another host}
+ \resultpage{sec:priceerrors}{Sensitivity to prices and repeated runs on other hosts}
+ \resultpage{sec:transferdata}{Dispatch and observation cost across four image classifiers}
  \midrule
  \textbf{Communicating a plan known in advance} & \\
  \midrule
@@ -70,6 +70,7 @@ Use Python 3.12 in the extracted verification archive~\cite{artifact}.
 For example, \texttt{python verify.py 60} checks the comparison of local
 and compiled dispatch. Replace 60 by another check number below.
 These checks read the archived records without running inference again.
+Check 64 covers the four-network study in Sect.~\ref{sec:transferdata}.
 
 \paragraph{Which images support each comparison?}
 The first ten Imagenette training filenames in each class supplied
@@ -190,6 +191,7 @@ loads the first 20 ResMLP profiles. The final four come from
 \input{parts/recovery}
 \input{parts/common}
 \input{parts/vetoes}
+\input{parts/transfer}
 \input{parts/advice}
 \input{parts/release}
 \input{parts/packets}
