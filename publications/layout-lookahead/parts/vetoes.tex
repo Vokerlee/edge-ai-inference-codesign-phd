@@ -423,6 +423,31 @@ in one run. They are not independent device replicates.
 The fixed and revised tables took 90 and 138 bytes for whole
 blocks and 96 and 228 bytes for mixed blocks, respectively.
 
+\begin{table}[tb]
+ \centering
+ \caption{Live inference on 3,925 images. Time is the median
+ per image. The final column counts correct top-ranked predictions.
+ The fixed and matched policies use the 24-profile agreement.}
+ \label{tab:live}
+ \begin{tabular}{@{}lrr@{}}
+ \toprule
+ Policy & Time (ms) & Correct\\
+ \midrule
+ FP32 & 35.96 & 3,207\\
+ Whole block, fixed & 33.07 & 3,211\\
+ Whole block, matched & 24.40 & 3,000\\
+ Mixed, fixed & 30.03 & 3,011\\
+ Mixed, matched & 27.52 & 3,014\\
+ Mixed, fixed for two profiles only & 20.37 & 2,858\\
+ INT8 & 14.49 & 2,732\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Table~\ref{tab:live} gives the individual medians for this host.
+The uniform policies set the precision of every controlled product.
+The two-profile control uses mask 6 on every approval.
+
 \paragraph{Inspecting one failure.}
 At zero-based validation position $3\,033$, the live fixed and
 revised mixed policies produced these masks, respectively,
@@ -436,6 +461,158 @@ by $673\,204$ profiled nanoseconds. It did not exceed the
 reference price under replay of its own votes. This observation
 concerns the price table. It gives no lower bound on measured
 latency.
+
+\subsection{Measured cost of protection against feedback}
+\label{sec:feedbacklive}
+
+We repeated the two-thread comparison with three whole-block
+policies in one run on an EPYC 7763. Each method evaluated its
+own activation test. The fixed, matched and feedback policies
+use the same kernel table up to the first changed mask. No
+method runs a second inference to generate the votes.
+Table~\ref{tab:feedbacklive} uses the validation images in the
+same order as Table~\ref{tab:replayvotes}. The host changed.
+Do not compare times between these two captures to isolate a
+policy effect.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Whole-block policies under live approvals. Time is the
+ median in milliseconds. Ratio is the median of paired fixed to
+ revised times. Changed counts images with a different mask sequence.
+ Higher counts increases in price relative to the live fixed policy.}
+ \label{tab:feedbacklive}
+ \begin{tabular}{@{}rlrrrrr@{}}
+ \toprule
+ Profiles & Policy & Time & Ratio & Correct & Changed & Higher\\
+ \midrule
+ 24 & Fixed & 39.07 & 1.000 & 3,210 & 0 & 0\\
+    & Matched & 33.95 & 1.149 & 3,008 & 3,547 & 0\\
+    & Feedback & 37.20 & 1.050 & 3,017 & 2,520 & 0\\
+  2 & Fixed & 34.77 & 1.000 & 3,137 & 0 & 0\\
+    & Matched & 32.43 & 1.092 & 2,882 & 3,614 & 21\\
+    & Feedback & 34.47 & 1.022 & 2,887 & 2,157 & 0\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Check 52~\cite{artifact} verifies each changed feedback price
+against both the minimum reference continuation and the observed
+fixed price. With 24 profiles, 230 images were classified correctly
+only by the fixed program and 37 only by the feedback program.
+With two profiles the counts were 288 and 38. In this last
+comparison the two programs agree through block 11 on every
+image. Changing just the final block altered 475 top-ranked
+predictions. Price protection alone therefore gives insufficient
+grounds for changing that block.
+
+\subsection{Protecting a subset of positions after compilation}
+\label{sec:protect}
+
+An application owner may find that some optional changes are
+unacceptable. Let $S$ be any set of positions where the reference
+schedule has $h_i=0$. Require the revised policy to issue zero
+there as well. Write $E_S(a)$ for the vote stream obtained by
+clearing the bits in $S$.
+
+\begin{proposition}
+For either price comparison, if $P$ attains the earliest viable
+first change on every stream, $P(E_S(a))$ attains it under the
+additional restrictions. One compiled policy thus serves every
+such $S$.
+\end{proposition}
+
+\begin{proof}
+Clearing these votes leaves $b(a)$ unchanged and forces zero
+at every protected position. The reference prefix sets and
+the ceiling at any first change are unchanged. Hence the
+restricted policy is feasible.
+
+Fix an input $a$ and any competitor $Q$ obeying the restrictions.
+Construct an unrestricted competitor that runs $Q$ with the
+bits in $S$ replaced by the corresponding constants from $a$.
+It is causal because these bits are hardcoded. Its outputs at
+these sites are always zero. Thus it remains feasible on every
+stream, even if a hardcoded approval replaces a veto. On $E_S(a)$
+it produces $Q(a)$. Applying the earliest-change property of $P$
+on that stream proves the claim.\qed
+\end{proof}
+
+This argument permits a separate competitor for each stream
+in the proof. Only the single table $P$ is deployed. It also
+explains the requirement $h_i=0$. Otherwise a forced veto could
+remove a promised product. In a bound table copy the three
+veto bytes into the approval slot at the selected depth. If a
+state can occur at two depths, distinguish the depths before
+editing it. The supplied tables are layered. This operation
+can remove an activation test, and it requires neither fresh
+kernel measurements nor another search.
+
+\paragraph{A separate sample for policy assessment.}
+Block 12 was selected using the validation comparison in
+Table~\ref{tab:feedbacklive}. The subsequent test used 500
+training filenames per class, ranks 211 through 710 after
+sorting within class. These images are distinct from the first
+ten calibration images and both earlier sets of 100 per class.
+We used the original activation thresholds and fixed prices.
+This split concerns policy assessment. The network was already
+pretrained on ImageNet.
+
+For the 24-profile whole-block contract, check 54~\cite{artifact}
+verifies the table edit against direct vote erasure on every
+one of the $4\,096$ streams. The first matched change occurs at
+blocks 2, 3, 4 and 7 on $1\,024$, 512, 256 and 576 streams,
+respectively. The first feedback change occurs at block 7 on
+$1\,024$ streams. Protecting block 12 preserves both first-change
+sets. On 96 streams it alters the final mask for each policy.
+
+\begin{table}[htbp]
+ \caption{Live comparisons on 5,000 separate images using two
+ threads on an EPYC 9V45. Correct counts are for the indicated
+ policy only or for the fixed 24-profile schedule only. The last
+ column gives the range of median paired fixed-to-policy time
+ ratios across 25 consecutive groups of 200 images.}
+ \label{tab:holdpairs}
+ \centering\small
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ Policy & Changed words & Fixed only & Policy only & Range\\
+ \midrule
+ Matched & 4,526 & 295 & 53 & 1.373--1.536\\
+ Matched, protected & 4,526 & 135 & 76 & 1.383--1.499\\
+ Feedback & 3,142 & 274 & 43 & 1.093--1.204\\
+ Feedback, protected & 3,142 & 117 & 76 & 1.096--1.204\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+In Table~\ref{tab:holdpairs}, protection affects later choices
+without reducing the number of images on which each policy departs
+from the fixed schedule. The check confirms that the first eleven
+masks match within each protected and unrestricted pair. At the
+last block $1\,361$ matched executions differed. Protection made
+204 answers correct and 21 incorrect. For feedback, $1\,376$
+differed, with 208 and 18 switches respectively. Protecting this
+block increased the profiled price relative to the unprotected
+implementation on each edited path. The feedback bound still held
+relative to the \emph{fixed} reference. The median paired ratios of
+unprotected to protected time were 0.993 and 0.994.
+Comparisons with the same fixed schedule need not preserve this
+ordering when medians are taken separately.
+
+\paragraph{Other references.}
+On this host, keeping the fixed policy optimized for just two
+profiles took 19.63 ms and gave $3\,984$ correct predictions.
+Compared with that policy the protected matched program had 136
+correct answers unique to it and 100 unique to the two-profile
+schedule. Its median paired speedup was $1.079\times$. The
+protected feedback program was slower than the two-profile
+schedule, with a paired ratio of 0.877. Neither comparison has a
+price guarantee against the two-profile reference. Uniform INT8
+took 7.94 ms with $3\,402$ correct predictions. Relative to
+uniform FP32, median paired time ratios for protected matched
+and feedback programs were 1.569 and 1.286 respectively. These
+ratios do not measure throughput at larger batch sizes.
 
 \subsection{Earlier controls with local rather than common menus}
 \label{sec:localdeploy}

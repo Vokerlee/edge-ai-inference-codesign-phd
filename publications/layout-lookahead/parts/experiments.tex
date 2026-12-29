@@ -63,16 +63,6 @@ probabilities. Greedy minimizes current cost including the final exit.
 We maximize its excess over a rival path by extending both layouts
 with common letters.
 
-\paragraph{Unknown Prices and Unknown Requests.}
-Without future prices, preserve a cheapest path to each reachable
-layout, allowing all ties. This rule waits up to four requests
-in ResMLP 2 A and B. Knowing the next price table reduces the
-maximum to three. One table sufficed for every earliest decision
-on all eight profiles and 24 later captures on an EPYC 7763.
-
-The supplement derives the price test, including cases with
-different measured prices at each block~\cite{artifact}.
-
 \begin{figure}[t]
  \centering
  \begin{tikzpicture}[font=\small,x=.62cm,y=.66cm]
@@ -150,21 +140,11 @@ available choices, without assuming how often they occur.
  \end{tabular}
 \end{table}
 
-\paragraph{A common controller.}
-Allow an excess over the offline cost on each word, including
-every fallback. In 2 A every word belongs to some feasible
-menu policy at $54\,696$ ns. A single policy accepting every
-word needs $183\,677$ ns. On all ten two-thread profiles the
-second threshold is higher. The two thresholds coincide on
-all ten one-thread profiles. The supplement gives the tests
-and shows that the gap can grow with chain length~\cite{artifact}.
-
-\paragraph{Changing prices.}
-If the price profile can change arbitrarily between blocks and
-is revealed only with each mask, two price sequences differing
-at block two force opposite first exits even for the all-FP32
-word. The supplement proves this obstruction. Select the profile
-before launch and retain it throughout inference.
+The launch-time choice of a price profile matters. When prices
+can change at every block, profiles differing only at the second
+block can require opposite first exits even for the all-FP32
+word. The supplement gives the construction and quantifies the
+cost of allowing an excess over the optimum~\cite{artifact}.
 
 \subsection{Limits of Schedule Changes}
 \label{sec:priceapplication}
@@ -194,9 +174,10 @@ Matched uses both branches with common votes. Feedback permits
 independent future reference votes. Each count is out of 4,096.}
 \label{tab:viable}
 \small
+\setlength{\tabcolsep}{6pt}
 \begin{tabular}{@{}rlrrrr@{}}
 \toprule
-Profiles & On approval & Fixed schedules & Upper & Matched & Feedback\\
+Profiles & Masks & Fixed schedules & Upper & Matched & Feedback\\
 \midrule
 2 & Whole block & 256 & 2\,368 & 2\,368 & 1\,024\\
 2 & Any subset & 2\,377\,452\,288 & 0 & 0 & 0\\
@@ -237,50 +218,65 @@ Imagenette2-320~\cite{imagenette}. This rule generates requests
 and carries no accuracy guarantee. We retain all 1,000 classifier
 outputs and map labels to ImageNet indices by WordNet identifier.
 
-We compared the fixed and matched policies on the complete
-validation split on an EPYC 9V74, with a separate run replaying
-the revised votes on both policies. Each invocation used the
-two-thread price table. Timing includes the network and controller
-at batch one, after six warm-up images. Each method ran once per
-image in shuffled order. Loading, preprocessing and compilation
-were excluded. These images were also used in an earlier study
-of different policies~\cite{artifact}.
+We ran each policy once per image in shuffled order after
+six warm-ups. Timing includes the network and controller at
+batch one on two threads. It excludes loading, preprocessing,
+compilation and verification. We reused the same price tables
+across hosts. Compare policies within each capture.
 
-\begin{table}[tb]
- \centering
- \caption{Live inference on 3,925 images. Time is the median
- per image. The final column counts correct top-ranked predictions.
- The fixed and matched policies use the 24-profile agreement.}
- \label{tab:live}
- \begin{tabular}{@{}lrr@{}}
+\paragraph{When replay hides a violation.}
+On all $3\,925$ validation images on an EPYC 9V74, replaying
+the same votes on the fixed and matched policies gave no price
+increase. With live approvals, the mixed policy exceeded the
+fixed price on seven images. On one, using INT8 at block 2 was
+followed by vetoes at blocks 7 and 12 absent in the original
+execution. The increase was $673\,204$ profiled nanoseconds.
+The median paired time ratio favored the replacement by a
+factor of 1.110. Three more predictions were correct in total
+but 123 top-ranked predictions changed~\cite{artifact}.
+
+\paragraph{Identifying a sensitive block.}
+We then compared the fixed and feedback policies for whole
+blocks on an EPYC 7763. With the two-profile constraint, the
+programs could differ only at the last block. The price bound
+held on every image, yet 475 predictions changed. The fixed
+policy alone was correct on 288 images and the feedback policy
+alone on 38. We therefore protected block 12 in the 24-profile
+policies by copying the veto entry into the approval slot.
+
+\paragraph{A separate test of the restriction.}
+We froze this decision before running on training filenames
+211 through 710 in each class. These images were held out for
+policy selection, not for model pretraining.
+Table~\ref{tab:held} compares the original and restricted
+tables on an EPYC 9V45.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Live inference on 5,000 separate images. Time is the
+ median per image. Ratio is the median paired time of the fixed
+ schedule divided by the indicated time. Higher counts price
+ increases relative to the live fixed schedule.}
+ \label{tab:held}
+ \setlength{\tabcolsep}{6pt}
+ \begin{tabular}{@{}lrrrr@{}}
  \toprule
- Policy & Time (ms) & Correct\\
+ Whole-block policy & Time (ms) & Ratio & Correct & Higher\\
  \midrule
- FP32 & 35.96 & 3,207\\
- Whole block, fixed & 33.07 & 3,211\\
- Whole block, matched & 24.40 & 3,000\\
- Mixed, fixed & 30.03 & 3,011\\
- Mixed, matched & 27.52 & 3,014\\
- Mixed, fixed for two profiles only & 20.37 & 2,858\\
- INT8 & 14.49 & 2,732\\
+ Fixed & 27.32 & 1.000 & 4,079 & 0\\
+ Matched & 18.27 & 1.502 & 3,837 & 8\\
+ Matched, block 12 protected & 18.90 & 1.462 & 4,020 & 8\\
+ Feedback & 23.80 & 1.144 & 3,848 & 0\\
+ Feedback, block 12 protected & 23.82 & 1.145 & 4,038 & 0\\
  \bottomrule
  \end{tabular}
 \end{table}
 
-\paragraph{Predictions.}
-In Table~\ref{tab:live} the median paired ratio of fixed to
-matched time was 1.351 for whole blocks. On 254 images only the
-fixed answer was correct and on 43 only the revised answer was
-correct. For mixed blocks the ratio was 1.110. The net difference
-of three correct answers conceals 123 changed predictions, with
-35 correct only under the fixed policy and 38 only under its
-replacement. This does not establish accuracy equivalence.
-
-\paragraph{Prices.}
-On replay the revised prices never exceeded the fixed ones.
-With live approvals, the revised mixed policy increased the total
-price on seven images, by up to $673\,204$ profiled nanoseconds. In one such
-case, enabling INT8 at block 2 was followed by vetoes at blocks
-7 and 12 that did not occur on the reference path.
-The supplement traces this example and reports the paired
-measurements~\cite{artifact}.
+Protecting block 12 alters the feedback table's output on just
+96 of $4\,096$ possible vote streams. Yet it affected $1\,376$
+of $5\,000$ images. Of these, 208 became correct and 18 became
+incorrect. The resulting 190 additional correct predictions
+still left a deficit of 41 relative to the fixed schedule. The
+matched policy retained its eight price regressions. All-FP32
+inference took 30.41 ms with $4\,083$ correct predictions.
+The supplement reports controls and paired outcomes~\cite{artifact}.
