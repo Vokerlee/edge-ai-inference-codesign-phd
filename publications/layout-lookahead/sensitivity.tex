@@ -11,33 +11,118 @@
 
 \noindent\textit{Supplement to Optimal Kernel Dispatch for Neural Networks with Streaming Precision Requests}
 
-\section{Scope and notation}
-In the main paper the runtime knows the price of each kernel.
-Section~\ref{sec:known} gives the associated minimax recurrence.
-Sections~\ref{sec:horizon} and~\ref{sec:localfamily} bound access to future price tables.
-Section~\ref{sec:shared} studies two possible price profiles without
-an initial message or feedback on the active profile.
-Section~\ref{sec:loss} fixes one known table and varies the message length.
-Section~\ref{sec:repertoires} studies the choice of precision modes.
-Section~\ref{sec:immediate} derives the largest immediate interfaces.
-Section~\ref{sec:recovery} allows requests to depend on earlier choices and derives the fallback test.
-Section~\ref{sec:replacement} derives a common policy for launch profiles.
-For live dispatch start with Sect.~\ref{sec:counterfactual}.
-Sections~\ref{sec:paireddeploy} and~\ref{sec:feedbacklive} compare
-the two approval models. Section~\ref{sec:protect} explains how
-to protect optional positions after compilation.
-Use Sect.~\ref{sec:screen} to check whether greedy dispatch
-already suffices and Sect.~\ref{sec:startup} to account for setup.
-Sections~\ref{sec:paid} and~\ref{sec:livequeries} separate the cost of
-reading an approval from the effect of acting on it.
-Sections~\ref{sec:localrules} and~\ref{sec:prefixprice} compare local
-kernel selection with retaining an already executed prefix.
-Section~\ref{sec:advice} gives the message certificate for a known plan.
-Section~\ref{sec:joint} gives the packet capacity and a sharp initial read bound.
-Section~\ref{sec:bytes} compares two encodings under byte transfers.
-Section~\ref{sec:coverage} tests the compiled initial-message tables.
-Section~\ref{sec:source} bounds the information needed at the sender.
+\newcommand{\resultpage}[2]{\hyperref[#1]{#2} & \pageref{#1}\\}
+\noindent
+A precision request specifies the arithmetic for a block.
+A kernel implements that request and determines the layout passed
+to the next block. The price of a path is the sum of profiled
+kernel and conversion costs, including final layout restoration.
 
+\begin{center}
+\small
+\begin{tabular}{@{}p{.88\linewidth}r@{}}
+ \toprule
+ \textbf{Selecting kernels with incomplete information} & Page\\
+ \midrule
+ \resultpage{sec:known}{Minimum excess cost for a given request preview}
+ \resultpage{sec:horizon}{Access to future prices}
+ \resultpage{sec:localfamily}{Limits of using only nearby prices}
+ \resultpage{sec:shared}{Two profiles indistinguishable at launch}
+ \resultpage{sec:loss}{Limited information about future requests}
+ \midrule
+ \textbf{Designing a dispatch policy} & \\
+ \midrule
+ \resultpage{sec:repertoires}{Choosing precision modes}
+ \resultpage{sec:immediate}{Largest sets of requests admitting immediate decisions}
+ \resultpage{sec:recovery}{Fallback when later requests depend on earlier choices}
+ \resultpage{sec:replacement}{One precision policy for several launch profiles}
+ \resultpage{sec:counterfactual}{How two policies can observe different approvals}
+ \resultpage{sec:prefixprice}{Price of retaining the executed prefix}
+ \midrule
+ \textbf{Evaluating a deployment} & \\
+ \midrule
+ \resultpage{sec:screen}{Checking whether greedy dispatch already suffices}
+ \resultpage{sec:paireddeploy}{Live decisions compared with replay}
+ \resultpage{sec:feedbacklive}{Allowing the two approval streams to diverge}
+ \resultpage{sec:protect}{Keeping selected blocks in full precision}
+ \resultpage{sec:startup}{Accounting for calibration and profiling}
+ \resultpage{sec:paid}{Choosing which activation tests to pay for}
+ \resultpage{sec:livequeries}{Separating the cost of a test from the effect of acting on it}
+ \resultpage{sec:localrules}{Compiled and local kernels for the same precision rule}
+ \resultpage{sec:priceerrors}{Sensitivity to errors in the profiled prices}
+ \resultpage{sec:repeathost}{Reusing the compiled program on another host}
+ \midrule
+ \textbf{Communicating a plan known in advance} & \\
+ \midrule
+ \resultpage{sec:advice}{Initial message length}
+ \resultpage{sec:joint}{Joint coding of requests and kernel choices}
+ \resultpage{sec:bytes}{Transfer in whole bytes}
+ \resultpage{sec:coverage}{Testing compiled message tables}
+ \resultpage{sec:source}{Information required at the sender}
+ \bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\section*{Verifying the inference results}
+
+Use Python 3.12 in the extracted verification archive~\cite{artifact}.
+For example, \texttt{python verify.py 60} checks the comparison of local
+and compiled dispatch. Replace 60 by another check number below.
+These checks read the archived records without running inference again.
+
+\paragraph{Which images support each comparison?}
+The first ten Imagenette training filenames in each class supplied
+100 calibration images. The 3,925 validation images then informed the
+decision to keep block 12 of ResMLP in FP32. The table below
+lists subsequent tests by training filename rank within class.
+Different rows can reuse the same images. The split concerns dispatch
+policy design. The network was already pretrained on ImageNet.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lllr@{}}
+ \toprule
+ Ranks & Images & Comparison & Check\\
+ \midrule
+ 211--710 & 5,000 & \hyperref[tab:holdpairs]{Protecting block 12 on EPYC 9V45} & 54\\
+ & & \hyperref[tab:queries]{One test or further changes on EPYC 9V74} & 58\\
+ 711--810 & 1,000 & \hyperref[sec:startup]{Setup and first use on EPYC 9V45} & 56\\
+ Above 810 & 1,369 & \hyperref[tab:manualchoices]{Manual rule on Xeon 6975P-C} & 60\\
+ & & \hyperref[sec:prefixprice]{Allowing higher prices on EPYC 9V74} & 62\\
+ & & \hyperref[sec:repeathost]{Repeating the Xeon comparison on EPYC 7763} & 63\\
+ \bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Reading the manual comparison.}
+The reference asks for INT8 approval at blocks 1 and 6.
+The conditional rule also asks at 7 if block 6 used INT8.
+The two implementations of that rule differ only in how they choose
+kernels. Table~\ref{tab:manualchoices} compares each with the same
+compiled reference. Three quantities answer different questions.
+
+\begin{itemize}
+ \item \emph{Elapsed time.} Divide the median reference time by the
+ median candidate time for each image, then take the median over
+ images. The ratios were 1.023 for compiled and 1.024 for local
+ dispatch. Both classified 1,108 images correctly and agreed
+ on all top predictions.
+ \item \emph{Reference price.} Compare each path with the price of
+ the original schedule on that image. The local path exceeded it
+ 483 times. The compiled path never did.
+ \item \emph{Cost for the issued requests.} Fix the precision
+ decisions actually made, then compute the cheapest path with
+ advance knowledge of all of them. The local path exceeded this
+ minimum on all 1,369 images. The compiled path attained it throughout.
+\end{itemize}
+
+An implementation can therefore cost more than necessary for its
+own requests and still improve on the original schedule. For a
+numerical example see Table~\ref{tab:prefixprice}.
+
+\clearpage
+\section{Scope and notation}
 For request word $w=m_1\cdots m_n$ a deterministic policy $\pi$
 selects a kernel for each block. It knows the first $\min(n,i+h)$
 requests when committing block $i$. Write $\Pi_h$ for the set
