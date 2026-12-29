@@ -1,0 +1,60 @@
+\clearpage
+\subsection{How integer corrections change the selected labels}
+\label{sec:roundingexample}
+
+This two-position example isolates the effect of rounding. It uses
+binary labels $x,y\in\{0,1\}$, with zero as the reference at each
+position. Consider the squared residual
+\[
+ L(x,y)=(2x-2)^2+(1.4x+y-1.6)^2 .
+\]
+Changing $y$ leaves the first square fixed. This is the triangular
+structure used to discard branches of the search tree.
+
+\paragraph{Which objective is being certified?}
+Subtract $L(0,0)$ and use $x^2=x$ and $y^2=y$. The change in loss is
+$-6.52x-2.2y+2.8xy$. Rounding each coefficient to the nearest
+integer defines the input tables in Eq.~\eqref{eq:cost},
+\[
+ \cost(x,y)=-7x-2y+3xy.
+\]
+These integers are fixed before the search begins. Negative costs
+mean an improvement relative to $(0,0)$.
+
+\paragraph{Why a second rounding matters.}
+For illustration, take a unit multiplier and round the entries of
+the residual vector directly. After subtraction of its own reference
+value, the resulting search guide is
+\[
+ A(x,y)=(2x-2)^2+(x+y-2)^2-8=-7x-3y+2xy .
+\]
+It favors $(1,1)$. Subtracting the coefficients of $A$ from the
+input tables gives a unary correction $y$ and an edge correction $xy$.
+The table shows why scoring a leaf by $A$ alone gives a wrong answer.
+
+\begin{center}
+\begin{tabular}{@{}ccrrrr@{}}
+ \toprule
+ $x$ & $y$ & Guide $A$ & Unary $y$ & Edge $xy$ & Cost $\cost=A+y+xy$\\
+ \midrule
+ 0 & 0 &  0 & 0 & 0 &  0\\
+ 0 & 1 & $-3$ & 1 & 0 & $-2$\\
+ 1 & 0 & $-7$ & 0 & 0 & $\mathbf{-7}$\\
+ 1 & 1 & $\mathbf{-8}$ & 1 & 1 & $-6$\\
+ \bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{What can be discarded?}
+Start with the candidate $(1,1)$ at its corrected cost $-6$.
+After fixing $x$, omit the second square and both corrections,
+all of which are nonnegative. Every completion then satisfies
+\[
+ \cost(x,y)\ge (2x-2)^2-8 .
+\]
+For $x=0$ the lower bound is $-4$, already worse than $-6$.
+Both completions can be discarded without inspecting $y$.
+For $x=1$ the bound is $-8$, so the search continues. Comparing
+the two corrected leaf costs gives $(1,0)$ at $-7$. This proves
+optimality for the supplied tables. Any additional claim about
+the unrounded loss requires a separate check.
