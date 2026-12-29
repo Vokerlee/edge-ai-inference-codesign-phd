@@ -1,16 +1,14 @@
 \section{Discussion and Limitations}
 
-Concurrent orders compete with independent filters for workers.
-Batch timings include cancelled work. The round model excludes
-setup, switching and cancellation. The two decoders share filter
-dimensions and graphs within a layer share calibration inputs.
+The ideal round model omits setup, switching and cancellation costs.
+Both decoders use the same filter dimensions. Filters in each
+layer share calibration inputs.
 
-The cutoff also lets an exporter repair an existing layer.
-Start from the stored assignment. Replace it only upon finding
-a scaled graph cost below its cutoff. Such a witness proves
-that retention would violate the limit. Certify the replacement in turn. This changes the
-fewest filters for those fixed inputs. Recheck later layers if
-their inputs change. The guarantee does not extend to image quality.
+To repair a layer, start each search at its stored assignment.
+A scaled cost below its cutoff proves replacement necessary.
+Certify each such replacement and keep the rest. This minimizes
+changes at fixed inputs. Recheck downstream layers if their inputs
+change and assess image quality independently.
 
 \section{Conclusion}
 
