@@ -1,6 +1,6 @@
 Parallel PBQP Search with Squared Residuals
 
-Ivan Shumakov, Roman Glaz
+Roman Glaz, Ivan Shumakov
 
 Keywords
 Partitioned Boolean quadratic programming, Parallel search, Branch and bound, Weight quantization

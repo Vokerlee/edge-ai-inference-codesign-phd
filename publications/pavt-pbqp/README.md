@@ -1,7 +1,9 @@
 # Parallel PBQP Search with Squared Residuals
 
-**Ivan Shumakov, Roman Glaz** · Working manuscript. Preserve this
+**Roman Glaz, Ivan Shumakov** · Working manuscript. Preserve this
 order in the conference form, title page, running head and metadata.
+Both authors are affiliated with Moscow Institute of Physics and Technology,
+Dolgoprudny, Russia.
 
 [**Reproduce the paper**](https://github.com/Vokerlee/tensor-inference-experiments/blob/e9eba2d583ccaa82d45fa530940be881c5edb778/docs/pbqp-paper.md) · [Abstract](submission-en.txt)
 
@@ -305,8 +307,8 @@ The three targets share the same sources and keep the evidence separate.
 - `publications/pavt-pbqp-evidence.pdf` contains supplementary controls.
 
 The first proceedings build uses curl and sha256sum to obtain the CTAN
-class. The authors must supply their approved affiliations and contact
-details before submission. Use the manuscript workflow
+class. Confirm the corresponding author and approved contact details
+before submission. Use the manuscript workflow
 to inspect rendered pages and the final pass log. All graphics originate
 from the equations or linked records. For each revised claim change its
 source file, the corresponding gate and the pinned evidence in the same PR.
