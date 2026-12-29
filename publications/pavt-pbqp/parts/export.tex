@@ -2,21 +2,22 @@
 \label{sec:full}
 
 \paragraph{Unit of work.}
-For each of 33 layers in each decoder~\cite{taesd,taef1},
-workers divide either the 64 output channels of a proposal or
-the nine proposals. After a barrier, each filter defines an
-independent graph (Fig.~\ref{fig:stages}). The selected filters
-determine the inputs to the next layer. One fit per decoder
-therefore gives $2\cdot33\cdot64=4\,224$ graph instances.
+Each decoder has 33 fitted layers~\cite{taesd,taef1}. Workers
+partition either 64 output filters (rows) or nine proposals.
+After synchronization, each row defines an independent graph
+(Fig.~\ref{fig:stages}). The selected rows determine the next
+layer's inputs. One fit per decoder gives $2\cdot33\cdot64=4\,224$
+graphs.
 
 \input{figures/stages}
 
 \paragraph{Parallel alternatives.}
 An OpenMP queue supplies one graph and one vertex order per
 task. With one order per graph, workers process distinct filters.
-In a race, each task has its own incumbent. After proving optimality a task claims the graph atomically. Competitors check for
-cancellation at entry and every 128 expansions. We charge
-preparation of all orders, including those cancelled.
+Concurrent orders maintain distinct incumbents. The first task to prove optimality
+claims the graph atomically. Other tasks check for
+cancellation at entry and every 128 expansions. Reported times include preparation
+of all orders, including those subsequently cancelled.
 
 \paragraph{Exact baseline.}
 To isolate the benefit of the residual representation, we also
@@ -30,12 +31,10 @@ and merges duplicates~\cite{goldstein}. Both exact solvers start
 from the same descent answer.
 
 \paragraph{Timing.}
-We compare complete export separately from graph search. Export
-starts with weights and eight encoded photographs and ends at
-file close. We reload the file and compare graph, assignment and
-file digests within each exact trial. After warm-up we shuffle
-methods within rounds. We report median paired speedups, always
-in TAESD3 and TAEF1 order~\cite{graphs}.
+We time export from weights and eight encoded photographs to file
+close. After reloading, we compare graph, assignment and file digests.
+Methods run in random order within each post-warm-up round. We report
+median paired speedups for TAESD3 and TAEF1, respectively~\cite{graphs}.
 
 \section{Experimental Results}
 \label{sec:results}
@@ -49,12 +48,11 @@ nine cyclic orders in each direction and 14 seeded random
 permutations. The volume rule computes an order for each graph.
 
 \paragraph{Perfect Child Order.}
-Hold the vertex order fixed and visit the labels of an optimal
-assignment first. This minimizes expansions under our bound and
-tie rule. Every prefix below the optimum must be explored, as
-must ties after a strict improvement. The companion proves the
-count and verifies it on all 2,178 graph--order pairs~\cite{graphs}.
-Even with perfect children the best single library order per
+For a fixed vertex order, visiting an optimal assignment first
+minimizes expansions. Prefixes below the optimum and ties after
+strict improvement remain mandatory. The companion proves this
+count and verifies all 2,178 graph--order pairs~\cite{graphs}.
+Under optimal child ordering the best fixed order per
 decoder required 1,177,732 and 609,968 expansions, versus 456,468
 and 363,104 for volume in label order. Choosing a library
 order separately per graph in hindsight gave 564,848 and 278,077.
@@ -113,7 +111,9 @@ for TAESD3 and EPYC 9V74 for TAEF1 (Fig.~\ref{fig:confirmed}).
 
 \input{figures/confirm}
 
-Against reduced triples, volume search including setup gave
+For example, the median export time for TAESD3 fell from 69.03
+to 12.23~s (Fig.~\ref{fig:confirmed}). Against reduced triples,
+the volume order with residual search and setup yielded
 $76.49\times$ and $107.37\times$ at the graph stage. Over twelve
 paired rounds per decoder, full export gave $5.64\times$
 (range 5.51--5.80) and $4.64\times$ (4.57--4.73).
@@ -124,39 +124,39 @@ between exact solvers within hosts but differed across hosts,
 as did the regenerated costs.
 
 Replacing physical order by volume alone gave $1.104\times$ and
-$1.035\times$ in full export. Trace beat volume in four and three
-of twelve rounds. The main gain came from the search bound.
+$1.035\times$ in full export. Trace ordering was faster than volume ordering in four and
+three of twelve rounds, respectively. The speedup from ordering alone was therefore smaller.
 
 \paragraph{Independent comparison.}
-On one logical CPU we took the median setup and search time per
-graph over three shuffled runs, then the median over 33 graphs.
-Residual search, reduced triples and ToulBar2~\cite{graphs,tb}
-took 1.51, 82.03 and 3,955.47~ms on TAESD3 and 0.87, 60.18
-and 3,223.00~ms on TAEF1. ToulBar2 timings include model
-construction via Python but exclude process launch and imports.
-Residual search beat reduced triples on 64 of 66 development
-graphs. All 594 answers gave the same cost per graph.
-A separate integer audit certified all 66 minima.
+On one logical CPU, we measured setup and search over three
+shuffled runs per graph, taking medians first over runs and then
+over 33 graphs. For TAESD3, residual search, reduced triples and
+ToulBar2~\cite{graphs,tb} required 1.51, 82.03 and 3,955.47~ms,
+respectively. For TAEF1 the times were 0.87, 60.18 and 3,223.00~ms.
+ToulBar2 includes Python model construction but excludes startup
+and imports. Residual search outperformed reduced triples on
+64 of 66 graphs. All 594 costs matched independent certificates.
 
 \subsection{Proof Deadlines on Individual Graphs}
 
-An urgent filter poses a different problem. We now count rounds
-to the first proof on one graph, allowing other filters to wait.
-Require a proof by round $D_g=2m_g$ for each of the 4,224 graphs
-$g$. Here $m_g$ is its best expansion count among the same 32
-fixed orders~\cite{profiles}. Use one common timetable until the
-first proof, with at most one expansion per worker and per order
-in a round. Switching is free. A paused order retains its state until
-resumption. Retired orders cannot restart. One worker always
-follows volume, which counts as one rule. Figure~\ref{fig:states} shows the first rounds.
+We next minimize the number of workers required to certify each
+graph $g$ by round $D_g=2m_g$, where $m_g$ is the minimum expansion
+count over 32 fixed orders~\cite{profiles}. All 4,224 graphs use the
+same schedule until the first proof. Each worker and each order
+can perform at most one expansion per round. Switching incurs no
+cost. Suspension preserves the search state, whereas retirement
+is irreversible. One worker follows the volume order throughout
+(Fig.~\ref{fig:states}).
 
 \input{figures/resident}
 
-Seven graphs missed by volume have disjoint sets of qualifying
-orders. This requires eight rules including volume. Without pauses
-seven workers are necessary and sufficient. With pauses five workers
-suffice for seven live states. Orders 3 and 17 occupy storage but
-no execution slots in the last interval shown.
+For seven graphs on which volume misses the deadline, the sets
+of qualifying orders are disjoint. Thus at least eight rules are
+necessary, including volume. Without pauses
+seven workers are necessary and sufficient. With pauses, five workers suffice.
+In Fig.~\ref{fig:states}, order 17 runs on worker 5 until round 9,
+pauses until round 18 and resumes on that worker. In the last
+interval five active and two suspended orders require seven states.
 
 To prove the worker bound, assign nonnegative weights to graphs.
 For every order, require that all graphs it could finish on time
@@ -167,12 +167,13 @@ sum to 30,710 by round 7,306, exceeding four workers' capacity
 of 29,224. Packing each order at the start of its live interval shows why
 $q$ live states imply feasibility on $q$ uninterrupted workers~\cite{graphs}.
 
-For five workers, the smallest worst ratio of completion round
-to $m_g$ was 2.486 with fixed orders, 1.999 with pauses on the
-same worker and 1.975 with migration. At least 578 individual proofs finish later at the migration
-optimum than under the best static schedule. The companion
-gives the schedules and lower bounds~\cite{graphs}. These ratios describe
-the recorded graph set. On 2,112 new TAEF1 graphs from generated
-latents~\cite{teacher}, the five-worker timetable missed 32
-twofold deadlines and four fixed backups alongside volume missed
-nine. On the original set they missed zero and eight, respectively.
+For five workers the optimal worst-case ratios to $m_g$ were
+2.486 without suspension, 1.999 with same-worker resumption and
+1.975 with migration~\cite{graphs}. The last policy delayed at
+least 578 proofs relative to the optimal static schedule.
+
+These guarantees depend on the input graphs. On 2,112 new TAEF1
+graphs from generated latents~\cite{teacher}, the five-worker
+schedule missed 32 deadlines, compared with nine for volume
+and four fixed alternatives. The corresponding counts on the
+original graphs were zero and eight.
