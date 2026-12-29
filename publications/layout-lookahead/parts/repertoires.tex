@@ -65,9 +65,10 @@ $\{0,4\}$ increases $h$ but reduces $M$. Both message counts
 then require four bits.
 
 \begin{table}[htbp]
- \caption{Restricted mask sets on the two original two-thread
- ResMLP profiles. The final column counts words needing three
- future requests in 2 B. Each two-mask set allows 4,096 words.}
+ \caption{Two-thread ResMLP profiles A and B. For each mask set, $h$ counts
+ future requests needed without advice and $M$ counts initial messages
+ needed without preview. Three counts words needing three future requests
+ in B. Each pair of masks allows 4,096 words.}
  \label{tab:sets}
  \centering\small
  \begin{tabular}{@{}lrrrrr@{}}
@@ -93,8 +94,8 @@ position $j$ and zeros elsewhere. Compare it with the word adding
 one occurrence of $m$ at $k$. Table~\ref{tab:binarycuts} lists the conflicts.
 \begin{table}[htbp]
 \centering\small
-\caption{Words forcing opposite exits at cut $i$. The word with
-one occurrence of $m$ uses position $j$, the other adds one at $k$.}
+\caption{Masks forcing opposite exits at cut $i$. One sequence uses mask
+ $m$ only at block $j$, the other at both $j$ and $k$. All other masks are zero.}
 \label{tab:binarycuts}
 \begin{tabular}{@{}lrrrr@{}}
  \toprule

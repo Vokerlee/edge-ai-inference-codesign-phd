@@ -164,9 +164,11 @@ can offer several masks per block.
 
 \begin{table}[tb]
 \centering
-\caption{Changes from the minimum price fixed schedule across
-all $4\,096$ streams. The last column gives the range over profiles
-of the percentage reduction in summed price.}
+\caption{Feasible fixed schedules across $|J|$ profiles. Whole allows
+ masks 0 and 7, Partial all eight. Of $4\,096$ vote streams, Upper counts
+ candidates for a first change and Changed counts realized changes.
+ Reduction gives the range over profiles of the percentage decrease
+ in total price relative to the cheapest fixed schedule.}
 \label{tab:changed}
 \begin{tabular}{@{}rlrrrr@{}}
 \toprule
@@ -498,10 +500,10 @@ These replays compare the same external decisions. They do
 not estimate what the fixed schedule would have observed.
 
 \begin{table}[htbp]
- \caption{Two-thread validation. Each row gives the number of images
- with changed masks, the counts classified correctly by only the
- fixed or only the revised policy, the number with higher revised
- table price and the median ratio of fixed to revised elapsed time.}
+ \caption{Two-thread validation on 3,925 images. Changed counts images
+ with different masks. Fixed only and Revised only count correct predictions
+ exclusive to each policy. Higher counts increases in revised price.
+ Ratio is the median of fixed time divided by revised time per image.}
  \label{tab:replayvotes}
  \centering\small
  \begin{tabular}{@{}llrrrrr@{}}
@@ -581,10 +583,10 @@ policy effect.
 
 \begin{table}[htbp]
  \centering\small
- \caption{Whole-block policies under live approvals. Time is the
- median in milliseconds. Ratio is the median of paired fixed to
- revised times. Changed counts images with a different mask sequence.
- Higher counts increases in price relative to the live fixed policy.}
+ \caption{Live whole-block policies on 3,925 images. Time is the median
+ per image (ms), Ratio the median paired fixed-to-policy time ratio.
+ Correct counts top-one matches. Changed and Higher count images
+ with different masks and increased price relative to the fixed policy.}
  \label{tab:feedbacklive}
  \begin{tabular}{@{}rlrrrrr@{}}
  \toprule
@@ -671,11 +673,10 @@ $1\,024$ streams. Protecting block 12 preserves both first-change
 sets. On 96 streams it alters the final mask for each policy.
 
 \begin{table}[htbp]
- \caption{Live comparisons on 5,000 separate images using two
- threads on an EPYC 9V45. Correct counts are for the indicated
- policy only or for the fixed 24-profile schedule only. The last
- column gives the range of median paired fixed-to-policy time
- ratios across 25 consecutive groups of 200 images.}
+ \caption{Two-thread EPYC 9V45 on 5,000 separate images. The Changed words
+ column counts images with a different mask sequence. Fixed only and Policy only
+ count predictions correct exclusively under each policy. Range spans
+ median paired fixed-to-policy time ratios over 25 groups of 200 images.}
  \label{tab:holdpairs}
  \centering\small
  \begin{tabular}{@{}lrrrr@{}}
@@ -1054,12 +1055,11 @@ use the same kernel table for every shared mask prefix.
 
 \begin{table}[htbp]
  \centering\small
- \caption{One additional observation and its alternatives.
- Time and fixed-to-method time ratio are separate medians.
- Above counts paths more expensive than the offline optimum for
- their own issued masks. The two greedy methods accept all
- approvals before block 12. Mask 6 keeps token mixing in FP32.
- Neither greedy comparator is required to meet the contract.}
+ \caption{One additional observation on 5,000 images. Time and the paired
+ fixed-to-method time ratio are separate medians. Correct counts top-one
+ matches. Above counts paths exceeding the optimum for their issued
+ masks. Both greedy methods accept all approvals before block 12.
+ Mask 6 keeps token mixing in FP32. Neither must meet the cost limit.}
  \label{tab:queries}
  \setlength{\tabcolsep}{6pt}
  \begin{tabular}{@{}lrrrr@{}}
@@ -1145,11 +1145,10 @@ median time for each method on each image.
 
 \begin{table}[htbp]
  \centering\small
- \caption{Manual controls on a separate image list.
- Ratio is the median paired ratio of fixed to method time.
- Different counts top predictions differing from the fixed
- program. Higher counts price increases over that program.
- Above compares with the optimum for the issued word.}
+ \caption{Manual controls on 1,369 images. Time (ms) and paired fixed-to-method
+ time ratio are medians. Correct counts top-one matches. Different and
+ Higher count changes in top prediction and increases in price relative to
+ the fixed program. Above counts paths exceeding the optimum for their word.}
  \label{tab:manualchoices}
  \setlength{\tabcolsep}{4pt}
  \begin{tabular}{@{}lrrrrrr@{}}
@@ -1345,12 +1344,11 @@ on at least one profile.
 
 \begin{table}[htbp]
  \centering\small
- \caption{One change after the last mandatory block.
- The second and third columns count departures from the fixed
- schedule among $4\,096$ streams and $1\,369$ images, respectively.
- Test counts include both mandatory observations per image.
- Excess denotes the number of images exceeding the optimum for
- their new word on the profile used for inference.}
+ \caption{One optional change. Streams and Images count departures from
+ the fixed schedule among 4,096 streams and 1,369 images. Tests include
+ both mandatory observations per image. Excess counts images exceeding
+ the optimum for their new word. Correct counts top-one matches.
+ Time is the median per image.}
  \label{tab:switchcost}
  \setlength{\tabcolsep}{4pt}
  \begin{tabular}{@{}rrrrrrr@{}}
@@ -1416,9 +1414,9 @@ specifying the native instructions executed on each host.
 
 \begin{table}[htbp]
  \centering\small
- \caption{Transfer from the Xeon to the EPYC on the same images
- under continued switching. A path records the mask and kernel
- identifier at every block. The entries count images.}
+ \caption{Xeon to EPYC transfer under continued switching on 1,369 images.
+ Rows compare paths (mask and kernel at every block), columns compare
+ top predictions. Each cell counts images.}
  \label{tab:hosttransfer}
  \begin{tabular}{@{}lrr@{}}
  \toprule
@@ -1462,9 +1460,9 @@ radius separately for two choices of groups.
 
 \begin{table}[htbp]
  \centering\small
- \caption{Least stable comparison among the 48 changed paths.
- The minimizing profile can depend on the grouping. Both sums
- are in profiled nanoseconds.}
+ \caption{Least stable of 48 changed paths for each grouping. $S$ is the
+ original saving and $D$ the sum of absolute group cost differences, both
+ in ns. Safe radius is $100S/D$ in percent.}
  \label{tab:pricestress}
  \setlength{\tabcolsep}{6pt}
  \begin{tabular}{@{}lrrr@{}}
@@ -1505,8 +1503,9 @@ size.
 
 \begin{table}[htbp]
  \centering\small
- \caption{Median paired speedups over each host's fixed schedule.
- Each policy includes the activation tests it requests.}
+ \caption{Median paired speedups over each host's fixed schedule. The two columns
+ compare stopping after one switch with continuing to test.
+ Times include the tests each policy requests.}
  \label{tab:repeathost}
  \setlength{\tabcolsep}{6pt}
  \begin{tabular}{@{}llrr@{}}
