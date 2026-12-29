@@ -66,7 +66,25 @@ on 200 small chains with 700 horizon choices.
  \end{tabular}
 \end{table}
 
-The two delay-two witnesses in the main paper attain $R_2$ in both two-thread profiles.
-In 2 A the largest single-cut bound at delay zero is only
+\paragraph{Tight conflicts at delay two.}
+The 16,857 ns penalty at cut seven of profile 2 A in the
+main paper equals $R_2$ in Table~\ref{tab:price}. For 2 B, compare
+an all-FP32 plan with one using INT8 only for channel projection
+in block 4~\cite{artifact}. Constraining the first exit to layout 0
+or 1 gives the following minimum complete costs in ns.
+\[
+\begin{array}{lrr}
+ &\text{Layout 0}&\text{Layout 1}\\
+ \text{All FP32}&20\,453\,765&20\,448\,717\\
+ \text{One INT8 projection}&20\,173\,188&20\,206\,943
+\end{array}
+\]
+The first three masks coincide. Choosing layout 0 costs an extra
+5,048 ns on the first word and choosing layout 1 costs an extra
+33,755 ns on the second. The better worst excess of 5,048 ns
+therefore attains the lower bound for $R_2$ even on this pair.
+
+At delay zero, a single pair can understate the loss.
+In 2 A the largest single-cut bound is only
 37,335 ns against $R_0=183\,677$ ns. Several decisions can
 contribute to the loss.

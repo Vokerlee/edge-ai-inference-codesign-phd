@@ -12,7 +12,8 @@ For a path cost $C_\pi$ and the offline minimum $\opt$, define
 \]
 The inner minimum lets the encoder choose a different index on each word.
 The selected policy itself never sees a future request.
-In the notation of the main paper, $J_0=R_0$.
+With no message the encoder has no choice, so $J_0=R_0$
+in the notation of Eq.~\eqref{eq:regret}.
 
 \subsection{Why pairwise conflicts cease to suffice}
 
@@ -88,8 +89,10 @@ word. This proves that the decision test accepts exactly when $J_b\le B$.
 Only the offline calculation explores all paths. The decoder executes one.
 
 \paragraph{Bounds for the search.}
-If the lists can meet the remaining zero-charge demands from the main
-paper, all the necessary paths can finish with no additional loss.
+Apply the path count recursion in the proof of
+Theorem~\ref{thm:advice} to transitions with zero additional charge.
+If the surviving lists supply those counts, every remaining word
+has a route within budget.
 Conversely, permit every transition of charge at most $B$, including
 the final conversion, without summing these charges. Applying the same
 two-layout demand recursion to this larger set of paths gives a necessary
@@ -120,4 +123,5 @@ integers. We also enumerated all single-policy coverage sets on 180
 small three-block chains at four budgets each. Their minimum covers
 agreed in all 720 comparisons. Runtime can grow exponentially with
 the number of paths. These bounds concern the cost tables. The
-physical replays in the main paper test the zero-loss decoder only.
+physical replays in Sect.~\ref{sec:coverage} test the exact
+decoder only.

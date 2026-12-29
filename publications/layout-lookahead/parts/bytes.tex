@@ -18,16 +18,19 @@ at every block, define
  \quad(i=n,\ldots,2).
 \]
 The sharp worst-case first alphabet size is $M B_1$.
-To see this, apply the packet capacity theorem of the main paper.
+To see this, apply Theorem~\ref{thm:packet}.
 At a prefix of length $i-1$ the total child demand is at most
 $N=M B_i$. For two nonnegative forced counts with sum at most $N$,
 the sum of their ceilings after division by $q=2^{b_i}$ is maximal
 at $(1,N-1)$. Indeed, to require $r\ge2$ slots in total with both
 counts positive takes at least $2+(r-2)q$ units. A single positive
 count needs at least $1+(r-1)q$ units. The same bound covers the
-ceiling of total demand divided by $q$. The extremal chain in the
-main paper realizes the split $(1,N-1)$ up to permutation at each
-level. At the root all $M$ requests use disjoint first symbols.
+ceiling of total demand divided by $q$. Use the construction in the proof
+of Theorem~\ref{thm:uniform} with one zero request and $M-1$
+other requests. It forces one path through layout 1 and $N-1$
+through layout 0 before division. Rounding gives
+$(B_{i-1}-1,1,B_{i-1})$ at the parent. At the root all $M$
+requests use disjoint first symbols.
 
 For $M=8$ and $t=10,11,12$ the first alphabet requires respectively
 128, 256 and 1,152 symbols in the worst case. Hence delivery at 11
