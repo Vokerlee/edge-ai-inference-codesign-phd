@@ -41,55 +41,24 @@ median paired speedups for TAESD3 and TAEF1, respectively~\cite{graphs}.
 
 \subsection{Throughput across Filters}
 
-On one development graph per layer we selected groups of orders
-retrospectively to minimize the sum of expansions to the first
-proof assuming one expansion per active order per round. The 32 fixed orders comprise
-nine cyclic orders in each direction and 14 seeded random
-permutations. The volume rule computes an order for each graph.
+We compared four schedules on one development graph per layer.
+For each decoder we retrospectively selected sets of one, two or four orders from 32
+(18 cyclic traversals and 14 seeded permutations) to minimize
+the sum of rounds to the first proof. Each active order advances
+once per round. The fourth schedule computes a single order
+per graph from the volume score in Eq.~\eqref{eq:volume}.
 
-\paragraph{Perfect Child Order.}
-For a fixed vertex order, visiting an optimal assignment first
-minimizes expansions. Prefixes below the optimum and ties after
-strict improvement remain mandatory. The companion proves this
-count and verifies all 2,178 graph--order pairs~\cite{graphs}.
-Under optimal child ordering the best fixed order per
-decoder required 1,177,732 and 609,968 expansions, versus 456,468
-and 363,104 for volume in label order. Choosing a library
-order separately per graph in hindsight gave 564,848 and 278,077.
+\input{figures/batch}
 
-\begin{table}[htbp]
- \caption{Ideal rounds in thousands, summed over graphs, and
- median milliseconds per batch including setup. All schedules
- share four workers. Volume assigns one order per graph.}
- \label{tab:racebatch}
- \centering\small
- \begin{tabular}{@{}lrrrr@{}}
- \toprule
- & \multicolumn{2}{c}{TAESD3} & \multicolumn{2}{c}{TAEF1}\\
- \cmidrule(lr){2-3}\cmidrule(lr){4-5}
- Schedule & Rounds & Time & Rounds & Time\\
- \midrule
- One fixed order & 1,243 & 21.11 & 623 & 14.42\\
- Two orders racing & 887 & 31.52 & 386 & 21.43\\
- Four orders racing & 685 & 51.98 & 328 & 37.29\\
- Volume & 456 & 12.33 & 363 & 11.31\\
- \bottomrule
- \end{tabular}
-\end{table}
-
-Table~\ref{tab:racebatch} compares the ideal count with elapsed
-time on four workers. Volume was fastest in all 15 rounds on EPYC 9V74
-hosts (two cores, two threads each). The paired ratios of
-four-order to volume time were 4.30 and 3.30. With volume,
-four workers versus one gave $2.39\times$ and $2.24\times$
-in search or $1.69\times$ and $1.67\times$ including setup.
-
-Adding three orders to volume on Xeon 6975P-C reduced ideal
-rounds on TAEF1 from 363,104 to 287,363 but increased batch time
-by a factor of 2.93. Other orders consume worker slots that could
-serve waiting filters. Even starting all 32 backups at the first
-idle worker saves at most $3.11\%$ and $1.52\%$ of batch rounds
-with four workers and channel order~\cite{graphs}.
+Figure~\ref{fig:batch} shows why fewer rounds can imply longer
+execution. On TAEF1, four competing orders reduced the
+round count from 623 to 328 thousand but occupied all workers
+on one filter. Batch time rose from 14.42 to 37.29~ms.
+With a queue of filters, volume ordering was fastest in all 15
+timing trials on EPYC 9V74 hosts (two cores with two threads each).
+Using four workers instead of one with this order accelerated
+search by $2.39\times$ and $2.24\times$, or $1.69\times$ and
+$1.67\times$ including setup~\cite{graphs}.
 
 On the remaining 2,079 graphs per decoder the frozen volume rule
 reduced expansions relative to physical order on 1,930 and 1,961

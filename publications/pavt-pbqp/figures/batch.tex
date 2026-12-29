@@ -1,0 +1,29 @@
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[pbqp,x=1cm,y=.48cm]
+    \node[heading,anchor=east] at (-.14,1) {Assignment};
+    \foreach \x/\name in {0/TAESD3,4.65/TAEF1}{
+        \node[heading] at (\x+1.9,1.9) {\name};
+        \node[detail] at (\x+.42,1) {Rounds};
+        \node[detail] at (\x+2.6,1) {Batch time (ms)};
+        \draw[ink!40] (\x+1,-3.45) -- (\x+1,.45);
+    }
+    \foreach \y/\name/\a/\b/\c/\d/\shade in {
+        0/Fixed order/1243/21.11/623/14.42/ink,
+        -1/Two orders/887/31.52/386/21.43/ink,
+        -2/Four orders/685/51.98/328/37.29/ink,
+        -3/Volume order/456/12.33/363/11.31/focus}{
+        \node[anchor=east] at (-.14,\y) {\name};
+        \foreach \x/\rounds/\ms in {0/\a/\b,4.65/\c/\d}{
+            \node[detail,anchor=east] at (\x+.88,\y) {\rounds};
+            \path[fill=\shade] (\x+1,\y-.22) rectangle ++({.048*\ms},.44);
+            \node[detail,anchor=west] at ({\x+1+.048*\ms},\y) {\ms};
+        }
+    }
+ \end{tikzpicture}
+ \caption{Four workers can solve different filters or race several
+ orders on one filter. Numbers on the left of each panel give
+ ideal rounds in thousands, summed over 33 filters. Bars show
+ median batch time including setup, on a common scale.}
+ \label{fig:batch}
+\end{figure}

@@ -34,8 +34,11 @@ $w=w_0+\sum_i d_i(x_i)$ in $L(w)-L(w_0)$ gives the real costs
  \label{eq:tap-pbqp}
 \end{align}
 Thus the spatial positions are vertices and the labels are proposal
-indices. Each edge charges exactly one cross term. The same expansion
-applies to any squared residual with additive label contributions.
+indices. Each edge charges exactly one cross term. The same construction applies to additive
+codebooks~\cite{aqlm}. For example, to approximate a target $t$
+by $u_a+v_b$, the two codebooks are vertices, the selected vectors
+supply labels, and the pair cost is $2u_a^\mathsf{T}v_b$ in
+$\|u_a+v_b-t\|^2$.
 
 Multiply each cost by $10^{12}$ and round to the nearest integer to
 obtain the tables in Eq.~\eqref{eq:cost}. Each assignment sums nine
