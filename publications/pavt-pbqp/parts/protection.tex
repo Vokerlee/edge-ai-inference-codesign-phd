@@ -2,7 +2,7 @@
 \label{sec:protect}
 
 \paragraph{The original comparison.}
-We froze the schedules from the preceding section. For a static
+We froze the schedules from Sect.~\ref{sec:pause}. For a static
 control with $p$ workers, select the $p-1$ fixed orders that
 minimize misses together with volume on the original 4,224 graphs.
 Use the lexicographically first increasing index list in a tie.
@@ -69,8 +69,12 @@ channels from zero within each decoder~\cite{graphs}.
  1646&2586&6\,(2119),\ 7\,(1501),\ 8\,(1578),\ 10\,(2051),\ 11\,(1293)
 \end{array}
 \]
-As shown in the main paper, these graphs rule out just one spare
-worker. Two suffice even when we also protect order 6. Denote
+One spare worker cannot meet all three deadlines. Graph 808
+requires 1,466 steps on order 3. If order 6 serves both other
+graphs, this takes at least $1\,466+3\,430$ steps. With different
+orders it takes at least $1\,466+1\,738+1\,293$. Both exceed
+the last deadline of 3,476. Two spare workers suffice even when
+we dedicate one of them to order 6. Denote
 this six-way race by $S$. Only graphs 105, 808 and 1184 remain.
 Schedule A in Fig.~\ref{fig:seven} meets all three deadlines.
 
@@ -114,7 +118,7 @@ on this capture alone.
 \subsection{Lower bounds on delay with fewer workers}
 \label{sec:protected}
 
-Let $S_5$ denote the five-worker static race in the main paper.
+Let $S_5$ denote the static race of volume and orders 0, 14, 17 and 20.
 For any vector of positive integer counts $w$, let $F(w)$ be the
 first proof round of a timetable, and $F_5(w)$ the first proof
 round for $S_5$. These times are never measured in seconds.
@@ -184,8 +188,9 @@ graph to each eligible order in turn and prunes whenever the
 sum of the resulting mandatory demands exceeds capacity at any
 listed round. With five workers the same assignment must pass
 both rounds. No assignment survives. Volume is included in the
-worker count. The main paper supplies the sharp value one for
-seven workers.
+worker count. With seven workers, schedule A in Fig.~\ref{fig:seven}
+protects all five orders and achieves factor one. No smaller
+factor is possible when a protected order finishes in round one.
 
 \begin{table}[htbp]
  \caption{Lower certificates for the slowdown relative to $S_5$.

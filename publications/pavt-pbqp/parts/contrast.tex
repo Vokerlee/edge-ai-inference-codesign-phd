@@ -100,14 +100,55 @@ a limitation of volume but gives no reason to replace it here.
 \subsection{The cost of keeping each search on one worker}
 \label{sec:ownership}
 
-In the main paper, the $K$ orders and the extra worker's rule
-are prescribed. Migration means that two successive expansions
+Fix a library of $K$ orders and one additional worker with a
+prescribed rule. Migration means that two successive expansions
 of one order can run on different workers. A single order still
 receives at most one expansion per round. There is one common
 timetable, with no feedback except that a complete proof ends
 the race. The comparison allows arbitrarily many stored searches
 and excludes restarts. Each worker count below excludes the
 additional worker.
+
+\paragraph{Worst loss from a fixed assignment.}
+For each graph divide the first proof round by the least work
+among the $K$ library orders. Minimize the maximum of these ratios
+over the graphs using a common timetable. Let $R_b$ be this optimum
+with migration on $1\le b\le K$ backup workers. Let $P_q$ be the
+optimum with each order assigned to one of $q\ge1$ backup workers.
+Pauses are free in both models. Then
+\[
+ P_q\le sR_b,\qquad s=\min\{b,\lceil K/q\rceil\}.
+\]
+Indeed, divide the $K$ orders as evenly as possible among the $q$
+owners. In one round of the original schedule a group receives at
+most $s$ expansions. Execute them in sequence on the owner within
+$s$ rounds. The extra worker can follow its old schedule. Each
+successful proof is available by at most $s$ times its original round.
+
+\paragraph{A family approaching the bound.}
+Choose an integer $D$ with $2^D>b$. List every $b$-element subset
+of orders once as a stage $h=1,\ldots,H$, where $H=\binom Kb$.
+For each occurrence of an order in a stage, create a distinct vertex
+and a graph with that vertex distinguished as $d$ in the binary
+family of the main paper. The graphs have the same tables.
+In the designated order put the vertex at position $hD$. In every
+other permutation, including the fixed additional order, put it
+after position $(H+1)D$. Use $(H+1)D$ filler vertices and $bH$
+distinguished vertices in all. Each permutation can put the
+required vertices in its early positions and all others in its tail.
+
+With the all-zero incumbent the designated search requires
+$w_h=2^{hD}-1$ expansions. In stage $h$ advance its $b$ orders to
+that count on separate workers. By the end of stage $h$ at most
+$\sum_{i=1}^{h}w_i$ rounds have elapsed. Since $w_{i-1}<2^{-D}w_i$
+for $i>1$, we obtain $R_b\le 1/(1-2^{-D})$.
+
+With fixed owners, some worker owns at least $\lceil K/q\rceil$
+orders, counting unused orders arbitrarily. Some stage contains
+$s$ of them. This worker needs at least $sw_h$ rounds to supply
+all $s$ prefixes. No alternative can finish this early, since its
+distinguished vertex occurs after $(H+1)D$ and $2^D>b$.
+Thus $P_q\ge s$, and $P_q/R_b$ approaches $s$ as $D$ increases.
 
 \paragraph{Three orders on two workers.}
 Use the binary construction with orders $A,B,C$ and stages
