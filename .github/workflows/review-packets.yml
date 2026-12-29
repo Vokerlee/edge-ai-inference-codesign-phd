@@ -4,6 +4,7 @@ on:
     pull_request:
         paths:
             - 'publications/scripts/review_packet.py'
+            - 'publications/*/reproduce_table.py'
             - 'publications/requirements.txt'
             - 'publications/scripts/figure_text.py'
             - 'publications/*/figure-descriptions.json'
@@ -91,6 +92,7 @@ jobs:
                   unzip -q "out/$PAPER-review.zip" -d check
                   cd check
                   sha256sum -c SHA256SUMS
+                  python reproduce_table.py | diff -u comparison.csv -
             - uses: actions/upload-artifact@v4
               with:
                   name: ${{ matrix.paper }}-review

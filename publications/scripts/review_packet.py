@@ -1,6 +1,7 @@
 """Build a reviewer copy from two validated proofs and a pinned verification kit."""
 
 from argparse import ArgumentParser
+import csv
 from dataclasses import dataclass
 from hashlib import sha256
 import json
@@ -19,12 +20,14 @@ class Paper:
     companion: str
     kit: str
     evidence_key: str
+    table_source: str
+    table_label: str
     scope: str
 
 
 PAPERS = {
     "layout-lookahead": Paper(
-        "article", "sensitivity", "layout", "artifact",
+        "article", "sensitivity", "layout", "artifact", "experiments.tex", "tab:localprice",
         "Start with the three cases below. Run commands from the extracted\n"
         "verification directory. They need only Python 3.12.\n\n"
         "1. A fixed sequence of requests. In demos/layout-stream.html change\n"
@@ -57,7 +60,7 @@ PAPERS = {
         "on your deployment before adopting the compiled table.",
     ),
     "pavt-pbqp": Paper(
-        "ccis", "evidence", "pbqp", "graphs",
+        "ccis", "evidence", "pbqp", "graphs", "export.tex", "tab:sources",
         "Start with demos/pbqp-witness.html. Try omitting one position from\n"
         "the nine-position edit. Then use demos/pbqp-stopping.html to compare\n"
         "proof deadlines with the number of workers.\n\n"
@@ -100,6 +103,37 @@ def extract_evidence(kit, revision):
                 raise ValueError(f"Evidence checksum failed for {name}")
         return {"demos/"+Path(name).name: source.read(name)
                 for name in manifest["sha256"] if name.startswith("docs/") and name.endswith(".html")}
+
+
+def published_rows(folder, paper):
+    """Read the plain-text cells in the measured comparison, including the header."""
+    source = (folder/"parts"/paper.table_source).read_text()
+    label = r"\label{" + paper.table_label + "}"
+    if source.count(label) != 1:
+        raise ValueError(f"Expected one comparison table with label {paper.table_label}")
+    table = source.split(label)[1].split(r"\end{table}")[0]
+    return [[cell.strip() for cell in line.strip()[:-2].split("&")]
+            for line in table.splitlines() if line.rstrip().endswith(r"\\")]
+
+
+def check_table(folder, paper, kit, files):
+    """Recreate the comparison from the same ZIP, without unpacking the full kit."""
+    script = "reproduce_table.py"
+    files[script] = (folder/script).read_bytes()
+    with TemporaryDirectory() as work:
+        root = Path(work)
+        (root/script).write_bytes(files[script])
+        (root/"verification").mkdir()
+        (root/"verification"/kit.name).write_bytes(files["verification/"+kit.name])
+        command = ["python3", "-I", "-S", script]
+        result = subprocess.check_output(command, cwd=root, timeout=60)
+        rows = list(csv.reader(result.decode().splitlines()))
+        if rows != published_rows(folder, paper):
+            raise ValueError(f"Measured rows disagree with {paper.table_label}: {rows}")
+        subprocess.run([*command, "--pairs"], cwd=root, check=True, timeout=60,
+                       stdout=subprocess.DEVNULL)
+    files["comparison.csv"] = result
+    print(f"Matched {len(rows)-1} measured rows in {paper.table_label}")
 
 
 def collect_proof(folder, stem, files, scratch):
@@ -152,6 +186,7 @@ def bundle(folder, paper, kit, destination):
     revision = evidence_revision(folder, paper.evidence_key)
     files = extract_evidence(kit, revision)
     files["verification/"+kit.name] = kit.read_bytes()
+    check_table(folder, paper, kit, files)
     files["submission-en.txt"] = (folder/"submission-en.txt").read_bytes()
     heading = files["submission-en.txt"].decode().splitlines()[0]
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=folder, text=True).strip()
@@ -176,7 +211,12 @@ The file submission-en.txt contains the title, authors, keywords and abstract.
 The archive is for author review. Upload only the files requested by the venue.
 The main PDF uses the Springer computer science proceedings class.
 The separate Excel files in accessibility/ provide alternative text.
-Extract verification/{kit.name} in a fresh directory before running commands.
+Quick check with Python 3.12 from this directory
+Run python reproduce_table.py to regenerate comparison.csv from the enclosed ZIP.
+Run python reproduce_table.py --pairs > pairs.csv to inspect the paired timings.
+These commands read archived measurements and require no external packages.
+For the full checks below, extract verification/{kit.name} into a fresh
+directory and run the commands there.
 
 Before submission
 1. Confirm names, order, contributions and affiliations with all authors.
