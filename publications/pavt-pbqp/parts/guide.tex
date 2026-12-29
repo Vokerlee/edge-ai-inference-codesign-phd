@@ -1,9 +1,9 @@
 \section{An Exact Integer Bound from an Approximate Factorization}
 \label{sec:residual}
 
-Equation~\eqref{eq:tap-pbqp} omits inner products between labels
-at the same position. We retain them in a triangular factor that
-guides the search.
+Branch-and-bound assigns one position at a time. It discards
+a partial assignment when no completion can beat the incumbent. A lower bound follows from the squared errors that no later
+choice can change. A triangular factor fixes them in order.
 
 Stack $d_i(a)^\mathsf{T}$ for $a=1,\ldots,8$ in a matrix $D$
 with eight rows per position. Compute an upper triangular factor
@@ -55,17 +55,18 @@ A poor guide can still force exhaustive search.
 In the unrounded problem put $K=DHD^\mathsf{T}$ and $h=Df$.
 With $r$ nonreference labels at each of $n$ vertices, let
 $K_{ij}$ be the $r\times r$ block at vertices $i,j$.
-The pair tables already give $2K_{ij}$ for $i\ne j$.
+A block $K_{ii}$ compares alternatives at the same tap. These
+entries do not appear in the pair tables, which give $2K_{ij}$ for $i\ne j$.
 Subtracting the diagonal of $K$ from the unary entries gives $2h$.
-Thus $nr(r+1)/2$ additional numbers suffice, namely the upper
-triangles of $K_{ii}$. For a positive definite $K$ these parameters
+Thus keeping the upper triangles of $K_{ii}$ adds $nr(r+1)/2$
+numbers and recovers the quadratic and linear terms. For a positive definite $K$ these parameters
 can vary independently. Small symmetric perturbations of
 the diagonal blocks preserve positive definiteness, and adjusting
 $h$ preserves the unary costs. This statement concerns recovery
 of the quadratic form, not storage of the discrete optimum.
 
-We retained 324 extra integers per graph by rounding twice these
-entries in the same units as the pair costs. At a fixed physical
+With $n=9$ and $r=8$ this gives 324 extra integers per graph.
+We stored twice each entry, rounded as for the pair costs. At a fixed physical
 order on 66 development graphs, reconstructing the guide changed
 the aggregate count from 3,148,596 to 3,148,600 expanded prefixes
 without changing any selected labels~\cite{graphs}. Keeping only

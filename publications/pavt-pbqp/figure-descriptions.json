@@ -2,7 +2,7 @@
     "fig:choice": "The four label pairs cost 8 and 5 in the first row, 6 and 10 in the second. Choosing label 1 for the first vertex and 2 for the second minimizes the total.",
     "fig:radius": "Three changes raise the loss individually but lower it together. Of 177 suboptimal filters, 48 require exactly three edits, and 13 require all nine.",
     "fig:separation": "Putting the distinguished vertex first prunes both branches at the root. Putting it last expands the root and every prefix of lengths one and two, seven nodes in all.",
-    "fig:stages": "Nine ordering tasks read the same layer inputs and produce candidate filters. After a barrier, 64 independent tasks select labels, one per output channel.",
+    "fig:stages": "Weights and inputs feed nine independent rounding passes. Once they finish, each of 64 filters has its own cost tables and within-position inner products. Exact search uses both to select the weights for the layer.",
     "fig:confirmed": "Median export time falls from 69.03 to 12.23 seconds on TAESD3 and from 94.89 to 20.48 on TAEF1 when volume-ordered search replaces reduced triples. Trace and volume have similar times.",
     "fig:states": "One worker follows volume continuously. Four others share seven orders. Order 15 stops after 18 rounds. Between rounds 176 and 216, orders 3 and 17 are paused.",
     "fig:reduce": "Eliminating a vertex with one neighbor updates that neighbor’s costs. With two neighbors the least cost for each remaining pair becomes an edge table. Stored choices recover the eliminated label.",

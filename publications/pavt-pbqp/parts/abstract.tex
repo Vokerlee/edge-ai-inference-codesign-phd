@@ -1,26 +1,27 @@
 \begin{abstract}
-When quantizing a convolutional network, several filters of the
-same size can be combined by selecting weights separately at each
-spatial position. The reconstruction loss couples these decisions.
-We formulate the selection as partitioned Boolean quadratic
-programming (PBQP) and develop a parallel branch-and-bound
-algorithm.
+Rounding the weights of a convolutional filter in different orders
+produces several compressed versions of the same size. Selecting
+one version at each spatial position can reduce reconstruction
+error. The choices interact because all positions contribute to
+the same output.
 
-Inner products between mutually exclusive alternatives yield a
-lower bound for partial assignments. Integer corrections preserve
-the discrete objective. With a fixed vertex order, identical cost
-tables can induce exponentially different search tree sizes under
-this bound.
+We formulate this selection as partitioned Boolean quadratic
+programming (PBQP). Its cost tables suffice to score any
+combination but omit inner products between mutually exclusive
+alternatives. Our branch-and-bound algorithm retains these
+products to prune partial assignments and uses integer corrections
+to preserve the objective. We prove that, for a fixed vertex
+order, two residual representations of the same tables can lead to
+exponentially different search tree sizes.
 
-In timed batches, assigning independent filters to workers
-outperformed competing searches on each filter. With four workers
-per method, residual search accelerated complete export of two
-image decoders by factors of 5.64 and 4.64 over exact search on
-vertex triples after label elimination. In a separate comparison,
-pair descent exceeded the optimal local loss by up to 8.53\%.
-Certifying a 1\% limit added approximately 1.2\% to 2.3\% to total
-export time. The limit applies to individual filters and does not
-guarantee image quality.
+On two image decoders, using four workers instead of one for
+proposal generation and selection accelerated export by factors of
+1.41 and 1.26. At four workers per method, residual search
+accelerated export by factors of 5.64 and 4.64 over exact search
+on vertex triples after label elimination. Relative to pair
+descent, certifying a 1\% loss tolerance for every filter added
+approximately 1.2\% to 2.3\% to export time. This guarantee
+concerns local reconstruction.
 \ifdefined\ccisformat
     \keywords{Partitioned Boolean quadratic programming \and Parallel search \and Branch and bound \and Weight quantization}
 \fi

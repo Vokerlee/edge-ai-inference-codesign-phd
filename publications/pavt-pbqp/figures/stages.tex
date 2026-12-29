@@ -1,28 +1,24 @@
 \begin{figure}[htbp]
  \centering
- \begin{tikzpicture}[pbqp,font=\small]
-    \node[vertex] (input) at (0,0) {Fixed layer\\inputs};
-    \foreach \y/\t in {1.1/0,0/1,-1.1/8}{
-        \node[pb value,minimum width=20mm,minimum height=7mm] (p\t)
-            at (2.95,\y) {Order \t};
-        \draw[pb edge] (input.east) -- (p\t.west);
+ \begin{tikzpicture}[pbqp,x=.94cm,
+    stage/.style={vertex,minimum width=17mm,minimum height=10mm,inner sep=2pt}]
+    \node[stage] (w) at (0,0) {Weights\\and inputs};
+    \node[stage,fill=soft] (o) at (2.43,0) {9 rounding\\orders};
+    \node[stage,minimum width=30mm] (g) at (5.45,.68) {Individual and\\pair costs};
+    \node[stage,minimum width=30mm,draw=focus,fill=focus!6]
+          (d) at (5.45,-.68) {Within-position\\inner products};
+    \node[stage] (s) at (8.35,0) {Exact\\search};
+    \node[stage,fill=soft] (y) at (10.62,0) {Selected\\weights};
+    \draw[pb flow] (w) -- (o);
+    \foreach \a/\dy in {g/2.6mm,d/-2.6mm}{
+        \draw[pb flow] ([yshift=\dy]o.east) -- (\a.west);
+        \draw[pb flow] (\a.east) -- ([yshift=\dy]s.west);
     }
-    \node at (2.95,-.53) {$\vdots$};
-    \coordinate (join) at (4.38,0);
-    \draw[ink,very thick] (4.38,-1.52) -- (4.38,1.52);
-    \node at (4.38,1.87) {Join};
-    \node[vertex] (tables) at (6,0) {Build\\graphs};
-    \foreach \y/\t in {1.1/0,0/1,-1.1/63}{
-        \node[selected,minimum width=21mm,minimum height=7mm] (c\t)
-            at (9.25,\y) {Row \t};
-        \draw[pb flow] (tables.east) -- (c\t.west);
-    }
-    \node at (9.25,-.53) {$\vdots$};
-    \foreach \t in {0,1,8} \draw[pb flow] (p\t.east) -- (join |- p\t.east);
-    \draw[pb flow] (4.38,0) -- (tables.west);
+    \draw[pb flow] (s) -- (y);
  \end{tikzpicture}
- \caption{Two sources of parallel work for one convolution.
- Each of nine proposal orders produces all 64 rows. After the join,
- each row has its own PBQP graph and incumbent.}
+ \caption{One convolutional layer. Nine passes can run in parallel.
+ Each produces a proposal for every filter. Once all passes finish,
+ the 64 filters can be solved independently. The fitted layer then
+ produces the calibration inputs for the next layer.}
  \label{fig:stages}
 \end{figure}
