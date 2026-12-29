@@ -145,6 +145,28 @@ insertion gave the same profiled price for all models. On
 MobileNetV2 no beneficial insertion existed, so small differences
 between identical programs reflect timing variation.
 
+\paragraph{Origin of the 135 violations.}
+In both branches of the block 12 test, the ConvNeXt executions
+differ only in the kernel at block 14. They enter it in channels-last
+storage. Local selection retains that layout. Compiled selection
+pays for a channels-first output, which the same block 15 kernel
+then consumes more cheaply. The traces rejoin in channels-last
+storage. The first prices in \texttt{binary/convnext.json} give
+\[
+\begin{array}{lrrr}
+&\text{Block 14}&\text{Block 15}&\text{Total (ns)}\\
+\text{Local}&3\,294\,805&3\,367\,531&6\,662\,336\\
+\text{Compiled}&3\,334\,790&3\,222\,640&6\,557\,430
+\end{array}
+\]
+The two paths use kernel indices $(0,0)$ and $(3,0)$, respectively,
+counting from zero. The difference of $104\,906$ ns falls to
+$67\,676$ ns under the second capture. On acceptance the extra
+INT8 block saved $1\,136\,011$ ns at the first prices. On refusal
+there was no saving to cover the loss. Thus the violation count
+measures crossing the fixed price, not how often local selection
+missed the optimum. The full inference time includes other work.
+
 \begin{table}[htbp]
  \caption{Correct predictions out of 500 for Table~\ref{tab:binarytransfer}.
  Changed gives the number of top predictions that differ between
@@ -246,11 +268,35 @@ DeiT & 1.000/253 & 1.343/254 & 1.854/258 & 1.581/255 & 1.720/254 & 2.108/258\\
  \end{tabular}
 \end{table}
 
-The change from Partial to Graded keeps the other admission rules
-fixed. BF16 was selected on 791 MobileNetV2 blocks, 1,982 ConvNeXt
+Table~\ref{tab:bfcomparison} compares Graded directly with Partial.
+This keeps the INT8 thresholds fixed but permits BF16. Later inputs
+can change, so the comparison concerns the entire policy.
+Dividing two medians in Table~\ref{tab:precisiontransfer} would
+discard the pairing.
+
+\begin{table}[htbp]
+ \caption{Adding BF16. Each ratio divides Partial time by Graded
+ time on one image. Faster counts ratios above one. Changes count
+ different top predictions between these two policies.}
+ \label{tab:bfcomparison}
+ \centering\small
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ Network & Median & Quartiles & Faster (of 300) & Changes\\
+ \midrule
+ MobileNetV2 & 1.002 & 0.987--1.015 & 165 & 3\\
+ ConvNeXt & 1.114 & 1.078--1.174 & 298 & 0\\
+ ResMLP & 1.065 & 1.037--1.130 & 254 & 8\\
+ DeiT & 1.042 & 1.002--1.129 & 235 & 9\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+BF16 was selected on 791 MobileNetV2 blocks, 1,982 ConvNeXt
 blocks, 440 ResMLP blocks and 1,330 DeiT blocks across the 300 inputs.
 Only ResMLP selected partial INT8 under Graded (2,524 blocks).
-The other networks selected full INT8, BF16 and FP32 alone.
+ResMLP never chose full INT8. The other three networks used
+partial INT8 without BF16 but never selected it under Graded.
 Adding a label does not guarantee its selection or a speed advantage
 over a less restrictive threshold. On DeiT, 75 was faster than Graded
 and gave four more correct predictions (Table~\ref{tab:precisiontransfer}).

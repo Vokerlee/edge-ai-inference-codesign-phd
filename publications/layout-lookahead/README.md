@@ -115,6 +115,11 @@ To audit the four-network study, extract the verification kit and run
 optimality after every possible activation band and compares the
 per-image latency ratios with the archived summary. The full-network
 controls compare observation, execution and numerical quality separately.
+For Table 2, `bands.<network>.graded` in the archived `summary.json`
+gives the paired ratio against FP32 and `graded_vs_partial` gives the
+ratio against the same INT8 thresholds without BF16. For the ConvNeXt
+example compare block 14 kernels 0 and 3, then block 15 kernel 0 with
+the two different incoming layouts in `binary/convnext.json`.
 
 **Full check.** Extract `verification/layout-verification.zip` separately.
 In the extracted directory, run `python verify.py --list` to select a

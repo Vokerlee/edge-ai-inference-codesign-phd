@@ -234,11 +234,13 @@ speedups were similar (1.024 and 1.023).
 \subsection{Transfer across Networks and Precision Modes}
 \label{sec:transfer}
 
-ConvNeXt-Tiny~\cite{convnext} varies channel storage across 18
-blocks, DeiT-Small~\cite{deit} token orientation across 12.
-We timed whole blocks with conversions on two threads, varying
-pointwise products, ResMLP mixers and transformer projections.
-Attention scores and nonlinearities remained in floating point.
+We varied channel storage in 18 ConvNeXt-Tiny~\cite{convnext}
+blocks and token orientation in 12 DeiT-Small~\cite{deit} blocks.
+We timed whole blocks with conversions on two threads. The
+controlled products were pointwise maps, ResMLP mixers and
+transformer projections. Attention scores and nonlinearities
+remained in floating point. Each study below used a separate
+slice of Imagenette validation images, shared across models.
 
 \paragraph{Cost of insufficient preview.}
 On EPYC 7763 the binary choice of FP32 or INT8 for all
@@ -250,49 +252,66 @@ $E_d$ is 243.998, 99.116, 15.099, 15.099 and zero~$\mu$s,
 respectively. The third request has no marginal value, yet the
 fourth eliminates the loss (Theorem~\ref{thm:curve}).
 
-On 500 images per network we allowed one extra INT8 block in a
-fixed mixed schedule. On ConvNeXt, local
-kernel selection exceeded the fixed price on 135 images and
-compiled selection on none, with identical requests and predictions.
+For 500 images per network we minimized the reference price with
+at most $\lfloor n/4\rfloor$ INT8 blocks, keeping the last in FP32.
+Among extra INT8 positions with a common optimal prefix for
+both outcomes, we chose the largest positive saving and used
+the 75th calibration threshold. ConvNeXt accepted block 12 on 365 images.
+On the other 135 images, only local selection exceeded the fixed
+price. It saved $39.985~\mu$s in block 14 but the resulting layout
+cost $144.891~\mu$s more in block 15. The same penalty applied
+on acceptance, where the saving at block 12 covered it.
+Local and compiled dispatch gave identical requests and predictions,
+with median speedups of 1.015 and 1.014 over the reference.
+Neither exceeded the fixed price on the other networks.
 
 \paragraph{Additional precision modes.}
 On EPYC 9V74 we retained both binary modes.
 We added partial INT8 (projection in convolutional blocks,
 channel or feed-forward MLP elsewhere) and bfloat16 (BF16) with
-FP32 outputs. At unchanged prices neither addition,
+FP32 outputs. With the original entries held fixed, neither addition,
 alone or in combination, changed the required preview within a
 capture (Table~\ref{tab:transfer}).
 
 \begin{table}[htbp]
  \caption{Two price captures (A/B) and 300 images per network.
  Binding requests give $h$ and $E_0$ (in $\mu$s) for four modes.
- The last columns compare optional dispatch with FP32 at batch one
- on profile A.}
+ For optional dispatch on A, $S$ compares all four modes with
+ FP32 and $S_B$ isolates the addition of BF16. Correct gives
+ FP32 and four-mode counts.}
  \label{tab:transfer}
  \centering\small
- \begin{tabular}{@{}lccrr@{}}
+ \setlength{\tabcolsep}{5pt}
+ \begin{tabular}{@{}lccrrr@{}}
  \toprule
- Network & $h$ (A/B) & $E_0$ (A/B) & Speedup & Correct (FP32/policy)\\
+ Network & $h$ (A/B) & $E_0$ (A/B) & $S$ & $S_B$ & Correct\\
  \midrule
- MobileNetV2 & 0/0 & 0/0 & 0.966 & 216/218\\
- ConvNeXt-Tiny & 2/0 & 52.688/0 & 1.541 & 261/261\\
- ResMLP-12 & 0/1 & 0/119.096 & 1.875 & 240/235\\
- DeiT-Small & 0/0 & 0/0 & 1.720 & 253/254\\
+ MobileNetV2 & 0/0 & 0/0 & 0.966 & 1.002 & 216/218\\
+ ConvNeXt-Tiny & 2/0 & 52.688/0 & 1.541 & 1.114 & 261/261\\
+ ResMLP-12 & 0/1 & 0/119.096 & 1.875 & 1.065 & 240/235\\
+ DeiT-Small & 0/0 & 0/0 & 1.720 & 1.042 & 253/254\\
  \bottomrule
  \end{tabular}
 \end{table}
 
-In ResMLP B, adding BF16 raised $E_0$ from 15.272 to 119.096~$\mu$s. In ConvNeXt A,
-one future request reduced the four-mode excess to 1.774~$\mu$s.
+In ResMLP B, adding BF16 to the binary alphabet raised $E_0$
+from 15.272 to 119.096~$\mu$s. In ConvNeXt A, one future request
+reduced the four-mode excess to 1.774~$\mu$s.
 
+For optional dispatch the 50th, 75th and 90th smallest calibration
+ratios were upper limits for full INT8, partial INT8 and BF16,
+respectively. We applied Sect.~\ref{sec:return} with a final FP32
+block. For each image we divided median baseline time by median
+four-mode time over two shuffled rounds. Table~\ref{tab:transfer}
+reports medians of these ratios. The baseline uses FP32 alone for
+$S$ and disables only BF16 for $S_B$. Both ratios include
+changes in arithmetic.
 
-For optional dispatch, the 50th, 75th and 90th calibration ratios
-were upper limits for full INT8, partial INT8 and BF16, respectively.
-We applied Sect.~\ref{sec:return} with a final FP32 block. We divided median FP32 time by median policy time
-over two shuffled rounds per image. The median of these ratios
-includes changes in arithmetic. All four networks selected BF16.
-Only ResMLP used partial INT8 in this run. Its net loss of five
-correct classifications hides 30 changes in the predicted label.
+Adding BF16 made 298 of 300 ConvNeXt executions faster without
+changing a predicted class. It displaced partial INT8 entirely on
+three networks. ResMLP retained partial INT8 but never chose full
+INT8. Relative to FP32 it lost five correct classifications overall
+and changed 30 predictions.
 
 To isolate the benefit of skipping redundant tests, we used
 100 further images per network (Xeon 6975P-C). On MobileNetV2,

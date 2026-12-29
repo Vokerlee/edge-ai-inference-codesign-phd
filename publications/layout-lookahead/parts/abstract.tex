@@ -5,21 +5,23 @@ next kernel is known may force a transpose.
 
 For chains with two layouts per boundary, we derive the minimum
 number of future precision requests needed to match the offline
-optimum for profiled execution cost. Two sequences can certify insufficient preview.
-We prove that the minimum worst-case excess cost can follow any
-nonincreasing integer sequence ending in zero as preview grows.
-A step without improvement can therefore precede a large saving.
-For optional requests we preserve an optimal continuation in
-single precision.
+optimum for profiled execution cost. A pair of request sequences
+can certify insufficient lookahead. We prove that the minimum
+worst-case excess cost can follow any nonincreasing integer
+sequence ending in zero as lookahead grows. When requests are
+optional, we compile a dispatch table that preserves an optimal
+continuation in single precision.
 
 We tested four image classifiers using single precision, bfloat16
-and two levels of 8-bit integer quantization. One ConvNeXt profile required four
-future requests. In a test allowing one extra quantized block,
-the cheapest current kernel led to a higher profiled cost than the
-fixed schedule on 135 of 500 ConvNeXt inputs.
-Compiled dispatch prevented all 135 violations at similar median speed. On a Xeon CPU, the MobileNetV2 table skipped 1,100 of
-1,500 activation tests and gave a median paired speedup of 1.152 over testing every eligible block, with identical output scores.
-Single precision remained faster. On the same host the table
-eliminated no tests on the other three classifiers.
+and 8-bit integer quantization of some or all eligible products.
+One ConvNeXt profile required four future requests. With one
+optional quantized block, local kernel selection exceeded the fixed
+schedule's profiled cost on 135 of 500 ConvNeXt inputs. Compiled
+dispatch prevented all such violations at similar median speed.
+In a separate comparison, adding bfloat16 to the available modes
+gave a median paired speedup of 1.114 on ConvNeXt and 1.002 on
+MobileNetV2. On a Xeon CPU, skipping 1,100 of 1,500 activation tests
+on MobileNetV2 gave a speedup of 1.152 over testing every eligible
+block, with identical output scores. Single precision remained faster.
 \keywords{Neural network inference \and Dynamic quantization \and Kernel selection \and Tensor layout \and Online algorithms}
 \end{abstract}
