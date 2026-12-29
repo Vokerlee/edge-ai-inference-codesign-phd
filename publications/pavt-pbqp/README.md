@@ -102,6 +102,12 @@ see which cost is certified. For the timing comparison, keep the same
 baseline and timed interval within each row. The largest ratios concern
 search alone. The export rows include proposal generation and file output.
 
+Run `python reproduce_table.py --schedules` to recreate `schedules.csv`.
+The two `verification/*-native.json` files contain 15 paired trials per
+decoder. Faster counts trials with lower total time than four workers
+using volume. Use these records for the batch figure. The complete export
+timings in `comparison.csv` come from separate runs.
+
 **Full check.** Extract `verification/pbqp-verification.zip` separately.
 In the extracted directory, run `python verify.py --list` to select a
 check or `python verify.py` to verify every stored result in the kit.

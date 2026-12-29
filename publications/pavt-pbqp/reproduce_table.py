@@ -52,11 +52,54 @@ def export_results(archive, pairs):
     return measurements
 
 
+def schedule_trials(archive, model):
+    """Match the timed solver input to the graph used to count ideal rounds."""
+    name = model.lower()
+    raw = json.loads((KIT.parent / f"{name}-native.json").read_bytes())
+    graph = f"reports/statistics/2026-12-28-pbqp-geometry/races/{name}/race.json"
+    if raw["name"] != name or raw["sample"] != json.loads(archive.read(graph))["sample"]:
+        raise ValueError(f"{model}: timing and graph samples differ")
+    trials = raw["trials"]
+    if len(trials) != 15:
+        raise ValueError(f"{model}: expected 15 paired timing trials")
+    return trials
+
+
+def schedule_results(archive):
+    """Separate the median time from the number of faster paired trials."""
+    names = {
+        "static1": "One fixed order",
+        "static2": "Two orders racing",
+        "static4": "Four orders racing",
+        "trace": "Trace",
+        "volume": "Volume",
+        "serial": "Volume, one worker",
+    }
+    samples = [schedule_trials(archive, model) for model in MODELS]
+    columns = [f"{model} {field}" for model in MODELS
+               for field in ("search ms", "total ms", "faster than volume")]
+    yield ["Schedule", *columns]
+    for key, name in names.items():
+        row = [name]
+        for trials in samples:
+            search = [t[key]["solve"] for t in trials]
+            total = [t[key]["full"] for t in trials]
+            faster = sum(t[key]["full"] < t["volume"]["full"] for t in trials)
+            row.extend([f"{median(search) / 1e6:.3f}", f"{median(total) / 1e6:.3f}", faster])
+        yield row
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pairs", action="store_true", help="show individual paired timings")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--schedules", action="store_true", help="compare paired batch schedules")
+    mode.add_argument("--pairs", action="store_true", help="show individual paired timings")
     args = parser.parse_args()
     output = csv.writer(sys.stdout, lineterminator="\n")
+    if args.schedules:
+        with ZipFile(KIT) as archive:
+            output.writerows(schedule_results(archive))
+        return
     if args.pairs:
         output.writerow(["Change", "Timed work", "Model", "Round", "Baseline", "Candidate",
                          "Baseline ns", "Candidate ns", "Ratio"])

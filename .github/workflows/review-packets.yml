@@ -79,6 +79,13 @@ jobs:
             - name: Regenerate and replay the experimental checks
               working-directory: evidence
               run: python -I -S scripts/review_archives.py "$KIT" ../archives
+            - name: Include the timed decoder batches from the same revision
+              if: matrix.kit == 'pbqp'
+              run: |
+                  races=evidence/reports/statistics/2026-12-28-pbqp-geometry/races
+                  for model in taesd3 taef1; do
+                      cp "$races/$model/native.json" "archives/$model-native.json"
+                  done
             - name: Build the paper and supplement
               run: |
                   sudo apt-get -qq update
@@ -93,6 +100,9 @@ jobs:
                   cd check
                   sha256sum -c SHA256SUMS
                   python reproduce_table.py | diff -u comparison.csv -
+            - name: Check the schedule table from the delivered archive
+              if: matrix.kit == 'pbqp'
+              run: python check/reproduce_table.py --schedules | diff -u check/schedules.csv -
             - name: Check the two-block example from the dispatch supplement
               if: matrix.kit == 'layout'
               run: |
