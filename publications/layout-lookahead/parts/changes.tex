@@ -105,17 +105,26 @@ This argument fails at a position with $h_i\ne0$, where a veto
 could remove a required product.
 
 \paragraph{Paying for approvals.}
-Hold the schedule fixed through its last nonzero commitment.
-For a given issued prefix, consider the remaining $q$ FP32 blocks.
-Each allows one optional mask on approval. Call a block eligible
-if changing it alone gives a word in $L$ satisfying
-Eq.~\eqref{eq:replacement}. Let $s$ count such blocks. If each
-test reveals only the current bit, $r$ extra tests per input
-allow changes on at most $2^q-2^{q-\min(r,s)}$ suffix streams.
-Indeed, a first change must be eligible since all later votes
-could be vetoes. On the all-veto path the controller reads at
-most $r$ bits. Every stream agreeing there also stays unchanged,
-as does every stream vetoing all $s$ eligible blocks.
-Testing the first $\min(r,s)$ eligible blocks until one approves,
-changing just that block and returning to FP32 attains the bound.
-This counts opportunities, irrespective of how often they arise.
+Consider the case where at every $h_i\ne0$ each policy must use
+its own vote times $h_i$. At each of the $q$ remaining positions
+the revised policy may test for one specified alternative to FP32. After any
+unchanged prefix, call an insertion eligible if returning to
+the fixed rule afterwards always stays in $L$ and the largest
+resulting price on each profile is at most the smallest reference
+price. Backward minima and maxima on the fixed table suffice.
+
+This test is necessary even if many insertions are permitted.
+Veto all later optional positions. This forces the fixed rule
+with independent future votes on the two paths. Conversely,
+one eligible insertion followed by that rule suffices.
+Fix the mandatory votes $u$. Let $s(u)$ count eligible positions
+on the unchanged path. With at most $r$ extra tests per input,
+the maximum number of changed streams is
+\[
+  \sum_{u\in\{0,1\}^{n-q}}(2^q-2^{q-\min(r,s(u))}).
+\]
+Indeed, veto all optional tests. At most $r$ bits are inspected.
+All streams agreeing on those bits remain unchanged, as do
+all those vetoing every eligible position. Testing eligible
+positions until the first approval or budget exhaustion attains
+the bound for every $u$ without seeing future votes.
