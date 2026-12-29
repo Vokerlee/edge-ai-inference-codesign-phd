@@ -1,13 +1,12 @@
 \section{Introduction}
 
-A convolution sums contributions from different positions in
-an input patch. Quantization rounds the filter weights, so the
-errors at two positions can reinforce or cancel each other.
-Given several compressed filters of equal size, a model exporter
-can take the centre from one and the corners from another.
-For nine positions and nine candidate filters this gives up to
-$9^9$ combinations. We minimize the mean squared difference from the
-original outputs on a set of calibration inputs.
+Rounding convolution weights can produce errors that reinforce or
+cancel across a patch. When later weights compensate for earlier
+rounding errors, different traversal orders can yield different
+filters of the same size. At export we can take the centre from one
+filter and the corners from another. With nine positions and nine
+filters, we minimize mean squared error over $9^9$ combinations
+on calibration inputs.
 
 A graph records the cost of each choice and its interactions
 with choices at other positions. Two alternatives at the same
@@ -17,12 +16,10 @@ is useful to keep it during search (Fig.~\ref{fig:stages}).
 
 \input{figures/stages}
 
-We derive a branch-and-bound algorithm and construct
-a family in which identical cost tables hide exponentially different
-search costs for this bound (Sects.~2--3). We then compare two uses
-of parallelism, solving independent filters and trying several
-orders on one filter. We measure the cost of certifying a loss limit
-and evaluate image quality separately (Sects.~4--5).
+Sections~2--3 derive a branch-and-bound algorithm and exhibit
+identical tables with exponentially different search costs.
+Sections~4--5 compare parallelism across filters and across search
+orders, measure certification time and assess image quality.
 
 \subsection{The Optimization Problem}
 

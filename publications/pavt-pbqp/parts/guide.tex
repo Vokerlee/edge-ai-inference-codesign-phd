@@ -1,13 +1,13 @@
 \section{An Exact Integer Bound from an Approximate Factorization}
 \label{sec:residual}
 
-Branch-and-bound starts from the best complete assignment found
-by descent (the incumbent). It assigns one position at a time.
-A triangular factor separates the squared errors that later
-choices can still change from those already fixed.
+With proposals fixed, the search order specifies which tap to assign
+next. For each partial assignment (prefix), a triangular factor
+isolates the fixed residual components. Their squared norm helps
+bound the cost of every completion.
 
-Stack $d_i(a)^\mathsf{T}$ for $a=1,\ldots,8$ in a matrix $D$
-with eight rows per position. Compute an upper triangular factor
+Stack $d_i(a)^\mathsf{T}$ for $a=1,\ldots,8$ in a matrix $D$,
+with eight rows per tap in search order. Compute an upper triangular factor
 $V$ and a vector $q$ from
 \begin{equation}
  VV^\mathsf{T}=10^{12}(DHD^\mathsf{T}+\eta I),
@@ -23,8 +23,8 @@ Denote the resulting rows by
 $v_i(a)^\mathsf{T}$ and the vector by $p$. Set $v_i(0)=0$ and let
 $s$ be the square of the multiplier.
 
-A search on the rounded factor alone would change the problem.
-For the integer costs of Eq.~\eqref{eq:cost}, define remainders
+The rounded factor guides the search. To recover the supplied
+integer costs exactly, define remainders
 \begin{align}
  r_i(a)&=s c_i(a)-2p^\mathsf{T}v_i(a)-\|v_i(a)\|^2,\\
  r_{ij}(a,b)&=s C_{ij}(a,b)-2v_i(a)^\mathsf{T}v_j(b).
@@ -47,12 +47,10 @@ this constant, all adjusted terms with fixed arguments and the
 first $8k$ squared components of the sum vector. Triangular support
 prevents later choices from affecting these components, as in
 sphere decoding~\cite{sphere}. All omitted terms are nonnegative.
-The bound therefore increases or stays fixed along a path and
-becomes the exact scaled cost at a leaf. Compare the bound with $s$ times the incumbent cost.
-Prune larger bounds and prune equality until the first strict
-improvement. Thereafter retain ties to find the lexicographically
-first optimum in physical order.
-A poor factor can still force exhaustive search.
+The bound is nondecreasing and exact at leaves. Prune bounds
+above the scaled incumbent and ties until the first strict improvement.
+Then retain ties for lexicographic selection in physical order.
+A poor factor may still require exhaustive search.
 
 \paragraph{Residual Information for Ordering.}
 In the unrounded problem put $K=DHD^\mathsf{T}$ and $h=Df$.

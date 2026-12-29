@@ -3,16 +3,16 @@
 
 \subsection{Interactions between Filter Positions}
 
-TAESD3 and TAEF1 are pretrained preview decoders~\cite{taesd}.
+TAESD3 and TAEF1 are pretrained preview decoders~\cite{taesd,taef1}.
 They map a 16-channel latent tensor to an RGB image at eight
 times the spatial resolution in each direction. We compress 33
 of 35 convolutions. Each output filter $w$ has 576 coefficients
 in nine spatial positions (taps) of 64 channels each.
 
-Each tap is a vertex as in Fig.~\ref{fig:choice}. Choosing label 2
+Each tap is a vertex with nine labels, one per candidate filter
+(proposal), numbered 0 to 8. Choosing label 2
 at the centre and 1 at the upper left copies 64 coefficients from
-proposal 2 and 64 from proposal 1. Their errors interact because
-both taps contribute to the same output.
+proposal 2 and 64 from proposal 1.
 
 Let $Y$ contain one input patch per row and let $P$ be the number
 of patches. The target $t$ contains the original convolution outputs
@@ -33,12 +33,10 @@ $w=w_0+\sum_i d_i(x_i)$ in $L(w)-L(w_0)$ gives the real costs
  \hat C_{ij}(a,b)&=2d_i(a)^\mathsf{T}H d_j(b).
  \label{eq:tap-pbqp}
 \end{align}
-Thus the spatial positions are vertices and the labels are proposal
-indices. Each edge charges exactly one cross term. The same construction applies to additive
-codebooks~\cite{aqlm}. For example, to approximate a target $t$
-by $u_a+v_b$, the two codebooks are vertices, the selected vectors
-supply labels, and the pair cost is $2u_a^\mathsf{T}v_b$ in
-$\|u_a+v_b-t\|^2$.
+Each edge charges one cross term. For additive codebooks~\cite{aqlm},
+the same construction gives two vertices and pair cost
+$2u_a^\mathsf{T}v_b$ for the loss $\|u_a+v_b-t\|^2$ with vectors
+$u_a,v_b$ selected from the respective codebooks.
 
 Multiply each cost by $10^{12}$ and round to the nearest integer to
 obtain the tables in Eq.~\eqref{eq:cost}. Each assignment sums nine
@@ -64,12 +62,10 @@ Minimize the resulting four-variable quadratic over the codebook.
 For this proposal step alone, regularize the loss toward the trained
 weights with a coefficient of one percent of the mean diagonal
 of $H$, following the damping convention in GPTQ~\cite{gptq}.
-Compare the resulting row with the initial row under the unregularized
-loss and keep the better. Earlier decisions have more free weights
-available to compensate for their errors. We therefore rotate the
-starting position through all nine taps and restore the original
-spatial order after each pass. This gives nine proposals and as
-many as $9^9$ possible recombinations per graph.
+Compare the new and initial filters under the unregularized
+loss and keep the better one.
+Starting once at each tap and restoring spatial (physical) order
+gives nine possibly coincident proposals.
 
 The 524,108-byte file stores neither traversal identifiers nor
 graph tables. The companion specifies code enumeration, scale
