@@ -1,16 +1,16 @@
 \section{Implementation and Evaluation Protocol}
 \label{sec:experiments}
 
-We price two networks with different layout choices.
-For live feedback we compile a binary approval table per profile
-before launch. Starting at state $s=0$, read the mask, kernel index
-and successor at byte offset $6s+3a_i$. Execute the kernel with its
-input conversion and follow the successor. Code 255 terminates the
-chain before the final conversion. This table needs no future votes.
-The larger menus below expose all allowed masks to the caller.
+We evaluate two networks with different layout constraints.
+For activation feedback, each profile has a precompiled table.
+From state $s$ (initially zero), the dispatcher reads three bytes
+at offset $6s+3a_i$ specifying the mask, kernel and next state.
+It performs the input conversion and kernel operation before
+advancing. State 255 triggers the final conversion. No future
+requests are required.
 
 \paragraph{MobileNetV2.}
-We take 16 inverted residual blocks with expansion from a pretrained
+We select 16 inverted residual blocks with expansion from a pretrained
 MobileNetV2~\cite{mobile}. Each pointwise product admits convolution
 or matrix multiplication in either channels-first or channels-last
 storage at single precision (FP32), or a quantized linear kernel
@@ -101,28 +101,25 @@ with common letters.
  \label{fig:conflict}
 \end{figure}
 
-In Fig.~\ref{fig:conflict}, forcing exit 1 after block seven
+In Fig.~\ref{fig:conflict}, mask 2 requests INT8 only for channel
+expansion. The requests agree through block nine. Yet forcing
+exit 1 after block seven
 adds $17\,641$ ns to the cheapest path for $w$. Forcing exit 0
 adds $16\,857$ ns for $w'$. A delay of two leaves the words
 indistinguishable, so one incurs at least $16\,857$ ns of excess.
 
 \subsection{Immediate Execution with an FP32 Fallback}
 
-\paragraph{Conditional menus.}
-We compiled Sect.~\ref{sec:return} separately for 20 ResMLP profiles,
-including the four in Table~\ref{tab:delays} and four additional
-captures on a Xeon 6975P-C. Path and word counts agreed on all 20. Thus every rejected prefix is impossible under the
-specified fallback, even if other plans could be discarded.
-These menus occupy 192 to 656 bytes, with one byte each for the
-kernel and successor in each of eight slots per state. This
-excludes the kernels, weights and compiler.
+We compiled the policy of Sect.~\ref{sec:return} on 20 ResMLP profiles,
+including the four in Table~\ref{tab:delays}. Path and word counts
+coincided on all 20, certifying maximality. With eight mask slots
+per state, each storing a kernel and successor byte, the tables
+require 192--656 bytes excluding kernels and weights.
 
-Table~\ref{tab:return} compares interfaces with identical fallback
-requirements and access to the same fixed profile. The conditional
-dispatcher admits both uniform plans on every profile. Independent
-menus cannot do so on five profiles. On seven profiles both
-approaches already admit all $2^{36}$ words. Counts measure
-available choices, without assuming how often they occur.
+Under identical fallback constraints (Table~\ref{tab:return}),
+conditional menus admit both uniform plans (FP32 and INT8) on
+every profile. Independent menus fail to admit both on five.
+Both methods admit all $2^{36}$ words on seven profiles.
 
 \begin{table}[htbp]
  \caption{Maximum numbers of plans allowing an FP32 suffix at
@@ -144,14 +141,11 @@ available choices, without assuming how often they occur.
 \subsection{Limits of Schedule Changes}
 \label{sec:priceapplication}
 
-We used the two ResMLP profiles from the labeled study below,
-then included the 20 earlier profiles and two pilot captures.
-These 24 measurements describe repeated runs, not 24 devices.
-Each local dispatcher admits every individually feasible word.
-We minimized the fixed schedule's total price across profiles
-and all $4\,096$ binary streams, weighting streams equally for
-reproducibility. The supplement gives the search, bounds and
-independent checks~\cite{artifact}.
+Two further profiles from the labeled study and two pilots give
+24 captures, including repeated measurements. Each dispatcher
+admits every feasible word. We select the fixed schedule minimizing
+total cost over the specified profiles and all $4\,096$ equally
+weighted vote streams~\cite{artifact}.
 
 \begin{table}[tb]
 \centering
@@ -181,14 +175,9 @@ mixing fails even the zero completion test. With 24 profiles
 no mixed change survives feedback. For whole blocks the fixed
 schedule uses INT8 only on approval at blocks 1 and 6.
 
-Allowing tests before the last commitment increases coverage
-for 26 of the 256 whole-block schedules on two profiles. The
-largest increase is from $2\,048$ to $3\,584$ streams. None
-of the four schedules on 24 profiles benefits~\cite{artifact}.
-
 \subsection{From Profile Prices to Inference}
 
-\paragraph{A live controller.}
+\paragraph{Activation criterion.}
 On each block input we divide the largest absolute activation
 by its root mean square. We approve INT8 if the ratio does not
 exceed the 75th smallest value on 100 FP32 calibration images,
@@ -201,9 +190,9 @@ Unless specified, we ran each policy once per image in shuffled order after
 six warm-ups. Timing includes the network and controller at
 batch one on two threads. It excludes loading, preprocessing,
 compilation and verification. We reused the same price tables
-across hosts. Compare policies within each capture.
+across hosts. Each comparison uses a single capture.
 
-\paragraph{When replay hides a violation.}
+\paragraph{Effect of activation feedback.}
 On all $3\,925$ validation images on an EPYC 9V74, replaying
 the same votes on the fixed and matched policies gave no price
 increase. With live approvals, the mixed policy exceeded the
@@ -214,8 +203,8 @@ The median paired time ratio favored the replacement by a
 factor of 1.110. Three more predictions were correct in total
 but 123 top-ranked predictions changed~\cite{artifact}.
 
-\paragraph{Identifying a sensitive block.}
-We then compared the fixed and feedback policies for whole
+\paragraph{Sensitivity to the final block.}
+We compared the fixed and feedback policies for whole
 blocks on an EPYC 7763. With the two-profile constraint, the
 programs could differ only at the last block. The price bound
 held on every image, yet 475 predictions changed. The fixed
@@ -223,7 +212,7 @@ policy alone was correct on 288 images and the feedback policy
 alone on 38. We therefore protected block 12 in the 24-profile
 policies by copying the veto entry into the approval slot.
 
-\paragraph{A separate test of the restriction.}
+\paragraph{Evaluation on separate inputs.}
 We froze this decision before running on training filenames
 211 through 710 in each class. These images were held out for
 policy selection, not for model pretraining.
@@ -251,7 +240,7 @@ tables on an EPYC 9V45.
  \end{tabular}
 \end{table}
 
-Protecting block 12 altered just 96 of $4\,096$ possible feedback
+Protecting block 12 altered 96 of $4\,096$ possible feedback
 streams but affected $1\,376$ images. Of these, 208 became
 correct and 18 incorrect, leaving a deficit of 41 relative to
 the fixed schedule. FP32 took 30.41~ms with $4\,083$ correct.
@@ -260,36 +249,34 @@ On one thread of an EPYC 9V74 all five programs reproduced
 their masks and top predictions. Protected feedback gave
 a paired ratio of 1.126.
 
-\paragraph{One change or several.}
+\paragraph{Effect of repeated schedule changes.}
 Only block 7 after INT8 at 6 is eligible for a first change
 under the protected rule. On two threads of an EPYC 9V74,
 $3\,142$ of the same $5\,000$ images switched there.
-Stopping after that change gave a paired ratio of 1.049.
-Of 16 changed predictions, five became correct and five
-incorrect. Continuing gave 1.108 with 285 changes and 41
-fewer correct answers. Greedy dispatch with mask 7 and
-the same final veto gave 1.554 but lost 107 correct answers.
+A single change yielded a median paired speedup of 1.049.
+Among 16 changed predictions, five became correct and five
+incorrect. Allowing further changes yielded 1.108, with 285
+changed predictions and 41 fewer correct classifications.
+Greedy dispatch with mask 7 and the same final veto yielded
+1.554, with 107 fewer correct classifications.
 
-\paragraph{When a simple rule suffices.}
+\paragraph{Comparison with local kernel selection.}
 On $1\,369$ other images (Xeon 6975P-C, three repeats),
 choosing each kernel locally for the single-change rule
 reproduced the compiled predictions with similar time ratios
 (1.024 versus 1.023).
 Local choices exceeded the fixed price on 483 images.
 
-On an EPYC 9V45, fixed, feedback and greedy programs with the final veto coincided
-on two new profiles. Savings over FP32 on $1\,000$ more inputs
-(28.86 and 14.22~s) fell short of setup (46.32~s)~\cite{artifact}.
+On two fresh EPYC 9V45 profiles all three protected policies
+coincided. Savings over FP32 on 1,000 inputs (28.86 and 14.22~s)
+were below setup time (46.32~s)~\cite{artifact}.
 
-\paragraph{Retaining earlier kernels.}
-After block 6 we priced the cheapest suffix with one INT8
-insertion. Keeping the original cap but allowing $4\,074$~ns
-above the revised optimum admits block 8 after any prefix.
-With two extra tests coverage rises from $1\,024$ to $2\,560$
-streams. On the $1\,369$ images rerun on an EPYC 9V74 (three
-repeats), 322 more inputs switched. The ratio of total times at zero and
-positive allowance was 1.011 including tests~\cite{artifact}.
+Keeping the original cost ceiling, we allowed up to $4\,074$~ns
+above the optimum for the revised requests after block 6. With
+at most two extra tests, the number of images admitting one
+change rose from 886 to 1,208. Total time decreased by a factor
+of 1.011 (EPYC 9V74, three repeats, tests included)~\cite{artifact}.
 
-With continued switching, Xeon and EPYC disagreed on 20 predictions,
-19 despite identical masks and kernel IDs. Validate the outputs
-even when the paths agree.
+Under repeated changes, predictions differed between Xeon and
+EPYC on 20 images. In 19 cases both executions used identical
+masks and kernel identifiers.

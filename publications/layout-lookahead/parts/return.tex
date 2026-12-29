@@ -8,13 +8,12 @@ $u0^{n-|u|}$ also be allowed. This condition permits a later
 return to low precision. It cannot undo earlier rounding.
 
 \paragraph{Example.}
-Use Fig.~\ref{fig:tiny} for first request 0 and identify $A,B$
-with 0 and 1. Add first request 1, which forces layout 1 at cost
-one. To permit 00 the dispatcher must choose layout 0 after 0.
-Then 01 costs four instead of one and must be excluded. After
+In Fig.~\ref{fig:tiny}, let the first request be 0 and let $A,B$
+denote 0 and 1. A first request of 1 forces layout 1 at unit cost. To permit 00 the dispatcher must choose layout 0 after 0.
+For 01 this would incur cost four instead of one, excluding 01. After
 1 either continuation is optimal from the forced layout. Thus
-$\{00,10,11\}$ is feasible. A product containing 00 admits at
-most two words. Concatenating $k$ copies with a common reset
+$\{00,10,11\}$ is feasible. Independent menus admitting 00 must exclude
+1 at the second block to avoid 01, leaving at most two words. Concatenating $k$ copies with a common reset
 layout gives $3^k$ versus $2^k$. Each copy can be optimized
 separately because a loss in one cannot be offset in another.
 
@@ -51,10 +50,10 @@ of words and admissible layout paths. Equality exhausts these
 pairs and proves inclusion.\qed
 \end{proof}
 
-Store the cut, actual layout and normalized prefix costs during
-compilation. Identical continuation tables can share a state.
-At runtime expose only masks with an admissible exit. Index
-the state and selected mask to obtain a kernel and next state.
+The compiler records the cut, actual layout and normalized
+prefix costs. Identical continuation tables can share a state.
+The runtime offers only masks with an admissible exit. The state
+and selected mask determine the kernel and successor.
 An unavailable mask requires a new controller decision.
 If every mask is binding, the application must instead supply
 the required preview or accept excess cost.

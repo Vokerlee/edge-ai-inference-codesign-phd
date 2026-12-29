@@ -3,8 +3,8 @@
 
 \subsection{Two Attainable Continuation Values}
 
-Let $d_i=V_i(1)-V_i(0)$ be the premium for starting the unseen part
-in layout 1. Given the current request $m$, Eq.~\eqref{eq:back} gives
+Let $d_i=V_i(1)-V_i(0)$ be the additional cost of starting the
+remaining suffix in layout 1 relative to layout 0. Given the current request $m$, Eq.~\eqref{eq:back} gives
 $d_{i-1}=F_{i,m}(d_i)$, where
 \begin{equation}
  F_{i,m}(d)=
@@ -34,8 +34,8 @@ $O(\sum_i |M_i|)$ time and $O(n)$ extra space.
 Suppose the dispatcher has read through $j\ge i$. Propagate
 $\ell_j,u_j$ backwards through the known requests $m_j,\ldots,m_{i+1}$
 using Eq.~\eqref{eq:update}. Denote the resulting sorted endpoints
-by $a,b$. For the committed incoming layout $p$, an output $f$ works
-exactly when
+by $a,b$. For the committed incoming layout $p$, an exit $f$ is optimal
+for every continuation if and only if
 \begin{equation}
  c_i(p,m_i,f)+f d=\min_{q\in\layouts}\{c_i(p,m_i,q)+q d\}
  \quad\text{for both }d=a,b.
@@ -44,8 +44,13 @@ exactly when
 Indeed, every pairwise difference of the trial costs is affine in $d$.
 If the test fails at either endpoint, an actual continuation witnesses
 failure. If both layouts fail, Lemma~\ref{lem:extend} implies that the
-intersection in Eq.~\eqref{eq:common} is empty. The next mask is
-unavoidable. At a tie either universally minimizing edge is safe.
+intersection in Eq.~\eqref{eq:common} is empty. The dispatcher must then read another request.
+
+For example, in Fig.~\ref{fig:tiny} the remaining cost difference
+is $3-0=3$ for $A$ and $0-4=-4$ for $B$. Layout 0 minimizes
+cost if $0\le 1+d$, or $d\ge-1$. The endpoints lie on opposite
+sides of this threshold. Thus the first test in Fig.~\ref{fig:stream}
+fails until the second request is known.
 
 \begin{figure}[t]
  \centering
@@ -73,10 +78,11 @@ order under $(A\otimes B)_{pq}=\min_f(A_{pf}+B_{fq})$.
 Apply their product to $(0,d)^{\mathsf T}$ and subtract the first
 component from the second to evaluate the composed map on $d$.
 
-Use two stacks~\cite{queue}. Cache the back product in insertion
-order. When the front empties, transfer the back in reverse order,
-caching front products from top to bottom. Pop each mask when it
-becomes current. Multiplying front by back preserves request order.
+Two stacks maintain this product~\cite{queue}. The rear stack
+stores products in insertion order. When the front stack empties,
+entries transfer in reverse order, with products accumulated
+from top to bottom. Multiplying the front and rear products
+after removing the current mask preserves request order.
 Each matrix is pushed, transferred and removed at most once.
 This costs $O(n)$ arithmetic operations per word after preprocessing
 and $O(h+1)$ transient storage. On every recorded example and 512 seeded words per profile,
@@ -89,21 +95,15 @@ outputs. Its maximum is the minimum peak delay. Merging prefixes
 with the same normalized costs, queue length and peak lets us count
 words without enumerating the request sequences.
 
-\subsection{Compiling a Dispatcher for Repeated Queries}
-
-For small $h$, tabulate actions by block, incoming layout and visible
-word of length $\min(1+h,n-i+1)$. Work backwards, retaining an action
-that satisfies Eq.~\eqref{eq:ends} and leads to a defined entry on
-every possible next revelation. Leave an entry undefined if no action
-qualifies. Coverage of all initial windows certifies feasibility by
-induction. A conflicting pair certifies infeasibility.
-
-With alphabet size at most $M$, this costs $O(n M^{h+1})$ slots and
-$O(n M^{h+1}(h+M))$ time. For deployment, index each row by a tree of
-masks, collapse subtrees with a single defined action and merge
-identical subtrees. Undefined branches are unreachable from accepted
-initial windows. We check every defined slot against the original.
-This fixed-window policy can read more than the earliest dispatcher.
+\paragraph{Fixed-window compilation.}
+For repeated queries, tabulate actions by block, incoming layout
+and visible window of length $\min(1+h,n-i+1)$. Working backwards,
+retain an action satisfying Eq.~\eqref{eq:ends} with a defined
+successor for every next request. Coverage of all initial windows
+certifies feasibility. For alphabet size at most $M$, this takes
+$O(nM^{h+1})$ slots and $O(nM^{h+1}(h+M))$ time. Identical subtrees
+can share storage. A fixed window may read more requests than
+the earliest dispatcher.
 
 \subsection{Synthesis of Precision Choices without Preview}
 \label{sec:design}
