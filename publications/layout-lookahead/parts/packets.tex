@@ -36,8 +36,9 @@ from each layout $p$. Summing gives necessity.
 For sufficiency, reserve those forced extensions first. For each
 child $b_{c0}+b_{c1}\le K_c$, since demands forcing different
 parents use disjoint exits. Fill each child to $K_c$ from either
-remaining supply. The two-exit allocation in the message certificate of the main
-paper routes these extensions to the required layouts. Assign each
+remaining supply. The two-exit allocation in the proof of
+Theorem~\ref{thm:advice} routes these extensions to the required
+layouts. Assign each
 extension its packet value and kernel. Tracing a surviving leaf
 backwards gives the encoding. At the root only the initial layout
 is reachable and the empty prefix supplies one path.\qed
@@ -104,8 +105,9 @@ sender. For a three-request limit, histories at a prefix admitting
 the same two subsequent requests must share a parent. Packing
 these groups along shortest paths attains both minimum initial
 reads~\cite{artifact}. We verified the deadlines on all $2^{36}$
-words and recovered all 128 archived routes. Shorter sender preview
-would contradict the delay-three witnesses in the main paper by composing the endpoints.
+words and recovered all 128 archived routes. With shorter preview, a dispatcher could run the sender
+and receiver in sequence to attain zero excess with delay two.
+This contradicts Table~\ref{tab:price} on both two-thread profiles.
 With 36 unchanged flags in fixed positions and one arbitrary
 hint, 86 conflicting triples of words give initial lower bounds
 of nine and eight bits, respectively~\cite{artifact}.
