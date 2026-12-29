@@ -797,8 +797,224 @@ and subsequent auditing. With existing measurements, only the
 incremental cost of the new decision belongs in the comparison.
 In particular, additional synthesis here had no execution benefit.
 
+\subsection{The cost of observing an activation}
+\label{sec:paid}
+
+A fixed FP32 block can skip its activation test. An adaptive
+controller choosing between FP32 and INT8 at that block can pay
+for the test even when the outcome is a veto. The bound on
+kernel prices alone does not cover this difference.
+
+\paragraph{Assumptions.}
+Keep the reference decisions through its last nonzero position.
+Fix one prefix of issued masks up to that point. All $q$ remaining
+positions use FP32 under the reference. At each position in this
+suffix a revised controller may skip the test and issue zero or
+pay to learn one binary vote. Approval permits a specified nonzero
+mask in addition to zero. A veto forces zero. No side information
+reveals the outcome of an unperformed test. The tests have no
+side effects. We count all $2^q$ vote sequences including bits
+never read, without assuming these sequences to be equally likely
+in operation. An actual input may produce different votes after
+the first change.
+
+Require a recoverable path at the offline minimum for the issued
+word and no increase in kernel price relative to the reference
+on any profile. Use the same common language and local dispatch
+tables as before. Call a position \emph{eligible} if the word
+that changes only this position in the suffix satisfies both
+requirements. Exclude positions protected externally. Let $s$
+count eligible positions for the given prefix. Testing eligibility
+uses the price of a complete word with one altered mask. It does
+not involve computing the corresponding activation.
+
+\begin{proposition}
+\label{prop:testcount}
+With at most $r$ additional tests per input, the largest number
+of suffix vote sequences on which a change can be made is
+\begin{equation}
+ 2^q-2^{q-\min(r,s)} .
+ \label{eq:testcount}
+\end{equation}
+The same maximum holds if every additional test costs a constant
+$c>0$ and total price, including these tests, may exceed the
+reference by at most $rc$, while the kernel price must still
+not increase. Here $r$ is a nonnegative integer.
+\end{proposition}
+
+\begin{proof}
+Any first change must be at an eligible position. Otherwise
+vetoing all later positions produces a forbidden word or violates
+a price bound. Thus no change is possible on the $2^{q-s}$
+sequences with zeros at all eligible positions.
+
+Run the controller on an all-veto suffix. The kernel word and
+its price agree with the reference. Under either restriction
+the controller can therefore read at most $r$ votes on this path.
+If it reads $k$ votes, every sequence with zeros at these $k$
+positions follows the same decisions. At least $2^{q-k}$ sequences
+are unchanged. Combining the two lower bounds on unchanged sequences
+gives the upper bound in Eq.~\eqref{eq:testcount}.
+
+Test the first $\min(r,s)$ eligible positions in order until the
+first approval. Issue the corresponding mask and execute the rest
+in FP32. Every changed word passes the eligibility test and no
+input incurs more than $rc$ in test fees. A sequence remains
+unchanged exactly when all the selected positions are vetoed.
+This attains the bound.\qed
+\end{proof}
+
+For a collection of observable prefixes, apply the construction
+after each prefix. To cover every sequence admitting a change
+without a budget, the least worst-case number of extra tests
+is the largest $s$ among the prefixes. For a common positive fee,
+the least worst-case excess is therefore $c$ times that number.
+In particular, a zero allowance forbids every change in this
+suffix. This does not apply when the votes have already been
+computed for another purpose.
+
+If $0<r<s$, there need not be a policy with the earliest change
+on every sequence. Consider one isolated approval at each eligible
+position in turn. A competitor testing only that position can use
+it. Matching every competitor would require testing all $s$
+positions on the all-veto path. Thus maximizing the count under
+a test budget differs from attaining the first-change guarantee
+with free observations.
+
+\paragraph{What can be changed in the measured schedules.}
+For the 24-profile whole-block reference, the last nonzero
+commitment is block 6. Keep block 12 protected. The four possible
+prefixes differ in the masks at blocks 1 and 6. If block 6 used
+FP32, no later position is eligible. Otherwise only block 7 is
+eligible. A single additional test therefore suffices. Read it
+at block 7 if block 6 used INT8 and then return to FP32.
+The reference already needed the votes at 1 and 6.
+
+Both this policy and the protected feedback policy can change
+$1\,024$ of the $4\,096$ full streams. Exactly $2\,048$ streams
+reach the extra test and $1\,024$ pay for it without changing
+any mask. The one-test rule gives up subsequent opportunities.
+Under the same reference but with the constraints imposed one
+profile at a time, the worst-case number of tests needed for
+full coverage is one for one profile, four for one profile and
+five for the other 22. These counts refer to the unchanged
+reference, without reoptimizing it for each profile.
+
+\paragraph{Price of continuing after success.}
+For a full stream $a$ let $e(a)$ count the extra tests of the
+protected feedback table. Let $\Delta_j(a)$ be the kernel price
+saving relative to the fixed schedule on profile $j$. The only
+reference tests occur before the first change. Their charges
+cancel. All $\Delta_j(a)$ are nonnegative. Continuing has total
+price excess at most one test fee for every stream exactly when
+\[
+ c\le \min_{j,a\,:\, e(a)>1}
+       \frac{\Delta_j(a)}{e(a)-1}.
+\]
+Indeed the excess is $ce(a)-\Delta_j(a)$. An empty minimum is
+infinite. In check 57~\cite{artifact}, the counts of sequences
+incurring 0, 1, 2, 4 and 5 extra tests are $2\,048$, $1\,024$,
+512, 384 and 128. The minimum equals $1\,385\,152/3$ ns.
+This threshold concerns the additive model. A measured median
+test time is not a worst-case bound on execution time.
+
+\paragraph{Application.}
+Use \texttt{scripts/layout\_tail.py} with the input format of
+Sect.~\ref{sec:screen}. Supply an explicit incumbent and choose
+\texttt{--budget} for the cap and \texttt{--mask} for the action
+on approval. The exported table uses the same byte interface.
+Do not evaluate the statistic when both slots agree. The check
+enumerates vote streams for the two implementations and verifies
+the counting formula against a separate decision-tree recurrence
+for all eligibility sets of lengths one to seven.
+
+\subsection{One observation versus further changes}
+\label{sec:livequeries}
+
+We revisited the $5\,000$ images of Sect.~\ref{sec:protect}
+on a two-thread EPYC 9V74. This is a paired diagnostic on known
+inputs. The single-test rule follows from the reference and the
+price profiles alone. It uses no additional threshold. For each
+image we shuffled the seven programs in Table~\ref{tab:queries}
+after six warm-up images. All measurements include execution of
+the requested tests. The fixed, single-test and continued policies
+use the same kernel table for every shared mask prefix.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{One additional observation and its alternatives.
+ Time and fixed-to-method time ratio are separate medians.
+ Above counts paths more expensive than the offline optimum for
+ their own issued masks. The two greedy methods accept all
+ approvals before block 12. Mask 6 keeps token mixing in FP32.
+ Neither greedy comparator is required to meet the contract.}
+ \label{tab:queries}
+ \setlength{\tabcolsep}{6pt}
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ Program & Time (ms) & Ratio & Correct & Above\\
+ \midrule
+ Fixed & 32.74 & 1.000 & 4,079 & 0\\
+ Observe and discard & 32.79 & 0.999 & 4,079 & 0\\
+ Change at most once & 31.52 & 1.049 & 4,079 & 0\\
+ Continue after approval & 29.50 & 1.108 & 4,038 & 0\\
+ Greedy, mask 7 & 22.12 & 1.554 & 3,972 & 1,435\\
+ Greedy, mask 6 & 21.88 & 1.575 & 3,979 & 2,053\\
+ FP32 & 35.85 & 0.913 & 4,083 & 0\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\paragraph{Observation alone.}
+The fixed schedule evaluates the statistic at blocks 1 and 6.
+Block 6 ran in INT8 on $3\,680$ images. For these the control
+computed the statistic at block 7 and discarded the answer.
+Its logits equaled the fixed logits on every image. The median
+paired ratio was 0.9988 with the extra test and 1.0001 without
+it. On the 73 eligible calibration inputs, the median isolated
+cost was $32.288$ microseconds, measured after three warm-ups
+as the median of 21 evaluations per input. The control includes
+dispatch overhead and timing variation. Its ratio alone cannot
+identify a cost this small.
+
+\paragraph{Acting once.}
+Of the $3\,680$ extra tests, 538 returned a veto. The other
+$3\,142$ switched block 7 to INT8. This changed 16 top-ranked
+predictions relative to the fixed schedule. Five became correct,
+five became incorrect and six changed between incorrect labels.
+In 25 consecutive groups of 200 images the median paired ratio
+ranged from 1.042 to 1.051. These groups describe variation in
+one run. They are not independent replications.
+
+\paragraph{Continuing.}
+The same $3\,142$ inputs switched at block 7. A further
+$9\,904$ observations changed the issued masks on $2\,647$
+of them relative to stopping after that switch. The two programs
+disagreed on 282 predictions, of which 116 were correct only
+when stopping and 75 only when continuing. The median paired
+ratio of single-change to continued time was 1.052 overall
+and 1.263 for changed masks. Relative to the fixed schedule,
+continuation changed 285 predictions. The isolated test fee is
+well below the threshold of Sect.~\ref{sec:paid}, but the
+measured time ratios cannot be derived from this inequality.
+
+\paragraph{Interpreting the comparison.}
+For a runtime required to honor the fixed commitments and the
+profile bounds, compare the cost of each extra test with the
+benefit of the actions it enables. If the application tolerates
+more prediction changes and imposes no such constraints, the
+faster greedy methods are relevant alternatives. Validate on new
+data after choosing a policy. Check 58~\cite{artifact} reconstructs
+the tested positions and prices from the saved programs, votes
+and image records. It does not regenerate the logits.
+
 \subsection{Earlier controls with local rather than common menus}
 \label{sec:localdeploy}
+
+In a separate example of a binding request, changing only the
+projection in block 4 of profile 2 B from an all-FP32 plan to INT8
+reverses the required first exit. Layout 0 costs $5\,048$ ns extra
+before the change and layout 1 costs $33\,755$ ns extra afterwards.
 
 On each block input we divided the largest absolute activation
 by its root mean square. We approved INT8 when the ratio did not

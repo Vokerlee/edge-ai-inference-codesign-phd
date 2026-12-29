@@ -1,24 +1,24 @@
 \begin{abstract}
-A neural network runtime may decide whether to use integer
-arithmetic only after observing a block's input. That decision can
+A neural network runtime may permit integer arithmetic only after
+inspecting a block's input. The resulting precision request can
 determine the cheapest memory layout for the preceding block. A
-dispatcher must then act before it knows the next precision
-request.
+dispatcher must then act before it knows the request.
 
-For chains with two boundary layouts we characterize the earliest
-kernel choices that attain the minimum total profiled cost of a
-planner with full knowledge of the requests. For applications that
-can veto integer arithmetic, we derive the earliest safe change to
-a fixed schedule. The price bound accounts for changes in later
-approvals caused by the new computation. A runtime can protect
-sensitive blocks without recompiling the policy.
+For chains with two boundary layouts we characterize when a
+dispatcher can attain the minimum profiled cost of a planner that
+knows all requests. We derive the earliest permissible change to
+an existing schedule even when earlier changes can alter later
+approvals. For a suffix computed in single precision, we give the
+maximum number of request streams on which a change is possible
+with a limited number of activation tests.
 
-In ResMLP inference, changing only the last block altered 475 of
-3,925 top-ranked predictions. We protected this block in a policy
-shared across 24 price profiles. On 5,000 separate images the
-restriction raised the number of correct predictions from 3,848 to
-4,038. The fixed schedule gave 4,079. The protected policy reduced
-elapsed time by a median paired factor of 1.145 relative to that
-schedule on a two-thread CPU run.
+In ResMLP inference with a common policy for 24 profiles, one
+additional test sufficed to reach every input admitting a change
+after the last scheduled integer operation. On 5,000 images the
+single-change policy and the fixed schedule each gave 4,079
+correct predictions but disagreed on 16. Continuing after the
+first change gave 4,038 correct predictions. Median paired
+speedups over the fixed schedule were 1.049 and 1.108,
+respectively.
 \keywords{Kernel selection \and Tensor layout \and Online algorithms \and Lookahead}
 \end{abstract}

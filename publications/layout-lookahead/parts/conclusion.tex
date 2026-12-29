@@ -1,12 +1,9 @@
 \section{Conclusion}
 
-First test the cheapest current kernel against all permissible
-continuations. If it always attains the offline price, a more
-complex planner cannot reduce that price for the same requests.
-Otherwise, determine whether requests are binding. A mandatory
-sequence can require preview. For approvals computed from live
-tensors, use the cheapest reference continuation after divergence.
-
-Identify sensitive blocks on separate inputs and veto optional
-changes there. Recheck predictions on fresh inputs. Count setup
-costs before attributing an inference gain to the dispatcher.
+First test whether greedy dispatch already attains the offline
+price. Otherwise, separate binding requests that may require
+preview from optional approvals that may depend on past choices.
+For the latter, compare against the cheapest reference continuation.
+Protect sensitive blocks on validation data. Compare one change
+with continued switching, checking both total time including setup
+and predictions on separate inputs.

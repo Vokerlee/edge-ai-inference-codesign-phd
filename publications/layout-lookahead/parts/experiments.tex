@@ -99,11 +99,6 @@ adds $17\,641$ ns to the cheapest path for $w$. Forcing exit 0
 adds $16\,857$ ns for $w'$. A delay of two leaves the words
 indistinguishable, so one incurs at least $16\,857$ ns of excess.
 
-In 2 B, changing only the projection in block four from an
-all-FP32 plan to INT8 reverses the first exit. Layout 0 costs
-$5\,048$ ns extra before the change, layout 1 costs $33\,755$ ns
-extra afterwards.
-
 \subsection{Immediate Execution with Activation Feedback}
 
 \paragraph{Conditional menus.}
@@ -140,31 +135,17 @@ available choices, without assuming how often they occur.
  \end{tabular}
 \end{table}
 
-The launch-time choice of a price profile matters. When prices
-can change at every block, profiles differing only at the second
-block can require opposite first exits even for the all-FP32
-word. The supplement gives the construction and quantifies the
-cost of allowing an excess over the optimum~\cite{artifact}.
-
 \subsection{Limits of Schedule Changes}
 \label{sec:priceapplication}
 
-We compiled a common precision policy for two launch profiles,
-then for a pool of 24. The pair consists of the one- and two-thread
-ResMLP captures used in the labeled test below. The pool also
-includes the earlier 20 profiles and two pilot captures. These
-are repeated measurements. They are not independent devices.
-For each profile a count of the individually supportable words
-certified that one table accepted them all.
-
-Choose the fixed schedule minimizing the sum of prices over
-the profiles and all $2^{12}=4\,096$ binary vote streams. This
-weighting supplies a reproducible control without estimating
-the distribution of future inputs. To prune a partial schedule
-we relax the remaining choices separately per profile and
-observed prefix. We verified each final price by offline
-optimization. The supplement gives the recurrence and checks
-the three smaller search spaces by enumeration~\cite{artifact}.
+We used the two ResMLP profiles from the labeled study below,
+then included the 20 earlier profiles and two pilot captures.
+These 24 measurements describe repeated runs, not 24 devices.
+Each local dispatcher admits every individually feasible word.
+We minimized the fixed schedule's total price across profiles
+and all $4\,096$ binary streams, weighting streams equally for
+reproducibility. The supplement gives the search, bounds and
+independent checks~\cite{artifact}.
 
 \begin{table}[tb]
 \centering
@@ -284,6 +265,19 @@ On an EPYC 9V74 with one thread the five programs in
 Table~\ref{tab:held} reproduced their masks and top-ranked
 predictions on every image. Protected feedback was $1.126\times$
 faster than the fixed schedule by median paired time ratio.
+
+\paragraph{One change or several.}
+For the protected 24-profile policy, only block 7 is eligible,
+and only after an INT8 block 6. We revisited the same images on a two-thread EPYC
+9V74. Both a single extra test and continued feedback switched
+block 7 on the same $3\,142$ images. Stopping there gave a median
+paired speedup of $1.049\times$ over the fixed schedule. Of 16
+changed predictions, five became correct and five incorrect.
+Continuing gave $1.108\times$ with 285 changed predictions
+and 41 fewer correct answers. Greedy dispatch with the same
+final veto was faster ($1.554\times$ for mask 7) but
+gave 107 fewer correct answers and exceeded the offline price on
+$1\,435$ images~\cite{artifact}.
 
 \paragraph{When the simple rule suffices.}
 We then measured both thread settings on one EPYC 9V45 and
