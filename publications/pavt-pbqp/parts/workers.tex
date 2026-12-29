@@ -124,6 +124,91 @@ is within each host. Only two of four file hashes matched the
 separate diagnostic runs on other hosts. Recreate the calibration
 graphs before comparing solvers across machines.
 
+\subsection{Verifying an answer without the native solver}
+\label{sec:independentproof}
+
+A user receiving a fitted filter may wish to check its certificate
+without relying on the floating-point factor, the native traversal
+or its integer range analysis. The verification kit~\cite{graphs}
+includes a second procedure using rational lower bounds. It takes
+the original integer graph, a within-position block for each
+vertex, a permutation, the selected labels and a claimed integer
+lower bound $L$. It reprices the labels and verifies the lower
+bound over all $9^9$ assignments. No label elimination from the
+original run is assumed.
+
+\paragraph{Exact representation.}
+Use coordinates $a=(i,l)$ for nonreference labels $l=1,\ldots,8$
+and set $x_a=1$ if label $l$ is selected at site $i$ and zero
+otherwise. The reference label sets the entire site to zero.
+Let $z=(1,x)$. Construct a symmetric integer matrix $M$ so that
+\begin{equation}
+                      z^\mathsf{T}Mz=4C(x),
+ \label{eq:auditform}
+\end{equation}
+where $C$ excludes the known reference offset. Set $M_{00}=0$.
+Between distinct sites set $M_{ab}$ to twice the corresponding
+pair cost. Within each site reflect the stored upper triangle to obtain a
+symmetric matrix, double its entries and add $4\delta I$.
+Finally set $M_{0a}=2c_i(l)-M_{aa}/2$. The diagonal is even.
+Since $x_a^2=x_a$ and only one label can be active at each site,
+the diagonal terms cancel their linear corrections and the
+within-site cross terms vanish. This proves Eq.~\eqref{eq:auditform}
+for any integer $\delta$.
+
+In the samples $\delta=19$. If the 72-dimensional Gram matrix is
+positive semidefinite and twice each entry is rounded to the
+nearest integer, the entry error in the reconstructed Gram
+matrix is at most $1/4$. The maximum absolute row sum of the
+error is at most 18. The shift therefore suffices under these
+assumptions. In all cases the checker tests each pivot directly.
+
+\paragraph{Eliminating a suffix.}
+Fix an assignment prefix and allow all unassigned indicators to
+range over the reals. For a positive scalar pivot $p$,
+minimization over the last coordinate of
+$\left(\begin{smallmatrix} A&b\\b^\mathsf{T}&p\end{smallmatrix}\right)$
+replaces $A$ by $A-bb^\mathsf{T}/p$. The implementation uses
+integer-preserving elimination~\cite{bareiss}. Initially $d=1$.
+If the current numerator has these blocks and denominator
+$4d$, compute
+\[
+                 A'=(pA-bb^\mathsf{T})/d,\qquad d'=p .
+\]
+Then $A'/(4d')$ is exactly the required Schur complement.
+Eliminate in reverse permutation order, saving the reduced form
+after every eight coordinates. At each visited prefix evaluate
+that form on the leading one and the assigned indicators. It
+bounds every discrete continuation from below. Discard a prefix
+when the bound is strictly greater than $L-1$. Otherwise visit
+all nine children, or return the cheaper assignment at a leaf.
+An invalid pivot, nonexact division or exhausted work budget
+ends the verification without a certificate.
+
+\paragraph{Replay.}
+From the extracted archive run
+\begin{verbatim}
+python -B scripts/pbqp_integer_check.py
+\end{verbatim}
+NumPy loads the arrays and suggests a permutation. The proof
+uses Python integers throughout. This check certified the 33
+development optima per decoder using $541\,949$ and $481\,471$
+prefix expansions in total, respectively. It also rejected an
+incorrect optimum on a separate control. The check tests the
+minimum cost, irrespective of how ties were resolved. Its
+expansion counts use a different relaxation from the native
+solver. They are excluded from export timings. To check a
+one-percent fit on an input prepared as above, run
+\begin{verbatim}
+python -B scripts/pbqp_fit.py filter.npz --reciprocal 100 \
+    > bounded.json
+python -B scripts/pbqp_integer_check.py --input filter.npz \
+    --answer bounded.json --reciprocal 100
+\end{verbatim}
+When starting from floating inputs the conversion to integer
+costs must reproduce the original instance. Saving the integer
+arrays removes this dependency.
+
 \subsection{Using spare workers when the queue drains}
 \label{sec:late}
 
