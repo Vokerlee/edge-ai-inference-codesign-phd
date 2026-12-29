@@ -93,6 +93,7 @@ without retiming the exporter.
  One-percent limit on fixed inputs & Table~\ref{tab:relative-filter} & 28\\
  One-percent limit during refitting & Table~\ref{tab:costofproof} & 30\\
  Minimum replacements in one layer & Table~\ref{tab:retain-minimum} & 32\\
+ Reuse after recalibration & \hyperref[sec:repairsample]{Repairing a fitted layer} & 33\\
  \bottomrule
 \end{tabular}
 \end{center}
@@ -109,7 +110,7 @@ an increase in workers.
 \paragraph{A filter count depends on the input.}
 A decoder contributes $33\cdot64=2\,112$ filter decisions.
 Replaying the same filter index after refitting earlier layers
-can produce a different graph. In particular, two experiments
+can produce a different graph. In particular, three comparisons
 with $8\,448$ decisions each answer different questions.
 
 \begin{itemize}
@@ -119,6 +120,11 @@ with $8\,448$ decisions each answer different questions.
   it violated that limit on $24+24+15+3=66$ filters. Each violation
   was checked against an independently computed optimum for the
   inputs actually encountered.
+ \item A separate layer repair audit found 54 mandatory changes.
+  It held each layer's inputs fixed while testing replacements.
+  These 54 locations and the 66 above came from different fits.
+  Across those two fits and a third with 65 changes, only 26 of
+  the 101 affected locations recurred every time (check 33).
 \end{itemize}
 
 The counts must not be added or interpreted as a causal estimate

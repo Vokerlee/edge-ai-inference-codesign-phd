@@ -1,21 +1,19 @@
-\section{Discussion and Limitations}
+\section{Discussion and Conclusion}
 
-The ideal round model omits setup, switching and cancellation costs.
-Both decoders use the same filter dimensions. Filters in each
-layer share calibration inputs.
+Residual search accelerated exact export relative to reduced
+triples at equal worker counts. With many filters ready, assigning
+workers to different filters reduced batch time. Ideal proof rounds
+omit setup, switching and cancellation. Both decoders use the same
+filter dimensions and share inputs within a layer.
 
-To repair a layer, start each search at its stored assignment.
-A scaled cost below its cutoff proves replacement necessary.
-Certify each such replacement and keep the rest. This minimizes
-changes at fixed inputs. Recheck downstream layers if their inputs
-change and assess image quality independently.
-
-\section{Conclusion}
-
-For these decoders, residual search using within-tap products
-accelerated exact export relative to reduced triples with the
-same worker count. When many filters were ready, solving several
-at once reduced batch time. For a 1\% limit per filter, the
+For a fitted layer, start from each stored assignment. Replace it
+only if a cost below its cutoff proves a change necessary. Certify
+the new value. The
 \href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/e9eba2d583ccaa82d45fa530940be881c5edb778/docs/pbqp-fitting.md}{filter fitting guide}
-shows how to repair six filters in a TAEF1 layer and retain
-the other 58~\cite{graphs}.
+applies this rule at 1\% tolerance to replace six filters and
+keep 58 in one TAEF1 layer~\cite{graphs}.
+
+Across three fits, 101 filter locations required a change at least
+once but only 26 did so every time~\cite{graphs}. Recheck after
+recalibration. The guarantee applies to fixed filter inputs.
+Evaluate image quality separately.
