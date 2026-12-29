@@ -2,15 +2,11 @@
 \label{sec:changes}
 
 \paragraph{Joint feasibility across configurations.}
-Suppose a runtime selects a price profile $j$ before launch,
-for example when choosing a thread count. It must expose the same
-precision options on every profile but may use different physical
-kernels. If each local dispatcher admits every individually
-feasible word, the intersection of its language with all others
-is the greatest common language $L$. Necessity follows from
-local feasibility. Conversely every prefix in the intersection
-still has its zero completion on each profile. Restrict each
-dispatcher to the common choices. Its optimal routes are unchanged.
+Select a profile $j$ before launch. Profiles may use different
+kernels but must offer the same words. If each dispatcher admits
+every locally feasible word, the greatest common language $L$ is
+the intersection. No larger set is feasible, and restriction to
+$L$ preserves all required zero completions and optimal routes.
 
 \paragraph{Admissible schedule modifications.}
 We now compare FP32/INT8 bit masks with a mixed reference.
@@ -29,20 +25,13 @@ We first seek a change on every shared vote stream where some
 admissible policy can make one.
 
 \paragraph{Construction.}
-At cut $i$ keep the issued prefix $u$ and the reference prefix
-$v$. Reject $u$ if it leaves $L$'s prefix tree or violates
-Eq.~\eqref{eq:replacement} when both prefixes are completed with
-zeros. All later decisions could be vetoes. A surviving terminal
-pair is viable. At an earlier cut a surviving pair is viable
-exactly when
-\begin{enumerate}
- \item $(u0,v0)$ is viable, and
- \item some permitted mask $x$ containing all set bits of
- $h_{i+1}$ gives a viable pair $(ux,vh_{i+1})$.
-\end{enumerate}
-Concatenation is denoted by juxtaposition. Both branches are
-necessary. They suffice because the next bit is observed before
-the decision.
+At cut $i$ keep the issued and reference prefixes $(u,v)$. Reject the pair
+if $u$ leaves the prefix tree of $L$ or its all-veto continuation
+violates Eq.~\eqref{eq:replacement}. A surviving terminal pair
+is viable. At earlier cuts require viability after both a veto $(u0,v0)$
+and an approval $(ux,vh_{i+1})$ for some permitted mask $x$
+containing all set bits of $h_{i+1}$. These conditions suffice by
+backward induction since the next vote precedes the choice.
 
 \begin{theorem}[First viable change]
 Until the first change, on each approval choose a viable proper
@@ -59,12 +48,9 @@ superset. Our policy therefore changes the current mask.
 The first difference persists in the complete word.\qed
 \end{proof}
 
-This maximizes the probability of any change for every fixed
-distribution of input streams. It does not maximize the size
-of the saving. Even when the zero completion passes, another
-approval may force a later violation. Testing both branches
-can require exponential work offline. At execution a lookup by state
-and vote returns the mask, kernel and next state.
+Thus the policy maximizes the probability of a change for any
+fixed vote distribution, regardless of the amount saved.
+Checking both branches can require exponential work offline.
 
 \paragraph{Divergence of activation-dependent decisions.}
 Changing a kernel can change the input to the next approval test.

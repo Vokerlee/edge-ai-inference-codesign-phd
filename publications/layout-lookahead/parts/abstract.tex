@@ -1,26 +1,24 @@
 \begin{abstract}
-A neural network runtime may use the output of one block to
-decide the arithmetic precision of the next. It must then choose
-how to store the output before it knows which kernel will read it.
-A poor layout choice can require a transpose.
+The output of a neural network block can determine the precision
+of the next block. Choosing how to store that output before the
+next kernel is known may force a transpose.
 
 For chains with two layouts per boundary, we derive the minimum
 number of future precision requests needed to match the offline
-optimum for profiled execution cost. A pair of request sequences
-certifies when a shorter preview is insufficient. When precision
-changes are optional, we construct dispatch tables that preserve
-an optimal continuation in single precision.
+optimum for profiled execution cost. Two sequences can certify insufficient preview.
+We prove that the minimum worst-case excess cost can follow any
+nonincreasing integer sequence ending in zero as preview grows.
+A step without improvement can therefore precede a large saving.
+For optional requests we preserve an optimal continuation in
+single precision.
 
-We tested four image classifiers with single precision,
-bfloat16 and either full or partial 8-bit integer quantization of
-the matrix products under study. One ConvNeXt profile required four
+We tested four image classifiers using single precision, bfloat16
+and two levels of 8-bit integer quantization. One ConvNeXt profile required four
 future requests. In a test allowing one extra quantized block,
 the cheapest current kernel led to a higher profiled cost than the
 fixed schedule on 135 of 500 ConvNeXt inputs.
-Compiled selection eliminated these violations without improving
-median speedup. On a Xeon CPU, the MobileNetV2 table skipped 1,100 of
-1,500 activation tests and gave a median paired speedup of 1.152
-over testing every eligible block, with identical output scores.
+Compiled dispatch prevented all 135 violations at similar median speed. On a Xeon CPU, the MobileNetV2 table skipped 1,100 of
+1,500 activation tests and gave a median paired speedup of 1.152 over testing every eligible block, with identical output scores.
 Single precision remained faster. On the same host the table
 eliminated no tests on the other three classifiers.
 \keywords{Neural network inference \and Dynamic quantization \and Kernel selection \and Tensor layout \and Online algorithms}
