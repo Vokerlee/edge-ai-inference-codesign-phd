@@ -85,7 +85,7 @@ def evidence_revision(folder, key):
     references = (folder/"parts/references.tex").read_text()
     entry, = re.findall(r"\\bibitem\{" + key + r"\}(.+?)(?=\n\\(?:bibitem|end\{|fi)|\Z)",
                         references, flags=re.DOTALL)
-    commit, = re.findall(r"github\.com/Vokerlee/tensor-inference-experiments/"
+    commit, = re.findall(r"github\.com/Vokerlee/inference-tensor-graph-experiments/"
                          r"(?:tree|blob)/([0-9a-f]{40})/", entry)
     return commit
 
@@ -193,9 +193,9 @@ These tests use archived measurements. See the enclosed README.md.
 Extract each source archive separately and follow BUILD.txt.
 
 Manuscript
-https://github.com/Vokerlee/energy-efficient-inference-phd/tree/{commit}/publications/{folder.name}
+https://github.com/Vokerlee/edge-ai-inference-codesign-phd/tree/{commit}/publications/{folder.name}
 Evidence
-https://github.com/Vokerlee/tensor-inference-experiments/tree/{revision}
+https://github.com/Vokerlee/inference-tensor-graph-experiments/tree/{revision}
 
 Verify the extracted files with sha256sum -c SHA256SUMS.
 """.encode()
