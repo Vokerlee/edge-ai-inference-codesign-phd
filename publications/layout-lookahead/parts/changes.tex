@@ -90,3 +90,16 @@ reference continuation. Thus the same recursion and first-change
 proof apply. A specific activation test may rule out some pairs,
 making the bound conservative. The bit inclusion constraint still
 uses the approvals actually observed by the revised policy.
+
+\paragraph{Protecting optional positions.}
+Suppose validation excludes integer products at some positions
+where $h_i=0$. Clear the corresponding votes in the compiled
+policy. Both comparisons remain valid since the reference masks
+are unchanged. The earliest-change property also survives.
+Indeed, fix a stream and a competitor obeying these restrictions.
+Hardcode its protected input bits to those of this stream.
+This defines an admissible unrestricted policy since it always
+outputs zero there. Apply the theorem to the cleared stream.
+Thus a runtime can disable optional changes without recompilation.
+This argument fails at a position with $h_i\ne0$, where a veto
+could remove a required product.

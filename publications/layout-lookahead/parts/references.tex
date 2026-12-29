@@ -14,7 +14,7 @@ Boolean quadratic programming. \href{https://arxiv.org/abs/1710.01079v2}{arXiv:1
 Asnani, H., Weissman, T.: On real time coding with limited lookahead.
 \href{https://arxiv.org/abs/1105.5755}{arXiv:1105.5755} (2011)
 \fi
-\ifdefined\sensitivitystudy\else
+\ifdefined\sensitivitystudy
 \bibitem{advice}
 Boyar, J., et al.: Online algorithms with advice: A survey.
 \href{https://doi.org/10.1145/2993749.2993766}{SIGACT News}
@@ -26,13 +26,14 @@ Brenguier, R.: Optimal assumptions for synthesis.
 In: CONCUR, LIPIcs, vol.~59, art.~8 (2016).
 \href{https://doi.org/10.4230/LIPIcs.CONCUR.2016.8}{doi:10.4230/LIPIcs.CONCUR.2016.8}
 
+\ifdefined\sensitivitystudy
 \bibitem{testing}
 Dwarakanath, A., Jankiti, A.: Minimum number of test paths for prime
 path and other structural coverage criteria. In: ICTSS, LNCS,
 vol.~8763, pp.~63--79 (2014).
 \href{https://doi.org/10.1007/978-3-662-44857-1_5}{doi:10.1007/978-3-662-44857-1\_5}
 
-\ifdefined\sensitivitystudy\else
+\else
 \bibitem{layout}
 Eisenhofer, C., Jia, Y., Kroening, D., Pupyrev, S.: Tensor seeks layout:
 formalizing layout selection for ML compilers.
@@ -56,7 +57,7 @@ Howard, J.: Imagenette. Ten ImageNet classes, 320-pixel distribution.
 \bibitem{artifact}
 Glaz, R.: Layout dispatch experiments. Source, captured profiles,
 conflict certificates and native timings.
-\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/575eaddfa9d40aa43bb8f7b59b23865a91f2bf12/reports/statistics/2026-12-28-layout-dispatch}{Tensor Inference Experiments, revision 575eaddf}
+\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/c1c30de0d9ab5e1049082da1c08c3cdd158e6ce1/reports/statistics/2026-12-28-layout-dispatch}{Tensor Inference Experiments, revision c1c30de0}
 (2026)
 
 \ifdefined\sensitivitystudy
@@ -65,11 +66,12 @@ Pascoal, M.M.B., Resende, M.: The minmax regret robust shortest path
 problem in a finite multi-scenario model. Appl. Math. Comput.
 \textbf{241}, 88--111 (2014).
 \href{https://doi.org/10.1016/j.amc.2014.04.076}{doi:10.1016/j.amc.2014.04.076}
-\else
+
 \bibitem{explore}
 Hazard, E., Kuperberg, D.: Explorable automata. In: CSL, LIPIcs, vol.~252,
 \href{https://doi.org/10.4230/LIPIcs.CSL.2023.24}{art.~24} (2023)
 
+\else
 \bibitem{campo}
 He, X., Sun, J., Chen, H., Li, D.: Campo: Cost-aware performance
 optimization for mixed-precision neural network training. In:
@@ -100,7 +102,7 @@ classification with data-efficient training.
 \href{https://doi.org/10.1109/TPAMI.2022.3206148}{IEEE Trans. Pattern Anal. Mach. Intell.}
 \textbf{45}(4), 5314--5321 (2023)
 
-\ifdefined\sensitivitystudy\else
+\ifdefined\sensitivitystudy
 \bibitem{zero}
 Witsenhausen, H.S.: The zero-error side information problem and
 chromatic numbers. \href{https://doi.org/10.1109/TIT.1976.1055607}{IEEE Trans. Inf. Theory}
