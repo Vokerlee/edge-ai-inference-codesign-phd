@@ -1,15 +1,10 @@
 \section{Discussion and Conclusion}
 
-For binding requests, the minimum lookahead quantifies the
-information required for cost optimality. For live approvals,
-the proposed policy bounds profiled cost despite divergent
-feedback. Neither result guarantees a reduction in elapsed time
-or preservation of individual predictions.
+Two ResMLP profiles required up to three future requests.
+If these depend on the current output, immediate dispatch cannot
+always be optimal. Optional INT8 preserved the price bound under
+divergent votes, yet repeated changes reduced the correct count.
 
-When greedy dispatch is already optimal, synthesis adds no
-cost advantage. Otherwise, the \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e9eba2d583ccaa82d45fa530940be881c5edb778/docs/layout-apply.md}{two-block example}
-illustrates how to compile measured transition costs into a
-dispatcher. Deployment requires independent validation of
-sensitive blocks and amortization of setup costs. Extending
-the analysis to branches with shared tensor conversions requires
-a state representation for multiple live tensors.
+If greedy dispatch is already optimal, use it. Otherwise the \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/eb9e52c2c86e661f02562ae4d191ab5f3d072ba9/docs/layout-apply.md}{two-block example}
+illustrates compilation. Validate predictions on new inputs and
+charge setup to deployment. Shared conversions require more state.

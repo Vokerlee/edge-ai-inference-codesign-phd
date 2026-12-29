@@ -8,12 +8,15 @@ $u0^{n-|u|}$ also be allowed. This condition permits a later
 return to low precision. It cannot undo earlier rounding.
 
 \paragraph{Example.}
-In Fig.~\ref{fig:tiny}, let the first request be 0 and let $A,B$
-denote 0 and 1. A first request of 1 forces layout 1 at unit cost. To permit 00 the dispatcher must choose layout 0 after 0.
-For 01 this would incur cost four instead of one, excluding 01. After
-1 either continuation is optimal from the forced layout. Thus
-$\{00,10,11\}$ is feasible. Independent menus admitting 00 must exclude
-1 at the second block to avoid 01, leaving at most two words. Concatenating $k$ copies with a common reset
+Use Fig.~\ref{fig:tiny} for a first request of 0, with $A=0$
+and $B=1$. Add a first request of 1 that forces layout 1 at
+unit cost. After 0, fallback requires 00, hence layout 0.
+Allowing 01 as well would cost four instead of one. After 1,
+both 10 and 11 are possible because the first layout is forced.
+Thus the second block can offer INT8 only after 1. This gives
+$\{00,10,11\}$. An independent menu must exclude the second
+INT8 option everywhere to prevent 01, leaving two plans.
+Concatenating $k$ copies with a common reset
 layout gives $3^k$ versus $2^k$. Each copy can be optimized
 separately because a loss in one cannot be offset in another.
 

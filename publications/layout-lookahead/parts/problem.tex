@@ -1,52 +1,60 @@
 \section{Introduction}
 
-In mixed-precision inference, activation statistics can determine
-whether a block may use integer arithmetic. The selected kernel
-may require a particular layout, such as a matrix stored by rows
-or by columns. Transposing the preceding block's output can offset
-the reduction in computation time. Moreover, a runtime
-cannot defer the preceding block if its output is required
-to evaluate the precision criterion.
+Consider two consecutive blocks of a neural network. The first
+can store its output matrix by rows or by columns. The second
+can use an 8-bit integer (INT8) kernel if the activation range
+permits it. If this kernel needs a different layout from the
+single-precision (FP32) kernel, choosing the wrong layout in
+the first block can force a transpose. Yet the range is known
+only after the first block has produced its output.
 
-For chains with two layouts per boundary, we derive the minimum
-lookahead needed to minimize profiled kernel and conversion
-costs under binding requests (Sects.~2--4). When integer kernels
-are optional, we derive the earliest schedule change that
-preserves a cost bound while allowing immediate fallback to
-single precision (FP32) (Sects.~5--6). Sections~7--9 examine
-execution time and classification accuracy.
+Two requirements lead to different dispatch problems. For binding requests we derive how far ahead the runtime must
+read to match the cheapest offline path (Sects.~2--4). For
+optional INT8 we determine when it can act immediately without
+increasing the profiled cost of an existing schedule
+(Sects.~5--6). We consider two layouts per boundary and measure
+the effects on time and predictions (Sects.~7--9).
 
 \subsection{Related Work}
 
-Anderson and Gregg~\cite{anderson} optimize primitive choices with pair
-costs for layout conversions. Eisenhofer et al.~\cite{layout} include
-conversions shared by multiple consumers. Campo~\cite{campo} accounts
-for conversions in mixed-precision training. We assume a single layout
-summarizes each cut and study the information available at dispatch.
+Layout optimizers can account for conversions between kernels
+\cite{anderson}, reuse by several consumers~\cite{layout} and
+mixed-precision training~\cite{campo}. Here one layout summarizes
+each boundary. Table~\ref{tab:timingbasis} compares when a decision can be made.
 
-Reading requests while minimizing path cost relates to regret
-determinization of weighted automata~\cite{regret} and synthesis
-from weighted specifications~\cite{synthesis}. Online Viterbi
-decoding can release past labels when paths coalesce~\cite{viterbi}.
-Known future transition sets can rule out a path before coalescence.
-For two layouts we prove a matching lower bound for each prefix.
+\begin{table}[htbp]
+\caption{Information used to select the next layout.}
+\label{tab:timingbasis}
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Approach & Basis for committing to a choice\\
+\midrule
+Offline selection~\cite{anderson} & Complete cost graph for a known task\\
+Online Viterbi~\cite{viterbi} & Surviving paths agree on a prefix\\
+Binding requests (Sect.~3) & One reachable exit serves all suffixes\\
+Optional INT8 (Sect.~6) & Both approval and veto remain feasible\\
+\bottomrule
+\end{tabular}
+\end{table}
 
-Brenguier~\cite{assumptions} orders environmental assumptions by
-language inclusion. We maximize the count of admissible plans under
-mandatory fallback and test whether one policy admits every feasible
-plan. Unlike a comparison on a common stream~\cite{dominance},
-revising a live policy requires handling divergent approvals.
-Every required integer operation must be retained, subject to a
-cost bound on each configuration.
+Our test can commit before paths agree by ruling out future
+costs that cannot occur. We derive a matching delay bound for
+each prefix, relating dispatch to regret determinization and
+weighted synthesis~\cite{regret,synthesis}. Following the language
+inclusion criterion~\cite{assumptions}, we also ask whether a single
+policy admits every feasible plan. Comparing policies on a common
+stream~\cite{dominance} is insufficient once rounding changes later
+approvals.
 
 \section{Request Streams and Irreversible Kernel Choices}
 \label{sec:model}
 
 Index the blocks by $i=1,\ldots,n$. Block $i$ receives a request
-$m_i$ from a nonempty finite alphabet $M_i$. Each letter specifies the
-precision of each controlled product in the block. In our experiments
-it is a bit mask, with one flag per product.
-The input to the dispatcher is a word $w=m_1\cdots m_n$ in
+$m_i$ from a nonempty finite alphabet $M_i$. Each request specifies the
+precision of every controlled product in the block. We encode it
+as a bit mask, with one for INT8 and zero for FP32.
+A complete plan is a word $w=m_1\cdots m_n$ in
 $\words=\prod_{i=1}^n M_i$. All combinations are allowed. Restricting
 the word set can reduce the information required.
 

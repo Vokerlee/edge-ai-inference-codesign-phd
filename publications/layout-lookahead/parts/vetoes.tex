@@ -1357,6 +1357,108 @@ specifying the native instructions executed on each host.
  \end{tabular}
 \end{table}
 
+\subsection{Sensitivity of the fixed comparison to price errors}
+\label{sec:priceerrors}
+
+Consider the fixed and single-change policies with block 12
+protected. For each of the 24 profiles, freeze their actual
+kernel paths before perturbing any prices. Both consult votes 1
+and 6. The second policy also reads vote 7 if vote 6 approves.
+Thus eight triples cover all vote streams. The two paths differ
+only if votes 6 and 7 approve, leaving two comparisons per
+profile. The reference has no further tests at this point.
+
+For an entry, record its block, incoming layout, mask and kernel.
+Count the terminal conversion as an entry identified by the final
+layout. Within group $g$, let $\Delta_g$ be the sum of charges
+along the single-change route minus the corresponding sum along
+the reference. Shared entries cancel. Multiply all charges of
+group $g$ by $1+\epsilon_g$, with $|\epsilon_g|\le\rho\le1$.
+Define the original saving $S=-\sum_g\Delta_g$ and
+$D=\sum_g|\Delta_g|$. Then
+\[
+ \max_{|\epsilon_g|\le\rho}\sum_g(1+\epsilon_g)\Delta_g
+ =-S+\rho D .
+\]
+Each term attains its maximum by setting $\epsilon_g$ to
+$\rho$ times the sign of $\Delta_g$. Thus the largest safe
+radius is $S/D$ if $D>0$ and one otherwise. Equality permits
+a tie. Any larger admissible radius gives a counterexample
+with the same signs. Table~\ref{tab:pricestress} reports the minimum
+radius separately for two choices of groups.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Least stable comparison among the 48 changed paths.
+ The minimizing profile can depend on the grouping. Both sums
+ are in profiled nanoseconds.}
+ \label{tab:pricestress}
+ \setlength{\tabcolsep}{6pt}
+ \begin{tabular}{@{}lrrr@{}}
+ \toprule
+ Independent multiplier per & $S$ & $D$ & Safe radius (\%)\\
+ \midrule
+ Transition & 556,995 & 10,149,417 & 5.488\\
+ Block & 713,662 & 814,632 & 87.605\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+For example, increasing the prices on one path and decreasing
+those on the other can reverse the comparison at 10\% in two
+cases from the same profile. A common block multiplier cannot
+move two alternatives within the block in opposite directions.
+The larger radius in that model quantifies this restriction.
+Neither model permits reoptimizing the routes or changing the
+votes. The radii concern the ordering of two profiled path costs.
+They do not estimate timing noise or include the extra activation
+test. We time this test with the network.
+
+\subsection{Repeating the inference comparison on another host}
+\label{sec:repeathost}
+
+We ran the eight programs of Sect.~\ref{sec:localrules} again on
+an EPYC 7763. The compiled bytes, image list, calibration thresholds
+and shuffle seed match the Xeon run. We matched all $1\,369$ images
+by filename, class and rank. Each method ran three times per image
+on two threads, in shuffled order within each round. Divide the
+median fixed time by the median candidate time for each image, then
+take the median of these ratios. Table~\ref{tab:repeathost} includes
+the earlier allowance experiment. Its other competitors differ,
+but the fixed, single-change and continued policies implement the
+same rules. These captures test the same inputs on different hosts.
+Pooling the rows as independent images would overstate the sample
+size.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Median paired speedups over each host's fixed schedule.
+ Each policy includes the activation tests it requests.}
+ \label{tab:repeathost}
+ \setlength{\tabcolsep}{6pt}
+ \begin{tabular}{@{}llrr@{}}
+ \toprule
+ Host & Comparison & One change & Further changes\\
+ \midrule
+ Xeon 6975P-C & Local choices & 1.0232 & 1.0495\\
+ EPYC 9V74 & Allowances & 1.0524 & 1.1129\\
+ EPYC 7763 & Local choices repeated & 1.0234 & 1.0522\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+On the EPYC 7763, one change reduced the median time per image
+from 38.44 to 37.58~ms. Local kernel selection took 37.62~ms. Both classified $1\,107$ images correctly.
+The timing difference is small. Compiling the choices provides
+the price guarantee. Greedy execution took 32.20~ms with
+$1\,088$ correct, compared with $1\,106$ for fixed, $1\,084$
+under continuation and $1\,109$ for FP32. The single-change policy was faster than fixed
+on $1\,090$ of $1\,369$ images. Its three round-specific median
+ratios lay between 1.0220 and 1.0226. Comparing each policy with
+its Xeon execution, one prediction differed for a single change
+and 33 differed under continuation. Even identical dispatch
+programs require validation on the intended host~\cite{artifact}.
+
 \subsection{Earlier controls with local rather than common menus}
 \label{sec:localdeploy}
 
