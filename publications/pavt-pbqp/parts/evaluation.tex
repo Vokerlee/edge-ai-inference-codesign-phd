@@ -1,19 +1,20 @@
 \section{Discussion and Conclusion}
 
-Residual search accelerated exact export relative to reduced
-triples at equal worker counts. With many filters ready, assigning
-workers to different filters reduced batch time. Ideal proof rounds
-omit setup, switching and cancellation. Both decoders use the same
-filter dimensions and share inputs within a layer.
+At a fixed search order, residuals with identical PBQP tables
+can require exponentially different work under our bound. On two decoders with the same filter dimensions,
+residual search accelerated exact export over reduced triples
+at equal worker counts. With many filters ready, assigning workers
+to different filters reduced batch time. Ideal proof rounds omit
+setup, switching and cancellation.
 
-For a fitted layer, start from each stored assignment. Replace it
+To repair a layer, start from each stored assignment. Replace it
 only if a cost below its cutoff proves a change necessary. Certify
-the new value. The
+the replacement. The
 \href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/e9eba2d583ccaa82d45fa530940be881c5edb778/docs/pbqp-fitting.md}{filter fitting guide}
-applies this rule at 1\% tolerance to replace six filters and
-keep 58 in one TAEF1 layer~\cite{graphs}.
+retains 58 of 64 filters in one TAEF1 layer at 1\% tolerance~\cite{graphs}.
 
-Across three fits, 101 filter locations required a change at least
-once but only 26 did so every time~\cite{graphs}. Recheck after
-recalibration. The guarantee applies to fixed filter inputs.
-Evaluate image quality separately.
+Across three fits, 101 filter locations required a change at
+least once but only 26 did so every time~\cite{graphs}. Recheck after recalibration.
+The guarantee holds at fixed inputs. A next step is to bound
+how joint replacements affect the next residual block, since
+a local optimum can increase image error.
