@@ -16,8 +16,9 @@ cancellation at entry and every 128 expansions. Reported times include preparati
 of all orders, including those subsequently cancelled.
 
 \paragraph{Exact baseline.}
-To isolate the benefit of the residual representation, we also
-solve the same discrete tables directly. Group the nine vertices
+The comparison changes both the representation and the search
+algorithm. Our baseline uses only the discrete tables.
+Group the nine vertices
 into three triples $a,b,c$. Allocate each cost once to write
 $\cost=P(a,b)+Q(a,c)+R(b,c)$. For fixed $a,b$, minimizing
 $Q$ and $R$ over separate choices of $c$ gives a lower bound.
