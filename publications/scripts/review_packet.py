@@ -117,6 +117,17 @@ def published_rows(folder, source_name, table_label):
             for line in table.splitlines() if line.rstrip().endswith(r"\\")]
 
 
+def check_schedules(folder, command, root):
+    """Compare raw batch timings with the printed scheduling table."""
+    result = subprocess.check_output([*command, "--schedules"], cwd=root, timeout=60)
+    records = list(csv.reader(result.decode().splitlines()))[1:]
+    table = published_rows(folder, "portfolios.tex", "tab:racecosts")
+    if len(records) != 6 or records != table[2:]:
+        raise ValueError(f"Scheduling comparison disagrees with tab:racecosts: {records}")
+    print(f"Matched {len(records)} schedules in tab:racecosts")
+    return result
+
+
 def check_vote_groups(folder, command, root):
     """Match the supplement's nine numerical columns, including unobserved votes."""
     result = subprocess.check_output([*command, "--by-vote"], cwd=root, timeout=60)
@@ -146,6 +157,12 @@ def check_table(folder, paper, kit, files):
             raise ValueError(f"Measured rows disagree with {paper.table_label}: {rows}")
         if paper.kit == "layout":
             files["vote-groups.csv"] = check_vote_groups(folder, command, root)
+        elif paper.kit == "pbqp":
+            for name in ("taesd3-native.json", "taef1-native.json"):
+                raw = (kit.parent/name).read_bytes()
+                files["verification/"+name] = raw
+                (root/"verification"/name).write_bytes(raw)
+            files["schedules.csv"] = check_schedules(folder, command, root)
         subprocess.run([*command, "--pairs"], cwd=root, check=True, timeout=60,
                        stdout=subprocess.DEVNULL)
     files["comparison.csv"] = result
@@ -224,6 +241,11 @@ def bundle(folder, paper, kit, destination):
         extra_check = """Run python reproduce_table.py --by-vote to reproduce vote-groups.csv.
 A dash indicates a skipped test. Price differences are in nanoseconds.
 The last two columns count measured slowdowns relative to the fixed schedule.
+"""
+    elif paper.kit == "pbqp":
+        extra_check = """Run python reproduce_table.py --schedules to reproduce schedules.csv.
+The two verification/*-native.json files contain 15 timed trials per decoder.
+Faster counts paired trials below the four-worker volume time, including setup.
 """
     files["README.txt"] = f"""{heading}
 Author review copy
