@@ -37,10 +37,11 @@ weights and a squared residual determines their interactions.
 SparseGPT~\cite{sparsegpt} enforces sparsity during reconstruction.
 QuantEase~\cite{quantease} uses coordinate descent, GPTQ~\cite{gptq}
 compensates for rounding and QuIP\#~\cite{quip} uses block feedback
-after a basis change. Chen et al.~\cite{mpq} retain alternatives
-through message passing. We fix the candidate weights and seek a
-certificate over all recombinations. The companion compares the
-coordinate beam update of AQLM~\cite{aqlm} on the same integer costs.
+after a basis change. MPQ~\cite{mpq} estimates blockwise posterior
+probabilities before refining the selected codes by coordinate
+descent. We fix candidate weights and certify the loss over their
+recombinations. We also test the coordinate beam update used in
+AQLM~\cite{aqlm} on our integer objective.
 
 Kashgarani and Kotthoff~\cite{portfolio} study parallel solver
 selection. Hoos et al.~\cite{aspeed} allocate solver time under a
