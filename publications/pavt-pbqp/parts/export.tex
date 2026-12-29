@@ -125,17 +125,20 @@ One worker follows volume throughout (Fig.~\ref{fig:states}).
 
 \input{figures/resident}
 
-With uninterrupted searches seven workers are necessary and
-sufficient. Retaining paused searches reduces the minimum to
-five workers but still requires seven stored states. For example,
-order 17 pauses on worker 5 between rounds 9 and 18.
+Running one order per worker requires eight workers. Letting
+workers retire orders and start others reduces the minimum to seven.
+Allowing pauses without restarts requires only five workers but
+seven stored states. For example, order 17 pauses on worker 5
+between rounds 9 and 18.
 
-The companion gives both schedules and the lower bounds~\cite{graphs}.
-For the worker bound, weight the graphs so that each order given
-$k$ expansions by round $T$ can finish graphs of total weight at
-most $k$ among those due by $T$. Charging each graph to its first
-successful order bounds the due weight by $pT$ on $p$ workers.
-At $T=7\,306$ the due weight is 30,710, exceeding $4T=29\,224$.
+The companion verifies the schedules and lower bounds~\cite{graphs}.
+At round $T$, an order needing $w$ expansions by deadline $D$
+must already have received at least $\max(0,w-\max(0,D-T))$.
+Choose nonnegative graph weights. For each order and each $k$,
+require the graphs whose deadlines it can meet with $k$ steps by
+$T$ to weigh at most $k$ in total. Assigning each graph to its first
+successful order bounds total weight by $pT$ on $p$ workers.
+At $T=7\,306$ the weight is 30,710, exceeding $4T=29\,224$.
 
 These guarantees depend on the input graphs. On 2,112 new TAEF1
 graphs from generated latents~\cite{teacher}, the five-worker
