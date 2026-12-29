@@ -1,12 +1,12 @@
 \section{Implementation and Evaluation Protocol}
 \label{sec:experiments}
 
-We count request sequences for both networks and test live
-feedback on ResMLP (Fig.~\ref{fig:runtime}). Starting in state $s=0$,
-read three bytes at zero-based offset $6s+3a_i$. For example, state 2 uses
-bytes 12--14 on veto and 15--17 on approval. Identical entries
-allow the test to be skipped. State 255 ends the chain and
-triggers the final conversion.
+We count request sequences for both networks. For live feedback
+on ResMLP, the compiler stores two three-byte entries per state
+(Fig.~\ref{fig:runtime}). In state $s$, initially zero, vote $a_i$
+selects the entry at byte offset $6s+3a_i$. State 2 uses bytes
+12--14 on veto and 15--17 on approval. Equal entries let the
+runtime skip the test. State 255 triggers final conversion.
 
 \begin{figure}[htbp]
  \centering
@@ -25,10 +25,13 @@ triggers the final conversion.
     \draw[flow] (compile) -- (read);
     \draw[flow] (test) -- node[above] {$a_i$} (read);
     \draw[flow] (read) -- (run);
+    \draw[flow,draw=focus] (run.south) -- ++(0,-.42)
+        -| node[pos=.25,below,text=focus] {Output activations for the next block}
+        (test.south);
  \end{tikzpicture}
- \caption{Optional INT8. The compiler builds a table for each
- profile. Each lookup returns a precision mask, a kernel identifier
- and the state for the next block.}
+ \caption{A separate table for each launch profile. The lookup
+ returns the mask, kernel identifier and next state. Changing the
+ kernel can change the next vote.}
  \label{fig:runtime}
 \end{figure}
 
@@ -55,9 +58,8 @@ blocks including internal transpositions, affine operations, nonlinear
 activation and residual additions. Each layout mismatch at a boundary
 or the final output adds one contiguous transpose.
 
-Both networks use prepacked signed byte weights with per-output
-scales, dynamic activation quantization and FP32 outputs. Requests
-are external. For each network and thread count we recorded two
+INT8 products use prepacked signed byte weights with per-output
+scales, dynamic activation quantization and FP32 outputs. For each network and thread count we recorded two
 profiles on a Xeon 6973P-C (PyTorch 2.11.0, FBGEMM, one calibration
 image, batch one). Prices are medians of 21 samples after three
 warm-ups~\cite{artifact}.
@@ -67,14 +69,14 @@ warm-ups~\cite{artifact}.
 
 \begin{table}[t]
  \caption{Fraction of all words by minimum peak delay, in percent.
- A and B denote consecutive captures. The last column is the largest
+ 1 and 2 give thread counts. A and B mark consecutive captures. The last column is the largest
  excess cost of the greedy planner in microseconds.}
  \label{tab:delays}
  \centering\small
  \setlength{\tabcolsep}{6pt}
  \begin{tabular}{@{}llrrrrr@{}}
  \toprule
- Network & Threads & 0 & 1 & 2 & 3 & Excess\\
+ Network & Profile & 0 & 1 & 2 & 3 & Excess\\
  \midrule
  MobileNetV2 & All four & 100 & 0 & 0 & 0 & 0\\
  ResMLP & 1 A & 100 & 0 & 0 & 0 & 0\\
@@ -146,12 +148,12 @@ Both methods admit all $2^{36}$ plans on seven profiles.
 
 \begin{table}[htbp]
  \caption{Maximum numbers of plans allowing an FP32 suffix at
- every cut. Each profile is compiled separately.}
+ every cut. Bytes measure the conditional dispatch table.}
  \label{tab:return}
  \centering\small
  \begin{tabular}{@{}lrrr@{}}
  \toprule
- ResMLP & Independent block menus & Conditional menus & Bytes\\
+ Profile & Independent & Conditional & Bytes\\
  \midrule
  1 A & $68\,719\,476\,736$ & $68\,719\,476\,736$ & 192\\
  1 B & $60\,129\,542\,144$ & $64\,424\,509\,440$ & 208\\
@@ -286,8 +288,8 @@ predictions. Only compilation consistently met the cost limit
  \end{tabular}
 \end{table}
 
-The compiled ratio was 1.052 on EPYC 9V74 and 1.023 on EPYC
-7763. With further changes, Xeon and EPYC 9V74 disagreed on
+On the same images, compiled dispatch gave 1.052 on EPYC
+9V74 and 1.023 on EPYC 7763. With further changes, Xeon and EPYC 9V74 disagreed on
 20 predictions, 19 despite identical masks and kernel identifiers.
 
 On two fresh EPYC 9V45 profiles, fixed, feedback and greedy
