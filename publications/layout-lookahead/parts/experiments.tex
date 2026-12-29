@@ -166,7 +166,7 @@ at block two force opposite first exits even for the all-FP32
 word. The supplement proves this obstruction. Select the profile
 before launch and retain it throughout inference.
 
-\subsection{A Fixed Schedule Can Already Be Optimal}
+\subsection{Limits of Schedule Changes}
 \label{sec:priceapplication}
 
 We compiled a common precision policy for two launch profiles,
@@ -189,18 +189,19 @@ the three smaller search spaces by enumeration~\cite{artifact}.
 \begin{table}[tb]
 \centering
 \caption{Changes to the cheapest fixed schedule. Upper counts
-streams passing the first-change test with only future vetoes.
-Viable counts streams passing the full test. Each change strictly
-reduced the price on every participating profile.}
+streams passing the matched test with only future vetoes.
+Matched uses both branches with common votes. Feedback permits
+independent future reference votes. Each count is out of 4,096.}
 \label{tab:viable}
-\begin{tabular}{@{}rlrrr@{}}
+\small
+\begin{tabular}{@{}rlrrrr@{}}
 \toprule
-Profiles & On approval & Legal fixed schedules & Upper & Viable\\
+Profiles & On approval & Fixed schedules & Upper & Matched & Feedback\\
 \midrule
-2 & Whole block & 256 & 2\,368 & 2\,368\\
-2 & Any subset & 2\,377\,452\,288 & 0 & 0\\
-24 & Whole block & 4 & 2\,368 & 2\,368\\
-24 & Any subset & 3\,472 & 3\,536 & 2\,176\\
+2 & Whole block & 256 & 2\,368 & 2\,368 & 1\,024\\
+2 & Any subset & 2\,377\,452\,288 & 0 & 0 & 0\\
+24 & Whole block & 4 & 2\,368 & 2\,368 & 1\,024\\
+24 & Any subset & 3\,472 & 3\,536 & 2\,176 & 0\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -216,72 +217,70 @@ For 24 profiles with partial approval, accepting a change on the
 basis of future vetoes alone overstates the opportunity by
 $1\,360$ streams (Table~\ref{tab:viable}). The price reduction
 summed over all streams ranged from 1.70 to 3.32\% per profile.
-For whole blocks it ranged from 3.89 to 6.67\%. These comparisons
-use the same votes. With activation feedback, changing a mask
-can change later votes.
+For whole blocks it ranged from 3.89 to 6.67\%. Every matched change reduced the
+price strictly on every profile.
+
+Under Eq.~\eqref{eq:ceiling}, no mixed change survives.
+For whole blocks on 24 profiles the reference allows INT8 only
+at blocks 1 and 6. The feedback policy first changes block 7 if
+and only if both 6 and 7 receive approval. From then on the
+reference uses FP32 regardless of its future activations.
 
 \subsection{From Profile Prices to Inference}
 
 \paragraph{A live controller.}
 On each block input we divide the largest absolute activation
-by its root mean square. Approve INT8 if the ratio does not
+by its root mean square. We approve INT8 if the ratio does not
 exceed the 75th smallest value on 100 FP32 calibration images,
 the first ten training filenames per class of
 Imagenette2-320~\cite{imagenette}. This rule generates requests
 and carries no accuracy guarantee. We retain all 1,000 classifier
 outputs and map labels to ImageNet indices by WordNet identifier.
 
-For a first comparison, we ran every method on all 3,925
-validation images on an EPYC 7763. Each method processed
-each image once per thread setting, after six warm-up images.
-We shuffled images and the method order within each image.
-Timing includes the controller and network at batch size one.
-It excludes loading, preprocessing, compilation and offline checks.
+We compared the fixed and matched policies on the complete
+validation split on an EPYC 9V74, with a separate run replaying
+the revised votes on both policies. Each invocation used the
+two-thread price table. Timing includes the network and controller
+at batch one, after six warm-up images. Each method ran once per
+image in shuffled order. Loading, preprocessing and compilation
+were excluded. These images were also used in an earlier study
+of different policies~\cite{artifact}.
 
 \begin{table}[tb]
-\centering
-\caption{Live whole-block control on two threads. Time is the
-median per image. Correct counts top-ranked predictions that
-match the label in the original 1,000-class output.}
-\label{tab:labeled}
-\begin{tabular}{@{}lrr@{}}
-\toprule
-Policy & Time (ms) & Correct of 3,925\\
-\midrule
-All controlled products in FP32 & 40.96 & 3,207\\
-All controlled products in INT8 & 27.23 & 2,734\\
-Stay in FP32 after first fallback & 37.84 & 3,108\\
-Largest independent block menus & 34.95 & 3,137\\
-Conditional menus with fallback & 32.64 & 2,882\\
-Cheapest current kernel & 31.65 & 2,825\\
-\bottomrule
-\end{tabular}
+ \centering
+ \caption{Live inference on 3,925 images. Time is the median
+ per image. The final column counts correct top-ranked predictions.
+ The fixed and matched policies use the 24-profile agreement.}
+ \label{tab:live}
+ \begin{tabular}{@{}lrr@{}}
+ \toprule
+ Policy & Time (ms) & Correct\\
+ \midrule
+ FP32 & 35.96 & 3,207\\
+ Whole block, fixed & 33.07 & 3,211\\
+ Whole block, matched & 24.40 & 3,000\\
+ Mixed, fixed & 30.03 & 3,011\\
+ Mixed, matched & 27.52 & 3,014\\
+ Mixed, fixed for two profiles only & 20.37 & 2,858\\
+ INT8 & 14.49 & 2,732\\
+ \bottomrule
+ \end{tabular}
 \end{table}
 
-For Table~\ref{tab:labeled} the conditional controller requests
-mask 7 on approval and uses zero if 7 is unavailable. The fixed
-menus require FP32 at blocks 2, 3, 4 and 12. The conditional
-controller was faster by a median paired factor of 1.09. However,
-only 56 images were correct with the conditional method alone,
-against 311 with the fixed method alone. The conditional route
-and logits matched offline planning for every issued word.
-The greedy kernel choice exceeded the offline price on 154 images.
-These measurements motivate checking both votes and predictions
-when deploying a revised policy.
+\paragraph{Predictions.}
+In Table~\ref{tab:live} the median paired ratio of fixed to
+matched time was 1.351 for whole blocks. On 254 images only the
+fixed answer was correct and on 43 only the revised answer was
+correct. For mixed blocks the ratio was 1.110. The net difference
+of three correct answers conceals 123 changed predictions, with
+35 correct only under the fixed policy and 38 only under its
+replacement. This does not establish accuracy equivalence.
 
-\paragraph{Planning cost.}
-
-Without advice, the delay-three planner for ResMLP 2 A and B
-packs 74,896 bytes into 544 and 496 bytes, respectively.
-Median planning times were 23.8 and 23.5 ns versus 45.9 and 45.7 ns
-for backward planning on 4,096 uniform words per profile (EPYC
-9V74, one thread, five warm-ups, 31 shuffled rounds). All costs
-matched. This excludes construction, waiting and execution. Packing
-doubles storage at zero delay~\cite{artifact}.
-
-Each profile ran four calibration words and a worst greedy word
-on ten other images (four warm-ups, 50 shuffled rounds). On the
-stress word, median offline versus greedy execution took 17.678
-versus 17.954 ms in ResMLP 2 A and 16.594 versus 16.854 ms in 2 B.
-In 1 B the ranking reversed at 19.276 versus 19.094 ms.
-A lower table cost need not reduce inference time~\cite{artifact}.
+\paragraph{Prices.}
+On replay the revised prices never exceeded the fixed ones.
+With live approvals, the revised mixed policy increased the total
+price on seven images, by up to $673\,204$ profiled nanoseconds. In one such
+case, enabling INT8 at block 2 was followed by vetoes at blocks
+7 and 12 that did not occur on the reference path.
+The supplement traces this example and reports the paired
+measurements~\cite{artifact}.

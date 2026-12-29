@@ -86,8 +86,8 @@ synthesis~\cite{dominance}. Here the comparison holds the input
 bits fixed. The constraints quantify over all streams, and a
 first difference in the issued prefix is irreversible. These
 properties permit a single policy to realize the union of all
-attainable change sets. In particular, we do not compare two
-controllers whose inputs react differently to earlier rounding.
+attainable change sets. Section~\ref{sec:counterfactual} extends this comparison when
+earlier rounding can affect later inputs.
 
 \paragraph{Viability test.}
 At cut $i$ let $u,v$ be the issued and reference prefixes.
@@ -227,3 +227,278 @@ unit per extra approval and serves $(n+1)/4$ blocks on average
 under uniform bits, versus $1/2$ for the best independent schedule.
 Check 49 verifies lengths two through ten. These are constructed
 prices, separate from the CPU measurements.
+
+\subsection{Feedback can separate the two approval streams}
+\label{sec:counterfactual}
+
+\paragraph{A two-block example.}
+Take one relevant layout and no terminal charge. At block one
+the costs for masks 0 and 1 are 3 and 2. At block two they are
+4 and 1. The reference uses $h=(0,1)$, so an approval matters
+only at the second block. A replacement can use mask 1 whenever
+approved at either block. If the first vote is positive, the
+replacement saves one unit under either shared second vote.
+But suppose changing the first kernel causes a veto at block
+two while the reference would receive approval. The price
+becomes $2+4=6$ instead of $3+1=4$. A matched replay never
+detects this violation. The price table is exact in this example.
+
+\paragraph{Information available at a change.}
+Fix the input tensor, price profile and all randomness.
+Assume that the vote is a deterministic function of the tensor
+and the preceding execution, independent of the policy name.
+Equal mask prefixes must cause identical physical transitions.
+For instance, both controllers can use the same local dispatcher
+with the same tie rule. The input to block $k$ is then the same
+when $k$ is the first position of disagreement. The vote that
+causes the change is common to both executions. It would be
+unnecessarily restrictive to free this vote as well.
+After that block allow any two continuations of the votes.
+
+Write $v_{1:k}$ for the common-vote reference masks through $k$.
+At profile $j$, let $d_{n+1}(p)$ be the terminal price in
+layout $p$. For $t=n,\ldots,1$ compute
+\[
+ d_t(p)=\min_{x\in X_t,\, f\in\mathcal P}
+ \{c_{jt}(p,x,f)+d_{t+1}(f)\},\qquad
+ X_t=\begin{cases}
+ \{v_t\}, & t\le k,\\
+ \{0,h_t\}, & t>k.
+ \end{cases}
+\]
+Here $\mathcal P$ is the layout set and $c_{jt}$ includes
+the conversion charge. The minimum $d_1(p_0)$ from the initial
+layout $p_0$ is the price ceiling for every descendant of the
+change. The reference serves every one of these words optimally.
+The minimizing suffix may differ by profile. This is valid since
+the comparison is universal over suffixes and profiles.
+
+\begin{proposition}
+Keep Eq.~\eqref{eq:preservebits} for the votes of the revised
+execution. After the first difference replace the right side of
+Eq.~\eqref{eq:vetoend} by $d_1(p_0)$ on each profile. The
+resulting recursion is exact for independently varying future
+votes. Its first viable change is earliest on each input among
+policies satisfying this stronger contract.
+\end{proposition}
+\begin{proof}
+A failed price test exposes two simultaneous choices allowed by
+the contract. Veto every remaining revised block and take a
+minimizing reference continuation. Conversely, every surviving
+leaf costs at most each possible reference price. Both successor
+tests are necessary and sufficient by induction, since the current
+vote is available when committing. Until any policy first changes
+a mask, its observation history on the given input coincides
+with the reference history. If a competitor can first change at
+$k$, the constructed policy either changed earlier or reaches
+the same prefix and has a viable change at $k$.\qed
+\end{proof}
+
+This last comparison is pointwise even when later votes follow
+different tensors. It concerns the time of the first change.
+It does not compare the amounts of INT8 work on the two different
+streams. For a known physical controller the independence model
+may allow impossible pairs. Conversely, different tie breaking
+before the first change invalidates the shared-prefix premise if
+it can change the observed tensors.
+
+\paragraph{Independent calculation.}
+Check 53 in the verification archive~\cite{artifact} enumerates
+all $4\,096$ reference words with multiplicities and groups them
+by each possible prefix. The minimum in each group agrees with
+backward planning. For each possible first change, ignoring all
+revised continuations except vetoes gives an upper bound on the
+change set. This bound is attained in all four cases tested under
+independent future votes.
+
+For the 24 profiles, the matched policies can exceed some
+counterfactual reference price on 320 whole-block streams and
+$1\,336$ mixed streams. These are counts of exposed complete
+streams. Disallowing only those completed words would be
+insufficient because the dispatcher has to act before the
+problematic suffix is known. In the whole-block case it can
+still change $1\,024$ streams. The fixed schedule offers mask 7
+at blocks 1 and 6 only. The first change occurs at block 7
+exactly when blocks 6 and 7 both receive approval. At that
+point the reference can only issue zeros. For two profiles
+the $1\,024$ whole-block changes all begin at the last block.
+Neither mixed case admits any first change under this contract.
+
+\paragraph{Using the compiled table.}
+From the extracted archive~\cite{artifact} run the following command
+to print the selected kernels and price ceilings for a sample stream
+and create a table in a new file.
+\begin{verbatim}
+python -B -S scripts/layout_feedback_table.py \
+    --output guarded.bin
+\end{verbatim}
+Compile once for fixed prices. Select the local table before
+launch. Start with state zero. For state $s$ and vote $a$, read
+three consecutive bytes at offset $6s+3a$. These are the mask,
+local kernel identifier and successor. Run the identified kernel
+with its input conversion, then follow the successor. Value 255
+ends the chain. Apply the terminal conversion. If both triples
+are identical the test can be skipped, provided that evaluating
+it has no side effects. For a new operator chain, supply the
+transition tables, common mask alphabet and incumbent schedule
+as described in the accompanying example. Recompile after
+changing the available kernels or prices.
+
+\subsection{Live approvals and replay of the same votes}
+\label{sec:paireddeploy}
+
+\paragraph{Protocol.}
+We fixed the mask and kernel tables before measuring inference.
+Each controller receives the block's input and tests its peak
+absolute activation divided by its root mean square. At a given
+block an approval requires a ratio no larger than the 75th
+smallest observed on 100 calibration images processed in FP32.
+These are the first ten training filenames in each class of
+Imagenette2-320~\cite{imagenette}. The test generates a stream
+of decisions. It does not certify the prediction.
+We retained the original classifier and mapped the ten class
+identifiers to their corresponding ImageNet output indices.
+
+Check 52~\cite{artifact} includes two experiments using training
+images outside the calibration set. The first uses filenames 11
+through 110 per class and compares policies designed to increase
+integer work. The next 100 per class test the price comparison.
+On this latter cohort, with two threads on an EPYC 7763, the
+median paired time ratios in favor of the replacement were 1.152
+and 1.045 for whole and mixed blocks. The corresponding counts of
+correct predictions were 817 versus 777 and 767 versus 777, in
+fixed and revised order. Both replacements had one higher live
+table price. Neither did when the votes were matched.
+
+\paragraph{Full validation.}
+We next kept the calibration, schedules and prices unchanged and
+used all $3\,925$ validation images. These images had also been
+used for the earlier comparison of different local policies below.
+Methods ran on an EPYC 9V74 with two threads, batch one and
+deterministic PyTorch operations. After six warm-up images we
+shuffled the method order on each image. The timer covers embedding
+through classification, including all conversions and tests
+that the policy performs. It excludes loading and preprocessing
+the image, preparing weights, constructing the tables and
+checking the route. Each method processed each image once per
+comparison. The timing host differs from the original profiling host.
+
+For a separate paired measurement on each image, we recorded
+the revised votes and ran both policies on them without activation
+tests. A skipped vote was stored as zero. The revised table may
+skip a vote only at a state where both responses coincide and
+the reference mask at this position is zero. Thus both schedules
+give the same response there as under the missing bit. The
+revised logits agreed exactly with those obtained live.
+These replays compare the same external decisions. They do
+not estimate what the fixed schedule would have observed.
+
+\begin{table}[htbp]
+ \caption{Two-thread validation. Each row gives the number of images
+ with changed masks, the counts classified correctly by only the
+ fixed or only the revised policy, the number with higher revised
+ table price and the median ratio of fixed to revised elapsed time.}
+ \label{tab:replayvotes}
+ \centering\small
+ \begin{tabular}{@{}llrrrrr@{}}
+ \toprule
+ Masks & Votes & Changed & Fixed only & Revised only & Higher & Ratio\\
+ \midrule
+ Whole & Live   & 3,547 & 254 & 43 & 0 & 1.351\\
+       & Replay & 3,547 & 254 & 43 & 0 & 1.374\\
+ Mixed & Live   & 3,211 & 35 & 38 & 7 & 1.110\\
+       & Replay & 3,211 & 34 & 36 & 0 & 1.121\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Table~\ref{tab:replayvotes} separates live execution and replay.
+The median live ratios on the 378 and 714 unchanged mask
+sequences were 0.999 and 1.000. On the changed sequences
+they were 1.389 and 1.125. Splitting the original shuffled order
+into 25 consecutive groups of 157, the median paired ratio
+ranged from 1.263 to 1.426 for whole blocks and from 1.085 to
+1.123 for mixed blocks. These groups describe temporal variation
+in one run. They are not independent device replicates.
+The fixed and revised tables took 90 and 138 bytes for whole
+blocks and 96 and 228 bytes for mixed blocks, respectively.
+
+\paragraph{Inspecting one failure.}
+At zero-based validation position $3\,033$, the live fixed and
+revised mixed policies produced these masks, respectively,
+\[
+ (6,0,0,0,0,0,6,0,0,0,2,6),\qquad
+ (6,7,0,0,0,0,0,0,0,0,6,0).
+\]
+The changed execution no longer received approval at blocks
+7 and 12. The revised price exceeded the live reference price
+by $673\,204$ profiled nanoseconds. It did not exceed the
+reference price under replay of its own votes. This observation
+concerns the price table. It gives no lower bound on measured
+latency.
+
+\subsection{Earlier controls with local rather than common menus}
+\label{sec:localdeploy}
+
+On each block input we divided the largest absolute activation
+by its root mean square. We approved INT8 when the ratio did not
+exceed the 75th smallest value on 100 FP32 calibration images,
+the first ten training filenames per class of
+Imagenette2-320~\cite{imagenette}. This rule generates requests
+and carries no accuracy guarantee. We retain all 1,000 classifier
+outputs and map labels to ImageNet indices by WordNet identifier.
+
+We ran each local policy on all 3,925
+validation images on an EPYC 7763. Each method processed
+each image once per thread setting, after six warm-up images.
+We shuffled images and the method order within each image.
+Timing includes the controller and network at batch size one.
+It excludes loading, preprocessing, compilation and offline checks.
+
+\begin{table}[tb]
+\centering
+\caption{Live whole-block control on two threads. Time is the
+median per image. The last column counts correct top-ranked
+labels among the original 1,000 classes.}
+\label{tab:labeled}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Policy & Time (ms) & Correct of 3,925\\
+\midrule
+All controlled products in FP32 & 40.96 & 3,207\\
+All controlled products in INT8 & 27.23 & 2,734\\
+Stay in FP32 after first fallback & 37.84 & 3,108\\
+Largest independent block menus & 34.95 & 3,137\\
+Conditional menus with fallback & 32.64 & 2,882\\
+Cheapest current kernel & 31.65 & 2,825\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For Table~\ref{tab:labeled} the conditional controller requests
+mask 7 on approval and uses zero if 7 is unavailable. The fixed
+menus require FP32 at blocks 2, 3, 4 and 12. The conditional
+controller was faster by a median paired factor of 1.09. However,
+only 56 images were correct with the conditional method alone,
+against 311 with the fixed method alone. The conditional route
+and logits matched offline planning for every issued word.
+The greedy kernel choice exceeded the offline price on 154 images.
+These measurements motivate checking both votes and predictions
+when deploying a revised policy.
+
+\paragraph{Planning cost.}
+
+For a separate planning benchmark without advice, the delay-three
+planner for ResMLP 2 A and B packs 74,896 bytes into 544 and 496 bytes, respectively.
+Median planning times were 23.8 and 23.5 ns versus 45.9 and 45.7 ns
+for backward planning on 4,096 uniform words per profile (EPYC
+9V74, one thread, five warm-ups, 31 shuffled rounds). All costs
+matched. This excludes construction, waiting and execution. Packing
+doubles storage at zero delay~\cite{artifact}.
+
+Each profile ran four calibration words and a worst greedy word
+on ten other images (four warm-ups, 50 shuffled rounds). On the
+stress word, median offline versus greedy execution took 17.678
+versus 17.954 ms in ResMLP 2 A and 16.594 versus 16.854 ms in 2 B.
+In 1 B the ranking reversed at 19.276 versus 19.094 ms.
+A lower table cost need not reduce inference time~\cite{artifact}.

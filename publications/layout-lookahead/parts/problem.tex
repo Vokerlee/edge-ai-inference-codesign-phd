@@ -19,8 +19,10 @@ option to use single precision (FP32) for the rest of the network.
 We then use this table to revise an existing schedule. The revised
 policy must retain every approved integer product and never
 increase the total profiled price for the same stream of vetoes
-on any specified configuration. We identify every stream on which
-a change is possible and give one policy covering all of them.
+on any specified configuration. We derive the earliest safe
+change on every stream. If the application reads intermediate
+activations, a change may itself alter later votes. We show how
+to retain a price bound without a second inference.
 
 \subsection{Related Work}
 

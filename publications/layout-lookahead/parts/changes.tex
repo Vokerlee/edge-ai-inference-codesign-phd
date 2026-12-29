@@ -46,8 +46,9 @@ the decision.
 \begin{theorem}[First viable change]
 Until the first change, on each approval choose a viable proper
 superset of the fixed mask whenever one exists. Then follow any
-viable continuation. This policy changes every stream that any
-admissible policy can change.
+viable continuation. On every stream the first departure
+from the reference occurs no later than under any admissible
+competitor. Assign time $+\infty$ to an unchanged stream.
 \end{theorem}
 \begin{proof}
 Fix a stream and the first change made by a competing policy.
@@ -61,7 +62,31 @@ This maximizes the probability of any change for every fixed
 distribution of input streams. It does not maximize the size
 of the saving. Even when the zero completion passes, another
 approval may force a later violation. Testing both branches
-can require exponential work offline. For execution, merge equal
-continuation tables backwards and combine their states with the
-chosen profile's kernel states. Index by state and approval bit
-to obtain a mask, a kernel and the next state.
+can require exponential work offline. At execution a lookup by state
+and vote returns the mask, kernel and next state.
+
+\paragraph{Feedback from the executed kernels.}
+Suppose approvals depend on the block inputs. With the same
+input, deterministic votes and kernels, and a common mapping
+from mask prefixes to kernels, both policies see the same
+votes through their first different mask at $k$. After that,
+allow the reference votes to vary independently of the new ones.
+For each profile replace the right side of the zero completion
+test at every $i\ge k$ by the fixed ceiling
+\begin{equation}
+ B_j(v_{1:k})=\min_{z_t\in\{0,h_t\},\,t>k}
+                 \opt_j(v_{1:k}z_{k+1:n}).
+ \label{eq:ceiling}
+\end{equation}
+This compares the revised route with the cheapest possible
+continuation of the original route. Compute it by backward
+planning with both reference actions available. No reference
+inference is needed.
+
+This test is necessary under independent future votes because
+the new execution could receive only vetoes while the reference
+attains the minimum. At a leaf it bounds the price against every
+reference continuation. Thus the same recursion and first-change
+proof apply. A specific activation test may rule out some pairs,
+making the bound conservative. The bit inclusion constraint still
+uses the approvals actually observed by the revised policy.
