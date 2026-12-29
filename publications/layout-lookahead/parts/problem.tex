@@ -40,14 +40,13 @@ Optional INT8 (Sect.~6) & Both approval and veto remain feasible\\
 \end{tabular}
 \end{table}
 
-Our test can commit before paths agree by ruling out future
-costs that cannot occur. We derive a matching delay bound for
-each prefix, relating dispatch to regret determinization and
-weighted synthesis~\cite{regret,synthesis}. Following the language
-inclusion criterion~\cite{assumptions}, we also ask whether a single
-policy admits every feasible plan. Comparing policies on a common
-stream~\cite{dominance} is insufficient once rounding changes later
-approvals.
+Regret determinization and weighted synthesis~\cite{regret,synthesis}
+compare an online path with the optimum. The delay in
+\cite{regret} bounds a difference in cumulative weights. Here
+delay counts future requests read before committing to a kernel.
+We also ask whether one policy admits every feasible plan, using
+language inclusion~\cite{assumptions}. A comparison on a common
+stream~\cite{dominance} need not survive changes in later approvals.
 
 \section{Request Streams and Irreversible Kernel Choices}
 \label{sec:model}

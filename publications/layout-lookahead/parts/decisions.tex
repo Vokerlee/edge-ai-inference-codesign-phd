@@ -1,10 +1,13 @@
 \section{Earliest Feasible Layout Decisions}
 \label{sec:theorem}
 
-In Fig.~\ref{fig:tiny}, request $A$ requires layout 0 and $B$
-requires layout 1 at the first cut. The sets of optimal layouts
-are disjoint. With ties, a layout shared by both sets could
-avoid the wait. We now derive the test for an arbitrary cut.
+In Fig.~\ref{fig:tiny} the optimal first layouts for $A$ and $B$ are
+disjoint. Now raise only the cost of entering layout 1 from 1 to 4.
+The two complete costs become 0 and 7 for $A$, and 4 and 4 for $B$.
+The best paths to the two layouts after block one still disagree,
+so the coalescence test~\cite{viterbi} cannot release that decision.
+Yet layout 0 minimizes both totals. The dispatcher can therefore
+choose it immediately.
 
 For a complete word $w$, let $U_i(f)$ be the minimum cost of a path
 from $p_0$ to layout $f$ just after block $i$. Set $U_0(p_0)=0$
