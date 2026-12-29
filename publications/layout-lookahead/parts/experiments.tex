@@ -168,25 +168,17 @@ Profiles & Masks & Fixed schedules & Upper & Matched & Feedback\\
 \end{tabular}
 \end{table}
 
-Whole-block approval permits masks 0 and 7. Allowing any
-subset permits all eight masks. For the pair with partial
-approval the cheapest fixed schedule uses mask 6 on every
-approval. Both channel products use INT8 and token mixing stays
-in FP32. Every first addition of the token product fails even
-the zero completion test. Retain the fixed schedule in this case.
+Table~\ref{tab:viable} permits masks 0 and 7 for whole blocks
+and all eight for subsets. With two profiles and subsets the
+fixed schedule uses mask 6 on every approval. Adding token
+mixing fails even the zero completion test. With 24 profiles
+no mixed change survives feedback. For whole blocks the fixed
+schedule uses INT8 only on approval at blocks 1 and 6.
 
-For 24 profiles with partial approval, accepting a change on the
-basis of future vetoes alone overstates the opportunity by
-$1\,360$ streams (Table~\ref{tab:viable}). The price reduction
-summed over all streams ranged from 1.70 to 3.32\% per profile.
-For whole blocks it ranged from 3.89 to 6.67\%. Every matched change reduced the
-price strictly on every profile.
-
-Under Eq.~\eqref{eq:ceiling}, no mixed change survives.
-For whole blocks on 24 profiles the reference allows INT8 only
-at blocks 1 and 6. The feedback policy first changes block 7 if
-and only if both 6 and 7 receive approval. From then on the
-reference uses FP32 regardless of its future activations.
+Allowing tests before the last commitment increases coverage
+for 26 of the 256 whole-block schedules on two profiles. The
+largest increase is from $2\,048$ to $3\,584$ streams. None
+of the four schedules on 24 profiles benefits~\cite{artifact}.
 
 \subsection{From Profile Prices to Inference}
 

@@ -8,17 +8,16 @@ For chains with two boundary layouts we characterize when a
 dispatcher can attain the minimum profiled cost of a planner that
 knows all requests. We derive the earliest permissible change to
 an existing schedule even when earlier changes can alter later
-approvals. For a suffix computed in single precision, we give the
-maximum number of request streams on which a change is possible
-with a limited number of activation tests.
+approvals. When only optional blocks may change, we determine the
+maximum number of streams admitting a change under a budget of
+activation tests. One insertion per stream suffices.
 
-In ResMLP inference with a common policy for 24 profiles, one
-additional test sufficed to reach every input admitting a change
-after the last scheduled integer operation. On 5,000 images the
-single-change policy and the fixed schedule each gave 4,079
-correct predictions but disagreed on 16. Continuing after the
-first change gave 4,038 correct predictions. Median paired
-speedups over the fixed schedule were 1.049 and 1.108,
-respectively.
+In ResMLP inference with a common policy for 24 profiles and a
+final block kept in single precision, one extra test covered all
+eligible streams. On 5,000 images the single-change policy and the
+fixed schedule each gave 4,079 correct predictions but disagreed
+on 16. Continuing after the first change gave 4,038 correct
+predictions. Median paired speedups over the fixed schedule were
+1.049 and 1.108, respectively.
 \keywords{Kernel selection \and Tensor layout \and Online algorithms \and Lookahead}
 \end{abstract}

@@ -797,89 +797,176 @@ and subsequent auditing. With existing measurements, only the
 incremental cost of the new decision belongs in the comparison.
 In particular, additional synthesis here had no execution benefit.
 
-\subsection{The cost of observing an activation}
+\subsection{Optional tests between mandatory decisions}
 \label{sec:paid}
 
-A fixed FP32 block can skip its activation test. An adaptive
-controller choosing between FP32 and INT8 at that block can pay
-for the test even when the outcome is a veto. The bound on
-kernel prices alone does not cover this difference.
+A statistic that the original schedule does not need can cost
+time even if the outcome is a veto. We charge each extra test
+once. It reveals only the current bit. Unread votes cannot be
+deduced from side information. As before, all binary streams
+are admitted and testing has no side effects.
 
-\paragraph{Assumptions.}
-Keep the reference decisions through its last nonzero position.
-Fix one prefix of issued masks up to that point. All $q$ remaining
-positions use FP32 under the reference. At each position in this
-suffix a revised controller may skip the test and issue zero or
-pay to learn one binary vote. Approval permits a specified nonzero
-mask in addition to zero. A veto forces zero. No side information
-reveals the outcome of an unperformed test. The tests have no
-side effects. We count all $2^q$ vote sequences including bits
-never read, without assuming these sequences to be equally likely
-in operation. An actual input may produce different votes after
-the first change.
+A fixed schedule may have FP32 positions before, between and
+after its nonzero commitments. We initially count only tests and keep the kernel price guarantee.
+At a mandatory position $h_i\ne0$
+both policies must test and issue exactly $a_i h_i$ using their
+own current approval $a_i$. At an optional position $h_i=0$
+the revised policy may pay for a test and issue one specified
+nonzero mask on approval. An external veto can exclude a
+position. We assume a common deterministic kernel table for
+each profile up to and after the first change. Its defined words
+run at their offline cost. Table transitions include the final
+layout restoration. The reference serves every vote sequence.
 
-Require a recoverable path at the offline minimum for the issued
-word and no increase in kernel price relative to the reference
-on any profile. Use the same common language and local dispatch
-tables as before. Call a position \emph{eligible} if the word
-that changes only this position in the suffix satisfies both
-requirements. Exclude positions protected externally. Let $s$
-count eligible positions for the given prefix. Testing eligibility
-uses the price of a complete word with one altered mask. It does
-not involve computing the corresponding activation.
+Consider an unchanged prefix just before an optional position.
+For profile $j$, let $x_j$ denote the current dispatcher state
+including the physical layout. On the fixed rule let
+$L_j(i,x_j)$ and $H_j(i,x_j)$ denote the least and greatest
+remaining prices over all future mandatory approvals. Both are
+zero after the last block. For a transition with cost $c_j(x,m)$
+and successor $d_j(x,m)$, compute
+\[
+ L_j(i,x)=\min_{m\in\{0,h_i\}}
+ \{c_j(x,m)+L_j(i+1,d_j(x,m))\}.
+\]
+Replace the minimum by a maximum for $H_j$. Mark a state invalid
+if either required branch fails, including its continuation.
+An insertion $m$ is eligible when its transition and return to
+the fixed rule are valid for every profile and
+\begin{equation}
+ c_j(x_j,m)+H_j(i+1,d_j(x_j,m))\le L_j(i,x_j)
+ \quad\text{for all }j.
+ \label{eq:rangeinsert}
+\end{equation}
+Common prefix costs cancel. The two sides may use different
+suffix votes, as required by the feedback model.
 
 \begin{proposition}
-\label{prop:testcount}
-With at most $r$ additional tests per input, the largest number
-of suffix vote sequences on which a change can be made is
-\begin{equation}
- 2^q-2^{q-\min(r,s)} .
- \label{eq:testcount}
-\end{equation}
-The same maximum holds if every additional test costs a constant
-$c>0$ and total price, including these tests, may exceed the
-reference by at most $rc$, while the kernel price must still
-not increase. Here $r$ is a nonnegative integer.
+A first change at this position on approval is possible exactly
+under Eq.~\eqref{eq:rangeinsert} and the validity condition.
+For any budget of at most $r$ extra tests, a controller maximizing
+the number of changed streams can stop changing masks after its
+first insertion and return to the original rule.
 \end{proposition}
 
 \begin{proof}
-Any first change must be at an eligible position. Otherwise
-vetoing all later positions produces a forbidden word or violates
-a price bound. Thus no change is possible on the $2^{q-s}$
-sequences with zeros at all eligible positions.
-
-Run the controller on an all-veto suffix. The kernel word and
-its price agree with the reference. Under either restriction
-the controller can therefore read at most $r$ votes on this path.
-If it reads $k$ votes, every sequence with zeros at these $k$
-positions follows the same decisions. At least $2^{q-k}$ sequences
-are unchanged. Combining the two lower bounds on unchanged sequences
-gives the upper bound in Eq.~\eqref{eq:testcount}.
-
-Test the first $\min(r,s)$ eligible positions in order until the
-first approval. Issue the corresponding mask and execute the rest
-in FP32. Every changed word passes the eligibility test and no
-input incurs more than $rc$ in test fees. A sequence remains
-unchanged exactly when all the selected positions are vetoed.
-This attains the bound.\qed
+After a first change, veto every future optional position.
+The revised policy is forced to use the original rule on all
+remaining blocks. Its future mandatory approvals can take any
+values, independently of those of the reference. In particular
+the largest revised continuation cost must be no greater than
+the smallest reference cost, and every revised continuation
+must be valid. This proves necessity even for policies that
+could change many masks. Conversely, returning to the fixed
+rule makes these same bounds sufficient. The decision to stop
+after one insertion thus preserves the set of streams with a
+first change while requiring no further optional tests.\qed
 \end{proof}
 
-For a collection of observable prefixes, apply the construction
-after each prefix. To cover every sequence admitting a change
-without a budget, the least worst-case number of extra tests
-is the largest $s$ among the prefixes. For a common positive fee,
-the least worst-case excess is therefore $c$ times that number.
-In particular, a zero allowance forbids every change in this
-suffix. This does not apply when the votes have already been
-computed for another purpose.
+\paragraph{Counting without seeing future votes.}
+Let $q$ of the $n$ positions be optional and $r$ be a nonnegative
+integer. Fix a binary string $u$
+of votes at the $n-q$ mandatory positions. Let $s(u)$ count the
+eligible optional positions on the unchanged path induced by $u$.
+The maximum number of full streams admitting a change under the
+budget is
+\begin{equation}
+ \sum_{u\in\{0,1\}^{n-q}}
+      \bigl(2^q-2^{q-\min(r,s(u))}\bigr).
+ \label{eq:interleaved}
+\end{equation}
+Indeed, when all eligible positions are vetoed, no first change
+is possible. This excludes $2^{q-s(u)}$ streams. Now run the
+controller on the same $u$ with all optional votes set to zero.
+If it tests $k\le r$ optional positions, every stream agreeing
+with those $k$ zeros follows exactly the same path. This excludes
+$2^{q-k}$ streams. Take the larger of the two lower bounds on
+unchanged streams. One online policy attains the resulting
+upper bound on changes for all $u$ at once. Test each eligible
+position while the budget remains and no change has occurred.
+Eligibility depends only on the current states and the compiled
+bounds. No suffix of $u$ needs to be known. This argument counts
+formal streams. Live activations can give a very different
+distribution of opportunities.
 
-If $0<r<s$, there need not be a policy with the earliest change
-on every sequence. Consider one isolated approval at each eligible
-position in turn. A competitor testing only that position can use
-it. Matching every competitor would require testing all $s$
-positions on the all-veto path. Thus maximizing the count under
-a test budget differs from attaining the first-change guarantee
-with free observations.
+\paragraph{Paying a constant fee.}
+The maximum is unchanged if each additional test costs a constant
+$c>0$ and total price may exceed the original by at most $rc$,
+with the kernel price still required not to increase. On the
+all-veto optional path the masks and kernels coincide, so $k\le r$.
+The construction never pays more than $rc$. Mandatory test fees
+cancel. Thus the least worst-case excess needed to cover every
+stream admitting a change is $c\max_u s(u)$. A zero allowance
+prevents an insertion unless the statistic is available for free.
+
+If $0<r<s(u)$, maximizing coverage need not yield an earliest
+change on every stream. Consider one isolated approval in turn
+at each eligible position for this $u$. A competitor testing
+only that position when it is eligible can use it. Matching
+every competitor would require testing all $s(u)$ positions on
+the all-veto path.
+
+\paragraph{Implementation.}
+Each profile needs two extrema and a feasibility flag per
+reachable state. With at most two required transitions per
+state the backward calculation is linear in the layered table
+size. For a common policy, traverse the reachable tuples of
+profile states on unchanged prefixes. At a mandatory block add
+the two successor histograms. At an eligible optional block shift
+the histogram of the zero successor by one. The terminal state
+has one continuation with zero eligible positions. This gives
+the histogram of $s(u)$ and hence Eq.~\eqref{eq:interleaved}.
+For $S$ reachable tuples across all depths and $J$ profiles this
+takes $O((J+q+1)S)$ arithmetic operations with constant-time
+transition lookup. Counts may need $n+1$ bits. The forward
+program adds a remaining budget to each tuple and shares one
+fixed continuation per depth after an insertion. The number of
+reachable tuples can grow with the product of the profile table
+sizes. These bounds exclude the construction of the underlying
+kernel tables.
+
+\paragraph{Why fixing mandatory actions matters.}
+Let the first block cost 4 with exit layout 0 and 1 with an
+optional insertion ending in layout 1. The second block is the
+last. A veto costs zero at either layout. On approval, mask 1
+costs 3 from layout 0 and 9 from layout 1. There is no terminal
+fee. With mandatory mask 1 the insertion fails since $1+9>4$.
+Now permit a superset mask 3 on approval at block 2 with cost
+1 from layout 1. Following the insertion, use that superset
+whenever approved. The revised cost is at most 2. Hence a change
+can be safe even though an immediate return to the original rule
+would fail. For this more general problem the recursion of
+Sect.~\ref{sec:counterfactual} considers the additional options.
+
+\paragraph{Verification.}
+Check 59~\cite{artifact} compares the count with a separate
+decision-tree search that can keep inserting after success.
+It covers $1\,341$ combinations of chain, fixed schedule and
+budget, with lengths one to six and one or two deterministic
+profiles. On measured profiles it enumerates all independent
+mandatory continuations of a proposed first change.
+
+With no protected blocks, compare the maximum coverage in
+Eq.~\eqref{eq:interleaved} with allowing tests only after the
+last mandatory decision, giving both policies enough tests.
+With two measured profiles, interleaving improves coverage for
+26 of 256 admissible whole-block schedules. The largest gain
+occurs when only block 10 has a commitment. For either vote
+there, one suffix position and two earlier positions are
+eligible. Coverage grows from $2\,048$ to $3\,584$ of $4\,096$
+streams. A single test still covers just $2\,048$. With all
+24 profiles, none of the four feasible schedules benefits.
+These are counts for a fixed choice set, not predictions of
+latency or accuracy.
+
+\paragraph{Final FP32 segment.}
+If the policy cannot insert before or at the last commitment,
+the remaining positions form a suffix of length $q'$. Given
+a fixed prefix and $s$ eligible suffix sites, coverage is
+$2^{q'}-2^{q'-\min(r,s)}$. Eligibility now requires only pricing
+the word that changes that one position. Check 57 verifies the
+formula against a separate decision-tree recurrence for all
+eligibility sets of lengths one to seven.
 
 \paragraph{What can be changed in the measured schedules.}
 For the 24-profile whole-block reference, the last nonzero
@@ -922,11 +1009,10 @@ test time is not a worst-case bound on execution time.
 Use \texttt{scripts/layout\_tail.py} with the input format of
 Sect.~\ref{sec:screen}. Supply an explicit incumbent and choose
 \texttt{--budget} for the cap and \texttt{--mask} for the action
-on approval. The exported table uses the same byte interface.
-Do not evaluate the statistic when both slots agree. The check
-enumerates vote streams for the two implementations and verifies
-the counting formula against a separate decision-tree recurrence
-for all eligibility sets of lengths one to seven.
+on approval. The default permits only suffix changes. Add
+\texttt{--anywhere} for the general rule. Both use the same
+byte interface. Do not evaluate the statistic when both slots
+agree.
 
 \subsection{One observation versus further changes}
 \label{sec:livequeries}
