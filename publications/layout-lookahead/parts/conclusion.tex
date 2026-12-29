@@ -1,11 +1,11 @@
 \section{Discussion and Conclusion}
 
-If current choices already attain the offline cost, no preview
-is needed. Otherwise, check whether future requests can arrive
-before the layout decision. When INT8 is optional, a compiled
-policy can enforce a cost ceiling despite changes in later
-approvals. Predictions still require independent validation.
-
-The \href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/eb9e52c2c86e661f02562ae4d191ab5f3d072ba9/docs/layout-apply.md}{two-block example}
-illustrates compilation. Include setup when evaluating a new
-deployment. Shared conversions across branches need more state.
+For two layouts, preview is insufficient exactly when two streams
+agree up to a decision deadline but require opposite layouts.
+With optional INT8, the
+\href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/eb9e52c2c86e661f02562ae4d191ab5f3d072ba9/docs/layout-apply.md}{two-block example}
+shows how to preserve a price bound despite divergent votes.
+On ResMLP compilation avoided 483 violations without improving
+median speedup. Test latency and predictions separately.
+Extending the conflict test to branches would require tracking
+the layouts of all live tensors.
