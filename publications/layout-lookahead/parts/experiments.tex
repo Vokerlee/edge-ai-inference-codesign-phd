@@ -279,4 +279,19 @@ incorrect. The resulting 190 additional correct predictions
 still left a deficit of 41 relative to the fixed schedule. The
 matched policy retained its eight price regressions. All-FP32
 inference took 30.41 ms with $4\,083$ correct predictions.
-The supplement reports controls and paired outcomes~\cite{artifact}.
+
+On an EPYC 9V74 with one thread the five programs in
+Table~\ref{tab:held} reproduced their masks and top-ranked
+predictions on every image. Protected feedback was $1.126\times$
+faster than the fixed schedule by median paired time ratio.
+
+\paragraph{When the simple rule suffices.}
+We then measured both thread settings on one EPYC 9V45 and
+tested 1,000 further images. With only these two profiles and a
+common final veto, the fixed, feedback and greedy programs for
+whole blocks were byte-identical at each thread count. All gave 802 correct answers
+against 828 for FP32. Charging both profiles, preparation cost
+46.32 s. The total savings relative to FP32 were only 28.86
+and 14.22 s. No saving came from feedback synthesis.
+The supplement gives the greedy optimality test and cost
+breakdown~\cite{artifact}.

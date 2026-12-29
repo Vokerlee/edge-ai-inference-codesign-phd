@@ -344,6 +344,84 @@ transition tables, common mask alphabet and incumbent schedule
 as described in the accompanying example. Recompile after
 changing the available kernels or prices.
 
+\subsection{Testing a greedy implementation before synthesis}
+\label{sec:screen}
+
+A runtime may already have a rule that takes every approval and
+chooses the cheapest current transition. When this rule suffices,
+there is no reason to replace it for price alone. Consider a binary
+menu at block $i$ with mask $\alpha_i$ on approval and zero on veto.
+An external restriction sets $\alpha_i=0$ on both sides. This differs
+from editing only the revised table under an existing contract.
+
+Fix one profile. At layout $p$ and mask $m$, the greedy rule picks
+the least expensive transition, including the terminal fee at the
+last block. Break ties by exit layout and then kernel identifier.
+Compare it with three classes of paths, in increasing order of freedom.
+\begin{enumerate}
+ \item The rival must execute the same mask word.
+ \item The rival may decline any subset of the approvals.
+ \item The rival may decline approvals and, after the first different
+ mask, may receive independent votes.
+\end{enumerate}
+The rival may select its route with full knowledge of the word.
+The third comparison assumes common votes up to and including the
+first different mask. Numerical differences between kernels that
+alter an earlier vote would violate this assumption.
+
+\paragraph{Exact maximum excess.}
+Retain states $(p,q,b)$ consisting of the two layouts and a bit $b$
+indicating whether the masks have differed. Store the largest greedy
+cost minus rival cost reaching each state. Initially only
+$(p_0,p_0,0)$ has value zero. All other states are absent.
+For each greedy mask $m\in\{0,\alpha_i\}$, let $f$ be its greedy exit.
+The first comparison permits rival mask $z=m$, the second
+$z\in\{0,m\}$. In the third use the second rule for $b=0$ and allow
+$z\in\{0,\alpha_i\}$ otherwise. For every attainable rival exit $f'$,
+update the maximum at $(f,f',b\lor[m\ne z])$ with
+\[
+ D_{i-1}(p,q,b)+c_i(p,m,f)-c_i(q,z,f'),
+\]
+where $D_{i-1}$ denotes the stored value. Include both terminal fees
+in the last transition prices only. Future choices depend on the
+state and depth alone. Thus a smaller difference reaching the same
+state can never increase the maximum final excess. Induction proves
+the recurrence. The rival can copy the greedy path, so zero is the
+smallest possible maximum. There are at most eight states per cut.
+Time is linear in chain length with these menus. A predecessor per
+state reconstructs a maximizing pair of paths.
+
+Zero in the first test certifies the greedy path at the offline
+optimum for every word. Zero in the second also rules out any price
+saving from declining approvals on a shared stream. Zero in the
+third retains that conclusion even with independent future votes.
+A positive maximum identifies a counterexample for the corresponding
+comparison. It need not occur in the network, and a single cheaper
+rival path need not extend to an admissible policy for every stream.
+
+\paragraph{Reproducing the two-block example.}
+Use the same prices and terminal condition as in the two-block
+counterexample above. From the extracted archive run
+\begin{verbatim}
+python -B -S scripts/layout_greedy.py docs/layout-prices.json \
+    --mask 1
+\end{verbatim}
+The three maxima are 0, 0 and 2. The last is the excess of 6 over 4
+from the counterexample. Forcing both sides to use FP32 in
+block 2 sets the three maxima to zero.
+
+To keep the incumbent as a reference instead, use
+\begin{verbatim}
+python -B -S scripts/layout_apply.py docs/layout-prices.json \
+    --profile demo --votes 10 --output policy.bin
+\end{verbatim}
+Here the incumbent takes only the second approval. On the test
+stream it pays 7. A matched comparison permits 6. The feedback
+test compares this candidate against 4 and retains the reference.
+The test bits are used only for tracing the compiled policy.
+The input guide \texttt{docs/layout-apply.md} describes how to
+substitute other kernel prices and profiles.
+
 \subsection{Live approvals and replay of the same votes}
 \label{sec:paireddeploy}
 
@@ -613,6 +691,111 @@ took 7.94 ms with $3\,402$ correct predictions. Relative to
 uniform FP32, median paired time ratios for protected matched
 and feedback programs were 1.569 and 1.286 respectively. These
 ratios do not measure throughput at larger batch sizes.
+
+\paragraph{Rebinding to another launch profile.}
+We repeated the comparison on the same images in the same order,
+binding the common programs to one-thread kernels on an EPYC 9V74.
+For every image and each of the eight policies, issued masks
+and top-ranked predictions matched the two-thread run. This
+comparison checks replication across deployments. It does not
+isolate the effect of thread count because the host also changed.
+
+The fixed schedule took a median 60.12 ms. After protection the
+matched and feedback policies took 45.11 and 53.26 ms, respectively.
+The matched program exceeded the fixed price on seven images
+and the feedback program on none. The corresponding median paired
+time ratios were 1.382 and 1.126. The 25 groups of 200 images
+gave ranges of 1.319--1.407 and 1.072--1.181. The protected
+feedback program was again slower than the fixed two-profile
+schedule (paired ratio 0.900).
+
+\subsection{From calibration to first use on one host}
+\label{sec:startup}
+
+\paragraph{Checking the simple alternative.}
+Check 55~\cite{artifact} verifies the comparison in
+Sect.~\ref{sec:screen} on 24 price profiles. We require FP32
+for both sides at block 12 and admit a single nonzero mask
+on approval elsewhere. We independently enumerate the $2^{11}$
+possible greedy words, optimizing the rival by backward planning
+at each word. With mask 7, greedy is optimal for the same word
+on 16 profiles. With mask 6 the number is 17. The same counts
+hold against a rival that may decline any subset of approvals.
+The largest excesses for identical words are 246,984 and
+288,191 ns, respectively. Neither mask wins universally on
+any profile against independent votes after divergence.
+That comparison allows the rival to change the mask schedule.
+The feedback bound in the main paper concerns one specified
+reference.
+
+\paragraph{New prices and inputs.}
+On one EPYC 9V45 we measured both thread settings and ran the
+policies on the same host. We retained the activation test and
+calibration filenames. We computed the thresholds anew from
+100 images on one thread. For each thread count, the first
+calibration image supplied the inputs for pricing all 27
+implementations of each block, both transpose directions and
+the final conversion. We used three warm-ups and 21 timed
+samples per choice, with separate checks of FP32 outputs.
+The new evaluation set contains training filenames ranked
+711 through 810 per class. These 1,000 images were not used
+in the preceding tests of the controller.
+
+We first selected the common whole-block schedule minimizing
+summed price for the new pair of profiles over all binary votes.
+It offered INT8 at every block. We then imposed the same veto
+at block 12 on all dynamic programs, including the reference.
+No subsequent mask extension was possible. Both fresh profiles
+passed the first two greedy comparisons for both masks.
+For mask 7 the fixed, feedback and greedy programs were
+byte-for-byte identical within each configuration.
+
+\begin{table}[htbp]
+ \caption{Fresh deployment on 1,000 images. Times are medians
+ per image in ms. Correct counts agree across thread counts.
+ The uniform controls ignore all votes.}
+ \label{tab:startup}
+ \centering\small
+ \begin{tabular}{@{}lrrr@{}}
+ \toprule
+ Program & One thread & Two threads & Correct\\
+ \midrule
+ Uniform FP32 & 54.69 & 29.07 & 828\\
+ Fixed & 26.29 & 14.93 & 802\\
+ Feedback & 26.30 & 14.97 & 802\\
+ Greedy, mask 7 & 26.29 & 14.97 & 802\\
+ Greedy, mask 6 & 26.95 & 15.06 & 801\\
+ Uniform INT8 & 11.88 & 7.63 & 698\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The runtime shuffled the six methods on each image after six
+warm-ups per method. The small differences between identical
+programs in Table~\ref{tab:startup} reflect repeat measurements.
+The saving relative to FP32 therefore cannot establish a benefit
+of feedback synthesis. FP32 was uniquely correct on 47 images
+and feedback on 21 in this pairwise comparison.
+
+\paragraph{Setup cost.}
+Check 56~\cite{artifact} accounts for the complete two-profile
+preparation starting from a loaded model and preprocessed inputs.
+Calibration took 5.555 s. Profiling took 26.641 and 14.039 s.
+Constructing the transitions, common menus and fixed program
+took 1.06, 5.65 and 0.29 ms. Synthesis of the feedback program
+took a further 79.49 ms. A runtime requiring only two masks
+need not price every alternative as in this study.
+
+Charge the total 46.32 s once to a deployment using a single
+thread setting. Across 1,000 images the summed time savings
+against FP32 were 28.86 and 14.22 s. Neither paid for setup.
+If the mean differences persist, dividing the charge by the
+mean saving per image and rounding up gives 1,606 and 3,258
+images, respectively. These are projections. The comparison
+excludes loading, image preprocessing, warming the six programs
+and subsequent auditing. With existing measurements, only the
+incremental cost of the new decision belongs in the comparison.
+In particular, additional synthesis here had no execution benefit.
 
 \subsection{Earlier controls with local rather than common menus}
 \label{sec:localdeploy}

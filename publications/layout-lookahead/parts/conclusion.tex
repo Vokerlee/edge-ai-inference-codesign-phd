@@ -1,13 +1,12 @@
 \section{Conclusion}
 
-First determine whether precision requests are binding. For a
-binding stream, conflicting exits can certify that a preview is
-necessary. For a stream of approvals, use the matched comparison
-only when the votes are external to the computation. If the
-policy changes later votes, compare against the cheapest possible
-reference continuation.
+First test the cheapest current kernel against all permissible
+continuations. If it always attains the offline price, a more
+complex planner cannot reduce that price for the same requests.
+Otherwise, determine whether requests are binding. A mandatory
+sequence can require preview. For approvals computed from live
+tensors, use the cheapest reference continuation after divergence.
 
-Use prediction errors on separate inputs to identify sensitive
-blocks. Protect optional positions with a veto, then measure the
-result on fresh inputs. Counting possible streams alone can
-substantially understate how often a change affects inference.
+Identify sensitive blocks on separate inputs and veto optional
+changes there. Recheck predictions on fresh inputs. Count setup
+costs before attributing an inference gain to the dispatcher.
