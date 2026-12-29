@@ -1,0 +1,59 @@
+name: Check the INTELS proceedings proof
+on:
+    workflow_dispatch:
+        inputs:
+            class_gzip:
+                description: Base64 of the gzip-compressed LLNCS class provided by INTELS
+                required: true
+                type: string
+permissions:
+    contents: read
+
+jobs:
+    intels:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 15
+        defaults:
+            run:
+                working-directory: publications/layout-lookahead
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  persist-credentials: false
+                  sparse-checkout: |
+                      publications/layout-lookahead
+                      publications/scripts
+            - name: Validate the publisher class before typesetting
+              env:
+                  CLASS_GZIP: ${{ inputs.class_gzip }}
+              run: |
+                  mkdir -p build/intels
+                  printf '%s' "$CLASS_GZIP" | base64 -d | gzip -dc | head -c 43701 > build/intels/llncs.cls
+                  echo '04ec99046ad9867f6cd54ffd1ef8c47c767b327d1baec77536db0528cd492fa2  build/intels/llncs.cls' | sha256sum --check
+            - name: Install the template fonts and TeX packages
+              run: |
+                  sudo apt-get -qq update
+                  sudo apt-get install -y --no-install-recommends latexmk texlive-latex-recommended texlive-latex-extra texlive-pictures texlive-fonts-recommended texlive-fonts-extra poppler-utils qpdf cm-super-minimal
+            - name: Check manuscript text, references, fonts and descriptions
+              run: |
+                  make intels
+                  cd build/intels
+                  test "$(grep -c '(Fig. ' DescriptionTexts.txt)" = "$(grep -c '^\\newlabel{fig:' intels.aux)"
+                  pdftotext -layout intels.pdf text.txt
+                  pdftoppm -scale-to 1050 -png intels.pdf page
+                  cd ../..
+                  python3 -B ../scripts/check_conference_pdf.py build/intels/intels.pdf
+                  if grep -E 'undefined references|undefined citations|Missing character|Overfull|LaTeX Warning: (Reference|Citation|Label)' build/intels/intels.log || grep -F '??' build/intels/text.txt; then
+                      exit 1
+                  fi
+            - uses: actions/upload-artifact@v4
+              if: always()
+              with:
+                  name: intels-proof
+                  path: |
+                      publications/layout-lookahead/build/intels/*.pdf
+                      publications/layout-lookahead/build/intels/*.log
+                      publications/layout-lookahead/build/intels/*.fls
+                      publications/layout-lookahead/build/intels/*.txt
+                      publications/layout-lookahead/build/intels/*.png
+                  retention-days: 7

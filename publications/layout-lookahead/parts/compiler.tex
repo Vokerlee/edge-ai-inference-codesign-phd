@@ -65,6 +65,7 @@ fails until the second request is known.
     \draw[flow] (more.west) -| (mask.south);
     \draw[flow] (act.north) -- ++(0,.45) -| node[pos=.25,above] {next block} (mask.north);
  \end{tikzpicture}
+ \Description{Test the same kernel at both extremes of the possible future cost difference. If it is optimal at both, commit and advance. Otherwise read another request and repeat.}
  \caption{Adaptive dispatch. A positive test means that the same
  implementation minimizes cost at both attainable extremes.
  Revealed future masks remain buffered when the dispatcher advances.}

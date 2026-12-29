@@ -305,3 +305,20 @@ Use the entry file specified in `BUILD.txt`. A clean build with the
 listed TeX packages needs no class download. The workflow compares
 extracted text and a rendering of every page with the original build.
 The source archive excludes reviewer notes and build logs.
+
+## INTELS 2027
+
+Use the [conference template](https://intels-conf.ru/welcome/submission-and-registration/)
+from UConfy. The INTELS target reads the original class from the supplied
+archive and checks its SHA-256. It requires the New TX fonts, pdfLaTeX,
+latexmk, TikZ and unzip. From this directory run
+
+```sh
+make intels TEMPLATE=/path/to/ProceedingsLaTeX2epackage.zip
+```
+
+The manuscript is `../layout-lookahead-intels.pdf`. The inputs include
+`intels.tex`, `article.tex`, `preamble.tex`, the parts read by the article
+and the verified class in `build/intels/`. The class writes the figure
+descriptions to `build/intels/DescriptionTexts.txt`. A regular `make`
+keeps the existing proof and supplement independent of this template.

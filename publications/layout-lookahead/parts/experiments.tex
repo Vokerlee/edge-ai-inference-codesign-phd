@@ -29,6 +29,7 @@ runtime skip the test. State 255 triggers final conversion.
         -| node[pos=.25,below,text=focus] {Output activations for the next block}
         (test.south);
  \end{tikzpicture}
+ \Description{The compiler takes profiled execution costs and the reference schedule. At run time a test of the current activations supplies a vote. The state and vote select the mask, kernel and next state. The runtime converts the input and executes the kernel. Its output activations determine the next vote.}
  \caption{A separate table for each launch profile. The lookup
  returns the mask, kernel identifier and next state. Changing the
  kernel can change the next vote.}
@@ -118,6 +119,7 @@ with common letters.
     \draw[flow] (5,-2.05) node[left] {Decision} -| (7.5,-1.5);
     \draw[flow] (10.4,-2.05) node[right] {Visible end} -| (9.5,-1.5);
  \end{tikzpicture}
+ \Description{Both sequences contain mask 2 at block 6. Only the upper one also has mask 2 at block 10. Their first nine masks agree, yet the seventh exits must be 0 and 1 respectively.}
  \caption{A conflict in ResMLP profile 2 A. With delay two, the
  output layout at cut seven must be fixed after at most nine masks.
  Only mask ten changes. Arrows on the right give the required layout
@@ -238,6 +240,7 @@ reference after one switch with allowing further changes.
     \node[right,fill=white,inner sep=1.5pt] at (.217,78) {Further changes};
     \node[left] at (.65,13) {Greedy INT8};
  \end{tikzpicture}
+ \Description{Time and top-one accuracy on 5,000 images. The fixed schedule and one change both give 4,079 correct, at ratios 1 and 1.049. Further changes give 4,038 at 1.108. FP32 gives 4,083 at 0.913. Greedy INT8 gives 3,972 at 1.554.}
  \caption{ResMLP on 5,000 images. Filled points obey the profiled
  cost limit. Open points are comparators. Greedy accepts every
  approval before block 12. Each ratio divides fixed time (median
