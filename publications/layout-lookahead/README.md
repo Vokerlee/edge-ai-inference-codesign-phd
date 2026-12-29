@@ -186,7 +186,7 @@ the live input command, the byte format and the scope of the guarantee.
 
 ## Immediate execution
 
-[FP32 fallback](parts/return.tex) · [Conditional requests](parts/recovery.tex)
+[Fallback mode](parts/return.tex) · [Conditional requests](parts/recovery.tex)
 
 [Recurrence and verification](parts/synthesis.tex) · [Measured controller](https://github.com/Vokerlee/inference-tensor-graph-experiments/tree/e9eba2d583ccaa82d45fa530940be881c5edb778/reports/statistics/2026-12-28-layout-dispatch/immediate/README.md)
 

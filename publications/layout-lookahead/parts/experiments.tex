@@ -1,10 +1,10 @@
 \section{Implementation and Evaluation Protocol}
 \label{sec:experiments}
 
-We vary products within blocks, then compare four networks
-(Sect.~\ref{sec:transfer}). For ResMLP each state stores a
-three-byte entry per vote (Fig.~\ref{fig:runtime}). Identical
-entries make the test redundant.
+We first vary individual products in MobileNetV2 and ResMLP-12,
+then compare four networks. In ResMLP-12, a multilayer perceptron
+(MLP), each state stores three bytes per vote (Fig.~\ref{fig:runtime}).
+Identical entries make the activation test redundant.
 
 \begin{figure}[htbp]
  \centering
@@ -87,12 +87,11 @@ warm-ups~\cite{artifact}.
  \end{tabular}
 \end{table}
 
-Table~\ref{tab:delays} groups plans by $\max_i(r_i^*(w)-i)$ using
-at most 35 records per layer. In ResMLP 2 A and B, 201,326,592 and
+Table~\ref{tab:delays} groups words by peak delay $\max_i(r_i^*(w)-i)$. In ResMLP 2 A and B, 201,326,592 and
 134,217,728 words require delay three. The counts imply no workload
 probabilities. Greedy minimizes current cost, adding the exit cost at the last block.
-We maximize its excess over a rival path by extending both layouts
-with common letters.
+We find its worst excess by extending the greedy and competing
+paths with the same requests.
 
 \begin{figure}[t]
  \centering
@@ -121,29 +120,28 @@ with common letters.
  \Description{Both sequences contain mask 2 at block 6. Only the upper one also has mask 2 at block 10. Their first nine masks agree, yet the seventh exits must be 0 and 1 respectively.}
  \caption{A conflict in ResMLP profile 2 A. With delay two, the
  output layout at cut seven must be fixed after at most nine masks.
- Only mask ten changes. Arrows on the right give the required layout
- at cut seven.}
+ Here 0 means FP32 throughout and 2 quantizes only channel
+ expansion. Arrows give the required layout at cut seven.}
  \label{fig:conflict}
 \end{figure}
 
-In Fig.~\ref{fig:conflict}, mask 2 requests INT8 only for channel
-expansion. The requests agree through block nine. Yet forcing
+The sequences in Fig.~\ref{fig:conflict} agree through block nine. Forcing
 exit 1 after block seven
 adds $17\,641$ ns to the cheapest path for $w$. Forcing exit 0
-adds $16\,857$ ns for $w'$. A delay of two leaves the words
-indistinguishable, so one incurs at least $16\,857$ ns of excess.
+adds $16\,857$ ns for $w'$. With only two future requests visible,
+one sequence therefore incurs at least $16\,857$ ns of excess.
 
 \subsection{Immediate Execution with an FP32 Fallback}
 
 Adding twelve EPYC and four Xeon captures to the four ResMLP
 profiles in Table~\ref{tab:delays} gave 20 profiles for the policy
 of Sect.~\ref{sec:return}. Path and word counts
-coincided on all 20, certifying maximality. With eight mask slots
-per state, each storing a kernel and successor byte, the tables
-require 192--656 bytes excluding kernels and weights.
+coincided on all 20, certifying maximality. These tables are indexed by request mask. Each state stores eight pairs
+of bytes (kernel and successor), giving 192--656 bytes per table
+excluding kernels and weights.
 
-Profile 2 A admits $43\,957\,391\,658$ plans, about 293 times
-the $150\,000\,000$ from independent menus.
+In profile 2 A, conditional menus admit $43\,957\,391\,658$
+precision sequences, about 293 times as many as independent menus.
 On seven profiles both approaches admit all $2^{36}$ plans.
 
 \subsection{Limits of Schedule Changes}
@@ -163,6 +161,7 @@ counts fall to $2\,176$ and zero.
 \subsection{From Profile Prices to Inference}
 
 \paragraph{Activation criterion.}
+Every tested block supports FP32, so we use it as the fallback.
 We approve INT8 if the ratio of peak absolute input to root mean
 square (RMS) does not exceed the block's 75th smallest ratio on 100 FP32
 calibration images (first ten training filenames per class of
@@ -175,9 +174,10 @@ at batch one, excluding setup, preprocessing and verification.
 In this subsection all hosts used the same primary prices.
 
 \paragraph{Feedback and prediction quality.}
-On $3\,925$ validation images (EPYC 9V74) the matched eight-mask
-policy met its cost limit under replay but violated it on seven
-live inputs. On EPYC 7763 the whole-block policy for the final
+The eight-mask policy assumed shared votes.
+On $3\,925$ validation images (EPYC 9V74) it met its cost limit
+when replaying the reference votes. Recomputing votes from each
+execution's activations revealed seven violations. On EPYC 7763 the whole-block policy for the final
 two profiles could change only block 12. It met the price bound,
 yet changed 475 predictions, losing 288 correct answers and
 gaining 38. We therefore kept block 12 in FP32.
@@ -212,21 +212,23 @@ the block 7 test, 3,142 triggered a switch.
  \Description{Time and top-one accuracy on 5,000 images. The fixed schedule and one change both give 4,079 correct, at ratios 1 and 1.049. Further changes give 4,038 at 1.108. FP32 gives 4,083 at 0.913. Greedy INT8 gives 3,972 at 1.554.}
  \caption{ResMLP on 5,000 images. Filled points obey the profiled
  cost limit. Open points are comparators. Greedy accepts every
- approval before block 12. Each ratio divides fixed time (median
+ approval before block 12. Speedup divides fixed time (median
  32.74~ms) by policy time on the same image, including tests.}
  \label{fig:trade}
 \end{figure}
 
 One change gave a median ratio of 1.049
 (Fig.~\ref{fig:trade}). Of 16 altered predictions, five became
-correct and five incorrect. Further changes yielded 1.108 with
+correct and five incorrect. Continuing to test later blocks after
+the switch yielded 1.108 with
 41 fewer correct predictions. Greedy reached 1.554 with 107 fewer.
 
-On $1\,369$ other images (Xeon 6975P-C) local and compiled
-kernel choices gave identical masks and predictions. When the
-masks stayed unchanged, local dispatch exceeded the fixed
-price on all 483 images. Compilation preserved it. Median paired
-speedups were similar (1.024 and 1.023).
+For the same precision requests, local dispatch minimizes each
+block's cost and compiled dispatch accounts for later conversions.
+On $1\,369$ other images (Xeon 6975P-C), predictions agreed.
+Local dispatch exceeded the reference cost on all 483 images with
+unchanged masks and compiled dispatch on none. Median paired
+speedups were 1.024 and 1.023, respectively.
 
 \subsection{Transfer across Networks and Precision Modes}
 \label{sec:transfer}
@@ -265,10 +267,11 @@ with median speedups of 1.015 and 1.014 over the reference.
 Neither exceeded the fixed price on the other networks.
 
 \paragraph{Additional precision modes.}
-On EPYC 9V74 we retained both binary modes.
-We added partial INT8 (projection in convolutional blocks,
-channel or feed-forward MLP elsewhere) and bfloat16 (BF16) with
-FP32 outputs. With the original entries held fixed, neither addition,
+To test whether finer control over quantization or another
+floating-point format requires more lookahead, we added partial
+INT8 (projection in convolutional blocks, channel or feed-forward
+MLP elsewhere) and bfloat16 (BF16) with FP32 outputs on EPYC 9V74.
+With the original entries held fixed, neither addition,
 alone or in combination, changed the required preview within a
 capture (Table~\ref{tab:transfer}).
 
@@ -316,8 +319,9 @@ we propagated the largest price difference (with BF16 minus
 without) per pair of states and layouts. Its maximum was zero
 on every network under profile A. Yet on DeiT with $h=0$, live
 execution raised the price on 21 inputs and took longer on 20 of them.
-In each case the bands diverged after the first BF16 kernel
-(Fig.~\ref{fig:bands}).
+There is no conflict with $h=0$. Immediate dispatch is optimal
+for a given request sequence. The first BF16 kernel changed later
+activation bands and hence the sequence itself (Fig.~\ref{fig:bands}).
 
 \begin{figure}[htbp]
  \centering
