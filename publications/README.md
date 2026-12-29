@@ -4,6 +4,12 @@
 
 [PaVT 2027 · Parallel PBQP solving](pavt-pbqp/README.md) contains the English manuscript, application evidence and release checks.
 
+[Reproduce both graph studies](https://github.com/Vokerlee/tensor-inference-experiments/blob/9f18f025ecc3491ff9877c4445492e18af1d2dbd/reports/guide/graph-studies.md)
+from the archived kernel profiles, filter graphs and inference records.
+The guide groups the studies by question, including negative results.
+Use a paper's verification archive to check its claims offline. For a fresh
+measurement, use the corresponding capture procedure and external inputs.
+
 Manuscript sources are kept in one directory per article. The current
 `gemm-simulator-accuracy` manuscript is the existing Russian article draft.
 
