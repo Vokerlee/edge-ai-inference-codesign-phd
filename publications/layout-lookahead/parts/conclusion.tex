@@ -1,10 +1,14 @@
-\section{Conclusion}
+\section{Discussion and Conclusion}
 
-First test whether greedy dispatch already attains the offline
-price. Binding requests may require preview. For live approvals,
-compare with the cheapest reference continuation. The
+A preview bound diagnoses conflicts for binding requests. A live
+controller can instead offer conditional choices. The gain is a
+cost guarantee under feedback. Greedy execution can be faster
+and the guarantee alone cannot protect accuracy.
+
+First test greedy against the offline price. If it fails, use the
 \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e9eba2d583ccaa82d45fa530940be881c5edb778/docs/layout-apply.md}{two-block example}
-shows how to convert a kernel price table into a dispatcher.
-Protect sensitive blocks on validation data. Compare one change
-with continued switching on separate inputs, checking predictions
-and total time including setup.
+to compile a table. Protect sensitive blocks on validation inputs.
+On separate data compare a single change with continued switching,
+including the cost of setup over the expected number of uses.
+Future work should test whether a small state still suffices when
+several tensors cross a branch and share conversions.
