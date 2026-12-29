@@ -86,6 +86,23 @@ Download `layout-lookahead-review` and extract the inner ZIP. This copy includes
 interactive examples and verification records for author review. Send
 only the files required by the chosen venue.
 
+**Quick check.** From the directory containing `comparison.csv`, run
+`python reproduce_table.py` with Python 3.12. This reads the bundled
+measurements without installing dependencies or running a model.
+Use `python reproduce_table.py --pairs > pairs.csv` for the individual
+observations. The two opening pages of the supplement map each main
+result to its evidence and numbered check.
+
+Run `python reproduce_table.py --by-vote` to recreate `vote-groups.csv`.
+It separates skipped tests from vetoes on the 1,369 images in the
+[single-change comparison](parts/vetoes.tex). The last two columns count
+measured slowdowns. The middle columns give differences in profiled cost.
+
+**Full check.** Extract `verification/layout-verification.zip` separately.
+In the extracted directory, run `python verify.py --list` to select a
+check or `python verify.py` to verify every stored result in the kit.
+The interactive HTML examples are under `demos/` in the outer directory.
+
 ## Release times
 
 [Access to future prices](parts/horizon.tex) · [Decision test and profile counts](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/e9eba2d583ccaa82d45fa530940be881c5edb778/reports/statistics/2026-12-28-layout-dispatch/backlog/prices.md)
