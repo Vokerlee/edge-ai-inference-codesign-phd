@@ -48,5 +48,5 @@ selection. Hoos et al.~\cite{aspeed} allocate solver time under a
 common limit. Here each graph imposes its own proof deadline.
 ParLS-PBO~\cite{parls} exchanges solutions between threads and
 CHILS~\cite{chils} searches differences between independent sets.
-Our workers search in independent orders and stop at the first
-proof. The companion examines the earlier CUDA prototype~\cite{solver}.
+When several orders compete on one graph, the first proof
+stops the race. The companion examines the earlier CUDA prototype~\cite{solver}.
