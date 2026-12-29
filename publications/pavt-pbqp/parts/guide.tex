@@ -1,9 +1,10 @@
 \section{An Exact Integer Bound from an Approximate Factorization}
 \label{sec:residual}
 
-Branch-and-bound assigns one position at a time. It discards
-a partial assignment when no completion can beat the incumbent. A lower bound follows from the squared errors that no later
-choice can change. A triangular factor fixes them in order.
+Branch-and-bound starts from the best complete assignment found
+by descent (the incumbent). It assigns one position at a time.
+A triangular factor separates the squared errors that later
+choices can still change from those already fixed.
 
 Stack $d_i(a)^\mathsf{T}$ for $a=1,\ldots,8$ in a matrix $D$
 with eight rows per position. Compute an upper triangular factor
@@ -47,9 +48,11 @@ first $8k$ squared components of the sum vector. Triangular support
 prevents later choices from affecting these components, as in
 sphere decoding~\cite{sphere}. All omitted terms are nonnegative.
 The bound therefore increases or stays fixed along a path and
-becomes the exact scaled cost at a leaf. Skip a branch when it
-cannot improve the incumbent, retaining ties when necessary.
-A poor guide can still force exhaustive search.
+becomes the exact scaled cost at a leaf. Compare the bound with $s$ times the incumbent cost.
+Prune larger bounds and prune equality until the first strict
+improvement. Thereafter retain ties to find the lexicographically
+first optimum in physical order.
+A poor factor can still force exhaustive search.
 
 \paragraph{Residual Information for Ordering.}
 In the unrounded problem put $K=DHD^\mathsf{T}$ and $h=Df$.
