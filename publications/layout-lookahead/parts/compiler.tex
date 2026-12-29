@@ -23,9 +23,9 @@ Let $\ell_i$ and $u_i$ denote the least and greatest attainable $d_i$
 over all suffixes after $i$. Start with
 $\ell_n=u_n=g(1)-g(0)$. At block $i$ form the finite set
 \[
- S_{i-1}=\{F_{i,m}(d): m\in M_i,\ d\in\{\ell_i,u_i\}\}.
+ T_{i-1}=\{F_{i,m}(d): m\in M_i,\ d\in\{\ell_i,u_i\}\}.
 \]
-Then $\ell_{i-1}=\min S_{i-1}$ and $u_{i-1}=\max S_{i-1}$.
+Then $\ell_{i-1}=\min T_{i-1}$ and $u_{i-1}=\max T_{i-1}$.
 Monotonicity puts every possible value between the two extremes.
 Both extremes occur because each suffix can follow any current
 request. The set between them need not be filled. Preprocessing takes
@@ -95,7 +95,7 @@ outputs. Its maximum is the minimum peak delay. Merging prefixes
 with the same normalized costs, queue length and peak lets us count
 words without enumerating the request sequences.
 
-For a feasible delay $h$, precompute an optimal exit for each
+For a feasible delay $h$, one can precompute an optimal exit for each
 block, reachable input layout and visible window of $h+1$
 requests (shorter at the end). With at most $M$ masks per block
 this takes $O(nM^{h+1})$ slots. Always waiting for the entire
@@ -104,11 +104,12 @@ window can delay a decision even when one exit is already optimal.
 \subsection{Synthesis of Precision Choices without Preview}
 \label{sec:design}
 
-A controller using the current activation cannot in general supply
-the next mask. Choose a nonempty set $S_i\subseteq M_i$ per block
-to maximize $\prod_i |S_i|$ subject to exact immediate dispatch
-for all words in $\prod_i S_i$. The sets are shared by several
-known profiles. Each profile may use its own dispatcher.
+A controller reading the current activation may be unable to
+supply the next mask. To avoid waiting, restrict the menu before
+launch. Choose a nonempty set $S_i\subseteq M_i$ per block to
+maximize $\prod_i |S_i|$ subject to exact immediate dispatch
+for all words in $\prod_i S_i$. Each known price table (profile) uses
+the same menus but may select different kernels.
 
 \paragraph{Recurrence.}
 For each suffix retain its attainable endpoints and the set of

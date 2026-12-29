@@ -3,7 +3,8 @@
 
 Suppose the controller must remain free to select FP32 for the
 rest of the network. Write 0 for the corresponding request.
-Require that after each allowed prefix $u$, the word
+Require that after every allowed prefix $u$, including the empty
+prefix, the word
 $u0^{n-|u|}$ also be allowed. This condition permits a later
 return to low precision. It cannot undo earlier rounding.
 
@@ -53,8 +54,9 @@ of words and admissible layout paths. Equality exhausts these
 pairs and proves inclusion.\qed
 \end{proof}
 
-The compiler records the cut, actual layout and normalized
-prefix costs. Identical continuation tables can share a state.
+A state stores the cut, actual layout and the two prefix costs
+$U_i$ minus their minimum. This common shift cancels in
+Eq.~\eqref{eq:return}. Identical continuations can share a state.
 The runtime offers only masks with an admissible exit. The state
 and selected mask determine the kernel and successor.
 An unavailable mask requires a new controller decision.
