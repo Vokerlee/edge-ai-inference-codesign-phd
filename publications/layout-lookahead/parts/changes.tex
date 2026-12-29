@@ -1,7 +1,7 @@
 \section{Improving an Existing Precision Schedule}
 \label{sec:changes}
 
-\paragraph{One policy for several configurations.}
+\paragraph{Joint feasibility across configurations.}
 Suppose a runtime selects a price profile $j$ before launch,
 for example when choosing a thread count. It must expose the same
 precision options on every profile but may use different physical
@@ -12,8 +12,9 @@ local feasibility. Conversely every prefix in the intersection
 still has its zero completion on each profile. Restrict each
 dispatcher to the common choices. Its optimal routes are unchanged.
 
-\paragraph{A deployment constraint.}
-The application supplies a bit $a_i$ immediately before block $i$.
+\paragraph{Admissible schedule modifications.}
+Immediately before block $i$, the application supplies an approval
+bit (vote) $a_i$.
 A veto ($a_i=0$) forces FP32. On approval ($a_i=1$) the existing
 schedule uses a fixed mask $h_i$. Thus its issued word is
 $b(a)=(a_1 h_1,\ldots,a_n h_n)$. Require $b(a)\in L$ for
@@ -24,8 +25,11 @@ retain all set bits of $b(a)$ and issue $m\in L$ satisfying
  \opt_j(m)\le\opt_j(b(a))\qquad\text{for every profile }j.
  \label{eq:replacement}
 \end{equation}
-Both sides use Eq.~\eqref{eq:path} for the same votes. We seek
-to enlarge the set of streams on which $m\ne b(a)$.
+Initially both policies receive the same votes. For example, if
+the reference requires only the second of two products to use
+INT8, the revised policy may also convert the first, provided
+Eq.~\eqref{eq:replacement} holds. We seek a change on every stream
+where some admissible policy can make one.
 
 \paragraph{Construction.}
 At cut $i$ keep the issued prefix $u$ and the reference prefix
@@ -65,7 +69,7 @@ approval may force a later violation. Testing both branches
 can require exponential work offline. At execution a lookup by state
 and vote returns the mask, kernel and next state.
 
-\paragraph{Feedback from the executed kernels.}
+\paragraph{Divergence of activation-dependent decisions.}
 Suppose approvals depend on the block inputs. With the same
 input, deterministic votes and kernels, and a common mapping
 from mask prefixes to kernels, both policies see the same
@@ -97,14 +101,14 @@ where $h_i=0$. Clear the corresponding votes in the compiled
 policy. Both comparisons remain valid since the reference masks
 are unchanged. The earliest-change property also survives.
 Indeed, fix a stream and a competitor obeying these restrictions.
-Hardcode its protected input bits to those of this stream.
+Fix the protected bits to their values on this stream.
 This defines an admissible unrestricted policy since it always
 outputs zero there. Apply the theorem to the cleared stream.
 Thus a runtime can disable optional changes without recompilation.
 This argument fails at a position with $h_i\ne0$, where a veto
 could remove a required product.
 
-\paragraph{Paying for approvals.}
+\paragraph{Bounded number of activation tests.}
 Consider the case where at every $h_i\ne0$ each policy must use
 its own vote times $h_i$. At each of the $q$ remaining positions
 the revised policy may test for one specified alternative to FP32. After any

@@ -1,24 +1,20 @@
 \section{Introduction}
 
-A runtime can test the input of a neural network block before
-allowing an integer kernel. Yet the cheapest layout for the
-preceding block may depend on the result of that test. Converting
-the layout afterwards can erase the saving. Waiting for the test
-is impossible if its input is precisely the output still to be
-computed.
+In mixed-precision inference, activation statistics can determine
+whether a block may use integer arithmetic. The selected kernel
+may require a particular layout, such as a matrix stored by rows
+or by columns. Transposing the preceding block's output can offset
+the reduction in computation time. Moreover, a runtime
+cannot defer the preceding block if its output is required
+to evaluate the precision criterion.
 
-We minimize the sum of profiled kernel and conversion costs on
-a chain with two boundary layouts. We first ask how far ahead
-a runtime must read binding precision requests to match an
-offline planner (Sects.~2--4). When requests depend on execution,
-this bound diagnoses whether the interface can work at all.
-
-We then allow the runtime to decline an approved integer product.
-We construct conditional menus with an immediate return to single
-precision (FP32) and derive the earliest safe extension of an
-existing schedule (Sects.~5--6). Safety here bounds profiled cost
-even if a change alters later approvals. We test separately whether
-the resulting kernels save time and preserve predictions (Sects.~7--9).
+For chains with two layouts per boundary, we derive the minimum
+lookahead needed to minimize profiled kernel and conversion
+costs under binding requests (Sects.~2--4). When integer kernels
+are optional, we derive the earliest schedule change that
+preserves a cost bound while allowing immediate fallback to
+single precision (FP32) (Sects.~5--6). Sections~7--9 examine
+execution time and classification accuracy.
 
 \subsection{Related Work}
 
@@ -33,14 +29,15 @@ determinization of weighted automata~\cite{regret} and synthesis
 from weighted specifications~\cite{synthesis}. Online Viterbi
 decoding can release past labels when paths coalesce~\cite{viterbi}.
 Known future transition sets can rule out a path before coalescence.
-Two layouts let us prove a matching lower bound for each prefix.
+For two layouts we prove a matching lower bound for each prefix.
 
 Brenguier~\cite{assumptions} orders environmental assumptions by
 language inclusion. We maximize the count of admissible plans under
 mandatory fallback and test whether one policy admits every feasible
 plan. Unlike a comparison on a common stream~\cite{dominance},
 revising a live policy requires handling divergent approvals.
-We require product inclusion and a price bound on each configuration.
+Every required integer operation must be retained, subject to a
+cost bound on each configuration.
 
 \section{Request Streams and Irreversible Kernel Choices}
 \label{sec:model}
@@ -105,5 +102,7 @@ A second question asks for the least uniform bound $h$ on all delays.
  \label{fig:tiny}
 \end{figure}
 
-In Fig.~\ref{fig:tiny}, choosing the cheaper first layout is optimal
-for $A$ but loses three units for $B$. Waiting resolves the conflict.
+Figure~\ref{fig:tiny} represents two blocks. The first can store its
+output in either layout. Choosing layout 0 saves one unit initially
+but costs three extra units overall if the next request is $B$.
+One future request therefore suffices and is necessary.

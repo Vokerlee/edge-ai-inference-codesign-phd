@@ -1,14 +1,15 @@
 \section{Discussion and Conclusion}
 
-A preview bound diagnoses conflicts for binding requests. A live
-controller can instead offer conditional choices. The gain is a
-cost guarantee under feedback. Greedy execution can be faster
-and the guarantee alone cannot protect accuracy.
+For binding requests, the minimum lookahead quantifies the
+information required for cost optimality. For live approvals,
+the proposed policy bounds profiled cost despite divergent
+feedback. Neither result guarantees a reduction in elapsed time
+or preservation of individual predictions.
 
-First test greedy against the offline price. If it fails, use the
-\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e9eba2d583ccaa82d45fa530940be881c5edb778/docs/layout-apply.md}{two-block example}
-to compile a table. Protect sensitive blocks on validation inputs.
-On separate data compare a single change with continued switching,
-including the cost of setup over the expected number of uses.
-Future work should test whether a small state still suffices when
-several tensors cross a branch and share conversions.
+When greedy dispatch is already optimal, synthesis adds no
+cost advantage. Otherwise, the \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e9eba2d583ccaa82d45fa530940be881c5edb778/docs/layout-apply.md}{two-block example}
+illustrates how to compile measured transition costs into a
+dispatcher. Deployment requires independent validation of
+sensitive blocks and amortization of setup costs. Extending
+the analysis to branches with shared tensor conversions requires
+a state representation for multiple live tensors.
