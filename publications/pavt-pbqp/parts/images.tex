@@ -1,33 +1,35 @@
 \subsection{Exact and Approximate Search}
 
 \paragraph{Choosing a guarantee.}
-Averages over a layer can conceal poor fits. For each filter $j$
-retain the rounded loss of proposal zero and add its integer
-PBQP cost. Let $b_j>0$ be the minimum such total and $g_j$ the
-excess of a feasible solution. For tolerance $1/r$ the layer
-passes under nonnegative channel weights $w_j$ precisely when
+For each filter $j$ retain the rounded loss $A_j$ of proposal zero.
+Write $U$ for the current integer PBQP cost and $C$ for its
+minimum. To certify a relative tolerance $1/r$ for positive
+integer $r$, prune when the scaled lower bound reaches
 \[
-                        \sum_j w_j(rg_j-b_j)\le0 .
+ s\left(U-\left\lfloor\max(0,A_j+U)/(r+1)\right\rfloor\right).
 \]
-The optimum separates across filters at fixed inputs. To cover
-every weighting it is necessary and sufficient to pass on each
-filter, since all weight may fall on a single channel.
+The cutoff cannot increase as $U$ falls. Thus at termination $sC$
+is at least the final cutoff, giving $r(U-C)\le\max(0,A_j+C)$.
+
+For positive minimum losses $b_j=A_j+C$ and excesses $g_j=U-C$,
+a layer meets the tolerance under nonnegative filter weights $w_j$
+exactly when $\sum_j w_j(rg_j-b_j)\le0$. The filters separate
+at fixed inputs. To cover every weighting each must pass, since
+one filter can carry all the weight.
 
 We tested a one-percent allowance on two sets of eight fitting
 photos per decoder, freezing each layer input along an exact
 export. Pair descent passed on all 132 layer instances with
 equal weights. Yet 59 of 8,448 filters exceeded the allowance,
 across 26 instances. A relaxed cutoff certified the tolerance on
-all filters. The companion gives the cutoff, the rounding bound
-and a test for bounded weight ratios~\cite{graphs}.
+all filters. The companion covers rounding and bounded weight ratios~\cite{graphs}.
 
 \paragraph{Effect on the exported model.}
 
-For a complete export each method instead propagated its own
-outputs. Each worker reconstructed the guide from 324 extra
-integers and solved one filter. Against separate guide preparation,
-this preserved all four files and reduced graph time by factors
-of 1.68--2.12. Full export improved by factors of 1.01--1.03.
+Each exporter propagated its own outputs. Reconstructing the
+guide on each worker from 324 extra integers preserved all four
+files. Relative to separate preparation this accelerated the graph
+stage by $1.68$--$2.12\times$ and full export by $1.01$--$1.03\times$.
 
 Across four fits of 2,112 filters each, descent exceeded the
 one-percent allowance on 66 filters. The certified mode met it
@@ -45,10 +47,6 @@ on eight fitting photos. On eight other photos, without refitting,
 only 36 and 40 improvements persisted. Freezing the exact trajectory
 instead gave 46 of 91 and 55 of 94. Each trajectory defines its own
 graphs. A certified fit need not generalize to new inputs.
-
-On another fit, picking the best of 20 coordinate beams per
-graph in hindsight still missed 38 and 33 optima. The companion
-gives the controls and a width lower bound~\cite{graphs}.
 
 We evaluated 524,108-byte TAEF1 files on two disjoint sets of 250
 FLUX.1-schnell latents~\cite{teacher,graphs}. We compared the clipped

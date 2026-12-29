@@ -123,3 +123,62 @@ file identities and paired timings~\cite{graphs}. The agreement
 is within each host. Only two of four file hashes matched the
 separate diagnostic runs on other hosts. Recreate the calibration
 graphs before comparing solvers across machines.
+
+\subsection{Using spare workers when the queue drains}
+\label{sec:late}
+
+A batch exporter can use one search per filter until a worker
+runs out of fresh work. The following test estimates whether
+starting another search at that point merits implementation.
+It needs the primary expansion counts in channel order and the
+counts of the alternative orders on the last unfinished graphs.
+
+For one layer put all 64 tasks in a queue. Assign the next task
+to the earliest free worker, breaking ties by worker index.
+Use the volume order throughout. In units of prefix expansions
+let $F_i$ be the final completion time of worker $i$. The first
+idle worker appears at $T=\min_i F_i$. Any graph still running
+is the last graph of its worker. Let $b_i$ be the shortest search
+from scratch on that graph among the 32 fixed orders.
+The best possible completion time with unlimited backups
+starting no earlier than $T$ is
+\begin{equation}
+ L=\max_i\min\{F_i,T+b_i\}.
+ \label{eq:late}
+\end{equation}
+Indeed, every backup on graph $i$ needs at least $b_i$ rounds.
+Starting all alternatives at $T$ attains the bound. If a single
+idle worker can start just one backup, it suffices to attain $L$
+exactly when at most one $F_i$ exceeds $L$. Necessity follows
+because one alternative can finish only one graph. For sufficiency
+choose the fastest alternative for the sole late graph, if any.
+This test uses the observed counts in hindsight.
+
+\begin{table}[htbp]
+ \caption{Maximum fraction of batch rounds saved by late backups.
+ Each column sums 33 layer completion times before taking the ratio.
+ Primaries continue independently until a proof for their graph.}
+ \label{tab:late}
+ \centering\small
+ \begin{tabular}{@{}rrr@{}}
+ \toprule
+ Workers & TAESD3 & TAEF1\\
+ \midrule
+ 2  & 0.91\% & 0.39\%\\
+ 4  & 3.11\% & 1.52\%\\
+ 8  & 7.26\% & 7.66\%\\
+ 16 & 12.40\% & 21.04\%\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+With four workers, only 10 and 8 layers respectively permit any
+saving. One backup chosen in hindsight suffices on every layer.
+With 16 workers it suffices on 32 and 30 layers. Thus a decision to
+omit late backups at low parallelism should be reconsidered as
+the worker count grows (Table~\ref{tab:late}). Check 31 replays
+the queues and tests all possible single targets~\cite{graphs}.
+The calculation excludes setup and synchronization. It bounds
+savings in rounds for the stated queue. It does not bound savings
+in seconds or apply to shared incumbents, splitting subtrees or
+launching a race before the first idle worker.
