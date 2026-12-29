@@ -1,44 +1,45 @@
 \section{Introduction}
 
-A compression tool can generate several quantized versions of
-a filter at the same storage cost. Taking the best version at
-each spatial position can give a poor fit because the errors add
-before squaring. We express their interaction as partitioned
-Boolean quadratic programming (PBQP).
+When exporting a neural network at a fixed storage budget, a
+compression tool can generate several quantized versions of each
+convolution filter. The versions can be recombined one spatial
+position at a time. The errors at different positions add before
+squaring, so the best choice at one position depends on the others.
+We study how to certify the fit of each filter and how to divide
+this work among CPU workers.
 
-For a batch of filters, workers can solve different graphs or
-race several vertex orders on one graph. The key cost is proving
-that no better assignment exists. We show what information to
-retain during compression to reduce this cost and when to share
-workers. Two image decoders~\cite{taef1} let us measure the
-effect on complete export and check whether a certified fit
-also improves the decoded images.
+We formulate the choice as partitioned Boolean quadratic
+programming (PBQP). Sections~\ref{sec:orders}
+and~\ref{sec:residual} show why local improvements can stop early
+and derive a search bound from information lost in the PBQP
+tables. We then compare two uses of a worker, solving another
+filter or helping to prove the current optimum. We measure the
+cost through file export and test the resulting images separately.
 
 \subsection{The Optimization Problem}
 
 \input{parts/objective}
 
-\subsection{Relation to Previous Work}
+\subsection{Related Work}
 
 Anderson and Gregg~\cite{anderson} use PBQP to select implementations
-and account for layout conversions. Here the labels encode
-filter coefficients, and pair costs follow from the common residual.
+with layout conversion costs. Here a label selects weights.
+Interactions follow from a squared residual, which supplies
+additional information for pruning.
 
 SparseGPT~\cite{sparsegpt} enforces sparsity during reconstruction.
 QuantEase~\cite{quantease} uses coordinate descent, GPTQ~\cite{gptq}
-compensates for scalar rounding and QuIP\#~\cite{quip} uses block
-feedback after a basis change. Chen et al.~\cite{mpq} retain
-alternatives through message passing. We rotate spatial positions
-to generate alternative weight vectors at fixed scales and compare
-exact search with the coordinate beam update of AQLM~\cite{aqlm}
-on the same integer costs.
+compensates for rounding and QuIP\#~\cite{quip} uses block feedback
+after a basis change. Chen et al.~\cite{mpq} retain alternatives
+through message passing. We fix the candidate weights and seek a
+certificate over all recombinations. The companion compares the
+coordinate beam update of AQLM~\cite{aqlm} on the same integer costs.
 
-Kashgarani and Kotthoff~\cite{portfolio} evaluate competing parallel
-solvers. Hoos et al.~\cite{aspeed} allocate solver time under a common
-limit. Our graph-specific deadlines can constrain different prefixes
-of one search. We bound the cost of assigning each search to one
-worker. ParLS-PBO~\cite{parls} exchanges solutions between threads
-and CHILS~\cite{chils} searches differences between independent sets.
-We compare independent CPU searches within and across small dense
-graphs. The companion analyzes reductions in Shumakov's earlier
-CUDA prototype~\cite{solver}.
+Kashgarani and Kotthoff~\cite{portfolio} study parallel solver
+selection. Hoos et al.~\cite{aspeed} allocate solver time under a
+common limit. Here each graph imposes its own proof deadline.
+ParLS-PBO~\cite{parls} exchanges solutions between threads and
+CHILS~\cite{chils} searches differences between independent sets.
+Our workers can instead explore independent orders and cancel
+unfinished searches after the first proof. The companion examines
+the earlier CUDA prototype~\cite{solver}.

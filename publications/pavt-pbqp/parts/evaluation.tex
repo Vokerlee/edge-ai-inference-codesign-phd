@@ -1,15 +1,25 @@
+\section{Discussion and Limitations}
+
+Choosing a search order and allocating workers address different
+costs. A race can finish one graph earlier while occupying workers
+needed by other filters. Our round model excludes setup, cancellation
+and context switches. The measured batch times include the work of
+losing searches. The comparison covers two decoders with the same
+filter dimensions. Graphs from one layer share calibration inputs.
+
+A certificate applies to the rounded objective at fixed inputs.
+Changing a filter can change the next layer's inputs. The increase
+in image error against pair descent illustrates why local certificates
+cannot replace evaluation of the exported network.
+
 \section{Conclusion}
 
-For batch export, retain the within-position inner products and
-assign independent graphs to workers. This gave the highest
-measured throughput. For one urgent proof, allowing pauses
-reduced the required worker count from seven to five on the
-recorded graphs. The deadlines did not transfer to every new graph.
-
-If a layer average suffices, pair descent met the one-percent
-target on all frozen layers tested. A per-filter requirement
-changes the choice. Retain the reference loss and certify each
-filter again after recalibration. The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e9eba2d583ccaa82d45fa530940be881c5edb778/docs/pbqp-fitting.md}{filter fitting guide}
-shows how to supply patches and proposals and verify six required
-changes in a 64-filter layer. Test decoded images separately.
-A certified fit can worsen image error.
+For batch export we recommend retaining within-position inner
+products and assigning independent graphs to workers. Pair descent
+met the mean loss target on all frozen layers tested. A per-filter
+limit requires checking each assignment after recalibration.
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e9eba2d583ccaa82d45fa530940be881c5edb778/docs/pbqp-fitting.md}{filter fitting guide}
+illustrates six required changes in a 64-filter layer.
+Future work should test whether measured cancellation costs and
+the number of waiting filters can predict when to start a second
+search on the same graph.

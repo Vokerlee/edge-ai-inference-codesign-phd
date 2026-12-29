@@ -17,7 +17,7 @@ exactly when $\sum_j w_j(rg_j-b_j)\le0$. The filters separate
 at fixed inputs. To cover every weighting each must pass, since
 one filter can carry all the weight.
 
-We use one percent as an illustrative local tolerance. With
+One percent is an illustrative filter tolerance. With
 inputs from exact export, pair descent passed on all 132 layers
 under equal weights but failed for individual filters in
 26 layers~\cite{graphs}.
@@ -34,7 +34,7 @@ Allowing one percent required 54. Two other captures on the
 same images gave 66 and 65. Only 26 filters required a change in all
 three captures. Recheck each graph after refitting~\cite{graphs}.
 
-\paragraph{Effect on the exported model.}
+\paragraph{Cost of certification.}
 
 Each exporter propagated its own outputs. Reconstructing the
 guide on each worker from 324 extra integers preserved all four
@@ -47,6 +47,8 @@ on its own inputs. Pair descent solved the graphs faster in
 all 48 paired rounds. For full export, median paired ratios of
 descent time to certified time ranged from 0.978 to 0.988
 across the four fits (12 rounds each)~\cite{graphs}.
+
+\subsection{Image Quality}
 
 We evaluated 524,108-byte TAEF1 files on two disjoint sets of 250
 FLUX.1-schnell latents~\cite{teacher,graphs}. We compared the clipped
