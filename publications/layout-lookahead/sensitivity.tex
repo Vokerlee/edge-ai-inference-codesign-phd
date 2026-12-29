@@ -136,13 +136,48 @@ Subtract the minimum of the two resulting costs at each step.
 The removed increments and the final minimum including restoration
 sum to $\opt_j(w)$.
 
-We use the same measured CPU tables as the main study~\cite{artifact}.
-For each thread count, two captures of MobileNetV2~\cite{mobile}
-give 16 blocks with two precision flags each. Two captures of
-ResMLP-12~\cite{resmlp} give 12 blocks with three flags each.
-The flags select FP32 or INT8 independently. Each profile pair
-uses the same physical implementations. A separate six-capture
-test checks transfer across time.
+\paragraph{Which prices are available?}
+One profile is a complete table of prices for one model, one
+thread count and one measurement run. Two runs can therefore
+supply different profiles for the same machine. The initial
+series used one and two threads, with two runs per thread count
+on each network~\cite{artifact}. Each MobileNetV2~\cite{mobile}
+profile covers 16 blocks with two precision bits per block.
+Each ResMLP-12~\cite{resmlp} profile covers 12 blocks with three.
+The bits independently request FP32 or INT8.
+
+\paragraph{How the experiments are related.}
+Read the rows cumulatively for ResMLP only. Each total counts
+price tables. Neither the number of machines nor the number of
+images can be inferred from it.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrl@{}}
+ \toprule
+ Source & Added & Total & Use of the pool\\
+ \midrule
+ Initial Xeon 6973P-C & 4 & 4 & Minimum preview\\
+ EPYC 7763, six runs per thread count & 12 & 16 & Variation across runs\\
+ Xeon 6975P-C, two per thread count & 4 & 20 & Immediate FP32 fallback\\
+ Labeled study, pilot and primary runs & 4 & 24 & Common precision rule\\
+ \bottomrule
+\end{tabular}
+\end{center}
+The two primary profiles in the last row use one and two threads.
+They also form the smaller comparison in
+Sect.~\ref{sec:counterfactual}. On the full pool a single rule
+must respect the price condition on every profile. Each profile
+may use its own kernels to implement that rule. A two-thread
+execution of the compiled rule uses the two-thread primary table.
+It does not average 24 prices or measure new ones at each block.
+
+The study of future prices in Sect.~\ref{sec:horizon} counts
+both networks. Its 32 profiles comprise the first two rows for
+ResMLP and the corresponding 16 captures for MobileNetV2.
+In the verification kit, open the \texttt{scripts} directory.
+The function \texttt{profiles()} in \texttt{layout\_branches.py}
+loads the first 20 ResMLP profiles. The final four come from
+\texttt{labeled()} in \texttt{layout\_portable.py}.
 
 \input{parts/regret}
 \input{parts/backlog}

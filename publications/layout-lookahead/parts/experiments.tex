@@ -134,8 +134,9 @@ indistinguishable, so one incurs at least $16\,857$ ns of excess.
 
 \subsection{Immediate Execution with an FP32 Fallback}
 
-We compiled the policy of Sect.~\ref{sec:return} on 20 ResMLP profiles,
-including the four in Table~\ref{tab:delays}. Path and word counts
+Adding twelve EPYC and four Xeon captures to the four ResMLP
+profiles in Table~\ref{tab:delays} gave 20 profiles for the policy
+of Sect.~\ref{sec:return}. Path and word counts
 coincided on all 20, certifying maximality. With eight mask slots
 per state, each storing a kernel and successor byte, the tables
 require 192--656 bytes excluding kernels and weights.
@@ -166,20 +167,18 @@ Both methods admit all $2^{36}$ plans on seven profiles.
 \subsection{Limits of Schedule Changes}
 \label{sec:priceapplication}
 
-Two further profiles from the labeled study and two pilots give
-24 captures, including repeated measurements. Each dispatcher
+Adding pilot and primary captures at one and two threads gave
+24 ResMLP profiles. Each dispatcher
 admits every feasible word. We select the fixed schedule minimizing
 total cost over the specified profiles and all $4\,096$ equally
 weighted vote streams~\cite{artifact}.
 
-A whole-block policy chooses FP32 (mask 0) or INT8 (mask 7).
-With 24 profiles the reference uses INT8 only on approval at
-blocks 1 and 6. Assuming identical votes in both executions
-(the matched policy) permits changes on $2\,368$ streams.
-Accounting for divergent votes (the feedback policy) leaves
-$1\,024$. A mixed policy allows all eight masks, changing the
-reference itself. The corresponding counts fall from $2\,176$
-to zero. A wider menu can leave less room for improvement.
+For whole blocks (masks 0 and 7) the 24-profile reference uses
+INT8 only on approval at blocks 1 and 6. Shared votes permit
+changes on $2\,368$ streams (matched policy). Allowing votes to
+diverge leaves $1\,024$ (feedback policy). Using all eight masks
+changes the reference. The corresponding counts fall from
+$2\,176$ to zero. A wider menu can leave less room for improvement.
 
 \subsection{From Profile Prices to Inference}
 
@@ -190,10 +189,10 @@ calibration images (first ten training filenames per class of
 Imagenette2-320~\cite{imagenette}). This test allows prediction
 changes. We score all 1,000 ImageNet classes using WordNet labels.
 
-After six warm-ups we shuffled policies per image, timing each
-once unless specified. We timed the network and controller at
-batch one on two threads, excluding setup, preprocessing and
-verification. Prices stayed fixed across hosts.
+After six warm-ups we timed each policy once per image in random
+order unless specified. Two threads ran the network and controller
+at batch one, excluding setup, preprocessing and verification.
+All hosts used the same primary two-thread prices.
 
 \paragraph{Effect of activation feedback.}
 On $3\,925$ validation images (EPYC 9V74), the matched mixed
@@ -271,7 +270,7 @@ block 7 to INT8. The other 483 inputs skipped that test (352)
 or vetoed INT8 (131). Compilation preserved the reference price
 on all 483. Choosing the cheapest current kernel including
 conversion added $28\,804$ to $195\,186$~ns on each of them.
-This price difference gave no median speed advantage.
+Compilation gave no median speed advantage.
 
 \begin{table}[htbp]
  \centering\small
@@ -296,7 +295,7 @@ On the same images, compiled dispatch gave 1.052 on EPYC
 9V74 and 1.023 on EPYC 7763. With further changes, Xeon and EPYC 9V74 disagreed on
 20 predictions, 19 despite identical masks and kernel identifiers.
 
-On two fresh EPYC 9V45 profiles, fixed, feedback and greedy
+On two new EPYC 9V45 profiles, fixed, feedback and greedy
 (mask 7) produced identical programs. Savings over FP32 on
 1,000 inputs (28.86 and 14.22~s for one and two threads) did
 not cover setup (46.32~s)~\cite{artifact}.
