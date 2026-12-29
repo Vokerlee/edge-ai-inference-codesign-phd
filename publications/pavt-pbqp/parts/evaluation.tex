@@ -5,17 +5,19 @@ Batch timings include cancelled work. The round model excludes
 setup, switching and cancellation. The two decoders share filter
 dimensions and graphs within a layer share calibration inputs.
 
-A certificate concerns the rounded objective at fixed inputs.
-Replacements can alter subsequent inputs, limiting the predictive
-value of local certificates for image quality.
+The cutoff also lets an exporter repair an existing layer.
+Start from the stored assignment. Replace it only upon finding
+a scaled graph cost below its cutoff. Such a witness proves
+that retention would violate the limit. Certify the replacement in turn. This changes the
+fewest filters for those fixed inputs. Recheck later layers if
+their inputs change. The guarantee does not extend to image quality.
 
 \section{Conclusion}
 
 For these decoders, residual search using within-tap products
 accelerated exact export relative to reduced triples with the
 same worker count. When many filters were ready, solving several
-at once reduced batch time. Pair descent sufficed for a 1\%
-aggregate tolerance on the tested layers. If the limit applies
-to every filter, check each one on the inputs it will receive.
-The \href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/e9eba2d583ccaa82d45fa530940be881c5edb778/docs/pbqp-fitting.md}{filter fitting guide}
-illustrates six required replacements in a 64-filter layer.
+at once reduced batch time. For a 1\% limit per filter, the
+\href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/e9eba2d583ccaa82d45fa530940be881c5edb778/docs/pbqp-fitting.md}{filter fitting guide}
+shows how to repair six filters in a TAEF1 layer and retain
+the other 58~\cite{graphs}.
