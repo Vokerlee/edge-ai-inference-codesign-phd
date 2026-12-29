@@ -13,8 +13,8 @@ still has its zero completion on each profile. Restrict each
 dispatcher to the common choices. Its optimal routes are unchanged.
 
 \paragraph{Admissible schedule modifications.}
-Immediately before block $i$, the application supplies an approval
-bit (vote) $a_i$.
+An option in a menu still requires permission to use INT8.
+Before block $i$, the application supplies a vote $a_i$.
 A veto ($a_i=0$) forces FP32. On approval ($a_i=1$) the existing
 schedule uses a fixed mask $h_i$. Thus its issued word is
 $b(a)=(a_1 h_1,\ldots,a_n h_n)$. Require $b(a)\in L$ for
@@ -25,11 +25,8 @@ retain all set bits of $b(a)$ and issue $m\in L$ satisfying
  \opt_j(m)\le\opt_j(b(a))\qquad\text{for every profile }j.
  \label{eq:replacement}
 \end{equation}
-Initially both policies receive the same votes. For example, if
-the reference requires only the second of two products to use
-INT8, the revised policy may also convert the first, provided
-Eq.~\eqref{eq:replacement} holds. We seek a change on every stream
-where some admissible policy can make one.
+First suppose both policies receive the same votes. We seek a
+change on every stream where some admissible policy can make one.
 
 \paragraph{Construction.}
 At cut $i$ keep the issued prefix $u$ and the reference prefix
@@ -70,11 +67,18 @@ can require exponential work offline. At execution a lookup by state
 and vote returns the mask, kernel and next state.
 
 \paragraph{Divergence of activation-dependent decisions.}
-Suppose approvals depend on the block inputs. With the same
-input, deterministic votes and kernels, and a common mapping
-from mask prefixes to kernels, both policies see the same
-votes through their first different mask at $k$. After that,
-allow the reference votes to vary independently of the new ones.
+Changing a kernel can change the input to the next approval test.
+For example, consider two blocks with a single layout and zero
+terminal cost. Their respective (FP32, INT8) prices are $(3,2)$
+and $(4,1)$. The reference offers INT8 only at block 2. Accepting
+INT8 at block 1 saves one unit under either shared second vote.
+But if only the changed path receives a veto at block 2, it costs
+$2+4=6$ against $3+1=4$. Replaying the original votes misses this
+violation.
+
+For identical inputs, deterministic tests and the same mapping
+from mask prefixes to kernels, votes agree through the first
+different mask at $k$. From $k+1$ onward allow independent votes.
 For each profile replace the right side of the zero completion
 test at every $i\ge k$ by the fixed ceiling
 \begin{equation}
