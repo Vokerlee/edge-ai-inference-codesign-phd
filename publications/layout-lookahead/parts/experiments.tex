@@ -241,6 +241,8 @@ controlled products were pointwise maps, ResMLP mixers and
 transformer projections. Attention scores and nonlinearities
 remained in floating point. Each study below used a separate
 slice of Imagenette validation images, shared across models.
+We report paired ratios of per-image medians over three shuffled
+rounds (two for four modes).
 
 \paragraph{Cost of insufficient preview.}
 On EPYC 7763 the binary choice of FP32 or INT8 for all
@@ -301,23 +303,27 @@ reduced the four-mode excess to 1.774~$\mu$s.
 For optional dispatch the 50th, 75th and 90th smallest calibration
 ratios were upper limits for full INT8, partial INT8 and BF16,
 respectively. We applied Sect.~\ref{sec:return} with a final FP32
-block. For each image we divided median baseline time by median
-four-mode time over two shuffled rounds. Table~\ref{tab:transfer}
-reports medians of these ratios. The baseline uses FP32 alone for
-$S$ and disables only BF16 for $S_B$. Both ratios include
-changes in arithmetic.
+block. Table~\ref{tab:transfer} divides baseline time by four-mode
+time. The baseline uses FP32 alone for $S$ and disables only BF16
+for $S_B$. Both ratios include changes in arithmetic.
 
-Adding BF16 made 298 of 300 ConvNeXt executions faster without
-changing a predicted class. It displaced partial INT8 entirely on
-three networks. ResMLP retained partial INT8 but never chose full
-INT8. Relative to FP32 it lost five correct classifications overall
-and changed 30 predictions.
+Adding BF16 shortened 298 of 300 ConvNeXt runs without changing
+a predicted class. Only ResMLP still used partial INT8. It never
+chose full INT8 and changed 30 predictions relative to FP32,
+with five fewer correct.
 
-To isolate the benefit of skipping redundant tests, we used
-100 further images per network (Xeon 6975P-C). On MobileNetV2,
-only 400 of $1\,500$ tests could affect the selected entry.
-Omitting the others gave a median paired speedup of 1.152 over
-testing every nonfinal block, with identical output scores.
-FP32 was still faster. No tests could be skipped on the other
-networks. Static plans optimized without activation limits were
-faster than the adaptive policy on all four networks.
+\paragraph{Activation feedback.}
+The three thresholds define four bands. For a common band stream,
+we propagated the largest price difference (with BF16 minus
+without) per pair of states and layouts. Its maximum was zero
+on every network under profile A. Yet on DeiT with $h=0$, live
+execution raised the price on 21 inputs and took longer on 20 of them.
+In each case bands diverged after the first BF16 kernel.
+Replaying fixed permissions misses this effect (Sect.~\ref{sec:changes}).
+
+\paragraph{Observation cost.}
+On 100 further images per model (Xeon 6975P-C), skipping
+$1\,100$ of $1\,500$ MobileNetV2 tests gave a median speedup
+of 1.152 over testing every nonfinal block with identical scores.
+FP32 remained faster. No other model skipped tests.
+Static plans ignoring activation limits were faster on all four.

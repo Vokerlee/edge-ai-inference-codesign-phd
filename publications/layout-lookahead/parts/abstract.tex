@@ -1,27 +1,28 @@
 \begin{abstract}
-The output of a neural network block can determine the precision
-of the next block. Choosing how to store that output before the
-next kernel is known may force a transpose.
+A neural network runtime may need to choose the storage layout
+of a block's output before it knows the precision of the next
+kernel. Choosing the wrong layout can force a transpose.
 
 For chains with two layouts per boundary, we derive the minimum
 number of future precision requests needed to match the offline
 optimum for profiled execution cost. A pair of request sequences
 can certify insufficient lookahead. We prove that the minimum
 worst-case excess cost can follow any nonincreasing integer
-sequence ending in zero as lookahead grows. When requests are
-optional, we compile a dispatch table that preserves an optimal
-continuation in single precision.
+sequence ending in zero as lookahead grows. When precision changes
+are optional, we compile a dispatch table that preserves an
+optimal continuation in single precision.
 
 We tested four image classifiers using single precision, bfloat16
 and 8-bit integer quantization of some or all eligible products.
 One ConvNeXt profile required four future requests. With one
-optional quantized block, local kernel selection exceeded the fixed
-schedule's profiled cost on 135 of 500 ConvNeXt inputs. Compiled
-dispatch prevented all such violations at similar median speed.
-In a separate comparison, adding bfloat16 to the available modes
-gave a median paired speedup of 1.114 on ConvNeXt and 1.002 on
-MobileNetV2. On a Xeon CPU, skipping 1,100 of 1,500 activation tests
-on MobileNetV2 gave a speedup of 1.152 over testing every eligible
-block, with identical output scores. Single precision remained faster.
+optional quantized block, local kernel selection exceeded the
+reference cost on 135 of 500 inputs. Compiled dispatch prevented
+all such violations at similar median speed.
+Adding bfloat16 to the available modes gave a median paired
+speedup of 1.114 on ConvNeXt with identical predictions on all
+300 inputs. For DeiT, adding bfloat16 never raised the profiled
+cost under any fixed sequence of activation ranges. Recomputing
+the ranges from each policy's activations revealed cost increases
+on 21 of 300 inputs.
 \keywords{Neural network inference \and Dynamic quantization \and Kernel selection \and Tensor layout \and Online algorithms}
 \end{abstract}
