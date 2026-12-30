@@ -9,6 +9,10 @@ are linked by the downstream operation. In a
 [one-byte comparison](applications.md#one-byte-before-a-difference)
 an extra bit can raise the error of a fixed partial computation.
 
+[The three detail bands](results.md#minimum-record-widths-for-a-haar-detail-skip)
+share one input. Their joint range and the downstream filters
+give matching upper and lower bounds on the retained field.
+
 [One decision for eight channels](results.md#choosing-a-shared-grid-before-activation-rounding)
 limits the total absolute error. Its benefit depends on the weight
 magnitudes seen together by every reader.

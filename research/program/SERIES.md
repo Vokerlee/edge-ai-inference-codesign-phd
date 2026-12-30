@@ -54,7 +54,8 @@ can fail exact service even with unlimited batching.
 
 **Status.** consolidated
 
-**Conclusion.** [Centering](history/V2.md#v2-212) prices a sum.
+**Conclusion.** [Details](history/V2.md#v2-213) hide a shift.
+[Centering](history/V2.md#v2-212) prices a sum.
 [Packets](history/V2.md#v2-211) can make scalar coding optimal.
 [Omissions](history/V2.md#v2-210) change bit value.
 [Attention](history/V3.md#v3-034) changes route choice.

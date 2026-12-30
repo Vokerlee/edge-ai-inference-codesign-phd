@@ -7,6 +7,13 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+### Which part of an activation does the next convolution read?
+
+[Haar details](../results.md#minimum-record-widths-for-a-haar-detail-skip)
+discard a common shift. Covering their joint range gives the exact
+local bit budget. [WaveDiff](../applications.md#saving-detail-planes-for-a-later-convolution)
+has the relevant path and a separate shortcut where all bands matter.
+
 ### Can a choice before rounding replace a message afterwards?
 
 [Selecting a common grid](../results.md#choosing-a-shared-grid-before-activation-rounding)

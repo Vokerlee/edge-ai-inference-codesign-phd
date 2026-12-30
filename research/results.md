@@ -7,6 +7,34 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Minimum record widths for a Haar detail skip
+
+[Proof](../notes/core/how-many-bits-must-cross-a-haar-detail-skip.pdf) · [TeX](../notes/core/how-many-bits-must-cross-a-haar-detail-skip.tex) ·
+[Generator path](applications.md#saving-detail-planes-for-a-later-convolution) ·
+[Earlier grid choice](#choosing-a-shared-grid-before-activation-rounding)
+
+Take four real inputs in [−1, 1]. Each of three unnormalized Haar
+details is a signed sum with two positive and two negative terms.
+The attainable triples are exactly those with every pair of
+magnitudes summing to at most four. The body has volume 128 and
+sloping faces. A finite cover by boxes must exceed its volume.
+
+At the error guaranteed by uniform p-bit midpoint inputs, for p at
+least two, one fixed local field needs exactly 3p−1 bits. The lower
+bound holds for arbitrary decoders. Indexing the attainable scalar
+labels achieves it. It also holds with only a later band-separated
+matrix request if nonnegative mixtures of absolute rows in all
+three bands give the same nonzero block weights. The decoder may
+then read all fields jointly. The encoder sees one block at a time
+and uses a common width.
+
+A signed grid with an exact zero has a different error budget.
+At p at least four the minimum becomes 3p−2 bits. Whether its exact
+labels fit depends on rounding ties. Supplying the coarse value too
+under the midpoint contract instead requires at least 4p−3 bits.
+The byte-source comparison is separate. Its eleven-bit decoder
+can return four signed four-bit operands at a common scale.
+
 ## Choosing a shared grid before activation rounding
 
 [Proof](../notes/core/choosing-a-shared-grid-before-activation-rounding.pdf) · [TeX](../notes/core/choosing-a-shared-grid-before-activation-rounding.tex) ·

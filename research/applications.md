@@ -8,6 +8,32 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Saving detail planes for a later convolution
+
+[Width proof](results.md#minimum-record-widths-for-a-haar-detail-skip) ·
+[WaveDiff source path](../literature/papers/2023-phung-wavediff.md)
+
+In the frequency-aware generator block the low band proceeds through
+the network. The three stored detail bands later enter a grouped
+convolution, one band per output row. Their filters may differ.
+The following comparison assumes four real samples bounded by one,
+a shared known scale and unnormalized details. Each packing preserves
+its own reference labels. The error column is the maximum absolute
+error in one detail.
+
+| Four-bit scalar convention | Error | Distinct triples | Bits for the exact labels |
+|---|---:|---:|---:|
+| Midpoint with inward ties | 1/4 | 1,232 | 11 |
+| Signed with zero and inward ties | 2/7 | 847 | 10 |
+| Signed with zero and even ties | 2/7 | 1,035 | 11 |
+
+All three plain layouts use 12 bits. At scaled values (3.5, 3.5, 3.5)
+the signed choices return three threes or three fours. The latter
+triple cannot occur with inward ties. Replacing a tie rule would
+change the integer program. The code counts apply to the real box
+with exact arithmetic. Neither training accuracy nor the common
+row-mixture condition was tested on a checkpoint.
+
 ## Paying for the grid choice
 
 [Joint rounding proof](results.md#choosing-a-shared-grid-before-activation-rounding)

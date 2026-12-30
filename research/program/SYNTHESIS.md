@@ -20,6 +20,15 @@ show how the same device can require independent destinations
 for one graph and a local exchange for another. The reader
 and its deadline determine which alternative is sufficient.
 
+## From a graph to a record width
+
+[Three detail planes](history/V2.md#v2-213) illustrate a constructive
+route. Remove the directions invisible to every remaining reader.
+Bound the joint range of what is left. Price a cover by the allowed
+errors, then give an index and an inverse. Test if later rows alone
+still require that width. A new consumer or a different rule at a
+rounding tie can invalidate a previously sufficient record.
+
 ## When should the encoder choose the errors?
 
 [The same row budgets](history/V1.md#v1-064) can admit a smaller
