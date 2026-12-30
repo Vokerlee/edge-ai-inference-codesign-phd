@@ -1,0 +1,267 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\OO}{\infty}
+\newcommand{\norm}[1]{\lVert #1\rVert_1}
+\newcommand{\hh}{\tfrac12}
+\title{The exact cost of a local convolution strip\\
+\large Why a compiler can spend more products and return fewer sums}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+When every issue returns one sum, products with incompatible
+destinations cannot share its slots. A common interpolation grid
+for all tap rows can then leave many slots idle. We select the
+grids by row, align the coefficients within each sum and spend
+the remaining slots on two activation forms that exceed a byte.
+This attains the lower bound for a local program.
+
+\section{Decision and scope}
+
+For $C\ge1$ channels, take the three rows $r=A,B,C'$ of an
+input strip $x$ and a filter $w$. The prime distinguishes the
+third row from the channel count. For each output channel compute
+the four integers
+\[
+ y_s=\sum_{r,c,k}x_{r,c,s+k}w_{r,c,k},
+ \qquad s=0,\ldots,3,\quad c=1,\ldots,C,\quad k=0,1,2 .
+\]
+Each input row has six sites. A matrix issue sums at most $2C$
+products per output channel. Both operands are signed bytes.
+Every activation field can be an arbitrary function of one strip.
+Weight fields are linear in the filter. A fixed linear decoder
+distributes each whole sum in one spatial direction. Different
+slots of an issue may read different strips. The program and its
+directions stay fixed on the input and filter domain.
+
+\begin{theorem}\label{cost}
+Suppose the domain contains the full independent integer boxes
+$\abs{x}\le6$ and $\abs{w}\le7$ and is contained in the boxes
+$\abs{x}\le8$ and $\abs{w}\le8$. For $n$ independent strips
+with the same filter the minimum number of issues is $10n$.
+This includes the full signed four-bit domain. On the smaller
+boxes, mixing activation entries of two strips permits exactly
+$9n$ issues for even $n$.
+\end{theorem}
+
+\begin{proof}[Lower bound and comparison]
+For one strip, input variation spans $18C$ independent responses
+from weights to outputs, as seen by testing individual taps.
+Nine issues would require a basis. Its dual byte fields have
+integer coefficients of absolute sum at most 21 on the peak-six
+box. The two-endpoint determinant in~\cite{pair} forces at least
+23 for one field, even allowing real weight forms. The
+direct-sum theorem of~\cite{sum} thus charges one extra issue
+for every strip under joint linear decoding. The paired
+construction of~\cite{pair} realizes the dimension bound when
+input mixing is allowed on the smaller boxes. We supply the
+matching local upper bound below.
+\end{proof}
+
+\newpage
+\section{Choosing the points by tap row}
+
+A point $p=(z_p,t_p)$ denotes $t_p/z_p$ in lowest terms with
+$z_p>0$, or infinity $(0,1)$. Write
+$u_j(p)=(z_p^{j-1},z_p^{j-2}t_p,\ldots,t_p^{j-1})$.
+Let $L_p(z,t)=z_pt-t_pz$, taking $L_\infty=z$ instead.
+Use the following six-point sets for the three rows.
+\[
+\begin{array}{c|c|c}
+r & \text{endpoints} & \text{other points}\\ \hline
+ A & 0,\infty & 1,-1,-2,\hh\\
+ B & 0,\infty & 1,-1, 2,-\hh\\
+ C'& 0,\infty & 2,-2,\hh,-\hh
+\end{array}
+\]
+In row $r$ with grid $G_r$, let
+\[
+ F_{rp}=\prod_{q\in G_r\setminus\{p\}}L_q,\qquad
+ d_{rp}=F_{rp}(p),\qquad
+ S_{rp}=\sum_c (F_{rp}\cdot x_{r,c}) (u_3(p)\cdot w_{r,c}).
+\]
+Here a degree-five form acts by its six coefficients, in increasing
+powers of $t$. To see why these sums work, apply any output test
+$h=(h_0,\ldots,h_3)$ to $y$. For each row and channel the
+coefficients of the product of the cubic $h$ and the quadratic
+filter are paired with $x_{r,c}$. Interpolating this degree-five
+product at the six points gives
+\[
+             y=\sum_r\sum_{p\in G_r} u_4(p)\, S_{rp}/d_{rp}.
+\]
+Thus two products may share a sum at $p$ if their denominators
+can be reconciled inside the operands.
+
+\begin{center}
+\begin{tabular}{c|ccc|ccc}
+\toprule
+&\multicolumn{3}{c|}{Signed denominator $d_{rp}$}
+&\multicolumn{3}{c}{Coefficient norm $\norm{F_{rp}}$}\\
+Point & $A$ & $B$ & $C'$ & $A$ & $B$ & $C'$\\
+\midrule
+$0,\infty$ &2&2&4&14&14&25\\
+$1$ &6&$-6$& &10&10&\\
+$-1$ &$-6$&6& &10&10&\\
+$-2$ &30&&120&6&&15\\
+$2$ &&30&120&&6&15\\
+$\hh$ &$-30$&&$-120$&6&&15\\
+$-\hh$ &&$-30$&$-120$&&6&15\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every interior point occurs twice. At $\pm1$ negate one
+activation. At the other four points the smaller denominator
+must be compensated by a factor of four. Double both operands
+of its product. Its activation norm goes from six to twelve,
+and its weight norm from seven to fourteen. The other product
+has norms fifteen and seven. In particular no wide product is
+hidden in the decoder.
+
+\newpage
+\section{Ten issues including the two exceptions}
+
+Each endpoint receives three rows. The first two share one
+issue. The third row has a form of norm 25, which could reach
+150 even at peak six. Let $j=0$ at zero and $j=1$ at infinity.
+For that row and one channel, write $w_*$ for $w_0$ or $w_2$
+respectively. Compute the remaining contribution as
+\[
+  (4x_j-17x_{j+2}+4x_{j+4})w_* =
+  (x_j-4x_{j+2}+x_{j+4})(4w_*)+(-x_{j+2})w_* .
+\]
+Both products have the same destination. Together they occupy
+the two halves of one issue. This spends two extra products
+per channel across the endpoints.
+
+\begin{center}
+\begin{tabular}{clcr}
+\toprule
+Point & Sum before distribution, point subscript omitted
+ & Issues & Multiplier for $120y$\\
+\midrule
+$0,\infty$ & $S_A+S_B$ & 2 & 60\\
+$0,\infty$ & $S_{C'}$ using the two products above & 2 & 30\\
+$1$ & $S_A-S_B$ & 1 & 20\\
+$-1$ & $S_B-S_A$ & 1 & 20\\
+$-2,2$ & $4S_A+S_{C'}$, $4S_B+S_{C'}$, respectively & 2 & 1\\
+$\hh,-\hh$ & $4S_A+S_{C'}$, $4S_B+S_{C'}$, respectively & 2 & $-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Multiply each return by the indicated integer and by $u_4(p)$.
+Add and divide by 120 exactly. The interpolation identity proves
+divisibility and equality. For peak eight on both operands the
+largest activation and weight magnitudes are at most 120 and 112.
+For $C=128$ every numerator and every partial sum is bounded by
+\[
+     (2\cdot60+2\cdot30+2\cdot20+4\cdot8)
+                  \cdot256\cdot120\cdot112 < 2^{30}.
+\]
+Thus signed 32-bit accumulation suffices. Larger $C$ may require
+a wider decoder. Repeating the construction independently
+proves the local upper bound of Theorem~\ref{cost}.
+
+\paragraph{Checks and use.}
+The integer certificate~\cite{check} compares all $18\cdot9\cdot4$
+coefficients with direct cross-correlation. All agree. Removing
+the endpoint correction at zero changes one coefficient. The
+tighter per-site bounds on the numerator are 79,822,848 at
+the ends and 46,497,792 in the middle for 128 channels.
+
+A common six-point grid with three row contributions at each
+point uses twelve whole sums. The new comparison is ten against
+nine per strip at peak six. At the stricter error requirement
+of~\cite{threshold} the ten-issue program also closes the
+local lower bound for overlapping windows. It uses only one
+coded row and channel per field. Neither the matrix count nor
+the integer certificate prices front-end preparation, division,
+slot routing or weight changes.
+
+\newpage
+\section{Can the same ten issues omit the extra products?}
+
+We can rule this out in a common compiler class. Allow each of
+the $3C$ row and channel pairs its own six distinct rational
+points. Take exactly one product per point, using the corresponding
+interpolation factor and primitive filter evaluation up to
+nonzero scalar rescalings. A full returned sum has one direction
+and one scale. Allow free permutations, but no mixing across pairs
+inside a factor. Work on the peak-six activation and peak-seven
+filter boxes. This restriction applies only to the argument below.
+
+\begin{lemma}
+No program in this class with just $18C$ products fits ten issues.
+\end{lemma}
+\begin{proof}
+A product of primitive integer linear factors has relatively
+prime coefficients. The filter monomials at a primitive point
+also have this property. Unit tests hence require integer
+rescalings of both forms. The primitive activation norm must
+be at most 21. Evaluation at $(1,\mathrm i)$ gives a useful
+necessary condition
+\[
+  21\ \ge\ \norm{F_{rp}}\ \ge\
+                 \prod_{q\in G_r\setminus\{p\}}\sqrt{z_q^2+t_q^2}.
+\]
+Here $r$ may identify an individual row and channel. Both
+endpoints are mandatory. Otherwise remove the only endpoint,
+or any point if neither occurs. Five distinct non-endpoints
+have length product at least $2(\sqrt5)^3>21$.
+An endpoint test also forces at least one of $\pm1$ in each
+grid, since four longer points give at least 25.
+
+Each endpoint takes two issues. The remaining six issues must
+hold all $12C$ interior products. All are full and have distinct
+points since $4C$ occurrences at a point are impossible. Both
+$\pm1$ occur, each $2C$ times. Thus $2C$ grids have just one
+of them, and $C$ grids have both. The former grids can use only
+$\pm2,\pm\hh$ for their three longer points. One larger length
+would give at least $\sqrt2\cdot5\sqrt{10}>21$ at an endpoint.
+A point used only by the latter $C$ grids cannot fill an issue.
+Hence the four longer points are exactly $\pm2,\pm\hh$.
+
+Fix one longer point $p$. Among the other points exactly one
+partner $q$ makes $L_q(p)$ divisible by five. The pairs are
+$\{2,-\hh\}$ and $\{-2,\hh\}$. In the single issue at $p$ all
+products must have the same denominator after rescaling, so
+$d_{rp}$ times the two integer gains must be common. The
+activation norm is at least $2\sqrt5>4$ and the weight norm is
+seven. Gains have magnitudes at most four and two respectively.
+Neither can introduce a factor of five. Thus all grids using
+$p$ must agree on whether $q$ is present. Both points occur in
+$2C$ of $3C$ grids, so they occur together somewhere and hence
+everywhere that either occurs. Longer points now come in pairs.
+This contradicts the $2C$ grids requiring exactly three.
+\end{proof}
+
+The lemma explains why insisting on scalar minimality can
+misdirect the compiler. It leaves unrestricted changes of basis
+across channels open. The optimum issue count itself already
+allows such changes.
+
+\small
+\begin{thebibliography}{4}
+\setlength{\itemsep}{1pt}
+\bibitem{pair} Core note 193, \emph{When two requests fit a byte
+program that one cannot}. Single-strip bound and paired transform.
+\bibitem{sum} Core note 196, \emph{When output sharing cannot
+replace input mixing}. Direct-sum bound.
+\bibitem{threshold} Core note 199, \emph{When activation accuracy
+forces a connection before multiplication}. Local error criterion.
+\bibitem{check} \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/154e2117df55680a52c4da9c38de6ffda292e3a3/reports/statistics/2026-12-30-local-strip/README.md}{Ten whole returns for one convolution strip}.
+Integer circuit, basis checks and bounds, 30 December 2026.
+\end{thebibliography}
+\end{document}

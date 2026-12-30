@@ -17,7 +17,8 @@ including [nonminimal programs](results.md#extra-products-under-bounded-matrix-o
 [The strip decision](program/derivations/mixing-strip-requests.md)
 shows when a connection before multiplication is necessary and
 [when a looser error budget removes it](applications.md#trading-activation-error-for-access-to-a-second-window).
-Start with [the proof](results.md#when-activation-accuracy-forces-a-connection-before-multiplication),
+Start with [the exact local cost](results.md#the-exact-cost-of-a-local-convolution-strip),
+[the threshold proof](results.md#when-activation-accuracy-forces-a-connection-before-multiplication),
 [trained banks](applications.md#specializing-the-program-to-trained-weights)
 or [the complete path](applications.md#dynamic-scales-on-a-dense-conditioned-image).
 

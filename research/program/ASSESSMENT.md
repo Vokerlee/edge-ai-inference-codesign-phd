@@ -30,33 +30,30 @@ for both favorable and unfavorable revisions.
 
 ## V1
 
-**Answer.** [Output sharing](history/V1.md#v1-075) cannot replace input mixing.
-[Bytes](history/V1.md#v1-073) force [work](history/V1.md#v1-074). [Exchange](history/V1.md#v1-072) follows [rounding](history/V1.md#v1-071).
-[Recoding](history/V1.md#v1-070) trades work for bits.
-[Tiling](history/V1.md#v1-068) extends to [rows](history/V1.md#v1-069).
-[Stationarity](history/V1.md#v1-067) prices copies. [Adaptive](history/V1.md#v1-066)
-and [joint](history/V1.md#v1-065) ranges set width.
-[Joint rounding](history/V1.md#v1-064) beats [sums](history/V1.md#v1-063).
-[Row balance](history/V1.md#v1-062) and [uniform gain](history/V1.md#v1-061)
-constrain correction.
-[Support](history/V1.md#v1-060) and [routing](history/V1.md#v1-059)
-set [width](history/V1.md#v1-058). A
-[dense alternative](history/V1.md#v1-054) can tie, while
-[retiling](history/V1.md#v1-055) or a [fixed panel](history/V1.md#v1-056)
-can separate the choices.
+**Answer.** A restriction on what each operand may observe can cost a
+whole return per request even with arbitrary linear output sharing.
+For [convolution strips](history/V1.md#v1-076) the local price is
+exactly ten. Nine per strip suffice with paired inputs at the common
+peak. A row-dependent compiler spends extra products to reduce the
+ordinary count from twelve to ten. The distinction survives
+[overlap and rounding](history/V2.md#v2-225) under a fixed program.
 
-**Basis.** [Limited reconstruction](../results.md#limited-reconstruction),
-[finite codes](../results.md#finite-activation-codes),
-[score observations](../results.md#score-observations) and
-[routing](../results.md#routing-and-retention) count the information
-that must cross a cut. [One schedule](../results.md#one-schedule-for-every-storage-cut)
-can meet several cuts. [Three readers](history/V1.md#v1-057)
-can defeat pairwise plans. The [group summary](SERIES.md#information)
-and [history](history/V1.md) retain earlier controls.
+**Basis.** [The projection proof](history/V1.md#v1-075) carries
+individual byte obstructions through shared decoding. A
+[masked projection](history/V4.md#v4-041) separates this effect from
+ordinary rank. [Limited reconstruction](../results.md#limited-reconstruction)
+and [finite codes](../results.md#finite-activation-codes) specify
+which differences the reader retains. [One schedule](../results.md#one-schedule-for-every-storage-cut)
+must meet the cuts together. [Recomputation](history/V1.md#v1-054)
+and [retiling](history/V1.md#v1-055) can reverse a claim based on
+one implementation. See [the controls](history/V1.md) for the other
+information, ordering and width results.
 
-**Missing.** Overlapping inputs and final codes.
+**Missing.** Which part of the overhead survives dispatch on the
+scale map, extra output directions or another tiling? The ten-issue
+certificate fixes the strip geometry.
 
-**Reviewed through.** [V1-075](history/V1.md#v1-075).
+**Reviewed through.** [V1-076](history/V1.md#v1-076).
 
 ## V2
 

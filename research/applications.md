@@ -8,6 +8,22 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## A local compiler with different grids by row
+
+[Ten-issue proof](results.md#the-exact-cost-of-a-local-convolution-strip) ·
+[Coefficient certificate](https://github.com/Vokerlee/tensor-inference-experiments/blob/154e2117df55680a52c4da9c38de6ffda292e3a3/reports/statistics/2026-12-30-local-strip/README.md)
+
+A single six-point grid would take twelve whole returns. Assign
+the four non-endpoint positions of each row so that each belongs to
+exactly two rows. At the endpoints an activation can reach 150 on
+peak-six inputs. Replacing it by two products in the same issue
+keeps both operands in range. This gives ten returns for the full
+signed four-bit box and a signed 32-bit numerator at C = 128.
+All 648 coefficients agree with direct convolution. Removing one
+endpoint correction breaks one. The [paired schedule](#serving-two-strips-through-the-sink)
+uses eighteen returns for two strips at peak six. Its timing does
+not apply to the local program.
+
 ## A masked addition before a projection
 
 [Channel criterion](results.md#when-a-channel-mask-costs-one-matrix-issue)

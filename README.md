@@ -11,6 +11,7 @@ to record an answer.
 
 [One decision from requirement to delivery](research/program/derivations/mixing-strip-requests.md)
 links a [sharp error boundary](research/results.md#when-activation-accuracy-forces-a-connection-before-multiplication)
+and [the best fixed local program](research/results.md#the-exact-cost-of-a-local-convolution-strip)
 to [trained filter checks](research/applications.md#specializing-the-program-to-trained-weights)
 and a [complete image schedule](research/applications.md#dynamic-scales-on-a-dense-conditioned-image).
 A different [raster decision](research/program/derivations/spatial-decision.md)
