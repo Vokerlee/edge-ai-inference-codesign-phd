@@ -17,7 +17,8 @@ connects the numerical guarantee through final delivery. With
 [free input forms](../applications.md#when-two-spatial-readers-share-results)
 the inverse must support enough exchange. The [strip law](../results.md#the-exact-exchange-budget-at-minimum-matrix-work)
 finds the loads attaining both minima. [Testing byte width](../applications.md#which-strip-costs-survive-byte-operands)
-can reject that plan before pricing the link.
+can reject that plan before pricing the link. A [shift test](../results.md#extra-products-under-bounded-matrix-operands)
+can still force excess products when the batch grows.
 
 ### What can replace a second weight preparation?
 

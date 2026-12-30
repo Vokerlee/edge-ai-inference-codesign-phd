@@ -1,0 +1,290 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\im}{\operatorname{im}}
+\title{Extra products under bounded matrix operands\\
+\large Why a longer batch cannot remove the width obstruction}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Excluding a product minimum can mean as little as one more
+operation over an entire batch. We give bounds that survive
+arbitrary extra products and mixing of requests. The argument
+measures how many independent violations of the convolution
+shift equations a program can cancel with its excess slots.
+
+\section{Contract and results}
+
+Apply a common $3\times3$ filter to $N$ independent strips
+of three rows and length $L=W+2$ to obtain $W\ge4$ consecutive
+outputs per strip. The integer tap peak is seven and the
+integer input peak is $D$. Require exact values throughout
+both boxes. One slot multiplies an activation feature by a
+fixed linear form $\ell$ of the nine taps. It contributes
+along a fixed real direction over all $NW$ outputs.
+Slots may have separate directions. The inverse uses linear
+combinations. An ordinary issue can accommodate at most two
+slots per input channel in the reference comparison.
+
+Require integral transformed weights of magnitude at most 127.
+The number of slots is $M=dL+e$ where $d=3N$.
+The input dimension~\cite{load} forces $e\ge0$. Write $B=\lfloor127/D\rfloor$.
+
+\begin{theorem}\label{main}
+Even with free activation features,
+\[
+                     e\ \ge\ \frac{2N}{5}(W-13).
+\]
+If activation features are themselves integer linear forms
+with magnitude at most 127, then
+\[
+ e\ge \frac{d}{12}(W-2-\log_2 B)\qquad (B\ge1).
+\]
+For $W=4$ and $B\le9$ the sharper conclusion is $e>d/512$.
+\end{theorem}
+
+For example, at $W=64$ the required excess exceeds ten percent
+of the input dimension. At $W=4,D=14$ even an arbitrarily large
+batch needs more than $9N+3N/1024$ two-slot issues. The small
+second margin distinguishes linear from sublinear extra work.
+It is not a useful performance estimate.
+
+\newpage
+\section{Measuring deviations from the target}
+
+Represent the response as a matrix with $NW$ rows and nine tap
+columns. The target space $S$ contains the matrices
+\[
+                 H(x)_{nj,cu}=x_{nc,j+u}
+\]
+for strip $n$, output $0\le j<W$, tap row $1\le c\le3$ and
+offset $0\le u\le2$. Thus $\dim S=dL$ and $S$ is exactly
+the kernel of the difference operator
+\[
+        (\Delta Y)_{nj,cu}=Y_{n,j+1,cu}-Y_{nj,c,u+1},
+        \quad 0\le j<W-1,\quad 0\le u<2 .
+\]
+Let $T$ map the $M$ slot coefficients to their combined
+matrix. Its columns are $v_i\otimes\ell_i$.
+The image contains $S$ by correctness on coordinate inputs
+and taps. Consequently
+\[
+ t=\rank(\Delta T)\le e,\qquad
+ \dim\ker T=e-t,\qquad \rank T=dL+t .
+\]
+
+\paragraph{Two kinds of slots.}
+For a spatial vector $v$ write $v_-$ for its first $W-1$
+entries of each strip and $v_+$ for its last $W-1$.
+Define $\ell_-,\ell_+$ in the same way on the three tap
+rows. One column of $\Delta T$ is
+\[
+                   v_+\otimes\ell_- - v_-\otimes\ell_+.
+\]
+If the two tap parts are dependent and $\ell\ne0$, its
+rows have a common ratio $p=[a:b]$, that is,
+$\ell=\lambda\otimes(a^2,ab,b^2)$ including the endpoint
+$a=0$. Call these the point slots. Use primitive integer
+coordinates since the original tap coefficients are integral.
+The three monomials have greatest common divisor one, so
+$\lambda$ is integral. The weight box forces
+\[
+                   a^2+\abs{ab}+b^2\le18.
+\]
+The only possible points are zero, infinity, $\pm1$, $\pm2$,
+$\pm1/2$, $\pm3$ and $\pm1/3$. Let $P=12$. All other slots,
+including zeros, form the remaining group.
+
+\paragraph{Spatial support of deviations.}
+Let $g$ be the rank of the differences of all point slots.
+Let $s$ be the dimension spanned by the spatial columns of
+all difference matrices. Extend a basis of $g$ point
+differences by $t-g$ other differences. Point differences
+have matrix rank at most one, the others at most two. Hence
+$s\le 2t-g$. For every nonzero remaining slot both $v_-$
+and $v_+$ belong to this spatial span by independence of the
+two tap parts.
+
+\newpage
+\section{The cost of a finite set of directions}
+
+Let $t_p$ be the difference rank for the group at $p$.
+Write the point difference space as the sum of spaces
+$A_p\otimes(a,b)$ after permuting the indices, so
+$A_p\subseteq\RR^{N(W-1)}\otimes\RR^3$,
+$\dim A_p=t_p$. Put $r=\dim\sum A_p$. Then
+\[
+ s\le r+2(t-g).
+\]
+Indeed each $A_p$ is generated by simple tensors
+$z\otimes\lambda$ from the point slots. Pick a basis among
+them. The spatial factors of these $r$ basis tensors span
+all the spatial columns of the point differences.
+
+\begin{lemma}
+For $P=12$ we have $\sum_p t_p\le6g$ and
+$\sum_p t_p+3s\le15t/2$.
+\end{lemma}
+\begin{proof}
+Two distinct points give independent last factors, so their
+dimensions sum to at most $g$. Average over all pairs.
+For the second bound let $\delta_p$ be the dimension lost
+from $\sum A_p$ on deleting $p$. Contract the point difference
+space against a linear functional annihilating $(a,b)$ only
+at that point. The image has dimension $r-\delta_p$, and the
+kernel contains its $t_p$ dimensions. Thus
+$t_p\le g-r+\delta_p$.
+
+Choose $\delta_p$ basis vectors in $A_p$ independent modulo
+the other spaces. These choices for all points are jointly
+independent. Quotienting the sum by the span of all
+$A_p\cap\sum_{q\ne p} A_q$ leaves exactly these unique
+directions. Indeed each $A_p$ is the sum of its intersection
+and its chosen complement, and projection modulo the other
+spaces detects that complement. With $\delta=\sum\delta_p$,
+the chosen vectors contribute at most $\delta$ dimensions
+to the point difference space, and the shared part at most
+$2(r-\delta)$. Hence $g\le2r-\delta$. This yields
+\[
+     \sum_p t_p\le P(g-r)+2r-g=11g-10r .
+\]
+Since $r\ge g/2$,
+$\sum t_p+3s\le11g-7r+6(t-g)\le15t/2$.
+\end{proof}
+
+Each point group spans at most $d+t_p$ response dimensions.
+Its intersection with $S$ has a common geometric ratio along
+the spatial line and hence at most one parameter per strip
+and tap row. For the remaining group, its intersection with
+$S$ is determined by the first $W-1$ sites per row, each
+row vector in the $s$-dimensional spatial span, and the three
+remaining sites. Its total dimension is at most $3s+9N+t$.
+Thus $dL+t\le Pd+15t/2+9N+t$, proving the first bound.
+\newpage
+\section{How many roots survive extra slots?}
+
+Now assume integer linear activation features with coefficient
+matrix $Z$ of size $M\times dL$. Their row sums of absolute
+values are at most $B$. The identity $TZ=H$ holds on the
+entire real space by linear extension. For $p=[a:b]$ put
+$u_L(p)=(a^{L-1},a^{L-2}b,\ldots,b^{L-1})$. Choose a set
+$J$ of $d$ rows of $Z$ such that
+\[
+        F(p)z=Z_J(z\otimes u_L(p)),\qquad z\in\RR^d
+\]
+is an invertible matrix in $z$ at $p=[1:0]$. This is possible
+since $Z$ is injective. Its determinant $f$ is a nonzero
+integer form of degree $n=d(L-1)$ and is nonzero at zero.
+
+For each point $p$ take its $n_p$ slots outside $J$.
+Within their coordinate space, at least $n_p-t_p$ dimensions
+of vectors $c$ satisfy $\Delta T c=0$. Each such $Tc$ is
+$H(z\otimes u_L(p))$ for some $z$, by the common tap ratio.
+Write $h_p$ for the dimension of $\ker T$ supported on those
+slots. The obtained $z$ span at least $n_p-t_p-h_p$ dimensions.
+On this space $F(p)z$ belongs to the projection of $\ker T$
+onto $J$, because $Z(z\otimes u_L(p))-c$ belongs to that
+kernel and $c_J=0$. Its projected dimension is at most
+$e-t-h_p$. Thus
+\[
+                  \dim\ker F(p)\ge n_p-t_p-(e-t).
+\]
+
+A nullity of $m$ forces the primitive linear factor $aY-bX$
+to divide $f(X,Y)$ at least $m$ times. Change columns to
+expose $m$ vanishing columns at the point. For the remaining
+nonpoint slots outside $J$, their number $n_*$ is at most
+$6s+e$. To see this, both the first and the last $W-1$ sites
+of every row of a response in $S$ from those slots belong
+to the spatial span. These cover the entire input since
+$W\ge4$. Hence at most $6s$ dimensions survive, with at most
+$t$ more outside $S$ and $e-t$ in the kernel.
+
+There are $n+e$ slots outside $J$. Taking just the guaranteed
+positive nullities gives at least
+\[
+ n+e-n_*-\sum_p t_p-P(e-t)
+ \ \ge\ n-6(2t-g)-6g-12(e-t)=n-12e
+\]
+linear factors, counting at most $d$ at any point. None is
+at zero. This argument permits exact cancellation between
+slots that do not individually satisfy the shift equations.
+
+\newpage
+\section{Converting roots into an operand bound}
+
+On the complex unit circle $\abs{f(1,z)}\le B^d$ by the row
+norm bound and Hadamard's inequality. Divide out the counted
+primitive factors. The residual form is integral by primitivity
+of the product, and is nonzero at zero. For each factor
+$a z-b$, exchange its two coefficients if needed so that
+the constant has the larger magnitude. Its modulus on the
+circle is unchanged. The resulting polynomial has constant
+of magnitude at least the product of the heights
+$\max(\abs a,\abs b)$. The maximum modulus dominates the
+constant by averaging over the circle. Only infinity and
+$\pm1$ have height one. Thus
+\[
+                B^d\ge 2^{n-12e-3d},
+\]
+as claimed.
+
+\paragraph{Four outputs.}
+Here $n=5d$. Suppose $e\le d/512$. The determinant retains
+at least $5d-12e$ factors. At $z=\mathrm i$ the cheapest
+point lengths outside zero are $1,\sqrt2,\sqrt2,\sqrt5,\sqrt5$
+with at most $d$ copies of each. Thus the product of the
+retained lengths is at least $10^d\,5^{-6e}$.
+
+The residual form may vanish at $\mathrm i$. If it does so
+to order $v$, it contains $(1+z^2)^v$ after dehomogenizing,
+so $v\le6e$. Its first nonzero Taylor coefficient there has
+magnitude at least $2^v$, since the remaining nonzero
+Gaussian integer has magnitude at least one.
+The sum of absolute coefficients of $f$ is at most $B^d$
+by expanding the determinant and bounding each row by its
+full coefficient sum. Comparison of Taylor coefficients gives
+\[
+          (10/B)^d\le 5^{6e}\binom{5d}{v}2^{-v}.
+\]
+For $v>0$ use $\binom{5d}{v}\le(5\exp(1)d/v)^v$,
+from the exponential series. The resulting bound on the
+binomial factor divided by $2^v$ increases up to $3d/256$
+on the interval in question. Including $v=0$ we obtain
+\[
+  (10/B)^d \le (5\cdot640)^{3d/256}
+                  <2^{9d/64}<(10/9)^d .
+\]
+This contradicts $B\le9$ and completes the proof.
+
+\paragraph{Scope.}
+The short-strip argument extends the activation minor
+of~\cite{width} to nonminimal programs. The long-strip weight
+bound allows nonlinear input features. Both use a universal
+filter box, an exact linear inverse and one fixed program.
+The slot counts add over channels if each feature belongs to
+one channel and taps vary independently. Exact width
+restrictions for trained banks, modular inverses and end-to-end
+service require separate arguments.
+
+\begin{thebibliography}{2}
+\bibitem{width} Core note 191, \emph{A byte limit on arithmetic
+minima across batched strips}. Primitive factors at equality
+and a feasible two-output construction.
+\bibitem{load} Core note 190, \emph{The exact exchange budget
+at minimum matrix work}. Response space and the real control.
+\end{thebibliography}
+\end{document}

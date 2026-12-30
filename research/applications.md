@@ -8,6 +8,18 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## When extra products cannot be amortized
+
+[Proof](results.md#extra-products-under-bounded-matrix-operands) · [Real control](#when-balancing-two-matrix-units-doubles-traffic)
+
+With a universal three by three filter of peak seven and signed
+weight bytes, a strip of 64 outputs costs at least 20.4 additional
+products beyond 198 per channel on average, even with arbitrary
+activation features. For four outputs and linear activation bytes
+at peak 14, the excess exceeds 3N/512 slots for N strips. The latter
+margin only excludes sublinear excess. Neither estimate establishes
+a time advantage, or a lower bound for a single trained filter.
+
 ## Which strip costs survive byte operands
 
 [Width proof and six-issue table](results.md#a-byte-limit-on-arithmetic-minima-across-batched-strips) · [Real control](#when-balancing-two-matrix-units-doubles-traffic)

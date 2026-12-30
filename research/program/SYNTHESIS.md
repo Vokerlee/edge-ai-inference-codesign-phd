@@ -34,6 +34,9 @@ construction cannot certify byte feasibility or a full rectangle.
 [The determinant test](history/V1.md#v1-073) excludes four outputs
 at the product minimum for peak 14 but permits a six-issue
 integer construction on two outputs.
+[Shift identities](history/V1.md#v1-074) bound what extra
+products can repair. At peak 14 even mixed batches incur
+an excess proportional to the request count.
 
 [One path for two readers](history/V5.md#v5-050) closes the gap
 between a prescribed delay and a constructive cell schedule. A
