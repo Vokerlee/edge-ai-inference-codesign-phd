@@ -7,6 +7,32 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Weight residency and record lifetime
+
+[Proof](../notes/core/weight-residency-for-retained-activations.pdf) · [TeX](../notes/core/weight-residency-for-retained-activations.tex) ·
+[Bank and timing comparison](applications.md#when-two-weight-contexts-suffice) ·
+[Support price](#joint-support-of-a-matrix-issue)
+
+Each site visits fixed source and consumer panels once. A source
+can leave a record for any subset of its compatible consumers.
+There is no other transfer, order constraint or inter-site coding.
+For each consumer subset X let N(X) contain all its possible sources.
+With fixed positive record capacity, R resident weight panels suffice
+for a bounded number of panel loads precisely when
+
+```
+|X| ≤ (R − 1) |N(X)| for every X.
+```
+
+Match consumers to R − 1 copies of each source. A source and its
+assigned consumers can run on every site with one record. If the
+assignment fails, every site must carry a live record across a change
+of resident set. With m sites and D records this requires at least
+ceil(m/D) changes. In a separate linear coding model a fixed run of
+B saturated issues covering u inputs on a K-slot path needs at least
+B max(0,u − K) initially available scalars. A capacity that suffices
+for one site need not support a long stationary run.
+
 ## Joint support of a matrix issue
 
 [Proof](../notes/core/joint-support-and-a-retained-activation-strip.pdf) · [TeX](../notes/core/joint-support-and-a-retained-activation-strip.tex) ·

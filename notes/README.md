@@ -128,6 +128,7 @@ Step 150 tests this deadline at the final clipped reader, with position-dependen
 Step 151 separates steering the output lanes from splitting the reduction. Identical channel spectra can require different interfaces.
 Step 152 tests filter factors on the trained Swin2SR convolution before pixel shuffle and distinguishes complete panels from arbitrary assignments.
 Step 153 derives an exact group price for a pointwise layer. Equal pairwise overlaps on both sides can hide the need to retain inputs.
+Step 154 derives when keeping several weight panels resident prevents repeated loads. It prices the activation lifetime, bank copies and a competing port.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -369,6 +370,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 151. [Independent column routes and shared activation slots](core/independent-column-routes-and-shared-activation-slots.pdf) · [TeX](core/independent-column-routes-and-shared-activation-slots.tex) | A bound on coincident first coefficients prices independent output bases sharing one input. An address-only program reaches the optimum in the aligned single-tap case. Dense filters can also separate the choices. |
 | 152. [Counting filter factors before pixel shuffle](core/counting-filter-factors-before-pixel-shuffle.pdf) · [TeX](core/counting-filter-factors-before-pixel-shuffle.tex) | A rational broadcast space limits the filters served together. Swin2SR requires at least 536 slots across two issues serving all readers once. Independent channel prices leave variable rates open. |
 | 153. [Joint support and a retained activation strip](core/joint-support-and-a-retained-activation-strip.pdf) · [TeX](core/joint-support-and-a-retained-activation-strip.tex) | A common-input criterion, an issue gap that grows with the number of sites and a tight 24-byte alternative on constructed masks. |
+| 154. [Weight residency for retained activations](core/weight-residency-for-retained-activations.pdf) · [TeX](core/weight-residency-for-retained-activations.tex) | A source assignment sets the resident panel count at bounded record capacity. On the constructed layer a second read path ties the retained design. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

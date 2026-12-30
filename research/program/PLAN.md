@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a retained input survive the cost of changing weight panels?
-- **Known.** [A group price](../results.md#joint-support-of-a-matrix-issue) gives a proportional excess for a common broadcast. [One strip](../applications.md#reusing-one-strip-on-half-the-columns) restores saturation with 24 retained bytes for a single site.
-- **Next.** Derive the trade between panel lifetime, stored activations and read service. Compare the same matrix budget with retiled ordinary service and independent delivery. Distinguish array issues from a complete schedule.
-- **Stop.** A priced feasible region or a competing schedule that withdraws the retention argument. Do not equate constructed masks with evidence of a deployed gain.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can the receiving error budget decide when packing smaller codes replaces a wider input path?
+- **Known.** [Joint support](../results.md#joint-support-of-a-matrix-issue) prices exact inputs. [Retention](../applications.md#when-two-weight-contexts-suffice) and extra reads can tie. Exact service may be unnecessary after quantization.
+- **Next.** Derive a common distortion criterion for omission, precision and input selection. Give the same target to fixed and heterogeneous allocations. Identify which receiver or hardware constraint changes the decision.
+- **Stop.** A sharp condition with a constructive boundary or evidence that the comparison reduces to a known scalar rule. Do not select tolerances after observing the result.
 
 ## Questions for the defense
 
@@ -19,7 +19,7 @@
 | [V2 · Unity](ASSESSMENT.md#v2) | Pair witnesses can disagree. | Preserve one common schedule. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Swin2SR excludes complete pairs. | Full rate with irregular service is open. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
-| [V5 · Application](ASSESSMENT.md#v5) | Retained inputs restore issue rate. | Charge lifetime and service. |
+| [V5 · Application](ASSESSMENT.md#v5) | Sources set residency. Extra reads can tie. | Transfer to a real graph. |
 
 ## From a fixed issue count to a device choice
 

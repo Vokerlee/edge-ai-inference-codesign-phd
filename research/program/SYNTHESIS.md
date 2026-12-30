@@ -49,8 +49,12 @@ after the compiler optimizes the grouping. [Two masks](../applications.md#reusin
 with the same overlaps on both sides separate ordinary and retained
 service. The extra issue count grows with the number of sites.
 This answers a structural question left open by local tests.
-It does not settle the earlier trained convolution or the cost
-of holding values while weights change.
+The earlier trained convolution remains open. To price retention
+on the pointwise construction, [choose which panel supplies each
+record](../results.md#weight-residency-and-record-lifetime).
+With two legal sources the same record need not survive a change
+of weight contexts. [Banked service](../applications.md#when-two-weight-contexts-suffice)
+then meets the target. An extra read path can tie it.
 
 ## Does exact width still matter at a nonlinear reader?
 

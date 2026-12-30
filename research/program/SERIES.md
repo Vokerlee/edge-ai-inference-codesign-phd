@@ -96,7 +96,7 @@ static control and has a justified receiver tolerance.
 
 **Status.** consolidated
 
-**Conclusion.** [One assignment](history/V1.md#v1-042) minimizes equal-alphabet storage. [Two cuts](history/V5.md#v5-014)
+**Conclusion.** [One plan](history/V1.md#v1-042) minimizes slots at equal alphabets. [Two cuts](history/V5.md#v5-014)
 price handover, [five](history/V2.md#v2-180) wiring.
 [Overlap](history/V5.md#v5-012) can erase or
 [preserve a gain](history/V2.md#v2-186).
@@ -119,11 +119,11 @@ price handover, [five](history/V2.md#v2-180) wiring.
 **Defense impact.** [Codes](history/V5.md#v5-015), [width](history/V4.md#v4-024) and [return](history/V5.md#v5-016) constrain
 [layouts](history/V2.md#v2-181) and [queues](history/V5.md#v5-017).
 [Slots](history/V2.md#v2-182) trade for flags. [Folding](history/V5.md#v5-018) changes service.
-[Spatial admission](history/V5.md#v5-009) uses masks and weights.
-[Serial issue](history/V5.md#v5-010) reproduces the same state.
+[Admission](history/V5.md#v5-009) uses masks and weights.
+[Serial](history/V5.md#v5-010) ties.
 
 [LTX](history/V3.md#v3-008) benefits from retention.
-[One weight slot](history/V1.md#v1-033) gives an exact panel trade.
+[One slot](history/V1.md#v1-033) prices panels.
 [Store split](history/V4.md#v4-022) and [resident returns](history/V4.md#v4-023)
 are substitutes.
 [Roles](history/V1.md#v1-034) depend on load cost.
@@ -131,7 +131,8 @@ are substitutes.
 [Shared inputs](history/V2.md#v2-176) may double peak storage.
 [Joint residency](history/V5.md#v5-011) prices replay.
 [Lifetimes](history/V5.md#v5-013) can force switches.
-[Recycling](history/V5.md#v5-040) saves a panel.
+[Reuse](history/V5.md#v5-040) saves a panel.
+[Sources](history/V5.md#v5-043) set residency.
 
 **Limit.** [Staging](history/V3.md#v3-009) and [suffix placement](history/V3.md#v3-011)
 need timely ports and live sums elsewhere.
