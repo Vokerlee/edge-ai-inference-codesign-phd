@@ -15,6 +15,10 @@ challenge a premise, recover a number or test a change of scope.
 [A complete decision](derivations/early-matrix-work.md)
 connects the numerical question to instruction budgets and
 a condition for rejecting a hardware change.
+[Two matrix halves](../results.md#exchange-before-a-quantized-return)
+show how the same device can require independent destinations
+for one graph and a local exchange for another. The reader
+and its deadline determine which alternative is sufficient.
 
 ## Which costs can share a budget?
 

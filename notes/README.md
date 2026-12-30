@@ -111,6 +111,7 @@ Step 133 constructs an ordinary program that ties the paired issue count on comp
 Step 134 tests which filter directions must survive a tolerance on the rounded output.
 Step 135 uses the site access graph when an affine replacement can change by position.
 Step 136 trades reduction depth for array width while allowing cached input forms.
+Step 137 derives the required exchange between the two reductions from the receiving operation.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -335,6 +336,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 134. [When a final code tolerance still forces filter rank](core/when-a-final-code-tolerance-still-forces-filter-rank.pdf) · [TeX](core/when-a-final-code-tolerance-still-forces-filter-rank.tex) | A test across channels survives one code of slack. Identical channel spectra permit opposite decisions about replacing a spatial filter by a pointwise one. |
 | 135. [From rounded output slack to a spatial issue bound](core/from-rounded-output-slack-to-a-spatial-issue-bound.pdf) · [TeX](core/from-rounded-output-slack-to-a-spatial-issue-bound.tex) | A spanning forest of input sites turns error limits after the reader into a lower bound without requiring a stationary replacement. |
 | 136. [When reshaping a matrix array cannot replace a second return](core/when-reshaping-a-matrix-array-cannot-replace-a-second-return.pdf) · [TeX](core/when-reshaping-a-matrix-array-cannot-replace-a-second-return.tex) | A delivery cap forces a basis. Counting its uses excludes all fixed single-direction rectangles for a filter family. Two independent blocks match the paired control. |
+| 137. [How a late reader changes the link between matrix halves](core/how-a-late-reader-changes-the-link-between-matrix-halves.pdf) · [TeX](core/how-a-late-reader-changes-the-link-between-matrix-halves.tex) | A known shift needs one internal bit in the example. A late comparison requires both directions. Two simultaneous bits recover the sum. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

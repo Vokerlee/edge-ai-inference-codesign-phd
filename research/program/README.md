@@ -7,6 +7,14 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+### When must two reductions communicate?
+
+[One interface for several readers](../results.md#exchange-before-a-quantized-return)
+relates input delivery, return fields, rounding and the time
+when a second score is known. Two decision bits of the same
+width can force different link directions. Delaying the first
+result can also remove the need for the link.
+
 ### Can a final code require two independent returns?
 
 [The receiver theorem](../results.md#when-final-codes-identify-a-row)
