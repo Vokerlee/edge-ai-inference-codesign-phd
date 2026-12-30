@@ -1,5 +1,9 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+[Multiple-output word lengths](../papers/2006-chan-multiple-output-wordlengths.md)
+provide a variance-based allocation baseline. Require an explicit error
+criterion and a cost for rounding to realizable alphabets.
+
 [Reznik](../papers/2010-reznik-discrete-probability-quantization.md)
 gives the fixed-total probability control. Compare it with
 separate coefficient and accumulator limits before attributing

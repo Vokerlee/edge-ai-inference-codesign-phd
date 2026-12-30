@@ -1,5 +1,9 @@
 # 09 — Adaptive low-rank activation computation
 
+[Multi-criteria reduction](../papers/2019-tantipongpipat-multicriteria-dimensions.md)
+separates a shared projection from its convex relaxation. Check which
+one a channel-group instruction can actually implement.
+
 Additional comparator: [Low-rank certification information](../papers/2026-liu-low-rank-certification-information.md) — Validation reuse and stopping costs have explicit oracle and candidate-independence assumptions.
 
 Additional comparator: [Quadratic-form sketches](../papers/2015-andoni-sketching-quadratic-forms.md) — Prepared PSD summaries and the query/guarantee model are existing foundations for receiving-energy observations.
