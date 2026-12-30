@@ -7,6 +7,12 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+### Does the rank of the answers fix the minimum width?
+
+[Relative softmax comparisons](../results.md#relative-score-precision-at-equal-linear-rank)
+show how adding dependent requests changes the admissible errors.
+Exact reconstruction from a basis need not preserve a tolerance.
+
 ### What can all smaller reader tests miss?
 
 [The joint range](../results.md#packet-width-from-the-joint-range-of-linear-readers)

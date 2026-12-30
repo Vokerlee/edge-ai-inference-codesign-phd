@@ -1,0 +1,248 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\osc}{osc}
+\setlength{\emergencystretch}{2em}
+\title{Relative score precision at equal linear rank\\
+\large The cost of comparing every pair after normalization}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A row of attention scores can be used to compare candidates with
+one reference or to compare any pair. Both tasks are invariant to
+a common shift. In exact arithmetic either set of answers determines
+the other. With a fixed error on each requested answer, they can
+have different minimum packet lengths even for arbitrary decoders.
+
+\section{Observation and error}
+
+Let $n\ge3$ logits $z_i$ vary independently in $[-R,R]$,
+$R>0$. Exclude masked positions. The positive softmax probabilities
+are $\pi_i=\exp(z_i)/\sum_j\exp(z_j)$. Use natural logarithms for
+probabilities and base two for bit counts. A reader asks for
+\[
+               \log(\pi_i/\pi_j)=z_i-z_j
+\]
+within absolute error $\tau=2R/L$, $L=2^p$, $p\ge1$ an integer.
+This bounds the multiplicative distortion of each requested ratio
+by a factor $\exp(\tau)$ in either direction. For a common positive
+probability estimate the maximum pair error is the Hilbert
+projective distance~\cite{cohen}. We even allow a decoder to
+give mutually inconsistent pair answers in our lower bound.
+
+In the \emph{reference} problem only $(i,n)$ is requested,
+$i<n$. In the \emph{all-pair} problem all $(i,j)$ are requested.
+One fixed-width packet is formed before the choice of pair.
+A deterministic decoder receives only the packet and the request.
+The exact answer maps both have rank $r=n-1$ as functions of the
+logits. Subtracting two approximate reference answers can incur
+twice the admissible error.
+
+\begin{theorem}\label{main}
+At common tolerances the minimum widths are as follows.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Logits $n$ & Precision $p$ & Reference bits & All-pair bits
+& Separate logit fields $np$\\
+\midrule
+8 & 4 & 25 & 29 & 32\\
+64 & 8 & 448 & 505 & 512\\
+\bottomrule
+\end{tabular}
+\end{center}
+For every $n\ge3$, reference answers require at most $rp$ bits.
+All pairs require at least $rp+1$. The latter minimum is exactly
+$rp+1$ for fixed $n$ and sufficiently large $p$.
+\end{theorem}
+
+\section{One range, two error bodies}
+
+Rescale to $x_i=(z_i+R)/\tau$ in $[0,L]$. Put
+$d_i=x_i-x_n$ for $i<n$, with $d_n=0$. Define
+\[
+  \osc(d)=\max_{1\le i\le n} d_i-\min_{1\le i\le n} d_i,\qquad
+  K=\{(d_1,\ldots,d_r):\osc(d)\le1\}.
+\]
+The range of $d$ is exactly $LK$, since adding a common shift
+can put any such configuration in $[0,L]$. The volume of $K$
+in the $r$ free coordinates is $n$. In the region where the
+anchor $d_n=0$ is minimal the free coordinates form $[0,1]^r$.
+Choosing another minimal index merely changes the reference by
+an integer linear map with integer inverse, preserving volume.
+These $n$ regions overlap only on tie planes.
+
+A reference packet label covers at most a box of side two.
+Therefore the number of labels is at least $n(L/2)^r$. This
+inequality is strict. The facet $d_1-d_2=L$ has positive
+$(r-1)$-dimensional area. In case of volume equality every
+covering box would lie inside $LK$, and no finite number of
+such boxes can cover this oblique facet~\cite{range}.
+
+For all pairs the shape changes. For a given packet, intersect
+$LK$ with all closed strips corresponding to its answers within
+one scaled unit. The resulting convex set $C$ contains every
+source point that could have sent the packet. Its half-difference
+$(C-C)/2$ is contained in $K$, since the difference in each
+pair answer between two feasible inputs is at most two.
+Brunn--Minkowski~\cite{klain} gives
+\[
+      \operatorname{vol} C\le\operatorname{vol}((C-C)/2)
+         \le\operatorname{vol} K .
+\]
+If equality holds throughout, $C$ has positive volume, and $C$
+and $-C$ are homothetic with equal volume. Thus $C$ is centrally
+symmetric. Compact convex containment with equal positive volumes
+then implies that $C$ is a translate of $K$.
+
+\begin{lemma}
+For $r\ge2$ and $L>1$, finitely many translates of $K$ with
+disjoint interiors cannot tile $LK$.
+\end{lemma}
+
+\begin{proof}
+Suppose they can. On the facet $d_1=L$, the other free coordinates
+form $[0,L]^{r-1}$. Every tile $c+K$ reaching this plane has
+$c_1=L-1$ and cuts out a unit cube in that facet, with lower
+corner $(c_2,\ldots,c_r)$. Consider a line across the facet
+parallel to its first free axis, avoiding all transverse cube
+boundaries. It must pass from one cube to another because $L>1$.
+At an adjacent pair the corresponding translation vectors differ
+by one in the line direction, by less than one in every transverse
+direction, and by zero in coordinate one and the anchor. Their
+difference has oscillation strictly below two, so their midpoint
+lies inside both full-dimensional tiles. This contradicts disjoint
+interiors. In dimension two the line is the whole facet.
+\end{proof}
+
+Consequently $L^r$ all-pair labels do not suffice. Equality in
+the volume bound would force exactly that tiling. This proves
+the strict $rp+1$ lower bound without requiring the decoder to
+output a probability vector.
+
+\section{Constructive upper bounds}
+
+\paragraph{Reference.}
+Round each $d_i$ to the nearest odd integer in $[-L+1,L-1]$,
+breaking ties towards zero and choosing $+1$ at zero. Each error
+is at most one. This alone gives $rp$ bits.
+All rounded values have range at most $L$. Indeed a larger
+range would be at least $L+2$ and would require two outward
+ties at opposite extremes, impossible under this convention.
+Put $a=L/2$. In alphabet indices $0,\ldots,L-1$ the range is at
+most $a$. The number of allowed index sequences is
+\[
+             M=(L-a)(a+1)^r-(L-a-1)a^r.                         \tag{1}
+\]
+For each minimum below $L-a-1$ there are $(a+1)^r-a^r$ sequences.
+All higher minima together give $(a+1)^r$. This also gives a
+ranking procedure by grouping on the minimum and excluding
+sequences that omit it.
+
+\paragraph{All pairs.}
+Remove the mean to obtain $v_i=x_i-\sum_j x_j/n$.
+Start at $q_i=\lfloor v_i\rfloor$. Round up the
+$-\sum_i q_i$ largest fractional parts, with smaller $v_i$
+first on ties and a fixed index order thereafter. This is
+balanced rounding to the sum-zero integer lattice, related to
+the classical nearest-point algorithm for $A_{n-1}$~\cite{cs}.
+It uses one sum and a selection over the components.
+Write $q$ for the final integer vector. Then
+\[
+              \sum_i q_i=0,\qquad
+              \osc(v-q)\le1,\qquad \osc(q)\le L.                \tag{2}
+\]
+Here oscillation uses all $n$ entries, without appending an anchor.
+The residuals of the rounded-up entries are their fractions minus
+one. Every such fraction is at least every fraction left unrounded.
+This proves the error bound. An output difference of $L+1$
+would require input difference exactly $L$, equal fractions
+and rounding only the larger entry up. The tie rule forbids it.
+Decode the requested log ratio as $\tau(q_i-q_j)$. These answers
+are consistent with a single softmax of $\tau q$.
+
+For an exact count set $t_i=q_i-\min_j q_j$. The resulting
+tuples have $0\le t_i\le L$, minimum zero and sum zero modulo $n$.
+Conversely subtract the mean of any such tuple. Its centered
+version is integral and is obtained without rounding error by
+taking $x=t$. Thus these are precisely the codewords.
+Let $N$ be their number. If $n$ divides $L$, then
+\[
+                 N=\frac{(L+1)^n-L^n+n-1}{n}.                  \tag{3}
+\]
+To see this, count residues of sums. A digit in $1,\ldots,L$
+has a uniform residue. In $0,\ldots,L$ it is either that digit
+or the extra zero. Every choice except the all-zero tuple
+with a specified nonempty set of nonzero positions yields
+uniform sums. Include the all-zero tuple and subtract the
+sequences with no zero to obtain (3).
+
+For any $n$, lexicographic coding requires only counts of suffixes
+indexed by remaining length, required residue and whether zero
+is still needed. With no remaining entries the count is one
+exactly when no zero is needed and the residue is zero. Otherwise
+sum over possible next digits, subtracting each digit modulo $n$
+and removing the zero requirement when appropriate. Prefix sums
+of these counts implement ranking and inversion. This is a
+finite encoder, not a constant-latency claim.
+
+For fixed $n$, an elementary upper estimate is also useful.
+Choose a position for a minimum. Among the remaining positions
+give $n-2$ arbitrary digits and constrain the final digit by
+its residue. Hence
+\[
+        N\le n(L+1)^{n-2}(\lfloor L/n\rfloor+1).
+\]
+The right side divided by $L^r$ tends to one as $p$ grows.
+Eventually $N\le2L^r$, proving the last claim of
+Theorem~\ref{main}.
+
+\section{Exact examples and interpretation}
+
+The following integer inequalities give the finite examples.
+For $n=8$, $L=16$ the reference volume bound is strictly above
+$8\cdot8^7=2^{24}$. Equation (1) gives
+$8\cdot9^7-7\cdot8^7<2^{25}$. For $n=64$, $L=256$ the analogous
+lower bound exceeds $64\cdot128^{63}=2^{447}$ and (1) gives
+$128\cdot129^{63}-127\cdot128^{63}<2^{448}$.
+The all-pair counts from (3) satisfy
+\[
+ \frac{17^8-16^8+7}{8}\le2^{29},\qquad
+ \frac{257^{64}-256^{64}+63}{64}\le2^{505}.
+\]
+Together with the strict volume bounds these prove the table.
+
+In the 64-logit case four independently addressed reference
+records total 1,792 bits, compared with 2,020 for all pairs.
+One 256-byte unit fits either choice. The change in exact local
+width need not change the transfer count. A tolerance on a later
+weighted value sum may make many pair errors irrelevant.
+The log-ratio criterion is appropriate only where relative
+probabilities are themselves required or a separate transfer
+argument justifies them. Finite logits on a restricted grid,
+masked positions and an input-dependent range header all change
+the comparison.
+
+\small
+\begin{thebibliography}{4}
+\bibitem{cohen} S. N. Cohen and E. Fausti.
+\href{https://arxiv.org/html/2309.02413v2}{Hyperbolic contractivity and
+the Hilbert metric on probability measures}, Definition 2.1.
+\bibitem{klain} D. A. Klain.
+\href{https://faculty.uml.edu/dklain/Klain-BMI.pdf}{On the equality
+conditions of the Brunn--Minkowski theorem}. Proc. AMS 139 (2011),
+3719--3726, equation (1) and equality condition.
+\bibitem{cs} J. H. Conway and N. J. A. Sloane.
+\href{https://neilsloane.com/doc/Me83.pdf}{Fast quantizing and decoding
+algorithms for lattice quantizers and codes}. IEEE Trans. Information
+Theory 28(2), 227--232, 1982, Algorithm 5.
+\bibitem{range} \textit{Packet width from the joint range of linear
+readers}. Core note 166. Oblique facets in a full row rank problem.
+\end{thebibliography}
+\end{document}

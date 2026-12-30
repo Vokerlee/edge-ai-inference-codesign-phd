@@ -8,6 +8,23 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## When relative comparisons cost more
+
+[Packet and proof](results.md#relative-score-precision-at-equal-linear-rank)
+
+The tolerance for each requested log ratio is the same in
+both columns. Each field must answer a query chosen after encoding.
+
+| Number of bounded logits | Precision parameter p | Reference bits | All-pair bits |
+|---|---:|---:|---:|
+| 8 | 4 | 25 | 29 |
+| 64 | 8 | 448 | 505 |
+
+The all-pair task permits the same hidden shift but demands
+consistent accuracy on more differences. Four records of 64
+logits fit in one 256-byte unit either way. The extra bits
+alone do not establish another transfer.
+
 ## Identical triples, different packets
 
 [Width proof and explicit matrices](results.md#packet-width-from-the-joint-range-of-linear-readers)

@@ -174,6 +174,7 @@
 | 2011 | [Simultaneous Modular Reduction and Kronecker Substitution for Small Finite Fields](../papers/2011-dumas-kronecker-packing.md) | [08](../topics/08-accumulation-and-block-scaling.md) · [10](../topics/10-fast-matrix-multiplication.md) |
 | 2011 | [Finding Structure with Randomness: Probabilistic Algorithms for Constructing Approximate Matrix Decompositions](../papers/2011-halko-randomized-decompositions.md) | [09](../topics/09-adaptive-low-rank-computation.md) |
 | 2011 | [Block Floating Point Interval ALU for Digital Signal Processing](../papers/2011-hattangady-bfp-interval-alu.md) | [02](../topics/02-matrix-multiplier-architectures.md) · [08](../topics/08-accumulation-and-block-scaling.md) |
+| 2011 | [On the Equality Conditions of the Brunn–Minkowski Theorem](../papers/2011-klain-brunn-minkowski-equality.md) | [15](../topics/15-accelerator-memory-and-execution.md) |
 | 2011 | [Performing Arithmetic Operations on Round-to-Nearest Representations](../papers/2011-kornerup-rn-arithmetic.md) | [04](../topics/04-dynamic-activation-quantization.md) · [08](../topics/08-accumulation-and-block-scaling.md) |
 | 2011 | [Distributed Scalar Quantization for Computing](../papers/2011-misra-functional-scalar-quantization.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2011 | [Source Coding With a Side Information “Vending Machine”](../papers/2011-permuter-side-information-vending.md) | [12](../topics/12-adaptive-execution-control.md) |

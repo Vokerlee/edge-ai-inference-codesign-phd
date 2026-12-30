@@ -48,7 +48,8 @@ can fail exact service even with unlimited batching.
 
 **Status.** consolidated
 
-**Conclusion.** [Details](history/V2.md#v2-213) hide a shift.
+**Conclusion.** [Extra pairs](history/V2.md#v2-214) can cost bits.
+[Details](history/V2.md#v2-213) hide a shift.
 [Centering](history/V2.md#v2-212) prices a sum.
 [Packets](history/V2.md#v2-211) can make scalar coding optimal.
 [Omissions](history/V2.md#v2-210) change bit value.

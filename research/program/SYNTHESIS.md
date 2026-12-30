@@ -20,6 +20,13 @@ show how the same device can require independent destinations
 for one graph and a local exchange for another. The reader
 and its deadline determine which alternative is sufficient.
 
+## Why is rank insufficient?
+
+[Comparisons with a reference](history/V2.md#v2-214) and arbitrary
+pairs determine the same exact information. Reconstructing one
+pair by subtracting two approximate answers may double the error.
+The attainable input body and the joint error body both matter.
+
 ## What survives beyond the Haar example?
 
 [The width test](history/V1.md#v1-065) uses a common real input box,

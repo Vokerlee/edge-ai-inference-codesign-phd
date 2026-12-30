@@ -7,6 +7,27 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Relative score precision at equal linear rank
+
+[Proof](../notes/core/relative-score-precision-at-equal-linear-rank.pdf) · [TeX](../notes/core/relative-score-precision-at-equal-linear-rank.tex) ·
+[Widths](applications.md#when-relative-comparisons-cost-more) ·
+[Hilbert metric](../literature/papers/2023-cohen-fausti-hilbert-probability.md) ·
+[Equality condition](../literature/papers/2011-klain-brunn-minkowski-equality.md)
+
+Compare the same n bounded logits at an absolute log-ratio
+tolerance equal to their input interval length divided by 2 to
+the power p. One reference and all pairs both have rank n−1.
+One reference needs at most (n−1)p bits. For n at least three,
+the full set needs at least (n−1)p+1. A volume equality would
+require smaller copies of the oscillation ball to tile a larger
+one. The tiling fails on a facet. This lower bound permits
+inconsistent pair answers.
+
+Balanced rounding of the centered scores gives a consistent
+decoder. For fixed n it attains the all-pair lower bound once
+p is sufficiently large. Its exact counts also give finite
+examples. A requirement on a later value sum could be much weaker.
+
 ## Packet width from the joint range of linear readers
 
 [Proof](../notes/core/packet-width-from-the-joint-range-of-linear-readers.pdf) · [TeX](../notes/core/packet-width-from-the-joint-range-of-linear-readers.tex) ·
