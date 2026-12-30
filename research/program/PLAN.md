@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [Architecture](ASSESSMENT.md#v5). Is there a graph family for which independent blocks also need to exchange information before returning their results?
-- **Known.** [Reshaping](../results.md#array-shape-and-input-reuse) can fail but separate blocks can tie. [Dense blocks](../results.md#ordinary-dense-blocks) can also eliminate an issue advantage.
-- **Next.** Derive the least exchange for a quantizing reader of two partial sums. Compare a local message with a full reduction and delayed execution. Account for the interface and the decision deadline.
-- **Stop.** A legal no-exchange implementation removes that requirement. Do not prescribe a full adder when a smaller signal suffices. Apply the [joint comparison](RESEARCH.md#joint-architecture-and-mapping-comparisons) before any deployment claim.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Which output distinctions must survive a partition when the next vector operation has parameters that become known only later?
+- **Known.** [Two matrix halves](../results.md#exchange-before-a-quantized-return) need different links for equal-width decisions. [Input delivery](../results.md#array-shape-and-input-reuse) limits a compiler bypass. Interleaving rows can trade a link for later delivery.
+- **Next.** Derive a synthesis rule from the possible continuations at the cut. Include a shared representation for several readers and a change of deadline. State what can be predicted without enumerating schedules.
+- **Stop.** A restatement of the [joint feasibility condition](COMPOSITION.md) adds no design rule. Require a computable bound with a matching construction or a counterexample to an existing design assumption.
 
 ## Questions for the defense
 
@@ -19,7 +19,7 @@
 | [V2 · Unity](ASSESSMENT.md#v2) | Access paths constrain affine rows. | Joint batching under slack. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Slack test passes on reused weights. | Test service independently. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Trained byte ranks exclude minimal grids. | Compare shared-direction constructions. |
-| [V5 · Application](ASSESSMENT.md#v5) | Separate blocks can tie. | Price interaction across graphs. |
+| [V5 · Application](ASSESSMENT.md#v5) | Reader timing controls exchange. | Justify deployment. |
 
 ## From a fixed issue count to a device choice
 

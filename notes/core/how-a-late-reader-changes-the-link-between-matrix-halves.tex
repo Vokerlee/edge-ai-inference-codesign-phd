@@ -1,0 +1,284 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\left|#1\right|}
+\setlength{\emergencystretch}{2em}
+\title{How a late reader changes the link between matrix halves\\
+\large Choosing a return path from the next operation}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Two independent reductions can match the issue count of a
+paired spatial transform~\cite{shape}. Should they ever
+communicate? We derive an exact answer for a second graph
+on the same product lanes and output port. The reader needs
+only a quantized sum. Its rounding rule and the arrival of a comparison threshold
+determine which bits must pass between the reductions.
+
+\section{The interface}
+
+At one output column two units form integer partial sums
+$a$ and $b$ from disjoint input groups. Initially, before the result
+leaves the column, the first may send $r$ bits to the second.
+We later allow simultaneous messages in both directions.
+Each then sends a $w$-bit word to a consumer. The consumer
+sees those two words only. The first message and the words
+may be arbitrary deterministic functions of the local inputs
+and the known weights, including the message at the second
+unit. No other column or later transfer can help. Count the
+message width per column, not the delay of its physical wires.
+
+The target is $Q(a+b)$. First take $Q$ to be a function
+of $\lfloor(a+b)/2^s\rfloor$ with integer $s\ge0$.
+Assume its values on negative arguments are disjoint from
+its values on nonnegative arguments. A signed saturating
+quantizer after an arithmetic right shift has both properties.
+Nearest-even rounding does not in general factor through
+the same quotient.
+
+\section{A lower bound and a matching message}
+
+\begin{theorem}
+Suppose both units can independently attain every integer
+in $[-H,H]$. Then
+\[
+             r\ \ge\ \max\{0,\lceil\log_2(2H+1)\rceil-w\}.
+\]
+Conversely, let $0\le r\le s$ and $g=2^r$. If each partial
+has magnitude at most $M\le g(2^{w-1}-1)$, sending $r$ bits
+suffices. The construction also works for any function of
+the stated quotient without the sign condition.
+\end{theorem}
+
+\begin{proof}
+Choose one local input for each first partial. Two values
+$a_1<a_2$ cannot have the same pair of first message and
+first return word. Fix the second input to give $b=-a_2$.
+The second word would then also be identical. Yet the two
+true sums are negative and zero. Counting first pairs yields
+the bound. The reasoning compares distinguishable inputs,
+as in the separate-encoder argument of~\cite{separate}.
+
+For sufficiency let $u=\lfloor a/g\rfloor$ and send
+$t=a-gu\in\{0,\ldots,g-1\}$ internally. The returns are
+$u$ and $v=\lfloor(b+t)/g\rfloor$. The assumed range puts
+both in signed $w$-bit words, including for negative sums.
+Since $u+v=\lfloor(a+b)/g\rfloor$, the consumer recovers
+the required quotient by discarding another $s-r$ low bits.
+All floors are toward negative infinity.
+\end{proof}
+
+The lower and upper bounds need different information.
+The former uses a common reachable interval. The latter
+uses absolute range and the locations of the quantizer
+thresholds. A wide range with many gaps does not suffice
+for the lower bound.
+
+\section{A column whose input partition can be optimized}
+
+Take one row of 256 signed integer inputs in $[-127,127]$.
+Each half consumes 128 raw samples, once each. The compiler
+may permute inputs and choose any balanced partition.
+The absolute weights in a column consist of 86 threes,
+84 fours and 86 fives. Signs are arbitrary. Require
+\[
+ Q(z)=\min\{127,\max\{-128,\lfloor z/256\rfloor\}\}.
+\]
+This is a declared exact integer operator. It is not a
+claim that a particular network uses this quantizer.
+
+\paragraph{Every balanced partition needs communication.}
+No weight magnitude occurs 128 times. Each half therefore
+has two distinct magnitudes $p,q$ from $\{3,4,5\}$, which
+are coprime. Signs can be absorbed in the input. For every
+integer $|y|\le360$, choose $v$ with $|v|\le 2$ and
+$qv\equiv y\pmod p$. Such a representative exists since
+$p\le5$. Then $u=(y-qv)/p$ is integral with
+$|u|\le370/3<127$. Two input samples already realize
+the whole interval $[-360,360]$.
+
+Adding a term of magnitude $k$ sweeps translates of this
+interval spaced by $k\le5$, so no gap occurs. The remaining
+126 samples extend the radius to at least
+\[
+             H=360+126\cdot3\cdot127=48366 .
+\]
+Thus $2H+1=96733>65536$. With $w=16$, each half in
+isolation would need at least 17 bits to identify its
+partial to an independent reader. The argument applies
+in both directions with $r=0$, so even reallocating the
+32 return bits between two fixed independent fields fails.
+It covers arbitrary encodings of the respective raw inputs.
+
+\paragraph{One bit suffices.}
+Assign 43 threes, 42 fours and 43 fives to each half.
+Use one common input partition. Within each half allow
+column-specific permutations and signs. Then
+\[
+ M=127(43\cdot3+42\cdot4+43\cdot5)
+   =65024\le 2(32768-1).
+\]
+The theorem with $r=1$ is tight. The first unit sends the
+low bit of $a$ to the second. Arithmetic right shifts return
+$\lfloor a/2\rfloor$ and $\lfloor(b+(a\bmod2))/2\rfloor$.
+The second can equivalently add the conjunction of the
+two low bits to $\lfloor b/2\rfloor$. The consumer adds
+the two words in 17 signed bits, shifts by seven and clips.
+This requires a carry operation and a local link. It does
+not require a full sum before the 32-bit port.
+
+\paragraph{Why the final contract matters.}
+If the consumer permits one code of error, omit the message
+and shift both partials independently. The joined integer
+before the last shift falls short by zero or one. A monotone
+unit-step quantizer and clipping cannot enlarge that error.
+The error is possible. With $a=-1$ and $b=1$ the true code
+is zero and the independent construction gives $-1$.
+Both partials are reachable. With exact codes the lower
+bound excludes every independent pair of encoders.
+
+\section{When a competing score arrives late}
+
+Consider a comparison at a maximum selection node. The
+consumer must report $[a+b\ge \theta]$ with a fixed tie
+convention. The score $\theta$ becomes available only after
+both words have left the column. It can take every integer
+in $[-H,H]$ independently of the two inputs. The result
+still has just one bit. With a fixed zero threshold the
+preceding one-way construction works because the sign of
+an integer is determined by its quotient under floor division
+by two, treating zero as nonnegative.
+
+\paragraph{Both directions are necessary.}
+Suppose only the first unit sends internally. Fix its input
+to give zero. Its message and return are now fixed. If two
+second partials $b_1<b_2$ in $[-H,H]$ give the same second
+word, the late choice $\theta=b_2$ distinguishes them.
+A 16-bit return cannot distinguish all 96733 values.
+This excludes \emph{any} number of bits in that one direction.
+Exchanging the roles gives the other exclusion. With fixed
+bit allocations each direction therefore needs at least
+one bit. This argument uses the 16-bit field at each half.
+
+\paragraph{Two simultaneous bits suffice.}
+The following code even preserves the entire sum. It uses
+the spare values in the 16-bit fields rather than sending
+a full carry word. Let $W=2^w$, take the same balanced
+partition with $M=65024$, and put $x=a+M$, $y=b+M$.
+Both are nonnegative and at most $2M$. For an even integer
+$m>0$ split the digits as
+\[
+  x=2mk+mi+z,\quad 0\le z<m,\quad i\in\{0,1\},
+  \qquad y=2l+j,\quad j\in\{0,1\}.
+\]
+The first unit sends $i$ and the second sends $j$ at the
+same time. Return the unsigned words
+\[
+       L=(m+1)k+z+j,\qquad R=l+(m/2)i .
+\]
+The left field uses radix $m+1$ to accommodate the extra
+unit when $z=m-1$ and $j=1$. The right field restores the
+removed digit of weight $m$. The consumer obtains
+\[
+ a+b=2m\lfloor L/(m+1)\rfloor+
+           (L\bmod(m+1))+2R-2M .
+\]
+Indeed $z+j\le m$, so the quotient recovers $k$ exactly.
+For a sufficient field test take $m$ dividing $M$ and
+write $h=M/m$. For $k<h$ the left word is at most
+$(m+1)h-1$. At $k=h$ the input bound forces $z=i=0$,
+so the left word is at most $(m+1)h+1$.
+Since $l\le M$, both words fit whenever
+\[
+              M+M/m+1<W,\qquad M+m/2<W .
+\]
+Choose $m=256$, which divides 65024. The fields are at
+most 65279 and 65152. The decoder need not implement a
+general divider. For $L=256u+v$ with $0\le u,v<256$,
+the quotient by 257 is $u-[v<u]$ since
+$L=257u+(v-u)$. The corresponding remainder is
+$v-u+257[v<u]$. Thus the receiver can use a byte comparison,
+subtractions, shifts and additions. It must still provide
+the wider final arithmetic and any storage until the late
+comparison.
+
+\section{A decision for a graph family}
+
+At 128 output columns the two halves use $2\cdot128^2$
+byte product lanes and up to 256 decoded activation bytes
+per issue. Each half has a 16-bit return per column, for
+512 bytes in total. Assume weights ready and issue-level
+deadlines. The tasks are alternatives on one design.
+
+\begin{center}
+\begin{tabular}{@{}p{.28\linewidth}p{.29\linewidth}p{.31\linewidth}@{}}
+\toprule
+Task & Fixed alternative & Sufficient capability\\
+\midrule
+Independent spatial tiles of~\cite{shape}, eight issues per tile
+& One common direction per issue misses the budget for every
+fixed rectangle in that comparison.
+& Return two independent 16-bit dots in their own spatial
+directions.\\[4pt]
+Signed quantized sum above, one issue per row
+& Two isolated 16-bit encoders fail even with a chosen input
+partition.
+& Send one bit per column, then return two shifted words to
+the same reader.\\[4pt]
+Comparison against a late score
+& Even unlimited exchange in only one direction fails at
+two fixed 16-bit fields.
+& Exchange two bits simultaneously. Return the two recoded
+words and compare after the score arrives.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A mode selected with the operator can bypass the links for spatial
+work, enable one direction for a known shift and enable both
+for late comparison. A zero-threshold sign and a late comparison
+have identical output widths but different link requirements. This is a functional design requirement, not an
+area comparison or a measured speedup. The spatial result
+grants a single-direction array arbitrary linear input forms
+per channel. The sum result fixes the raw sample split. It
+does not exclude sending a transformed combination across
+the input banks before their nominal separation.
+
+\paragraph{A competing schedule.}
+If the deadline is relaxed, one half can consume an entire
+row in two consecutive issues and retain its first partial.
+With two resident weight panels per half and adequate input
+buffering, assign alternate rows to opposite halves. In the
+steady state one half starts the next row while the other
+finishes the previous row. Each half needs access to a full
+row of weights over the two issues. Returning the locally
+quantized byte fits even a single 16-bit field per column.
+This matches one row per issue after fill at the cost of a
+later first result, stored partials and access to both panels.
+Throughput alone therefore does not force the link.
+
+\paragraph{Other limits.}
+The link bounds concern encoders confined to their
+respective columns. Joint coding across columns, a wider
+return, a full pre-return adder or a changed rounding rule
+requires a new comparison. In particular if every column
+has the same magnitude pattern, the low bit is common to
+all columns and one broadcast suffices.
+The proof gives no lower bound of 128 independent wires.
+A timing model must charge the link, the carry, the consumer
+addition, weight storage and data delivery before a clock
+or energy claim is possible.
+
+\begin{thebibliography}{2}
+\bibitem{shape} \textit{When reshaping a matrix array cannot replace
+a second return.} Core note 136. Fixed shapes and the two-block control.
+\bibitem{separate} \textit{When a decision costs less memory than its branch index and data together.}
+Core note 9. Separate versus joint information before a decision.
+\end{thebibliography}
+\end{document}

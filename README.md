@@ -7,6 +7,15 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+### What must pass between two matrix halves?
+
+[The next operation](research/results.md#exchange-before-a-quantized-return)
+can decide whether two reductions need no exchange, one bit
+or one bit in each direction. Even two one-bit comparisons
+can require different links when one threshold arrives late.
+The proof gives a narrow interface proposal and a competing
+schedule when latency can increase.
+
 ### When do final codes determine a hardware requirement?
 
 [One complete argument](notes/core/when-final-rounded-codes-force-the-entire-affine-map.pdf)

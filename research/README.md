@@ -18,6 +18,8 @@ the spectra of the individual channels agree. A [forest of input sites](results.
 also handles position-dependent affine rows on a suitable input domain.
 [Reshaping the array](results.md#array-shape-and-input-reuse)
 is a separate choice. Input delivery can limit every fixed rectangle.
+For two blocks the [arrival of the comparison score](results.md#exchange-before-a-quantized-return)
+can change the minimum local exchange at fixed port width.
 
 [Rounding before normalization](results.md#when-rounded-attention-must-keep-the-entire-value-prefix)
 can require the whole shared value prefix after score fusion,

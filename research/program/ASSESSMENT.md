@@ -194,15 +194,14 @@ and [software](ARCHITECTURE.md#tests-that-could-change-the-design).
 [queues](../applications.md#interleaved-returns) limit service.
 [Bias](history/V5.md#v5-029) can remove a hardware need.
 
-[Overlap](history/V5.md#v5-031) hides gains.
-[Packing](history/V5.md#v5-032) can hide a port or
-[storage](history/V5.md#v5-033).
-[Grouping](history/V5.md#v5-034) survives at ten sites.
-[Carry fields](history/V5.md#v5-035) recover five trained layers.
+[Overlap](history/V5.md#v5-031) and [packing](history/V5.md#v5-032)
+hide [costs](history/V5.md#v5-033).
+[Groups](history/V5.md#v5-034) and [carries](history/V5.md#v5-035) transfer.
 [Cold service](derivations/spatial-decision.md) separates.
 [Masks](history/V5.md#v5-036) can fail.
-[Reshaping](history/V5.md#v5-037) can lose to two blocks.
+[Two blocks](history/V5.md#v5-037) can tie.
+[Late scores](history/V5.md#v5-038) force exchange.
 
 **Missing.** A supported deployment.
 
-**Reviewed through.** [V5-037](history/V5.md#v5-037).
+**Reviewed through.** [V5-038](history/V5.md#v5-038).

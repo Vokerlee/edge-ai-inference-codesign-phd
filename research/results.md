@@ -7,6 +7,32 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Exchange before a quantized return
+
+[Proof and encoding](../notes/core/how-a-late-reader-changes-the-link-between-matrix-halves.pdf) · [TeX](../notes/core/how-a-late-reader-changes-the-link-between-matrix-halves.tex) ·
+[Two-block control](#array-shape-and-input-reuse)
+
+Suppose two matrix halves consume disjoint input groups and
+must each return a 16-bit field per column before the next row.
+A signed floor shift with clipping can need a low bit from
+one partial sum to the other. The construction permits any
+balanced assignment of raw inputs for the lower bound. Letting
+the output differ by one code removes the need to exchange.
+
+A fixed sign and a comparison with an independent late score
+each return one decision bit. Only the latter must distinguish
+all partial values when the opposite input is fixed at zero.
+It can require a link in both directions. Exchanging a middle
+digit and a low bit simultaneously suffices in the example.
+The consumer recovers the full sum by a change of radix.
+
+These are constructed integer graphs. The bounds apply per
+column with fixed fields and no other reader path. Giving
+one block two issues can restore throughput by alternating
+rows, at the price of later delivery, storage and weight access.
+The proposal establishes a functional tradeoff. Wiring cost,
+clock rate and the workload's latency requirement remain open.
+
 ## Array shape and input reuse
 
 [Proof](../notes/core/when-reshaping-a-matrix-array-cannot-replace-a-second-return.pdf) · [TeX](../notes/core/when-reshaping-a-matrix-array-cannot-replace-a-second-return.tex) ·
