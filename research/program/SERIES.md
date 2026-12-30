@@ -172,7 +172,7 @@ can improve [mixing](history/V2.md#v2-200) yet lose on
 [certificate](METHODS.md#certifying-choices-for-the-family) and
 [causality](METHODS.md#when-one-graph-can-represent-another-in-a-device-comparison).
 
-**Defense impact.** [Codes](history/V2.md#v2-202) to [deployment limits](history/V5.md#v5-036).
+**Defense impact.** [Codes](history/V2.md#v2-202), [masks](history/V5.md#v5-036) and [array shape](history/V5.md#v5-037).
 
 **Limit.** Conservative schedules overprice resources. Archives guided design.
 

@@ -31,6 +31,8 @@ layers. [A paired schedule](research/applications.md#paired-spatial-service)
 meets its modeled interval with independent ports. For complete
 4×4 outputs an [ordinary construction](research/results.md#ordinary-dense-blocks)
 ties its issue count on eight of ten contracts. Full service costs remain open.
+For isolated tiles [changing the array shape](research/results.md#array-shape-and-input-reuse)
+can fail even with a cache. Two independent blocks then match the paired control.
 
 ### Can minimum memory and minimum work coexist?
 

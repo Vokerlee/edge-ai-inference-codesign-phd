@@ -1,0 +1,229 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\setlength{\emergencystretch}{2em}
+\title{When reshaping a matrix array cannot replace a second return\\
+\large A joint bound on input delivery, reuse and spatial routing}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+At equal multiplication capacity an array can trade a longer
+reduction for more output channels. It can also retain an input
+and reuse it on several groups of filters. We ask whether these
+choices can replace two simultaneous spatial destinations in
+an exact convolution. The answer depends on how many fresh
+activation forms the array can receive.
+
+\section{The interface and the graph}
+
+Compute $T\ge1$ independent $4\times4$ patches, each with
+$C$ input channels, $O$ output channels and $2\times2$ valid
+output positions. The filter has $3\times3$ taps. For a single
+input channel write $z\in\R^{16T}$ for its samples and $W(z)$
+for the $4T$ by nine matrix whose rows are the translated
+windows. Let $G_c$ be the $O$ by nine tap matrix of channel $c$.
+The target is the sum over channels of $W(z_c)G_c^{\mathsf T}$.
+All coefficients may be chosen for these fixed filters.
+Exactness on a box containing zero and the unit samples
+suffices since the programs are linear.
+
+Choose any fixed positive rectangular dimensions $K,N$ with
+$KN\le 2CO$. One ordinary issue has at most $K$ scalar
+activation slots and $N$ output columns. A slot holds a linear
+form of one input channel across any sites and patches. Its
+value is available to every column in that issue. Each column
+returns one dot product for one chosen output channel. The
+channel assignment may change at every issue. The spatial
+contribution of each returned scalar is a multiple of the
+same vector $u\in\R^{4T}$ for the whole issue. Different
+issues may use different vectors. No further channel mixing
+or other data path supplies the answer.
+
+Each distinct activation form must cross the input interface
+before use. Give the compiler unlimited storage and free reuse
+of previously delivered forms. Each reuse still occupies a
+slot when multiplied. Allow arbitrary scaling through weights.
+A fresh linear combination must cross as a new form. Count
+the entire delivery including preload. Form generation and
+filter delivery are otherwise free. This model permits
+overlap and output reordering. It excludes a second linear
+processor inside the store.
+
+\paragraph{A property of the trained or prescribed filters.}
+Suppose every output has a nonzero filter in at least one
+input channel. For every $c$ and nonzero $v\in\R^9$ require
+\begin{equation}\label{support}
+          \#\{o:(G_cv)_o\ne0\}\ \ge\ \beta O,
+                 \qquad 2/3<\beta\le1 .
+\end{equation}
+This bounds how many output channels must respond to a tap
+direction. In particular every $G_c$ has rank nine. The
+condition is stronger than full rank. We give an integer
+family satisfying it below.
+
+\section{Result}
+
+\begin{theorem}\label{main}
+At most $2C$ fresh scalar forms can arrive per tick. Under
+\eqref{support}, no ordinary rectangle finishes the stated
+computation in $8T$ ticks, even with one issue per tick
+and all other costs removed. If total delivery is limited
+to $16TC$ forms, the number $q$ of ordinary issues satisfies
+\[
+ \frac{q}{T}\ \ge\
+ \begin{cases}
+  32\beta/(2+\beta), & N\ge\beta O,\\[2pt]
+  \sqrt{97}-1, & N<\beta O .
+ \end{cases}
+\]
+Two independent directions per tick can achieve $8T$
+issues with $16TC$ forms at the same product count.
+\end{theorem}
+
+The rate bound uses a total delivery cap. The first conclusion
+uses only a rate cap. Once more than $8T$ ticks are allowed,
+the source may send additional forms. Applying the stronger
+rate bound in that case would be unjustified.
+
+\section{Proof by counting uses of a compulsory basis}
+
+At most $8T$ ticks admit at most $16TC$ fresh forms.
+Restrict to channel $c$. The response determines $W(z_c)$
+by a right inverse and hence every sample of $z_c$. Thus at
+least $16T$ independent input forms from this channel are
+necessary. Equality holds in every channel under the total
+cap. This is the step that turns the traffic limit into a
+constraint on arithmetic.
+
+Take the dual input basis $z_1,\ldots,z_{16T}$ for one
+channel. On $z_j$ only the corresponding form has nonzero
+value. Its required output matrix is
+$Y_j=W(z_j)G_c^{\mathsf T}$. A \emph{use} is one activation
+slot in one issue. Each use adds a spatial direction times
+a row supported on at most $N$ output channels. For any
+spatial test vector $a$, either $a^{\mathsf T}Y_j=0$ or it
+has support at least $\beta O$ by~\eqref{support}.
+
+\begin{lemma}
+For a fixed nonzero spatial direction $u$, at most one dual
+basis input in a channel can have all columns of $Y_j$
+in the line through $u$.
+\end{lemma}
+\begin{proof}
+A right inverse implies $W(z_j)=uv^{\mathsf T}$ for some
+tap vector $v$. Select a patch with a nonzero entry of $u$.
+Reflect its axes and the tap axes so this entry is at the
+top left. In that patch the top right and bottom left
+windows are fixed multiples of the top left window.
+Their overlaps determine each next tap from the preceding
+one by the corresponding ratio. Hence all of $v$ is
+determined by its first entry. This fixes $W(z_j)$ and
+$z_j$ up to scale, including the other patches.
+Different dual basis vectors are independent.
+\end{proof}
+
+\paragraph{Wide output panels.}
+At most $q$ forms per channel can use just one slot in
+the entire program, by the lemma. Every other form needs
+at least two. Counting slots across all channels yields
+\[
+     qK\ge C(32T-q).
+\]
+For $N\ge\beta O$ the area in product lanes gives
+$K\le2C/\beta$. Substitution gives the first rate bound.
+
+\paragraph{Narrow output panels.}
+If $N<\beta O$, no form can be used just once.
+Two uses with independent directions are also impossible.
+A spatial test killing one direction and retaining the
+other would produce a nonzero row supported on at most
+$N$ channels, after omitting any zero contribution. Thus
+each form with two uses is confined to a single direction
+of the program. By the lemma at most $q$ forms per channel
+can have two uses. The rest need at least three. This gives
+\[
+         qK\ge C(48T-q).
+\]
+Each output channel requires at least $4T$ independent
+spatial directions. Indeed the four translates of one
+nonzero kernel on a patch are independent, since multiplying
+its nonzero bivariate polynomial by a nonzero polynomial of
+shift coefficients cannot give zero. Distinct patches have
+disjoint inputs. Consequently $qN\ge4TO$. With $a=q/T$
+we obtain $K/C\le2O/N\le a/2$ and $a(1+a/2)\ge48$.
+Both rate bounds exceed eight, proving the exclusion.
+
+\paragraph{Constructive control.}
+The paired transform~\cite{directions} applies the following
+line identity on both axes. With samples $x_0,\dots,x_3$ and
+taps $w_0,w_1,w_2$ multiply the corresponding entries of
+\[
+ (x_0-x_2,\ x_1+x_2,\ x_2-x_1,\ x_1-x_3),\quad
+ (w_0,\ w_0+w_1+w_2,\ w_0-w_1+w_2,\ w_2).
+\]
+For products $p_0,\ldots,p_3$ the answers are
+$p_0+(p_1+p_2)/2$ and $(p_1-p_2)/2-p_3$.
+The two-dimensional transform uses sixteen channel dots
+per tile. Pair any two per tick, keeping both sums.
+Two separate $C$ by $O$ arrays can implement exactly the
+same schedule if they have independent inputs and the same
+two-result delivery. A particular internal partition is
+therefore not forced by the proof.
+
+\section{A finite byte example}
+
+Take $C=O=128$. Assign to the outputs any 128 distinct pairs
+$(s,t)$ of residues modulo 13. For each pair evaluate
+\[
+       1,\ s,\ t,\ s^2,\ st,\ t^2,\ s^3,\ s^2t,\ st^2
+\]
+modulo 13 and choose integer representatives in $[-6,6]$.
+Use these rows for each channel, allowing row permutations
+and sign changes. No real hyperplane through the origin
+contains more than 39 rows. Indeed, if some rows admit a
+nonzero real null vector, integer elimination gives a
+primitive integer one. Its reduction modulo 13 is nonzero
+and defines a nonzero polynomial of total degree at most
+three. If its degree in $t$ is $k$, the leading coefficient
+vanishes on at most $3-k$ values of $s$. On every other
+fiber there are at most $k$ roots. Thus at most
+$13(3-k)+13k=39$ pairs can vanish. This proves
+$\beta=89/128>2/3$.
+
+With ternary inputs the spatial transform has activation
+magnitude at most four and weight magnitude at most 54.
+Every paired dot fits a signed 16-bit return since
+$128\cdot4\cdot54=27648$. Two sets of 128 such sums occupy
+512 bytes. The paired schedule uses 256 byte operand slots
+and 32768 product lanes per tick. Final inversion can use
+wider integer intermediates. The ordinary exclusion grants
+unrestricted return precision and free output delivery.
+
+\paragraph{What the designer can conclude.}
+Changing the aspect ratio and caching delivered forms alone
+cannot meet the eight-issue rate in this family. Independent
+destinations suffice in the issue model. This does not price
+their wires, input preparation, bank conflicts, weight loads,
+pipeline startup or clock frequency. The cap counts decoded
+scalar slots, not the information content of ternary inputs.
+Generating additional forms after a compressed input port,
+changing geometry between issues or allowing different
+directions in different columns changes the comparison.
+The construction is analytical. The trained filter rank
+checks~\cite{rank} do not establish~\eqref{support}.
+
+\begin{thebibliography}{2}
+\bibitem{directions} \textit{How many independent returns does a
+convolution need?} Core note 128. Issue interface and paired control.
+\bibitem{rank} \textit{When a final code tolerance still forces filter rank.}
+Core note 134. Distinction between rank and response under a final tolerance.
+\end{thebibliography}
+\end{document}
