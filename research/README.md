@@ -6,6 +6,8 @@
 
 [Column labels](results.md#column-multiplicities-and-one-pass-activation-quantization)
 can separate two [equal-rank layers](applications.md#one-byte-before-four-bit-quantization).
+[Ten trained banks](applications.md#a-late-activation-peak-at-a-trained-convolution-byte)
+also exclude an input byte under a late peak.
 [The graph can compute the threshold](results.md#the-storage-cost-of-a-centre-computed-by-the-graph)
 that determines [one-pass storage](applications.md#the-price-of-replacing-a-square-root).
 [Projection size](applications.md#one-scalar-or-a-broad-normalized-projection)

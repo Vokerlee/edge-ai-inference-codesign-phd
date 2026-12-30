@@ -11,6 +11,8 @@ derivation collections remain reference material, not required startup reading.
 
 [Repeated columns](history/V1.md#v1-081) can reduce the state needed
 for a late quantization step even when the real rank does not change.
+[Trained convolutions](history/V3.md#v3-042) retain this sensitivity
+at a byte output in every fixed site order.
 
 [Attainable means](history/V1.md#v1-079) separate one-pass costs
 for centred statistics. The [fused law](history/V2.md#v2-230) relates

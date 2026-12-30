@@ -8,6 +8,22 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## A late activation peak at a trained convolution byte
+
+[Column test](results.md#column-multiplicities-and-one-pass-activation-quantization) · [Frozen predictions and all pairs](https://github.com/Vokerlee/tensor-inference-experiments/blob/88641e2954301a1899874fc548e87c7de5b8259f/reports/statistics/2026-12-30-peak-columns/README.md)
+
+On five SDXL and five SD 1.5 decoder banks, all 360 choices of
+bank and last two spatial sites preserve every earlier column label
+up to sign on the eligible rows. Each site supplies 128 binary16
+entries. The patch peak sets the four-bit step before the trained
+four-bit product. Even after a fixed byte bias, division by 128,
+ties to even and signed byte clipping, 9896 state bits are necessary
+against 9216 available at a byte per original entry. An advance
+peak permits 2192 bits including exact row sums. This assumes one
+read of each site in any fixed order and no other information.
+An early peak has its own cost. The bound concerns a single patch,
+not a sum over overlapping windows or the quality of a decoder.
+
 ## One byte before four-bit quantization
 
 [Proof](results.md#column-multiplicities-and-one-pass-activation-quantization) · [Peak rule](../literature/papers/2022-dettmers-llm-int8.md)

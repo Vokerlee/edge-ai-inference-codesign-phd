@@ -6,18 +6,18 @@
 
 ## Current decision
 
-- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Does one byte of retained state per original input suffice for an exact low-bit convolution when the scale arrives late?
-- **Known.** [Column labels](history/V1.md#v1-081) set a storage law on sign matrices. [Trained filters](history/V3.md#v3-040) are neither sign matrices nor independent random columns.
-- **Next.** Predict whether two unvisited spatial taps can reveal every earlier label through the final byte. Check every tap order on the pinned banks and compare advance peak delivery.
-- **Stop.** A verified lower bound for the stated program class, or a record of which prediction fails. Do not select only successful rows or layers after seeing the result.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). How much of a future peak must a producer reveal before the consumer reads the activations?
+- **Known.** [Column classes](history/V1.md#v1-081) and [trained banks](history/V3.md#v3-042) separate absent and complete information. Charging a free exact peak would beg the design question.
+- **Next.** Derive a law for the exchange of a small early message and retained bits. Compare arbitrary early partitions with a realizable encoding, even for narrow matrix outputs.
+- **Stop.** A matching bound in a stated family or an explicit obstruction. Then return to the whole-graph design and the cost of obtaining the message.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Column labels price a late peak. | Restricted alphabets. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Replay trades local bits for reads. | Unrestricted placement. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Whole-layer grouping reverses a choice. | Trained byte receiver. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Peak timing changes the state cost. | Partial information. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | A late peak exceeds the byte budget. | Peak delivery. |
 | [V4 · Originality](ASSESSMENT.md#v4) | One-bit margin retains the exponent. | Read access. |
 | [V5 · Application](ASSESSMENT.md#v5) | Linked pages fit the original log. | Deployed reader. |
 

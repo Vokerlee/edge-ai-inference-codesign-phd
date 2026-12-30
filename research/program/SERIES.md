@@ -10,13 +10,11 @@ condition is necessary but does not itself give priority or authorize work.
 
 **Status.** consolidated
 
-**Conclusion.** [Column multiplicity](history/V1.md#v1-081) sets the
-leading one-pass cost for sign matrices under a late peak.
-[A computed mean](history/V1.md#v1-079) can expose counts through
-[one bit](history/V1.md#v1-080).
-[A decision margin](history/V4.md#v4-044) caps this need up to logarithms.
-[A rectified sum](history/V1.md#v1-078) separates affine and general coding.
-[General pair codes](history/V4.md#v4-043) can tie raw bit assembly.
+**Conclusion.** A late peak exposes [column classes](history/V1.md#v1-081).
+[A mean](history/V1.md#v1-079) can expose counts through [one bit](history/V1.md#v1-080)
+unless a [margin](history/V4.md#v4-044) limits them.
+[Rectification](history/V1.md#v1-078) separates affine and general codes.
+[Pair codes](history/V4.md#v4-043) can tie bit packing.
 [Final codes](history/V1.md#v1-071), [routing](history/V2.md#v2-217)
 and [recoding](history/V1.md#v1-070) change which distinctions matter. [Joint returns](history/V4.md#v4-038)
 can replace six sums by four. The [trained count](history/V3.md#v3-038)
@@ -36,7 +34,7 @@ and the cost of [routing](../results.md#routing-and-retention).
 [late receiver](history/V2.md#v2-099) and
 [causal reserve](history/V2.md#v2-158).
 
-**Defense impact.** [Banks](history/V3.md#v3-040) pass. [Scales](history/V3.md#v3-039) need a reference. [Inputs](history/V1.md#v1-037) price control. [Parity](history/V3.md#v3-013) filters fixed columns.
+**Defense impact.** [Byte outputs](history/V3.md#v3-042) can retain the peak cost. [Banks](history/V3.md#v3-040) pass. [Scales](history/V3.md#v3-039) need a reference. [Inputs](history/V1.md#v1-037) price control. [Parity](history/V3.md#v3-013) filters fixed columns.
 [LTX](history/V3.md#v3-014) needs no guard.
 [TinyViT](history/V3.md#v3-032) uses two sums. The
 [SDXL bound](history/V3.md#v3-017) survives
