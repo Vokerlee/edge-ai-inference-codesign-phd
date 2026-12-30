@@ -20,6 +20,15 @@ show how the same device can require independent destinations
 for one graph and a local exchange for another. The reader
 and its deadline determine which alternative is sufficient.
 
+## When should the encoder choose the errors?
+
+[The same row budgets](history/V1.md#v1-064) can admit a smaller
+record if the encoder controls which channels incur large errors.
+An interval label and a statistic sent later leave a different set
+of possible inputs. Comparing the two requires the same source
+domain and joint pricing of all their fields. A smaller record
+can still need an extra correction at the multiplier.
+
 ## When can statistics replace bits?
 
 [Grouped residuals](history/V1.md#v1-063) illustrate why storage

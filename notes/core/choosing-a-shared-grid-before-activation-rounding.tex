@@ -1,0 +1,272 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{Choosing a shared grid before activation rounding\\
+\large A finite separation from scalar labels with exact group sums}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A consumer forms many dot products with the same activation vector.
+If it tolerates error in a sum, accuracy lost in one input may be
+compensated by rounding other inputs more precisely. We ask whether
+the encoder should control this trade before it emits any labels,
+or send ordinary labels and report the sum of the missing terms.
+The comparison charges all labels, including the grid choice.
+
+\section{Common contract}
+
+Let $x$ range over the full Cartesian product of $C$ copies of the
+256 odd integers from $-255$ through $255$. These are byte codes in
+doubled units. The bias and any common external scale are the same in
+all alternatives. A fixed-length packet must permit each row $w_j$
+of a given real matrix $W$ to report an estimate $\widehat y_j$ with
+\[
+  \max_x |w_j^\top x-\widehat y_j|\ \le\ 15\|w_j\|_1 .             \tag{1}
+\]
+This is the exact worst error attained separately in each row by
+uniform four-bit midpoint rounding. Each scalar cell contains 16
+consecutive codes and has radius 15. The input signs of the errors
+can be chosen independently. The requirement concerns absolute
+errors in this operator, without an assumption about input frequencies.
+
+For the separation, take $8\mid C$, and let $W$ have entries $\pm1$.
+Assume there is a distribution $\theta$ on its rows and $1\le\kappa\le4/3$ with
+\[
+                \sum_j \theta_j w_j w_j^\top\preceq\kappa I_C .                \tag{2}
+\]
+Here $w_j$ is a column vector when used in an outer product.
+The order means that every squared projection averaged over rows
+is bounded by $\kappa$ times the squared length of its direction.
+Orthogonal sign columns give $\kappa=1$ with uniform prices. For example
+start with $(1)$ and iterate $\left(\begin{smallmatrix}W&W\\W&-W\end{smallmatrix}\right)$.
+The identity at $\kappa=1$ follows by block multiplication. Nonzero row scalings
+do not affect feasibility since both sides of (1) scale together.
+
+\begin{theorem}\label{main}
+On this family, with the same guarantee (1), the following bounds
+hold in bits per input vector.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Packet interface & Required bits\\
+\midrule
+Independent scalar labels, arbitrary decoder & $4C$ exactly\\
+Intervals with optional exact signed group sums & $>55C/16$\\
+Same class when $\kappa=1$ & $>29C/8$\\
+Two shifted grids, one decision per eight channels & $27C/8$ suffice\\
+\bottomrule
+\end{tabular}
+\end{center}
+The interval class allows different interval boundaries and counts in
+every channel, arbitrary fixed group sizes, and joint packing of the
+labels and sums. A signed sum uses one fixed sign per group member.
+The decoder may answer the rows separately. The last construction
+even supplies one common reconstructed vector to all rows.
+\end{theorem}
+
+\section{One shared decision and its exact error}
+
+For a group of even size $g$, choose one phase $s$ for every coordinate
+in the group. The two grids are
+\[
+   z(s,k)=-255+30s+60k,\qquad s\in\{0,1\},\quad k=0,\ldots,8.
+\]
+Let $e_{si}$ be the absolute distance of $x_i$ to grid $s$.
+Choose a nearest point in each grid, resolving a coordinate tie
+towards zero. The union covers the endpoints. Every interval
+between consecutive union points has opposite phases at its ends.
+Consequently $e_{0i}+e_{1i}=30$, including at the endpoints.
+Choose phase zero when $\sum_{i\in G}e_{0i}\le15g$ and phase one
+otherwise. This is a scalar table and one reduction per group.
+It also minimizes the sum of squared distances between the two
+choices since $e_{0i}^2-e_{1i}^2=30(e_{0i}-e_{1i})$.
+The two translated grids are a finite part of a translated, scaled
+dual checkerboard lattice. Testing cosets is classical~\cite{cs}.
+Our comparison uses the finite endpoints and the downstream rows.
+
+For a real row $w$, let $T_G(w)$ denote the sum of the $g/2$ largest
+absolute coefficients on group $G$. On the full box the exact worst
+row error of this encoder, with direct evaluation on its reconstruction, is
+\[
+          \max_x |w^\top(x-\widehat x)|
+                     =30\sum_G T_G(w).                          \tag{3}
+\]
+Indeed each chosen distance is at most 30 and their group sum at
+most $15g$. Allocating this budget to the largest coefficients proves
+the upper bound. To attain it, make the chosen half of the inputs
+phase-one grid points. Use $255$ for a positive residual and $-225$
+for a negative one. Their phase-zero reconstructions are $225$
+and $-195$, respectively. Place the other inputs on grid zero.
+The group ties, chooses phase zero and all weighted errors align.
+The groups are independent. This proves (3) for arbitrary row signs.
+
+Thus (1) holds exactly when every row has constant absolute weight
+within each group. This allows different magnitudes between groups.
+A row reading a single member of a larger group has twice the
+allowed error. Equal dimensions alone do not justify this code.
+
+For $g=8$, store the phase and the eight indices as the integer
+\[
+    s\,9^8 + \sum_{\ell=0}^7 k_\ell 9^\ell
+          \ <\ 2\cdot9^8=86\,093\,442 < 2^{27}.
+\]
+The inverse uses quotient and remainder. In a split field, one phase
+bit and 26 bits for the eight digits also suffice. This proves the
+constructive bound, without a second matrix product.
+
+\section{What can be done by reporting sums after rounding?}
+
+With independent labels let coordinate $i$ have $m_i$ nonempty
+cells and write $d_i=256/m_i$. Select a largest cell in each
+coordinate. Even for a noncontiguous cell, the span is at least
+$2(d_i-1)$. Two inputs at opposite extremes can align their
+difference with any sign row. A decoder seeing the same labels
+incurs at least half the output difference on one input. Thus
+$\sum_i(d_i-1)\le15C$. All label tuples occur, so concavity gives
+$\sum_i\log_2 m_i\ge4C$. The midpoint code attains this bound.
+
+Now partition the coordinates into disjoint groups. In each
+coordinate use any partition into consecutive intervals. The
+packet recovers every interval label. In a group $G$ it may also
+supply $\sum_{i\in G}\epsilon_i x_i$, $\epsilon_i\in\{-1,1\}$
+fixed. Subtracting a known representative in each cell is equivalent.
+No sum is required on a group that opts out. Write
+\[
+ a_i=d_i-1,\qquad A_G=\sum_{i\in G}a_i,\qquad
+ R_G=\Big(\sum_{i\in G}a_i^2\Big)^{1/2}.
+\]
+We give the decoder every benefit of joint fixed-length packing
+and exact arithmetic.
+
+\begin{lemma}\label{group}
+A group with a sum contributes
+$B_G=\sum_{i\in G}\log_2 m_i+\log_2(1+A_G)$ to the logarithm of
+the number of possible messages. Its contribution to a lower bound
+on the row-averaged worst error is $D_G=A_G-\sqrt{\kappa}\,R_G$.
+Without a sum drop $\log_2(1+A_G)$ and use $D_G=A_G$.
+In particular $\sum_G D_G\le15C$ is necessary.
+\end{lemma}
+
+\begin{proof}
+For interval labels with cell sizes $n_i$, the signed sum takes
+$1+\sum_{i\in G}(n_i-1)$ values in steps of two. Summing this
+count over all label tuples gives $(1+A_G)\prod_{i\in G}m_i$.
+The counts multiply across groups because the input domain is a
+product. This counts the possible sums conditional on the labels
+without rounding their costs up individually.
+
+Fix a row and take a largest interval in every channel. In signed
+coordinates $\epsilon_i x_i$ the effective row signs are
+$u_i=\epsilon_i w_{ji}$. Let $P$ and $N$ be the sums of $n_i-1$
+over the positive and negative signs, respectively. Within the
+label tuple one can increase the signed coordinates on the positive
+side by a total of $2\min(P,N)$ and decrease those on the negative
+side by the same amount. This follows by distributing integer
+steps of two up to each interval's capacity. The signed sum does
+not change. The two inputs differ in the row output by $4\min(P,N)$.
+Since $n_i-1\ge a_i$, half this difference is at least
+\[
+         A_G-\Big|\sum_{i\in G}u_i a_i\Big|.
+\]
+Without a sum, both sides can independently use their full spans.
+In either case, orient all group differences in the same direction.
+This is one pair of indistinguishable inputs for the given row,
+even when the decoder uses all groups together.
+
+Average the resulting row bounds with $\theta$. By (2) and
+Cauchy--Schwarz, the average absolute signed term is at most
+$\sqrt{\kappa}\,R_G$. The pair of inputs may depend on the row, as (1) must
+hold on every input for every row. This proves the claim.
+\end{proof}
+
+\subsection{Combining error and storage}
+
+The following price of one bit per 16 error units is only a witness.
+It does not assume optimal pricing. In a group with $R_G>0$ put
+$t_i=a_i/R_G$. Then $\sum t_i^2=1$ and $\sum t_i a_i=R_G$.
+Since $\log_2(1+A_G)\ge\sum t_i^2\log_2(1+a_i)$,
+\[
+ B_G+\frac{D_G-15|G|}{16}
+ \ \ge\ \sum_{i\in G}
+ \left[8-\log_2 d_i +\frac{d_i-16}{16}
+       +t_i^2\log_2 d_i-\frac{\sqrt{\kappa}\,t_i(d_i-1)}{16}\right].
+\]
+For a group without a sum or with $R_G=0$ set all $t_i=0$.
+Completing the square in each $t_i$ bounds each bracket below by
+\[
+ f(d)=8-\log_2 d+\frac{d-16}{16}
+               -\frac{\kappa(d-1)^2}{1024\log_2 d},
+      \qquad 1\le d\le256,
+\]
+where the last term is zero at one by continuity.
+
+We bound $f$ for both endpoint values of $\kappa$.
+On $[l,u]$ use $\log_2 d\ge (d-1)\log_2 u/(u-1)$ by concavity
+on $[1,u]$. The resulting lower function is
+$8-\log_2 d-15/16+c_u(d-1)$ with
+$c_u=1/16-\kappa(u-1)/(1024\log_2 u)$.
+It is convex and minimized at $1/(c_u\ln 2)$ clipped to $[l,u]$.
+\begin{center}
+\begin{tabular}{lccr}
+\toprule
+$\kappa$ & Interval & Minimizer & Conservative lower bound\\
+\midrule
+$1$ & $[1,64]$ & $1/(c_{64}\ln 2)$ & $3.66$\\
+$1$ & $[64,128]$ & $64$ & $3.88$\\
+$1$ & $[128,256]$ & $128$ & $4.04$\\
+\midrule
+$4/3$ & $[1,64]$ & $1/(c_{64}\ln 2)$ & $3.56$\\
+$4/3$ & $[64,128]$ & $64$ & $3.50$\\
+$4/3$ & $[128,192]$ & $128$ & $3.82$\\
+$4/3$ & $[192,256]$ & $192$ & $3.48$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The bound decreases with $\kappa$, so the second set of rows also
+covers intermediate values. Summing over the groups and using $\sum_G D_G\le15C$ proves the
+remaining bound in Theorem~\ref{main}. This argument extends the
+equal-width group comparison~\cite{groups} on a full product domain.
+It does not assume that a normalizer reaches the full box.
+
+\section{What must the matrix path support?}
+
+At $C=256$ and $\kappa=1$ the independent packet needs 1,024 bits, the class
+with exact sums needs at least 929, and the construction takes
+864. For 196 vectors stored consecutively with no intermediate
+padding the counts of 256-byte units are respectively 98, at least
+89, and 83. Rounding each vector separately to a whole unit
+would instead give 196 units for both the independent midpoint
+code and the proposed code.
+
+The decoded level can be written
+\[
+       z(s,k)=15\,[4(k-4)+(2s-1)] .
+\]
+Thus one signed four-bit input $k-4$ suffices for the main product
+if the reader can also account for phase signs. Row $j$ needs the
+additional term $15\sum_G(2s_G-1)\sum_{i\in G}w_{ji}$.
+The inner sums are static. They vanish on a group with balanced
+signs. For dense nonzero group sums the additional reductions,
+unpacking, buffering and alignment may eliminate a storage benefit.
+The count proves no improvement in cycles. It does not bound other
+joint vector codes, overlapping summaries, arbitrary weighted
+sketches or a change to the set of attainable inputs.
+
+\small
+\begin{thebibliography}{2}
+\bibitem{cs} J. H. Conway and N. J. A. Sloane.
+\href{https://neilsloane.com/doc/Me83.pdf}{Fast quantizing and decoding
+algorithms for lattice quantizers and codes}. IEEE Transactions on
+Information Theory 28(2), 227--232, 1982. Definition (4) and Algorithm 3.
+\bibitem{groups} \textit{What group statistics can recover after
+activation quantization}. Core note 162. Prefix observations and
+group residuals after centering.
+\end{thebibliography}
+\end{document}

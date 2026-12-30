@@ -9,6 +9,10 @@ are linked by the downstream operation. In a
 [one-byte comparison](applications.md#one-byte-before-a-difference)
 an extra bit can raise the error of a fixed partial computation.
 
+[One decision for eight channels](results.md#choosing-a-shared-grid-before-activation-rounding)
+limits the total absolute error. Its benefit depends on the weight
+magnitudes seen together by every reader.
+
 [Residual summaries](results.md#what-group-statistics-can-recover-after-activation-quantization)
 lose channel identity. Column distances bound the number of channels that must remain distinct. [Six projections](applications.md#pricing-the-six-qkv-records) require more side bits than the shorter prefixes save.
 

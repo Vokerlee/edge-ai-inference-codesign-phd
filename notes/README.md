@@ -137,6 +137,7 @@ Step 159 gives an exact storage test for independent packets. It identifies when
 Step 160 tests unequal precision before measurement. A sufficiently balanced mixture of downstream rows can exclude every bit saving under a reference error contract. [Trained weights](../research/applications.md#six-trained-projections).
 Step 161 transfers midpoint bounds through centering and a dynamic peak. For the best decoder, an unknown rounded sum changes the exact price.
 Step 162 prices residual summaries using column distances and the possible rounded totals after centering. [Six trained projections](../research/applications.md#pricing-the-six-qkv-records).
+Step 163 separates joint rounding from exact recovery by group sums. A selector changes which errors occur together.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -387,6 +388,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 160. [When a mixture of output rows rules out bit savings](core/when-a-mixture-of-output-rows-rules-out-bit-savings.pdf) · [TeX](core/when-a-mixture-of-output-rows-rules-out-bit-savings.tex) | A bound for finite packets, an exact criterion for replicated channels and a distinction between binary precision and packed alphabets. [Examples](../research/applications.md#choosing-precision-before-profiling) · [Six projections](../research/applications.md#six-trained-projections). |
 | 161. [The price of rounding a centered activation](core/the-price-of-rounding-a-centered-activation.pdf) · [TeX](core/the-price-of-rounding-a-centered-activation.tex) | A weighted median gives the exact minimax error with and without a fine sum. Equal spectra can require different side signals. [Application](../research/applications.md#one-sum-before-the-matrix). |
 | 162. [What group statistics can recover after activation quantization](core/what-group-statistics-can-recover-after-activation-quantization.pdf) · [TeX](core/what-group-statistics-can-recover-after-activation-quantization.tex) | Group sums match full residual histograms in worst error. [Side field budget](../research/applications.md#can-group-sums-replace-one-activation-bit) · [Measured weights](../research/applications.md#pricing-the-six-qkv-records). |
+| 163. [Choosing a shared grid before activation rounding](core/choosing-a-shared-grid-before-activation-rounding.pdf) · [TeX](core/choosing-a-shared-grid-before-activation-rounding.tex) | Joint rounding beats intervals with exact group sums on a family of sign matrices. [Packet and decoder](../research/applications.md#paying-for-the-grid-choice). |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
