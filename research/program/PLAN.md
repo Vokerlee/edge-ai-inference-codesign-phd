@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a square expose both halves of a matrix issue through one 32-bit word?
-- **Known.** [Rectangular loss](history/V1.md#v1-085) grows with area, but does not justify a hardware change on its own. [Earlier residue packing](../../notes/core/two-spatial-residues-through-one-ordinary-adder.tex) required tags for a different transform.
-- **Next.** Try a local two-by-two transform with a recoding between the halves. Charge the worst input and tap ranges, state inside the second half and decoding operations. Check which step breaks the real-linear lower bound.
-- **Stop.** A legal full-range schedule or a width obstruction. Return to the architectural choice before any timing work.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Which part of the two-sum interface survives specializing to trained weights?
+- **Known.** [Rectangles](history/V1.md#v1-084) and the [area bound](history/V1.md#v1-085) describe a linear return. [Midpoint coding](history/V5.md#v5-059) gives a full-range alternative.
+- **Next.** On the same frozen banks, predict when simple signed packing or a fixed residue suffices. Verify the proposed integer path against direct correlation including endpoint stress and a wrong-code control.
+- **Stop.** Withdraw any unnecessary mechanism. Separate the useful activation range from model quality and service, then select a physical comparison.
 
 ## Questions for the defense
 
@@ -17,9 +17,9 @@
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Rectangular loss is extensive. | Interface change. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Signed feedback prices bits. | A common tile budget. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Static wins final drift in stereo. | State to task. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Static wins final drift in stereo. | Trained word limits. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
-| [V5 · Application](ASSESSMENT.md#v5) | One sum can limit work. | Two sums per word. |
+| [V5 · Application](ASSESSMENT.md#v5) | Two sums fit 32 bits. | Simpler trained path. |
 
 ## From a fixed issue count to a device choice
 

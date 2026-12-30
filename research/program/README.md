@@ -9,7 +9,7 @@ derivation collections remain reference material, not required startup reading.
 
 ### What freedom does the compiler have?
 
-[Smaller rectangles](history/V1.md#v1-084) save input space but leave a [penalty per output](history/V1.md#v1-085).
+[Smaller rectangles](history/V1.md#v1-084) save input space but leave a [penalty per output](history/V1.md#v1-085). [A prefix code](history/V5.md#v5-059) changes the interface.
 
 [Affine joins](history/V2.md#v2-235) permit an escape by fusion. [Moving sensitivity](history/V1.md#v1-083) survives that freedom in one family. [Stereo](history/V4.md#v4-045) separates [reuse](history/V2.md#v2-236), [feedback](history/V2.md#v2-237) and [drift](history/V3.md#v3-044).
 

@@ -8,6 +8,22 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## A midpoint change instead of a second return port
+
+[Full-range encoders](results.md#two-winograd-sums-in-one-word)
+
+A four-site square uses eight issues of 256 byte products per output
+column. No second register travels with the partial sum. The design
+requires a prefix encoder, a word decoder, 192 bytes of packed mode
+indices per 128-column bank, 16 transformed weight panels and a
+modular inverse. These are implementation costs. A fixed filter may
+need only shifts if its transformed sums fit smaller intervals.
+
+The [earlier issue floor](#why-an-area-bound-can-still-be-insufficient)
+assumed real linear routing of an ordinary sum. This code changes
+the interface without widening its word. The difference in issue
+count alone is not a measured latency advantage.
+
 ## Why an area bound can still be insufficient
 
 [Linear penalty](results.md#a-linear-penalty-for-local-convolution-fields)

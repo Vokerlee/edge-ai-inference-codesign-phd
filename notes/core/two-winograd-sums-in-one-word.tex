@@ -1,0 +1,309 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\res}[1]{[#1]_M}
+\title{Two Winograd sums in one word\\
+\large A 32-bit interface for a full-range quantized square}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A uniform matrix path can accept 256 byte products per output
+column but return only one 32-bit word. With ordinary addition
+and a linear spatial decoder, even changing the tile shape
+cannot always avoid an input connection~\cite{tile,area}.
+We change just what the second half of a column accumulates
+onto. Two different spatial sums then fit one word. The
+encoder uses a parity identity for some pairs and unequal
+ranges for the others. Neither path passes an extra data tag.
+
+\section{Contract and result}
+
+Take a $3\times3$ cross-correlation with 128 input and 128
+output channels. The input for four output sites is one
+$4\times4$ tile of integer codes in $[-6,6]$, with integer
+taps in $[-7,7]$. The ranges are symmetric and include all
+independent combinations. Any common activation scale is
+applied after reconstruction. Each direct sum has magnitude
+at most $9\cdot128\cdot6\cdot7=48384$.
+
+Each issue uses two successive groups of 128 byte products per
+output column. Their signed sums are $x,y$. The boundary may
+replace $x$ by a 32-bit word $A(x)$ using constants from the
+weights. The remaining products are added unchanged with
+binary wraparound. The only delivered data are
+\[
+                       Z=(A(x)+y)\bmod 2^{32}.
+\]
+Thus no second path carries $x$ to the endpoint. Public
+compile-time constants are allowed at both ends. The endpoint
+must deliver both sums modulo the same odd integer
+$M=98303=3\cdot2^{15}-1$ before the spatial inverse.
+Write $\res{x}$ for the representative in $[0,M-1]$.
+Each endpoint sees just its own issue and column. The pairing
+of the sixteen sums below is common to all columns but may
+depend on the filter bank.
+
+\begin{theorem}\label{th:word}
+Eight issues, a 32-bit word per column and no data tags suffice
+for the exact square using the specified sixteen sums. No
+31-bit return can meet this pair interface on all legal banks,
+even with arbitrary coding of both sums. There are also pairings
+that cannot fit a 32-bit return.
+\end{theorem}
+
+The lower bound concerns delivery of the paired residues,
+including when a compiler chooses their order. A receiver
+needing only final outputs has a different information
+requirement. The earlier addition-path result~\cite{chain}
+used a larger transform and a different range.
+
+\section{Which sums share a word}
+
+Use the standard $F(2,3)$ identity~\cite{lavin} with the
+denominators moved to the output. For a line $a$ of four input
+codes and a line $w$ of three taps, take
+\[
+ B a=\begin{bmatrix}a_0-a_2\\a_1+a_2\\a_2-a_1\\a_1-a_3\end{bmatrix},
+ \qquad
+ G w=\begin{bmatrix}w_0\\w_0+w_1+w_2\\w_0-w_1+w_2\\w_2\end{bmatrix},
+ \qquad
+ L=\begin{bmatrix}2&1&1&0\\0&1&-1&-2\end{bmatrix}.
+\]
+The labels in order are $0,+,-,\infty$. Multiplying $L/2$
+by the elementwise product of these two columns gives the
+two correlations by expansion. Apply the identity on both axes.
+For fixed output channel let $a_c,w_c$ now denote the input and
+filter matrices of channel $c$. The sixteen dots $P$ and four
+integer outputs $Y$ satisfy
+\[
+ P=\sum_{c=1}^{128} (B a_c B^\top)\odot(G w_c G^\top),
+ \qquad 4Y=LPL^\top ,
+\]
+where $\odot$ is elementwise multiplication. Every activation
+form uses four signed entries and has magnitude at most 24.
+A transformed weight has magnitude at most 7, 21 or 63
+according as zero, one or two of the labels are interior
+($+$ or $-$). Both operands fit signed bytes.
+
+\begin{center}
+\begin{tikzpicture}[x=0.88cm,y=-0.68cm,font=\small]
+\foreach \x/\lab in {0/0,1/+,2/-,3/\infty}{
+ \node at (\x,-0.83) {$\lab$};
+ \node at (-0.84,\x) {$\lab$};
+}
+\foreach \x/\y/\v in {0/0/1,3/0/2,0/3/3,3/3/4}{
+ \node[fill=blue!10,draw=blue!60!black,minimum width=7mm,minimum height=5mm] at (\x,\y) {$y_{\v}$};
+}
+\foreach \x/\y/\v in {1/1/1,2/1/2,1/2/3,2/2/4}{
+ \node[fill=blue!10,draw=blue!60!black,minimum width=7mm,minimum height=5mm] at (\x,\y) {$x_{\v}$};
+}
+\foreach \x/\y/\v in {1/0/x_5,2/0/y_5,1/3/x_6,2/3/y_6,0/1/x_7,0/2/y_7,3/1/x_8,3/2/y_8}{
+ \node[draw,minimum width=7mm,minimum height=5mm] at (\x,\y) {$\v$};
+}
+\node[anchor=west] at (4.0,0.25) {Pairs 1--4: interior then corner};
+\node[anchor=west] at (4.0,1.05) {Pairs 5--8: opposite signs on one axis};
+\node[anchor=west] at (4.0,2.1) {$x_j$ enters the boundary encoder};
+\node[anchor=west] at (4.0,2.9) {$y_j$ enters the ordinary adder};
+\end{tikzpicture}
+\end{center}
+The two axes of the diagram are the row and column labels
+of $P$. The number identifies the issue.
+
+\section{Encoding between the two halves}
+
+\paragraph{Interior and corner.}
+The worst bounds are $|x|\le193536<2M$ and $|y|\le21504$.
+Use $S=43520=85\cdot512$ and set
+\[
+  A(x)=S\res{x}+21504,\qquad
+  r=\lfloor Z/S\rfloor,\qquad y=Z-Sr-21504 .
+\]
+Indeed $0\le y+21504<S$ and $SM<2^{32}$. Thus the unsigned
+word gives $r=\res{x}$ and the exact $y$. Even if partial sums
+wrap, the final word is unchanged. The prefix reduction requires
+at most two additions or subtractions of $M$.
+
+\paragraph{Opposite mixed points.}
+The two weight vectors have entries $l_c+m_c+n_c$ and
+$l_c-m_c+n_c$ for three original taps per channel. Let $X_*,Y_*$
+be 24 times their respective sums of absolute values over channels.
+These even integers bound $|x|,|y|$ and obey
+\[
+ X_*,Y_*\le64512,\qquad
+ X_*+Y_*\le 24\cdot128\cdot28=86016.
+\]
+The last bound uses $|u+v|+|u-v|=2\max(|u|,|v|)$ with
+$u=l_c+n_c$ and $v=m_c$. Both activation vectors also differ
+only in signs. Thus the two products in each channel agree
+modulo two and $x\equiv y\pmod 2$.
+
+Choose $D$ as the first entry in the first row strictly larger
+than $Y_*$. The second row bounds $X_*+1$ from the previous
+threshold and the two range inequalities.
+\[
+\begin{array}{c|rrrrrr}
+\toprule
+D&32768&38912&45056&49152&57344&65536\\
+X_*+1\text{ at most}&64513&53249&47105&40961&36865&28673\\
+D/2048&16&19&22&24&28&32\\
+\bottomrule
+\end{array}
+\]
+Every column gives $D(X_*+1)<2^{31}$. With a signed
+interpretation $Z_s$ of the word set
+\[
+ A(x)=2D\lfloor x/2\rfloor\bmod 2^{32},\quad
+ j=\left\lfloor\frac{Z_s+D}{2D}\right\rfloor,\quad
+ y=Z_s-2Dj,\quad x=2j+[y]_2 .
+\]
+Here $[y]_2$ is the nonnegative remainder, even for negative
+$y$. Since $X_*$ is even, $|2D\lfloor x/2\rfloor|\le DX_*$.
+Hence $Z_s$ equals the mathematical sum, and $|y|<D$ gives
+$j=\lfloor x/2\rfloor$. Parity recovers the missing bit.
+These four pairs return both raw sums exactly. Only a three-bit
+constant per mixed pair and output column is needed to choose
+$D$ for a fixed bank. This is 192 bytes for 128 columns if the
+indices are packed once. It is not a data-dependent side path.
+
+\paragraph{Spatial inverse.}
+Compute $R=\res{LPL^\top}$ entrywise. For each resulting
+$r\in[0,M-1]$ set $k=[r]_4$ and $z=(r+kM)/4$.
+Since $M\equiv-1\pmod4$, $z$ is an integer in $[0,M-1]$
+representing the answer modulo $M$. Subtract $M$ when
+$z>(M-1)/2$. The direct bound $48384<49151$ makes this exact.
+The modular inverse uses one odd modulus. Multi-modulus
+Winograd methods such as~\cite{rns} use different reconstruction
+contracts.
+
+\section{A lower bound that survives choice of partner}
+
+Fix the interior point $(+,+)$. A filter bank can reserve one
+output column for each of its fifteen possible partners.
+The pairing is common to the bank, so only one of these columns
+needs to obstruct a proposed pairing. We count distinguishable
+pairs of residues, without imposing the additive decoder in
+this lower bound.
+
+\paragraph{Corner partner.}
+The two activation supports intersect in one site, leaving
+three private sites each. Set the shared entry to zero.
+Use all taps equal to seven in 125 channels. In three others
+keep just the corner tap at one. Thus on the first channels
+the two weight magnitudes are 63 and 7, while on the three
+remaining channels both are one. The two linearly independent
+input choices here are stronger than just a rank statement.
+On the private sites the two activation forms independently
+attain every integer from $-18$ to $18$ per channel.
+Consequently the two sums range independently over complete
+symmetric intervals with radii
+\[
+             18(125\cdot63+3),\qquad 18(125\cdot7+3).
+\]
+The three unit channels fill every gap between consecutive
+multiples. The first interval covers all residues and the
+second has $31609$ distinct values. Thus $M\cdot31609>2^{31}$
+pairs are required.
+
+\paragraph{Mixed partner.}
+The two activation supports now have two private sites each.
+On the 125 channels choose all taps of magnitude seven. Align
+the three signs on the partner's tap line with its weight form
+and keep the six other taps positive. The mixed magnitude is
+21 and the interior magnitude is at least 49. On the other
+three channels keep only one tap on that line at unit magnitude.
+The private sites independently give the interval $[-12,12]$
+in each activation. The attainable interior radius is at least
+$12(125\cdot49+3)$ and the mixed radius is $12(125\cdot21+3)$.
+Again the unit channels fill all gaps, including for a step of
+63. This gives $M\cdot63073>2^{31}$ pairs.
+
+\paragraph{Another interior point.}
+The activation supports coincide but their sign vectors are
+orthogonal. Assign 64 channels to each point. Within its group
+each point can attain every even number in $[-24,24]$ for its
+activation form while the other form vanishes. Indeed after
+aligning signs with the selected point, make the two entries
+where signs agree sum to the same value as the two where
+they disagree. Each sum ranges over $[-12,12]$.
+
+Align all tap signs with the selected point on 61 of its
+channels and use one unit tap on the three remaining channels.
+Each dot independently attains every even value of radius
+$24(61\cdot63+3)$. Dividing by two gives a consecutive interval
+of $92305$ values, strictly shorter than $M$. As $M$ is odd
+all residues in either list are distinct. Their product
+$92305^2$ exceeds $2^{32}$. This pairing cannot use a single
+32-bit word. These three cases and the encoders above prove
+Theorem~\ref{th:word}.
+
+\section{What the device must actually provide}
+
+The square schedule uses sixteen independent length-128
+dot products per output column. At eight matrix issues it
+returns 4096 bytes for four sites across 128 output channels.
+The pressure on the 32-bit port is the same per issue as for
+an ordinary sum. The two endpoints change, and the midpoint
+must accept a new prefix every tick to sustain that rate.
+These are real hardware requirements.
+
+\begin{itemize}
+\item Transforming the input needs four additions or subtractions
+per line, first on four lines and then on four columns in each
+channel. This gives 4096 scalar operations per tile. The inverse
+uses four first-axis
+and two second-axis applications of $L$, each requiring four
+additions and two doublings per output channel.
+\item The 16 transformed weight panels occupy $16\cdot128^2$
+bytes at one byte per weight. The untransformed nine panels
+occupy $9\cdot128^2$ bytes at the same width. For the mixed
+pairs the midpoint needs a signed shift and a multiplication
+by a small public constant followed by a shift. The four other
+pairs need a reduction, constant multiplication and offset.
+\item The return decoder needs a constant quotient and remainder
+for each pair. The quotient divisors are a power of two times
+85 or one of the six small constants in the table. Intermediate
+signed arithmetic must allow the offset before division.
+The inverse then requires modular recovery of four outputs
+per column. Neither division nor bank service is priced as free
+in a latency claim.
+\end{itemize}
+
+The earlier obstruction~\cite{tile,area} applies to a whole sum
+followed by real linear routing. Here integer decoding separates
+two sums before routing. This change explains why eight issues
+can suffice locally while the earlier paired input construction
+used nine per four sites. It does not show that either is faster
+once all stages are charged. In particular a design with two
+ordinary half-sum ports is a separate competitor.
+
+\begin{thebibliography}{5}
+\bibitem{tile}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/5b4603e0/notes/core/a-convolution-connection-after-rectangular-retiling.tex}{A convolution connection after rectangular retiling}.
+\bibitem{area}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/28f675ef/notes/core/a-linear-penalty-for-local-convolution-fields.tex}{A linear penalty for local convolution fields}.
+\bibitem{chain}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/28f675ef/notes/core/two-spatial-residues-through-one-ordinary-adder.tex}{Two spatial residues through one ordinary adder}.
+\bibitem{lavin} A. Lavin and S. Gray.
+\href{https://arxiv.org/abs/1509.09308}{Fast algorithms for convolutional neural networks}.
+CVPR, 2016.
+\bibitem{rns} Z.-G. Liu and M. Mattina.
+\href{https://arxiv.org/abs/2007.12216}{Efficient residue number system based Winograd convolution}.
+Preprint, 2020.
+\end{thebibliography}
+\end{document}

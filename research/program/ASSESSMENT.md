@@ -154,7 +154,8 @@ With resident input and flexible scatter, two live product slots
 reach a saving requiring storage proportional to area in raster order.
 [Byte links](history/V5.md#v5-056) let one exact gate trade live
 state for reads within the packed input capacity.
-[Masks](history/V5.md#v5-057) price reads. [Binary alignment](history/V5.md#v5-058) can preserve zero without a row correction.
+[Masks](history/V5.md#v5-057) and [alignment](history/V5.md#v5-058) price replay.
+[A prefix change](history/V5.md#v5-059) packs two sums into 32 bits.
 
 **Basis.** The [two arms](history/V5.md#v5-050), [local exact program](history/V1.md#v1-076),
 [paired transform](history/V5.md#v5-052) and [dense path](history/V5.md#v5-053)
@@ -164,6 +165,6 @@ connect the compiler decision to delivery through the sink.
 change the comparator. See [Service](SERIES.md#service) and
 [history](history/V5.md) for prior controls.
 
-**Missing.** Test the bound after graph branches meet.
+**Missing.** Do trained weights even require the full code?
 
-**Reviewed through.** [V5-058](history/V5.md#v5-058).
+**Reviewed through.** [V5-059](history/V5.md#v5-059).

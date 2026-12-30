@@ -207,6 +207,7 @@ Step 229 derives the sharp horizon law for reusing a rounded record in a gated u
 Step 230 converts signed feedback into tests for a scalable state-error box. Matrix rows select logit widths even if a gate may nearly close.
 Step 231 rules out a fixed local program at the paired deadline under any rectangular partition with at most eighteen input sites per decision.
 Step 232 proves an area-proportional local issue penalty. Its conservative coefficient separates asymptotic possibility from a device recommendation.
+Step 233 packs two Winograd dots in one word through an unchanged second accumulation. A common pairing, parity and weight ranges decide the 32-bit limit.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -527,6 +528,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 230. [Signed feedback and the precision of a retained record](core/signed-feedback-and-retained-precision.pdf) · [TeX](core/signed-feedback-and-retained-precision.tex) | Two gate limits decide a scaled invariant box. Affine logits give a convex design problem and reset paths keep a finite test. |
 | 231. [A convolution connection after rectangular retiling](core/a-convolution-connection-after-rectangular-retiling.pdf) · [TeX](core/a-convolution-connection-after-rectangular-retiling.tex) | A square loses fewer sites to its halo but needs ten issues alone. All rectangular partitions under the footprint limit miss the paired deadline. |
 | 232. [A linear penalty for local convolution fields](core/a-linear-penalty-for-local-convolution-fields.pdf) · [TeX](core/a-linear-penalty-for-local-convolution-fields.tex) | A rank deficit and an accounting of dependencies rule out asymptotically free sharing of returns across all squares. |
+| 233. [Two Winograd sums in one word](core/two-winograd-sums-in-one-word.pdf) · [TeX](core/two-winograd-sums-in-one-word.tex) | Eight issues for four outputs with a 32-bit midpoint code. A 31-bit paired residue interface fails on a legal bank. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
