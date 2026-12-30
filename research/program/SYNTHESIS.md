@@ -32,8 +32,10 @@ the staged workload the unchanged result order preserves the
 earlier storage and delivery proof. [Local quantization](history/V2.md#v2-220) then links the two
 readers in another way. Sharing a physical site yields a linear
 identity when its scale is shared. Different reachable scales can
-restore full affine dimension despite overlap. A rounded reader
-requires a separate identification argument.
+restore full affine dimension despite overlap. [Rounding tests](history/V1.md#v1-071)
+recover the same obligation at the final integer reader on seven
+banks. They use disjoint physical changes that preserve the scale
+map. Whether a different selector can avoid that map is separate.
 
 ## When does weight reuse constrain the activation path?
 

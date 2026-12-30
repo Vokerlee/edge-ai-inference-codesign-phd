@@ -8,6 +8,20 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## When clipping preserves the overlap bound
+
+[Argument](results.md#identifying-overlapping-patches-through-final-residual-codes) · [Stored row margins](https://github.com/Vokerlee/tensor-inference-experiments/blob/3b5236a5fab30b37be894c77588ebb4e847d44a8/reports/statistics/2026-12-27-tied-receiver/tied-receiver.json)
+
+Both admitted SDXL banks 0.2 and 1.1 and all five SD 1.5 banks
+pass for every bias in the given interval. SDXL 2.2 has insufficient
+certified margins. The two peak-16 banks do not fit the byte panel.
+The designed residual uses locally quantized codes on both paths,
+including the skip. At the parity map, exact final codes imply
+the same affine response. The ordinary bound is 27N issues for
+integer arithmetic with pooled slots or ceil(163N/6) for the stated
+modular arithmetic with two slots per channel. The paired program
+takes 26N. No original decoder quality or timing is measured.
+
 ## One continuous image with four local scales
 
 [Selector and dimension](results.md#how-local-quantization-changes-spatial-reuse) · [Pooled bound](results.md#shared-port-without-channel-quotas)

@@ -1,0 +1,321 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\RNE}{\operatorname{RNE}}
+\title{Identifying overlapping patches through final residual codes\\
+\large A test on one shared input with observable local scales}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A linear response on overlapping patches can be identified by
+varying the input at one site and observing its codes under
+several scales~\cite{shared}. A rounded output can hide that
+variation. We show how to recover the full affine computation
+on a class of integer residual blocks even when the only
+observed values are their rounded and clipped outputs.
+
+\section{What must agree?}
+
+A single image has 128 signed integer channels per site.
+Tile a valid $3\times3$ convolution into $4\times4$ output
+blocks. Each input patch has $6\times6$ sites and stride four
+in both directions. Set $11\le D\le15$ with $D$ integral.
+Raw values have magnitude at most $8D$. Each patch chooses
+the smallest $g\in\{1,2,4,8\}$ covering its absolute peak
+by $Dg$. Its local code for scalar $z$ is
+$q_g(z)=\RNE(z/g)$ with nearest-even rounding.
+
+Fix the scale map repeating the four different scales on a
+two-by-two grid of patches. This map can be announced before
+program selection. Let $Q$ list all patch codes, with a
+separate coordinate for each use of a shared scalar by a
+different patch. The reader for one output site and channel
+uses the integer numerator
+\[
+  f(Q)=\sum_i w_i Q_i+256 Q_j+\beta,\qquad
+  \abs{w_i}\le7,\quad \abs{\beta}\le128 .
+\]
+Here $j$ is the matching input channel at the center of the
+receptive field. Both the convolution and the skip read codes
+of the target patch. Taps elsewhere are zero. The final output is
+\[
+                  R(f)=\min(127,\max(0,\RNE(f/256))).
+\]
+This is a designed coded residual with a local skip.
+It does not specify the original decoder's arithmetic.
+
+A competitor produces an integer $y$ with $R(y)=R(f)$ for
+every image giving the fixed map. Either $y$ is affine in $Q$
+over the integers, or it is congruent to a fixed integer affine
+form modulo $M\ge65535$. In the modular case assume a signed
+representative of the competing convolution followed by the same
+skip and bias, so $y\ge-\lfloor M/2\rfloor+256Q_j-128$.
+The affine form can mix patches. No other input to it is allowed.
+Below, equalities of changes in $y$ are interpreted modulo $M$
+in this case. Statements about decoded integer values are literal.
+
+\newpage
+\section{A sufficient test using only filter statistics}
+
+For this row put
+\[
+ U=\#\{i\ne j:\abs{w_i}=1\}, \qquad S=\sum_{i\ne j}\abs{w_i}.
+\]
+For its target scale $g$ define
+\[
+ c=\min(5,\RNE(D/g)),\qquad
+ a=\begin{cases}1&g=8\text{ and }D\ge13,\\0&\text{otherwise}.\end{cases}
+\]
+Every code from $-c$ to $c$ is attainable with a raw value of
+magnitude at most $D$, hence without forcing any neighbor to
+change its scale.
+
+\begin{theorem}
+The competing affine form equals the reference on the entire
+logical lattice, with equality modulo $M$ in the modular case,
+if
+\[
+       U\ge45,\qquad c(S-7c-15)\ge512-249a,\qquad
+       c(S-7)\ge292 .                                      \tag{1}
+\]
+The three tests are sufficient. Failure does not exhibit a
+cheaper program.
+\end{theorem}
+
+\begin{proof}
+\textit{Fixed scales and controls.}
+Every patch has $2\times2$ private sites. Hold one scalar on a
+private site at magnitude $D$ times the chosen scale in each
+patch. These anchors fix the map. Only the anchor of the target
+patch can contribute to the row. Choose its sign for a
+contribution $\gamma$ in $[0,105]$. There are 512 possible
+anchor coordinates in the patch. We can avoid $j$, the controls
+and any scalar currently probed. The affine map of the
+competitor must be the same at different choices of anchors.
+
+Select a fixed set of $7c+1$ off-skip unit taps as controls.
+At each, the raw value $g$ times the sign of its tap gives a
+reference contribution one. A control and all the logical
+copies of that scalar change together. Their net effect on
+the competing affine form depends only on the scalar and raw
+value, regardless of the other input coordinates.
+
+\paragraph{Available offsets.}
+A collection of taps of magnitude at most seven with at least
+seven unit taps can supply every integer through $c$ times
+its absolute mass in either direction. Starting with the units,
+the reachable consecutive interval grows without gaps as each
+remaining tap is added. Choose each contribution with the sign
+of the requested total. This uses independent physical scalars
+inside the target window, keeping the anchors fixed. Other
+windows can change their codes.
+
+\newpage
+\noindent\textit{Step 1. A fixed value shared by all probes.}
+For a probe at any physical scalar other than the one underlying
+$j$, exclude it, the target anchor, all controls and $j$ from
+the available offsets. The remaining mass is at least
+$S-(7c+1)-7-7$, with at least seven unit taps. Start the
+controls and probe at zero. Put the raw skip at $u=5a$, so
+$q_g(u)=a$. Use the offsets to reach $f=384$. This requires
+\[
+          384-\beta-\gamma-(256+w_j)a
+\]
+whose absolute value is at most $512-249a$. This explains the
+second condition of (1). When $a=1$ the offset can be negative.
+
+Change the raw skip to $u\pm g$, compensating the tap term
+$\pm w_j$ by at most seven unit controls other than the probe.
+These are symmetric changes of the entire logical vector.
+For $u=0$ this follows from odd rounding. For $u=5$ the three
+raw values are $-3,5,13$ and the scale-eight codes are $0,1,2$.
+All finer scales divide the step eight with an even quotient,
+so nearest-even rounding translates exactly. Each of these
+raw values has magnitude at most $D$ in the case where it is
+used. No other peak changes.
+
+The three reference numerators $128,384,640$ give codes $0,2,2$.
+Thus $y_-\le128$ and $384\le y_*,y_+\le640$. The difference
+$y_-+y_+-2y_*$ is nonpositive and is zero for an affine
+competitor. In the modular case it is a multiple of $M$ and
+strictly greater than $-M$ by the signed lower bound at zero
+skip. Consequently it is zero, forcing $y_*=384$ exactly.
+This is the rounding argument of~\cite{word}, now on symmetric
+physical changes of one image.
+
+\paragraph{Step 2. A common slope away from the skip.}
+Any symmetric physical changes about this center that preserve
+$f=384$ must also give $y=384$ on both sides. Indeed the two
+values lie in $[384,640]$ and their sum equals 768, also when
+the equality is initially only modulo $M$. Exchanging one
+positive unit control for another therefore gives the same
+competing increment $\kappa$ on all controls. The controls
+are fixed across the different centers.
+
+For a raw probe $z$ with $\abs z\le D$, let $d$ be its contribution
+to $f$ relative to zero. Require $\abs{q_g(z)}\le c$ if it lies
+in the target patch. Then $\abs d\le7c$, including $d=0$ for
+external sites. Pair $z$ with $|d|$ compensating unit controls,
+then reverse all signs. One control may itself be the probe.
+The two tests show the probe's competing increment is $\kappa d$.
+This conclusion applies to all off-skip probe directions, even
+when they change several overlapping patches.
+
+\newpage
+\noindent\textit{Step 3. Fixing the slope.}
+At a center of Step 1, adding a negative unit gives $f=383$
+and code one, so $y\in[129,383]$. Thus $\kappa$ has an
+integer representative in $[1,255]$.
+Now keep the anchors and skip fixed and vary the other
+raw inputs. The total downward range from these off-skip
+inputs equals the requested offset of Step 1 plus $c$ times
+their absolute tap mass. It is at least $292-112=180$.
+Every smaller decrease is attainable by the interval argument.
+Thus one can always reach $f=255$ with the same skip and
+anchors, using only the changes identified in Step 2.
+In particular $\kappa\cdot129$ has a representative in
+$[1,255]$ since this output also has code one. But
+$129\cdot255<65535$. Hence $\kappa=1$.
+
+\paragraph{Step 4. Recovering the skip coordinate.}
+Keep the anchors and set the raw skip to any
+$z\in\{1,2,3,5\}$. Write $n=q_g(z)\in[0,5]$. All changes
+of the other unanchored coordinates within the control range
+are now known exactly. With this fixed skip the difference
+between competitor and reference is therefore constant modulo
+$M$ on these settings.
+
+Take $T=256n+128$. If $n$ is odd, choose the reference pair
+$T-1,T$. If $n$ is even, choose $T,T+1$. The required
+off-skip offsets are within one of
+$128-\beta-\gamma-w_jn$, with absolute values at most 292.
+The last condition in (1) supplies both. The outputs of the
+pair are $n,n+1$. The competing integers must also differ
+by exactly one. For $n>0$ the two rounding bins already
+exclude an alias. For $n=0$, the first value is at most
+128 but at least $-\lfloor M/2\rfloor-128$ in the modular
+case, while the second lies in $[129,383]$. The positive
+difference is below $M$ and congruent to one. The unique
+step between these bins fixes both values. Comparing with the
+center of Step 1 gives the correct increment from $u$ to $z$.
+
+\newpage
+For $u=5$, this argument also needs the increment from zero
+to $u$. Repeat the same pair test with $z=0$, for which
+$n=0$. Thus the competing changes from zero agree at all
+four probes. All non-skip probes at these values satisfy
+the cap $c$. The response matrix of the dyadic codes on
+$1,2,3,5$ is triangular with diagonal one~\cite{shared}.
+At each physical scalar, restrict to its incident scales.
+Distinct patches containing it have different scales.
+Integer elimination identifies the individual logical
+coefficients, even modulo $M$. A single center fixes the
+constant term. This completes the proof.
+\end{proof}
+
+\section{What the stored filters establish}
+
+The fixed record~\cite{rows} gives minima of
+$\lfloor D/2\rfloor U-7$ and $\lfloor D/2\rfloor S-263$
+over 128 rows for each bank. Undo these two offsets and
+divide by $\lfloor D/2\rfloor$. The table uses these
+separate minima, with no assumption that they occur together.
+The bank indices are residual unit and convolution number in
+the fourth decoder up block. The test requires (1) at all four
+scales and keeps the original peak and all allowed biases.
+
+\begin{center}
+\begin{tabular}{llrrrl}
+\toprule
+Source & Bank & $D$ & min $U$ & min $S$ & Result\\
+\midrule
+SDXL & 0.2 & 13 & 161 & 219 & passes\\
+     & 1.1 & 15 & 156 & 176 & passes\\
+     & 1.2 & 16 & 55  & 103 & outside range\\
+     & 2.1 & 16 & 210 & 283 & outside range\\
+     & 2.2 & 14 & 56  & 77  & insufficient\\
+\midrule
+SD 1.5 & 0.2 & 11 & 289 & 624 & passes\\
+       & 1.1 & 15 & 333 & 484 & passes\\
+       & 1.2 & 14 & 198 & 244 & passes\\
+       & 2.1 & 15 & 350 & 472 & passes\\
+       & 2.2 & 14 & 338 & 661 & passes\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, the second SDXL bank at scale four has $c=4$,
+$a=0$ and $4(176-28-15)=532\ge512$. At scale eight
+$c=2$, $a=1$ and $2(176-14-15)=294\ge263$.
+The shift to a nonzero skip center matters. Setting $a=0$
+at this last scale would fail the second test.
+The two peak-16 banks exceed the specified range of the
+mixed transform. The last SDXL bank fails a sufficient
+test. Its final-code complexity remains open.
+
+\newpage
+\section{Consequence for the issue comparison}
+
+For the seven passing banks consider $N$ output blocks on the
+same image. Restrict both competitors to the 52 prepared readings
+of the mixed line transform. Each ordinary issue has one spatial
+direction in common across its output channels. The two
+results below use different arithmetic and slot assumptions.
+
+\begin{center}
+\begin{tabular}{lrl}
+\toprule
+Ordinary program & Lower bound & Condition\\
+\midrule
+Exact integer affine numerator & $27N$ & Pooled 256 slots\\
+Wraparound before the skip & $\lceil163N/6\rceil$ & Two slots per channel\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the first case equality on the integer lattice identifies
+the linear part over the reals. All channel tap matrices pass
+the archived real rank check in~\cite{pool}. In the second
+case use modulus 65535 or a power of two of at least 16 bits.
+The tap certificates of~\cite{word} supply the required
+minor at 257 or the bound on its power of two. Subtract the
+common skip and bias from the identified form before applying
+either theorem. Thus only the final codes need agree, even
+though the earlier issue arguments use a linear map on
+formally independent blocks. The construction uses $26N$
+two-result issues within the stated ranges.
+
+These are worst-case statements for one publicly observable
+map and exact final integer outputs. They do not address a
+compiler that branches on additional scalar values or changes
+the input panel. Fractional perturbations, a tolerance of one
+output code or a different skip graph require another test.
+The stored data verify margins of the filters, without measuring
+quality on a generated image. The argument supplies no bound
+on the frequency of this scale map or the time to prepare it.
+
+\begin{thebibliography}{4}
+\bibitem{shared} Core note 185, \emph{How local quantization
+changes spatial reuse}. Selector feasibility and integer probes.
+\bibitem{word} Core note 144, \emph{From final codes to matrix
+issues with wraparound}. Rounding ties, input panel, minor
+certificates and word bound.
+\bibitem{pool} Core note 145, \emph{Pricing a shared matrix
+port without channel quotas}. Pooled real bound and tap ranks.
+\bibitem{rows} \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/3b5236a5fab30b37be894c77588ebb4e847d44a8/reports/statistics/2026-12-27-tied-receiver/tied-receiver.json}{Stored per-bank row margins}
+and \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/3b5236a5fab30b37be894c77588ebb4e847d44a8/scripts/verify_tied_receiver.py}{their exact definition}.
+The graph in this note uses the same fixed weights and tied
+skip with a new input selector.
+\end{thebibliography}
+\end{document}

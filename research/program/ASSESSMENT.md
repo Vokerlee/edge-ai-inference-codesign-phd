@@ -30,15 +30,16 @@ for both favorable and unfavorable revisions.
 
 ## V1
 
-**Answer.** [Recoding](history/V1.md#v1-070) trades operations for bits.
+**Answer.** [Final codes](history/V1.md#v1-071) can force independent rows.
+[Recoding](history/V1.md#v1-070) trades work for bits.
 [Tiling](history/V1.md#v1-068) extends to [rows](history/V1.md#v1-069).
 [Stationarity](history/V1.md#v1-067) prices copies. [Adaptive](history/V1.md#v1-066)
 and [joint](history/V1.md#v1-065) ranges set width.
 [Joint rounding](history/V1.md#v1-064) beats [sums](history/V1.md#v1-063).
 [Row balance](history/V1.md#v1-062) and [uniform gain](history/V1.md#v1-061)
 constrain correction.
-[Support](history/V1.md#v1-060) separates masks at equal pair overlaps. [Routing](history/V1.md#v1-059)
-changes the [width price](history/V1.md#v1-058). An ordinary
+[Support](history/V1.md#v1-060) and [routing](history/V1.md#v1-059)
+set [width](history/V1.md#v1-058). A
 [dense alternative](history/V1.md#v1-054) can tie, while
 [retiling](history/V1.md#v1-055) or a [fixed panel](history/V1.md#v1-056)
 can separate the choices.
@@ -50,13 +51,12 @@ can separate the choices.
 that must cross a cut. [One schedule](../results.md#one-schedule-for-every-storage-cut)
 can meet several cuts. [Three readers](history/V1.md#v1-057)
 can defeat pairwise plans. The [group summary](SERIES.md#information)
-and [history](history/V1.md) preserve earlier controls on storage,
-orders, products and release.
+and [history](history/V1.md) retain earlier controls.
 
 **Missing.** Bound the gain still available in a trained graph
 under a realistic observation and issue budget.
 
-**Reviewed through.** [V1-070](history/V1.md#v1-070).
+**Reviewed through.** [V1-071](history/V1.md#v1-071).
 
 ## V2
 

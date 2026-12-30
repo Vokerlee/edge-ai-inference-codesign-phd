@@ -7,6 +7,21 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Identifying overlapping patches through final residual codes
+
+[Proof](../notes/core/identifying-overlapping-patches-through-final-residual-codes.pdf) · [TeX](../notes/core/identifying-overlapping-patches-through-final-residual-codes.tex) ·
+[Seven-bank test](applications.md#when-clipping-preserves-the-overlap-bound)
+
+Keep each scale active with a private input. In the shared image, move
+the skip symmetrically while compensating its tap, pin an integer
+rounding tie, and exchange independent physical unit controls.
+A 129-unit change fixes the only possible common slope. A separate
+adjacent-bin test identifies the skip itself. Four small scalar
+probes then recover individual coefficients of the overlapping
+logical patches, including modulo 65535 or a binary word of at
+least 16 bits. Fractional or approximate agreement is outside
+this result.
+
 ## How local quantization changes spatial reuse
 
 [Proof](../notes/core/how-local-quantization-changes-spatial-reuse.pdf) · [TeX](../notes/core/how-local-quantization-changes-spatial-reuse.tex) ·

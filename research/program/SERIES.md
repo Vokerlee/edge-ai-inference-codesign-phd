@@ -10,10 +10,11 @@ condition is necessary but does not itself give priority or authorize work.
 
 **Status.** consolidated
 
-**Conclusion.** [Recoding](history/V1.md#v1-070) can leave a width floor.
+**Conclusion.** [Final codes](history/V1.md#v1-071) can expose overlapping inputs.
+[Recoding](history/V1.md#v1-070) can leave a width floor.
 [Tiling](history/V1.md#v1-068) survives some [slices](history/V1.md#v1-069).
-[Decoder support](history/V2.md#v2-217) can force routing at sufficient
-[width](history/V1.md#v1-067). [Broadcast](history/V2.md#v2-216) limits joint answers.
+[Routing](history/V2.md#v2-217), [width](history/V1.md#v1-067)
+and [broadcast](history/V2.md#v2-216) interact.
 [Adaptive range](history/V1.md#v1-066)
 can enlarge a prefix. [Joint returns](history/V4.md#v4-038)
 can replace six sums by four. The [trained count](history/V3.md#v3-038)
@@ -23,8 +24,7 @@ can beat [sums](history/V1.md#v1-063). On trained weights both
 [exact sums](history/V3.md#v3-037) and [independent widths](history/V3.md#v3-036)
 can fail to reduce traffic.
 [Score access](history/V3.md#v3-035) changes [repair](history/V1.md#v1-061).
-[Reader triples](history/V1.md#v1-057) can force a bank move despite
-all pairs fitting. The [routing law](../results.md#routing-and-retention)
+[Triples](history/V1.md#v1-057) can defeat pairwise plans. The [routing law](../results.md#routing-and-retention)
 prices binary queries.
 [Early observations](../results.md#score-observations) cost work.
 [Limited reads](history/V1.md#v1-032) can exceed source size.

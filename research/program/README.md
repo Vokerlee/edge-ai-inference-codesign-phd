@@ -16,6 +16,8 @@ ties this choice to actual row and column motion, two contexts and
 the bank schedule. [One continuous image](../applications.md#one-continuous-image-with-four-local-scales)
 can retain the entire affine obligation. [The selector test](../results.md#how-local-quantization-changes-spatial-reuse)
 distinguishes logical reuse from shared physical addresses.
+[Integer controls](../results.md#identifying-overlapping-patches-through-final-residual-codes)
+extend the result to clipped residual codes on seven banks.
 
 ### What can replace a second weight preparation?
 
