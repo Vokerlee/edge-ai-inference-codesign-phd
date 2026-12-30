@@ -7,6 +7,13 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+### Which responses must survive fusion?
+
+[Late inputs](research/results.md#when-a-sum-of-rectifiers-requires-every-matrix-response)
+can make a single final sum require every branch. The [position of
+an encoder](research/applications.md#encoding-before-or-after-the-return-store)
+then determines which storage reductions are possible.
+
 ### When does accuracy require a connection before multiplication?
 
 [One decision from requirement to delivery](research/program/derivations/mixing-strip-requests.md)

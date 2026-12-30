@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). What must the accelerator preserve if the rest of the graph only reads a combination of branch outputs?
-- **Known.** [Filter coding](history/V4.md#v4-042) can be forced at saturation. [Whole layers](history/V3.md#v3-041) and [alternate orders](history/V5.md#v5-055) can each remove a proposed hardware need. All three analyses prescribe which individual responses are delivered.
-- **Next.** Derive when downstream vector operations force these separate responses or permit a smaller joint representation. Allow recoding and test a change of reader on the same matrix graph.
-- **Stop.** A sharp condition that changes a hardware choice, or a counterexample to transferring the independent-response bound.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a fused vector reader still set a matrix return budget when its inputs come from the same projection?
+- **Known.** [Rectified sums](history/V1.md#v1-078) determine the record for independent responses. [Trained panels](history/V4.md#v4-042) make rank testable, but full rank alone need not give a full discrete cube.
+- **Next.** Move the cut to the input of a fixed integer matrix. Seek a condition in terms of its weights and the port that prices a record before the late vector operations.
+- **Stop.** A tight bound on a nontrivial matrix family and a counterexample to its extension, or a decisive reason that the independent argument cannot transfer.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | One star attains the grid guarantee. | Fused consumers. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Steps can force wider lanes. | Timed delivery. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Affine coding can require all branches. | Correlated responses. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Steps can force wider lanes. | Fused matrix panels. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Whole-layer grouping reverses a choice. | Measured quality. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Some weight codes are forced. | Spare capacity. |
 | [V5 · Application](ASSESSMENT.md#v5) | Order prices return storage. | Input and output constraints. |

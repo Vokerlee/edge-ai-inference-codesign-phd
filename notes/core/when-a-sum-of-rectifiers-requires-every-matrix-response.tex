@@ -1,0 +1,257 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\set}[1]{\{#1\}}
+\title{When a sum of rectifiers requires\\every matrix response}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+Suppose a matrix block has finished its early products. Later inputs
+will change the argument of a rectifier on each branch. The rest of
+the network sees only a sum. Must the accelerator preserve each early
+response separately? We show that the answer depends both on the
+graph of the later inputs and on which side of the storage boundary
+can encode data nonlinearly. We derive an exact cost for a port that
+can mix two integer responses at a time.
+
+\section{The observable output}
+
+Let $m\ge1$ early scalar responses $x_i$ have codes in
+$\mathcal D=\{0,\ldots,K\}$, where $K\ge1$. They may be partial
+dot products after a common rescaling. Write $X\subseteq\mathcal D^m$
+for the reachable set. For each branch $i$ let $S_i$ be a nonempty
+subset of $\{1,\ldots,p\}$. The later codes $z\in\mathcal D^p$
+can take every value independently of $x$. Define
+\[
+ F_x(z)=\sum_{i=1}^{m} v_i
+       \pos{x_i-\sum_{j\in S_i} z_j},\qquad \pos{a}=\max(0,a).
+\]
+Here $v_i$ is a fixed nonzero column vector, possibly a scalar.
+These operations are a second input panel with weights in
+$\{0,-1\}$, a rectified linear unit (ReLU) and an output projection.
+Only $F_x(z)$ is required, with exact arithmetic. The graph does
+not supply the earlier data again. All information about $x$,
+including data-dependent addresses, counts toward the state.
+
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=.95cm,>=stealth]
+\foreach \j/\s in {1/1,2/2,3/3}{
+ \node (x\j) at (0,2-\j) {$x_{\s}$};
+ \node[draw,rounded corners,minimum width=1.9cm] (r\j) at (3.4,2-\j) {ReLU};
+ \draw[->] (x\j) -- (r\j);
+}
+\node[draw,rounded corners] (a) at (6,0) {sum};
+\draw[->] (a) -- (7,0) node[right] {$F_x(z)$};
+\foreach \j in {1,2,3}{\draw[->] (r\j) -- (a);}
+\node[fill=white] at (1.95,1) {$-z_1$};
+\node[fill=white] at (1.95,0) {$-z_2$};
+\node[fill=white] at (1.95,-1) {$-z_1-z_2$};
+\draw[dashed] (.68,1.35) -- (.68,-1.35);
+\node at (.68,1.67) {cut};
+\end{tikzpicture}
+
+Three different sets of late inputs with one scalar output.
+\end{center}
+
+Two early histories can share a record exactly when their functions
+of the future inputs coincide~\cite{stream,continuation}. We now
+compute those classes directly from the dependencies. For each
+distinct support $S$ form a weighted histogram
+\[
+ H_{S,a}(x)=\sum_{i:S_i=S,\ x_i=a}v_i,\qquad a\in\mathcal D .
+\]
+An empty sum is zero. Retain the whole collection as $H(x)$.
+
+\begin{theorem}\label{t:h}
+A deterministic record that precedes the late inputs needs exactly
+$|H(X)|$ distinct states. Thus a fixed-length code needs
+$\lceil\log_2 |H(X)|\rceil$ bits.
+\end{theorem}
+\begin{proof}
+Grouping the contributions gives sufficiency. Write
+$g_S(t)=\sum_a H_{S,a}(x)\pos{a-t}$.
+To recover these functions from $F_x$, take supports in order of
+increasing cardinality. For the current $S$, assign $K$ to all
+coordinates outside $S$, put $t$ on one coordinate of $S$ and zero
+on the others in $S$. Only subsets of $S$ survive. Every proper
+subset contributes a known function at either zero or $t$.
+Subtract those contributions to obtain $g_S(t)$ for $0\le t\le K$.
+This procedure compares possible futures. A running device sees
+only one future.
+
+For $1\le t\le K$, the difference $g_S(t-1)-g_S(t)$ is the sum
+of the histogram columns with $a\ge t$. Consecutive tails recover
+all positive levels, and the known total $\sum_{i:S_i=S}v_i$
+gives level zero. Thus different histograms require different
+records. Indexing the possible histograms attains the count.
+\end{proof}
+
+For the full cube and unit scalar columns let $n_S$ count branches
+on support $S$. Distributing $n_S$ items among $K+1$ levels gives
+\[
+                |H(X)|=\prod_S {n_S+K\choose K}.
+\]
+The number is attainable even when the complete responses arrive
+one by one in a known order. Maintain the partial histograms.
+At each prefix their count cannot exceed the final count, since
+appending fixed responses translates the histograms injectively.
+This is a state bound with time-dependent transitions. Enumerating
+codes or updating counters can cost additional logic.
+
+One common late input therefore permits a single histogram.
+With distinct supports every individual code is required, even
+with just $\lceil\log_2(m+1)\rceil$ late inputs. These conclusions
+also show where projection weights matter. On a given support
+every code is identifiable for a full cube exactly when different
+subsets of its columns have different sums. Indeed a collision gives
+two different assignments using only levels zero and one.
+
+\section{Before the first nonlinear encoder}
+
+Suppose only a fixed affine map $Lx+c$ can cross the cut. Allow
+unrestricted decoding after it, including access to the late inputs.
+Take $X=\mathcal D^m$ and $K\ge2$ in the rest of the note.
+
+\begin{theorem}\label{t:linear}
+The affine record is sufficient if and only if $L$ is injective
+on the finite cube. This holds even with one common support and
+a single unweighted sum.
+\end{theorem}
+\begin{proof}
+Injectivity suffices. For necessity, a collision gives a nonzero
+integer vector $d$ with $Ld=0$ and $|d_i|\le K$. Divide by the
+greatest common divisor of its nonzero magnitudes. Some coordinate
+now has $0<|d_i|<K$, since otherwise the divisor was not removed.
+Reverse the sign if needed so $1\le d_i\le K-1$.
+
+Choose $u_j=\max(0,-d_j)$ and let $e_i$ be the $i$th unit vector.
+The four points $u,u+d,u+e_i,u+d+e_i$ are in the cube. Within each
+of the two pairs separated by $d$ the record is identical.
+Choose late inputs giving threshold one on branch $i$, possible
+since $S_i$ is nonempty. Under the change $e_i$ the rectified
+value on that branch rises by zero from $u$ and one from $u+d$.
+All other branches are unchanged within each increment. Thus
+\[
+ (F_{u+d+e_i}-F_{u+d})(z)-
+ (F_{u+e_i}-F_u)(z)=v_i\ne0 .
+\]
+Correct decoding of both pairs would give zero. This contradicts
+the assumed collision.
+\end{proof}
+
+In particular the argument does not require independent thresholds.
+A single accessible kink for each coordinate suffices in this
+model. A finite-cube injection need not have full real rank.
+For $K=1$ the proof fails, and with a common support the ordinary
+sum of all codes suffices.
+
+\section{Exact number of two-input returns}
+
+Let each row of $L$ be one return. It can include at most two
+responses, with integer coefficients of magnitude at most $A\ge1$.
+Returns have enough bits to avoid clipping. The decoder may be
+nonlinear. This interface describes a paired projection of available
+values. Applying it within a general matrix multiplication would
+also require the indicated operands and coefficient combinations
+to be available at the port.
+
+\begin{theorem}\label{t:pairs}
+For $A=1$ the minimum number of returns is $m$.
+Otherwise define $r$ as the smallest positive integer with $A^r>K$.
+The minimum is
+\[
+                        m-\left\lfloor\frac{m}{r+1}\right\rfloor .
+\]
+\end{theorem}
+\begin{proof}
+Place a vertex at each response and an edge for every row using
+two responses. A component with $s$ vertices takes at least $s-1$
+rows. To save one it must be a tree without a singleton row.
+A tree with $k$ edges has a nonzero integer kernel vector with
+every magnitude at most $A^k$. To see this, root at each vertex
+in turn. Its magnitude is the product over edges of the absolute
+coefficient at the endpoint farther from that root. For adjacent
+roots only their common edge reverses orientation. The ratio
+therefore solves that row in magnitude. Choose signs along the
+tree to cancel. An isolated vertex gives the empty product one.
+
+If $A^k\le K$ this vector extended by zeros separates two legal
+inputs with equal linear records. Take its positive and negative
+parts. Theorem~\ref{t:linear} excludes the tree. For $A=1$ there
+is no saving. Otherwise each saving needs at least $r+1$ vertices.
+
+Partition into as many groups of $r+1$ as possible. On each use
+the $r$ returns
+\[
+                  A x_1+x_2,\ A x_2+x_3,\ \ldots,\ A x_r+x_{r+1}.
+\]
+A collision would multiply a nonzero integer difference by $-A$
+at each step, exceeding $K$ in magnitude. These chains are injective.
+Use singleton returns on the remaining vertices.
+\end{proof}
+
+\section{Which resource changes?}
+
+Consider fifteen unsigned four-bit responses ($K=15$), coefficients
+of magnitude at most seven and a final scalar sum with unit columns.
+The nonnegative chain returns are at most 120 and fit in a signed
+byte. Compare three consumers of the same responses.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Consumer & General record & Affine record$^\ast$ & Pair returns\\
+\midrule
+Plain sum & 8 bits & 8 bits & 8\\
+ReLU, one common threshold & 28 bits & 60 bits & 10\\
+ReLU, 15 distinct supports & 60 bits & 60 bits & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent $^\ast$Information in the affine image, rounded up to bits.
+A physical layout can cost more. The return column has a separate
+two-input restriction and counts messages before decoding.
+
+The plain sum has 226 values and must read every input. For one
+threshold, $\binom{30}{15}=155117520$ weighted histograms with
+unit weights suffice. Four late codes provide the fifteen nonempty
+supports of the last row. In both rectified cases $7\le15<7^2$,
+so five chains of length two attain the return count.
+If an encoder lies between the port and memory, it may decode each
+triple and update a histogram in the second row. Moving that
+encoder after memory forfeits the reduction in stored information.
+The third row cannot benefit from that encoder at this cut.
+
+The statement concerns an exact sum. A final clipping operation can
+hide differences. Restricted continuations, correlations of the early
+panel, revisits, adaptive row choices or a different fan-in can also
+change the answer. In particular these bounds do not certify distinct
+partial responses in a specific convolution merely because its
+branches have different names~\cite{visits}.
+
+\begin{thebibliography}{3}
+\bibitem{stream}
+T. Roughgarden. \emph{Communication Complexity (for Algorithm Designers)}.
+\href{https://theory.stanford.edu/~tim/w15/l/l2.pdf}{Lecture 2, 2015}.
+\bibitem{continuation}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/5a34eca4/research/program/COMPOSITION.md}{Joint continuation condition}.
+The result here calculates its classes for one fixed cut.
+\bibitem{visits}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/5a34eca4/notes/core/pricing-recomputation-and-live-returns-in-a-shared-convolution.tex}{Pricing recomputation and live returns in a shared convolution}.
+The visit model charges individual product slots.
+\end{thebibliography}
+\end{document}

@@ -7,6 +7,12 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+### Does a final sum remove the individual branches?
+
+[Late support sets](history/V1.md#v1-078) determine what to retain.
+One scalar sum can force injective linear coding while permitting
+a much smaller nonlinear record. The same proof gives a port cost.
+
 ### Can an accuracy target determine which units need to communicate?
 
 The [strip decision](derivations/mixing-strip-requests.md) starts

@@ -4,6 +4,9 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[One output after rectification](results.md#when-a-sum-of-rectifiers-requires-every-matrix-response)
+can require [every early code](applications.md#encoding-before-or-after-the-return-store).
+
 [Two inward reductions](applications.md#two-inward-reductions-on-one-return-port)
 support two readers on one path. For a residual, [activation error](results.md#when-accuracy-forces-a-loss-of-window-reuse)
 can force [distinct logical uses](results.md#how-local-quantization-changes-spatial-reuse)

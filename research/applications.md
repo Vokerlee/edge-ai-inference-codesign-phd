@@ -8,6 +8,20 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Encoding before or after the return store
+
+[Proof and construction](results.md#when-a-sum-of-rectifiers-requires-every-matrix-response)
+
+For fifteen independent four-bit responses, a plain sum needs eight
+bits. A shared late threshold before rectification raises this to
+28 bits. Four late inputs with distinct supports for all fifteen
+branches raise it to 60. A fixed affine encoder needs the full
+60 bits in both rectified cases. With two terms per return and
+coefficients of magnitude at most seven, ten byte returns suffice
+and fewer cannot work. Placing a nonlinear encoder before storage
+can exploit the common threshold. Actual encoding logic, input
+access and visits remain separate costs.
+
 ## Trading return storage for a new site order
 
 [Proof](results.md#pricing-recomputation-and-live-returns-in-a-shared-convolution) ·

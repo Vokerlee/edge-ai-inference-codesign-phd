@@ -7,6 +7,22 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When a sum of rectifiers requires every matrix response
+
+[Proof](../notes/core/when-a-sum-of-rectifiers-requires-every-matrix-response.pdf) · [TeX](../notes/core/when-a-sum-of-rectifiers-requires-every-matrix-response.tex) ·
+[Port example](applications.md#encoding-before-or-after-the-return-store) ·
+[Streaming principle](../literature/papers/2015-roughgarden-streaming-communication.md)
+
+A branch subtracts a sum of late codes and rectifies the result.
+The network sees only a weighted sum. With full independent late
+inputs, the exact record consists of weighted histograms grouped by
+identical late supports. On a full cube of at least three levels an
+affine record must still distinguish all inputs. A collision and
+one translated copy would disagree across a rectifier threshold.
+A tree of two-input returns then saves one return only when the
+coefficient products can exceed the code span. Chains attain the
+bound. This is a finite-box result with no free reread.
+
 ## Pricing recomputation and live returns in a shared convolution
 
 [Proof](../notes/core/pricing-recomputation-and-live-returns-in-a-shared-convolution.pdf) · [TeX](../notes/core/pricing-recomputation-and-live-returns-in-a-shared-convolution.tex) ·
