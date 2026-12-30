@@ -556,3 +556,8 @@ Separate layout-induced conflict changes from numeric-format effects.
 - [`ferrari2023sconv`](../papers/2023-ferrari-sconv.md): On-demand expansion, shift-based packing and pointwise bypass strengthen the convolution baseline.
 
 - [`anam2012throughputconv`](../papers/2012-anam-throughput-convolution.md): A statistics-driven quantization/packing layer before an unchanged convolution core is explicit prior.
+
+[WaveDiff](../papers/2023-phung-wavediff.md) preserves three Haar
+detail planes across a generator skip. Its three-group convolution
+reads one band per row. Charging four bands to that skip or assuming
+shared filters across bands would change the storage comparison.
