@@ -62,6 +62,18 @@ The prediction establishes a change of decision under a stated
 criterion. It cannot certify typical quality. Any repair must
 account for the scores actually mixing the value errors.
 
+## What does one packet have to preserve?
+
+[Independent encoders](history/V2.md#v2-211) can limit the possible
+benefit of adaptive coding. If each affine row touches each packet
+once at most, its separate worst errors can all occur together.
+Then fixed scalar intervals are optimal on the full integer box.
+When operands share a packet the answer can depend on whether
+one approximate input must explain every requested value.
+[Window overlap](../applications.md#storage-before-direct-or-transformed-windows)
+can eliminate that advantage. Always specify the output at which
+the error is judged before distinguishing two factorizations.
+
 ## What can still be repaired?
 
 Fix the space of corrections before measuring a benefit.

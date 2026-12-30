@@ -7,6 +7,15 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+### When do the future operations determine the code?
+
+[Independent packet bounds](../results.md#when-a-common-reconstruction-costs-an-extra-bit)
+give an exact test under an absolute tolerance. The same source
+can require different storage depending on which operands share a
+packet and whether the decoder must deliver a common tensor.
+[Convolution windows](../applications.md#storage-before-direct-or-transformed-windows)
+show why a saving on one tile can disappear on two.
+
 ### How much error can a shared correction remove?
 
 [Projection of the error](../results.md#the-price-of-repairing-a-shared-error)

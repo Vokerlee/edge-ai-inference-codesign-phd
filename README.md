@@ -65,6 +65,12 @@ sum is omitted, refining the rest can increase the worst final error.
 [A one-byte comparison](research/applications.md#one-byte-before-a-difference)
 identifies when changing weights or moving a sum changes the choice.
 
+[What to retain before a choice](research/results.md#when-a-common-reconstruction-costs-an-extra-bit)
+can sometimes be decided exactly. If each requested affine row
+uses at most one coordinate per independently encoded packet, fixed
+scalar intervals suffice. [Overlapping windows](research/applications.md#storage-before-direct-or-transformed-windows)
+show how packing two operands together changes that conclusion.
+
 [Shared corrections](research/results.md#the-price-of-repairing-a-shared-error)
 link output error to the time a graph choice becomes known.
 Even a single correction vector may require retaining every token

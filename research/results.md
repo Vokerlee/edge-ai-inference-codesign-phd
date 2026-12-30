@@ -7,6 +7,32 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When a common reconstruction costs an extra bit
+
+[Proof](../notes/core/when-a-common-reconstruction-costs-an-extra-bit.pdf) · [TeX](../notes/core/when-a-common-reconstruction-costs-an-extra-bit.tex) ·
+[Strip calculation](applications.md#storage-before-direct-or-transformed-windows) ·
+[Earlier fixed-prefix test](#precision-and-routing-at-a-vector-receiver)
+
+An unknown next operation may request any specified affine row.
+On a full product of integer input grids, if every row reads at
+most one coordinate per independently encoded packet, no joint
+nonlinear packet code can beat the best fixed scalar intervals.
+For grid sizes $q_i$ and interval sizes $d_i$, packet labels
+must accommodate the product of $\lceil q_i/d_i\rceil$.
+The worst absolute error in row $a$ is at most half the sum
+of $|w_{ai}|(d_i-1)$. The proof establishes simultaneous
+necessity and sufficiency of this test over the choices of sizes.
+
+When pairs of operands can share a packet, also specify what the
+decoder must return. Suppose the requests include every raw coordinate
+and a sum or difference on each edge. At tolerances from half a step
+up to but excluding two thirds, the exact number of bits saved by
+one common reconstructed tensor is the independence number of this
+graph. For site-local encoders with the same saving at each site,
+the test instead assigns sets of omitted channel bits that must be
+disjoint at neighbors. A decoder specialized to individual responses
+can beat the common bound when an edge needs only one sign.
+
 ## The matrix cost of a late attention correction
 
 [Proof](../notes/core/the-matrix-cost-of-a-late-attention-correction.pdf) · [TeX](../notes/core/the-matrix-cost-of-a-late-attention-correction.tex) ·

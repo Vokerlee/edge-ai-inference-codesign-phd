@@ -8,6 +8,39 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Storage before direct or transformed windows
+
+[Exact finite code](../notes/core/when-a-common-reconstruction-costs-an-extra-bit.pdf) ·
+[Packet criterion](results.md#when-a-common-reconstruction-costs-an-extra-bit) ·
+[Transform](../literature/papers/2016-lavin-fast-convolution.md)
+
+A buffer must answer both direct window gathers and the first
+one-dimensional Winograd F(2,3) input transform. Adjacent tiles
+start two sites apart. Each central pair is requested with both
+signs. Two other pairs appear only as differences. Consider two
+eight-bit channels and allow half an input grid step of error per
+requested component. These are exact fixed packet minima.
+
+| Overlapping tiles | Input sites | Raw bits | One common reconstruction, bits | Separate responses, bits |
+|---:|---:|---:|---:|---:|
+| 1 | 4 | 64 | 60 | 59 |
+| 2 | 6 | 96 | 88 | 88 |
+| 3 | 8 | 128 | 120 | 119 |
+
+A difference of two uncertain coordinates can be reconstructed
+directly from a triangular set of input pairs even when no shared
+midpoints satisfy the same tolerance. For every odd strip length
+this saves one bit across the whole strip. Every even length ties.
+At two thirds of a step the common decoder also attains the smaller
+price. Repeating the isolated advantage per tile is invalid.
+
+If each site must fit a separate record, alternating which channel
+loses its low bit every two sites permits 15 bits per site. This
+is a static assignment. It preserves the stated intermediate
+tolerance only. For the final exact linear convolution both
+implementations have the same effective rows. They need a separate
+comparison if intermediate rounding or timing differs.
+
 ## Window length and correction service
 
 [Issue and write bounds](results.md#the-matrix-cost-of-a-late-attention-correction) ·

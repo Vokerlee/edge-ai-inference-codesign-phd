@@ -9,6 +9,11 @@ are linked by the downstream operation. In a
 [one-byte comparison](applications.md#one-byte-before-a-difference)
 an extra bit can raise the error of a fixed partial computation.
 
+[Independent packet coding](results.md#when-a-common-reconstruction-costs-an-extra-bit)
+links required storage to the incidence of future affine rows.
+[Direct and transformed windows](applications.md#storage-before-direct-or-transformed-windows)
+separate a common input from a decoder that answers the requested operation.
+
 [The correction price](results.md#the-price-of-repairing-a-shared-error)
 distinguishes how much error can be removed from how much information
 must be retained. [An attention construction](applications.md#one-correction-across-queries)
