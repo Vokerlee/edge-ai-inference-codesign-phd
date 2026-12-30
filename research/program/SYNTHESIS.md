@@ -48,7 +48,9 @@ state only if a coarse copy already exists. At stride one a
 receiver able to form the low dot can instead take raw digits.
 For a [clipped result](history/V4.md#v4-046), changing the timing
 of the same number of bits can lower storage even against joint
-codes. This argument lets the first message be arbitrary.
+codes. This lets the early message be arbitrary. A [first matrix
+reader](history/V2.md#v2-247) can force a full refinement store
+with one rank-one projection on a saturated link.
 Allowing [different stored symbols](history/V2.md#v2-242) can make a
 new producer unnecessary.
 
