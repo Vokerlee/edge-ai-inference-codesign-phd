@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a shared physical activation imply shared algebraic work after local quantization?
-- **Known.** [The path](../applications.md#two-inward-reductions-on-one-return-port) delivers the scheduled words. The strongest comparison still treats patches as independent. Actual image neighborhoods share inputs.
-- **Next.** Derive the reachable span of overlapping activation codes under fixed observations of a local range selector. Decide when independent-block bounds apply to a continuous image. Test common scales and correlated peaks as controls.
-- **Stop.** A statement for affine readers cannot by itself justify a final-code claim or a deployment decision. Specify the exact compiler freedom and numerical assumptions before another run.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the last integer codes still force the independent linear map on one shared image?
+- **Known.** [The overlap argument](../results.md#how-local-quantization-changes-spatial-reuse) lifts affine equalities. A rounded residual generally hides different numerators. Earlier pinning assumed freely selectable patch coordinates.
+- **Next.** Use disjoint physical changes that preserve the scale map and probe both sides of rounding boundaries. Test sufficient conditions on saved row margins. Keep the same tied skip and final rounding.
+- **Stop.** Retain failed rows and distinguish exact integer requirements from fractional, tolerant or data-dependent programs. Do not select an easier receiver after looking at individual filters.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Recoding has a width floor. | Allow a different path. |
-| [V2 · Unity](ASSESSMENT.md#v2) | One path serves two readers. | Explain physical overlap. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | A shared source can span all inputs. | Test final rounding. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Peak selection sets linear reuse. | Price the shared source. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Scale fit predicted, quality missed. | Compare final quality. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Two banks change the catalogue. | Check competing realizations. |
 | [V5 · Application](ASSESSMENT.md#v5) | Two arms meet the handoff. | Check a continuous source. |

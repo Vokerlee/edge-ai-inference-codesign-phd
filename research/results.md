@@ -7,6 +7,21 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## How local quantization changes spatial reuse
+
+[Proof](../notes/core/how-local-quantization-changes-spatial-reuse.pdf) · [TeX](../notes/core/how-local-quantization-changes-spatial-reuse.tex) ·
+[Continuous-image case](applications.md#one-continuous-image-with-four-local-scales)
+
+Given the selected scale map, each window needs a site where no
+smaller scale constrains the magnitude. With two channels available,
+one can keep the peaks and vary any single scalar. For dyadic scales,
+small inputs give a triangular response matrix with diagonal one.
+At each site only codes from equal scales must coincide. A removal
+rule gives the required number of levels. On n successive two-site
+windows, full dimension can require floor(n/2)+1 levels despite
+a two-color overlap graph. This is independence for affine tests,
+without statistical independence.
+
 ## Choosing the matrix cut from the readers
 
 [Proof](../notes/core/choosing-the-matrix-cut-from-the-readers.pdf) · [TeX](../notes/core/choosing-the-matrix-cut-from-the-readers.tex) ·

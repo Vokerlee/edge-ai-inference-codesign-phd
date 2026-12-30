@@ -29,8 +29,11 @@ survive. Its price depends on where it travels. Exposing both
 sums at the center replaces the side state by two incoming paths.
 The family of dot lengths and the deadline select the cut. For
 the staged workload the unchanged result order preserves the
-earlier storage and delivery proof. This changes neither the
-need to test shared inputs nor the numerical reference for scales.
+earlier storage and delivery proof. [Local quantization](history/V2.md#v2-220) then links the two
+readers in another way. Sharing a physical site yields a linear
+identity when its scale is shared. Different reachable scales can
+restore full affine dimension despite overlap. A rounded reader
+requires a separate identification argument.
 
 ## When does weight reuse constrain the activation path?
 

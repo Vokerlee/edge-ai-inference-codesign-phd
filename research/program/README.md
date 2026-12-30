@@ -13,8 +13,9 @@ derivation collections remain reference material, not required startup reading.
 meet before the 32-bit port. The reader chooses a weighted sum or
 two spatial residues. [The timing check](../applications.md#two-inward-reductions-on-one-return-port)
 ties this choice to actual row and column motion, two contexts and
-the bank schedule. A continuous source can still invalidate the
-independent-block comparison.
+the bank schedule. [One continuous image](../applications.md#one-continuous-image-with-four-local-scales)
+can retain the entire affine obligation. [The selector test](../results.md#how-local-quantization-changes-spatial-reuse)
+distinguishes logical reuse from shared physical addresses.
 
 ### What can replace a second weight preparation?
 

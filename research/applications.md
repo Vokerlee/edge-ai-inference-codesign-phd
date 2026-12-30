@@ -8,6 +8,20 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## One continuous image with four local scales
+
+[Selector and dimension](results.md#how-local-quantization-changes-spatial-reuse) · [Pooled bound](results.md#shared-port-without-channel-quotas)
+
+Adjacent 4 by 4 output tiles read overlapping 6 by 6 patches of one
+integer image. The smallest admissible peak scale can alternate
+between 1, 2, 4 and 8 by the two coordinate parities. For peaks 11
+through 15 this exposes all logical patch coordinates to affine tests.
+Thus the 27N ordinary issue bound on the same panel and the 26N
+construction apply before rounding under the stated rank and range
+conditions. A uniform scale gives the much smaller physical dimension.
+The argument does not price the selector or establish how often such
+maps occur.
+
 ## Two inward reductions on one return port
 
 [Design](results.md#choosing-the-matrix-cut-from-the-readers) · [Hosted control and exact checks](https://github.com/Vokerlee/tensor-inference-experiments/blob/4278aadb2504e419f9f89ec5d66c4435e66cf3cb/reports/statistics/2026-12-30-inward-reductions/README.md) ·

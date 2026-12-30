@@ -159,6 +159,7 @@ Step 181 replaces full column rank by a small-support certificate on selected ou
 Step 182 derives the exact extra width for two spatial residues with a fixed suffix adder and freely paired convolution terms.
 Step 183 derives when repeated recoding can replace width, and proves that a single bit can survive arbitrary recoding between ordinary products.
 Step 184 derives a common cut from two readers and verifies a one-hop realization of the scheduled spatial handoff.
+Step 185 derives the exact linear reuse of shared activations after a peak-selected code and the scale levels required by overlap.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -431,6 +432,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 182. [Two spatial residues through one ordinary adder](core/two-spatial-residues-through-one-ordinary-adder.pdf) · [TeX](core/two-spatial-residues-through-one-ordinary-adder.tex) | A 32-bit chain needs two extra bits in the worst case after pairing. A bad order costs three. The binary scale reader needs none. |
 | 183. [When recoding cannot replace the last bit](core/when-recoding-cannot-replace-the-last-bit.pdf) · [TeX](core/when-recoding-cannot-replace-the-last-bit.tex) | Exact capacity and optimal cuts on independent intervals. On the coupled panel one bit suffices with eight internal cuts. Zero fails even after every product. |
 | 184. [Choosing the matrix cut from the readers](core/choosing-the-matrix-cut-from-the-readers.pdf) · [TeX](core/choosing-the-matrix-cut-from-the-readers.tex) | A family of two-dot readers sets a feasible interval of cuts. Two inward arms realize the required timing with separate weight links. |
+| 185. [How local quantization changes spatial reuse](core/how-local-quantization-changes-spatial-reuse.pdf) · [TeX](core/how-local-quantization-changes-spatial-reuse.tex) | Distinct local scales count independent linear responses. A window removal rule decides whether the peak selector can expose them all. One continuous image reaches full dimension. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

@@ -1,0 +1,302 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\title{How local quantization changes spatial reuse\\
+\large An exact dimension test for shared activations and a transfer to convolution}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Two overlapping windows can read one physical activation and
+use different integer codes for it. A common source then need
+not give a linear identity between the codes. We determine
+which identities survive, including the requirement that the
+windows must actually choose the prescribed scales on one
+input. The result transfers a matrix issue bound to a single
+continuous image under a specified compiler interface.
+
+\section{A selector coupled by shared sites}
+
+Let $\mathcal P$ be a finite family of nonempty windows over
+a set of sites $S=\bigcup_{P\in\mathcal P}P$. Each site has
+$C\ge2$ freely varying integer channels. Fix a positive integer
+code peak $D$ and $L$ scales $g_j=2^j$, $0\le j<L$. The input
+$x_{sc}$ at site $s$ and channel $c$ has magnitude at most
+$Dg_{L-1}$. Each window selects the smallest $g$ such that
+\[
+           \max_{s\in P,\ 1\le c\le C}\abs{x_{sc}}\le Dg .
+\]
+Its logical input for a member scalar $z$ is
+$q_g(z)=\RNE(z/g)$, rounded to nearest with ties to even.
+A scale map $P\mapsto g_P$ is public. Programs may depend
+on the entire map. For a fixed map put
+\[
+   G_s=\{g_P:s\in P\}, \qquad m_s=\min G_s .
+\]
+Giving the compiler this information in a lower bound does
+not require the implementation to wait for all the scales.
+
+\begin{lemma}
+A prescribed map is attainable exactly when each window $P$
+has a site $s\in P$ with $m_s=g_P$.
+\end{lemma}
+\begin{proof}
+Every scalar at $s$ is bounded by $Dm_s$. If all the minima
+in $P$ were smaller than $g_P$, even the preceding scale
+would suffice. The lowest scale has the property automatically.
+Conversely put $Dm_s$ in one channel at every site and zero in
+the rest. A witnessing site attains the prescribed peak for
+every window. The same construction leaves any one chosen
+scalar free to vary in $[-Dm_s,Dm_s]$ by using another channel
+at its site.
+\end{proof}
+Holding a scale fixed constrains the input, but it need not
+freeze any single scalar. Different probes may use different
+peak locations.
+
+\newpage
+\section{Exactly which codes can an affine program share?}
+
+Let $Q(x)$ list the logical codes separately for every
+$(P,s,c)$ with $s\in P$. Consider only inputs giving one
+attainable scale map. An equality forced by reuse is
+\[
+        Q_{Psc}=Q_{P'sc}\quad\text{if }g_P=g_{P'}.
+\]
+Let $E$ be the set of integer vectors satisfying these copy
+equalities. For $g=1$ put $u_g=1$. For $g>1$ put
+$u_g=g/2+1$.
+
+\begin{theorem}\label{span}
+Suppose $\max_{g\in G_s}u_g\le Dm_s$ at every site.
+The integer span of all differences $Q(x)-Q(x')$ at the
+given map equals $E$. In particular the real affine dimension is
+\[
+                     C\sum_{s\in S}\abs{G_s}.
+\]
+The difference statement also holds after reduction modulo
+any integer greater than one.
+\end{theorem}
+\begin{proof}
+All differences satisfy the copy equalities. Fix a site and
+channel, keep other scalars unchanged and use the free variation
+in the lemma. Compare zero with each $u_g$ for $g\in G_s$.
+Order the scales increasingly. The matrix of responses
+$q_{g'}(u_g)$ with scale $g$ indexing rows has diagonal one
+and zeros above it. At a coarser scale, even an exact half
+rounds to zero. This also covers $g=1$ and $g=2$.
+For the four smallest scales it is
+\[
+\begin{array}{c|rrrr}
+ z & q_1 & q_2 & q_4 & q_8\\ \hline
+ 1 &1&0&0&0\\
+ 2 &2&1&0&0\\
+ 3 &3&2&1&0\\
+ 5 &5&2&1&1
+\end{array}
+\]
+The triangular system is invertible over the integers. Subtractions
+therefore isolate each scale class at this scalar, including all
+its copies. Doing this for every scalar gives the claim.
+\end{proof}
+
+\paragraph{Interpretation.}
+Keeping one coordinate per distinct local scale suffices to
+recover all logical inputs by copying. No smaller linear
+representation over the reals can do this. For a particular
+reader, projected dimensions may be smaller. No statistical
+independence is asserted. For example the four entries in one
+row of the table always come from a single number.
+
+\paragraph{General scalar codes.}
+The same isolation proof works with any scalar functions by
+taking the span of their differences from the value at zero
+on $[-Dm_s,Dm_s]$. Every isolated difference is attainable,
+and any global difference is a sum of such local differences.
+Distinct scales alone would not prove independence for a
+different codebook. Linear rescaling without rounding has
+dimension one at a shared scalar.
+
+\newpage
+\section{How many levels can expose all logical inputs?}
+
+For full dimension, intersecting windows must have different
+scales. Coloring the intersection graph meets this condition
+but can violate the selector. The obstruction is described by
+the following removal rule. In a remaining family, call a site
+private to a window if no other remaining window contains it.
+
+\begin{theorem}
+Assume $D\ge u_{g_{L-1}}$. Full dimension is attainable if and
+only if the family can be removed in at most $L$ rounds.
+In one round remove a nonempty collection of mutually disjoint
+windows, each of which has a private site before that round.
+\end{theorem}
+\begin{proof}
+Remove the windows in decreasing order of assigned scale, one
+level at a time. Full dimension excludes equal scales at any
+intersection. In the remaining family, a window of highest
+scale needs a site shared with no smaller level by the selector
+lemma. Thus each one removed has a private site. Conversely give
+the rounds distinct scales in decreasing order. Every private
+site in a round can be shared only with earlier, larger levels.
+It therefore witnesses the scale of its own window. The map
+is attainable, with no equal scales at an intersection.
+Theorem~\ref{span} now gives full dimension.
+\end{proof}
+
+\paragraph{A line where two colors do not suffice.}
+Consider $n$ consecutive windows $\{i,i+1\}$ with unit stride.
+The input at each interior site belongs to only two windows.
+A proper scale assignment cannot have a strict interior maximum,
+since both sites of that window would be covered by smaller
+neighbors. Thus a run of unequal successive levels must strictly
+decrease and then strictly increase, allowing an empty side.
+Its length is at most $2L-1$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=0.62cm,every node/.style={font=\small}]
+\draw[gray] (1,1) -- (10,1) (1,2) -- (10,2) (1,3) -- (10,3);
+\foreach \y/\g in {1/1,2/2,3/4}
+ \node[left] at (0.95,\y) {$g=\g$};
+\draw[thick] (1,3)--(2,2)--(3,1)--(4,2)--(5,3);
+\draw[very thick,dashed] (5,3)--(6,3);
+\draw[thick] (6,3)--(7,2)--(8,1)--(9,2)--(10,3);
+\foreach \x/\y in {1/3,2/2,3/1,4/2,5/3,6/3,7/2,8/1,9/2,10/3}
+ {\fill (\x,\y) circle (2pt);\node at (\x,0.42) {\x};}
+\node at (5.5,3.55) {One shared code};
+\node at (5.5,-0.26) {Window index};
+\end{tikzpicture}
+\end{center}
+
+Under the same range condition the maximum dimension is exactly
+\[
+           C\left(2n-\left\lceil\frac{n}{2L-1}\right\rceil+1\right).
+\]
+Each break between runs repeats a scale and loses $C$ dimensions.
+Concatenate full decreasing-then-increasing runs and truncate the
+last. Equal maxima at the joins supply each other's peak witness,
+and each outer endpoint has a private site. This attains the
+bound. Full dimension requires at least $\lfloor n/2\rfloor+1$
+levels despite a two-color intersection graph.
+
+\newpage
+\section{A continuous image with no affine reuse across windows}
+
+For valid $3\times3$ convolution, tile the output into $4\times4$
+blocks. Each block reads a $6\times6$ input patch, at stride four
+in both axes. With at least two blocks on each axis, four patches
+can meet at one site, so at least four levels are necessary.
+Four are also sufficient. Assign scales $1,2,4,8$ according
+to the two coordinate parities. Each window has four private
+sites in its central $2\times2$ square, and equal-scale windows
+are disjoint.
+
+\begin{center}
+\begin{tikzpicture}[x=0.39cm,y=0.39cm,every node/.style={font=\small}]
+\fill[black!14] (4,0) rectangle (6,10);
+\fill[black!14] (0,4) rectangle (10,6);
+\fill[black!38] (4,4) rectangle (6,6);
+\draw[step=1,gray!60,very thin] (0,0) grid (10,10);
+\foreach \x/\y/\g in {0/4/1,4/4/2,0/0/4,4/0/8}{
+ \draw[thick] (\x,\y) rectangle ++(6,6);
+ \draw[fill=white] (\x+2,\y+2) rectangle ++(2,2);
+ \node at (\x+3,\y+3) {$\g$};}
+\node[anchor=west,align=left,text width=8cm] at (11,5)
+ {Labels give one admissible scale map.\\[4pt]
+  White numbered squares can set the peaks.\\[4pt]
+  The four cells at the center belong to every patch.
+  A scalar there generates four codes from one value.};
+\end{tikzpicture}
+\end{center}
+
+Take $11\le D\le15$ and $C=128$. The input peak $8D\le120$
+fits a signed byte and $u_8=5\le D$. For $N$ blocks the
+logical dimension on this map is $36CN$. On a $96\times128$
+grid the physical input has only $386\cdot514\cdot C$
+scalars. At a uniform scale the dimension falls to exactly
+this physical count. The two maps use the same spatial addresses.
+
+\paragraph{Transfer rule.}
+Suppose a program is affine in the logical codes once the
+public scale map is fixed. It must agree with an affine reader
+on every reachable input at that map. The difference of their
+linear parts vanishes on the span in Theorem~\ref{span}.
+At full dimension the linear parts coincide, and any reachable
+input fixes the constant. Thus a bound that requires only this
+map identity also holds as if the logical patches varied
+independently. The argument works modulo an integer for affine
+identities there. It does not extend an intermediate range
+constraint from the reachable set to a larger box.
+
+\newpage
+\section{A consequence for matrix issues}
+
+Require the direct integer correlation of each patch's logical
+codes before rounding. Take the 52 prepared readings of~\cite{panel},
+the same bank of filters on every patch, and one spatial direction
+per ordinary issue, shared across output channels. An issue may
+use any 256 readings across channels and blocks, with arbitrary
+real coefficients and cancellations. The compiler can specialize
+the program to the whole scale map but may not introduce other
+input functions or inspect raw values after choosing it.
+
+Suppose the nine taps across outputs have rank nine for every
+input channel. By the transfer rule, exactness on the parity
+map forces the ordinary program to represent the independent
+linear operator. The pooled-slot bound of~\cite{pool} now
+requires at least $27N$ issues. In contrast, the two-result
+program takes $26N$ if taps have magnitude at most seven and
+each output filter has total absolute mass at most
+$\lfloor32767/D\rfloor$. Its byte operands and residue decoder
+then meet their ranges for all maps. This comparison uses the
+same prepared input family. It allows arbitrary cross-window
+sharing of the ordinary linear work within that family.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+$96\times128$ blocks, 128 channels & Ordinary lower bound & Paired construction\\
+\midrule
+Matrix issues on the parity map & 331776 & 319488\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This is a worst-case statement over inputs at a software-visible
+map. No claim follows about its frequency. Feeding unquantized
+values to a different factorization, using a richer observation
+than the map, or admitting a different accuracy contract can
+change the result. If the outputs are observed only after
+clipping and rounding, a program may differ before the nonlinear
+operation. Full affine dimension alone cannot rule this out.
+For instance on the two inputs zero and one both the zero map
+and the identity give zero after nearest-even division by four.
+
+The earlier aligned path~\cite{path} explains how two spatial
+results can leave the array. To infer a time comparison one must
+still schedule selection, code generation, reads of the shared
+image and any final receiver. No image-quality result or timing
+claim follows from the dimension formula.
+
+\begin{thebibliography}{3}
+\bibitem{panel} Core note 140, \emph{Choosing the second convolution
+transform after the first}. The 52 input forms and their ranges.
+\bibitem{pool} Core note 145, \emph{Pricing a shared matrix port
+without channel quotas}. Independent-block bound with pooled slots.
+\bibitem{path} Core note 184, \emph{Choosing the matrix cut from
+the readers}. Inward reductions and a scheduled return.
+\end{thebibliography}
+\end{document}
