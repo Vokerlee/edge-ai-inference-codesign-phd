@@ -8,6 +8,22 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## A signed feedback choice for a projected context
+
+[Width test](results.md#signed-feedback-and-the-precision-of-a-retained-record)
+
+For any number of interacting sites, a negative candidate self-weight
+and arbitrary neighboring signs at a specified total magnitude
+allow six gate and five candidate bits at a normalized radius of
+1/16. Flipping the self-weight preserves every absolute row sum
+but rules out every positive scaled box even at zero record error.
+This is a robustness property of two graph families. A failed
+certificate does not imply failure on a trained trajectory.
+
+The [stereo control](#recurrent-stereo-at-a-fixed-update-bound)
+also changes sampled features via feedback. Its one-step bit
+savings cannot be extrapolated to a task guarantee.
+
 ## Retention across repeated updates
 
 [Horizon test](results.md#reusing-one-rounded-record-through-gated-updates)

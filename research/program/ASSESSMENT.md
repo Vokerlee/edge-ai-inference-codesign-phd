@@ -66,7 +66,7 @@ can need [wider fields](history/V2.md#v2-228).
 [Normalization](history/V2.md#v2-230) can force storage.
 [Replay](history/V2.md#v2-231) and [scale tags](history/V2.md#v2-232) reduce it.
 [Pooling](history/V2.md#v2-233), [alignment](history/V2.md#v2-234),
-[joins](history/V2.md#v2-235) and [reuse](history/V2.md#v2-236) alter precision costs.
+[joins](history/V2.md#v2-235), [reuse](history/V2.md#v2-236) and [feedback](history/V2.md#v2-237) price bits.
 
 **Basis.** [Information loss](../results.md#distortion-under-limited-early-memory),
 [scale timing](../results.md#scale-choice-across-a-stream-boundary),
@@ -78,9 +78,9 @@ and [deadlines](../results.md#one-output-deadline) can prevent it.
 [Representation](SERIES.md#representation), [history](history/V2.md)
 and [design](derivations/graph-to-precision-design.md) give controls.
 
-**Missing.** Can feedback be certified without a fixed contraction?
+**Missing.** Which costs survive a change in tiling?
 
-**Reviewed through.** [V2-236](history/V2.md#v2-236).
+**Reviewed through.** [V2-237](history/V2.md#v2-237).
 
 ## V3
 

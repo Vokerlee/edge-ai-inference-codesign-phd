@@ -204,6 +204,7 @@ Step 226 derives the exact error at affine joins. A short set of outputs prices 
 Step 227 removes the intermediate interface. A moving sensitive interval can make a late mode more costly than every individual graph even under arbitrary fusion.
 Step 228 derives the exact joint error of two delayed context contributions to a gated recurrent unit. The joint certificate can use fewer bits than additive gate bounds.
 Step 229 derives the sharp horizon law for reusing a rounded record in a gated update and shows how feedback can invalidate it.
+Step 230 converts signed feedback into tests for a scalable state-error box. Matrix rows select logit widths even if a gate may nearly close.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -521,6 +522,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 227. [The memory cost of moving sensitivity](core/the-memory-cost-of-moving-sensitivity.pdf) · [TeX](core/the-memory-cost-of-moving-sensitivity.tex) | Final error alone prices an unknown activation gate. Equal ranges and slopes can conceal different costs, including after a dense projection. |
 | 228. [Joint precision for a recurrent stereo update](core/joint-precision-for-a-recurrent-stereo-update.pdf) · [TeX](core/joint-precision-for-a-recurrent-stereo-update.tex) | The update and candidate have a coupled sensitivity with two flat regions. Eight bits suffice and seven fail on a stated single-pair domain. |
 | 229. [Reusing one rounded record through gated updates](core/reusing-one-error-through-gated-updates.pdf) · [TeX](core/reusing-one-error-through-gated-updates.tex) | External inputs give a finite sharp error over all horizons. Feedback can prevent any small uniform error. |
+| 230. [Signed feedback and the precision of a retained record](core/signed-feedback-and-retained-precision.pdf) · [TeX](core/signed-feedback-and-retained-precision.tex) | Two gate limits decide a scaled invariant box. Affine logits give a convex design problem and reset paths keep a finite test. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

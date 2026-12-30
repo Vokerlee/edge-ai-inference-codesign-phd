@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can a retained record be certified with feedback even when the update gate can approach zero?
-- **Known.** [Reuse](history/V2.md#v2-236) has a sharp external law. A scalar feedback can destroy it.
-- **Next.** Derive an invariant state-error test from the gate ratio and attainable candidate differences. Separate independent signal bounds from a coupled graph.
-- **Stop.** A sharp condition within a named abstraction and a counterexample to transferring necessity, or a proof that no useful certificate survives. Return to the architectural decision.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the compiler remove the need for an input connection by choosing different quantization tiles?
+- **Known.** [Feedback](history/V2.md#v2-237) now gives a width rule, but [stereo](history/V3.md#v3-044) does not give a task advantage. Close this series. Return to the [strip](history/V1.md#v1-076) under an explicit footprint budget.
+- **Next.** At most eighteen input sites per rectangular tile permits a two-by-two output square. Test whether nine ordinary returns per square can meet the paired strip rate, including shared output decoding.
+- **Stop.** A legal competing program or an obstruction that survives arbitrary tiling within the stated footprint. If only a single square is excluded, keep the shared case open.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Moving sensitivity survives fusion. | Trained domain. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Reuse survives external controls. | Feedback. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Strips need a connection. | Compiler tiling. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Signed feedback prices bits. | A common tile budget. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Static wins final drift in stereo. | State to task. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
 | [V5 · Application](ASSESSMENT.md#v5) | Alignment replaces correction tags. | Joint outputs. |
