@@ -1,0 +1,360 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{When every interval bound can be met by one matrix stream}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+A matrix engine produces partial results in a fixed order. The
+consumer needs their image under a later linear operation. Some
+linear combinations can therefore be formed on either side of the
+return port. If an early result cannot be sent in full, which part
+should remain at the producer? The answer depends on what the
+\emph{next} matrices can add to it. We derive a schedule attaining
+every minimum simultaneously and apply it to a two-dimensional
+convolution inverse.
+
+\section{One pass, one final receiver}
+
+Choose a prime $p$ and a finite abelian group $G$ of order a power
+of $p$, written additively. A primary example is a vector of integers
+modulo $2^w$, where $p=2$. At step $i=1,\ldots,T$ the source sees
+$x_i$ in a known subgroup $U_i\le G$. The sequence ranges over the
+full product of these subgroups. The source sends at most $c_i$
+base-$p$ digits through a fixed-size slot, retaining at most $m_i$
+digits after the slot. The capacities are nonnegative integers. There
+is no initial private state, reread, uncharged data-dependent timing,
+or access to messages already sent. The sink keeps what it receives.
+It needs exactly $\sum_i x_i$ at the end. Take $m_T=0$ and add empty
+arrival slots for any allowed drain. Operations within a step are free
+in this theorem. Their implementation is a separate obligation.
+
+For example, the next operation may be a matrix $A$ partitioned by
+columns into blocks $A_i$. With full independent modular inputs $z_i$,
+take $U_i=\operatorname{im}A_i$ and $x_i=A_i z_i$. Multiple required
+answers can be stacked. A final nonlinear map permits this reduction
+as an upper bound, but can invalidate necessity.
+
+For an interval $[l,j]$ let $U_{l:j}=U_l+\cdots+U_j$ denote the
+subgroup of possible sums, and let it be $\{0\}$ for an empty
+interval. Write $\lambda(H)=\log_p |H|$.
+\begin{theorem}\label{main}
+A deterministic causal program exists if and only if
+\[
+  \lambda(U_{l:j})\le m_j+\sum_{i=l}^{j}c_i
+            \qquad(1\le l\le j\le T).
+\]
+In fact one program has retained size after \emph{every} slot $j$ equal to
+\[
+  b_j=\max\left(0,\max_{1\le l\le j}
+     \left\{\lambda(U_{l:j})-\sum_{i=l}^{j}c_i\right\}\right).
+\]
+If $b_T>0$ this describes an unfinished stream, with $b_T$ digits
+still to deliver. The converse allows arbitrary nonlinear encoders.
+\end{theorem}
+
+\paragraph{Necessity.}
+Fix all arrivals outside $[l,j]$ to zero. Earlier messages cannot
+depend on the arrivals in the interval. Its messages and the state
+at $j$ must distinguish all possible sums. Otherwise identical
+continuations give identical answers for two distinct sums.
+This proves each inequality without assuming a linear code.
+
+\section{Retain what can merge soonest}
+
+For the construction, $R_i$ denotes a subgroup containing the
+untransmitted remainder after slot $i$. Initially $R_0=\{0\}$.
+Suppose the previous remainder and the new contribution have been
+added. The result belongs to $H=R_{i-1}+U_i$. Put
+$b=\max(0,\lambda(H)-c_i)$. A subgroup $R_i\le H$ of size $p^b$
+allows the source to send a coset of $R_i$ in $H$. Both endpoints
+know the same representative for each coset. The sink adds this
+representative, the source subtracts it, and the difference is
+retained as an element of $R_i$. Inductively the total seen so far
+equals the sum at the sink plus the remainder. The representatives
+need not form a subgroup.
+
+\paragraph{Choosing the subgroup.}
+For each $j\ge i$ put $D_j=U_{i+1:j}$. The future intersections
+$H\cap D_j$ form one nested sequence. Insert intermediate subgroups
+until the sequence from $\{0\}$ to $H$ has one subgroup of every
+log-size. To refine a strict inclusion $B\subsetneq B'$ use an
+element of order $p$ in $B'/B$ and take the preimage of its cyclic
+subgroup. Such an element exists by multiplying any nonzero
+element of order $p^k$ by $p^{k-1}$. Choose $R_i$ at log-size $b$
+in this refined chain. It is comparable by inclusion to each
+intersection, so
+\[
+ \lambda(R_i\cap D_j)=\min(b,\lambda(H\cap D_j)).
+\]
+For vector spaces this amounts to extending a basis in order of the
+first future prefix that contains each direction. Keep the first
+$b$ basis coordinates and send the rest. For modular words the coset
+construction avoids treating high and low bits as independent field
+coordinates.
+
+\paragraph{Why a single choice suffices.}
+The identity $|B+D|\,|B\cap D|=|B|\,|D|$ follows by counting
+representations of every element of $B+D$. Applied twice it gives
+\[
+ \lambda(R_i+D_j)
+   =\max\{\lambda(D_j),\ \lambda(R_{i-1}+U_{i:j})-c_i\}.
+\]
+Thus the same $R_i$ minimizes the remaining log-size for every
+future horizon, including $j=i$. Start at slot $j$ with
+$\lambda(R_j)=\lambda(R_j+U_{j+1:j})$ and expand this recurrence
+back to $R_0$. Each stopping point contributes exactly one of the
+terms in $b_j$. This proves sufficiency and simultaneous optimality.
+\hfill$\square$
+
+\paragraph{A wrong choice at the same width.}
+Over a field, first receive $a e_1+b e_2$, then $c e_1$, with
+one field symbol per slot and two independent directions $e_1,e_2$.
+Sending $b$ first permits $a+c$ next. Sending $a$ first leaves
+two independent symbols for the last slot. The first state fits
+either way. Its orientation determines whether the graph can finish.
+
+\paragraph{A failure outside the hypothesis.}
+In $\mathbb Z/8\mathbb Z$ let both arrivals independently range
+over $\{0,1,2,3\}$. Give the first slot one bit of service and one
+bit of memory, the second two bits of service and no memory.
+Replacing subgroup sizes by actual interval sumset sizes gives
+$4,4,7$, all within budget. But two distinct first values share a
+first bit. For that bit, their sums with the second arrival span
+at least five outputs. Four last messages cannot distinguish them.
+An upper bound obtained by enclosing the inputs in subgroups remains
+valid. A converse for those larger sets need not apply to a trained
+filter or to inputs tied by an earlier operation.
+
+\section{An order test for a return port}
+
+Consider a repeated group of $k\ge4$ events. Each sends one word,
+each receives a two-dimensional contribution to a four-dimensional
+sum over a field, and different groups have independent outputs.
+The same order repeats. Allow a final drain. For prime fields
+measure sizes in field elements. The argument for vector spaces
+works unchanged in any finite field by taking log-sizes to that
+field's base and refining by one dimension.
+
+For a nonempty prefix or suffix of length $t$, its deficit is its
+span dimension minus $t$. The largest prefix deficit $P$ is two if
+the first two spaces span dimension four and one otherwise. Indeed
+the first event has deficit one and $t\ge3$ has deficit at most one.
+The largest suffix deficit $S$ obeys the corresponding last-two test.
+
+\begin{theorem}\label{order}
+For at least two groups, the least peak sender state is $P+S$ words.
+In particular two words suffice exactly when the first two spaces
+overlap in a nonzero direction and so do the last two.
+\end{theorem}
+\begin{proof}
+A suffix and the next prefix attain $P+S$ because their answers
+are independent. No interval within a group costs more than two.
+A whole intervening group adds at most $4-k\le0$ to the deficit.
+Apply Theorem~\ref{main}. Two drain slots cover every final suffix.
+\end{proof}
+A batched panel can visit $L$ independent lanes in the same order
+each time, one word of service per lane. Applying the construction
+lane by lane suffices. The aligned intervals in the proof multiply
+the lower bound by $L$, even against joint codes. Peak storage
+within a panel is bounded by the lane-wise reservation.
+
+\section{A paired Winograd inverse}
+
+Use the integer $F(2,3)$ inverse~\cite{binary}. For one tile in one
+output channel the sixteen scalar matrix products $z_{ij}$ form $Z$.
+For the ordinary convolution the four integer results form
+\[
+  Y=\tfrac14 A Z A^\top,\qquad
+  A=\begin{pmatrix}2&1&1&0\\0&1&-1&-2\end{pmatrix}.
+\]
+An index $ij$ below is written as the decimal integer $4i+j$
+with $i,j$ starting at zero. Work over an odd modulus $m$ so
+division by two is exact as modular multiplication. The corner
+coordinates $v_0,v_1,v_2,v_3$ run clockwise from the upper left.
+Write $e_j$ for their coordinate vectors. Let $D_j$ be the
+outer products of the two middle columns of $A$ taken in that
+same clockwise order, with entries ordered as the four pixels.
+They form a signed Hadamard basis.
+
+One central pair $C_j$ contributes $d_jD_j+l_j e_j$.
+One edge pair $E_j$ contributes $p_j e_j+q_j e_{j+1}$ with
+indices modulo four. The following table specifies the complete
+change of variables. In each pair $(u,v)$ set $a=z_u$, $b=z_v$
+\emph{for that pair}.
+\begin{center}
+\begin{tabular}{cllll}
+\toprule
+$j$ & $C_j$ & $(d_j,l_j)$ & $E_j$ & $(p_j,q_j)$\\
+\midrule
+0 & $(5,0)$   & $(a/4,b)$  & $(1,2)$   & $((a+b)/2,(a-b)/2)$\\
+1 & $(6,3)$   & $(a/4,-b)$ & $(7,11)$  & $(-(a+b)/2,-(a-b)/2)$\\
+2 & $(10,15)$ & $(a/4,b)$  & $(13,14)$ & $(-(a-b)/2,-(a+b)/2)$\\
+3 & $(9,12)$  & $(a/4,-b)$ & $(4,8)$   & $((a-b)/2,(a+b)/2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Collecting terms in the inverse gives
+\[
+       Y=\sum_{j=0}^3 d_jD_j+\sum_{j=0}^3 u_j e_j,\qquad
+       u_j=l_j+p_j+q_{j-1}.
+\]
+Thus three contributions to each pixel can be combined before
+storage, leaving a four-coordinate signed transform and an addition
+at the sink.
+
+\paragraph{Derive the order from the overlaps.}
+The original order~\cite{panels} is
+$C_0,C_1,C_3,C_2,E_0,E_2,E_3,E_1$.
+The first two spaces span four dimensions: after deleting the top
+two corner directions, the lower two coordinates of $D_0,D_1$
+have determinant of magnitude two. The last two edges occupy
+opposite sides. Hence the two boundary deficits add to four over
+each odd prime field. Alternating $C_j,E_j$ in clockwise order
+gives a shared direction $e_j$ at each such pair. The two boundary
+deficits now add to two. The products, their pairing and the count
+of matrix issues are unchanged.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+\foreach \x/\y/\n in {0/1.65/0,3.8/1.65/1,3.8/0/2,0/0/3}{
+ \node[draw,rounded corners=2pt,minimum width=12mm,minimum height=7mm] (v\n)
+ at (\x,\y) {$C_{\n}$};
+}
+\draw[->] (v0) -- node[above]{$E_0$} (v1);
+\draw[->] (v1) -- node[right]{$E_1$} (v2);
+\draw[->] (v2) -- node[below]{$E_2$} (v3);
+\draw[->] (v3) -- node[left]{$E_3$} (v0);
+\node[align=left,anchor=west,text width=7.8cm] at (5,.825)
+{Each corner contributes one local term and one signed basis coefficient.
+Each edge touches the two adjacent pixels. Only the first pixel must wait
+for the closing edge.};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{Two-register realization.}
+For each lane repeat the schedule below. A dash denotes an unused
+register. The first emission is empty for the first group. At the end,
+drain $u_0$ once. A group can be many tiles: execute a line for all
+tiles before advancing to the next line.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Arrival & Emitted word & Retained first word & Retained second word\\
+\midrule
+$C_0$ & preceding $u_0$ & $d_0$ & $l_0$\\
+$E_0$ & $d_0$ & $l_0+p_0$ & $q_0$\\
+$C_j,\ j=1,2,3$ & $d_j$ & $l_0+p_0$ & $q_{j-1}+l_j$\\
+$E_j,\ j=1,2$ & $u_j$ & $l_0+p_0$ & $q_j$\\
+$E_3$ & $u_3$ & $u_0$ & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+Rows for $j>0$ are interleaved by increasing $j$. For one tile the
+eight consecutive payloads after startup are
+$d_0,d_1,u_1,d_2,u_2,d_3,u_3,u_0$.
+This particular implementation does not need a large coset table.
+
+\section{Which memory guarantee transfers to hardware?}
+
+Take $m=65{,}535=3\cdot5\cdot17\cdot257$.
+In a canonical 16-bit residue, cyclic rotation by one place to the
+right multiplies by $1/2$ modulo $m$. End-around carry implements
+addition with normalization of the redundant zero~\cite{residues}.
+If each unscaled convolution result lies in $[-32{,}767,32{,}767]$,
+centered lifting is unique. Perform any bias, input scale restoration,
+rounding and clipping \emph{after} lifting. Earlier saturation or
+rounding need not commute with the recoding.
+
+\paragraph{Exact buffer size for an independent interface.}
+First declare the interface to allow any two residues per panel and
+lane independently. Each pair in the table then fills its two
+directions. There are $L=128\cdot128=16{,}384$ lanes per panel,
+from 128 successive tiles and 128 output columns. At 256 bytes
+per tick the link sends $16L$ bits per panel. With the new order
+the last panel of one group and the first of the next have
+$m^{4L}$ independent joint answers. With the original order use
+the last two and first two, giving $m^{8L}$. Counting bits directly,
+any sender therefore needs at least
+\[
+ \left\lceil(4L\log_2 m-32L)/8\right\rceil=65{,}536
+ \quad\text{or}\quad
+ \left\lceil(8L\log_2 m-64L)/8\right\rceil=131{,}072
+\]
+bytes, respectively. Both bounds are attained. The table gives
+the smaller buffer. For the other, apply the four-word construction
+over each of the four prime fields and pack corresponding residues
+back into one word by the Chinese remainder theorem. The rank tests
+hold in every component. This is a feasibility proof, not a cheap
+implementation of that alternative.
+
+More generally if a fixed port serves 16 to 32 bits per output
+on average, a whole subset of lanes can send both words directly.
+Each remaining lane uses the table above. For example, at 384 bytes
+per tick bypassing 64 of the 128 columns needs 32 KiB of retained
+data, again attaining the byte bound from the two panels. This counts
+only information retained between producer updates. Pipeline
+registers, result banks at the sink and arithmetic ports must also fit.
+
+\paragraph{Application boundary.}
+The existing shifted product~\cite{panels} yields two bounded
+integers with a 17-bit and a 15-bit signed field. They do not range
+over all residue pairs. The two-register program remains exact after
+unpacking them, but the independent-interface lower bound does not
+prove minimal storage for these products. A complete layer also
+requires the trained range test, a legal change of weight order,
+the active tile buffers, the final drain and an inverse that keeps
+up. If a smaller return path merely moves contention to the registers
+feeding it, no throughput gain follows.
+
+\section{Relation to the underlying results}
+
+Computing a function over a network has established cut tests and
+counterexamples~\cite{linear,correction}. Theorem~\ref{main} uses
+a single ordered sender with no other data path and a final additive
+receiver. The nested future intersections give the constructive
+part that a collection of separate counting bounds lacks. A general
+graph with unrelated future demands need not have this nesting.
+The condition complements the earlier one-record calculation~\cite{early}.
+Winograd hardware already places transforms and accumulators on
+different sides of buffers~\cite{hattink}. The design calculation
+here concerns the exact state necessary for a specified return
+calendar and a change of order derived from that state.
+
+\begin{thebibliography}{7}
+\bibitem{linear} R. Appuswamy and M. Franceschetti.
+\href{https://web.eng.ucsd.edu/~massimo/Papers_files/LinearCoding.pdf}{Computing Linear Functions by Linear Coding Over Networks},
+IEEE Transactions on Information Theory, 2014.
+\bibitem{correction} C. Huang et al.
+\href{https://arxiv.org/abs/1501.01084}{Comments on Cut-Set Bounds on Network Function Computation}.
+Conditions on what a cut message can observe.
+\bibitem{early}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/f18ce0f9/notes/core/how-many-early-bits-remove-a-matrix-direction.tex}{How many early bits remove a matrix direction?}
+The distinction between joint responses and independent messages.
+\bibitem{binary}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/f18ce0f9/notes/core/the-binary-return-cost-of-an-integer-winograd-inverse.tex}{The binary return cost of an integer Winograd inverse}.
+Integer transform and the division problem.
+\bibitem{residues}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/f18ce0f9/notes/core/two-spatial-residues-through-one-ordinary-adder.tex}{Two spatial residues through one ordinary adder}.
+Odd moduli for the exact spatial inverse.
+\bibitem{panels}
+\href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/2132a3c7caf28e83819ffea6aeda3c103c91432e/scripts/verify_square_service.py}{Square service checker}.
+The original transform pairing, visit order, batch size and shifted return.
+\bibitem{hattink} M. Hattink et al.
+\href{https://sld.cs.columbia.edu/pubs/hattink_hpec20.pdf}{A Scalable Architecture for CNN Accelerators Leveraging High-Performance Memories},
+HPEC, 2020, Sec.~III.
+\end{thebibliography}
+\end{document}

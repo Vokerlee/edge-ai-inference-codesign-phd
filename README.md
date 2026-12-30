@@ -9,6 +9,8 @@ to record an answer.
 
 ### What survives a change of compiler plan?
 
+[An interval test](research/results.md#when-every-interval-bound-can-be-met-by-one-matrix-stream)
+chooses what to keep next to the matrix unit when outputs arrive in stages.
 Compare programs that serve the same future consumers. A
 [late mask](research/results.md#an-exact-packet-count-for-late-masked-products)
 can price a whole activation packet even with arbitrary coding.

@@ -45,14 +45,13 @@ individual byte obstructions through shared decoding. A
 [masked projection](history/V4.md#v4-041) separates this effect from
 ordinary rank. [Limited reconstruction](../results.md#limited-reconstruction)
 and [finite codes](../results.md#finite-activation-codes) specify
-which differences the reader retains. [One schedule](../results.md#one-schedule-for-every-storage-cut)
-must meet the cuts together. [Recomputation](history/V1.md#v1-054)
+which differences the reader retains. [Intervals](history/V1.md#v1-090) give a joint modular schedule. [Recomputation](history/V1.md#v1-054)
 and [retiling](history/V1.md#v1-055) can reverse a claim based on
 one implementation. [Controls](history/V1.md).
 
-**Missing.** Can one code meet all cuts?
+**Missing.** Dependent arrivals?
 
-**Reviewed through.** [V1-089](history/V1.md#v1-089).
+**Reviewed through.** [V1-090](history/V1.md#v1-090).
 
 ## V2
 
@@ -160,6 +159,6 @@ connect the compiler decision to delivery through the sink.
 change the comparator. See [Service](SERIES.md#service) and
 [history](history/V5.md) for prior controls.
 
-**Missing.** Can earlier score information avoid a read in time?
+**Missing.** Can the inverse meet the return calendar?
 
 **Reviewed through.** [V5-061](history/V5.md#v5-061).
