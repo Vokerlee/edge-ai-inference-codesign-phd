@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can the minimum-traffic inverse use just two physical bank accesses without losing layer throughput?
-- **Known.** [The private port](history/V2.md#v2-245) makes order matter even at the same memory size. Its five-word update uses all three pairs of registers.
-- **Next.** Synthesize physical placement, include the output stream, load order and converter, and check one archived layer against its direct reference.
-- **Stop.** A realizable bank schedule or the first unavoidable contention. Separate useful traffic, private bandwidth and layer time.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). What is necessary when the matrix products share their inputs?
+- **Known.** [The bank replay](history/V5.md#v5-063) pays for placement. [Interval synthesis](history/V1.md#v1-090) proves sufficiency on real products, but its converse permits independent arrivals.
+- **Next.** Replace independence with a common linear source. Derive which freedoms a compiler has in lifting the desired output to partial sums, and find a sharp test of whether dependence changes the hardware decision.
+- **Stop.** A construction and a matching converse in a defined class, or a counterexample to the proposed reduction. No more parameter sweeps of the bank schedule.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Joint schedule. | Dependence. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Order prices access. | Physical placement. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Order and placement. | Shared sources. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Packet bounds close on 10366 routes. | Reachability. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
-| [V5 · Application](ASSESSMENT.md#v5) | Narrow update. | Bank schedule. |
+| [V5 · Application](ASSESSMENT.md#v5) | Two banks fit. | Input dependence. |
 
 ## From a fixed issue count to a device choice
 

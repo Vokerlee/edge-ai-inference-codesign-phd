@@ -8,6 +8,22 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Trading private accesses for result traffic
+
+[Placement law](results.md#when-a-bank-assignment-needs-the-next-update) ·
+[Replay and controls](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/bc64237727f9ee4a17f05798957f7f5ca4de7c10/reports/statistics/2026-12-31-banked-inverse/README.md)
+
+The [five-word inverse](#one-fewer-word-without-a-wider-update)
+uses all three register pairs. Change placement on writeback to
+serve them through two banks per parity. In the archived decoder
+test all 8,388,608 bytes agree. At the same private peak the new
+schedule reduces result writes from 32 to 20 MiB and storage from
+704 to 544 KiB. Gated private traffic rises from 80 to 112 MiB.
+With a common price per store type, moving data costs less only
+above a result-to-private price ratio of 4/3. Modeled latency grows
+by two ticks. The seven-word program fits a distinct capacity
+regime. No energy or silicon timing follows.
+
 ## One fewer word without a wider update
 
 [Port converse](results.md#why-a-register-port-can-change-the-order-of-a-matrix-inverse)

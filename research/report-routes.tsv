@@ -1,4 +1,4 @@
-# 076486b1c9c87125280dd73530173281ab83a0de
+# bc64237727f9ee4a17f05798957f7f5ca4de7c10
 reports/2026-11-23-decoder-feedback.md	precision/case-formats-1.md
 reports/2026-11-23-paired-precision.md	precision/case-scaling-1.md
 reports/2026-11-23-spatial-feedback.md	precision/case-rounding-1.md
@@ -211,5 +211,6 @@ reports/statistics/2026-12-30-tolerant-rank	convolution/application-shared-filte
 reports/statistics/2026-12-30-value-delivery	attention/application-all.md
 reports/statistics/2026-12-30-wavediff-storage	memory/application-wavediff.md
 reports/statistics/2026-12-30-weight-arrivals	convolution/application-all.md
+reports/statistics/2026-12-31-banked-inverse	convolution/application-shared-filters.md
 reports/statistics/2026-12-31-interval-return	convolution/application-shared-filters.md
 reports/statistics/2026-12-31-routed-value	attention/application-all.md
