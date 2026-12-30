@@ -1,0 +1,307 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\RNE}{\operatorname{RNE}}
+\title{When accuracy forces a loss of window reuse\\
+\large A minimax rule for dyadic activation scales and two consequences for filtering}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Different activation scales can remove linear reuse at the
+intersection of two windows~\cite{shared}. A compiler could
+try to avoid this cost by coordinating scale choices. We ask
+what accuracy must be given up before that option is available.
+The selector may inspect the entire input and use clipping.
+
+\section{A numerical requirement independent of the implementation}
+
+For one nonempty window of integer activations $x$, let
+$P=\max_i\abs{x_i}$. Its representation uses one scale $g$
+from a set $\mathcal G$ of powers of two, and signed integer
+codes $q_i$ with $\abs{q_i}\le D$. Reconstruction gives $gq_i$.
+Measure the worst error relative to the window peak:
+\[
+      E(x,g,q)=
+      \frac{\max_i\abs{x_i-gq_i}}{P}\quad(P>0).
+\]
+Use the all-zero representation at zero peak with zero error.
+The requirement $E\le\rho$ must hold in every window on every
+admitted input. This measures a local reconstruction error.
+It does not specify a tolerance on the final image.
+
+Assume $D\ge1$ is integral, $1=\min\mathcal G<\max\mathcal G=G$,
+$P\le DG$ and at least two freely variable scalars in a window.
+Write $R$ for the largest ratio of consecutive allowed scales.
+
+\begin{theorem}\label{minimax}
+The least worst-case error over all selectors and code choices is
+\[
+                        \rho_*=\frac{R}{2D+R}.
+\]
+It is attained by choosing the smallest allowed $g$ with
+$P\le Dg/(1-\rho_*)$ and clipping $\RNE(x_i/g)$ to $[-D,D]$.
+Here $\RNE$ denotes nearest rounding with ties to even.
+\end{theorem}
+\begin{proof}
+For adjacent scales $a,b$ attaining $b/a=R$, place $Da+b/2$
+and $b/2$ in the same window. These are integers and fit the
+range since $Da+b/2\le Db$. With any scale at most $a$, the
+first scalar incurs error at least $b/2$. With any scale at
+least $b$, the second incurs at least that error. Divide by
+the peak. This obstruction also holds if the controller knows
+every value in every other window.
+
+Conversely the selection rule bounds the clipping error by
+$\rho_*P$. At scale one, all in-range inputs are exact.
+At a larger scale $g$, let $a$ be its predecessor. Then
+$P>Da/(1-\rho_*)$ and $g/a\le R$, so $g/2\le\rho_*P$.
+This bounds the rounding error inside the represented range.
+\end{proof}
+
+\newpage
+\section{Where a scale can be removed}
+
+Take $\mathcal G=\{1,2,4,8\}$ and $11\le D\le15$.
+At the optimum the threshold is $(D+1)g$, so the unit may
+clip the peak by up to one step. No division by a data-dependent
+quantity is needed. A stream of comparisons with $D+1$,
+$2(D+1)$ and $4(D+1)$ selects a shift and saturation level.
+A policy forbidding clipping would have to move to step eight
+already at $P=4D+1$. The simultaneous value four gives a
+relative error of at least $4/(4D+1)>1/(D+1)$.
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Scale choices & Largest gap & Least worst-case error\\
+\midrule
+$1,2,4,8$ & 2 & $1/(D+1)$\\
+$1,2,8$ or $1,4,8$ & 4 & $2/(D+2)$\\
+$1,8$ & 8 & $4/(D+4)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Omitting scale one fails below error one on the scalar one.
+Omitting scale eight fails below error one half at peak $8D$.
+The table concerns the available menu. It does not by itself
+force adjacent windows to choose different scales.
+
+\begin{lemma}\label{force}
+Suppose four intersecting windows have private sites, with at
+least three independently varying channels per site. For
+\[
+               \frac1{D+1}\le\rho<\frac{2}{D+2}
+\]
+there is one family of inputs forcing any prescribed assignment
+of the four distinct scales. The controller may coordinate all
+windows. For each physical scalar in the union, the family
+contains a change from zero to any of $1,2,3,5$ at that
+scalar alone, preserving the forced assignment.
+\end{lemma}
+\begin{proof}
+For each intended scale $g$ put the value $g$ at a private
+site and set another private scalar to
+$P_g=\lfloor(D+2)g/2\rfloor$. All other scalars may be at most
+five in magnitude. Since $P_g\ge6$, the peak is $P_g$.
+Every coarser scale misses $g$ by at least $g$. For $g>1$
+every finer scale falls short at the peak by at least $g$.
+But $\rho P_g<g$. At scale one the finer alternative is
+absent. To probe a scalar at a private site, place the two
+witnesses in other channels. Distinct probes can use different
+anchors while the forced map remains identical.
+\end{proof}
+
+For a larger family with private sites the argument works
+simultaneously on every window, even with repeated scales.
+Declare the value five as the largest probe throughout.
+The result forces the scale. In the following comparisons
+the code at that scale uses clipped nearest-even rounding.
+
+\newpage
+\section{A sharp transition in the number of products}
+
+Consider four adjacent outputs of a $3\times3$ correlation.
+Each output selects a scale on its own window. There are $C$
+input channels and one arbitrary filter $w$ with $9C$ taps.
+At a fixed disclosed scale map, allow a program of the form
+\[
+          y=c(w)+\sum_{\nu=1}^r a_\nu f_\nu(x)
+                                   (b_\nu^\top w).
+\]
+The output $y$ contains the four direct correlations on their
+chosen codes. Known nonzero output scales do not affect the
+count. The functions $f_\nu$ of the entire input are arbitrary,
+but the output vectors $a_\nu$ and tap forms $b_\nu$ are fixed
+for the map. Count only products coupling input and filter.
+The scale map cannot depend on the filter.
+
+\begin{theorem}
+For $C\ge3$, the least worst-case product count over all
+admissible selectors and these programs is $36C$ for
+$1/(D+1)\le\rho<2/(D+2)$. At $\rho=2/(D+2)$ there exists
+a program using at most $32C$.
+\end{theorem}
+\begin{proof}
+Force the four distinct scales by Lemma~\ref{force}.
+The change in the matrix mapping taps to outputs at a
+single scalar places $q_g(z)$ in one matrix entry for each
+incident window. Those entries belong to this scalar only.
+The probes $z=1,2,3,5$ give a triangular matrix with diagonal
+one across $g=1,2,4,8$ in that order. Indeed a probe starts
+the corresponding code at one and leaves all larger scales
+at zero. Any principal submatrix has the same property.
+Thus the differences span all $4\cdot9C$ matrix entries.
+Each product supplies just one fixed direction $a_\nu b_\nu^\top$
+in this space. Direct evaluation attains the lower bound.
+
+At the threshold choose the menu $1,2,8$ and the rule of
+Theorem~\ref{minimax}. At least two windows use the same
+scale. The shared filter construction of~\cite{small} costs
+at most the sum, over scales, of the sizes of their input
+unions per channel. Two equal-scale windows share at least
+four sites, so this sum is at most $36-4=32$.
+Equivalently, on each such union choose as many real
+evaluation points as there are sites, so the monomials
+indexed by the sites give a nonsingular evaluation matrix.
+These points exist since distinct monomials are independent.
+Expand the common coded values on the sites in that basis.
+At a point $u$ the coefficient for tap $k$ of output $s$
+is $u^{s+k}=u^s u^k$, with multi-index notation. One product
+of the input expansion coefficient and the filter evaluated
+at $u$ serves every output of that scale. This is an upper
+bound over exact real arithmetic with unrestricted transforms.
+\end{proof}
+
+Thus $2/(D+2)$ is the least error budget permitting a strict
+reduction in worst-case products in this class. The result does
+not assert that 32 is optimal at that threshold or that scalar
+products count matrix issues.
+
+\newpage
+\section{A separate consequence for a matrix engine}
+
+Now each $4\times4$ output block shares one scale over its
+$6\times6$ input patch, with 128 channels. These windows again
+have private sites, since their stride is four. The local
+input functions are fixed to the 52 readings of~\cite{shared}.
+An ordinary issue contributes in one spatial direction common
+to all output channels. At a fixed scale map the program is
+affine in the chosen codes up to the final receiver, possibly
+modulo a machine word. The programs are required to implement
+the numerical semantics of their own selected scales.
+Only the selector can examine arbitrary raw activations.
+
+\paragraph{Before rounding.}
+For every $\rho<2/(D+2)$ in the feasible range, force
+scales by the two coordinate parities. The same probes then
+supply all independent patch directions. The unrestricted
+choice of scale policy does not avoid the $27N$ ordinary
+issue bound of~\cite{shared} for $N$ blocks under its full-rank
+and pooled-slot assumptions. The two-result construction
+takes $26N$ issues for the stated tap and direct-range bounds.
+
+\paragraph{After a tied skip and final rounding.}
+Use the more restrictive numerical range
+\[
+                       \frac1{D+1}\le\rho<\frac1D.
+\]
+We show that this also forces the scale map on the larger
+set of probes needed for the rounded reader of~\cite{final}.
+That reader adds the matching center code times 256 and an
+integer bias of magnitude at most 128, rounds the resulting
+numerator divided by 256 to nearest even and clips to $[0,127]$.
+
+Write $d$ for the largest odd integer at most $D$. At a private
+site of each patch put one scalar of magnitude $dg$, of
+either sign, and keep every other non-anchor magnitude at most
+$D$. This includes the raw skip triple $-3,5,13$ when used
+at $D\ge13$. Consequently the peak is at most $Dg$ and the
+permitted error is strictly smaller than $g$. Any coarser scale
+misses the odd multiple $dg$ by at least $g$. Any finer one
+incurs at least $(d-D/2)g\ge g$ at that scalar. The intended
+scale is therefore compulsory on every probe. Even a selector
+which can use data to communicate via the chosen scales has
+no choice on this family.
+
+The proof of~\cite{final} uses the anchor of the target patch
+only through its private location and its signed contribution
+$\gamma$ selected in $[0,105]$. Replacing $Dg$ by $dg$ keeps
+this range, leaves every unanchored probe unchanged, and
+requires no further occupied coordinate. Clipping is inactive
+for the tested logical codes. Hence the same tests identify
+the affine map from final outputs.
+
+\newpage
+\section{What has been optimized?}
+
+For the seven banks passing the margin and operand tests
+of~\cite{final}, the following bounds now allow a joint,
+data-dependent scale selector. The final-code rows use the
+stricter range $\rho<1/D$. The two matrix competitor classes
+remain distinct.
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Fixed-panel execution, $N$ blocks & Ordinary lower bound & Paired upper bound\\
+\midrule
+Integer affine form, pooled slots & $27N$ & $26N$\\
+Word arithmetic, per-channel quota & $\lceil163N/6\rceil$ & $26N$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The upper bound uses the simple minimax selector. Clipping
+ensures the same range $[-D,D]$ as in the original matrix
+construction. The lower bounds hold for any selector meeting
+the stated quality requirement at all windows. They rely on
+the fixed arithmetic after scale selection, including the
+specified rounding of the inputs. Exposing another selector
+output to the matrix program would require a new comparison.
+
+\paragraph{An example.}
+At $D=15$, the four-scale minimax error is $1/16$, derived
+from the code grid. A window containing 16 and one forces
+absolute error at least one. The selector may still use
+scale one at peak 16. At peak 17 it moves to two. At
+$2/17$ the three-scale menu suffices. The exact product
+transition in the small-window example does not imply
+a corresponding decrease in matrix issues for the larger
+blocks. The direct bound on final-code identification is
+retained here only below $1/15$.
+
+\paragraph{Limits.}
+These are worst-case input guarantees and exact execution
+requirements. At no point is a relative activation error
+interpreted as permissible degradation of a downstream model.
+The grid, peak normalization, scalar codebook, availability
+of multiple private channels and cost of preparing scales
+must be assessed for an intended use. At other quality
+measures the obstruction can disappear. For example, with
+absolute error four, using scale eight everywhere already
+suffices on this source range. That restores the common
+input grid without inspecting local peaks.
+
+\begin{thebibliography}{3}
+\bibitem{small} Core note 56, \emph{Minimal filtering when
+overlapping windows use different activation codes}. Response
+dimensions, dyadic probes and products for a fixed choice of scales.
+\bibitem{shared} Core note 185, \emph{How local quantization
+changes spatial reuse}. Attainable maps, removal rule and
+fixed-panel application on one image.
+\bibitem{final} Core note 186, \emph{Identifying overlapping
+patches through final residual codes}. Integer controls, tap
+certificates and arithmetic restrictions.
+\end{thebibliography}
+\end{document}

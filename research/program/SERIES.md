@@ -55,7 +55,7 @@ can fail exact service even with unlimited batching.
 
 **Status.** consolidated
 
-**Conclusion.** [Local scales](history/V2.md#v2-220) set linear reuse.
+**Conclusion.** [Accuracy](history/V2.md#v2-221) can force [different local scales](history/V2.md#v2-220).
 [The reader](history/V2.md#v2-219) sets state cost, while
 [weights](history/V2.md#v2-218) set the cost of relaxing it.
 A [late peak](history/V2.md#v2-215) can retain nearly every bit.

@@ -35,7 +35,11 @@ identity when its scale is shared. Different reachable scales can
 restore full affine dimension despite overlap. [Rounding tests](history/V1.md#v1-071)
 recover the same obligation at the final integer reader on seven
 banks. They use disjoint physical changes that preserve the scale
-map. Whether a different selector can avoid that map is separate.
+map. [Peak-relative error](history/V2.md#v2-221) can force that map
+even for a selector with full input access. In the small-window
+filter model the first possible product saving has a sharp error
+threshold. In the matrix model the conclusion still depends on
+allowed input forms. A uniform absolute bound can reverse it.
 
 ## When does weight reuse constrain the activation path?
 

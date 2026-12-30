@@ -8,6 +8,22 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## When a common scale is too coarse
+
+[Minimax rule and proofs](results.md#when-accuracy-forces-a-loss-of-window-reuse) ·
+[Overlap](#one-continuous-image-with-four-local-scales) · [Residual](#when-clipping-preserves-the-overlap-bound)
+
+With scales 1, 2, 4 and 8 and D from 11 through 15, the least
+worst error relative to a window peak is 1/(D+1). For four neighboring
+outputs, the worst case requires all 36 products per input channel in
+the one-filter model until the tolerance reaches 2/(D+2). Then a
+three-scale program uses at most 32. For the separate matrix problem
+with one scale per 4 by 4 block, below 1/D odd private anchors force
+the final-code comparison on seven banks even if the selector sees
+all raw inputs. A bound on absolute error of four instead permits
+one common step eight. These are activation error guarantees, with
+no downstream quality inference.
+
 ## When clipping preserves the overlap bound
 
 [Argument](results.md#identifying-overlapping-patches-through-final-residual-codes) · [Stored row margins](https://github.com/Vokerlee/tensor-inference-experiments/blob/3b5236a5fab30b37be894c77588ebb4e847d44a8/reports/statistics/2026-12-27-tied-receiver/tied-receiver.json)
