@@ -8,6 +8,17 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Retention across repeated updates
+
+[Horizon test](results.md#reusing-one-rounded-record-through-gated-updates)
+
+With external gate inputs, select widths once for the largest
+permitted shift in each logit. Compare the joint integral with
+the state tolerance. The single-read exemption for a small second
+error can fail. The [stereo graph](#recurrent-stereo-at-a-fixed-update-bound)
+also changes the future inputs via feedback. Its final quality
+cannot be certified from the reuse test alone.
+
 ## Recurrent stereo at a fixed update bound
 
 [Six labeled scenes](https://github.com/Vokerlee/tensor-inference-experiments/blob/f537ea06a50d41b99047b790d892185f63118cd4/reports/statistics/2026-12-30-recurrent-stereo/README.md) test the

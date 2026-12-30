@@ -9,7 +9,7 @@ derivation collections remain reference material, not required startup reading.
 
 ### Does a final sum remove the individual branches?
 
-[Affine joins](history/V2.md#v2-235) permit an escape by fusion. [Moving sensitivity](history/V1.md#v1-083) survives that freedom in one family. [Stereo](history/V4.md#v4-045) gives a joint bound, but [final drift](history/V3.md#v3-044) reverses the local preference.
+[Affine joins](history/V2.md#v2-235) permit an escape by fusion. [Moving sensitivity](history/V1.md#v1-083) survives that freedom in one family. [Stereo](history/V4.md#v4-045) separates [repeated shifts](history/V2.md#v2-236) from [final drift](history/V3.md#v3-044).
 
 [Repeated columns](history/V1.md#v1-081) can reduce the state needed
 for a late quantization step even when the real rank does not change.

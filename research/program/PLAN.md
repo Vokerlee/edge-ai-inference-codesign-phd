@@ -6,18 +6,18 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a guarantee for one gated update survive reuse of the same context over time?
-- **Known.** [Joint gates](history/V4.md#v4-045) have flat regions at one step. [Stereo](history/V3.md#v3-044) separates local worst error from final mean drift.
-- **Next.** Isolate repeated use from changes in the recurrent features. Derive a sharp horizon law or a counterexample for repeated shifts. Show which conclusions feedback invalidates.
-- **Stop.** A control that rules out adding independent local errors as the explanation. Do not tune the stereo trial.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can a retained record be certified with feedback even when the update gate can approach zero?
+- **Known.** [Reuse](history/V2.md#v2-236) has a sharp external law. A scalar feedback can destroy it.
+- **Next.** Derive an invariant state-error test from the gate ratio and attainable candidate differences. Separate independent signal bounds from a coupled graph.
+- **Stop.** A sharp condition within a named abstraction and a counterexample to transferring necessity, or a proof that no useful certificate survives. Return to the architectural decision.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Moving sensitivity survives fusion. | Trained domain. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Fusion changes a bound. | Temporal reuse. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Static wins final drift in stereo. | Reuse or feedback. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Reuse survives external controls. | Feedback. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Static wins final drift in stereo. | State to task. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
 | [V5 · Application](ASSESSMENT.md#v5) | Alignment replaces correction tags. | Joint outputs. |
 

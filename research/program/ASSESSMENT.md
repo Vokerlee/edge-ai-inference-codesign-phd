@@ -65,7 +65,8 @@ can need [wider fields](history/V2.md#v2-228).
 [Moments](history/V2.md#v2-229) constrain codes.
 [Normalization](history/V2.md#v2-230) can force storage.
 [Replay](history/V2.md#v2-231) and [scale tags](history/V2.md#v2-232) reduce it.
-[Pooling](history/V2.md#v2-233) changes placement. [Alignment](history/V2.md#v2-234) sets reach. [Joins](history/V2.md#v2-235) change the value of a bit.
+[Pooling](history/V2.md#v2-233), [alignment](history/V2.md#v2-234),
+[joins](history/V2.md#v2-235) and [reuse](history/V2.md#v2-236) alter precision costs.
 
 **Basis.** [Information loss](../results.md#distortion-under-limited-early-memory),
 [scale timing](../results.md#scale-choice-across-a-stream-boundary),
@@ -77,9 +78,9 @@ and [deadlines](../results.md#one-output-deadline) can prevent it.
 [Representation](SERIES.md#representation), [history](history/V2.md)
 and [design](derivations/graph-to-precision-design.md) give controls.
 
-**Missing.** Does a cost survive fusion of the visible branches?
+**Missing.** Can feedback be certified without a fixed contraction?
 
-**Reviewed through.** [V2-235](history/V2.md#v2-235).
+**Reviewed through.** [V2-236](history/V2.md#v2-236).
 
 ## V3
 

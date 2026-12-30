@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+For one retained bias, [convex order](../papers/2018-gushchin-quantiles.md) can control repeated external updates. [Incremental stability](../papers/2020-bonassi-gru.md) addresses changes in the future inputs via feedback.
+
 Separate [quantized differences across recurrent inputs](../papers/2022-rezk-shrink.md) from [repeated context projections](../papers/2021-lipson-raft-stereo.md). The latter have fixed storage but variable sensitivity on successive uses.
 
 [DiscQuant](../papers/2025-chee-discquant.md) applies discrepancy to weight rounding. Distinguish the retained information and allowed decisions before transferring this idea to activation replay.
