@@ -16,7 +16,7 @@ Start with a change that could reverse a hardware decision.
   [timing](applications.md#moving-one-bit-to-the-first-visit), [use](applications.md#one-early-flag-can-replace-a-refinement-store), [codes](applications.md#using-a-quantizer-guarantee-for-early-control), [release](applications.md#a-bit-saved-by-delaying-a-column), [transforms](applications.md#a-transform-can-save-reads-without-improving-fidelity),
   [simpler codes](applications.md#why-an-optimal-pair-layout-need-not-justify-a-pair-unit)
   and [a whole-packet bound](applications.md#one-fewer-packet-before-a-late-mask).
-- **Delivery.** Compare [mean and worst service](applications.md#a-deadline-advantage-can-be-small-on-average),
+- **Delivery.** Compare [correction](applications.md#pricing-a-vector-correction-at-the-join), [mean and worst service](applications.md#a-deadline-advantage-can-be-small-on-average),
   [port reuse](applications.md#a-shared-port-changes-from-activations-to-weights),
   [observed scores](applications.md#value-words-after-routing),
   [early control](applications.md#a-two-bit-return-before-the-last-eight-packets),

@@ -21,7 +21,7 @@ Check [shared activations](research/results.md#the-exact-return-cost-of-a-shared
 and [replay](research/results.md#when-adaptive-replay-cannot-save-a-register)
 before pricing [carry](research/results.md#the-state-price-of-a-truncated-activation-across-a-matrix-join)
 or [output timing](research/applications.md#moving-one-bit-to-the-first-visit).
-Price [early use](research/applications.md#one-early-flag-can-replace-a-refinement-store) against [codes](research/applications.md#using-a-quantizer-guarantee-for-early-control) and [slot release](research/applications.md#a-bit-saved-by-delaying-a-column).
+Price [early use](research/applications.md#one-early-flag-can-replace-a-refinement-store) against [codes](research/applications.md#using-a-quantizer-guarantee-for-early-control), [release](research/applications.md#a-bit-saved-by-delaying-a-column) and [correction](research/applications.md#pricing-a-vector-correction-at-the-join).
 [Map sharing](research/applications.md#who-owns-the-high-activation-plane),
 [rounded branches](research/results.md#when-one-rounded-branch-can-replace-another)
 and [compiler recoding](research/results.md#when-reusing-a-rounded-pair-changes-the-answer)

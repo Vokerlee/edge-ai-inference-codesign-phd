@@ -1,5 +1,10 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Moore–Hodgson](../papers/2021-cheriyan-late-jobs.md) gives
+an offline control when one extra matrix issue can move to
+a serial correction path. Account for the lost tick of overlap
+before using the deadline order.
+
 [BiFormer](../papers/2023-zhu-biformer.md) shares a regional selection across heads. Compare scheduling the value reads at that decision with waiting for the individual attention scores.
 
 [Adjacent independent rows](../papers/2016-vaddi-adjacent-rows.md)

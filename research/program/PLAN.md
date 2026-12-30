@@ -6,18 +6,18 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). When does moving work from a matrix issue to a correction path shorten a complete schedule?
-- **Known.** [Slot release](history/V5.md#v5-064) prices early information, but a delayed column still needs service. A nominal saving can move the critical path.
-- **Next.** Derive a criterion from the ordered stream of extra products, their replacement work and the final join. Compare against keeping every extra product on the matrix path.
-- **Stop.** A constructive decision with a contrary instance under the same total work. Reject an improvement that assumes unpriced observation or delivery.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). On a real decoder, should an exact narrow product have a correction path, a preview buffer or neither?
+- **Known.** [The ordered bound](history/V2.md#v2-248) separates worst-case observation from service. The [slot result](history/V5.md#v5-064) alone does not price the correction.
+- **Next.** Fix the same numerical receiver and panel order. Compare a static route, causal control, an offline optimum, a shared port and a native wide product on existing decoder inputs.
+- **Stop.** Return to the defense questions with the measured decision and the strongest losing case. No parameter sweep.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Support matters. | Early consumption. |
-| [V2 · Unity](ASSESSMENT.md#v2) | First use and codes. | Correction service. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Map lower bound. | Shared lifetime. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Correction bound. | Shared service. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Map lower bound. | Useful preview. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Finite cover price. | Early use. |
 | [V5 · Application](ASSESSMENT.md#v5) | Release priced. | Cost of correction. |
 

@@ -7,6 +7,24 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## The value of foresight when a matrix product can be repaired
+
+[Proof](../notes/core/the-value-of-foresight-when-a-matrix-product-can-be-repaired.pdf) · [TeX](../notes/core/the-value-of-foresight-when-a-matrix-product-can-be-repaired.tex) ·
+[Release](program/history/V5.md#v5-064) ·
+[Classical scheduling step](../literature/papers/2021-cheriyan-late-jobs.md)
+
+On a fixed stream with one final join, any optimum can be matched
+with no correction overrun. Reverse the stream and give each
+candidate its correction length plus the displaced matrix tick.
+This reduces full observation with unlimited pending work to
+Moore–Hodgson. Finite capacity admits a separate exact recurrence.
+
+A one-tick correction needs no preview. Even two possible positive
+lengths, one and two, allow a worst-case loss of order n/(H+1)
+on long streams with joins, n panels, fixed capacity of at least
+four and visibility of the next H labels. The lower bound survives
+randomization and a histogram for every pair of tiles.
+
 ## When a quantizer can release a matrix slot
 
 [Proof](../notes/core/when-a-quantizer-can-release-a-matrix-slot.pdf) · [TeX](../notes/core/when-a-quantizer-can-release-a-matrix-slot.tex) ·
