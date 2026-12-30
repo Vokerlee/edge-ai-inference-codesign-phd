@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+[DiscQuant](../papers/2025-chee-discquant.md) applies discrepancy to weight rounding. Distinguish the retained information and allowed decisions before transferring this idea to activation replay.
+
 [Lin et al.](../papers/2020-lin-integer-transformer.md) replace a standard deviation by a scaled mean absolute deviation. Charge the information needed until the mean is known when comparing integer normalization paths.
 
 [Multiple-output word lengths](../papers/2006-chan-multiple-output-wordlengths.md)

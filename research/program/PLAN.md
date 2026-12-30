@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). What is the smallest loss of resolution that makes the extra storage bit dispensable?
-- **Known.** [Late rounding](history/V2.md#v2-234) removes long-distance dependencies. Its fifth bit protects exact codes. [Repeated rounding](history/V3.md#v3-043) changes the image.
-- **Next.** Allow arbitrary encoders, demand a bound in units of each requested step and price the error at the matrix receiver. Check whether ordinary repeated rounding is optimal.
-- **Stop.** A sharp trade or a demonstrated failure of the scalar premise. Do not equate step error with image quality.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a matrix implementation keep the direct error bound and preserve zero on independently scaled groups?
+- **Known.** [Replay discrepancy](history/V1.md#v1-082) can be cancelled by adding a vector. [Alignment](history/V2.md#v2-234) makes independent shifts useful. A fixed shift underprices the correction.
+- **Next.** Determine what the receiver needs for mixed shifts. Compare an ordinary arithmetic path to transporting extra activation bits. Account for zero and the information already held.
+- **Stop.** A necessary cost and a realizable alternative or a counterexample to the proposed substitution. Then return to the overall choice.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Column labels price a late peak. | Relaxed rounding. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Column balance prices replay. | Exact zero. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Alignment width sets observation range. | Approximation. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Site scales improve model fidelity. | Alignment cost. |
 | [V4 · Originality](ASSESSMENT.md#v4) | One-bit margin retains the exponent. | Read access. |

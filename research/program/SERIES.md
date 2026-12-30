@@ -10,13 +10,13 @@ condition is necessary but does not itself give priority or authorize work.
 
 **Status.** consolidated
 
-**Conclusion.** A late peak exposes [column classes](history/V1.md#v1-081).
+**Conclusion.** Late peaks expose [column classes](history/V1.md#v1-081). [Replay error](history/V1.md#v1-082) depends on column balance.
 [A mean](history/V1.md#v1-079) can expose counts through [one bit](history/V1.md#v1-080)
 unless a [margin](history/V4.md#v4-044) limits them.
 [Rectification](history/V1.md#v1-078) separates affine and general codes.
 [Pair codes](history/V4.md#v4-043) can tie bit packing.
 [Final codes](history/V1.md#v1-071), [routing](history/V2.md#v2-217)
-and [recoding](history/V1.md#v1-070) change which distinctions matter. [Joint returns](history/V4.md#v4-038)
+and [recoding](history/V1.md#v1-070) interact. [Joint returns](history/V4.md#v4-038)
 can replace six sums by four. The [trained count](history/V3.md#v3-038)
 leaves three independent sums open. [Joint range](history/V1.md#v1-065)
 can fix the last bit. [Joint rounding](history/V1.md#v1-064)
@@ -24,8 +24,7 @@ can beat [sums](history/V1.md#v1-063). On trained weights both
 [exact sums](history/V3.md#v3-037) and [independent widths](history/V3.md#v3-036)
 can fail to reduce traffic.
 [Score access](history/V3.md#v3-035) changes [repair](history/V1.md#v1-061).
-[Earlier bounds](history/V1.md) include limited reads, slices, tiling
-and the cost of [routing](../results.md#routing-and-retention).
+[Earlier bounds](history/V1.md) include [routing](../results.md#routing-and-retention).
 
 **Basis.** [Partial reads and joint error](../results.md#collective-error),
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex),

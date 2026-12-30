@@ -7,6 +7,24 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Activation replay and matrix discrepancy
+
+[Proof](../notes/core/activation-replay-and-matrix-discrepancy.pdf) · [TeX](../notes/core/activation-replay-and-matrix-discrepancy.tex) ·
+[Effect on a reduction](applications.md#tie-control-on-a-common-reduction)
+
+For delayed dyadic rounding with no spare bit, the smallest uniform
+per-lane tolerance is two thirds of the requested step. Insisting on
+a nearest fine code raises it to three quarters. At a row-normalized
+matrix, the best fixed tie directions instead give one half plus the
+sign discrepancy divided by twice the step ratio. At ratio two, joint
+choices give one quarter plus half the hereditary discrepancy. The
+proof holds for arbitrary encoding at the fixed record capacity with
+a full product domain and the stated individual error guarantee.
+
+A precomputed row offset centres the independent errors. The direct
+worst bound survives, but exact codes, exact zero and comparable
+error on images need separate arguments.
+
 ## The reach of a shared activation scale
 
 [Proof](../notes/core/the-reach-of-a-shared-activation-scale.pdf) · [TeX](../notes/core/the-reach-of-a-shared-activation-scale.tex) ·

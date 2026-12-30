@@ -1,0 +1,251 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\hdisc}{\operatorname{herdisc}}
+\title{Activation replay and matrix discrepancy\\
+\large When a storage bit can be replaced by a rounding rule}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+A line store supplies an activation to products whose scales are
+chosen later. Exact nearest-even replay at every coarser scale can
+require one extra bit~\cite{reach}. If the receiver specifies an
+error budget instead of identical codes, the answer depends on the
+receiver, on whether lanes make independent decisions and on the
+ability to add a correction after multiplication. We derive tight
+bounds for these alternatives.
+
+\section{How far can a fixed-width record go?}
+
+Use $n$ independent nonnegative values $t_j\in[0,Q]$ in units of
+their fine step, $Q=2^b-1$ and $b\ge3$. The fine step can be fixed
+by another channel. The record has at most $bn$ bits, with no side
+path. A later request of shift $d\in\{0,\ldots,b\}$ asks for
+integer codes in units of $r=2^d$ fine steps. Charge the worst
+absolute difference from $t_j/r$ in these requested units. Work
+over the continuous product domain. In a discrete implementation
+the limits from either side can change.
+
+\begin{theorem}[Uniform and differentiated tolerances]
+If the fine error is at most $\tau\in[1/2,1)$, the least possible
+worst error at each $d>0$ is
+\[
+             \frac12+\frac{1-\tau}{2^d}.
+\]
+A single scalar encoder attains all bounds together. Thus the
+smallest common tolerance over all shifts is $2/3$. With a
+nearest fine code it is $3/4$.
+\end{theorem}
+\begin{proof}
+Each integer vector requires itself at the fine request. These
+vectors exhaust the record alphabet even for joint coding. An
+input within less than $1-\tau$ of every coordinate of an
+integer vector must therefore use its unique record. In one
+coordinate take the integer $r/2$. Either choice at the coarse
+half-integer misses one end of this interval by at least the
+claimed supremum. All other coordinates can stay fixed.
+Conversely store $u_j=\lfloor t_j+1-\tau\rfloor$. At the fine
+request return $u_j$. For $d>0$ return
+$\lfloor (u_j+r/2)/r\rfloor$. Every boundary of the coarse
+integer quantizer moves left by $1-\tau$ fine units. This
+gives the bound. Equalizing the fine and first coarse bounds
+gives $2/3$. Nearest-even at fine ties also works for $\tau=1/2$
+by the triangle inequality.
+\end{proof}
+
+This tolerance is relative to each step. An encoder optimized
+for the common bound can bias the fine result. In the rest of
+the note retain the nearest fine code, including its tie rule.
+
+\section{The output of a product}
+
+Let $W$ be a fixed real matrix with $n$ columns and no zero rows.
+Normalize each row by its absolute row sum so that
+$\sum_j |W_{ij}|=1$. This expresses row errors relative to their
+individual worst-case gain. The exact reference is $Wt/r$.
+A shared shift $d>0$ is known at read time. A lane returns a
+nearest integer $v_j$ to $u_j/r$, where $u_j=\RNE(t_j)$.
+This rule is forced even without a prescribed implementation
+if each lane must retain the usual repeated-rounding guarantee
+$1/2+1/(2r)$ on all inputs. Indeed, at integer inputs every
+non-nearest choice off a tie misses by at least $1/2+1/r$,
+and the fine record is unique. Only ties remain free.
+
+Use the maximum absolute row error $\nin{W(v-t/r)}$. For a
+sign vector $\sigma\in\{-1,1\}^n$ define the ordinary and
+hereditary discrepancies in the sign convention~\cite{li} by
+\[
+ \disc(W)=\min_\sigma\nin{W\sigma},
+ \qquad
+ \hdisc(W)=\max_{S\subseteq\{1,\ldots,n\}}\disc(W_{:S}).
+\]
+Here $W_{:S}$ keeps columns in $S$ without renormalizing and
+the empty discrepancy is zero. These quantities measure how
+well the signs can balance the full set and the hardest subset
+of columns. Existing discrepancy methods also address neural
+weight rounding~\cite{chee}. Here the weights are fixed. The
+uncertainty comes from a missing part of the activation.
+
+\begin{theorem}[Independent tie decisions]
+For a fixed shift the smallest worst row error, when each
+tie decision depends only on the lane, its fine code, the shift
+and the known matrix, is exactly
+\begin{equation}
+                 \frac12+\frac{\disc(W)}{2r}.
+ \label{eq:independent}
+\end{equation}
+One set of tie directions attains the minimum at all positive
+shifts. Direct nearest rounding of the original activation has
+worst row error $1/2$.
+\end{theorem}
+
+\begin{proof}
+First fix each lane's tie direction $\sigma_j$, with $+1$
+meaning round up. The closure of its scalar errors lies in
+\[
+        \left[-\frac12+\frac{\sigma_j}{2r},
+                    \frac12+\frac{\sigma_j}{2r}\right].
+\]
+Both ends are approachable. With upward ties, use fine code
+$r/2$ and approach its lower boundary, or use $r/2-1$ and
+approach its upper boundary. When $r=2$, the latter code is
+zero and its upper boundary is still accessible. For downward
+ties use $r/2$ and $r/2+1$ with the opposite boundaries.
+For all other codes the same bounds follow from the distance
+to the nearest coarse half-integer and the half-unit fine error.
+Independent choices approach either end in every lane, so the
+row errors have extrema $(W\sigma)_i/(2r)\pm1/2$.
+Even a rule changing direction from tie to tie must commit to
+a sign at $u_j=r/2$. The same witnesses using that one tie
+and its neighbours still apply. Minimizing over signs yields
+\eqref{eq:independent}. Direct nearest rounding admits independent
+errors approaching either half-unit endpoint, proving its bound.
+\end{proof}
+
+\begin{theorem}[Joint decisions at the first coarser scale]
+At $r=2$, if the lanes may jointly resolve ties, the smallest
+worst row error is exactly
+\begin{equation}
+                 \frac14+\frac12\hdisc(W).
+ \label{eq:joint}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $S$ contain the odd fine codes. Only those lanes are tied.
+For the chosen signs on $S$, the output error is
+\[
+       \tfrac12 W_{:S}\sigma_S + W(u-t)/2 .
+\]
+The second term has maximum norm at most $1/4$. Choosing an
+optimal sign vector for each $S$ proves the upper bound.
+Conversely prescribe any $S$ by using fine codes 1 on $S$ and
+2 elsewhere. The record and hence all signs are then fixed.
+Within these interior cells the fine errors can independently
+approach either endpoint. Choose them to reinforce the largest
+absolute row of the first term. Maximizing over $S$ proves
+\eqref{eq:joint}.
+\end{proof}
+
+The inequality $2\hdisc(W)\le1+\disc(W)$ is consistent with
+the larger decision class. Restrict a full signing to $S$.
+In a given row the restricted sum is bounded by the mass of
+$S$ and by the full discrepancy plus the complementary mass.
+Their minimum is at most $(1+\disc(W))/2$.
+
+\section{Substitutions that do not require a second product}
+
+\paragraph{Signed ties or a row correction.}
+For a fixed signing, subtract $W\sigma/(2r)$ from the product.
+The independent error intervals are then centred and the
+worst row error is exactly $1/2$. This is an offset correction,
+related to affine quantization arithmetic~\cite{jacob}. In
+unnormalized output units, with fine step $s$ and original
+weight matrix $A$, compute
+\[
+          sr\,Av-\frac{s}{2}A\sigma.
+\]
+Only the second vector needs precomputation for the fixed weight
+panel. Its coefficient in physical units is independent of the
+positive shift. There is no correction at shift zero. With
+different shifts by group, charge the correction of every
+coarsened group separately. If the fine step changes per group,
+the additions need the corresponding multipliers or shifts.
+
+The correction can move the response to an all-zero vector.
+It also requires sufficient accumulator precision, including a
+half-step, and a place to add the offset before any nonlinear
+receiver. It does not reproduce the original direct codes.
+Where exact zero matters, a signing with $A\sigma=0$ restores
+the same guarantee with no correction. A sparse mask or a change
+of active weights can invalidate the cancellation. Multiple
+consumers sharing tie choices for the same code and shift are
+handled by stacking their normalized rows.
+
+\paragraph{An exact family.}
+For a single row of $n$ equal positive weights with $n$ even,
+$\disc(W)=0$ and $\hdisc(W)=1/n$ by alternating signs.
+At $r=2$ ordinary ties to even permit error $3/4$: take every
+fine code to be 1 and approach the upper fine boundary.
+A fixed alternating direction attains $1/2$. Alternating
+only among the odd codes attains $1/4+1/(2n)$ using a prefix
+parity of tie flags. This beats direct nearest in worst product
+error because it may trade an individual error against others.
+The general joint optimum can require an expensive signing.
+The parity construction is special to the equal row.
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Rule at a factor of two & Equal row, 64 lanes & Identity matrix\\
+\midrule
+Nearest fine code, then ties to even & $3/4$ & $3/4$\\
+Fixed best lane signs & $1/2$ & $3/4$\\
+Joint best tie decisions & $33/128$ & $3/4$\\
+Fixed signs with a row offset & $1/2$ & $1/2$\\
+Direct nearest from the original & $1/2$ & $1/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Decision boundary.}
+The identity has both discrepancies equal to one. Changing
+tie scheduling alone cannot help that receiver. If an exact
+code or exact zero with a fixed identity receiver is mandatory,
+a centred error bound cannot replace those obligations. These
+are deterministic worst-case bounds. In particular equal worst
+bounds need not imply equal mean error, equal downstream image
+quality or equal storage traffic. A verified signing gives an
+upper bound even when proving that it minimizes discrepancy
+is impractical.
+
+\begin{thebibliography}{4}
+\bibitem{reach}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/e78aa0a5/notes/core/the-reach-of-a-shared-activation-scale.tex}{The reach of a shared activation scale}.
+The exact-code comparison under delayed requests.
+\bibitem{li} L. Li and A. Nikolov.
+\href{https://doi.org/10.4230/LIPIcs.ESA.2020.69}{On the Computational Complexity of Linear Discrepancy}.
+ESA, 2020. Discrepancy conventions and the rounding problem.
+\bibitem{chee} J. Chee et al.
+\href{https://proceedings.mlr.press/v291/chee25a.html}{DiscQuant: A Quantization Method for Neural Networks Inspired by Discrepancy Theory}.
+COLT, 2025. Weight rounding control.
+\bibitem{jacob} B. Jacob et al.
+\href{https://arxiv.org/abs/1712.05877}{Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference}.
+CVPR, 2018, Section 2. Affine offsets in multiplication.
+\end{thebibliography}
+\end{document}
