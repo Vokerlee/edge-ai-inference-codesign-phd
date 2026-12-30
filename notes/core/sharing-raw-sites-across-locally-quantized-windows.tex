@@ -1,0 +1,294 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\title{Sharing raw sites across locally quantized windows\\
+\large From one stored image to the last residual output}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Two overlapping windows can require different codes for the
+same pixel. This prevents some reuse of arithmetic, but their
+source bytes are still identical. We establish a service condition
+for exploiting this distinction. It connects a lower bound on
+matrix issues to a complete schedule for a proposed integer block.
+
+\section{One numerical contract for both paths}
+
+A site has 128 signed bytes with magnitudes at most $8D$,
+where $11\le D\le15$ is integral. A valid $3\times3$ convolution
+uses $6\times6$ input patches of stride four to produce $4\times4$
+output tiles. The patch peak $P$ is the maximum absolute value
+over all its sites and channels. Write $[z]_{a}^{b}$ for clipping
+to $[a,b]$ and $r$ for nearest-even rounding. With $g$ a step,
+define the entry code $q$ by
+\[
+ g=\min\{s\in\{1,2,4,8\}: P\le (D+1)s\},\qquad
+ q_g(x)=[r(x/g)]_{-D}^{D}.
+\]
+The sharp worst-case error of this selector is $P/(D+1)$
+as an upper bound on $\abs{x-gq_g(x)}$~\cite{accuracy}.
+Each output channel of the tile returns
+\[
+  \left[r\left(\frac{\sum_i w_i q_g(x_i)+256q_g(x_j)+\beta}
+                            {256}\right)\right]_{0}^{127}.
+\]
+The sum ranges over the $3\times3$ neighborhood and channels.
+The matching channel at the center is $j$. Its skip uses the
+\emph{same} step as this output tile. The integer taps and bias
+satisfy $\abs{w_i}\le7$, $D\sum_i\abs{w_i}\le32767$ and
+$\abs{\beta}\le128$. Store one scale byte with each tile.
+This defines a new residual block, not a reconstruction of a
+particular network's floating-point semantics.
+
+\paragraph{Logical work.}
+A forced scale pattern on one image identifies the separate
+uses of a shared site even from final clipped codes
+under the tap conditions of~\cite{identify,accuracy}.
+For example, at two incident steps 1 and 2, the same raw
+values 1 and 2 yield code pairs $(1,0)$ and $(2,1)$.
+A linear computation cannot substitute a single code for the
+pair in general. The memory system can forward the byte
+and apply the new step after forwarding.
+
+\newpage
+\section{A phase condition for two readers}
+
+Consider a raster with $W$ tiles per row. Each tile has a
+period of $T$ source transactions. Two streams use the same
+source, one delayed by $h$ whole periods. Stream $i$ needs
+$b_i$ reads and an additional $e_i\ge0$ on its first tile
+of each row. Reads may be placed anywhere within their own
+period. Allow no transfer between periods beyond the prescribed
+reuse. Assume an overlap long enough to contain every phase.
+
+\begin{lemma}
+At the source, service is possible exactly when
+\[
+ b_1+b_2+
+ \begin{cases}
+ e_1+e_2,& h\equiv0\pmod W,\\
+ \max(e_1,e_2),&\text{otherwise}
+ \end{cases}
+ \le T .
+\]
+\end{lemma}
+\begin{proof}
+The two extra loads occur at residues zero and $h$.
+The largest resulting sum is necessary. Assign the main stream
+the first slots and the delayed one the last slots. They are
+disjoint whenever the inequality holds. Startup and drain can
+only remove work.
+\end{proof}
+The test counts source transactions. Value availability and
+the local stores still require a construction.
+
+\paragraph{An alignment cost.}
+A source read returns an aligned pair of consecutive sites
+in an even-pitch raster. The main patch occupies 18 pairs.
+The skip reads local columns $1,\ldots,4$ of the inner four
+rows. Each row touches pairs $(0,1)$, $(2,3)$ and $(4,5)$.
+Reading both branches independently costs 30 transactions,
+even with a free quantizer.
+
+Keep the final pair of each main row and the last site of
+each skip row for horizontal reuse. Then $(b_1,e_1)=(12,6)$
+and $(b_2,e_2)=(8,4)$. With $T=26$ the phase test reduces to
+$h\not\equiv0\bmod W$. At $W=128$ and $h=271$ the offset is 15.
+A synchronized start would fail under the same retention rule.
+The load over $N$ tiles in $H$ complete rows is $20N+10H$.
+This conclusion can change with prefetch or a different
+source layout.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Period & Main reads & Skip reads & Total & Spare\\
+\midrule
+First main tile & 18 & 8 & 26 & 0\\
+First skip tile & 12 & 12 & 24 & 2\\
+Interior & 12 & 8 & 20 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\section{Realizing both streams}
+
+Split the $512\times256$ byte ring by rows into two single-access
+halves. In period $p$ write one half while reading the half
+filled in $p-1$. Each access spans 256 bytes. Only 26 rows
+per half are needed. This banking is a design requirement.
+
+\paragraph{Patch.}
+Index a patch pair by $6a+b$, with horizontal pair
+$a=0,1,2$ and row $b=0,\ldots,5$. At a row start write
+slots 0 through 17 in order. Otherwise use ticks 0 through 11
+for slots 6 through 17. Read the preceding patch in order
+\[
+             0,\ldots,10,\quad 12,\ldots,17,\quad 11 .
+\]
+With one tick of read latency its slots 12 through 17 become
+available at ticks 12 through 17. They fill slots 0 through 5
+of the next patch before \emph{either} step is applied to
+the forwarded copies. The old copy enters the quantizer.
+The new one also enters peak selection. Three byte threshold
+tests, four levels of four-way reduction across 256 lanes
+and a running union of exceeded thresholds fit six assumed
+pipeline ticks. The last patch pair at 17 gives the scale by
+23, before the next period.
+
+\paragraph{Skip.}
+The delayed stream reads one row at a time starting at tick
+14 for a row start and 18 otherwise. Keep the right site
+of the preceding pair. Combine it with the left site of the
+current pair to form each of two skip records per row.
+At a row start the first of the three reads initializes the
+carry. A warm row already has it from the preceding tile.
+Drain the aligned records to slots 18 through 25 in ticks
+18 through 25. At a row start the eight production ticks are
+$15,16,18,19,21,22,24,25$. A queue of depth two with concurrent
+replacement and bypass suffices. Warm records pass directly.
+
+\paragraph{Conversion.}
+Read all 26 records in the next period, with skip slots last.
+A common 256-lane converter produces a pair three ticks after
+the read command. Use a 512-entry byte delay for scales.
+Read the previous tile scale at tick 0 and the delayed scale
+at 18, latching the latter for delivery. Write the new scale
+at 23. The 272-period lag is less than the delay capacity.
+The converter is fully occupied in steady operation. A design
+with fewer lanes would need to remove conversion work, store
+codes longer or extend the period.
+
+\paragraph{Separate provision.}
+Use distinct source and sink ports. The local argument store
+also supplies a separate weight read during matrix issue.
+The two 128-row arms use skew-matched weight links, two weight
+contexts, one hop per tick and one join per column~\cite{arms}.
+The arithmetic and wire delays are assumptions, not measurements.
+
+\newpage
+\section{From the first byte to the last scale}
+
+The line transform~\cite{lines} uses four seven-reading lines
+and three eight-reading lines. For each of its 52 readings
+the 128 channels form a byte vector. Each matrix issue
+consumes two such vectors and returns two 16-bit residues
+modulo 65535 per output channel on a 512-byte port. The
+inverse uses the same residue arithmetic. The tap bound
+then uniquely identifies each signed convolution result.
+Five 128-lane addition units on each side and the bank order
+of~\cite{banks} are retained.
+
+Let $B=128$ be the number of tiles per panel sweep and
+$L=26B$. Load the bias in one tick, the 26 weight panels in
+3328 ticks and reserve 128 startup ticks. Tile $i$, numbered
+from zero, starts at $T_i=3457+26i$. One gather, one conversion
+and two transform periods precede the argument store. The two
+order changes each cost $L$ ticks. The matrix and residue join
+take 257 ticks. Result collection and inversion take three
+further periods. The first skip use therefore occurs at
+\[
+ T_i+7\cdot26+2L+257=T_i+7095=T_i+272\cdot26+23 .
+\]
+Fetch the skip in period $i+271$. In period $i+272$, pair
+$k=0,\ldots,7$ is ready at offset $21+k$ for uses at
+$23+2k$ and $24+2k$. Its minimum lead is two ticks. The
+last use precedes the next write to the same registers.
+The output stage adds two ticks and writes 16 vectors of
+128 bytes on consecutive ticks. A separate 128-byte packet
+of step tags follows the last tile of each row during the
+ten-tick gap. Count the last packet in the exclusive finish,
+\[
+ F=3457+26(N-1)+7095+2+16+1=26N+10545 .
+\]
+
+\paragraph{Capacity and evidence.}
+For $H=96$, $N=12288$, store the $386\times514$ source,
+$384\times512$ output, scale tags, weights and bias separately
+in 51,426,048 bytes. The local argument budget adds 3840
+bytes for carry, queue, scales, pipelines and control.
+The result budget adds 128 bytes for the packet. Totals of
+1,969,920 and 1,798,528 bytes fit the two 2 MiB stores.
+Skew registers and the matrix itself are separate.
+The recorded replay~\cite{run} checks site identities,
+exclusive bank accesses, use times, coverage and all scalar
+peak cases. It reports 246,720 reads instead of 368,640.
+It composes with the earlier matrix schedule by the public
+interface. It does not evaluate a trained network.
+
+\newpage
+\section{What the comparison decides}
+
+Compare exact execution for every input at local error at most
+$P/(D+1)$. The schedule achieves this with the stated selector.
+The ordinary lower bounds even allow a joint selector satisfying
+the same requirement and knowledge of the entire scale map.
+After selection, restrict the matrix program to the same
+52 readings and a single spatial output direction per issue
+shared by the output channels. Exclude extra value-dependent
+decisions. Use the same skip, bias and output rounding.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Path & Model ticks for $N=12288$\\
+\midrule
+Literal dense im2col, $16\cdot9\cdot128/256$ issues per tile
+ & $\ge 884736$\\
+Ordinary integer affine, pooled slots~\cite{identify}
+ & $\ge 331776$\\
+Ordinary word arithmetic, two slots per channel~\cite{identify}
+ & $\ge 333824$\\
+Paired path with all service above & $330033$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first row counts every dense tap without zero skipping
+or a materialized patch matrix. The next rows are worst-case
+issue bounds $27N$ and $\lceil163N/6\rceil$ respectively.
+The latter assumes reduction modulo 65535 or a power of two
+of at least 16 bits with signed decoding before the skip.
+Seven of ten archived quantized decoder banks satisfy the
+combined tests. Two exceed the byte range and the remaining
+bank lacks the sufficient tap margins~\cite{run}.
+
+For complete rows at this width and fixed sweep size,
+$F<27N$ requires $N>10545$. Only the stated shape is replayed.
+A frequency ratio above $330033/331776$ is needed for the
+pooled comparison to certify a time advantage. The small
+margin can disappear with a slower join. The result gives
+a feasible design under a shared input representation.
+A different transform, extra programmable information,
+a wider source or an approximate final output can change
+the decision. No inference about image quality, area, energy
+or general chip speed follows.
+
+\begin{thebibliography}{7}
+\bibitem{accuracy} Core note 187, \emph{When accuracy forces
+a loss of window reuse}. Minimax step selection and forced maps.
+\bibitem{identify} Core note 186, \emph{Identifying overlapping
+patches through final residual codes}. Conditions and ordinary
+bounds from notes 144 and 145.
+\bibitem{lines} Core note 140, \emph{Choosing the second
+convolution transform after the first}. Line arithmetic.
+\bibitem{banks} Core note 141, \emph{Recycling two banks
+between tile and panel orders}. Order changes and reservations.
+\bibitem{arms} Core note 184, \emph{Choosing the matrix cut
+from the readers}. Two arms, weight control and timing.
+\bibitem{run} \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/cb8de632a762d0ae3f4868653272e48c92a7a4b4/reports/statistics/2026-12-30-shared-image/README.md}{One raw image,
+local activation scales and a delayed skip}. Stored trace,
+code, pinned tap summaries and scope of verification.
+\end{thebibliography}
+\end{document}

@@ -19,6 +19,8 @@ can preserve the full affine obligation even on a continuous image.
 still imply it for seven filter banks in the designed residual.
 [An accuracy threshold](research/results.md#when-accuracy-forces-a-loss-of-window-reuse)
 shows when changing the selector cannot avoid this obligation.
+[Raw reuse and separate rounding](research/applications.md#one-raster-through-the-last-scale)
+then deliver the final residual on one raster.
 
 ### When does a change of activation scale cost another matrix issue?
 

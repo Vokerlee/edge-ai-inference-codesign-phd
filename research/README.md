@@ -13,6 +13,8 @@ can retain independent linear obligations after local quantization,
 even [through final rounding](results.md#identifying-overlapping-patches-through-final-residual-codes)
 under certified integer conditions. [Minimax selection](results.md#when-accuracy-forces-a-loss-of-window-reuse)
 explains when these scales are compulsory and when one can be removed.
+[One raster](applications.md#one-raster-through-the-last-scale) connects
+this numerical condition to the source, converter and output deadline.
 
 [Tiling](results.md#the-exact-tiling-cost-of-two-changing-activation-scales)
 prices a change of activation scale when the receiver adds partial vectors.

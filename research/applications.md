@@ -8,6 +8,23 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## One raster through the last scale
+
+[Proof and construction](results.md#sharing-raw-sites-across-locally-quantized-windows) · [Shared image replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/cb8de632a762d0ae3f4868653272e48c92a7a4b4/reports/statistics/2026-12-30-shared-image/README.md)
+
+A 386 by 514 raster of 128-byte sites supplies 12,288 tiles.
+The earlier [prearranged inputs](applications.md#retiled-spatial-service)
+hide a misalignment. Interior columns touch three aligned pairs per
+row, causing 30 reads in 26 ticks without reuse. Two alternating ring
+halves, raw forwarding and a delayed four-site carry avoid the conflict.
+Reading the skip 271 periods later separates the two expensive row starts.
+The 256-lane converter has no spare ticks. The [inward paths](#two-inward-reductions-on-one-return-port)
+and 128-byte output port then finish by tick 330033, including all
+scale packets. The [seven-bank comparison](#when-clipping-preserves-the-overlap-bound)
+requires at least 331776 ordinary pooled issues under the fixed input
+forms. This narrow deadline margin is conditional on equal clock
+rates and on the arithmetic contract. It measures no device or model quality.
+
 ## When a common scale is too coarse
 
 [Minimax rule and proofs](results.md#when-accuracy-forces-a-loss-of-window-reuse) ·
