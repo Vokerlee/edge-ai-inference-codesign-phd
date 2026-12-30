@@ -17,13 +17,10 @@ and a [complete image schedule](research/applications.md#dynamic-scales-on-a-den
 A [scale dispatcher](research/applications.md#a-scale-dispatcher-that-ties-on-the-archived-image)
 can tie on the archived input. [Early raw reuse](research/applications.md#supplying-weights-on-raw-reuse-ticks)
 changes which weight store meets the worst-case deadline.
-For [paired projections](research/results.md#shared-activations-and-the-links-needed-for-paired-projections),
-the users of each activation determine which pairing links are necessary.
-[One running sum](research/results.md#when-one-accumulator-beats-every-disjoint-pairing)
-improves the guarantee only at an intermediate tolerance and
-[requires selective widening](research/results.md#the-activation-width-needed-to-benefit-from-shared-returns).
-[A finite panel](research/results.md#when-a-finite-filter-panel-forces-the-operand-code)
-can force that choice even with arbitrary weight encoding.
+A [shared return](research/results.md#when-one-accumulator-beats-every-disjoint-pairing)
+can force [wider fields](research/results.md#the-activation-width-needed-to-benefit-from-shared-returns).
+On a [whole layer](research/results.md#when-a-whole-layer-beats-the-projection-grid)
+a simpler pairing can beat the guarantee from isolated groups.
 A different [raster decision](research/program/derivations/spatial-decision.md)
 asks whether to split returned sums. [A masked projection](research/applications.md#a-masked-addition-before-a-projection)
 shows why equal multiplication counts can require different returns.

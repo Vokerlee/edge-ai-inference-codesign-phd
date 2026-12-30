@@ -25,13 +25,11 @@ or [the complete path](applications.md#dynamic-scales-on-a-dense-conditioned-ima
 [Weight delivery](applications.md#supplying-weights-on-raw-reuse-ticks)
 addresses the stronger control.
 [Shared sources](results.md#shared-activations-and-the-links-needed-for-paired-projections)
-allow a design test beyond strips. Equal permitted links can give
-[different guarantees](applications.md#a-path-with-two-different-pairing-guarantees).
-[A shared accumulator](results.md#when-one-accumulator-beats-every-disjoint-pairing)
-changes the design only if its [additional writes](applications.md#pricing-a-running-accumulator-on-seven-position-projections)
-are sufficiently cheap and [the operands fit](results.md#the-activation-width-needed-to-benefit-from-shared-returns).
-[Finite panels](results.md#when-a-finite-filter-panel-forces-the-operand-code)
-separate full rank from identification of the weight code.
+and [filter codes](results.md#when-a-finite-filter-panel-forces-the-operand-code)
+determine when [a common sum](results.md#when-one-accumulator-beats-every-disjoint-pairing)
+needs [wider lanes](results.md#the-activation-width-needed-to-benefit-from-shared-returns).
+[Regrouping](results.md#when-a-whole-layer-beats-the-projection-grid) can
+make this unnecessary on [three branches](applications.md#finite-map-controls-for-a-shared-dilation-filter).
 
 [Tiling](results.md#the-exact-tiling-cost-of-two-changing-activation-scales)
 prices a change of activation scale when the receiver adds partial vectors.

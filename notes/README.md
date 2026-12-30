@@ -182,6 +182,7 @@ Step 204 derives the links needed to guarantee compatible pairs from the users o
 Step 205 allows overlapping returns. Eliminating a direction per leaf prices a running sum and identifies the tolerance where it helps.
 Step 206 derives when four-bit fields remove all savings and sizes the wider lanes needed to restore them.
 Step 207 allows arbitrary weight codes. Rank forces some widening. A stronger finite panel test fixes the precise widths.
+Step 208 tests the grid against whole-layer regrouping. Three dilation branches can use simpler aligned taps, with a precise change in the numerical contract.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -477,6 +478,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 205. [When one accumulator beats every disjoint pairing](core/when-one-accumulator-beats-every-disjoint-pairing.pdf) · [TeX](core/when-one-accumulator-beats-every-disjoint-pairing.tex) | An exact star cost with partially tied weights. Even unrestricted row–column returns cannot beat one running sum in the worst case. |
 | 206. [The activation width needed to benefit from shared returns](core/the-activation-width-needed-to-benefit-from-shared-returns.pdf) · [TeX](core/the-activation-width-needed-to-benefit-from-shared-returns.tex) | At fixed four-bit weights, local range and destination incidence jointly determine the total and peak use of wider activation fields. |
 | 207. [When a finite filter panel forces the operand code](core/when-a-finite-filter-panel-forces-the-operand-code.pdf) · [TeX](core/when-a-finite-filter-panel-forces-the-operand-code.tex) | At saturation a finite panel can force signed coordinate weights. Rank alone gives a weaker field-width guarantee. |
+| 208. [When a whole layer beats the projection grid](core/when-a-whole-layer-beats-the-projection-grid.pdf) · [TeX](core/when-a-whole-layer-beats-the-projection-grid.tex) | A finite-map placement for shared dilated filters. Exact centre pairs beat complete grids. Changing the gain of one tap can break cancellation. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

@@ -137,6 +137,8 @@ or [recompute](history/V1.md#v1-054) to remove that requirement.
 incidence and the permissions to group requests.
 [Finite panels](history/V4.md#v4-042) can force a field width even
 if the compiler can choose arbitrary weight codes.
+[Whole-layer grouping](history/V3.md#v3-041) can still reverse
+the recommendation from an isolated projection grid.
 
 **Basis.** [Graph conditions](../../notes/supporting/graphs-preserving-resource-requirements.tex)
 and [device comparison](METHODS.md#when-one-graph-can-represent-another-in-a-device-comparison)

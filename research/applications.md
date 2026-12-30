@@ -8,6 +8,23 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Finite map controls for a shared dilation filter
+
+[Placement theorem](results.md#when-a-whole-layer-beats-the-projection-grid) · [Predictions, integer outputs and correction](https://github.com/Vokerlee/tensor-inference-experiments/blob/07a9eb1bfe3f8780d43961a2a5617daf5592a050/reports/statistics/2026-12-30-shared-dilation/README.md)
+
+With the branch geometry of [KSAC](../literature/papers/2019-huang-ksac.md)
+and specified same padding, an independent augmenting-path assignment
+confirms 90, 2,522, 456 and 3,600 pairs on 33 by 33, 65 by 65,
+33 by 65 and 72 by 72. At 73 by 73 at least 49 requests cannot be
+assigned to the first branch. The first checker overextended a
+residue exclusion to side 72. Explicit output conflicts fix it.
+
+On the synthetic 65 by 65 replay, centre pairing saved 1,270 issues,
+and the fixed plan restricted to equal steps saved 1,570. Both
+preserved every byte. A separate gain saved 2,522 but changed 165
+of 12,675 bytes. This is a fixed layer geometry, with no measured
+segmentation score or delivery cost.
+
 ## What a shared program on nine trained banks must keep
 
 [Finite panel theorem](results.md#when-a-finite-filter-panel-forces-the-operand-code) · [Measured rank](https://github.com/Vokerlee/tensor-inference-experiments/blob/110bc537f7f997c5c034bc04ec9f4b8eb6e844ce/reports/statistics/2026-12-30-grouped-banks/README.md)

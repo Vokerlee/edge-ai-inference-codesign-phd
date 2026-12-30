@@ -380,6 +380,7 @@
 | 2019 | [Sequential Experimental Design for Transductive Linear Bandits](../papers/2019-fiez-transductive-design.md) | [Related](../related.md) |
 | 2019 | [A New Approach to Probabilistic Rounding Error Analysis](../papers/2019-higham-mary-probabilistic-rounding.md) | [08](../topics/08-accumulation-and-block-scaling.md) · [13](../topics/13-end-to-end-quality.md) |
 | 2019 | [Integer Discrete Flows and Lossless Compression](../papers/2019-hoogeboom-integer-discrete-flows.md) | [Related](../related.md) |
+| 2019 | [See More Than Once — Kernel-Sharing Atrous Convolution for Semantic Segmentation](../papers/2019-huang-ksac.md) | [03](../topics/03-im2col-and-convolution-mapping.md) |
 | 2019 | [System and Method for an Optimized Winograd Convolution Accelerator](../papers/2019-janedula-inline-winograd-weights.md) | [03](../topics/03-im2col-and-convolution-mapping.md) · [15](../topics/15-accelerator-memory-and-execution.md) |
 | 2019 | [Packing Sparse Convolutional Neural Networks for Efficient Systolic Array Implementations: Column Combining Under Joint Optimization](../papers/2019-kung-column-combining.md) | [02](../topics/02-matrix-multiplier-architectures.md) · [07](../topics/07-quantization-and-structured-sparsity.md) |
 | 2019 | [Efficient Progressive Minimum k-Core Search](../papers/2019-li-minimum-k-core-search.md) | [13](../topics/13-end-to-end-quality.md) |
