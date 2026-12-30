@@ -8,6 +8,41 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## When a generator stack fits
+
+[Alignment proof](results.md#when-local-pairs-attain-the-aligned-storage-minimum) ·
+[Frozen prediction, checked code and full layout table](https://github.com/Vokerlee/tensor-inference-experiments/blob/5e7e2cbd435b832d433adfbfb9c489cfcb7b9d13/reports/statistics/2026-12-30-wavediff-storage/README.md) ·
+[Source contract](#saving-detail-planes-for-a-later-convolution)
+
+Two WaveDiff image settings share a 256-wide internal grid and
+1,490,944 simultaneously live detail triples per sample. The comparison
+charges one scale of 16 bits per 64 triples. Each alternative delivers
+the same proposed four-bit midpoint labels. The allocation below has
+8,192 units of 256 bytes. The inverse table is outside it.
+
+| Representation | Strip height | Units stored | Units read on fresh row starts |
+|---|---:|---:|---:|
+| Three fields | 1 | 8,984 | 8,984 |
+| One rank | 1 | 8,256 | 8,256 |
+| One rank | 2 | 8,196 | 8,256 |
+| One rank | 4 | 8,190 | 8,256 |
+| Two ranks per code | 1 | 7,880 | 7,880 |
+
+The first two smaller internal grids fit even with three fields.
+At side 256 pairing meets the row-aligned minimum, including against
+full radix packing. The hosted check tested every supported pair.
+The subsequent proof prices two alternatives. With single ranks
+and no pairing, a maximum strip height below four cannot suffice.
+With independently aligned rows, exactly 53,248 pair operations
+suffice and are necessary if each row may use a prefix of pairs.
+A shared 4 KiB table inside the allocation raises this to 69,632
+and eliminates the single-rank fit.
+
+The 2 MiB reservation is a design variable inside a larger pool.
+Even ordinary BF16 skips plus plain detail fields fit alone in
+64 MiB. No external spill or speedup follows. The comparison
+checks layout and label recovery, without running a checkpoint.
+
 ## Saving detail planes for a later convolution
 
 [Width proof](results.md#minimum-record-widths-for-a-haar-detail-skip) ·

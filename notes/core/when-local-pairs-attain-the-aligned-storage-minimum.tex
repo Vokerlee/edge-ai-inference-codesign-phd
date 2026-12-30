@@ -1,0 +1,229 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{When local pairs attain the aligned storage minimum\\
+\large From reachable labels to the cost of independent rows}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A smaller code for a single record need not change the memory
+allocation. Conversely the most compact representation of an
+entire tensor can have no advantage over a two-record decoder.
+We give a test for this second case, then determine how a change
+in the required access unit can remove the need for pairing.
+
+\section{A test independent of the packing algorithm}
+
+Suppose a row has an even number $n$ of records, each with $N$
+possible labels. At some fixed header every label tuple must
+be possible. The header occupies a separate $h$ bits per row.
+A memory unit contains $U$ bits. Each row starts at a unit
+boundary, has fixed capacity, and must be recoverable without
+reading any other row. We preserve labels exactly.
+
+\begin{theorem}\label{align}
+Let $k\ge2$ and $2^k<N\le2^k+2^{k-2}$. The minimum number of
+units per row is
+\[
+  R(n)=\left\lceil\frac{h+n\log_2 N}{U}\right\rceil .
+\]
+There exists a code for each consecutive pair using $2k+1$ bits,
+with an inverse using only bit fields, selection and a constant
+offset. This code attains the row minimum exactly when
+\[
+           h+n(k+1/2)\le U R(n).                                \tag{1}
+\]
+\end{theorem}
+
+\begin{proof}
+A decoder must distinguish $N^n$ tuples at the common header.
+The rank of a tuple in base $N$ attains the resulting bound
+with an unrestricted row decoder. For a pair of indices $a,b$
+call an index large if it is at least $2^k$. Use the following
+fixed-length fields. The bracketed numbers denote bit widths.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Condition & Tag & First field & Second field\\
+\midrule
+Neither large & 0 & $a$ [$k$] & $b$ [$k$]\\
+$a$ large & 10 & $a-2^k$ [$k-2$] & $b$ [$k+1$]\\
+Only $b$ large & 11 & $b-2^k$ [$k-2$] & $a$ [$k+1$]\\
+\bottomrule
+\end{tabular}
+\end{center}
+The tags are disjoint. The second row also covers two large
+indices. Each row of the table uses exactly $2k+1$ bits and
+the increment $2^k$ can be inserted as a fixed bit. Fewer bits
+would fail because $N^2>2^{2k}$. Concatenating pairs gives (1).
+\end{proof}
+
+The general formula requires the full Cartesian label set.
+When correlations restrict simultaneous records it is the number
+of \emph{jointly reachable} tuples that enters the counting bound.
+
+\section{Detail storage in a generator}
+
+A WaveDiff generator~\cite{wave} pushes three Haar detail planes
+onto a stack at each frequency-aware downsampling block and pops
+the corresponding triple during upsampling. In the two largest
+published test commands~\cite{audit}, both initial feature grids
+have side 256 after patchification. Count one sample with the
+source execution order, no replay, and the five levels below.
+The separate ordinary feature stack stays outside this allocation.
+
+The proposed format stores one triple per channel and site.
+With real normalized input samples in $[-1,1]$, three four-bit
+midpoint grids on the unnormalized details in $[-4,4]$ and inward
+ties, the number of attainable label triples is
+$N=1,232$~\cite{width}. All combinations are possible on the
+box. Even if the header must describe a peak of one, each input
+block can be shifted until its maximum reaches one without
+changing the triple. The shift is legal since the initial span
+is at most two. The storage comparison changes no quantized label.
+
+Reserve one 16-bit scale for each 64 triples at a location, so
+$h=n/4$. The group covers 256 original samples in one channel
+panel. Use $U=2,048$ bits (256 bytes). For $k=10$, the pair needs
+21 bits. Since $1,232^4>2^{41}$, the exact row payload including
+scales exceeds $10.5n$ bits. The pair payload is $10.75n$ bits.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Side & Channels & $n$ & Units, 12 bits & Units, 11 bits & Units, pair\\
+\midrule
+128 & 64 & 8,192 & 49 & 45 & 43\\
+64 & 64 & 4,096 & 25 & 23 & 22\\
+32 & 128 & 4,096 & 25 & 23 & 22\\
+16 & 128 & 2,048 & 13 & 12 & 11\\
+8 & 256 & 2,048 & 13 & 12 & 11\\
+\midrule
+\multicolumn{3}{l}{Whole stack, units} & 8,984 & 8,256 & 7,880\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Entries above the total are per row. For example $n=4,096$
+requires strictly more than 21 units and the pairs fit in 22.
+The three row lengths require at least 43, 22 and 11 units.
+The last column therefore meets the minimum even against an
+unrestricted fixed row encoder. The 12-bit column stores three
+separate labels, the 11-bit column one rank per triple.
+Neither pays a quantization penalty relative to the pair.
+
+\section{Minimum use of the pair decoder}
+
+Take a 2 MiB reservation, or 8,192 units. A uniform pair layout
+leaves 312 units (78 KiB). If the inverse table is stored elsewhere,
+the 11-bit layout needs to remove 64 units. When each level has
+one format, pairing only the second level does this with 262,144
+triples in pairs. This optimum under a level constraint was checked
+by enumeration~\cite{audit}. Removing the constraint changes it.
+
+\begin{theorem}
+Allow a predetermined prefix of pairs in each row with the rest
+stored as 11-bit ranks. Keep row alignment and the scale fields.
+Exactly 53,248 pairs suffice and are necessary. If a single
+4 KiB inverse table occupies the same reservation, the minimum
+is 69,632 pairs.
+\end{theorem}
+
+\begin{proof}
+Each pair eliminates one bit. The first unit saved in any row
+costs the excess above the preceding unit boundary. Subsequent
+units cost 2,048 pairs each. Thus the first reductions available
+are as follows.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Triples per row & Number of rows & Pairs for first unit\\
+\midrule
+2,048 & 24 & 512\\
+4,096 & 96 & 1,024\\
+8,192 & 128 & 2,048\\
+\bottomrule
+\end{tabular}
+\end{center}
+The costs do not decrease within a row, so the cheapest reductions
+in the pooled list, breaking ties in prefix order, form a feasible
+minimum. For 64 units take $24\cdot512+40\cdot1,024$ pairs.
+Choose the 32 rows at side 32 and the first eight at side 64 for
+the second term. A table of $2^{11}$ entries occupying two bytes
+each takes another 16 units. Use 56 instead of 40 rows in that
+term. Every prefix length is a multiple of 32 pairs, so no scale
+group has to be split. The layout is a function of level and row,
+without a tag per row.
+\end{proof}
+
+The theorem minimizes pair operations under those two local
+formats. A faster implementation may prefer a uniform layout with
+less steering. A 256-byte transfer boundary can still split a
+code and require a carry register.
+
+\section{Can row tiling remove the pair decoder?}
+
+Now allow adjacent rows of the same level to share units in a
+strip. Align the start of each strip. Using 11-bit ranks plus
+the same scales, the row sizes before rounding are $45$, $22.5$,
+$22.5$, $11.25$ and $11.25$ units. The unpadded sum is 8,190.
+Strips of four rows attain this bound. Only 512 bytes remain,
+so even a single 4 KiB table inside the allocation precludes this
+route. Without the table, four is the smallest admissible upper
+limit on strip height.
+
+To prove necessity, suppose strips contain at most three rows.
+In each of the two levels with quarter units, a strip wastes
+at least one quarter of a unit. The 16-row level needs at least
+six strips and the 8-row level at least three. As both levels
+have integral unpadded sizes, their total waste is at least
+$\lceil6/4\rceil+\lceil3/4\rceil=3$ units. The reservation has
+only two spare units. Mixing shorter strips therefore cannot
+remove the need for a different code under this height limit.
+
+With four-row strips a continuous read needs 8,190 units. Reading
+each row afresh, with no carry between rows, needs 8,256~\cite{audit}.
+The layout saves capacity but then fails to save those reads.
+If scales are supplied elsewhere, even independent 11-bit rows
+take only 8,008 units. A change in scale placement changes the
+decision before changing any arithmetic.
+
+\section{What this implies for a device}
+
+First specify the simultaneous live levels, scope of a scale and
+required address boundaries. Test simple field widths and allowed
+tilings. If these fail, (1) can certify that a small fixed pair
+decoder suffices even against arbitrary whole-row packing. In this
+example the distinction is between an instruction or data path
+that can share boundary units and one allowing a pair of ranks to
+be extracted locally. There is no proof that a dedicated hardware
+decoder is needed if software can meet the service deadline.
+
+The 2 MiB budget is a proposed reservation inside a larger memory,
+not a measured spill. In a 64 MiB pool even the 35,291,136 bytes
+of ordinary BF16 skips plus the uncompressed detail records fit
+by themselves. Other live tensors, scale access, table replication,
+buffering and convolution service have to be charged before making
+a latency or off-chip traffic claim. Exact label recovery assumes
+the stated arithmetic. A floating-point implementation needs a
+reachability check before using the same index.
+
+\small
+\begin{thebibliography}{3}
+\bibitem{width} \textit{Minimum record widths for a Haar detail skip}.
+Core note 164. Attainable triples, row mixtures and tie rules.
+\bibitem{wave} H. Phung, Q. Dao and A. Tran.
+\href{https://arxiv.org/html/2211.16152v2}{Wavelet Diffusion Models
+Are Fast and Scalable Image Generators}. CVPR 2023, Figs. 3--4.
+\bibitem{audit} \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/5e7e2cbd435b832d433adfbfb9c489cfcb7b9d13/reports/statistics/2026-12-30-wavediff-storage/README.md}{WaveDiff detail stack audit}.
+Source revision, scale and strip controls, enumeration of legal
+triples and the full two-rank decoder test. The row-wise minimum
+pair counts and strip necessity proof above extend that audit.
+\end{thebibliography}
+\end{document}

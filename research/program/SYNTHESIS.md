@@ -20,6 +20,16 @@ show how the same device can require independent destinations
 for one graph and a local exchange for another. The reader
 and its deadline determine which alternative is sufficient.
 
+## From a local code to a storage decision
+
+[WaveDiff](history/V5.md#v5-045) closes a chain of conditional
+statements. The graph selects which outputs survive. Their joint
+range limits the labels that can coexist. Physical address boundaries
+turn label counts into units, and a competing tiling can remove the
+need for a more elaborate decoder. This argument decides capacity
+under a reservation. It cannot alone justify a new circuit or
+establish an improvement in time.
+
 ## From a graph to a record width
 
 [Three detail planes](history/V2.md#v2-213) illustrate a constructive

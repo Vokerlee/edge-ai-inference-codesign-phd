@@ -7,6 +7,25 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When local pairs attain the aligned storage minimum
+
+[Proof](../notes/core/when-local-pairs-attain-the-aligned-storage-minimum.pdf) · [TeX](../notes/core/when-local-pairs-attain-the-aligned-storage-minimum.tex) ·
+[Stack decision](applications.md#when-a-generator-stack-fits) ·
+[Label count](#minimum-record-widths-for-a-haar-detail-skip)
+
+A row must distinguish every combination of reachable records at
+one fixed header. Divide the logarithm of their count plus the
+header bits by the unit size and round up. A local code that attains
+this ceiling is optimal even against arbitrary whole-row packing.
+For an alphabet just larger than a power of two, a two-bit tag can
+identify the exceptional rank and leave enough space for its excess.
+When neither rank is exceptional a one-bit tag suffices.
+
+To minimize the use of pairing, sort the cost of the first unit
+saved per row, then the full-unit costs. Prefix order is feasible
+because each subsequent unit costs at least as much. Permitting
+boundary sharing changes the allocation and the required reader.
+
 ## Minimum record widths for a Haar detail skip
 
 [Proof](../notes/core/how-many-bits-must-cross-a-haar-detail-skip.pdf) · [TeX](../notes/core/how-many-bits-must-cross-a-haar-detail-skip.tex) ·

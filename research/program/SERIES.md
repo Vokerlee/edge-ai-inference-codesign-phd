@@ -98,7 +98,8 @@ static control and has a justified receiver tolerance.
 
 **Status.** consolidated
 
-**Conclusion.** [Mixed orientations](history/V5.md#v5-044) save writes.
+**Conclusion.** [Strips](history/V5.md#v5-045) can replace pairing.
+[Orientations](history/V5.md#v5-044) save writes.
 [Slots](history/V1.md#v1-042) have a price. [Two cuts](history/V5.md#v5-014)
 price handover, [five](history/V2.md#v2-180) wiring.
 [Overlap](history/V5.md#v5-012) can erase or

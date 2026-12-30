@@ -139,6 +139,7 @@ Step 161 transfers midpoint bounds through centering and a dynamic peak. For the
 Step 162 prices residual summaries using column distances and the possible rounded totals after centering. [Six trained projections](../research/applications.md#pricing-the-six-qkv-records).
 Step 163 separates joint rounding from exact recovery by group sums. A selector changes which errors occur together.
 Step 164 derives the exact width of a Haar detail record. The future filter, tie rule and presence of a coarse reader determine which bound applies.
+Step 165 connects label counts to row allocation. A two-rank code achieves the minimum, but strip tiling can remove the need for pairing.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -391,6 +392,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 162. [What group statistics can recover after activation quantization](core/what-group-statistics-can-recover-after-activation-quantization.pdf) · [TeX](core/what-group-statistics-can-recover-after-activation-quantization.tex) | Group sums match full residual histograms in worst error. [Side field budget](../research/applications.md#can-group-sums-replace-one-activation-bit) · [Measured weights](../research/applications.md#pricing-the-six-qkv-records). |
 | 163. [Choosing a shared grid before activation rounding](core/choosing-a-shared-grid-before-activation-rounding.pdf) · [TeX](core/choosing-a-shared-grid-before-activation-rounding.tex) | Joint rounding beats intervals with exact group sums on a family of sign matrices. [Packet and decoder](../research/applications.md#paying-for-the-grid-choice). |
 | 164. [Minimum record widths for a Haar detail skip](core/how-many-bits-must-cross-a-haar-detail-skip.pdf) · [TeX](core/how-many-bits-must-cross-a-haar-detail-skip.tex) | A shift hidden from every reader reduces the necessary record. [Generator path and rounding](../research/applications.md#saving-detail-planes-for-a-later-convolution). |
+| 165. [When local pairs attain the aligned storage minimum](core/when-local-pairs-attain-the-aligned-storage-minimum.pdf) · [TeX](core/when-local-pairs-attain-the-aligned-storage-minimum.tex) | Alignment can make a pair optimal or remove its need. [WaveDiff](../research/applications.md#when-a-generator-stack-fits). |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
