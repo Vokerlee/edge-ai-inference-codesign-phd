@@ -8,6 +8,24 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## A transform can save reads without improving fidelity
+
+[Integer source theorem](results.md#when-one-rounded-branch-can-replace-another)
+
+At a common quantizer step, the one-dimensional Winograd input
+transform helps a difference filter and hurts a sum filter.
+At matched range-normalized width the spatial zero cell is
+contained in the transformed zero cell. Therefore the
+transformed view cannot improve the worst-case accuracy of
+any linear target with arbitrary late residuals.
+
+Two differences still require only two transformed fields
+against four distinct spatial inputs at the specified tolerance.
+For q contiguous requests with q at least two, im2col reuse
+changes the spatial count to q + 2. A compiler retaining the
+differences in advance also matches q. Do not equate this local
+read advantage with a need for a specialized multiplier.
+
 ## Value words after routing
 
 [Packet bounds](results.md#when-an-activation-packet-can-stay-unread) ·

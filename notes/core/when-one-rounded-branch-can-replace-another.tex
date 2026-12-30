@@ -1,0 +1,333 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+
+\newcommand{\Z}{\mathbb Z}
+\title{When one rounded branch can replace another\\
+\large A common integer source, optional reads and a late residual}
+\date{}
+\author{}
+\begin{document}
+\maketitle
+
+\noindent
+A network may have computed a quantized projection before a
+second branch needs the same activations. Charging the second
+branch for independent values can overstate the cost. Crediting it
+with exact reconstruction from a real inverse can understate it.
+We characterize a finite class where one input suffices to select
+an optimal worst-case read schedule. A bipartite case also gives a
+decoder using additions and shifts.
+
+\section{Available projections}
+
+Let $x\in\Z^n$ satisfy $|x_i|\le a_i$ independently, for positive
+integer bounds $a_i$. These may be residuals around known coarse
+activations. Permitted observations are
+\begin{itemize}
+\item exact source coordinates,
+\item signed singletons or signed sums of two distinct coordinates
+      with coefficients in $\{-1,1\}$, returned as
+      $Q_t(hx)=\RNE(hx/(2t))$, for a positive integer $t$.
+\end{itemize}
+Here $\RNE$ rounds to nearest with ties to even. Observation
+codes do not saturate. A packet can carry several observations.
+Some are supplied by the earlier branch. Others require a
+read, a recomputation or both. The legal schedules and their
+resource costs depend on the chosen operations and order.
+A schedule used on one input must also be legal as a fixed
+schedule on every input. An observation produced by recomputation
+requires access to its operands. There are no other channels.
+
+For each required integer row $w_j$, output an integer within
+$e_j\ge0$ integer codes of
+\[
+          \RNE\big((w_j x + b_j)/d_j\big).
+\]
+Here $d_j$ is a positive integer. The integer residual $b_j$
+is supplied after observations are complete and can have any
+residue modulo $2d_j$ independently of $x$. There is no final
+clipping. The phase assumption lets the receiving branch test
+whether an uncertainty crosses a rounding boundary. This models
+a late addition before rescaling. A restricted residual requires
+a separate check.
+
+For a fixed schedule $P$, let $Z(P)$ be the set of possible
+sources giving zero on all observed quantities, including the
+earlier branch. Equivalently impose $x_i=0$ at exact reads and
+$|hx|\le t$ at rounded ones. Define
+\[
+                     R_j(P)=\max_{x\in Z(P)}|w_j x|.
+\]
+
+\section{Why the central observation controls every cell}
+
+A classical zero-information argument uses opposite inputs for
+linear or noise-bounded measurements~\cite{foucart,krieg,noise}.
+For deterministic rounding on an integer grid the missing step
+is to show that some other transcript cannot hide a larger
+difference. Halving an integer difference need not produce a
+legal input.
+
+\begin{lemma}
+If $x$ and $x'$ agree on every observation of $P$, there are
+$u,v\in Z(P)$ with $x-x'=u+v$. Thus the largest possible
+diameter of $w_j x$ on a common transcript is exactly $2R_j(P)$.
+\end{lemma}
+
+\begin{proof}
+Put $z=(x-x')/2$ and $m=(x+x')/2$. When $z_i$ is integral set
+$\delta_i=0$. Otherwise $m_i$ is a half-integer. Set
+$\delta_i=1/2$ if $m_i$ is congruent to $1/2$ modulo two,
+and $-1/2$ otherwise. Both $u=z+\delta$ and $v=z-\delta$ are
+integers in the source box. Exact coordinate observations and
+rounded singleton bounds are respected.
+
+For a pair $h$ we have $|hz|\le t$ because a rounding cell
+has width at most $2t$. If just one coordinate is half-integral
+then the slack is at least $1/2$. If both are half-integral,
+$hz$ is integral, so slack of at least one suffices. The sole
+remaining case is a tight pair with both coordinates half-integral.
+The observed endpoints must be the two edges of the same bin.
+Their mean $hm$ is its center, a multiple of $2t$ and hence
+even. The two signed half-integers in this sum have opposite
+residues modulo two. Our signs therefore give $h\delta=0$.
+This holds simultaneously on every tight pair, even on cycles.
+
+Both $u$ and $v$ give zero observations, proving the upper
+bound. The opposite inputs $\pm x_*$ for a maximizing $x_*$
+in $Z(P)$ attain the diameter.
+\end{proof}
+
+\begin{theorem}\label{t:cost}
+For any nonnegative schedule cost, the minimum worst-case
+cost of deterministic adaptive observation is
+\[
+       \min_{P}\{\operatorname{cost}(P):
+                     R_j(P)\le e_jd_j\ \text{for all }j\}.
+\]
+An empty minimum means infeasibility. The same test applies
+to simultaneous hard resource limits. Decoding cost is
+excluded unless a corresponding implementation is supplied.
+\end{theorem}
+\begin{proof}
+Follow the adaptive algorithm on $x=0$. Every input in
+$Z(P)$ follows that path, by induction. If $R_j>e_jd_j$,
+take the opposite maximizers. Choose $b_j$ so that the
+lower numerator is congruent to $\lfloor d_j/2\rfloor$
+modulo $2d_j$. It rounds toward the lower even integer.
+The other numerator is at least $2e_jd_j+1$ higher,
+so its rounded value exceeds the first by more than
+$2e_j$. No common reply works.
+
+Conversely, repeat a passing schedule on every input.
+On each transcript take the two extreme possible
+numerators per row. Their distance is at most $2e_jd_j$
+by the lemma. Rounding is monotone and commutes with
+translation by an even integer. Thus the extreme answers
+differ by at most $2e_j$ and rounding their midpoint
+suffices. Taking the best fixed schedule proves the claim.
+\end{proof}
+
+This is a worst-case statement. A controller can still save
+work on easy inputs. A known late phase or an output that
+clips both witnesses can invalidate the necessity argument.
+For instance $x\in\{-1,0,1\}$ needs no reads to compute
+$\RNE(x/4)$ exactly at zero bias. A bias of two changes
+that decision.
+
+\section{A closed resource law with a small decoder}
+
+Suppose the $n$ residuals have the same bound $a$ and the
+target numerator is their sum. Available pair summaries are
+$Q_a(x_i+x_k)$ on edges of a bipartite graph $G$.
+A summary is ternary and may already be available from a
+pooling branch. Let $\nu$ be the size of a maximum matching,
+$r$ the number of exact source words that can be obtained,
+and $p$ the number of summaries that can be used, one per
+edge. Assume $0\le r\le n$. For $m=n-r$, the smallest
+worst numerator radius is
+\[
+             R_* = a\left(m-\min\{p,\nu,\lfloor m/2\rfloor\}\right).
+\]
+Thus $R_*\le ed$ decides feasibility even for a decoder
+that chooses which additional values to inspect.
+
+\begin{proof}
+On the all-zero path, augment the exact reads to $r$ if
+needed. On the $m$ other vertices keep just the observed
+edges between them. The largest independent set has size
+$m$ minus the matching number by K\H{o}nig's theorem~\cite{konig}.
+Setting those independent sites to $a$ and all others to
+zero gives zero observations, including edges to the exact
+sites. Its negative does too. The matching size is at most
+each of $p,\nu,\lfloor m/2\rfloor$.
+
+Conversely choose that many disjoint edges and read $r$
+other vertices exactly. Estimate each chosen pair sum by
+$2a Q_a(x_i+x_k)$, within $a$. Estimate the remaining single
+sites by zero, within $a$ each. This attains the stated
+bound. Add the residual and use
+$\RNE((\widehat s+b)/d-e)+e$ with estimated sum $\widehat s$
+when $R_*\le ed$. Its two endpoints at distance $e$
+are the even roundings of $(\widehat s+b)/d\pm e$.
+They bracket the desired code~\cite{word}.
+\end{proof}
+
+For a fixed set of exact reads and pair observations, the
+same proof gives a weighted rule. Replicate each unobserved
+vertex $i$ into $w_i$ copies for nonnegative integer weights,
+connecting every pair of copies across each observed edge.
+A maximum independent set may include all copies of each
+selected vertex. Thus its witness still uses one activation
+per original vertex. A maximum matching gives integer
+multiplicities of summaries. Reuse an observed edge once
+with the corresponding multiplier and estimate any unmatched
+copies by zero. The radius is $a$ times the number of copies
+minus $a$ times that matching size. Arbitrary negative
+weights require the matching signed sums to be available.
+
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=1cm]
+\foreach \i in {1,...,7}{
+ \draw[gray] (\i,0)--++(1,0);
+}
+\foreach \i in {1,3,5}{
+ \draw[line width=1.5pt] (\i,0)--++(1,0);
+ \node at (\i+.5,.43) {$Q_a$};
+}
+\foreach \i in {1,...,6}{
+ \node[circle,fill=white,draw,inner sep=2pt] at (\i,0) {\i};
+}
+\foreach \i in {7,8}{
+ \node[rectangle,draw,fill=black!13,inner sep=3pt] at (\i,0) {\i};
+}
+\node at (7.5,.43) {exact};
+\end{tikzpicture}
+\end{center}
+For eight sites on a path and $ed=3a$, three pair summaries
+and two exact reads suffice. With no summaries five exact
+reads are necessary. If a pair costs as much as an exact
+read at the same port, both use five transfers. The benefit
+requires an existing summary, a separate resource or enough
+packing to reduce traffic. The formula does not recommend
+producing extra summaries without considering the cost of
+their operands. A graph allowed to precompute the target sum
+itself has another option.
+
+\section{Spatial and transformed views of the same tile}
+
+For a stride-one length-three filter on four sites,
+the two spatial windows use $(x_0,x_1,x_2)$ and
+$(x_1,x_2,x_3)$. The one-dimensional Winograd $F(2,3)$
+input transform~\cite{lavin} uses
+\[
+             x_0-x_2,\quad x_1+x_2,\quad x_2-x_1,\quad x_1-x_3 .
+\]
+Compare retaining all four coordinates using $Q_t$ with
+retaining all four transform fields using $Q_t$. Let
+$a_i\ge2t$. The test concerns reconstruction of the
+\emph{spatial} answer by any decoder, with $d=1$.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Filter & Spatial radius & Transform radius\\
+\midrule
+$(1,0,-1)$ & $2t$ & $t$\\
+$(1,0,1)$  & $2t$ & $3t$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two central middle fields imply $|x_1|+|x_2|\le t$.
+The first sum is $(x_0-x_2)+2x_2$, attaining $3t$ at
+$x_0=2t,x_2=t,x_1=x_3=0$. Reversing the tile gives
+the other output. The differences are themselves measured.
+Thus the ranking depends on the consumer. This comparison
+uses a common step, which can require a wider transform code.
+
+At equal range-normalized width the interpretation changes.
+Let $a_i=2tB$ with integer $B>1$. Use $Q_t$ on the spatial
+input and $Q_{2t}$ on the transform fields, so both have
+code range $[-B,B]$. Every spatial zero-cell source is now
+in the transformed zero cell. Therefore the transformed
+record cannot improve worst-case accuracy for \emph{any}
+linear target under the late residual condition, even with
+the same additional observations on both sides. The spatial
+side must still obey the lemma. For the other side the
+zero-cell lower bound alone suffices. This inclusion argument
+also works with wider linear transform rows if their steps
+scale with the sum of absolute coefficients.
+
+The transform can still reduce reads. At tolerance $2t$
+the two differences take two transformed fields, against
+four distinct spatial words. Each missing spatial coordinate
+could vary by $\pm2tB$ with all others zero. One transformed
+field cannot suffice either. It misses at least one of
+$x_0,x_3$, which can vary freely.
+Ordinary software storing the two differences in advance
+ties the transformed choice for that known consumer.
+With $q$ requested differences $x_i-x_{i+2}$, $i$ in
+a set $I$ of size $q$, a direct gather uses $|I\cup(I+2)|$
+distinct spatial words. A table of differences uses $q$.
+With contiguous requests and $q\ge2$ the first count is
+$q+2$, not $2q$. A comparison must price the retained
+table and the reuse across overlapping im2col windows.
+
+\section{Boundary of the result}
+
+Replacing a rounded pair by an exact pair can change which
+cell is worst. Let $x_1,x_2\in\{-1,0,1\}$. Supply
+$x_1-x_2$ exactly and $Q_1(x_1+x_2)$. The zero transcript
+forces both inputs to vanish. Yet $(1,0)$ and $(0,-1)$
+share transcript $(1,0)$ and give different $x_1$.
+One more coordinate suffices and is necessary for exact
+recovery. The exact pair can have odd midpoint sum with
+its specified signs, defeating the simultaneous rounding
+argument. Exact singleton reads have no such problem.
+
+The lemma concerns specific integer measurements. It does
+not apply to arbitrary dense key projections, to clipped
+outer bins, or automatically to the second pass of a
+two-dimensional transform. In the
+\href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/261407d63efca340a5503d18f6e680e3e9dbb0be/reports/statistics/2026-12-31-routed-value/README.md}{routed value test}
+the known scores and the values can have a common producer.
+The result here explains how source restrictions enter a read
+bound, without treating those dense projections as pairs.
+
+\begin{thebibliography}{6}
+\bibitem{foucart}
+S. Foucart and C. Liao.
+\href{https://doi.org/10.1016/j.jco.2024.101841}{Radius of information for two intersected centered hyperellipsoids and implications in optimal recovery from inaccurate data}.
+2024. Symmetric lower bounds and recovery in a different model.
+\bibitem{krieg}
+D. Krieg, E. Novak and M. Ullrich.
+\href{https://arxiv.org/abs/2406.07108}{On the power of adaption and randomization}.
+2025. Linear information and adaptive measurements.
+\bibitem{noise}
+D. Krieg, E. Novak, L. Plaskota and M. Ullrich.
+\href{https://arxiv.org/abs/2510.23213}{Noisy nonlinear information and entropy numbers}.
+2025. Example after Theorem 3, opposite inputs at zero data.
+\bibitem{konig}
+D. K\H{o}nig.
+\href{https://arxiv.org/abs/2009.03780}{Graphs and Matrices}.
+1931, English translation. Bipartite matching and vertex cover.
+\bibitem{word}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/a1ecc2ab/notes/core/when-an-activation-packet-can-stay-unread.tex}{When an activation packet can stay unread}.
+Tie parity and independent value witnesses.
+\bibitem{lavin}
+A. Lavin and S. Gray.
+\href{https://arxiv.org/pdf/1509.09308v2}{Fast Algorithms for Convolutional Neural Networks}.
+CVPR, 2016, Section 4.1. Input transform signs and spatial windows.
+\end{thebibliography}
+\end{document}

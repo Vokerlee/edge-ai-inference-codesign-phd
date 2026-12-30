@@ -7,6 +7,26 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When one rounded branch can replace another
+
+[Proof](../notes/core/when-one-rounded-branch-can-replace-another.pdf) · [TeX](../notes/core/when-one-rounded-branch-can-replace-another.tex) ·
+[Adaptive information](../literature/papers/2025-krieg-noisy-nonlinear.md) ·
+[Prior real bound](program/COMPOSITION.md#exact-minimax-loss-from-due-time-linear-summaries)
+
+For signed singleton and pair projections on an integer box,
+even-step rounding makes every indistinguishable difference
+the sum of two inputs with zero observations. The same choice
+of signs works around cycles. With a late residual covering
+all rounding phases, the all-zero path gives a fixed schedule
+matching the best adaptive worst-case cost. Exact coordinate
+reads are allowed. Even one exact pair can break the argument.
+
+For a bipartite graph of rounded sums, with m sites left after
+exact reads, summary budget p and matching size v, the radius
+in source bound units is m minus the least of p, v and floor(m/2).
+A matching gives a decoder. Equal transfer prices can erase
+the benefit of replacing exact reads.
+
 ## When an activation packet can stay unread
 
 [Proof](../notes/core/when-an-activation-packet-can-stay-unread.pdf) · [TeX](../notes/core/when-an-activation-packet-can-stay-unread.tex) ·
