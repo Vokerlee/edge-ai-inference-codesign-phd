@@ -7,6 +7,28 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## What group statistics can recover after activation quantization
+
+[Proof](../notes/core/what-group-statistics-can-recover-after-activation-quantization.pdf) · [TeX](../notes/core/what-group-statistics-can-recover-after-activation-quantization.tex) ·
+[Packet decision](applications.md#can-group-sums-replace-one-activation-bit) ·
+[Reachable inputs](#the-price-of-rounding-a-centered-activation)
+
+Fix a partition of the channels and supply labeled uniform prefixes.
+Even the full multiset of discarded residuals in each group gives no
+better worst row error than its sum. The exact error is the prefix
+radius times the sum over groups of absolute deviations from a row
+median in that group. Swapping the two extremes in pairs preserves
+each multiset. The proof realizes both inputs at zero mean and a
+fixed peak.
+
+To test all partitions at once, price the rows nonnegatively. Give
+channels nonnegative prices so that the sum for any pair does not
+exceed the weighted absolute distance of their matrix columns.
+Every channel outside a singleton group then contributes at least
+its price in aggregate, multiplied by the radius. The allowed
+errors set the total budget. A separate count of attainable sum
+tuples prices exact sum transmission, even with joint encoding.
+
 ## The price of rounding a centered activation
 
 [Proof](../notes/core/the-price-of-rounding-a-centered-activation.pdf) · [TeX](../notes/core/the-price-of-rounding-a-centered-activation.tex) ·

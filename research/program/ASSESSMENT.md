@@ -30,7 +30,8 @@ for both favorable and unfavorable revisions.
 
 ## V1
 
-**Answer.** [Row balance](history/V1.md#v1-062) can exclude bit
+**Answer.** [Column distances](history/V1.md#v1-063) limit group sums.
+[Row balance](history/V1.md#v1-062) can exclude bit
 savings under a uniform code's worst row errors. In a real linear model a
 [uniform fraction of recoverable gain](history/V1.md#v1-061)
 requires the same observation span as exact correction.
@@ -54,7 +55,7 @@ orders, products and release.
 **Missing.** Bound the gain still available in a trained graph
 under a realistic observation and issue budget.
 
-**Reviewed through.** [V1-062](history/V1.md#v1-062).
+**Reviewed through.** [V1-063](history/V1.md#v1-063).
 
 ## V2
 

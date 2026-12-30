@@ -7,6 +7,12 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+### Which part of a residual must keep its channel label?
+
+[Grouped summaries](../results.md#what-group-statistics-can-recover-after-activation-quantization)
+allow an optimal response using only sums. [Column separation](../applications.md#can-group-sums-replace-one-activation-bit)
+can force more of these sums than the packet can hold.
+
 ### Does a vector operation change the matrix decision?
 
 [Centering and peak scaling](../results.md#the-price-of-rounding-a-centered-activation)

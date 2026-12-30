@@ -1,0 +1,249 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{What group statistics can recover after activation quantization\\
+\large An exact error criterion and a bound over all channel partitions}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A matrix input can carry a shorter code per channel together with
+a few summaries of the discarded bits. It matters whether those
+summaries retain the identity of each channel. We allow arbitrarily
+detailed information about the values within each group but hide
+their assignment to channels. We then ask if sending the exact
+group sums can cost less than the bits they would replace.
+
+\section{Observation and error}
+
+Let $C$ be even, $C\ge4$, and use $q=2^b$ odd integer levels from
+$-Q$ to $Q$, with $Q=q-1$. A real input $z$ is centered and scaled
+to its peak, so $\sum_i z_i=0$ and $\|z\|_\infty=Q$.
+Any such input is admissible. Round to the nearest fine code $a_i$.
+A uniform prefix identifies one interval of $d$ consecutive levels,
+where $d$ is a power of two and $2\le d\le q/4$. The decoder sees
+the midpoint $m_i$ for each channel $i$. The discarded residual
+$e_i=a_i-m_i$ lies in $\{-r,-r+2,\ldots,r\}$ with $r=d-1$.
+
+All output rows $w_j^\top$ of a fixed matrix $W$ use a single
+partition $\mathcal P$ of the channels. The partition can depend
+on $W$ but is fixed before the input arrives. A side message can
+depend arbitrarily on the labeled prefixes and on the multiset
+of residuals in each group $G$. At fixed prefixes, permuting only
+the residuals inside a group cannot change the message.
+This includes residual histograms, their moments and counts of
+large residuals. It excludes outlier addresses and correlations
+between a particular channel's prefix and its residual.
+
+The required answer at row $j$ is $w_j^\top a$.
+Let $\tau_j\ge0$ be a maximum allowed absolute error, measured
+in doubled grid units. All rows must meet their own bounds on
+all inputs. The error concerns this matrix operation only.
+
+\section{The best response from anonymous residuals}
+
+\begin{theorem}\label{value}
+Even the entire residual multiset in every group gives minimum
+worst absolute error
+\[
+ R_j(\mathcal P)=r\sum_{G\in\mathcal P}
+             \min_{t\in\mathbb R}\sum_{i\in G}|w_{ji}-t| .       \tag{1}
+\]
+The exact residual sum per group attains these minima simultaneously.
+\end{theorem}
+
+\begin{proof}
+Choose a median $t_{jG}$ of row $j$ on group $G$. Given
+$E_G=\sum_{i\in G}e_i$, use
+\[
+                w_j^\top m+\sum_G t_{jG}E_G .
+\]
+The residual has coefficients $w_{ji}-t_{jG}$, giving (1) as
+an upper bound. One decoder can form all these outputs.
+
+Fix one row for the lower bound. Within each group sort its
+coefficients and pair opposite ends until at most one is left.
+The sum of the differences from larger to smaller over the pairs
+equals the sum of absolute deviations from a median. In one input
+give each larger member residual $r$ and each smaller one $-r$.
+In the second input interchange each pair. The unpaired members
+are even in number. Assign half of them $1$ and half $-1$,
+unchanged between inputs. Each group has the same residual
+multiset on both inputs. Their total residuals are zero.
+The target answers differ by twice (1).
+
+We must still realize these residuals with identical prefixes,
+zero mean and the required peak. If there are at least two
+pairs, select two coordinates carrying $r$ in the first input
+and $-r$ in the second. Give one midpoint $q-d$ and the other
+$-(q-d)$. Give the remaining coordinates balanced midpoints
+$d$ and $-d$. These choices are legal. Each resulting vector
+has zero sum and an extreme of magnitude $Q$.
+
+If there is only one pair, two unpaired coordinates can be
+used as fixed opposite peaks. Give them midpoints $\pm(q-d)$
+and residuals $\pm r$ with matching signs on both inputs.
+Assign the rest of the unpaired residuals in balanced units
+as before. With no pairs the lower bound is zero. In all
+nontrivial cases the two fine vectors themselves can serve
+as the original real inputs, so neither the peak rule nor
+tie breaking can tell them apart at the interface.
+\end{proof}
+
+A separate adversarial pair is allowed for each row, since the
+guarantee is required on every input. The receivers cannot select
+different partitions. The result also holds on the larger box of
+all independent fine codes, as the same upper and lower bounds apply.
+
+\section{An exclusion test without enumerating partitions}
+
+Let $\theta_j\ge0$ be any prices on the rows. Define
+\[
+ D_{ik}=\sum_j\theta_j|w_{ji}-w_{jk}|,\qquad
+ A=\sum_j \theta_j\tau_j.
+\]
+Choose nonnegative channel prices $v_i$ such that
+$v_i+v_k\le D_{ik}$ for every distinct pair of channels.
+For example half the distance to the nearest other column
+suffices at each channel. Write $v_{(1)}\le\cdots\le v_{(C)}$
+for their increasing order.
+
+\begin{theorem}\label{cost}
+If any partition with at most $s$ singleton channels meets all
+row tolerances using anonymous residual statistics, then
+\[
+                r\sum_{\ell=1}^{C-s}v_{(\ell)}\le A.           \tag{2}
+\]
+\end{theorem}
+
+\begin{proof}
+Take any group $G$ of size $g\ge2$.
+For any center $t$ the triangle inequality gives
+\[
+ \sum_{i<k\,\in G}|w_{ji}-w_{jk}|
+        \le(g-1)\sum_{i\in G}|w_{ji}-t|.
+\]
+Minimize the right side for each row and sum with the row prices.
+The left side is at least $(g-1)\sum_{i\in G}v_i$.
+After cancellation every nonsingleton channel pays its price.
+Dropping up to $s$ largest prices gives (2) by Theorem~\ref{value}.
+\end{proof}
+
+A strict violation rules out every allowed partition, irrespective
+of how its groups are sized or found. To search for a witness,
+normalize the row prices by $A=1$ when all tolerances are positive.
+The sum of the $C-s$ smallest prices equals
+\[
+   \max_{h\ge0}\left((C-s)h-\sum_i\max(0,h-v_i)\right).
+\]
+Thus a linear program can maximize the left side of (2) using
+one slack variable per channel. A proposed witness only needs the
+pair inequalities, the sorted sum and the row budget checked.
+Failure to find a witness is inconclusive.
+
+\section{How many bits must exact group sums cost?}
+
+Suppose the prefix field already occupies $Cp$ bits, with
+$p=b-\log_2 d$. Require the side field to recover every exact
+$E_G$. The field can use any joint fixed-length code conditional
+on the prefixes. Write $k=|\mathcal P|$.
+
+\begin{theorem}\label{volume}
+For the centered peak-scaled domain, the number $N$ of distinct
+side labels needed at some fixed prefix is bounded below by
+\[
+ N\ \ge\ \frac{\prod_G(1+r n_G)}{1+r(C-2)}
+       \ \ge\ \frac{d^{\max(0,k-2)}}{1+r(C-2)},               \tag{3}
+\]
+where $n_G$ counts members left in $G$ after two chosen anchor
+channels are removed. A side field needs at least
+$\lceil\log_2 N\rceil$ bits.
+\end{theorem}
+
+\begin{proof}
+Fix two channels to $Q$ and $-Q$ at their corresponding prefixes.
+Give the rest equal numbers of midpoints $d$ and $-d$.
+Each remaining position admits all $d$ residuals. After subtracting
+the fixed anchors, the group residual sum covers exactly $1+r n_G$
+consecutive values of step two, symmetric about zero.
+Pick one sum per group with total zero. Every such tuple has a
+realization in the domain, since the total of the fine codes is
+zero and both peaks are present.
+
+The most numerous total is zero. Indeed, the counts of achievable
+tuples are the convolution of symmetric uniform sequences, after
+rescaling the common step to one. Each symmetric unimodal sequence
+is a nonnegative combination of indicators of concentric intervals.
+The convolution of two such indicators counts the intersection
+of translated intervals and is symmetric unimodal. Induction
+and the even number of free channels put a maximum at zero.
+There are $1+r(C-2)$ possible totals, giving the first inequality.
+At least $k-2$ groups still have a member, giving the second.
+\end{proof}
+
+For $C=q=256$, replacing four bits per channel by three releases
+256 bits. Here $d=32$ and $r=31$. For $k\ge56$ the bound is at
+least $32^{54}/7875>2^{256}$. Thus at most 55 exact groups
+can fit even with joint side coding. Such a partition has at most
+54 singleton channels. If (2) fails for $s=54$, then no exact
+group-sum design fits the original packet at the stated row bounds.
+For at most 55 groups even free anonymous statistics cannot meet
+those bounds. For more groups, (3) prices exact sums only. It
+does not price lossy statistics or an arbitrary side message.
+
+\section{An independent test using column geometry}
+
+For a square sign matrix $W$ of order $C$ with
+$W^\top W=CI$, (1) gives a second bound. For signs, a group's
+minimum absolute deviation is its size minus the absolute sum
+of its entries. Averaging over rows and using column orthogonality,
+\[
+ \frac1C\sum_j \left|\sum_{i\in G}w_{ji}\right|
+ \le\left(\frac1C\sum_j\left(\sum_{i\in G}w_{ji}\right)^2\right)^{1/2}
+ =\sqrt{|G|}.
+\]
+Thus some row has error at least
+$r(C-\sum_G\sqrt{|G|})\ge r(C-\sqrt{kC})$.
+At $C=q=256$ use the four-bit midpoint bound $15C$ for every
+row. Three-bit prefixes require
+\[
+        k\ \ge\ C(1-15/31)^2,\qquad k\ge69.
+\]
+A sign matrix of this order is obtained from $(1)$ by repeatedly
+replacing $W$ with the block rows $(W,W)$ and $(W,-W)$.
+Equation (3) therefore excludes a fitting exact-sum design.
+
+For comparison take a matrix of the same dimensions and entry
+magnitudes in which every column is identical. A single residual
+sum now suffices for exact recovery. These controls distinguish the
+effects of channel identity at fixed absolute coefficients.
+A highly structured implementation might exploit either matrix
+in other ways. The exclusion concerns a uniform prefix field and
+this side interface, not the best implementation of those matrices.
+
+\section{What the comparison does and does not price}
+
+Median shifts with side sums also arise in exact accumulator
+recovery~\cite{late}. In the present setting the unknown is
+the assignment of discarded residuals, and an adversary must
+preserve the prefix labels and the preceding normalization
+as in~\cite{center}. The sum is sufficient for the stated
+worst error even when entire residual histograms are available.
+A gain from addresses, signed projections, overlapping groups
+or different partitions chosen per input would change the
+information available to the decoder. Equations (2) and (3)
+cannot be invoked unchanged for such a design.
+
+\begin{thebibliography}{2}
+\bibitem{late} \textit{When late group sums replace accumulator bits.}
+Core note 125. Median deviations and paired exchanges.
+\bibitem{center} \textit{The price of rounding a centered activation.}
+Core note 161. Reachable prefix collisions, peak scaling and one sum.
+\end{thebibliography}
+\end{document}

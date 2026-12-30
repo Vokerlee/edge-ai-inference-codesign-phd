@@ -65,6 +65,10 @@ sum is omitted, refining the rest can increase the worst final error.
 [A one-byte comparison](research/applications.md#one-byte-before-a-difference)
 identifies when changing weights or moving a sum changes the choice.
 
+[Grouped residuals](research/results.md#what-group-statistics-can-recover-after-activation-quantization)
+need only one sum per group for optimal worst error if their channel
+labels are unavailable.
+
 [Centering before a matrix](research/results.md#the-price-of-rounding-a-centered-activation)
 does not force the sum of rounded inputs to vanish. An exact minimax
 test shows when sending the sum can replace activation bits and why

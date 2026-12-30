@@ -8,6 +8,24 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Can group sums replace one activation bit?
+
+[Group statistic bounds](results.md#what-group-statistics-can-recover-after-activation-quantization) ·
+[Derivation](../notes/core/what-group-statistics-can-recover-after-activation-quantization.pdf)
+
+Changing 256 uniform prefixes from four to three bits frees 256 bits.
+For a centered byte input scaled to its peak, at least 56 groups
+of exact sums require more than this side field. Thus at most 54
+channels can be singletons in a fitting partition. Test the prices
+of the other 202 channels against the four-bit row budgets.
+
+For a 256 by 256 orthogonal sign matrix, preserving all four-bit
+midpoint bounds requires at least 69 groups even with full residual
+histograms. With identical columns one sum suffices. The obstruction
+concerns exact sums under the side budget. It does not exclude
+overlapping measurements, lossy messages with more groups, or
+statistics that retain the locations of large errors.
+
 ## One sum before the matrix
 
 [Minimax bound](results.md#the-price-of-rounding-a-centered-activation) ·

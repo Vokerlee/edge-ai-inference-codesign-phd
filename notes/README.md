@@ -136,6 +136,7 @@ Step 158 prices the correction itself. One matrix issue can combine the two orie
 Step 159 gives an exact storage test for independent packets. It identifies when one common reconstruction loses a bit before choosing a convolution path.
 Step 160 tests unequal precision before measurement. A sufficiently balanced mixture of downstream rows can exclude every bit saving under a reference error contract. [Trained weights](../research/applications.md#six-trained-projections).
 Step 161 transfers midpoint bounds through centering and a dynamic peak. For the best decoder, an unknown rounded sum changes the exact price.
+Step 162 Step 162 determines the best recovery from residuals without channel labels and excludes families of groupings by column distances.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -385,6 +386,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 159. [When a common reconstruction costs an extra bit](core/when-a-common-reconstruction-costs-an-extra-bit.pdf) · [TeX](core/when-a-common-reconstruction-costs-an-extra-bit.tex) | A graph prices omitted bits for all encoders. The overlap of adjacent Winograd tiles can remove the advantage of separate responses. [Strip calculation](../research/applications.md#storage-before-direct-or-transformed-windows). |
 | 160. [When a mixture of output rows rules out bit savings](core/when-a-mixture-of-output-rows-rules-out-bit-savings.pdf) · [TeX](core/when-a-mixture-of-output-rows-rules-out-bit-savings.tex) | A bound for finite packets, an exact criterion for replicated channels and a distinction between binary precision and packed alphabets. [Examples](../research/applications.md#choosing-precision-before-profiling) · [Six projections](../research/applications.md#six-trained-projections). |
 | 161. [The price of rounding a centered activation](core/the-price-of-rounding-a-centered-activation.pdf) · [TeX](core/the-price-of-rounding-a-centered-activation.tex) | A weighted median gives the exact minimax error with and without a fine sum. Equal spectra can require different side signals. [Application](../research/applications.md#one-sum-before-the-matrix). |
+| 162. [What group statistics can recover after activation quantization](core/what-group-statistics-can-recover-after-activation-quantization.pdf) · [TeX](core/what-group-statistics-can-recover-after-activation-quantization.tex) | Group sums match full residual histograms in worst error. [Side field budget](../research/applications.md#can-group-sums-replace-one-activation-bit). |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
