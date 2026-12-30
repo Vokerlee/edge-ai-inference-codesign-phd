@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can data-dependent replay after a matrix branch remove a register that every fixed replay needs?
-- **Known.** [The two-visit law](history/V1.md#v1-092) prices each fixed linear observation. The common part might itself require an expensive read.
-- **Next.** Permit restricted memory packets with addresses chosen from the retained state and previous replies. Compare the joint decision with a compiler given the same allowed packets and worst-case service.
-- **Stop.** A sharp adaptive separation or a fixed-access equivalence with a precise input domain.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). What state is needed when only the high bits of a quantized activation can be read again?
+- **Known.** [Homomorphic replay](history/V2.md#v2-246) can have a fixed address. Truncation does not satisfy its premise. The carry into the retained field depends on the discarded low bits.
+- **Next.** With a fully used two-part link, test whether counting possible carries at each early output suffices. Allow joint codes across output channels and nonlinear endpoints.
+- **Stop.** A sharp law or a counterexample that changes a real width decision. Do not equate exact split arithmetic with approximate quantization.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Shared activation. | Wider overlaps. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Two visits. | Adaptive replay. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Fixed replay test. | Truncation. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Packet bounds close on 10366 routes. | Reachability. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
 | [V5 · Application](ASSESSMENT.md#v5) | Two banks fit. | Input dependence. |

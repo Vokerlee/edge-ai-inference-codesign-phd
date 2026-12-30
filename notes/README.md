@@ -228,6 +228,7 @@ Step 250 derives the least traffic at fixed state and rate and constructs two lo
 Step 251 proves when a private access limit makes product order matter.
 Step 252 derives the exact advance information required for balanced in-place banks.
 Step 253 prices a common input including answers outside the private sum.
+Step 254 gives two tests for replacing adaptive replay with a single legal packet list.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -569,6 +570,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 251. [Why a register port can change the order of a matrix inverse](core/why-a-register-port-can-change-the-order-of-a-matrix-inverse.pdf) · [TeX](core/why-a-register-port-can-change-the-order-of-a-matrix-inverse.tex) | A five-event obstruction survives nonlinear coding and one spare code. Reordering restores five transmissions with two accesses. |
 | 252. [When a bank assignment needs the next update](core/when-a-bank-assignment-needs-the-next-update.pdf) · [TeX](core/when-a-bank-assignment-needs-the-next-update.tex) | Balanced banks always work offline. For arbitrary traces a single future set suffices up to twice the number of banks. Beyond that no fixed horizon suffices. |
 | 253. [The exact return cost of a shared activation](core/the-exact-return-cost-of-a-shared-activation.pdf) · [TeX](core/the-exact-return-cost-of-a-shared-activation.tex) | Every two linear observations reduce to common and private coordinates. Counting private variations can miss a necessary register. Treating arrivals as independent can waste one. |
+| 254. [When adaptive replay cannot save a register](core/when-adaptive-replay-cannot-save-a-register.pdf) · [TeX](core/when-adaptive-replay-cannot-save-a-register.tex) | On full prime-power additive inputs a compiler can match adaptive replay at the same worst-case state and link budgets. A gate breaks the guarantee. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

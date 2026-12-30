@@ -1,0 +1,224 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{When adaptive replay cannot save a register}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+A matrix branch receives an activation, sends some information
+to a consumer and keeps a small state. A later branch has its
+own operand and can reread a limited number of packets from the
+first activation. Would an address controller using both the
+state and the current data rescue a schedule that no fixed set
+of packets can serve? For an exact additive output on a full
+finite group, a compiler can match any such adaptive controller.
+The proof permits nonlinear messages, state and control.
+
+\section{Memory, replay and two transmission limits}
+
+Let $p$ be prime. Use finite abelian groups $X,Y,G$ of orders
+that are powers of $p$. Inputs $(x,y)$ range over $X\times Y$.
+The receiver must recover
+\[
+                        F x + H y\in G,
+\]
+where $F:X\to G$ and $H:Y\to G$ are homomorphisms. For example
+these can be integer matrix products modulo $2^{32}$ with $p=2$.
+Signed clipping after the product is a different requirement.
+
+In the first visit a sender sees $x$, sends $P(x)$ of at most
+$c_1$ digits to the receiver and keeps $S(x)$ of at most $m$
+digits. In the second visit it has only $S(x)$, $y$ and answers
+to its replay queries. It cannot consult $P(x)$ without retaining
+it. A query returns a fixed homomorphism of $x$ selected from a
+library. Addresses may depend on all information then available,
+including earlier replies in this visit. A legal trace specifies
+a list of queries with joint map $R$. The family $\mathcal R$ of
+legal lists is fixed independently of values. It can encode a
+bank restriction, a total probe budget, or both. The sender
+finally sends at most $c_2$ digits. Only the two messages are
+visible to the receiver. All lengths are fixed, in base $p$,
+and all budgets are integers. There is no timing channel or error.
+
+Set $V=H(Y)$, $W=F(X)+V$ and
+\[
+ v=\log_p|V|,\quad t=\log_p|W|,\quad
+ U_R=F(\ker R),\quad u_R=\log_p|U_R|,\quad
+ i_R=\log_p|U_R\cap V|.
+\]
+Thus $u_R$ counts uncertainty about the first contribution after
+a given replay, while $i_R$ counts the part that can be confused
+with variation of the second contribution.
+
+\begin{theorem}\label{compiler}
+A program exists exactly when $c_2\ge v$, $c_1+c_2\ge t$ and
+some single legal list $R$ satisfies
+\[
+      m\ \ge\ \max\{0,\ u_R-c_1,\ t+i_R-c_1-c_2\}.            \tag{1}
+\]
+That list can be fixed before seeing either operand.
+\end{theorem}
+
+\paragraph{Price of a fixed list.}
+The first two capacity tests follow by fixing $x$ and by
+counting all possible outputs, respectively. For a fixed $R$
+the common observation is $z=Rx$. Choose one input $x_z$ per
+fiber. The first private contribution $F(x-x_z)$ ranges over
+$U_R$, the second over $V$, and both can vary independently
+for every $z$. Restrict to one representative per private value
+if necessary. The shared contribution $F x_z$ has
+$p^{t-u_R-v+i_R}$ distinct classes modulo $U_R+V$.
+Apply the common-input result~\cite{common}. Private transmissions
+must include at least $u_R-m$ digits in the first visit and $v$
+in the second, and together at least $u_R+v-i_R$.
+Adding the class cost to the minimum private total gives
+\[
+     t-u_R-v+i_R+\max(u_R+v-i_R,u_R+v-m)
+                  =\max(t,t+i_R-m).
+\]
+The two capacity tests together with (1) therefore suffice and
+are necessary for that list. This construction allows arbitrary
+local arithmetic. The nontrivial issue is that an adaptive
+program need not use the same list on different inputs.
+
+\section{Why two different good lists do not suffice}
+\begin{proof}[Proof of Theorem~\ref{compiler} for adaptive replay]
+Let $D:X\to W/V$ map $x$ to $Fx+V$. There are $p^{t-v}$
+possible values. Write $n=\log_p|X|$. For each class $d$ let
+$N_d$ count the distinct first messages on its fiber.
+For a fixed first message, each compatible class requires
+$p^v$ distinct second messages: fix one compatible $x$ and vary
+$y$. Different classes have disjoint possible outputs. Hence
+\[
+                      \sum_d N_d\le p^{c_1+c_2-v}.            \tag{2}
+\]
+
+Fix one possible state $s$ and set $y=0$. Consider the resulting
+decision tree for replay. A leaf with a fixed list $R$ and
+answers occupies a full affine fiber $L$ of $R$ before imposing
+$S(x)=s$. Indeed, those answers force exactly the same choices
+by induction. For the same $s$, these full leaf fibers are
+disjoint. We use only leaves reached by some input with this
+state, so their union need not exhaust $X$. Call
+$A=L\cap S^{-1}(s)$ the actual inputs at this leaf.
+The second message is fixed on $A$. Thus distinct $Fx$ on $A$
+must have distinct first messages.
+
+Assume that no legal list passes both inequalities in (1). Give
+a leaf type one if $u_R\ge c_1+m+1$. Every other leaf has type
+two and satisfies $i_R\ge c_1+c_2+m-t+1$. The unit gap uses
+prime-power orders and integer lengths.
+
+\paragraph{Type one.}
+On $L$, $Fx$ has $p^{u_R}$ possible values with equal fiber
+size. At most $p^{c_1}$ occur on $A$. Consequently
+\[
+                  |A|\le |L|p^{-m-1}.                        \tag{3}
+\]
+Summing over these leaves and at most $p^m$ states covers at
+most $|X|/p$ inputs. The bound is strict if any type two leaf
+is reached, since in its state a nonempty full fiber was omitted.
+
+\paragraph{Type two.}
+Restrict further to $D(x)=d$. On every nonempty intersection
+$L\cap D^{-1}(d)$ the possible values of $Fx$ form a translate
+of $U_R\cap V$, again with equal fiber size. Thus
+\[
+ |A\cap D^{-1}(d)|\le |L\cap D^{-1}(d)|\,N_d\,p^{-i_R}.
+\]
+For a fixed state and class, the full intersections are
+disjoint inside a set of size $p^{n-t+v}$. Sum over leaves,
+classes and states and apply (2). The number covered is at most
+\[
+ p^m\,p^{n-t+v}\,p^{-(c_1+c_2+m-t+1)}\,p^{c_1+c_2-v}
+       = |X|/p .
+\]
+If there are no type two leaves, (3) already contradicts coverage.
+Otherwise the total is strictly below $2|X|/p\le |X|$, including
+when $p=2$. This proves that one list meets both tests at once.
+\end{proof}
+
+\section{Choosing the content and the address}
+
+\paragraph{What can one replay digit buy?}
+Let $m_0$ be the minimum state with no replay when the two
+capacity tests hold. Over a prime field, if memory can supply any linear
+summary of at most $r$ digits, then
+\[
+                        m(r)=(m_0-r)_+ .                      \tag{4}
+\]
+To prove necessity, $F(X)/F(\ker R)$ is a quotient of the image
+of $R$. At most $r$ digits disappear from $u_R$ and also at most
+$r$ from the intersection dimension $i_R$, since
+$(F(X)\cap V)/(U_R\cap V)$ embeds into $F(X)/U_R$.
+For sufficiency over a prime field let $A=F(X)$ and $I=A\cap V$.
+Take a basis of $I$, extend it to $A$, and reveal
+up to the first $r$ coordinates of $Fx$ in this order. This proves
+(4) over prime fields. For general abelian $p$-groups, this
+last argument requires a complement of $I$ in $A$ and may
+fail. For instance $A=\mathbb Z/4$, $I=2A$ and $r=1$ force
+the only subgroup of index two to contain all of $I$.
+With $F$ the identity, $V=I$, $p=2$, $c_1=c_2=1$, the initial
+state is one bit and remains one after any one-bit homomorphic
+replay. A nonlinear high-bit summary is a different library.
+This example explains why (1) retains two quantities even
+where unrestricted field projections appear to collapse them.
+
+\paragraph{Two packets of the same size.}
+Over $\mathbb F_p$ let $x=(a,b,c)$, let $y$ be a late scalar,
+and require $(a+y,b,c)$. Take $c_1=2$, $c_2=1$.
+Without replay $u=3$, $i=1$, $t=3$ and one register is necessary.
+Replaying $a$ gives $u=2$ and $i=0$. Send $b,c$ immediately and
+$a+y$ later, with no register. Replaying only $b$ also gives
+$u=2$, but now $i=1$, and the register is still necessary.
+A library restricted to $b$ and $c$ with one read cannot be
+rescued by data-dependent addresses. The missing packet is
+determined by the directions of the two matrices. All counts
+scale to blocks by taking independent coordinates with the same
+packet choice. Synthesizing a new summary of $Fx$ can itself
+cost a matrix operation or a write. Equation (4) is a benchmark
+for the content of memory, not a free hardware operation.
+
+\paragraph{Where address control really helps.}
+Let $x=(a,b)$ consist of two unrestricted $d$-bit vectors. A late
+bit $s$ selects the required vector by the elementwise expression
+$(1-s)a+sb$ over $\mathbb F_2$. With no first message or retained
+state, read the selected vector and send $d$ bits. If the same
+$d$-bit read must serve both choices, the state and that read
+must determine both vectors. This requires at least $d$ retained
+bits and is attainable by keeping the other vector. The late
+variable changes which part of $x$ is observable, violating
+the additive hypothesis even though each fixed choice is linear.
+
+\paragraph{Design boundary.}
+For a full additive interface, screen the legal physical traces
+by (1) before adding a data-dependent controller to reduce
+worst-case storage. The theorem does not minimize mean probes,
+local arithmetic or routing complexity. It does not cover restricted
+input support, a free copy of the first message at the sender,
+a time-dependent side channel, or nonlinear activation gates.
+These distinctions matter for quantization: an array accumulating
+modulo a power of two and a consumer asking only for the sign of
+the result present different contracts.
+
+\begin{thebibliography}{1}
+\bibitem{common}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/b3b3ad8c/notes/core/the-exact-return-cost-of-a-shared-activation.tex}{The exact return cost of a shared activation}.
+The private interval law and shared-class term supply the
+fixed-list solution. The decision-tree count, the two packet
+tests and the limits of projection replay are derived here.
+\end{thebibliography}
+\end{document}

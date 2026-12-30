@@ -7,6 +7,20 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When adaptive replay cannot save a register
+
+[Proof](../notes/core/when-adaptive-replay-cannot-save-a-register.pdf) · [TeX](../notes/core/when-adaptive-replay-cannot-save-a-register.tex) ·
+[Packet decision](applications.md#which-activation-packet-to-reread)
+
+Price each linear or modular replay by the remaining answer variation
+and its intersection with the late contribution. One list must satisfy
+both constraints, even if addresses can depend on retained data,
+earlier replies and the new operand. The proof counts two types of
+leaves of a replay decision tree and uses the [common-input
+law](#the-exact-return-cost-of-a-shared-activation) for attainability.
+It requires full inputs, exact addition and no free copy of the
+early message at the sender.
+
 ## The exact return cost of a shared activation
 
 [Proof](../notes/core/the-exact-return-cost-of-a-shared-activation.pdf) · [TeX](../notes/core/the-exact-return-cost-of-a-shared-activation.tex) ·
