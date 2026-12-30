@@ -8,6 +8,24 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## A scale dispatcher that ties on the archived image
+
+[Dispatch theorem](results.md#how-scale-tags-can-replace-activation-access) ·
+[Input generator](https://github.com/Vokerlee/tensor-inference-experiments/blob/754ed5097c857606b67fb6e1651cacab01a03404/scripts/conditioned_image.py) ·
+[Image schedule](https://github.com/Vokerlee/tensor-inference-experiments/blob/754ed5097c857606b67fb6e1651cacab01a03404/reports/statistics/2026-12-30-conditioned-image/README.md)
+
+The marker at column 4j + 2 has a row-independent magnitude.
+Consequently every vertical strip column has constant step.
+Pairing adjacent rows costs 147,456 issues, the same count
+as mixing horizontal requests. The synthetic pattern tests the
+arithmetic and ports but cannot demonstrate an issue advantage
+against dispatch. For vertical pairing up to distance two the
+worst possible count under a floor below one is 159,232. At a
+floor from two up to four it falls to 152,960. The cold mixed
+schedule takes 154,874 model ticks. Only the former comparison
+establishes a worst-case advantage from these bounds. Neither
+establishes measured speed.
+
 ## A local compiler with different grids by row
 
 [Ten-issue proof](results.md#the-exact-cost-of-a-local-convolution-strip) ·
@@ -87,7 +105,8 @@ The two 2 MiB stores use 2,039,808 and 1,853,952 bytes. The
 
 A 128-value converter serializing the same stream needs 294,912
 ticks. This does not exclude forwarding or a different layout.
-The trace is synthetic. The application demonstrates an architectural
+The trace is synthetic. [Dispatch](#a-scale-dispatcher-that-ties-on-the-archived-image) ties its matrix count.
+The application demonstrates an architectural
 decision under exact final code agreement. It does not show trained
 quality, frequency, a need for a new chip or a measured speedup.
 

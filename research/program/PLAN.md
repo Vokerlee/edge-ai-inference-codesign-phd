@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a local compiler still need ten whole returns if it can dispatch on the observed scale map?
-- **Known.** [Ten is exact](../results.md#the-exact-cost-of-a-local-convolution-strip) at the strict [error contract](derivations/mixing-strip-requests.md) with one fixed program. Equal-scale vertical neighbors can share an output decoder with local input fields.
-- **Next.** Derive a worst-case dispatch guarantee from sliding-window scale geometry. State what must be known, when the choice is due and which local programs compete. Check adversarial scale maps against realizable images.
-- **Stop.** A proven saving, impossibility or a named gap in this control. Return to the link decision. Avoid timing claims from issue counts.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a shared input port supply a compact filter and regenerate transformed weights soon enough to beat the stronger [tag dispatcher](../applications.md#a-scale-dispatcher-that-ties-on-the-archived-image)?
+- **Known.** At an error floor from two up to four the worst count of the two-program local competitor falls to 152,960. A [cold image](../applications.md#dynamic-scales-on-a-dense-conditioned-image) with pretransformed weights takes 154,874 model ticks. Its previous argument no longer suffices.
+- **Next.** Derive when extra weight arithmetic can replace preload traffic. Account for the first read, concurrent banks, live storage, last result and the closest alternative using the same ports.
+- **Stop.** A verified crossing or a specific bottleneck. Return to the combined design decision. No claim about unconstrained adaptive programs or real device time.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Ten local issues are exact. | Program selection. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Error can force input access. | Adaptive programs. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Dispatch can recover issues. | Broader choices. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Grouped rank predictions hold. | Check numerical quality. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Two ranks miss byte grouping. | Wider codes. |
-| [V5 · Application](ASSESSMENT.md#v5) | Known weights can qualify. | Numerical policy. |
+| [V5 · Application](ASSESSMENT.md#v5) | Cold setup can reverse a proof. | Price weight preparation. |
 
 ## From a fixed issue count to a device choice
 

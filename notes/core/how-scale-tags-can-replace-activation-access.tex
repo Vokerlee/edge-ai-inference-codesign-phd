@@ -1,0 +1,272 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\title{How scale tags can replace activation access\\
+\large A sharp dispatch guarantee for sliding convolution windows}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A byte multiplier can need ten whole returns for a local
+convolution and only nine per strip if it can combine two
+windows. A scale tag can also change the program itself.
+We determine exactly what a controller choosing between two
+specified programs can guarantee, including on its worst image.
+
+\section{Programs and timing}
+
+Take one vertical column of $n$ strips. Each strip produces four
+consecutive horizontal outputs by valid $3\times3$ cross-correlation
+with the same filter. Its input window covers three rows, six
+columns and all channels. Consecutive windows move down one row.
+The following programs accept signed activation codes of magnitude
+at most six and integer tap weights of magnitude at most seven.
+Each issue returns one sum of at most $2C$ byte products per
+output channel for $C$ input channels.
+\begin{itemize}
+\item An individual strip uses ten issues~\cite{local}.
+\item Two strips using the same scale may pair at vertical
+distance at most $h$, where $h=1$ or $2$. They use eighteen
+issues in total~\cite{pair,threshold}.
+\end{itemize}
+Each window can supply arbitrary functions of its own codes.
+A product never needs activation entries from another window.
+The output decoder may combine whole returns from the selected
+pair. The choice is made before issuing the selected program.
+No strip is used twice. We charge matrix issues alone.
+
+\paragraph{Why a two-row separation works.}
+At a horizontal interpolation point let $U_1,U_2,U_3$
+and $V_1,V_2,V_3$ be the three row vectors of the two strips,
+after the same transform. The three issues at that point use
+\[
+  (U_1-V_1,U_2),\qquad (V_2,V_3-U_3),\qquad(V_1,U_3).
+\]
+Each entry in a pair is a panel of $C$ activations and uses
+the filter row of its subscript. Adding the third return to the
+first and second recovers the respective outputs at that point.
+At distance one, $V_1=U_2$ and $U_3=V_2$. At distance two,
+$V_1=U_3$. Thus each difference is local, with the same byte
+bounds as in~\cite{pair}. The six interpolation points give
+eighteen issues. Scale equality matters because the raw sites
+must agree as codes.
+
+\newpage
+\section{From the error requirement to a finite alphabet}
+
+Raw activations are integers in $[-48,48]$. For each window
+choose one step $g\in\{1,2,4,8\}$ and use
+\[
+ q_g(x)=\clip_{[-6,6]}(\RNE(x/g)),\qquad
+ |x-gq_g(x)|\le \max(\rho P,\tau),
+ \qquad 1/7\le\rho<2/11.
+\]
+Here $P$ is the window peak magnitude, $\tau\ge0$, and rounding
+is to nearest with ties to even. The requirement holds at every
+site. After computing the exact convolution on the codes,
+restore its scale and apply the same final reader as in~\cite{threshold}.
+
+Let $g_0$ be the largest of the steps no greater than $2\tau$,
+taking $g_0=1$ if necessary. Let $K$ be the number of available
+steps from $g_0$ up to eight, inclusive. Use the smallest of
+these satisfying $P\le7g$. This always exists. If rounding is
+the only source of error, it costs at most $g/2$ or zero for
+unit step. At the base step this is covered by the floor. Above
+it, $P>7g/2$ covers the error. Clipping also meets the bound,
+since $P-6g\le P/7$.
+
+The chosen label is nondecreasing in $P$. Number the $K$ steps
+from low to high. The sequence of labels is a sliding maximum
+of three raw-row labels. For a converse for $K\ge2$ we can force
+\emph{every} such sliding maximum against any scale policy,
+even one that sees the whole image. In each raw row place the
+following markers for its assigned step and fill the other
+entries with zero.
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+Step & Markers & Why it is forced when it is in the alphabet\\
+\midrule
+1 & $1$ & All coarser steps lose one, and $\tau<1$.\\
+2 & $11,2$ & Step one loses five. Coarser steps erase the marker 2.\\
+4 & $22,4$ & Smaller steps lose at least ten. Step eight erases the marker 4.\\
+8 & $48$ & Smaller steps miss the peak by at least 24.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only the largest label of each triple has to be forced. Its
+markers set the peak. For steps two and four the allowed errors
+are strictly below two and four respectively. For step eight
+with $K\ge2$ the allowed error is less than nine. Lower labels
+do not prevent the chosen step from meeting the requirement.
+For $K=1$ a uniform step already admits all adjacent pairs,
+so no forcing argument is needed.
+
+\begin{theorem}\label{value}
+For the stated two programs minimize the worst number of
+issues over all scale policies and dispatchers. The exact value is
+\[
+          10n-2\floor{n/P_h},\qquad
+\begin{array}{c|c|cc}
+  \tau &K&P_1&P_2\\\hline
+  {}[0,1)&4&8&7\\
+  {}[1,2)&3&6&5\\
+  {}[2,4)&2&4&3\\
+  {}[4,\infty)&1&2&2
+\end{array}
+\]
+A streaming dispatcher attains it with at most $h$ pending
+strip identifiers per column, provided unresolved inputs remain
+available.
+\end{theorem}
+
+\newpage
+\section{Exact number of pairs}
+
+\begin{proof}
+Every accepted pair saves two issues. For a fixed label,
+split its ordered occurrences at gaps larger than $h$. Each
+resulting chain of length $a$ supports $\floor{a/2}$ pairs
+by matching consecutive occurrences. No matching can do
+better or cross the gap. Perform this independently for each
+label, keeping the previous unmatched occurrence only while it
+can reach the next one. This requires at most the last $h$
+positions across all labels combined.
+
+\paragraph{Guarantee.}
+For a maximum over three successive raw rows a strict local
+maximum at one position is impossible. A raw row responsible
+for it would also occur in at least one of the two neighboring
+windows. Consider any segment with no compatible pair. Adjacent
+labels differ, so the sequence strictly decreases and then
+strictly increases, with either part possibly empty. Its length
+is at most $2K-1$. Equality for $K\ge2$ demands the full
+descent and ascent, with the two occurrences of label two
+at distance two. This is impossible for $h=2$.
+Thus every $P_h$ consecutive positions contain a compatible
+pair. Use disjoint segments. For a single label the answer is
+immediate.
+
+\paragraph{Matching examples.}
+Any desired label string whose internal peaks are plateaus of
+length at least three is realizable. More precisely, require
+this of every maximal run strictly higher than both neighboring
+runs. For each raw row assign the smallest desired label among
+the windows containing it. The resulting maximum in a window
+cannot exceed its target. At each threshold, each consecutive
+run of windows at or above the threshold has length at least
+three or touches a boundary. Every window of the run therefore
+contains a raw row belonging only to windows of the run.
+This proves the reverse inequality. The marker construction
+then forces this string.
+
+For $h=1$ and $K\ge2$, take singleton peaks $K$ at the two
+boundaries and $m$ interior peaks of length three. Between
+peaks descend from $K-1$ to one and ascend through $K-1$,
+using one only once. There is exactly one pair per interior
+peak. For $h=2$ and $K\ge3$ omit label two on each ascent.
+The remaining repeated labels in a valley are at distance at
+least three. Consecutive peaks are also too far apart to pair.
+For instance these are the two strings with $K=4$ and $m=1$.
+\begin{center}
+\begin{tikzpicture}[x=0.64cm,y=0.55cm]
+\foreach \x/\q in {0/4,1/3,2/2,3/1,4/2,5/3,6/4,7/4,8/4,9/3,10/2,11/1,12/2,13/3,14/4}
+ \node at (\x,0) {$\q$};
+\foreach \x/\q in {0/4,1/3,2/2,3/1,4/3,5/4,6/4,7/4,8/3,9/2,10/1,11/3,12/4}
+ \node at (\x,-1.3) {$\q$};
+\node[anchor=east] at (-0.8,0) {$h=1$};
+\node[anchor=east] at (-0.8,-1.3) {$h=2$};
+\draw[rounded corners] (5.55,-0.46) rectangle (8.45,0.46);
+\draw[rounded corners] (4.55,-1.76) rectangle (7.45,-0.84);
+\end{tikzpicture}
+\end{center}
+Each string has length $P_h(m+1)-1$. For $h=2,K=2$ alternate
+labels in runs, with singleton boundary runs and $m$ internal
+runs of length three. This gives length $3m+2$ and exactly $m$
+pairs. For any requested length $n$ take $m=\floor{n/P_h}$
+and keep the first $n$ windows. Deleting a suffix cannot
+create another pair. The guarantee proves equality.
+\end{proof}
+
+\newpage
+\section{What the comparison changes}
+
+The best fixed local program of~\cite{local,threshold} cannot
+change its activation functions and output directions after
+observing other scales. The controller here can issue a different
+sequence. The relevant distinction is between learning that a
+pair is safe and actually reading the other window's values.
+
+For a 256 by 256 output there are 64 strip columns, each with
+$n=256$. A worst-case string can be forced in every column at
+once. Replicate the same row markers in each six-site window
+using a column private to it, for instance offset two from the
+left edge. The table counts only matrix issues.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Scale policy and controller & Guaranteed pairs & Worst issues & Saving\\
+\midrule
+Fixed local, $\tau<1$ & 0 & 163,840 & 0\\
+Adjacent only, $\tau<1$ & 2,048 & 159,744 & 4,096\\
+Distance up to two, $\tau<1$ & 2,304 & 159,232 & 4,608\\
+Distance up to two, $1\le\tau<2$ & 3,264 & 157,312 & 6,528\\
+Distance up to two, $2\le\tau<4$ & 5,440 & 152,960 & 10,880\\
+Adjacent, $\tau\ge4$ & 8,192 & 147,456 & 16,384\\
+\bottomrule
+\end{tabular}
+\end{center}
+Savings are relative to the ten-issue fallback on every strip.
+At the strictest setting, allowing two-window activation
+differences irrespective of the step gives 147,456 issues.
+The separate cold schedule in~\cite{image} takes 154,874
+model ticks including conversion, preparation and final writes.
+Its addresses and stage counts are independent of marker values.
+At one issue per tick even the ideal two-distance dispatcher
+can require 4,358 more ticks on its worst image among these two programs. With
+$2\le\tau<4$ this argument for a timing advantage no longer
+works. The lower bound has fallen below the schedule cost.
+The local dispatcher may have overhead of its own.
+
+\paragraph{A negative control in the same archive.}
+In the published test generator~\cite{sample}, the marker
+magnitude at column $4j+2$ is $6\cdot 2^{j\bmod4}$. Its sign changes with row, but its
+magnitude does not. Other magnitudes are at most six. For each
+fixed strip column every row thus chooses the same step. All
+strips pair vertically. The archived input alone cannot
+demonstrate a matrix issue advantage against this dispatcher.
+
+\paragraph{Cost of waiting.}
+For $K\ge2$, labels $2,1,2$ and $2,1,1$ permit the same prefix
+of raw rows and require different treatment of the first strip
+for optimal distance-two pairing. Use raw row labels $2,1,1,1,2$ and $2,1,1,1,1$.
+The last label is determined by the fifth raw row. A dispatcher restricted to irrevocable
+whole-program selection must pay for waiting or miss a pair.
+Two pending tags do not mean two bits of activation storage.
+The result gives neither an optimality guarantee for arbitrary
+data-dependent kernels nor a device measurement.
+
+\small
+\begin{thebibliography}{5}
+\setlength{\itemsep}{1pt}
+\bibitem{local} Core note 201. Exact local convolution strip cost.
+\bibitem{pair} Core note 193. Paired three-issue transform at each point.
+\bibitem{threshold} Core note 199. Error contract and vertical pairing.
+\bibitem{image} \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/754ed5097c857606b67fb6e1651cacab01a03404/reports/statistics/2026-12-30-conditioned-image/README.md}{Dense conditioned schedule}. Ports and cold latency.
+\bibitem{sample} \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/754ed5097c857606b67fb6e1651cacab01a03404/scripts/conditioned_image.py}{Input generator}, function \texttt{sample}.
+\end{thebibliography}
+\end{document}

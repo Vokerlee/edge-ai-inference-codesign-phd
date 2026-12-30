@@ -7,6 +7,24 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## How scale tags can replace activation access
+
+[Proof](../notes/core/how-scale-tags-can-replace-activation-access.pdf) · [TeX](../notes/core/how-scale-tags-can-replace-activation-access.tex) ·
+[Fixed program](#the-exact-cost-of-a-local-convolution-strip) ·
+[Error requirement](#when-activation-accuracy-forces-a-connection-before-multiplication)
+
+Allow whole-program dispatch between a ten-issue local strip and
+an eighteen-issue equal-step pair at vertical separation up to two.
+At absolute floor below one, every seven strips in a column admit
+a pair. The exact worst cost on n strips is 10n − 2 floor(n/7).
+With only adjacent pairs the divisor becomes eight. As the error
+floor reaches one, two and four the two-row divisors fall to five,
+three and two. The proof supplies actual images forcing the labels
+even if the scale policy can read every window. Match consecutive
+equal labels when the gap permits. Unresolved data must remain
+available until dispatch. This is a minimax result for the specified
+programs, not for every possible conditional kernel.
+
 ## The exact cost of a local convolution strip
 
 [Proof](../notes/core/the-exact-cost-of-a-local-convolution-strip.pdf) · [TeX](../notes/core/the-exact-cost-of-a-local-convolution-strip.tex) ·

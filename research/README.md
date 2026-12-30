@@ -15,7 +15,8 @@ requires a separate [operand test](results.md#a-byte-limit-on-arithmetic-minima-
 including [nonminimal programs](results.md#extra-products-under-bounded-matrix-operands).
 [Equal ranks](results.md#when-a-channel-mask-costs-one-matrix-issue) can hide different issue counts.
 [The strip decision](program/derivations/mixing-strip-requests.md)
-shows when a connection before multiplication is necessary and
+shows when a fixed local program needs a connection, how
+[scale dispatch](results.md#how-scale-tags-can-replace-activation-access) can help and
 [when a looser error budget removes it](applications.md#trading-activation-error-for-access-to-a-second-window).
 Start with [the exact local cost](results.md#the-exact-cost-of-a-local-convolution-strip),
 [the threshold proof](results.md#when-activation-accuracy-forces-a-connection-before-multiplication),

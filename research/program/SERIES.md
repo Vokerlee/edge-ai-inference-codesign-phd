@@ -57,8 +57,9 @@ can fail exact service even with unlimited batching.
 when an input value must be available at two windows. Below its error
 threshold, the best fixed local program for a strip needs
 [ten issues](history/V1.md#v1-076). Pairing inputs needs nine per strip.
-Above the threshold a common scale lets overlap replace the link.
-This is a fixed-program statement.
+A common step can remove that need. [Scale dispatch](history/V2.md#v2-226)
+already saves some returns below the threshold and ties on the
+archived image. Its worst case depends on how long data can wait.
 
 **Basis.** The [complete decision](derivations/mixing-strip-requests.md)
 links [weight access](history/V3.md#v3-040),
@@ -82,8 +83,7 @@ only after fixing their observable quantities and access constraints.
 a trained network. The paired schedule uses a particular reader.
 Earlier controls and reversals remain in the [history](history/V2.md).
 
-**Reopen when.** A controller can select the program itself from
-available metadata, or another reader changes the relevant support.
+**Reopen when.** Another kernel, reader or deadline changes the pair test.
 
 ## Service
 
