@@ -1,0 +1,259 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\ind}[1]{\mathbf1\{#1\}}
+\title{One output bit can expose a hidden\\normalization histogram}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+A network computes one signed projection of a normalized vector.
+Only a threshold decision is visible. Changing the threshold from
+zero to one half raises the one-pass storage from the size of one
+accumulator to the order of the information in a histogram.
+The lower bound permits the processor to choose later addresses
+from earlier values and to skip entries whenever this is safe.
+The proof never asks for an exact ratio as output, unlike the earlier bound~\cite{exact}.
+
+\section{An integer decision after a vector operation}
+
+Take $N=8m$ input codes $x_i\in\{0,\ldots,K\}$, with $m\ge3$ and
+$K\ge9$. A fixed row has $N/2$ signs $\sigma_i=1$ and $N/2$
+signs $\sigma_i=-1$, in any arrangement. Define
+\[
+ \mu=N^{-1}\sum_i x_i,\quad
+ D=\sum_i |x_i-\mu|,\qquad P=\sum_i \sigma_i x_i,\qquad
+ Y=\frac{P}{D+1}.
+\]
+Normalizing each centred code by $D/N+1/N$ and applying the row
+$\sigma^\top/N$ gives $Y$. The signs cancel the centring term.
+The positive offset is one unit in the deviation sum. We study
+this specified operator, motivated by mean absolute deviation
+normalization~\cite{lin}. We do not assume that trained projections
+have balanced signs.
+
+For $\theta=0$ or $1/2$ the output is just $\ind{Y>\theta}$.
+Since $|P|\le D$, the second test is also the positive-code bit
+after rounding $Y$ to nearest integer with ties to even.
+It can be evaluated without division as
+\[
+        2NP > N +\sum_i |N x_i-\sum_j x_j|.
+\]
+The graph and its parameters are fixed before the input arrives.
+
+A deterministic processor may read any unseen coordinate, with
+no rereads, external state or advance information on unseen codes.
+It may stop early. Count all data-dependent state between reads,
+including address control. The read count is known. Allow arbitrary
+encoding and transitions. Write $B_\theta$ for minimum peak bits.
+The output and the internal arithmetic need only be correct for
+the specified decision.
+
+\begin{theorem}\label{t}
+Put $d=\lfloor K/3\rfloor$ and $H=\log_2\binom{N+K}{K}$.
+Then
+\[
+ \begin{split}
+ B_0&=\Theta(\log_2(NK)),\qquad B_{1/2}=\Theta(H),\\
+ 2^{B_{1/2}}&\ge
+             \frac{\binom{m+d}{d}}{(md+1)(2md+1)} .
+ \end{split}
+\]
+The last bound uses histories separated by outcomes at least
+$1/(2(NK+1))$ away from the threshold on the distinguishing inputs.
+\end{theorem}
+
+\paragraph{Upper bounds.}
+For threshold zero retain $P$. For one half choose a fixed order
+and retain $P$ and a histogram. The histogram determines $\mu,D$
+at the end. Its possible states at each read count can be indexed
+using $\lceil H\rceil$ bits. This information bound permits expensive
+transitions. Two passes instead allow the mean and signed sum to be
+computed first and the deviation accumulated on a second read.
+
+\section{A test for adaptive access}
+
+Call an unseen coordinate essential at a history if two completions
+differing only there give different answers. It must be read on
+at least one continuation. If every unseen coordinate at a history
+is essential, a history of the same length with the same state
+must have read exactly the same set. Indeed run a continuation
+that would query an address already read by the second history.
+Up to the first such query, every reply can be supplied identically
+on both runs. The same next query would violate the read constraint
+on the second. Equal read counts then force equal sets.
+This extends the fixed-prefix distinction~\cite{stream} without
+providing an address trace for free.
+
+For the zero test, replace a negative-sign code by $K-x_i$ and
+keep a positive-sign code unchanged. The decision is whether
+the sum of the resulting digits exceeds $NK/2$. Every total from
+zero to $mK$ is attainable in the first $m$ reads, by supplying
+the desired digits at the chosen addresses. At every such prefix,
+each remaining digit is essential: set the others to make the
+total exactly $NK/2$ with that digit zero and then raise it by one.
+There is enough room since $(N-m-1)K\ge NK/2$.
+Two distinct totals cannot share a state. The remaining sets
+would be equal and a suffix taking the smaller total to equality
+separates them. This proves the zero-test lower bound.
+
+\section{Programming an attainable mean with the suffix}
+
+Confine the first $p\le m$ replies to the $d+1$ central levels
+$d,\ldots,2d$. Pick any integer $t$ in this interval.
+For each seen coordinate of sign $\sigma$ and value $x$ put
+$2t-x$ on an unseen coordinate of the same sign. The reflection
+is legal because $0\le 2t-x\le3d\le K$. Write
+\[
+                      G(t)=\sum_{\rm seen}|x_i-t|.
+\]
+After reflection, each sign has at least $4m-2p\ge2m$
+unused positions. Fill these with $t$. The mean is now $t$,
+the signed sum is zero, and $D=2G(t)$.
+
+On pairs of opposite signs, replace $(t,t)$ by $(t+v,t-v)$,
+in positive then negative order, with $0\le v\le d$.
+If these increments sum to $U$, they add $2U$ to both $P$ and
+$D$ and preserve the mean. Thus the decision margin is
+\[
+                        2P-D-1=2U-2G(t)-1.                   \tag{1}
+\]
+We can take $U=G(t)+1$ since $G(t)\le pd$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=.85cm,>=stealth]
+\node at (0,1.3) {prefix};
+\node at (3,1.3) {same sign};
+\node at (6.6,1.3) {opposite signs};
+\node[draw,rounded corners] at (0,.4) {$x$};
+\node[draw,rounded corners] at (3,.4) {$2t-x$};
+\draw[->] (.48,.4) -- (2.1,.4);
+\node at (1.5,-.5) {mean $t$};
+\node[draw,rounded corners] at (5.8,.4) {$t+v$};
+\node[draw,rounded corners] at (7.4,.4) {$t-v$};
+\node at (6.6,-.5) {$\Delta P=\Delta D=2v$};
+\end{tikzpicture}
+
+The reflected part cancels the projected prefix. The remaining
+pairs select a comparison against its absolute deviation.
+\end{center}
+
+\paragraph{Why no next coordinate is dispensable.}
+Reserve any unseen coordinate $j$ and one other of its sign
+before making the reflections and opposite-sign pairs. This is
+possible since $(2m-2)d\ge md+1$.
+Set the reserved entries to $t-\sigma_j,t+\sigma_j$.
+They add two to $D$ and zero to $P$. For $U=G(t)+1$
+the margin in (1) becomes $-1$. Now change only entry $j$ to $t$.
+The signed sum increases by one. With the old centre the deviation
+decreases by one. Moving the centre by $1/N$ can add at most one
+to the total deviation. The new margin is at least one.
+Every unseen coordinate is essential. The processor therefore
+cannot stop early on these replies, and equal states after $m$
+reads require equal remaining address sets.
+
+\section{Distinguishing histograms by one output bit}
+
+Realize one history for every histogram of $m$ central codes.
+For example serve its codes in sorted order regardless of the
+addresses chosen. The ordinary sum takes at most $md+1$ values.
+To avoid a dependence on the number of positive reads, group
+by this sum and the signed sum of the shifted codes $x_i-d$, with at most $2md+1$ possibilities for the latter.
+Within a group, two histories with equal states have read the
+same addresses. They therefore agree in both unshifted sums.
+
+Two different histograms in that group must differ in $G(t)$ for
+some central integer $t$. Second differences give twice the
+interior counts, and the known length and sum give the two
+endpoint counts. Let $G_1(t)<G_2(t)$ at such a point.
+The difference is at least two by parity of the common sum.
+Complete the first prefix by reflection and the increments of
+(1) with $U=G_1(t)+1$, without a reserved pair. Give the
+second history \emph{exactly the same suffix}, entry by entry
+on the remaining addresses. Both have mean $t$ and signed sum
+$2U$, but the second total deviation is larger by $G_2-G_1$.
+The two margins are at least one and at most minus one,
+respectively. This contradicts equal state. The largest group
+therefore gives the finite bound in Theorem~\ref{t}.
+Since $D\le NK$, these margins give the stated separation in $Y$.
+
+\paragraph{Order of growth.}
+Let $a=\min(m,d)\ge3$ and $b=\max(m,d)$.
+The logarithm of $\binom{m+d}{d}$ has order
+$a\log_2(1+b/a)$ by the elementary binomial bounds. This is
+also the order of $H$, since $N=8m$ and $3d\le K<3d+3$.
+If $a$ tends to infinity, the logarithm of the grouping factor,
+at most $2\log_2(ab)+3$, is of smaller order:
+$\log_2(ab)=2\log_2 a+\log_2(b/a)$.
+For fixed $a\ge3$ and growing $b$, the two leading terms
+are $a\log_2 b$ and $2\log_2 b$. This proves the claimed
+asymptotic lower bound. The case $a\ge3$ matters for this argument.
+
+\paragraph{How close to the threshold?}
+A coarser version increases the separation. Pick an odd integer
+$1\le g\le d$ and use only levels $d,d+g,\ldots,
+d+\lfloor d/g\rfloor g$. Choose $t$ on the same grid and replace
+the increment sum by $U=G(t)+(g+1)/2$. The available capacity
+still suffices. For the essential-coordinate test reserve the
+values $t\pm g\sigma_j$, then move the first to $t$.
+The deviation rises by at most zero and the signed sum increases
+by $g$. For the pair of histories, differences of $G$ are now
+multiples of $2g$ at common total. Both tests give opposing
+margins of magnitude at least $g$. Thus a record still has to
+separate at least
+\[
+  \frac{\binom{m+\lfloor d/g\rfloor}{\lfloor d/g\rfloor}}
+       {(m\lfloor d/g\rfloor+1)(2m\lfloor d/g\rfloor+1)}
+\]
+histories if correctness is required only at distances at least
+$g/(2(NK+1))$ from one half. Here the no-reread rule applies to
+every input, including those with no accuracy obligation. The
+guaranteed distance can shrink with length. This does not establish
+a fixed-tolerance bound for all lengths.
+
+\section{An eight-bit input and a binary decision}
+
+For $N=1024$, $K=255$, the finite lower bound is
+\[
+             \frac{\binom{213}{85}}{10881\cdot21761}>2^{161}.
+\]
+Indeed $\binom{170}{85}\ge2^{170}/171$ and each of the next
+43 factors $j/(j-85)$ exceeds $8/5$. Their product exceeds
+$2^{28}$ and the grouping denominator is below $2^{29}$.
+Consequently 161 retained bits do not suffice. The zero threshold
+uses an 18-bit signed sum.
+
+For comparison, if $D_2=\sum_i(x_i-\mu)^2$ and the specified
+operator is $P/\sqrt{1+N D_2}$ with the same threshold of a half,
+test $P>0$ and $4P^2>1+N D_2$. With 18 bits each for $P$ and
+the input sum and 26 bits for the sum of squares, 62 retained bits
+suffice. This compares the costs of two different numerical
+operators. Terminal arithmetic and a second pass are separate
+resources. The example uses a fixed analytical row, not a claim
+about a trained network or the frequency of close decisions.
+
+\begin{thebibliography}{3}
+\bibitem{stream}
+T. Roughgarden. \emph{Communication Complexity (for Algorithm Designers)}.
+\href{https://theory.stanford.edu/~tim/w15/l/l2.pdf}{Lecture 2, 2015}.
+\bibitem{lin}
+Y. Lin et al. \emph{Towards Fully 8-bit Integer Inference for the Transformer Model}.
+\href{https://www.ijcai.org/Proceedings/2020/0520.pdf}{IJCAI 2020, Sec.~4.2}.
+\bibitem{exact}
+\emph{Storage after fusing normalization with an arbitrary projection}.
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/6447725d/notes/core/storage-after-fusing-normalization-with-an-arbitrary-projection.tex}{Exact real output and fixed order}.
+\end{thebibliography}
+\end{document}
