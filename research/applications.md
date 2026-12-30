@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## One scalar or a broad normalized projection
+
+[Width proof](results.md#storage-after-fusing-normalization-with-an-arbitrary-projection)
+
+Take 1,024 eight-bit codes and any nonconstant integer row of
+magnitude at most seven. A fused projection after conventional
+normalization needs at most 66 bits between reads. After exact
+mean absolute deviation normalization even 256 bits cannot
+suffice. The mean and scale are hidden in both cases. If instead
+the matrix is injective on the centred subspace, raw input storage
+is optimal in order for either statistic. These are different
+operators. No choice of a trained model follows from the widths.
+
 ## The price of replacing a square root
 
 [Proof](results.md#the-storage-cost-of-a-centre-computed-by-the-graph) ·
