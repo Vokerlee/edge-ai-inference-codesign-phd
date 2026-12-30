@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can an ordinary program erase the [joint advantage](derivations/mixing-strip-requests.md) by packing products from many requests and decoding them together, without mixing activations before multiplication?
-- **Known.** Every separate strip needs at least ten issues. Every fixed pair without joint activation features misses the 18-issue minimum. [Cold service](../applications.md#serving-two-strips-through-the-sink) needs less than 19 per pair at scale. Missing the minimum by a single issue across an unrestricted batch would be insufficient.
-- **Next.** Seek an extensive lower bound or an amortizing construction for independent requests. Allow cancellation via private outputs and unused slots. Identify the weakest extra restriction if the general statement fails.
-- **Stop.** Compare a proved rate with the complete cost. Do not infer the batch result by multiplying a bound that constrains the grouping.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can the [direct-sum penalty](../results.md#when-output-sharing-cannot-replace-input-mixing) hold for overlapping windows of one image with a nonlinear reader?
+- **Known.** Joint decoding cannot compensate for missing input mixing on independent requests. [Scale-dependent reuse](../results.md#how-local-quantization-changes-spatial-reuse) so far identifies linear dependencies. A competitor can use nonlinear local activation features.
+- **Next.** Seek an exact condition on window geometry, quantizer and visible metadata that separates arbitrary per-window functions. Require a final rounded observation or explain why it destroys identification. Test a rival with more metadata.
+- **Stop.** A fixed-scale map or a rank computation alone cannot certify this transfer. Delimit the program class before extrapolating the service result.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Bytes can force linear excess. | Price joint decoding. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Joint inputs change attainable work. | Price links and time. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Joint decoding retains a penalty. | Overlapping inputs. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Input mixing can save issues. | Link scales to final codes. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Scale fit predicted, quality missed. | Compare final quality. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Known code, exact signed test. | Price the implementation. |
 | [V5 · Application](ASSESSMENT.md#v5) | Two cold paths work. | Establish practical demand. |

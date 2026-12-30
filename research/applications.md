@@ -8,6 +8,18 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Which side of the matrix needs a connection
+
+[Direct sum](results.md#when-output-sharing-cannot-replace-input-mixing) · [Finite schedule](#serving-two-strips-through-the-sink)
+
+At 8,192 independent strip pairs a single decoder over the entire
+batch still needs 163,840 issues if no activation field mixes
+requests. The existing 154,843-tick construction mixes them before
+multiplication. The comparison now includes all output routing and
+cancellation with one linear direction per issue. It does not
+prescribe an extra hardware unit if an existing vector path can
+already form the differences.
+
 ## Serving two strips through the sink
 
 [Construction](results.md#retaining-a-strip-advantage-through-the-last-output-bit) · [Paired replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/50c1cdd4e95ff21c236cc8e5ec0e758a5dfc0305/reports/statistics/2026-12-30-strip-service/README.md)

@@ -25,7 +25,8 @@ converse example at a different activation range. The
 [Signed admission](../results.md#when-three-short-products-fit-the-resident-weights)
 is exact for a common point with resident filter rows. A
 [cold schedule](../applications.md#serving-two-strips-through-the-sink)
-beats separate execution when the sink accepts exact packed results.
+beats [arbitrary joint linear decoding](../results.md#when-output-sharing-cannot-replace-input-mixing)
+of unmixed requests when the sink accepts exact packed results.
 
 ### What can replace a second weight preparation?
 

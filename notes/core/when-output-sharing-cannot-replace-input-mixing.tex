@@ -1,0 +1,244 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\R}{\mathbb R}
+\newcommand{\im}{\operatorname{im}}
+\title{When output sharing cannot replace input mixing\\
+\large A direct-sum bound for independent requests on a matrix port}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A compiler can fill one matrix issue with products from many
+requests and send its sum to any number of output positions.
+Can it amortize a whole missing issue per request? A rank lower
+bound alone permits this. We prove that the first extra issue
+forced by a bounded activation basis survives arbitrary linear
+decoding, under an integrality condition on the task dimensions.
+An application separates two ways of connecting the same matrix
+unit to its vector processors.
+
+\section{Model}
+
+Fix a positive integer $L$, the number of product slots per
+issue. A request $i$ has a variable input $x_i$ with a reference
+value $0$, a finite-dimensional real output space $Y_i$ and a
+response $T_i(x_i):W\to Y_i$ linear in a common weight argument.
+Take $T_i(0)=0$ by subtracting a reference response. A set of
+weight tests spanning $W$ suffices. The input values can vary
+independently. Put
+\[
+  S_i=\operatorname{span}\{T_i(x_i)\}\subseteq Y_i\otimes W^*,
+  \qquad D_i=\dim S_i=b_iL,\qquad b_i\ge1\ \text{integer}.
+\]
+Thus $D_i$ counts independent response maps as the input varies.
+It is not the rank of one numerical output. A nonzero common
+weight space can also represent an entire family of named output
+channels if the reconstruction acts identically on each.
+
+One issue returns a sum of at most $L$ products and has one
+direction $d$ in $Y=\bigoplus_iY_i$. A product with field
+$f(x_i)$ and weight form $w\in W^*$ contributes
+$f(x_i)d\otimes w$. Directions are real, arbitrary and fixed.
+A slot belongs to one request, but the issue can contain slots
+from different requests, with arbitrary cancellations across
+issues. The decoder takes linear combinations of whole sums.
+For each request, admissible fields belong to a prescribed class.
+They need not be linear. Allow arbitrary real weight forms.
+
+\paragraph{The individual test.}
+Use centred fields $g(x_i)=f(x_i)-f(0)$ for the single-request
+test. Put $a_i=1$ if $T_i$ cannot be expressed in $b_i$ issues
+with these centred fields and unrestricted weight forms, and
+$a_i=0$ otherwise. This relaxation absorbs nonzero scalar
+multipliers into weight forms. A failure only because the
+\emph{weights} are narrow would not certify $a_i=1$.
+
+\begin{theorem}\label{direct}
+The total number $M$ of issues for any such family satisfies
+\[
+                         M\ \ge\ \sum_i(b_i+a_i).
+\]
+In particular a basis obstruction at exact slot capacity costs
+at least one full issue per affected request, even if other
+requests can use a basis. The bound does not add penalties
+beyond the first one.
+\end{theorem}
+
+\section{Elimination without assigning an issue to a request}
+
+Vary just $x_i$ away from zero and subtract the reference execution.
+Only slots belonging to $i$ contribute to that equation. We prove
+the bound for these simultaneous equations, a relaxation of the
+original problem. They keep all slots in their original issues.
+
+During the proof the output space of each remaining request is
+embedded injectively into an ambient space $Z$. Initially $Z=Y$.
+Write $V_i$ for the current image of $Y_i$ and group the requests
+into disjoint sets $G$, initially singletons. Write
+$V_G=\sum_{i\in G} V_i$. All directions are in $Z$. Throughout,
+the equations require at least $D_i$ slots belonging to $i$,
+because their product tensors span the embedded $S_i$. Thus
+\[
+  E=M-\sum_i b_i\ge0,\qquad
+  R=\sum_i\dim V_i-\dim Z\ge0
+\]
+for the current problem. Here $Z$ is spanned by the $V_i$.
+The number $R$ is the dimension of the space of relations
+between the individual output spaces. We will preserve
+\[
+                     E+R-\sum_i a_i
+\]
+or decrease it, then prove it is nonnegative at termination.
+
+\paragraph{Merge intersecting groups.}
+Whenever $V_G\cap V_H\ne0$, replace them by $G\cup H$.
+No equation changes. The internal relation count
+\[
+           r_G=\sum_{i\in G}\dim V_i-\dim V_G
+\]
+always satisfies $r_G\ge |G|-1$. It starts at zero on singletons
+and on merging increases over $r_G+r_H$ by at least one.
+All later projections will be injective on each retained group.
+Repeat until the group spaces are pairwise disjoint except at zero.
+They need not be in direct sum.
+
+\paragraph{Remove a direction outside all groups.}
+Discard a zero direction for free. If an issue direction $d$
+belongs to no group space, project all equations to
+$Z/\operatorname{span}\{d\}$. This kills one issue and preserves
+each group injectively. Thus $E$ drops by one and $R$ increases
+by one. Return to the merge step.
+
+\paragraph{Remove a group with an excess issue.}
+Now every nonzero direction lies in exactly one group space.
+Write $k_G$ for its number of issues, counted by direction
+regardless of the origins of their slots. If $k_G>\sum_{i\in G}b_i$,
+project to $Z/V_G$ and discard $G$. This preserves every other
+group injectively. Delete all $k_G$ issues and the slots of
+the discarded requests elsewhere. The remaining centred equations
+are valid, even if some deleted issues had been used for cancellation
+by surviving requests. The drop in $E$ is at least one. The drop
+in $R$ is exactly $r_G\ge |G|-1$. Their sum pays at least
+$\sum_{i\in G}a_i$. Return to the merge step.
+
+Each operation removes an issue or reduces the number of groups.
+At termination the sum of all $k_G$ cannot exceed the sum of
+the $b_i$, so $E=0$. All remaining slots are occupied. For
+each remaining request its $D_i$ product tensors form a basis
+of its embedded response space. In particular every direction
+of a slot belonging to $i$ lies in $V_i$, since its weight
+form is nonzero.
+
+\section{Why two shared directions are necessary}
+
+Call an issue shared if it contains slots of more than one
+remaining request. Consider a request $i$ with $a_i=1$.
+If all shared directions touching $i$ lie on a single line,
+the number of its slots on that line is a multiple of $L$.
+Indeed $D_i$ is a multiple of $L$ and every issue off the
+line that touches $i$ consists of $L$ slots belonging to $i$.
+The slots on the line can be repacked into full issues for $i$,
+absorbing direction scalars into their weight forms. Pulling
+the directions back through the embedding gives an individual
+$b_i$-issue implementation, a contradiction. The same argument
+applies if no shared issue touches $i$.
+
+Thus every obstructed request needs at least two independent
+shared directions at termination. Consider the addition map
+\[
+           \Phi:\bigoplus_i V_i\longrightarrow Z,
+               \qquad (v_i)_i\longmapsto\sum_i v_i .
+\]
+Its kernel has dimension $R$. For each pair of requests $i,j$
+using the same shared direction $d$, form the relation with $d$
+in component $i$, $-d$ in component $j$ and zeros elsewhere.
+Take a basis of the span of these relations \emph{from this
+list}. If it has size $q$, its members have exactly two nonzero
+components each. The sum of the dimensions of its component
+projections is at most $2q$. For every obstructed request the
+component projection contains the two independent directions,
+so
+\[
+                      2\sum_i a_i\le 2q\le2R .
+\]
+This proves nonnegativity at termination, including the empty
+case. Initially $R=0$, so Theorem~\ref{direct} follows.
+
+\paragraph{What the quotient counts.}
+Projecting away an issue loses at most one dimension of output
+separation. A dependency between three or more groups is allowed.
+We count only relations actually required for shared directions
+in a saturated solution. A proof that simply assigns every
+decoder column to one of its users would exclude valid
+cancellations.
+
+\section{Application to a finite matrix schedule}
+
+Let each request be one horizontal strip of four exact convolution
+outputs. There are $C$ channels, three input rows of length six
+and a common $3\times3$ filter with independently variable taps.
+Inputs range over $[-6,6]$ in integers. Taps range over $[-7,7]$.
+Each product carries one activation byte. A matrix issue has
+$L=2C$ slots. Each input coordinate has a private
+output and tap coefficient, so $D_i=18C=9L$.
+
+The individual test here requires some care. The determinant
+bound of~\cite{pair} uses no weight range at the nine-issue
+minimum. All $18C$ tensors would form a basis, making each
+centred field a linear coordinate on the full box. Its
+coefficients are integers by unit inputs. The diameter of a
+byte alphabet is at most 255. Opposite signs on the box thus
+give $12\sum_j|c_j|\le255$ for its coefficient vector $c$,
+even with a nonzero reference offset. Hence $\sum_j|c_j|\le21$.
+The two-endpoint determinant argument of~\cite{pair} requires
+at least 23 for one row. Consequently $a_i=1$ even for the
+relaxed individual test.
+
+For $2N$ strips the theorem now gives $20N$ issues regardless
+of output sharing. By contrast, allowing a feature to combine
+two input requests attains $18N$~\cite{pair}. In that construction
+a shared product corrects two other sums by using differences
+\emph{before} multiplication. It is an explicit counterexample
+to removing the single-request field restriction.
+
+For $C=128$ and $N=8192$, the cold program of~\cite{service}
+finishes in 154,843 model ticks against the strengthened lower
+bound of 163,840 issues. The competitor can use the whole batch
+and arbitrary linear combinations of all returned sums.
+Even its transformations and writes are free in the comparison.
+The service witness still requires its specified ports, exact
+packed output and prearranged inputs. It gives no timing claim
+for a measured device or a dense convolution with other tiles.
+
+\paragraph{Scope.}
+The theorem uses only the individual input variations. It even
+applies if each slot changes on at most one of those variations
+but can have additional interactions on simultaneous inputs.
+It does not cover nonlinear extraction from a sum, operand
+routing that changes the decoding directions on the tested box,
+a reduced set of weight tests, or an approximation allowance
+that destroys the individual obstruction. If $D_i$ is not a
+multiple of $L$, the one-line repacking step no longer follows.
+The lower bound does not assert that ten byte issues suffice
+for one strip.
+
+\begin{thebibliography}{2}
+\bibitem{pair} Core note 193, \emph{When two requests fit a byte
+program that one cannot}. Single-strip determinant obstruction
+and the two-strip construction.
+\bibitem{service} Core note 195, \emph{Retaining a strip advantage
+through the last output bit}. Cold service assumptions, trace
+and exact receiver.
+\end{thebibliography}
+\end{document}

@@ -55,7 +55,7 @@ can fail exact service even with unlimited batching.
 
 **Status.** consolidated
 
-**Conclusion.** [Mixing](history/V2.md#v2-223) saves [work](history/V2.md#v2-222) under [signed tests](history/V4.md#v4-040). [Error](history/V2.md#v2-221) limits [reuse](history/V2.md#v2-220).
+**Conclusion.** [Mixing](history/V2.md#v2-223) saves [work](history/V2.md#v2-222) under [signed tests](history/V4.md#v4-040). [Decoding](history/V1.md#v1-075) alone cannot. [Error](history/V2.md#v2-221) limits [reuse](history/V2.md#v2-220).
 [Readers](history/V2.md#v2-219), [weights](history/V2.md#v2-218) and [bytes](history/V1.md#v1-073) price [products](history/V1.md#v1-074).
 A [late peak](history/V2.md#v2-215) can retain nearly every bit.
 [Pairs](history/V2.md#v2-214), [details](history/V2.md#v2-213),
