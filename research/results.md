@@ -7,6 +7,27 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Stationary matrix weights under live activation scales
+
+[Proof](../notes/core/stationary-matrix-weights-under-live-activation-scales.pdf) · [TeX](../notes/core/stationary-matrix-weights-under-live-activation-scales.tex) ·
+[Fixed peaks](#the-number-of-answers-on-a-broadcast-matrix-port) ·
+[Vector alternative](applications.md#one-signed-addition-per-shared-coordinate)
+
+For independent signed seven-bit codes, bounded dyadic scales, small integer
+weights and an affine output stage, the exact stationary width is the least
+rank of a stack of rescaled matrices. At original width, minimal column
+dependencies determine the components of a difference-constraint test.
+This permits a fixed matrix and a live choice of shifts when feasible.
+
+For a constructed family with two panels, the sum of result count, extra
+input slots, extra source connections and rank of the weight change must
+be at least three times the shared width. All allocations on that boundary
+are attainable in the stated class. The bound survives final integer
+rounding. A separate proof excludes the saturated scalar implementation
+even with mode-dependent permutations. It does not extend the whole
+tradeoff to such permutations. Independent blocks also give an exact
+count of effective weight configurations under a connection budget.
+
 ## The number of answers on a broadcast matrix port
 
 [Proof](../notes/core/the-number-of-answers-on-a-broadcast-matrix-port.pdf) · [TeX](../notes/core/the-number-of-answers-on-a-broadcast-matrix-port.tex) ·

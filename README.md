@@ -7,6 +7,15 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+### Can one resident matrix serve all activation scales?
+
+[The stationary test](research/results.md#stationary-matrix-weights-under-live-activation-scales)
+uses dependencies between columns to decide whether changing activation
+scales forces more returned sums. For a two-panel family, 64 additional
+input connections substitute for 64 copies or 64 results. A signed
+[vector update](research/applications.md#one-signed-addition-per-shared-coordinate)
+removes the need for a hardware change when that vector service is available.
+
 ### What must pass between two matrix halves?
 
 [The next operation](research/results.md#exchange-before-a-quantized-return)

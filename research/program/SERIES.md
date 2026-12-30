@@ -10,7 +10,8 @@ condition is necessary but does not itself give priority or authorize work.
 
 **Status.** consolidated
 
-**Conclusion.** [Broadcast](history/V2.md#v2-216) limits joint answers.
+**Conclusion.** [Stationarity](history/V1.md#v1-067) trades vector inputs for
+results. [Broadcast](history/V2.md#v2-216) limits joint answers.
 The price depends on what readers can distinguish together. [Adaptive range](history/V1.md#v1-066)
 can make a prefix larger than a finished packet. [Joint returns](history/V4.md#v4-038)
 can replace six separate results by exactly four. The [trained count](history/V3.md#v3-038)

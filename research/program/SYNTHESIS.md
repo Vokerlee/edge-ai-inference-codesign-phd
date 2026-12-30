@@ -20,6 +20,16 @@ show how the same device can require independent destinations
 for one graph and a local exchange for another. The reader
 and its deadline determine which alternative is sufficient.
 
+## When does weight reuse constrain the activation path?
+
+[One resident matrix](history/V1.md#v1-067) must support a family of
+inputs simultaneously. The dependency test decides when scalar
+recoding and an affine decoder fit. On two connected panels a second
+input at the vector stage can replace a copied activation, a returned
+sum or a direction of weight change. Counting effective configurations
+also exposes where independent block selection can avoid storing full
+replicas. A dense affine decoder could still hide another matrix product.
+
 ## When does adapting the range help?
 
 [The packet proof](../results.md#adaptive-range-selection-for-a-fixed-activation-packet)

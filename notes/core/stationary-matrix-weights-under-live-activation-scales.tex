@@ -1,0 +1,498 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\title{Stationary matrix weights under live activation scales\\
+\large An exact width test, a resource exchange and a vector alternative}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A byte matrix program that works at each activation scale~\cite{two,capture,station} can require
+a different weight panel at each position. This is a material distinction
+when a convolution or a projection reuses the panel across many positions.
+We derive a criterion for one fixed panel, including arbitrary affine
+mixing of its results. A constructed family then separates an independent
+scalar converter from a short vector program. The latter removes the
+need for a change to the matrix path.
+
+\section{Contract and a test for a whole family}
+
+Let $W$ be an integer matrix with $r$ independent rows and $n$ nonzero
+columns. For each public mode $t$ in a finite set $\mathcal T$ the
+requested integer vector is
+\[
+ y_t=W D_t q,\qquad
+ D_t=\diag(2^{e_{1t}},\ldots,2^{e_{nt}}),\qquad 0\le e_{jt}\le3.
+\]
+Exponents are integers. The activation codes $q_j$ independently take
+all integers from $-63$ to 63. A group can share one exponent.
+The mode may be chosen at runtime. Independence is a requirement on
+the legal inputs for each mode. For example, outside entries of a
+larger group can fix its peak while these entries vary. A constrained
+prefix of a particular trained model may not have this property.
+
+Initially one byte is supplied per scalar, in fixed order. The map
+$f_{jt}$ from a scalar code to a signed byte can be arbitrary. The
+matrix $V$ of size $h$ by $n$ contains fixed signed byte weights.
+The decoder may apply an arbitrary affine map to all $h$ exact sums:
+\[
+ \widehat y_t=P_t V f_t(q)+b_t.
+\]
+Only the mode and the sums reach the decoder. There is no bypass of
+activation data. The affine map can change with the mode and need
+not be diagonal. An expensive decoder is allowed in the lower bound.
+This counts returned scalars. Implementing $P_t$ cheaply is a separate
+requirement.
+
+\begin{theorem}[Stationary width]
+If $|W_{ij}|\le7$, the minimum $h$ for exact equality is
+\begin{equation}
+ \min_{m_{jt}\in\{-2,-1,1,2\}}
+ \rank
+ \begin{bmatrix}
+ W D_0 M_0^{-1}\\[-2pt]
+ \vdots\\[-2pt]
+ W D_{|\mathcal T|-1} M_{|\mathcal T|-1}^{-1}
+ \end{bmatrix},
+ \qquad M_t=\diag(m_{1t},\ldots,m_{nt}).
+ \label{eq:rank}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Vary just one scalar by one. Its nonzero target column requires
+$P_t V_{:j}$ to be nonzero. All successive increments of $f_{jt}$
+must therefore be the same nonzero integer $m_{jt}$. The 126 steps
+fit a byte span of 255 only if $|m_{jt}|\le2$. Removing offsets
+gives $P_t V=W D_t M_t^{-1}$. The row space of $V$ contains all
+the displayed rows at once.
+
+Conversely choose the slopes, use $f_{jt}(q_j)=m_{jt}q_j$, and take
+as $V$ a row basis selected from twice the stacked matrix.
+All entries are integers with magnitude at most $2\cdot8\cdot7=112$.
+Every block in the stack is a linear combination of those rows.
+This constructs a stationary solution achieving the rank.
+\end{proof}
+
+\paragraph{A criterion at the original width.}
+Call a minimally dependent subset of columns of $W$ a circuit.
+Join indices appearing together in a circuit and take connected
+components, retaining singleton indices. At width $r$, for each
+component the ratios
+\[
+ \frac{2^{e_{jt}}/m_{jt}}{2^{e_{j0}}/m_{j0}}
+\]
+must be constant over its indices at every mode $t$, with 0 denoting
+a reference mode. Indeed equal row spaces of rank $r$ imply an
+invertible left transformation from the reference block to each
+other block. Its eigenvectors are the columns of $W$ and its
+eigenvalues are the displayed ratios. A dependence minimal in support
+is unique up to scale, so its columns must have the same eigenvalue.
+Conversely the components span a direct sum: choose a column basis
+within each component. A dependence in their union would contain
+a circuit meeting different components. Scaling each component span
+independently therefore gives the required transformation.
+
+Signs of slopes can be discarded in this criterion by taking absolute
+ratios. Write $a_{jt}=\log_2|m_{jt}|\in\{0,1\}$. Within each component
+we need integer offsets $c_j$ and one live exponent $p_t$ satisfying
+$e_{jt}-a_{jt}=c_j+p_t$. Eliminating $p_t$ gives the graph test
+\begin{equation}
+ c_j-c_k\ \ge\ \max_t(e_{jt}-e_{kt})-1
+ \qquad\text{for all ordered pairs in the component.}
+ \label{eq:cycle}
+\end{equation}
+As in earlier difference constraints~\cite{support,cycle}, use the right side as the weight of arc $k\to j$. A positive
+cycle excludes a solution by summing its inequalities. Otherwise
+maximum path lengths from a new zero-weight source are finite
+integers and satisfy every arc. At runtime use
+$p_t=\min_j(e_{jt}-c_j)$ in each component and recover $a_{jt}$
+by subtraction. The graph of column dependencies determines
+\emph{which} scales must agree. Merely sharing a nonzero row is
+insufficient when the decoder can mix rows.
+
+For example, the identity and an invertible dense matrix both have
+only singleton components. An unrestricted decoder could undo the
+matrix and apply it again. Equation~\eqref{eq:rank} allows this.
+For deployment we must exhibit the arithmetic after the sums.
+
+\section{Two interacting panels}
+
+Let $m$ be positive and even. Use two invertible $m$-by-$m$ integer
+matrices $U,V_*$ with entries of magnitude at most three and inverse
+maximum absolute row sums at most one. For $m=64$ one may take
+orthogonal sign rows of squared length 64, obtained by starting with
+$[1]$ and iterating $H\mapsto\left(\begin{smallmatrix}H&H\\H&-H\end{smallmatrix}\right)$.
+The argument uses the norm and entry bounds, not a fast transform.
+
+For $u\in\mathbb R^{m/2}$ put $Ju=(u_1,-u_1,\ldots,u_{m/2},-u_{m/2})$.
+There are three input groups $A=(a,a')$, $B=b$, $C=(c,c')$,
+with $a,b,c$ of length $m$ and $a',c'$ of length $m/2$.
+There are $4m$ scalar inputs and $2m$ outputs. Set
+\[
+ y=\begin{bmatrix}
+ U\bigl(s_A(a+Ja')+s_B b\bigr)\\
+ V_*\bigl(s_C(c+Jc')-s_B b\bigr)
+ \end{bmatrix},\qquad
+ (s_A,s_B,s_C)=
+ \begin{cases}
+ (1,1,1)&t=0,\\
+ (8,2,1)&t=1.
+ \end{cases}
+\]
+The unscaled matrix $W$ has entries of magnitude at most six.
+Each triple $a_i,b_i,c_i$ has a common dependence:
+the middle column is the first minus the last. Group $B$ is read by
+both panels. The scale of $A$ changes eightfold relative to $C$,
+while one scalar byte permits at most a factor two in either direction.
+The endpoint ratio thus exceeds $2^2$. The component condition fails.
+
+Each panel alone fits with its weights fixed. For the upper panel
+use weights $2U$ on $a$, $2UJ$ on $a'$ and $U$ on $b$.
+For the lower panel use $V_*$ on $c$, $V_*J$ on $c'$ and $-V_*$
+on $b$. The required input multipliers and final row factors are
+\begin{center}
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+Mode & $A$ & $B$ upper & $B$ lower & $C$ & Upper factor & Lower factor\\
+\midrule
+0 & 1 & 2 & 1 & 1 & $1/2$ & 1\\
+1 & 2 & 1 & 2 & 1 & 2 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two requested bytes of $b_i$ are incompatible at both modes.
+On the other hand each mode individually fits the original shape if
+the weights can change. One may simply store $W D_t$ for that mode.
+
+\section{An exchange law that survives final rounding}
+
+Allow $4m+D$ input slots, $D\ge0$. Each slot $\ell$ has a fixed
+set $I_\ell$ of incident scalars and can send any byte function of
+those scalars and the mode. Put
+\[
+ S=\sum_\ell\max(0,|I_\ell|-1).
+\]
+Thus $S$ charges additional source connections to a slot. With
+independent unary and binary lanes it counts the lanes wired for
+two inputs. It does not count operations in an arbitrary circuit
+sharing intermediate values. Let $h$ sums be delivered per mode. Permit mode-dependent
+weight matrices $V_0,V_1$ with $R=\rank(V_1-V_0)$. Here $R$ measures
+the number of independent directions of change, not the number of
+bits needed to select the mode. Allow arbitrary affine decoders
+followed by deterministic nearest-integer rounding without saturation.
+Every required final integer must be correct.
+
+\begin{theorem}[A resource exchange]
+Every such program satisfies
+\[
+                       h+D+R+S\ge3m .
+\]
+Equality is possible with $(h,D,R,S)$ equal to $(2m,m,0,0)$, $(3m,0,0)$,
+$(2m,0,m,0)$ or $(2m,0,0,m)$. More generally any allocation of
+the $m$ middle coordinates to these four remedies attains equality with a suitable
+affine decoder.
+\end{theorem}
+
+\begin{proof}[Lower bound]
+Every input must occur. The sum of slot arities is at most
+$4m+D+S$, so at most $D+S$ coordinates occur in multiple slots.
+Two coordinates each occurring only once cannot share that slot.
+Any two columns of $W$ are independent: after undoing $U,V_*$ they
+are distinct nonparallel columns of a reduced simple-graph incidence
+matrix, described below. Varying both scalars while holding all others
+fixed thus gives $127^2$ distinct required answers, more than one
+byte can distinguish. Keep only the singly represented coordinates
+in the $3m$ positions $a_i,b_i,c_i$. Fix the others at zero.
+Each retained coordinate now has its own scalar byte function.
+
+For a surviving coordinate, some requested output changes by a
+nonzero integer at each unit increment. Since the affine map and final
+rounding in that output are monotone in its sole byte, the byte map
+is strictly monotone, possibly decreasing. Its endpoint slope
+\[
+ \alpha_{jt}=\frac{f_{jt}(63)-f_{jt}(-63)}{126}
+ \quad\text{satisfies}\quad
+ 1\le|\alpha_{jt}|\le C:=255/126 .
+\]
+On inputs taking just the two endpoints, each map is exactly affine.
+Let $F_t$ denote the linear part of the computed vector before
+rounding on this restricted cube. Then
+\[
+ \nin{F_t-(W D_t)_{\rm kept}}\le\delta:=1/126,
+\]
+where the matrix norm is maximum absolute row sum. Indeed the
+pre-rounding error in every output is at most $1/2$. Evaluating a
+row on opposite corners cancels any offset and bounds 126 times
+the sum of absolute coefficient errors by one.
+
+Multiply the columns of $F_1$ by the respective $\alpha_{j0}/\alpha_{j1}$
+and stack below $F_0$. This aligns the two input slopes. The rank
+is at most $h+R$ because both row spaces lie in the span of the rows
+of $V_0$ and $V_1-V_0$, restricted to the kept slots and scaled by
+the common slopes. Apply $\diag(U^{-1},V_*^{-1})$ to both output
+blocks. The two error norms remain at most $\delta,C\delta$.
+
+To check column independence, suppose a vector in the kernel has
+maximum norm one. Fill missing coordinates with zeros. Write
+$x,y,z$ for its entries on a triple and
+$\rho_j=s_{j,1}\alpha_{j0}/\alpha_{j1}$, using any allowed slopes
+for absent entries. The unperturbed equations then satisfy
+\begin{align*}
+ |x+y|,\ |z-y|&\le\delta,\\
+ |\rho_A x+\rho_B y|,\ |\rho_C z-\rho_B y|&\le C\delta.
+\end{align*}
+Eliminating $x,z$ gives
+\[
+ (|\rho_A|-|\rho_C|)|y|
+ \le (|\rho_A|+|\rho_C|+2C)\delta.
+\]
+Since $|\rho_A|\ge8/C$ and $|\rho_C|\le C$, the resulting ratio
+is at most $(8/C+3C)/(8/C-C)<6$. Thus $|y|\le6\delta$ and
+$|x|,|z|\le7\delta$ on every triple, contradicting maximum norm
+one. The stack has at least $3m-D-S$ independent columns.
+\end{proof}
+
+\begin{proof}[Constructions]
+Choose a remedy for each coordinate of $b$ independently.
+\begin{itemize}
+\item Supply both bytes in the table, sending each only to its
+destination panel. This uses one extra input slot.
+\item Supply $b_i$ unchanged and remove it from both primary panels.
+Return this scalar in one extra column. After applying the row factors,
+add its two required column contributions in the decoder. When
+\emph{all} middle coordinates use extra outputs, use $m$ additional
+sums for $Ub$ instead. For $V_*=U$ these sums can be added to the
+first panel and subtracted from the second after scaling, with no
+further matrix product.
+\item Supply $b_i$ unchanged. Double the corresponding upper weight
+column in mode zero and the lower one in mode one, as in the table.
+The difference for these columns is a restriction of the stack
+of $-U$ and $-V_*$. Its rank equals the number of chosen coordinates.
+\item Use the upper-panel byte of $b_i$ for both panels, with
+unchanged weights. Replace just the input byte for $c_i$ by
+$c_i+b_i$ in mode zero and $c_i-b_i$ in mode one. Both results
+lie in $[-126,126]$. The lower panel subtracts the shared byte,
+hence receives $c_i+b_i-2b_i=c_i-b_i$ or
+$c_i-b_i-b_i=c_i-2b_i$, respectively. This needs one additional
+source connection to the slot and one signed addition.
+\end{itemize}
+The operations recover the exact pre-rounding integers. All matrix
+weights fit signed bytes. Mixed choices can require costly vector
+work on the extra results. Only the two equal-panel construction
+above guarantees a simple combination for the full extra-output case.
+\end{proof}
+
+\section{How many live patterns can one weight preparation serve?}
+
+Split the $m$ triples into $L$ equal blocks of even size $b=m/L$
+so each pair of $J$ stays inside a block. Each block independently
+uses mode zero or one. The two invertible matrices can mix blocks in
+the lower bound. Let $\mathcal P\subseteq\{0,1\}^L$ be the patterns
+assigned to one stationary panel with fixed slot incidences.
+Write $v$ for the number of blocks whose mode varies somewhere in
+$\mathcal P$. The decoder and byte functions still see the pattern.
+
+\begin{theorem}[Reuse across a family]
+For nonempty $\mathcal P$ the rounded-output contract requires
+\[
+                   h+D+S\ \ge\ 2m+bv .
+\]
+In particular, with $2m$ results and no extra input slots, the
+minimum number of distinct weight configurations covering all
+$2^L$ patterns is
+\[
+ 2^{\,L-\min(L,\lfloor S/b\rfloor)}
+\]
+when the matrices are block diagonal with these blocks and the
+second-source slots can be assigned at design time. The count assumes
+a single preparation of the physical columns per configuration.
+\end{theorem}
+
+\begin{proof}
+Choose one reference pattern. Keep $a_i,c_i$ from every triple
+and additionally $b_i$ at each varying block. Remove coordinates
+occurring more than once, losing at most $D+S$ columns. The
+endpoint-slope proof applies simultaneously to all remaining slots.
+Stack the inverse-transformed matrices over patterns, dividing each
+column in each block of rows by its endpoint slope and multiplying
+by the reference slope. Then divide each column by its reference
+activation scale. The stack has rank at most $h$. The error bounds
+are still $\delta$ in the reference and $C\delta$ elsewhere, since
+the reference scales are at least one.
+
+For a kernel vector of maximum norm one, each constant block has
+only $x,z$ positions left. Both magnitudes are at most $\delta$
+by the reference equations. For each varying block choose any
+pattern with the opposite mode there. If the reference mode was
+zero, the previous argument gives the bound $7\delta$.
+If it was one, $|\rho_A|\le C/8$ and $|\rho_C|\ge1/C$.
+The same elimination with the order reversed bounds
+\[
+ |y|\le\frac{C/8+1/C+2C}{1/C-C/8}\delta<21\delta,
+ \qquad |x|,|z|\le22\delta .
+\]
+This holds even when different blocks require different witness
+patterns. All entries are strictly below one, giving the rank claim.
+
+At saturation one configuration therefore serves at most
+$2^{\min(L,\lfloor S/b\rfloor)}$ patterns. Conversely, equip
+$\min(L,\lfloor S/b\rfloor)$ blocks with the signed-addition
+construction. Fix the modes of the other blocks in the weights.
+Independent final factors per block suffice. Enumerating the stationary blocks' settings gives the stated count.
+\end{proof}
+
+For a restricted pattern family, the number of varying blocks,
+rather than its cardinality, controls a single preparation. With
+$m=64$ and $b=8$, two patterns differing everywhere already require
+64 added connections at saturation. All 256 patterns can be covered
+by 16 configurations with 32 added connections or by one with 64.
+A device selecting weight blocks independently might store just two
+versions of each block. This trades the number of complete matrices
+for local selection and routing. The theorem counts effective
+configurations, not a physical memory allocation. Block-diagonal
+examples also invite a grouped mapping with other positions in spare
+lanes. A single vector bound alone cannot exclude that schedule.
+
+\section{Can a free permutation eliminate the obstruction?}
+
+The previous rank bound charges any mode-dependent reassignment
+through its effective columns. Here we permit an arbitrary permutation
+of input slots at each mode at no cost. We show that the saturated
+shape $h=2m$, $D=S=0$, $V_0=V_1$ still cannot work. We do not claim
+the whole tradeoff under free permutations.
+
+After the inverse output transform used above, columns at unit scale
+are a reduced directed incidence matrix $G$. Its vertices are the
+$m$ upper and $m$ lower coordinates and one omitted ground vertex.
+The $a,c$ columns are edges to ground, $b$ connects corresponding
+vertices, and $a',c'$ connect consecutive pairs. The graph is simple,
+each retained vertex has degree three, and $\nin G=3$.
+
+Order the columns by physical input slot. Let $M_t$ be the matrix
+from the actual input bytes to the inverse-transformed outputs
+before rounding, ignoring offsets. Then
+\[
+ M_t=G_t\diag(s_{jt}/\alpha_{jt})+E_t,\qquad \nin{E_t}\le\delta,
+\]
+where $G_t$ is the permuted incidence matrix, $s_{jt}$ is the scale
+in that slot and the endpoint slopes have the same bounds as before.
+This follows by dividing the endpoint equations by their slopes.
+The $2m$ mode-one endpoint columns corresponding to $a,c$ give a
+square submatrix $S$ of $M_1$ with
+$\nin{S^{-1}}\le C/(1-C\delta)$ by the geometric series for an
+inverse perturbation. Thus $M_1$ has full row rank. As both matrices
+factor through the same $2m$ physical sums,
+$M_0=L M_1$ for some $L$, and restriction to those same slots gives
+\[
+ \nin L\le(3+\delta)C/(1-C\delta)<6.2 .
+\]
+
+Take a mode-one triangle $a_i,b_i,c_i$. Choose a vector $u$ on its
+three slots with coefficients $\pm\alpha_{j1}/s_{j1}$ and signs from
+the incidence dependence. Then $\nin u\le C$ and
+$\nin{M_1u}\le C\delta$. Hence the ideal mode-zero incidence sum on
+the same slots has maximum norm at most
+\[
+ \nin{G_0\diag(1/\alpha_{j0})u}\le (1+6.2)C\delta<0.116.
+\]
+Yet its coefficient on the slot formerly carrying $c_i$ has magnitude
+at least $1/C$, and on the one carrying $a_i$ it has magnitude
+at most $C/8$. The three distinct edges in mode zero form either
+a forest or a triangle. In a forest, summing the imbalances on one
+side of the first edge, choosing a side without ground, bounds
+its magnitude by $3\cdot0.116<1/C$. In a triangle two edge
+magnitudes can differ by at most $2\cdot0.116$ by following the
+two retained vertices, whereas $1/C-C/8>0.24$. Both cases contradict
+the bound. Thus reordering scalar codes does not repair the
+saturated interface, even with correct rounded integers as the target.
+
+\section{A vector alternative on the same matrix unit}
+
+For $m=64$ there are 256 input slots and 128 requested integers.
+A pointwise converter with one resident weight panel cannot fit one
+such issue, even with arbitrary routing and an affine output stage.
+If only the middle group can be shifted separately on the way to
+the two output partitions, the weight-change construction has a
+simple realization. Keep the weights fixed and supply both $b_i$
+and $2b_i$ at that fan-out. The mode bit selects which partition
+gets the doubled value. The doubled code fits a signed byte.
+This requires a second local value for each of 64 coordinates,
+even though there is only one decision bit.
+
+\paragraph{A less expensive software proposal.}
+The last construction needs only 64 signed additions or subtractions
+before the matrix. It reuses the upper panel's encoding of $b$ and
+compensates in the adjacent $c$ lanes. It is optimal in the number
+of second-source lanes under the fixed wiring model. In particular
+a 64-wide vector operation on the two contiguous fields is sufficient
+when the required operands are resident and the result can be forwarded.
+The scalar shifts used by the shared encoding are still required.
+Vector loads, forwarding, sequencing and arithmetic are separate costs.
+
+More generally, if the desired contribution to a second panel is
+$V_*(c-\mu b)$ but the shared byte already carries $\lambda b$,
+send $c+(\lambda-\mu)b$ to that panel. This identity needs aligned
+columns and enough signed range. For independent symmetric bounds
+$|b|\le B_0$, $|c|\le C_0$, the unshifted integer update fits whenever
+$C_0+|\lambda-\mu|B_0\le127$. For a desired coefficient difference
+of two, full seven-bit source ranges no longer satisfy this test.
+
+\paragraph{A general sufficient replacement.}
+For a graph factorization $W=T G$, suppose the sparse integer
+operation $G D_t q$ is available cheaply, and let all its coordinates
+have magnitude at most $Z$. With radix $b\in\{2,\ldots,128\}$,
+two bytes per coordinate suffice if
+\[
+ Z\le128b-1,\qquad b\max_{ij}|T_{ij}|\le127,
+\]
+for integer $T$. The signed quotient and nonnegative remainder
+fit, and $[bT\ T]$ is a legal static weight matrix. Count the
+nonzeros of $G$, the shuffle and temporaries before using this rule.
+A dense $G$ can amount to an entire additional matrix product.
+
+\paragraph{Decision on a device.}
+For a hypothetical 256-input, 128-output byte operation, both
+the fan-out option and the mixed vector program use one full issue.
+The latter needs 64 adds or subtracts in the lane construction.
+At a vector service of $L$ scalar additions per cycle these occupy
+at least $\lceil64/L\rceil$ cycles if issued as a separate stage.
+The former requires routed shifted copies on the matrix path.
+Two ordinary issues, or two prepared panels if residency permits,
+are further controls. The input and result sizes do not determine
+which plan wins with overlap, stalls or weight loading. In particular
+this example provides no reason to add the fan-out unless the
+vector schedule or the available residency excludes a cheaper plan.
+
+\paragraph{Scope.}
+The family is constructed. Exact integer or nearest-integer output
+is part of its contract. Saturation, activation-dependent postprocessing,
+a bypass, narrower input alphabets or correlations forced by preceding
+layers require separate tests. The result is a design method for
+position-dependent precision. It is not a measured network speedup.
+
+\small
+\begin{thebibliography}{5}
+\bibitem{two} Core note 80, \textit{Two activation scales on one integer
+dot product}. Integer expansion for a common live anchor.
+\bibitem{capture} Core note 172, \textit{Joint returns for independently
+scaled matrix inputs}. The unrestricted arithmetic comparison can
+change operand preparation with the peaks.
+\bibitem{station} Core note 173, \textit{The number of answers on a
+broadcast matrix port}. Fixed weights conditional on public peaks.
+\bibitem{support} \textit{Exponent spans and accumulator width at a linear receiver},
+rounding notes, 17 December 2026. Difference constraints for a
+single compatible choice of packet scales.
+\bibitem{cycle} \textit{Can a single streaming state serve several downstream responses?},
+core notes. Cycle constraints for additive counters.
+\end{thebibliography}
+\end{document}

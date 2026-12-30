@@ -7,6 +7,13 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+### What can replace a second weight preparation?
+
+[The stationary argument](../results.md#stationary-matrix-weights-under-live-activation-scales)
+links the family of scales, common activation paths, result count and
+vector operations. A lower bound survives final rounding. A short
+vector program withdraws an unconditional hardware claim.
+
 ### Can a more accurate packet require a larger producer?
 
 [Scale selection](../results.md#adaptive-range-selection-for-a-fixed-activation-packet)
