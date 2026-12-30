@@ -97,6 +97,7 @@
 | 2002 | [Generalized Cores](../papers/2002-batagelj-generalized-cores.md) | [13](../topics/13-end-to-end-quality.md) |
 | 2002 | [Stochastic Discrete Scale Invariance](../papers/2002-borgnat-discrete-scale-invariance.md) | [08](../topics/08-accumulation-and-block-scaling.md) |
 | 2002 | [A Knowledge Compilation Map](../papers/2002-darwiche-knowledge-compilation-map.md) | [12](../topics/12-adaptive-execution-control.md) |
+| 2002 | [On a Model of Indexability and Its Bounds for Range Queries](../papers/2002-hellerstein-indexability.md) | [15](../topics/15-accelerator-memory-and-execution.md) |
 | 2002 | [Accuracy and Stability of Numerical Algorithms, second edition](../papers/2002-higham-numerical-accuracy.md) | [08](../topics/08-accumulation-and-block-scaling.md) · [13](../topics/13-end-to-end-quality.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2002 | [Semiring Frameworks and Algorithms for Shortest-Distance Problems](../papers/2002-mohri-semiring-shortest-distance.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2002 | [Liveness with (0,1, infinity)-Counter Abstraction](../papers/2002-pnueli-counter-abstraction.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |

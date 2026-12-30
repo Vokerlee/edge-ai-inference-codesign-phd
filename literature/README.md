@@ -26,6 +26,7 @@ what has to be established separately for an accelerator.
 
 | Prior approach | Comparison to make |
 |---|---|
+| [Indexability](papers/2002-hellerstein-indexability.md) | Compare a replay set with a query. Determine the late alphabet and stored states at fixed early capacity, then check whether an early consumer constrains the offsets. |
 | [Sequential coding for computing](papers/2016-wang-sequential-coding.md) | Match receiver placement and late update. Check which request partitions the score computation can produce before the sender discards data. |
 | [Functional scalar quantization](papers/2011-misra-functional-scalar-quantization.md) and [task-based quantization](papers/2019-shlezinger-hardware-task-quantization.md) | Match the error criterion. An average distortion can leave a rare unsafe action undetected. |
 | [VS-Quant](papers/2021-dai-vs-quant.md) and [FlexiQ](papers/2026-kim-flexiq.md) | Account for scale selection, offline preparation and the granularity at which the arithmetic can change. |

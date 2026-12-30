@@ -6,19 +6,19 @@
 
 ## Current decision
 
-- **Focus V4** · [Originality](ASSESSMENT.md#v4). Can counting the possible answers at each replay miss a state requirement even when only the final quantized code is visible?
-- **Known.** [The shared image](history/V3.md#v3-047) changes a storage decision at exact accumulation. A consumer that needs only the rounded result could finish early. [Aligned addition](history/V1.md#v1-093) uses a stronger late operand.
-- **Next.** Remove that operand. Compare the best nonlinear encoding under a two-part output link with a receiver given the early message for free at both ends. Include the price of spare output codes.
-- **Stop.** A sharp class or a transfer of an existing coding criterion. A layout heuristic alone is insufficient.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a first consumer doing a matrix operation eliminate the saving from a different order of output bits?
+- **Known.** [The indexing equivalence](history/V4.md#v4-046) allows arbitrary early offsets. The early message may instead have to support a coarse projection before full activations are delivered.
+- **Next.** Derive a joint criterion from the first consumer, including rank-deficient maps and spare link codes. Try to defeat it with a different coding of the same answers.
+- **Stop.** A sharp result for a graph family or a counterexample that separates two readers. No further tuning of the scalar interval.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Carry and shared maps. | Output coding. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Fixed replay test. | Real inputs. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Final code limits. | Multiple readers. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Map lower bound. | Shared lifetime. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Finite cover price. | Early use. |
 | [V5 · Application](ASSESSMENT.md#v5) | Two banks fit. | Input dependence. |
 
 ## From a fixed issue count to a device choice

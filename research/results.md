@@ -7,6 +7,20 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## The price of an extra late code for quantized outputs
+
+[Proof](../notes/core/the-price-of-an-extra-late-code-for-quantized-outputs.pdf) · [TeX](../notes/core/the-price-of-an-extra-late-code-for-quantized-outputs.tex) ·
+[Decision](applications.md#moving-one-bit-to-the-first-visit) ·
+[Closest static model](../literature/papers/2002-hellerstein-indexability.md)
+
+A late symbol labels an answer block. An early symbol selects an
+offset. The state between visits selects a block within a cover
+for that replay. Indexability is the established abstraction.
+Neighboring ranges bound how many answers additional blocks can
+introduce. A circular replacement attains the bound for a divisibility
+class. Counting box incidences gives a converse even if a vector
+code mixes every channel.
+
 ## State bounds from one shared activation map
 
 [Proof](../notes/core/state-bounds-from-one-shared-activation-map.pdf) · [TeX](../notes/core/state-bounds-from-one-shared-activation-map.tex) ·

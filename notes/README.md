@@ -231,6 +231,7 @@ Step 253 prices a common input including answers outside the private sum.
 Step 254 gives two tests for replacing adaptive replay with a single legal packet list.
 Step 255 derives the exact extra state for an aligned addition with a truncated replay.
 Step 256 uses fresh sites to price an entire spatial map under two replay ownership choices.
+Step 257 connects a clipped output to indexing and derives the late alphabet and joint state bounds.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -575,6 +576,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 254. [When adaptive replay cannot save a register](core/when-adaptive-replay-cannot-save-a-register.pdf) · [TeX](core/when-adaptive-replay-cannot-save-a-register.tex) | On full prime-power additive inputs a compiler can match adaptive replay at the same worst-case state and link budgets. A gate breaks the guarantee. |
 | 255. [The state price of a truncated activation across a matrix join](core/the-state-price-of-a-truncated-activation-across-a-matrix-join.pdf) · [TeX](core/the-state-price-of-a-truncated-activation-across-a-matrix-join.tex) | At full use of the two links, carry sets must admit simultaneous translations. A family of odd two-tap rows needs three states per channel even under joint coding. |
 | 256. [State bounds from one shared activation map](core/state-bounds-from-one-shared-activation-map.pdf) · [TeX](core/state-bounds-from-one-shared-activation-map.tex) | A fresh-site product lower bound survives shared inputs. Reusing an existing high plane helps four downsampling operators but charging a new copy reverses every decision. |
+| 257. [The price of an extra late code for quantized outputs](core/the-price-of-an-extra-late-code-for-quantized-outputs.pdf) · [TeX](core/the-price-of-an-extra-late-code-for-quantized-outputs.tex) | Overlapping ranges determine a sharp late alphabet for a divisible family. A volume argument forces extra state even under joint coding of 128 clipped channels. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
