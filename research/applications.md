@@ -8,6 +8,24 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## One signed addition per shared coordinate
+
+[Derivation](results.md#stationary-matrix-weights-under-live-activation-scales) ·
+[One input stream](#one-stream-for-the-rgb-columns)
+
+Two 64-output panels request different encodings of their 64 common
+inputs. Both work separately. The fixed 256-input, 128-output byte
+operation cannot serve the pair with only scalar recoding, even when
+allowed to permute the inputs and mix the output rows. Supplying a
+shifted copy at the fan-out works. A competing vector program adds or
+subtracts the common input in the adjacent group and needs 64 binary
+lanes. The fixed-wiring bound proves this connection count is minimal.
+
+This construction needs range for the extra sum, matching column
+directions and a route to the second vector. Two resident panels and
+multiple issues are further alternatives. Neither the matrix count nor
+the width test prices the service time of the affine decoder.
+
 ## One stream for the RGB columns
 
 [Broadcast proof](results.md#the-number-of-answers-on-a-broadcast-matrix-port) ·

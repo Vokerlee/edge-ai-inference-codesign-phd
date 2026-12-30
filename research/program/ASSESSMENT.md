@@ -30,12 +30,12 @@ for both favorable and unfavorable revisions.
 
 ## V1
 
-**Answer.** [Adaptive range](history/V1.md#v1-066) trades prefix state for
-precision at fixed width. [Joint range](history/V1.md#v1-065) can fix width.
+**Answer.** [A stationary panel](history/V1.md#v1-067) trades vector work,
+copies, sums and weight changes. [Adaptive range](history/V1.md#v1-066)
+prices state. [Joint range](history/V1.md#v1-065) can fix width.
 [Joint rounding](history/V1.md#v1-064) beats [sums](history/V1.md#v1-063).
-[Row balance](history/V1.md#v1-062) excludes alternatives. In a real linear model a
-[uniform fraction of recoverable gain](history/V1.md#v1-061)
-requires the same observation span as exact correction.
+[Row balance](history/V1.md#v1-062) and [uniform gain](history/V1.md#v1-061)
+constrain correction.
 At a matrix issue, [joint support](history/V1.md#v1-060)
 can separate two masks with identical pair overlaps. [Routing](history/V1.md#v1-059)
 changes the [width price](history/V1.md#v1-058). An ordinary
@@ -56,7 +56,7 @@ orders, products and release.
 **Missing.** Bound the gain still available in a trained graph
 under a realistic observation and issue budget.
 
-**Reviewed through.** [V1-066](history/V1.md#v1-066).
+**Reviewed through.** [V1-067](history/V1.md#v1-067).
 
 ## V2
 

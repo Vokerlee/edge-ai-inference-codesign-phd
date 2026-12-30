@@ -4,6 +4,11 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Stationary weights](results.md#stationary-matrix-weights-under-live-activation-scales)
+turn compatibility across inputs into a rank and cycle test. The
+[vector alternative](applications.md#one-signed-addition-per-shared-coordinate)
+identifies when a second source per lane replaces output slots.
+
 [Precision and delivery](results.md#precision-and-routing-at-a-vector-receiver)
 are linked by the downstream operation. In a
 [one-byte comparison](applications.md#one-byte-before-a-difference)

@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the same resident matrix serve every runtime scale pattern without splitting a reduction?
-- **Known.** [The broadcast alternative](../applications.md#one-stream-for-the-rgb-columns) changes its weights with the public peaks. It can lose its appeal when many positions reuse the same weights. Per-input feasibility does not settle a fixed design.
-- **Next.** Derive when a single weight preparation and a live integer recoding preserve all group contributions. Account for the activation path shared across a graph of readers, vector joins and reachable scale patterns. Compare ordinary integer scale folding and an independently adjusted weight panel.
-- **Stop.** Require a general synthesis or separation with a constructive control. Do not extend the RGB example by counting more variants.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can a feasible width test hide a second matrix product in the decoder?
+- **Known.** [Stationary rank](../results.md#stationary-matrix-weights-under-live-activation-scales) grants an arbitrary affine output transform. An invertible projection trivially passes the column test, even when recovery could be dense.
+- **Next.** Price output mixing across modes under the same resident matrix. Compare a dense transformation, a low-cost vector path and extra activation slots. Separate coefficient traffic from arithmetic lower bounds.
+- **Stop.** Require a general bound that changes a concrete implementation choice. Do not equate density with circuit complexity.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Exact control may change weights. | Derive the stationary case. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Shared inputs trade feeds for sums. | Include weight reuse. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | A stationary exchange is tight. | Establish practical reach. |
+| [V2 · Unity](ASSESSMENT.md#v2) | A rank test permits dense decoding. | Bound mixing. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Independent test missed. Broadcast separates. | Assess downstream utility. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Four joint returns can replace six. | Check transfer. |
 | [V5 · Application](ASSESSMENT.md#v5) | Graph cuts can price two scales. | Validate full service. |
