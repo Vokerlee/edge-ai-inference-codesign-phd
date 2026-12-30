@@ -14,7 +14,9 @@ connects the code range and group sizes to the number of partial vectors.
 It holds even if the program can reassign every input slot.
 [The trained test](../applications.md#four-moving-groups-in-a-value-projection)
 confirms the predicted obstruction. Independent paired scales still win
-against the floating reference on both blocks.
+against the floating reference on both blocks. The
+[relaxed problem](../results.md#the-price-of-relaxing-a-tiled-projection)
+optimizes selected bit losses and omissions under the same capacity.
 
 [The stationary argument](../results.md#stationary-matrix-weights-under-live-activation-scales)
 links the family of scales, common activation paths, result count and

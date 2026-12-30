@@ -54,7 +54,8 @@ can fail exact service even with unlimited batching.
 
 **Status.** consolidated
 
-**Conclusion.** A [late peak](history/V2.md#v2-215) can force near-raw storage.
+**Conclusion.** [Reference weights](history/V2.md#v2-218) can change the best
+relaxation. A [late peak](history/V2.md#v2-215) can force near-raw storage.
 [Pairs](history/V2.md#v2-214), [details](history/V2.md#v2-213),
 [centering](history/V2.md#v2-212) and [packets](history/V2.md#v2-211)
 price joint observations.

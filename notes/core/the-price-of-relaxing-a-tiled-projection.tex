@@ -1,0 +1,244 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\title{The price of relaxing a tiled projection\\
+\large A joint decision for weight error, activation bits and channel omission}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A missing scale boundary can force another reduction chunk for an
+exact matrix product~\cite{tile}. A program could instead change the
+activation codes. The choice should reflect both the downstream
+operations and the error already present in the weights. We derive
+the minimum loss over a declared set of numerical choices and all
+unary byte placements. In one example a change of reference removes
+the benefit of a second scale path.
+
+\section{What may change}
+
+An integer matrix $W$ has $n$ independent columns of magnitude at
+most seven entrywise. Each group, $A$ or $B$, is a set of input
+indices. Write $a=|A|$, $b=|B|$, $n=a+b$. The two public modes
+$t=0,1$ request $W D_t q$ with $D_0=I$ and $D_1$ multiplying group
+$B$ by two. Each $q_i$ ranges independently over the integers
+$-127,\ldots,127$.
+
+Before choosing the physical layout the designer selects one action
+per channel. Each action specifies a pair of numerical targets
+$f_{it}(q_i)$, one for each mode.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Action & Mode zero & Mode one\\
+\midrule
+Keep & $q_i$ & $q_i$\\
+Coarsen $i\in A$ & $q_i$ & $r(q_i)$\\
+Coarsen $i\in B$ & $r(q_i)$ & $q_i$\\
+Omit & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $r(x)=2\,\mathrm{sgn}(x)\lfloor |x|/2\rfloor$ rounds odd
+codes toward zero to an even integer. Coarsening affects the
+mode in which one factor of two can substitute for a copy.
+The implementation must return $W D_t f_t(q)$ exactly.
+
+There are $p$ chunks of capacity $C$ each and $n\le pC$. Each
+position has a stationary signed-byte weight column. Its signed
+input byte can be an arbitrary function of one original code.
+The code assignment and the function may change with the mode.
+Chunk results receive one scalar gain per partial vector and are
+added in output order with a possible public offset. All intermediate
+arithmetic is exact. This contract keeps the program common across
+output tiles. The error of changing the target is evaluated later.
+
+Let $m$ be the number of retained channels, including coarsened ones.
+Let $a_0,b_0$ count channels kept at full precision in the respective
+groups. These counts do not include coarsened channels.
+
+\newpage
+\section{Exact capacity after a numerical change}
+
+\begin{theorem}
+A program exists exactly when
+\[
+       m+\min_{0\le k\le p,\ k\ {\rm integer}}
+       \bigl(\pos{a_0-kC}+\pos{b_0-(p-k)C}\bigr)\ \le\ pC,
+       \qquad (x)_+=\max(x,0).
+\]
+When feasible, the left side is the minimum number of occupied
+positions across both modes.
+\end{theorem}
+\begin{proof}
+Fix the omitted coordinates at zero. In the graph of the two assignments
+from~\cite{tile} there are two vertices per retained channel. A position
+joins the codes it reads in the two modes or attaches to one vertex
+if it varies in just one mode. A tree with no singly attached position
+saves one slot relative to its vertex count. All other components need
+at least as many slots as vertices.
+
+Every tree that saves a slot contains both occurrences of each of its
+labels. To see this even after coarsening, take a linear combination
+of code differences at each vertex normalized to give unit difference
+of its target $f_{it}$. This is possible since every retained target is
+nonconstant in each mode. Choose the combination to give nonzero
+differences on all incident nonconstant byte functions. Excluding
+finitely many proper hyperplanes suffices. Eliminating the edges along
+the tree gives a dependence with nonzero coefficients among its target
+columns. Independence of the distinct columns of $W$ forces the pairing.
+
+At most $m-a_0-b_0$ trees involve coarsened channels. For the other
+trees use the affine subtree argument of~\cite{tile}. For clarity,
+the endpoint factors on every paired path are constant under
+variation of the differences. The ratios at internal vertices are
+constant. Splitting vertices by proportional difference lists leaves
+a paired subtree of affine bytes. All its nonzero slopes are $\pm1$.
+Thus among $k$ chunks with gain ratio of nonpositive exponent of two
+and $p-k$ with positive exponent, each tree entirely from $A$ needs
+a position in the first class, each entirely from $B$ one in the
+second. Here the exponent is the multiplicity of the prime two in
+the rational ratio. Rational gains suffice as in~\cite{tile}. The
+remaining tree count is at most
+$\min(a_0+b_0,b_0+kC,a_0+(p-k)C)$. Subtracting both counts from
+$2m$ gives the lower bound since at most one group overflows.
+
+For attainment give the first class gains $(1,1)$ and the second
+$(1/2,1)$. Full channels in their own class use weight columns
+$w_i$ and $2w_i$ respectively. Copy the full excess into the other
+class using the two positions of~\cite{tile}. A coarsened channel
+in its own class simply sends its target code. In the other class
+use $2w_i$ and the following inputs in modes zero and one:
+\[
+  i\in A:\ (q_i,r(q_i)/2),\qquad i\in B:\ (r(q_i)/2,q_i).
+\]
+Thus any spare position accepts either flexible channel. All bytes fit.
+\end{proof}
+
+\newpage
+\section{Selecting the channels from the graph}
+
+Let $H_t$ be a fixed linear reader, possibly a stack of several paths
+after the projection. For instance, fixed attention probabilities mix
+token responses linearly. A residual branch sharing the same inputs
+must be added to the coefficient map before taking absolute values.
+Here we write the realized map as $U_t f_t(q)$ with $U_t=H_t W D_t$.
+Let the desired reference be $Z_t q$. It can use the original weights,
+different downstream coefficients, or the same weights on unrounded
+codes. A common residual cancels from the difference.
+
+For nonnegative priorities $\lambda_{lt}$ on reader rows $l$ and
+modes $t$, use the sum of separate worst-case errors
+\[
+  \mathcal L=\sum_{l,t}\lambda_{lt}
+      \max_q \abs{(U_t f_t(q)-Z_t q)_l}.
+\]
+Each reader has its own worst input. This metric is useful for pricing
+separate row tolerances. It is not the maximum of a sum or an average
+over a dataset. For one action $z$ on input $i$ define
+\[
+ c_i(z)=\sum_{l,t}\lambda_{lt}
+    \max_{x\in\{1,126,127\}}
+       \abs{(U_t)_{li} f^z_{it}(x)-(Z_t)_{li}x}.
+\]
+Then $\mathcal L=\sum_i c_i(z_i)$. Indeed the error of each coordinate
+is odd in its code, so for a given row all signed maxima can be
+aligned. On positive codes within each parity class the error before
+absolute value is affine. The three endpoints therefore suffice.
+This keeps the cross effect of changing both weights and codes.
+
+\paragraph{The optimization.}
+For a fixed $k$ use the original counts $a,b$. At most one group
+overflows its allocation. Call that group $G$ (empty if neither
+overflows), write $o$ for the excess and put
+\[
+             g=(n+o-pC)_+ .
+\]
+An action earns the following credit toward $g$:
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Channel & Keep & Coarsen & Omit\\
+\midrule
+Inside $G$ & 0 & 1 & 2\\
+Outside $G$ & 0 & 0 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+For omitted set $P$ and coarsened set $F$, the capacity condition
+is $n-|P|+(o-|G\cap(P\cup F)|)_+\le pC$. Since $n\le pC$,
+this is equivalent to total credit at least $g$. If $D_i(h)$ denotes
+least cost for the first $i$ inputs to earn at least $h$, then
+\[
+ D_i(h)=\min_z\bigl\{c_i(z)+D_{i-1}((h-\mathrm{credit}_i(z))_+)\bigr\}.
+\]
+Initialize $D_0(0)=0$ and $D_0(h)=+\infty$ for $h>0$.
+Take the smallest $D_n(g)$ over allocations. This also permits
+a cost-reducing action with no credit. For a fixed allocation the
+work after pricing is $O(n(g+1))$.
+
+\newpage
+\section{What changes the hardware decision?}
+
+\paragraph{Same reference weights.}
+When $Z_t=U_t$, keeping a channel has zero cost and omitting costs
+at least 127 times coarsening. For a channel in $G$ list the first
+price $c_i(\mathrm{coarsen})$ and the second marginal price
+$c_i(\mathrm{omit})-c_i(\mathrm{coarsen})$. Outside $G$ list
+only the omission price. Take the $g$ cheapest marginal prices,
+breaking ties in favor of the first action on a channel. This is
+optimal since the two prices on each channel are nondecreasing.
+A restriction to coarsening alone simply removes omission prices.
+
+\paragraph{A width decision.}
+With $a=336$, $b=112$, $p=2$ and $C=256$, one chunk per type
+gives $o=80$ and $g=16$. The alternatives $k=0,2$ give gaps
+272 and 48 respectively. Thus at least 16 channels must change if
+only coarsening is allowed, and at least eight if omission is allowed.
+Both counts are attainable. For 16 coarsened $A$ channels, the second
+chunk carries 112 full $B$ inputs, 64 copied $A$ inputs twice and
+16 flexible inputs once. The count alone need not minimize the loss.
+
+\paragraph{Changing only the reference.}
+Let $W=I_4$, $A=\{1,2,3\}$, $B=\{4\}$, $p=C=2$ and take one
+reader $H=(1,2,3,4)$ with both mode priorities one. Each conventional
+allocation needs at least one credit. With $Z_t=H D_t$ coarsen the
+first channel at cost one. A split that permits separate gains for
+both groups within a chunk can keep every code at zero cost.
+
+Now set $Z_t=H\,\diag(1,126/127,1,1)D_t$. Keeping the second
+channel incurs error two in each mode. Coarsening it leaves error
+two in mode zero and reduces the other to $252/127$: the even
+endpoint 126 and odd endpoint 1 give the same magnitude. Every
+other channel attains zero cost by keeping it, and omission of the
+second is more expensive. Thus the unconstrained optimum already
+earns the missing credit at $k=1$. The ordinary and split programs
+tie at loss $2+252/127$. The capacity obstruction for unchanged codes
+has not moved. Its value for the specified reader has.
+
+\paragraph{Limits.}
+The comparison requires implementing a chosen projection before
+the reader. Fusing the reader into the matrix, taking advantage of
+input correlations, clipping to another grid or choosing actions
+from the actual inputs could improve the optimum. When attention
+scores depend on altered queries or keys, or the downstream map is
+nonlinear, the three-point price need not predict final accuracy.
+
+\small
+\begin{thebibliography}{1}
+\bibitem{tile} Core note 176, \textit{The exact tiling cost of two
+changing activation scales}. The assignment graph and its affine
+subtree, including arbitrary unary recoding.
+\end{thebibliography}
+\end{document}

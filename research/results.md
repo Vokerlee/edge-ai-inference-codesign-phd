@@ -7,6 +7,26 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## The price of relaxing a tiled projection
+
+[Proof](../notes/core/the-price-of-relaxing-a-tiled-projection.pdf) · [TeX](../notes/core/the-price-of-relaxing-a-tiled-projection.tex) ·
+[Allocation example](applications.md#sixteen-low-bits-or-eight-channels) ·
+[Exact tiling](results.md#the-exact-tiling-cost-of-two-changing-activation-scales)
+
+For two relative scales separated by a factor two, the program may
+keep a channel, coarsen it in one mode or remove it. Only full
+channels count toward the overflow of a chunk type. A flexible channel
+can move to any spare slot. Within this library the capacity test is
+both necessary and sufficient under arbitrary unary recoding.
+
+For several linear readers the sum of separate worst-case row errors
+has an exact three-point price per action. A covering recurrence finds
+the minimum over numerical changes and placements. With unchanged
+reference weights a sorted list of marginal prices suffices. A change
+of reference can make coarsening desirable even with spare capacity.
+This objective differs from task quality and permits a different
+worst input for each row.
+
 ## The exact tiling cost of two changing activation scales
 
 [Proof](../notes/core/the-exact-tiling-cost-of-two-changing-activation-scales.pdf) · [TeX](../notes/core/the-exact-tiling-cost-of-two-changing-activation-scales.tex) ·

@@ -8,6 +8,25 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Sixteen low bits or eight channels
+
+[Optimal relaxation](results.md#the-price-of-relaxing-a-tiled-projection) ·
+[Why the reference matters](applications.md#four-moving-groups-in-a-value-projection)
+
+For the two modes with 336 unchanged and 112 changing channels, two
+256-byte chunks fall short by 16 positions under exact execution.
+Coarsen 16 of the first group in the second mode, or drop eight of
+them entirely. Either count is minimal in its class. The folded
+coefficients can require more bits. These are alternatives for the
+specified pair of modes, without a claim that one such placement
+serves all four-quarter masks.
+
+A four-input construction gives a strict gain from a scale boundary
+with unchanged weights. Under a different reference the coarser choice
+already minimizes the loss without any placement constraint. The extra
+boundary then buys nothing. Check this ordinary program before valuing
+an exact implementation of a fixed grid.
+
 ## Four moving groups in a value projection
 
 [Report and frozen predictions](https://github.com/Vokerlee/tensor-inference-experiments/blob/b5512a830e0de49cf26a0a035566a7cb23fcf38f/reports/statistics/2026-12-30-scale-tiling/README.md) ·

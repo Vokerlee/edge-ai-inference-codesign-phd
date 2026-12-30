@@ -151,6 +151,7 @@ Step 173 derives the joint capacity of a matrix broadcast and prices extra input
 Step 174 derives a stationary width test, a rounded resource exchange and a tight vector replacement.
 Step 175 bounds how many returns must influence an output. A change to input ordering can remove dense recovery.
 Step 176 derives the exact extra input capacity of two changing scales after arbitrary tiling and unary byte recoding.
+Step 177 derives the least price of coarsening or omitting selected inputs to avoid another matrix chunk, including the reference weights.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -415,6 +416,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 174. [Stationary matrix weights under live activation scales](core/stationary-matrix-weights-under-live-activation-scales.pdf) · [TeX](core/stationary-matrix-weights-under-live-activation-scales.tex) | A rank criterion across live scales, a rounded exchange between four resources, the price of reuse and a one-addition alternative. |
 | 175. [The price of mixing stationary matrix results](core/the-price-of-mixing-stationary-matrix-results.pdf) · [TeX](core/the-price-of-mixing-stationary-matrix-results.tex) | Joint decoder support across two scales, the cost of fixed slots and an exact exchange of the two input streams. |
 | 176. [The exact tiling cost of two changing activation scales](core/the-exact-tiling-cost-of-two-changing-activation-scales.pdf) · [TeX](core/the-exact-tiling-cost-of-two-changing-activation-scales.tex) | A component argument prices unrestricted placement, including nonlinear copies. Intermediate group sizes can force another reduction chunk. |
+| 177. [The price of relaxing a tiled projection](core/the-price-of-relaxing-a-tiled-projection.pdf) · [TeX](core/the-price-of-relaxing-a-tiled-projection.tex) | Choose which activations to coarsen or omit after optimizing placement. A different weight reference can eliminate the benefit of a split. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

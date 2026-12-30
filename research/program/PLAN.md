@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). What is the least precision that software must surrender to avoid another reduction chunk?
-- **Known.** [Trained scale grouping](../applications.md#four-moving-groups-in-a-value-projection) confirms an exact capacity gap. The stronger quality prediction failed. A second scale path must compete with a program that can relax selected codes.
-- **Next.** Derive a joint price for coarsening, dropping channels and extending input capacity. Demand a constructive upper bound and a matching converse against free reassignment. Connect the choice to the downstream reader.
-- **Stop.** A surrogate loss is not final quality. If the certificate only covers one type of relaxation, state the strongest counterexample outside it.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a scale change within a reduction chunk use the existing integer accumulator and ordinary suffix additions?
+- **Known.** [Relaxation](../results.md#the-price-of-relaxing-a-tiled-projection) can remove the need for a split. For an exact receiver, [three ordinary chunks](../applications.md#four-moving-groups-in-a-value-projection) still compete with two split chunks.
+- **Next.** Price the state that must survive a change of scale. Include a construction using spare accumulator bits, loss of a low bit as a control, the common result bus and a retiled ordinary path.
+- **Stop.** Require a general criterion that decides whether a second partial register is necessary. A bit count does not establish a timing advantage or useful end quality.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Two-scale tiling transfers. | Price the loss. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Recovery depends on routing. | Include relaxed codes. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Reference weights price relaxation. | Check nonlinear readers. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Scale fit predicted, quality missed. | Compare final quality. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Four joint returns can replace six. | Check transfer. |
-| [V5 · Application](ASSESSMENT.md#v5) | Graph cuts can price two scales. | Validate full service. |
+| [V5 · Application](ASSESSMENT.md#v5) | A split can save a chunk. | Price the boundary. |
 
 ## From a fixed issue count to a device choice
 
