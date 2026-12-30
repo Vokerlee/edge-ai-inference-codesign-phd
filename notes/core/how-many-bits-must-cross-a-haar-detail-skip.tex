@@ -1,0 +1,336 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{Minimum record widths for a Haar detail skip\\
+\large An exact record width from the graph of consumers}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A downsampling block may use the coarse component immediately
+and retain the three detail components for a much later convolution.
+Those details come from the same four samples. We derive the shortest
+fixed-width local record preserving a specified worst error, including
+the case where only the later convolution results matter. The minimum
+changes when another consumer also needs the coarse component.
+
+\section{Source, reader and comparison}
+
+In one channel take the four entries $x$ of a $2\times2$ block in
+row order. Work in units where $x\in[-1,1]^4$. Any known common
+scale is external to the comparison. For unnormalized Haar details
+write
+\[
+  y=Bx,\qquad
+  B=\begin{pmatrix}
+  1&1&-1&-1\\
+  1&-1&1&-1\\
+  1&-1&-1&1
+  \end{pmatrix}.
+\]
+An orthonormal transform divides these values by two and rescales
+the tolerances by the same factor. The omitted coarse value is
+$\mathbf1^\top x$. Since $B\mathbf1=0$ and $BB^\top=4I_3$, two
+blocks have the same details exactly when they differ by a common
+shift. Thus a shared rounding offset~\cite{grid} would disappear
+here. We can do better than retaining the original four labels.
+We encode what the future reader can distinguish.
+
+Let $p\ge2$ be an integer and $L=2^p$. Uniform $p$-bit midpoint
+quantization of each input bounds each scalar error by $1/L$.
+Each detail then has worst absolute error $4/L$. The same bound
+comes from directly quantizing each detail with $p$ bits on
+$[-4,4]$. We compare all fixed-width records against that bound.
+The high and low bands may not borrow information from one another.
+
+\begin{theorem}\label{main}
+On the full source box, the minimum record width permitting
+$\|\widehat y-y\|_\infty\le4/L$ is exactly $3p-1$ bits.
+The encoder and decoder may be arbitrary. A code attaining the
+minimum recovers exactly the labels of three ordinary scalar
+midpoint quantizers with the tie convention below.
+\end{theorem}
+
+\section{Geometry and lower bound}
+
+The attainable triples form the body
+\[
+  D=\{y\in\mathbb R^3: |y_i|+|y_j|\le4\text{ for }i\ne j\}.       \tag{1}
+\]
+Indeed all solutions of $Bx=y$ have the form $B^\top y/4+t\mathbf1$.
+A common translation puts them in $[-1,1]^4$ exactly when the
+largest and smallest entries of $B^\top y/4$ differ by at most two.
+The six pair differences are $(y_i\pm y_j)/2$ up to sign, giving (1).
+
+The central cube $[-2,2]^3$ has volume 64. Outside it just one
+coordinate has magnitude above two. Each of the six outer pieces
+has volume $\int_2^4 4(4-t)^2\,dt=32/3$. Thus $D$ has volume 128.
+
+\begin{lemma}\label{strict}
+If $N$ axis-aligned boxes with side lengths at most $d_1,d_2,d_3$
+cover $D$, then $N d_1 d_2 d_3>128$.
+\end{lemma}
+
+\begin{proof}
+Volume gives a weak inequality. In equality all closed boxes
+would have full prescribed volume and lie inside $D$. Any portion
+strictly outside would have positive volume. A supporting plane
+$y_1+y_2=4$ intersects a contained box in at most a line segment.
+Finitely many such segments cannot cover the positive-area facet.
+\end{proof}
+
+All inputs assigned the same record must have details in a cube
+of side $8/L$ around their common reconstruction. Thus
+$N>128/(8/L)^3=L^3/4=2^{3p-2}$. The strict inequality excludes
+one entire bit even for a nonlinear code.
+
+\section{Construction with an unchanged scalar decoder}
+
+For each $y_i$, round $Ly_i/4$ to the nearest odd integer $j_i$
+of magnitude at most $L-1$. Break ties towards smaller magnitude
+and use $+1$ at zero. The reconstructed detail is $4j_i/L$.
+For any two indices,
+\[
+                        |j_i|+|j_k|\le L.                       \tag{2}
+\]
+Rounding can increase the sum of magnitudes by at most two.
+The sum is even. Equality at $L+2$ would require two outward
+ties and equality in (1). Both outward ties can occur only at
+two zeros, which cannot saturate (1). Conversely every triple
+in (2) is reached by taking $y=4j/L$ in (1).
+
+Let $m=L/4$. The central region $|j_i|<L/2$ has $(2m)^3$ signed
+triples. In an outer region the unique large coordinate has six
+choices of axis and sign and magnitude $L-(2r-1)$ for some
+$r=1,\ldots,m$. Each remaining coordinate has $2r$ choices.
+Hence the exact number of triples is
+\[
+        N_p=(2m)^3+6\sum_{r=1}^m(2r)^2
+            =L^3/4+3L^2/4+L\ \le\ L^3/2.                      \tag{3}
+\]
+The last inequality is equivalent to $(L-4)(L+1)\ge0$.
+This proves Theorem~\ref{main}. Use an ordinary mixed-radix
+index in the central cube, followed by the outer blocks in
+order of $r$, axis and sign. Within each outer block index the
+two remaining labels in increasing order with radix $2r$. The
+inverse locates the block and reverses the two divisions.
+The reader can use the signed $p$-bit digits $k_i=(j_i-1)/2$
+with the same affine reconstruction $4(2k_i+1)/L$ as for three
+separate fields. No additional product or variable shift is needed
+for the packing itself.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$p$ & Reachable triples & Four input fields & Three detail fields & Minimum bits\\
+\midrule
+2 & 32 & 8 & 6 & 5\\
+3 & 184 & 12 & 9 & 8\\
+4 & 1,232 & 16 & 12 & 11\\
+6 & 68,672 & 24 & 18 & 17\\
+\bottomrule
+\end{tabular}
+\end{center}
+All widths are bits per independently addressed four-sample block.
+At four bits a full inverse table has $2^{11}$ entries of 12 bits,
+or 3,072 bytes before physical alignment or replication. Across
+many blocks joint packing can beat the local integer width.
+
+\section{When the convolution alone enforces this width}
+
+Index independent four-sample blocks by $u=1,\ldots,n$.
+An encoder sees only its own block. The fixed field width $b$ is
+common to all blocks, though their encoders may differ. The decoder
+may use every field jointly. Suppose the only requests are
+\[
+  z_{hj}=\sum_u a_{hju} y_{uh},
+   \quad |\widehat z_{hj}-z_{hj}|\le\frac4L\sum_u |a_{hju}|,
+   \qquad h=1,2,3.                                             \tag{4}
+\]
+Here $h$ selects one band, $j$ selects a filter and output site,
+and the coefficients include any known static scales.
+These are the worst error budgets obtained by propagating the
+input midpoint bounds through the linear operator.
+For each band define the cone of nonnegative combinations of its
+absolute rows,
+\[
+   K_h=\left\{\left(\sum_j\lambda_{hj}|a_{hju}|\right)_{u=1}^n:
+                 \lambda_{hj}\ge0\right\}.
+\]
+
+\begin{theorem}\label{consumer}
+If $K_1\cap K_2\cap K_3$ contains a nonzero vector, the minimum
+common field width for (4) is still $3p-1$ bits.
+\end{theorem}
+
+\begin{proof}
+For each block and band let $d_{uh}$ be the largest span of
+that detail among inputs with the same local field. For a fixed
+row the local pairs attaining these spans can be oriented according
+to the coefficient signs and chosen independently. The whole
+record is then identical for two inputs differing by up to
+$\sum_u |a_{hju}|d_{uh}$ in that row. Taking limits if suprema
+are unattained gives
+\[
+          \sum_u |a_{hju}| d_{uh}\le(8/L)\sum_u|a_{hju}|.
+\]
+For a common nonzero vector $\rho$ in the cones, combine these
+inequalities in each band and sum over bands. Some $u$ with
+$\rho_u>0$ has $\sum_h d_{uh}\le24/L$. Its record cells cover
+$D$ by boxes of sides $d_{u1},d_{u2},d_{u3}$. By Lemma~\ref{strict}
+and the arithmetic-geometric mean inequality,
+$128<2^b\prod_h d_{uh}\le2^b(8/L)^3$.
+The construction in (3) attains the resulting bound by the
+triangle inequality.
+\end{proof}
+
+The filters need not agree. For example take a sign matrix $H$
+of order $n$ with orthogonal columns and apply one copy to each
+band. All absolute rows equal $\mathbf1$. The composed matrix on
+the original samples is $H\otimes B$ up to permutations. Its
+uniform row second moment has largest eigenvalue $4/3$ since
+$B^\top B$ has eigenvalues $4,4,4,0$. Thus the same graph also
+meets the sign condition in~\cite{grid} for the discrete comparison
+below. When only one band is requested, $p$ bits suffice. Failure
+of the cone test by itself gives no conclusion.
+
+\section{A zero-preserving quantizer and the price of ties}
+
+A detail vanishes on a constant block. To keep zero exactly, let
+$s=2^{p-1}-1$ and round $s y_i/4$ to a nearest integer $q_i$
+in $[-s,s]$. Reconstruct $4q_i/s$. The error budget is now $2/s$,
+larger than $4/L$. A comparison between packings must hold the
+quantizer fixed.
+
+\begin{theorem}\label{signed}
+For $p\ge4$ with ties towards zero, $3p-2$ bits are necessary
+and sufficient for this budget, even with arbitrary decoding.
+The same minimum applies under the common-cone condition with
+$2/s$ in place of $4/L$ in (4). At $p=4$, preserving the exact
+labels of round-to-nearest with ties to even instead takes eleven
+bits on the full box.
+\end{theorem}
+
+\begin{proof}
+With inward ties the attainable indices are exactly those with
+$|q_i|+|q_j|\le s$ by the argument for (2). The central cube
+has $s^3$ triples. If one magnitude exceeds $(s-1)/2$, the other
+two each have $1,3,\ldots,s$ choices according to its value. Hence
+\[
+  N'_p=s^3+6\sum_{a=0}^{(s-1)/2}(2a+1)^2=2s^3+3s^2+2s.
+\]
+The volume argument gives a strict lower bound of $2s^3$ labels,
+also in the convolution proof with local spans averaging at most
+$4/s$. For $s\ge7$ we have
+\[
+    2^{3p-3}=(s+1)^3<2s^3<N'_p\le 2(s+1)^3=2^{3p-2}.
+\]
+Thus the same central and outer indexing scheme attains the
+minimum. At $p=4$ the 847 triples fit ten bits and the inverse
+needs only three signed four-bit integers, including zero.
+
+Now take $s=7$ and resolve ties to even. Every previous triple
+is still attained at its center. An additional pair can have
+magnitudes summing to eight only if both components round outwards
+at an exact half step. Both results must be even. Thus the extra
+triples have two magnitudes of four and a third of at most four,
+or a six and at least one two with both smaller magnitudes at most
+two. Each is attainable by moving each nonzero magnitude half
+a step towards zero before rounding if even, leaving odd ones
+unchanged. This puts all pair sums at most seven. Counting positions
+and signs gives
+\[
+    847+\underbrace{3\cdot 2^2\cdot7+2^3}_{\text{two or three fours}}
+        +\underbrace{6(5^2-3^2)}_{\text{one six and at least one two}}
+        =1,035>2^{10}.
+\]
+This last exclusion concerns exact labels. Both tie rules satisfy
+the same absolute error budget. The set added by ties has zero
+volume, but its labels must fit in a worst-case fixed record.
+\end{proof}
+
+For example, the scaled triple $(3.5,3.5,3.5)$ comes from
+$x=(1,-1,-1,-1)$ at $s=7$. The two tie rules give $(3,3,3)$
+and $(4,4,4)$. A packer cannot silently substitute one for the
+other when reproducing an existing integer program. Finite
+precision in the transform or scale calculation can also change
+which boundary cases occur.
+
+\section{Changing the source or adding a reader}
+
+\paragraph{A byte source at the stricter midpoint budget.}
+For a direct comparison with~\cite{grid}, take the 256 odd codes
+from $-255$ to $255$. Now the four-bit input radius is 15,
+so the detail budget is 60. Each triple satisfies
+$|y_i|+|y_j|\le1020$. Round each $y_i/120$ to a nearest integer
+$\nu_i$, resolving ties towards zero. Then $|\nu_i|\le8$ and
+$|\nu_i|+|\nu_j|\le9$. Counting as above gives at most
+\[
+            9^3+6(9^2+7^2+5^2+3^2)=1,713
+\]
+triples. This again takes eleven bits. The 17 possible values
+of each $\nu_i$ no longer fit one signed four-bit lane.
+If the original four input lanes are available instead, put
+$v=B^\top \nu$. Its entries have equal parity and span at most 18.
+The four integers $k_i=(v_i-\min v)/2-4$ lie in $[-4,5]$, and
+$60Bk=120\nu$. This inverse needs four lanes and a common scale.
+
+For necessity, the number of attainable triples is
+$256^4-255^4$: translate the minimum sample to $-255$,
+obtaining a unique representative. All three details in each
+triple are congruent modulo four and are even. In intervals of
+lengths $d_1,d_2,d_3$ their count is at most
+$2\prod_h(1+d_h/4)$, by the two possible common residues.
+For one block, or for the block selected in the proof of
+Theorem~\ref{consumer} using 120 in place of $8/L$,
+$\sum_h d_h\le360$. Thus each record accounts for at most
+$2\cdot31^3$ triples and $2^{10}\cdot2\cdot31^3<256^4-255^4$.
+Eleven bits are necessary. On the sign example with even $n$,
+the interval-plus-sums class in~\cite{grid} needs more than
+$55/4$ bits per block on average, even allowing groups to cross blocks.
+
+\paragraph{A coarse request at the same cut.}
+Return to the continuous box and now require the coarse value too,
+at error $4/L$. Adding the row of ones gives the order-four
+Hadamard matrix of determinant magnitude 16. The output body
+has volume $16\cdot2^4=256$. A finite cover by cubes of side
+$8/L$ needs strictly more than $L^4/16$ cubes, since the body
+again has oblique facets. Thus at least $4p-3$ bits are necessary.
+For $p=4$ the same source now requires at least 13 bits. If the
+coarse value is already available as decoder side information
+the preceding lower bounds must be reconsidered.
+
+\section{Application boundary}
+
+WaveDiff~\cite{wave} has a frequency-aware generator branch which
+retains three Haar details while the coarse feature continues.
+Its later grouped convolution reads one band per output row.
+The upper bound (4) applies to that linear pattern with a common
+bounded source scale and the stated error criterion. The source
+box, quantizers and record are proposed here. Checking the cones
+for particular weights is a separate step. A downstream inverse
+transform can combine errors across bands. The theorem does not
+establish final image quality, timing, or necessity for a restricted
+distribution of trained features. Its bit-exact packing statement
+compares with the same three quantized fields and tie convention,
+not with the original floating-point network.
+
+\small
+\begin{thebibliography}{2}
+\bibitem{grid} \textit{Choosing a shared grid before activation
+rounding}. Core note 163. Scalar labels, signed sums and joint rounding
+on a byte box.
+\bibitem{wave} H. Phung, Q. Dao and A. Tran.
+\href{https://arxiv.org/html/2211.16152v2}{Wavelet Diffusion Models
+Are Fast and Scalable Image Generators}. CVPR 2023, Figs. 3--4.
+\href{https://github.com/VinAIResearch/WaveDiff/blob/f1ad48bbc7a8bb95fc90f87e7811ac2513a4411e/score_sde/models/layerspp.py#L378-L405}{Generator block}
+and \href{https://github.com/VinAIResearch/WaveDiff/blob/f1ad48bbc7a8bb95fc90f87e7811ac2513a4411e/score_sde/models/ncsnpp_generator_adagn.py#L774-L779}{skip producer}
+at revision \texttt{f1ad48b}.
+\end{thebibliography}
+\end{document}

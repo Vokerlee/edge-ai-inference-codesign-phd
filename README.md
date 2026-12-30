@@ -65,6 +65,10 @@ sum is omitted, refining the rest can increase the worst final error.
 [A one-byte comparison](research/applications.md#one-byte-before-a-difference)
 identifies when changing weights or moving a sum changes the choice.
 
+[Haar detail records](research/results.md#minimum-record-widths-for-a-haar-detail-skip)
+have an exact local width. Three four-bit fields can fit in eleven
+bits with the same decoded labels. A coarse reader changes the bound.
+
 [Choosing a grid before rounding](research/results.md#choosing-a-shared-grid-before-activation-rounding)
 costs 27 bits for eight channels on a sign-matrix family. At the same
 row limits even variably sized scalar intervals with exact disjoint

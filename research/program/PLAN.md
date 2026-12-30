@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can the downstream graph remove both the selector and the correction while preserving the packet advantage?
-- **Known.** [The grouped code](../applications.md#paying-for-the-grid-choice) can require additional terms after the product. A common shift is hidden only if the downstream operations cannot distinguish it.
-- **Next.** Derive a condition for removing the grid phase. Test if a finite four-channel record still beats scalar labels with sums under exactly the same receiver. Charge the inverse and the matrix fields.
-- **Stop.** Require an explicit packet, a separation and a counterexample. Do not equate packet width with arithmetic width.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a smaller detail field change a storage decision at the actual live depth of an image generator?
+- **Known.** [Exact local widths](../applications.md#saving-detail-planes-for-a-later-convolution) preserve quantized labels. A 2 MiB limit is relevant only if its location and competing uses are named.
+- **Next.** Derive live records from pinned graph sources. Compare ordinary fields, joint records and a strong packed alternative. Charge scales, indexing and access granularity. Test whether the decision survives another legal schedule.
+- **Stop.** Require a capacity threshold and a control that can remove it. Distinguish a dedicated reservation from shared memory, and payload from service. Then reassess the argument.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Joint rounding can beat exact sums. | Price decoding. |
-| [V2 · Unity](ASSESSMENT.md#v2) | A shared choice controls the errors. | Can the graph hide its cost? |
+| [V2 · Unity](ASSESSMENT.md#v2) | A hidden shift sets local width. | Test storage under live use. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | All six exact-sum records overflow. | Test a constructive prediction. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
-| [V5 · Application](ASSESSMENT.md#v5) | Retiling can erase a correction gain. | Bound live service. |
+| [V5 · Application](ASSESSMENT.md#v5) | An exact skip field is available. | Bound the live stack. |
 
 ## From a fixed issue count to a device choice
 
