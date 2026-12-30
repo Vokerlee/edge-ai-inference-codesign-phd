@@ -7,6 +7,28 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Unknown threshold radius
+
+[Rule and proof](../notes/core/the-price-of-an-unknown-comparison-threshold.pdf) · [TeX](../notes/core/the-price-of-an-unknown-comparison-threshold.tex) ·
+[Two-way control](#exchange-before-a-quantized-return)
+
+Let two partials independently span the integers from −M to M.
+Each encoder returns a word with W possible values. The shared
+consumer needs an exact comparison with any integer threshold
+in [−h,h], chosen after encoding, with 0 ≤ h ≤ M.
+Independent encoders need W ≥ 2M+1. One internal bit suffices
+exactly when W ≥ M+h+1. It selects an offset. The second
+encoder clips its shifted word. Adding the two words preserves
+every required decision without exposing the internal bit.
+
+Use the union of threshold sets for a late reader choice
+on a common input domain. With M = 65024 and 16-bit words,
+even and odd thresholds in [−512,512] separately need one
+internal bit each. Their union needs two. For an interval
+the last one-bit radius is 511. This result uses a fixed
+partition and complete support. A peak alone does not
+establish the lower bound. Sparse thresholds can cost less.
+
 ## Exchange before a quantized return
 
 [Proof and encoding](../notes/core/how-a-late-reader-changes-the-link-between-matrix-halves.pdf) · [TeX](../notes/core/how-a-late-reader-changes-the-link-between-matrix-halves.tex) ·

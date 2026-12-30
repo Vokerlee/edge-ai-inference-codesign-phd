@@ -1,0 +1,203 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\clip}{\operatorname{clip}}
+\setlength{\emergencystretch}{2em}
+\title{The price of an unknown comparison threshold\\
+\large A synthesis rule for two local reductions and a shared reader}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Two partial sums must leave a matrix unit before a downstream
+operation selects a threshold. A local message may help the
+two encoders choose compatible words. Only the words reach the
+consumer. We derive the exact threshold uncertainty that one
+internal bit can accommodate and construct a decoder that
+does not see that bit.
+
+\section{From readers to threshold sets}
+
+Let $I=[-M,M]\cap\Z$ with $M$ a positive integer. Two units
+hold $a,b\in I$, with every pair possible. Each returns one
+word from an alphabet of size $W$ at a fixed deadline. The
+decoder must answer $[a+b\ge t]$ for any $t$ in a nonempty
+set $\Theta$ of integer thresholds that can be revealed later.
+The decoder knows the requested $t$. Both encoders know
+$\Theta$ but cannot use the late selection. The interface
+has no further access to the partial sums.
+
+This model includes the exact output of a monotone integer
+quantizer. Take its thresholds to be the integer inputs at
+which the output changes. Knowing the comparison outcomes
+determines the quantizer value. Conversely the exact value
+determines which thresholds were crossed. For several such
+readers use the union of their threshold sets if the same
+two words must serve all of them. The union is also required
+if just one reader will be selected after the deadline and
+every selection remains possible on every input pair.
+If the selection is known before encoding, the encoders can
+specialize. Correlated selections and approximate acceptance
+can invalidate this equivalence.
+
+A single streaming reduction can be studied by the
+distinctions needed later~\cite{monotone}. Here there are
+two local encoders. With one bit the first sends a bit to
+the second, then both return their words. The direction is
+fixed in advance. The bit is hidden from the decoder.
+Swapping the units is immaterial for the symmetric domains.
+
+\section{A counting test and its matching construction}
+
+For any nonempty set $S\subseteq I$ of first partials giving
+the same internal message, the second encoder must distinguish
+at least
+\begin{equation}\label{test}
+   1+\abs{(\Theta-S)\cap[-M+1,M]}
+\end{equation}
+values, where $\Theta-S=\{t-a:t\in\Theta,\ a\in S\}$.
+Indeed as $b$ increases by one, the vector of answers indexed
+by $a\in S$ and $t\in\Theta$ changes exactly at these boundaries.
+All coordinates are monotone, so no earlier vector returns.
+For each difference between two vectors, fixing one witnessing
+$a$ gives the same first word and different required answers.
+The second word must separate the vectors. This argument also
+works for raw local inputs by choosing one realization per sum.
+
+\begin{theorem}\label{interval}
+Suppose $\Theta=[-h,h]\cap\Z$ with $0\le h\le M$.
+Independent words suffice exactly when $W\ge 2M+1$.
+At most one internal bit suffices exactly when
+\[
+                        W\ge M+h+1 .
+\]
+\end{theorem}
+\begin{proof}
+With no communication, even the threshold zero distinguishes
+every pair of first values by fixing the second input to
+negate the larger first value. Returning each partial
+verbatim attains the bound.
+
+One of two message classes contains at least $M+1$ elements.
+Within $I$, expanding $-S$ by one integer on both sides
+adds at least one site until the whole interval is covered.
+This follows from connectivity of the path on $I$, even for
+a disconnected $S$. After $h$ steps the expansion contains
+at least $M+1+h$ sites. Removing the left endpoint loses
+at most one. Equation~\eqref{test} proves necessity.
+
+For sufficiency let the message specify the offset
+\[
+      d=\begin{cases}M,&a<0,\\h,&a\ge0.\end{cases}
+\]
+Return $L=a+d$ and $R=\clip(b-d,-M-h,0)$, where clipping
+projects onto the indicated interval. The two word domains
+are $[0,M+h]$ and $[-M-h,0]$. The latter can be sent with
+a fixed bias. Return the decision $[L+R\ge t]$.
+
+When $a<0$, only the lower clip can change the sum. Then
+$L\le M-1$ and both sums are at most $-h-1$. When $a\ge0$,
+only the upper clip can intervene. Then $L\ge h$ and both
+sums are at least $h$. In all other cases $L+R=a+b$.
+Thus every threshold in the interval is answered exactly by
+one decoder, including at the endpoints. It never uses $d$.
+\end{proof}
+
+The count alone would allow incompatible decoding tables
+for the two message classes. The offset and clipping
+construction proves that the same returned pair can be
+interpreted consistently across both classes.
+
+\section{The cost of revealing a choice late}
+
+For a complete decision between zero, one and two bits use
+the simultaneous exchange of~\cite{link}. A sufficient range
+test is the existence of an even $m$ dividing $M$ with
+\[
+             M+M/m+1<W,\qquad M+m/2<W .
+\]
+For completeness, write $a+M=2mk+mi+z$ and $b+M=2l+j$
+with $0\le z<m$ and bits $i,j$. Exchange the bits in
+opposite directions. Return $P=(m+1)k+z+j$ and
+$Q=l+(m/2)i$. At $k=M/m$ one has $z=i=0$, so the range
+test covers the last word as well. Since $z+j\le m$,
+the consumer recovers the sum as
+\[
+      2m\lfloor P/(m+1)\rfloor+(P\bmod(m+1))+2Q-2M .
+\]
+Under this range test the following table is exact for
+contiguous uncertainty. Costs count total internal bits per
+column with fixed allocations and one simultaneous round.
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Word alphabet & Minimum bits & One implementation\\
+\midrule
+$W\ge2M+1$ & 0 & Return the two partials\\
+$M+h+1\le W<2M+1$ & 1 & Offset and clip\\
+$W<M+h+1$ & 2 & Exchange two digits\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row asserts the minimum total width. Some threshold
+sets might also permit two bits in one direction. For $h=M$
+fixing the first value at zero forces the second word to
+distinguish all $2M+1$ values. Thus, when $W<2M+1$,
+no one-way message of any length suffices in this case.
+
+\paragraph{A realizable boundary.}
+Fix the input partition. Give each half 128 independent
+signed samples in $[-127,127]$ with weights of magnitudes
+one, four and five in counts 1, 124 and 3. Their absolute
+sum is 512. The unit tap supplies every integer in
+$[-127,127]$. Adding one further tap at a time gives
+overlapping translated intervals, so the exact domain is
+$I$ with $M=65024$. With $W=65536$ and $m=256$ the two-bit
+range test holds. The last one-bit radius is $511$.
+At radius $512$ the exact cost is two. Using only the
+peak magnitude without checking the absence of holes
+would not prove this boundary.
+
+\paragraph{Two readers.}
+Split the threshold set $[-512,512]\cap\Z$ into even and odd
+members. If the parity $p\in\{0,1\}$ is known early, send
+$a\bmod 2$ to the second unit. Return
+\[
+    \left\lfloor a/2\right\rfloor,\qquad
+    \left\lfloor (b+(a\bmod 2)-p)/2\right\rfloor .
+\]
+Both fit signed 16-bit words. Their sum is
+$\lfloor(a+b-p)/2\rfloor$, which suffices for every threshold
+$2k+p$ by comparing to $k$. Each reader needs at least one
+bit because its threshold zero or one distinguishes every
+first value. If the parity becomes known only at the
+consumer, the same words must handle their union and the
+cost rises to two. The worst cost of the readers taken
+separately underestimates the joint requirement.
+
+\paragraph{Interpretation.}
+An early control can reveal just the parity class while
+leaving the actual threshold unspecified. The prediction
+compares one local bit with two under fixed return fields.
+Moving the control earlier may itself require a message
+or a stall. This result gives a budget for that alternative.
+It does not establish a timing benefit. The full interval
+example uses a fixed partition different from the one
+in~\cite{link}. An optimized reassignment of raw operands,
+cross-column coding, repeated communication or a late
+second read would need its own comparison.
+
+\begin{thebibliography}{2}
+\bibitem{monotone} \textit{How a nonlinear receiver determines memory
+during a reduction.} Core note 11. Late distinctions in one stream.
+\bibitem{link} \textit{How a late reader changes the link between
+matrix halves.} Core note 137. Simultaneous digit exchange and the
+separate-encoder lower bound.
+\end{thebibliography}
+\end{document}

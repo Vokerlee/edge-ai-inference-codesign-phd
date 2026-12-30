@@ -54,9 +54,9 @@ selector example cannot settle those premises.
 
 **Conclusion.** Later readers can expose discarded bits or break cancellation.
 [Reader alignment](history/V2.md#v2-203) can force rank.
-[Input paths](history/V2.md#v2-204) price position-dependent errors. [Producer order](history/V2.md#v2-177)
-can protect a group without extra general traffic if the receiver
-leaves an acceptable choice for the end.
+[Input paths](history/V2.md#v2-204) price varying errors.
+[Late thresholds](history/V2.md#v2-205) can cost more together.
+[Order](history/V2.md#v2-177) can protect a group.
 [Joins](history/V3.md#v3-016) can erase reader distinctions.
 [Release](history/V2.md#v2-178) prices row order.
 [One global event](history/V2.md#v2-179) connects the legal crossing

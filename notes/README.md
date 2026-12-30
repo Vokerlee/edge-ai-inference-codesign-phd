@@ -112,6 +112,7 @@ Step 134 tests which filter directions must survive a tolerance on the rounded o
 Step 135 uses the site access graph when an affine replacement can change by position.
 Step 136 trades reduction depth for array width while allowing cached input forms.
 Step 137 derives the required exchange between the two reductions from the receiving operation.
+Step 138 prices the uncertainty left about a threshold when two words must serve several readers.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -337,6 +338,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 135. [From rounded output slack to a spatial issue bound](core/from-rounded-output-slack-to-a-spatial-issue-bound.pdf) · [TeX](core/from-rounded-output-slack-to-a-spatial-issue-bound.tex) | A spanning forest of input sites turns error limits after the reader into a lower bound without requiring a stationary replacement. |
 | 136. [When reshaping a matrix array cannot replace a second return](core/when-reshaping-a-matrix-array-cannot-replace-a-second-return.pdf) · [TeX](core/when-reshaping-a-matrix-array-cannot-replace-a-second-return.tex) | A delivery cap forces a basis. Counting its uses excludes all fixed single-direction rectangles for a filter family. Two independent blocks match the paired control. |
 | 137. [How a late reader changes the link between matrix halves](core/how-a-late-reader-changes-the-link-between-matrix-halves.pdf) · [TeX](core/how-a-late-reader-changes-the-link-between-matrix-halves.tex) | A known shift needs one internal bit in the example. A late comparison requires both directions. Two simultaneous bits recover the sum. |
+| 138. [The price of an unknown comparison threshold](core/the-price-of-an-unknown-comparison-threshold.pdf) · [TeX](core/the-price-of-an-unknown-comparison-threshold.tex) | A sharp radius test selects a one-bit encoding. Two individually feasible threshold sets can fail together when the choice is late. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

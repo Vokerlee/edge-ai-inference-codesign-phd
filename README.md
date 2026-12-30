@@ -15,6 +15,9 @@ or one bit in each direction. Even two one-bit comparisons
 can require different links when one threshold arrives late.
 The proof gives a narrow interface proposal and a competing
 schedule when latency can increase.
+[The threshold rule](research/results.md#unknown-threshold-radius)
+determines when one internal bit suffices, even if the decoder
+never sees it.
 
 ### When do final codes determine a hardware requirement?
 

@@ -73,10 +73,8 @@ and [histograms](history/V2.md#v2-191) price spatial order.
 
 [Repair](history/V2.md#v2-195) and [issues](history/V2.md#v2-196)
 constrain [memory](history/V2.md#v2-197).
-[Overlap](history/V2.md#v2-198) can forbid early work.
-[Fusion](history/V2.md#v2-199) can retain all values.
-[Mixing](history/V2.md#v2-200) sets scale precision.
-[Late sums](history/V2.md#v2-201) set exact width.
+[Overlap](history/V2.md#v2-198) limits early work. [Fusion](history/V2.md#v2-199) can retain all.
+[Mixing](history/V2.md#v2-200) and [sums](history/V2.md#v2-201) set widths.
 
 **Basis.** [Approximation](../results.md#distortion-under-limited-early-memory),
 [scale choice](../results.md#scale-choice-across-a-stream-boundary),
@@ -94,10 +92,11 @@ constrain [memory](history/V2.md#v2-197).
 [Ties](history/V2.md#v2-202) force equality in one regime.
 [Slack](history/V2.md#v2-203) can force rank.
 [Paths](history/V2.md#v2-204) cover varying rows.
+[Late choice](history/V2.md#v2-205) can cost an extra bit.
 
 **Missing.** Joint batching under slack.
 
-**Reviewed through.** [V2-204](history/V2.md#v2-204).
+**Reviewed through.** [V2-205](history/V2.md#v2-205).
 
 ## V3
 
