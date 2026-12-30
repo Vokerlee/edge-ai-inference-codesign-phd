@@ -31,7 +31,8 @@ for both favorable and unfavorable revisions.
 ## V1
 
 **Answer.** [Isolation](history/V1.md#v1-053) separates returns.
-[Dense blocks](history/V1.md#v1-054) can tie.
+[Dense](history/V1.md#v1-054) ties change under
+[staged retiling](history/V1.md#v1-055).
 [A sum](history/V1.md#v1-052) beats one observation.
 [Unresolved maxima](history/V1.md#v1-051) fix a packet alphabet.
 [Releases](history/V1.md#v1-050) price a second return.
@@ -56,9 +57,9 @@ admit a packing test.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Routing beyond common directions.
+**Missing.** Fusion and routing.
 
-**Reviewed through.** [V1-054](history/V1.md#v1-054).
+**Reviewed through.** [V1-055](history/V1.md#v1-055).
 
 ## V2
 

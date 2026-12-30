@@ -150,6 +150,27 @@ three development and all five transfer banks fit. On the other
 two, a difference of two column sums can reach 128. Changing
 their input range would change the comparison.
 
+## Let both compilers exploit overlap
+
+[The retiling proof](../../results.md#staged-line-programs)
+changes the paired reference on the same eight ranges. The
+first line transform leaves four small and three large
+activation forms. Using seven horizontal products on each
+small form and eight on each large one fits the byte operands.
+Two odd-residue fields give 26 issues per block. An ordinary
+staged program needs at least 30. The former 32-issue
+program is a valid member of that competing class.
+
+The distinction matters in a compiler that lowers one axis
+at a time into independent real or complex line results.
+No intermediate store is required for the lower bound.
+Arbitrary fusion across those results is a stronger baseline.
+The general lower bound there is 23, so the 26-issue program
+alone cannot justify adding a hardware capability. Even the
+staged claim weakens if successive requests share inputs.
+Price the transforms, weights, buffers and reconstruction
+before using the counts for a deployment decision.
+
 ## Decision
 
 Retain the separation for isolated requests. Withdraw a strict

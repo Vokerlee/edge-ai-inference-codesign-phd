@@ -114,6 +114,7 @@ Step 136 trades reduction depth for array width while allowing cached input form
 Step 137 derives the required exchange between the two reductions from the receiving operation.
 Step 138 prices the uncertainty left about a threshold when two words must serve several readers.
 Step 139 prices pooling across columns and shows how input placement can replace it.
+Step 140 lets both convolution engines retile and bounds staged line programs under joint batching.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -341,6 +342,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 137. [How a late reader changes the link between matrix halves](core/how-a-late-reader-changes-the-link-between-matrix-halves.pdf) · [TeX](core/how-a-late-reader-changes-the-link-between-matrix-halves.tex) | A known shift needs one internal bit in the example. A late comparison requires both directions. Two simultaneous bits recover the sum. |
 | 138. [The price of an unknown comparison threshold](core/the-price-of-an-unknown-comparison-threshold.pdf) · [TeX](core/the-price-of-an-unknown-comparison-threshold.tex) | A sharp radius test selects a one-bit encoding. Two individually feasible threshold sets can fail together when the choice is late. |
 | 139. [How input placement sets the width of a return group](core/how-input-placement-sets-the-width-of-a-return-group.pdf) · [TeX](core/how-input-placement-sets-the-width-of-a-return-group.tex) | A shared vector makes per-column costs nonadditive. One balanced permutation reduces the exact group width from eight to two. Another permits single fields for coarse shifts. |
+| 140. [Choosing the second convolution transform after the first](core/choosing-the-second-convolution-transform-after-the-first.pdf) · [TeX](core/choosing-the-second-convolution-transform-after-the-first.tex) | A mixed line transform gives 26 split issues. Ordinary staged programs need 30 for one block and at least 27 per independent block after batching. Horizontal overlap and fusion weaken the comparison. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

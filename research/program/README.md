@@ -34,6 +34,9 @@ changed coefficients and still constrains stationary replacements.
 covers affine replacements that vary by position on a suitable box.
 [Decision and external comparison](derivations/spatial-decision.md)
 give a short route from the assumptions to the deployment boundary.
+[Retiling the split path](../results.md#staged-line-programs)
+recovers a strict count against staged line programs on independent
+blocks. The result states where overlap breaks that claim.
 
 ### Which numerical target deserves an interface?
 

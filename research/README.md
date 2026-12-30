@@ -12,6 +12,9 @@ a test for other masks and the limits of transfer.
 for coarse sparse blocks. On complete 4×4 outputs an
 [ordinary program](results.md#ordinary-dense-blocks) reaches the same
 32 issues on eight of the ten archived integer contracts.
+A [mixed transform](results.md#staged-line-programs) cuts the split
+count to 26 on those ranges. The strict comparison requires a
+staged competitor and depends on overlap.
 [Receiver alignment](results.md#tolerant-filter-rank) can decide
 which spatial directions survive a final tolerance even when
 the spectra of the individual channels agree. A [forest of input sites](results.md#position-dependent-affine-programs)

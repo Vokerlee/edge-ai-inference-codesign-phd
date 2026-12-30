@@ -156,6 +156,31 @@ issues per tile. The dispersed case needs at most four ordinary
 issues per tile. These are counts in the shared-direction model.
 No latency, trained accuracy or unrestricted routing follows.
 
+## Staged line programs
+
+[Proof and construction](../notes/core/choosing-the-second-convolution-transform-after-the-first.pdf) · [TeX](../notes/core/choosing-the-second-convolution-transform-after-the-first.tex) ·
+[Ordinary control](#ordinary-dense-blocks) · [Deployment decision](program/derivations/spatial-decision.md)
+
+A 4×4 block admits a seven-product vertical transform. Its four
+smaller activation forms allow the same transform horizontally.
+The three larger forms need two short tiles each. At input peak
+8–15 and weight peak at most 14 this gives 52 byte channel dots,
+or 26 split issues. The archived contracts admit this choice on
+eight of ten ranges. When direct sums fit [−32767,32767], an
+odd modulus permits two 16-bit return fields per column.
+
+In a staged ordinary program every scalar return serves one real
+or complex vertical mode whose line result must be correct.
+At least 30 ordinary issues are necessary for one block. After
+arbitrary horizontal batching of B independent blocks at least
+27B remain necessary. Overlapping inputs change the bound to
+24B + 3r, where r counts components of the overlapping horizontal
+input windows. A continuous strip has r = 1. The proof does not
+separate all staged programs there. Fully fused ordinary programs
+can also bypass the intermediate contract. Their single-block
+lower bound is only 23. These are counts, without transform or
+memory service.
+
 ## Ordinary dense blocks
 
 [Proof](../notes/core/a-single-return-construction-for-dense-spatial-blocks.pdf) · [TeX](../notes/core/a-single-return-construction-for-dense-spatial-blocks.tex) ·

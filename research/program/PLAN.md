@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Does the [ordinary 32-issue tie](../results.md#ordinary-dense-blocks) survive when the split engine can also exploit shared pixels?
-- **Known.** A fixed four-tile split mapping loses its issue advantage. Pooled delivery can also replace a link. Neither result settles the price of independently addressable partials on dense work.
-- **Next.** Retile both sides under the byte bounds. Compare to a lower bound for the entire competing class. Separate achievable counts from actual return and reconstruction service.
-- **Stop.** Keep a separation only with a legal construction and a strict bound. If they do not meet, identify what the open interval prevents concluding. Do not rank devices from two schedules.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can the [26-issue split mapping](../results.md#staged-line-programs) actually be served, and when should the compiler retain the simpler mapping?
+- **Known.** Matrix work separates against staged programs on independent blocks. The stricter batched margin is only one issue. Moving arithmetic to the vector path can erase it.
+- **Next.** Price transforms, return encoding, buffering, input and weight delivery against the same physical limits. Require a feasible schedule or a concrete bottleneck. Give a selection rule.
+- **Stop.** Withdraw a deployment claim where a mandatory stage cannot keep up. Distinguish the assumed hardware from speed measured on a device. No compiler sweep.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Isolated patches separate, dense blocks can tie. | Price service or relax routing. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Retiling separates staged programs. | Price service or relax fusion. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Late choices have an exact price. | Joint batching under slack. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Slack test passes on reused weights. | Test service independently. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
