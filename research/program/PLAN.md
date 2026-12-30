@@ -6,19 +6,19 @@
 
 ## Current decision
 
-- **Focus V4** · [Originality](ASSESSMENT.md#v4). Identify a real cut where a future matrix shifts sensitivity after an earlier matrix result has been stored.
-- **Known.** [Joint outputs](history/V2.md#v2-235) can admit fusion. [Moving sensitivity](history/V1.md#v1-083) can survive it, but a known condition or cheap recomputation removes the storage case.
-- **Next.** Check a recurrent stereo graph against the original implementation and prior quantization methods. Derive a bounded-error rule for actual smooth gates and compare caching with recomputation.
-- **Stop.** A verified causal cut, a quantitative decision and its failure conditions, or withdraw the example. No checkpoint sweep.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Does the joint certificate save retained bits after packing, and what happens to stereo disparity?
+- **Known.** [Delayed sensitivity](history/V1.md#v1-083) motivates [a coupled GRU bound](history/V4.md#v4-045). It is exact for free shifts at one step. The final disparity is a different target.
+- **Next.** On a fixed pretrained stereo decoder and data with ground truth, compare the joint rule to separate bounds and ordinary fixed widths. Include all recurrent uses, metadata, unchanged reset and the smaller raw context.
+- **Stop.** Retain only the claim supported at the tested cut and output. No tolerance selection using the resulting disparity.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Moving sensitivity survives fusion. | A real delayed mode. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Moving sensitivity survives fusion. | Trained domain. |
 | [V2 · Unity](ASSESSMENT.md#v2) | A shared interface prices joins. | Fusion freedom. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Site scales improve model fidelity. | Alignment cost. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Functional coding gives a baseline. | Smooth gates. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | A new cut arises in stereo. | Task-level control. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
 | [V5 · Application](ASSESSMENT.md#v5) | Alignment replaces correction tags. | Joint outputs. |
 
 ## From a fixed issue count to a device choice

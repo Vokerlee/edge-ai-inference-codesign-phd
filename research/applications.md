@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Retained context for a stereo update
+
+[Joint bound](results.md#joint-precision-for-a-recurrent-stereo-update) · [Model and code](../literature/papers/2021-lipson-raft-stereo.md) · [Delta control](../literature/papers/2022-rezk-shrink.md)
+
+The reference implementation caches three context projections before
+the disparity loop. The late convolutions determine which parts of
+each projection remain important. At a hypothetical 16 bits per field
+the three projections take 48 bits per channel and site. A qualified
+eight-bit pair plus an unchanged reset takes 24. Retaining the source
+instead takes only 16 but requires additional projections on reuse.
+This calculation does not establish a deployed compression ratio,
+a bound on disparity or a measured speedup.
+
 ## When three early bits replace thirty retained bits
 
 [Final-output proof](results.md#the-memory-cost-of-moving-sensitivity)

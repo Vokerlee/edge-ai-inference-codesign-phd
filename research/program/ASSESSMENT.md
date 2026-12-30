@@ -113,7 +113,7 @@ earlier controls, ties and counterexamples.
 
 ## V4
 
-**Answer.** [A margin](history/V4.md#v4-044) brings the one-median
+**Answer.** [A gated update](history/V4.md#v4-045) has a sharp joint distance with two flat regions. [A margin](history/V4.md#v4-044) brings the one-median
 exponent to one graph-chosen bit with arbitrary encoders. A
 [masked addition](history/V4.md#v4-041) changes issue cost even
 at fixed ranks. [Short-Dot](history/V4.md#v4-040) supplies the
@@ -135,10 +135,9 @@ minimum. [Extra products](history/V1.md#v1-054) can recover a tie.
 [mask-dependent panels](history/V4.md#v4-039) change the control.
 The [history](history/V4.md) retains the prior reductions and limits.
 
-**Missing.** Test partial rereads. A sharp bound for one port need
-not survive moving the cut.
+**Missing.** Determine whether the gate result changes a practical decision beyond the analytical control.
 
-**Reviewed through.** [V4-044](history/V4.md#v4-044).
+**Reviewed through.** [V4-045](history/V4.md#v4-045).
 
 ## V5
 
