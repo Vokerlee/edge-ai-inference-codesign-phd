@@ -1,0 +1,256 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{When retaining activations can hide weight delivery\\
+\large An exact cold-start cost for a shared source and two local banks}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Reusing a raw image word releases a tick on the source port.
+What can that tick buy if the matrix already reads a weight
+every cycle? We derive the least initial delay, including the
+cost of conflicts in the local weight store. An address change
+then removes a proposed arithmetic requirement in a convolution
+example.
+
+\section{Two simultaneous demands}
+
+Fix the following service interface. At times $t=0,1,\ldots$
+a known trace requests one activation word per tick. A single
+source supplies either one raw word or one weight word.
+There is no speculative fetch of raw activations. On a miss
+the incoming word may also be retained. A hit instead serves
+the activation from local storage and frees the source tick.
+Let $H(k)$ count the free ticks in $[0,k)$. The trace extends
+through the first weight sweep.
+
+At time $T\ge0$ the matrix begins a fixed sequence of $W\ge1$
+different weight addresses, one per tick. Each entire word
+has to be materialized once and kept for later sweeps. Weight
+addresses may be permuted in storage. There are two banks of
+$W-b$ and $b$ words, $0\le 2b\le W$. Each bank can read or
+write one word in a tick. The two banks can operate simultaneously.
+The matrix normally reads an already stored word. A write is
+visible at the next tick. No extra forwarding or temporary store
+is available. A delay $s$ adds $s$ free source ticks before time
+zero. All times after zero are relative to the delayed intake.
+
+\begin{theorem}\label{fills}
+The minimum delay is
+\[
+ s_*=\max\{0,\ W-2b-H(T),\ W-H(T+W-1)\}.
+\]
+With a single bank and a path that can forward an incoming
+weight at its first use while storing it, the minimum is instead
+\[
+ s_{\rm forward}=\max\{0,\ W-H(T+W)\}.
+\]
+\end{theorem}
+
+\paragraph{Interpretation.}
+One extra word assigned to the smaller bank can replace two
+preload ticks. The improvement stops when the source runs out
+of useful opportunities. Counting the total number of hits in
+the image can miss both limits. A hit after the first sweep
+cannot help populate the store in this model.
+
+\newpage
+\section{Proof and construction}
+
+\begin{proof}
+Before the first read at most $s+H(T)$ weights can arrive.
+Every subsequent write must use the bank opposite the read.
+There are at most $b$ writes to the small bank, and at most
+$b$ writes to the large one since they need a simultaneous
+small-bank read. Also the final weight must arrive before the
+last read. These two limits prove necessity.
+
+Take $s=s_*$ and put $d=\max(0,W-s-H(T))$. At most $2b$ words
+remain to be placed during the first sweep. The source has at least
+$d$ free ticks in $[T,T+W-1)$ by the second limit. If $d=0$,
+preload the whole store. Otherwise choose $d$ such ticks in
+increasing order and append the last read tick $T+W-1$.
+Preload the word needed at the first chosen tick in the large
+bank. At each chosen tick fetch the word needed at the next one,
+alternating banks. All words outside this chain arrive before $T$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.85cm,y=0.76cm,font=\small]
+\foreach \x/\q in {0/1,1/2,2/3,3/4,4/5}
+ \node at (\x,1.08) {$t_{\q}$};
+\node[anchor=east] at (-0.58,0) {Large bank};
+\node[anchor=east] at (-0.58,-1.45) {Small bank};
+\foreach \x/\y/\q in {0/0/1,1/-1.45/2,2/0/3,3/-1.45/4,4/0/5}{
+ \node[draw,rounded corners,fill=black!6,minimum width=1.45cm] (r\q)
+ at (\x,\y) {read $\q$};
+}
+\foreach \x/\y/\q in {0/-1.45/2,1/0/3,2/-1.45/4,3/0/5}{
+ \node (w\q) at (\x,\y) {fill $\q$};
+ \draw[->] (w\q.east) -- (r\q.west);
+}
+\end{tikzpicture}
+
+\small Four late writes. Each column is a tick. Other ticks
+between these columns may read preloaded words.
+\end{center}
+
+The chain needs $\lceil d/2\rceil$ small-bank words and
+$1+\lfloor d/2\rfloor$ large-bank words. They fit since
+$d\le 2b$, $d\le W-1$ and $2b\le W$. Fill the remaining
+locations in either bank with the other preloaded words.
+The address permutation can be computed before inference.
+
+With immediate forwarding a weight can be fetched on its own
+read tick, including the last one. Choose exactly the missing
+number of free ticks in the first sweep for these fetches and
+preload all other words. This attains the source bound.
+\end{proof}
+
+\paragraph{Example.}
+Suppose eight weights are due and only four arrive before
+the sweep. Four later writes need at least two words in
+the second bank. The chain above suffices if four free
+ticks precede the last read. A source free only on the last
+four ticks fails this test. Forwarding at use would succeed.
+
+\newpage
+\section{Finding the reusable raw words}
+
+The theorem accepts the hit sequence of a fixed ring. It also
+gives a joint optimum when the compiler may retain any $R$
+equal-sized words, bypass unprofitable misses and choose all
+placements. Future requests are known as in offline replacement
+analysis~\cite{min}. The following argument includes bypass.
+
+\begin{lemma}
+One retention plan maximizes $H(k)$ for every prefix simultaneously.
+Thus the two limits of Theorem~\ref{fills} can use their separate
+maxima without assuming incompatible plans.
+\end{lemma}
+\begin{proof}
+A hit at $v$ means retaining a word from its preceding request
+at $u$. Represent that choice by $[u,v)$. Keep at most $R$
+overlapping intervals. Process starts in order, discarding
+the active interval ending last whenever the capacity is exceeded.
+For any first conflict, an optimum must omit a member of its
+conflicting set. If it keeps the latest-ending interval, exchange
+that interval for an omitted one. Before the conflict the entire
+set of candidates was feasible. At and after it the replacement
+ends no later. Apply this argument after each deletion. It
+proves maximum cardinality. Intervals ending outside a chosen
+prefix are always discarded first in a conflict with enough
+inside intervals. Equivalently, restricting the algorithm to
+intervals ending within the prefix gives the same decisions on
+those intervals. This proves the prefix property.
+
+Assign the surviving intervals to slots offline. At a hit, if
+the next interval of the same word is also retained, leave it
+in place. A miss can populate a free slot while sending that
+word to the consumer. There is only one raw request per tick.
+\end{proof}
+
+\paragraph{How to size the second bank.}
+For a permitted extra delay $s$, first test
+$H(T+W-1)\ge W-s$. If it fails, exchanging capacity between
+banks cannot help. Otherwise the least smaller bank has size
+\[
+ b_{\min}=\left\lceil \frac{\max(0,W-s-H(T))}{2}\right\rceil,
+\]
+provided $b_{\min}\le\lfloor W/2\rfloor$. This makes the
+trade between raw storage and the second access explicit.
+
+\paragraph{What a different address can remove.}
+Suppose each pair of half-words $(a,b),(b,c),(a,c)$ is due
+in each group. The letters denote distinct, unmodified half-words.
+Two independently addressed halves can store just the first
+two records and read $(a,c)$ from different addresses. Two
+records are necessary since each side supplies two different
+values. Under contiguous first-sweep reads, a single port
+per half and no forwarding, all half-words must arrive before
+$T$. With $J$ disjoint groups the delay is $\max(0,2J-H(T))$
+for this layout. A whole-word interface without composition
+would require $3J$ words.
+
+\newpage
+\section{A cold decision on overlapping convolution strips}
+
+Take the fixed acquisition order of~\cite{image}. Every 18 ticks
+two strips take 18 raw words of 256 bytes. There are 128 channels.
+One output row contains 32 such pairs. The activation and weight
+stores share a source. The raw ring retains three rows of 129 words,
+inside the reserved 512. The addresses repeat before any eviction.
+A hit feeds the original comparison and conversion stages, so each
+window retains its own scale.
+
+There are $W=18\cdot128=2304$ weight words. The first injection
+is at $T=38+2340-128=2250$ relative to intake. The first 125
+pairs have touched five complete rows and 117 words of the next.
+Thus $H(T)=2250-5\cdot129-117=1488$. The longer prefix gives
+$H(T+W-1)=3276$~\cite{trace}. Full-word service therefore requires
+\[
+                 s_*=\max(0,816-2b).
+\]
+The unchanged cost excluding $s$ is 152,570 ticks. This includes
+one conditioning read, 128 reserved ticks and the last output write.
+At an activation error floor of two and relative term $P/7$ for
+peak $P$, the two-program scale dispatcher~\cite{tags} can require
+152,960 issues. Its cost cannot fall below that many ticks on
+its worst image at one issue per tick. The joint input program
+has a data-independent schedule. A strict comparison permits
+$s\le389$.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Delivery option & Extra ticks $s$ & Total ticks & Margin\\
+\midrule
+All weights before intake, no reuse & 2,304 & 154,874 & $-1,914$\\
+Raw ring, one bank & 816 & 153,386 & $-426$\\
+Redistribute 213 words & 390 & 152,960 & 0\\
+Redistribute 214 words & 388 & 152,958 & 2\\
+Redistribute 408 words & 0 & 152,570 & 390\\
+One bank and forwarding & 0 & 152,570 & 390\\
+Independent half addresses & 48 & 152,618 & 342\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last row uses $J=6\cdot128$ groups, one per interpolation
+point and output column. The three pairs are exactly the tap
+rows in the paired program. The replay verifies 64 sweeps and
+the two bank boundaries. Both local stores fit 2 MiB each,
+including 2,048 extra bytes for control on the argument side.
+
+\paragraph{Design consequence.}
+A new weight transform unit is unnecessary for this deadline.
+A second bank is required only if whole, precomputed records
+must be retained without forwarding. The margin of two ticks
+is a boundary test. It excludes no faster mapping, other
+startup convention or additional data-dependent program.
+Port width, banking and the bypass are architecture assumptions.
+The counts are model ticks, with no measured device speed implied.
+
+\small
+\begin{thebibliography}{4}
+\setlength{\itemsep}{1pt}
+\bibitem{min} L. A. B\'el\'ady. A study of replacement algorithms for a virtual-storage computer.
+\emph{IBM Systems Journal} 5(2), 1966. Offline replacement.
+\bibitem{image} \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/754ed5097c857606b67fb6e1651cacab01a03404/reports/statistics/2026-12-30-conditioned-image/README.md}{Conditioned image schedule}. Relative stages and ports.
+\bibitem{tags} Core note 202. How scale tags can replace activation access.
+\bibitem{trace} \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/f0acdef3b3802cf5f290075ebe751b823d287248/reports/statistics/2026-12-30-weight-arrivals/README.md}{Weight arrival replay}. Fixed trace, conflicts and controls.
+\end{thebibliography}
+\end{document}

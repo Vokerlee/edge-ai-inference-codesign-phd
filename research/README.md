@@ -22,6 +22,8 @@ Start with [the exact local cost](results.md#the-exact-cost-of-a-local-convoluti
 [the threshold proof](results.md#when-activation-accuracy-forces-a-connection-before-multiplication),
 [trained banks](applications.md#specializing-the-program-to-trained-weights)
 or [the complete path](applications.md#dynamic-scales-on-a-dense-conditioned-image).
+[Weight delivery](applications.md#supplying-weights-on-raw-reuse-ticks)
+addresses the stronger control.
 
 [Tiling](results.md#the-exact-tiling-cost-of-two-changing-activation-scales)
 prices a change of activation scale when the receiver adds partial vectors.

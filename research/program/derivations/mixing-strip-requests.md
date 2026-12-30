@@ -50,6 +50,8 @@ ties the paired count because its vertical labels never change.
 The stronger comparator can require 159,232 issues at the strictest
 floor but only 152,960 at a floor of two. The original 154,874-tick
 cold schedule proves an advantage against the first worst case alone.
+[Loading weights on raw hits](../../applications.md#supplying-weights-on-raw-reuse-ticks)
+reduces that schedule to 152,618 with half addresses.
 
 ## Which alternatives are being compared?
 

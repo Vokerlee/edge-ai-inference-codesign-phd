@@ -8,6 +8,22 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Supplying weights on raw reuse ticks
+
+[Preload theorem](results.md#when-retaining-activations-can-hide-weight-delivery) ·
+[Port and identity checks](https://github.com/Vokerlee/tensor-inference-experiments/blob/f0acdef3b3802cf5f290075ebe751b823d287248/reports/statistics/2026-12-30-weight-arrivals/README.md)
+
+At the [two-step worst case](#a-scale-dispatcher-that-ties-on-the-archived-image)
+a 152,960-tick comparison replaces the older 163,840 fixed-program
+bound. Three raw rows fit in the reserved ring. Retention alone
+gives 153,386 model ticks. Splitting 214 of 2,304 words into a
+second independent bank gives 152,958 without increasing capacity.
+An immediate forwarding path gives 152,570. Addressing two halves
+independently needs just 1,536 stored records and gives 152,618.
+The original activations, matrix input sequence and final receiver
+are unchanged. The design decision depends on the bank ports, cold
+reserve and schedule. It does not certify device speed.
+
 ## A scale dispatcher that ties on the archived image
 
 [Dispatch theorem](results.md#how-scale-tags-can-replace-activation-access) ·
