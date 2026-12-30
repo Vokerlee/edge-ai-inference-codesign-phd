@@ -7,6 +7,24 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Which addresses can replace activation storage
+
+[Proof](../notes/core/which-addresses-can-replace-activation-storage.pdf) · [TeX](../notes/core/which-addresses-can-replace-activation-storage.tex) ·
+[Bucket access](../literature/papers/2004-ishai-batch.md) · [XOR memory](../literature/papers/2012-laforest-xor.md)
+
+For a late pair with one original packet and one fast packet
+of bandwidth, assign up to two fast bank numbers to each site.
+Minimize the total number assigned subject to at least two
+distinct numbers on every edge. This gives the exact storage
+in half packets for arbitrary codes, even allowing both fast
+addresses to depend on the backing reply. A simultaneous
+schedule realizes the minimum with copies and XOR. A coupled
+backing address, raw retention alone or just two fast banks
+each restore twice the vertex cover size. Unlimited banks give
+twice the fractional cover. The theorem includes bank depth
+constraints and the cost of extra backing rows under fixed
+addresses.
+
 ## When one mask bit replaces a column shift
 
 [Proof](../notes/core/when-one-mask-bit-replaces-a-column-shift.pdf) · [TeX](../notes/core/when-one-mask-bit-replaces-a-column-shift.tex) ·

@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). If replay is allowed, what do independent addresses buy at unchanged aggregate bandwidth?
-- **Known.** [The mask](history/V1.md#v1-086) and [the shifted column](history/V5.md#v5-060) price unavailable information. They do not show whether an earlier code and a different memory interface can substitute for retention together.
-- **Next.** For a family of late site pairs, compare one full reread with two separately addressed halves. Allow arbitrary records. Derive when a compiler can realize the bound and when raw retention alone ties.
-- **Stop.** A structural criterion, an explicit program and a no-gain case, or a counterexample. No more tile timing until a graph justifies revisiting it.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does the pair decision extend to routed sets of activation packets?
+- **Known.** [Pair graphs](history/V2.md#v2-238) separate two independently useful capabilities from their combination. A route can choose several regions before attention.
+- **Next.** Derive a sharp capacity and bank count for a fixed quota from each store. Test the assumption of a complete request family and the strongest software placement. Use the actual operator boundary to decide what requires measurement.
+- **Stop.** A criterion beyond pairs with a matching program and explicit alternatives, or an obstruction that prevents transfer. No inference speed claim from capacity alone.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | One early bit can replace a shift. | Replay. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Control changes the port requirement. | Coding and addressing. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Bank coloring prices a pair. | Receiver. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Split reads and XOR can need each other. | Routed sets. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | One shift works at six. | Range versus cost. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
 | [V5 · Application](ASSESSMENT.md#v5) | The trained shift wins at 512 bytes. | Earlier inverse. |
