@@ -12,6 +12,8 @@ derivation collections remain reference material, not required startup reading.
 [Scale selection](../results.md#adaptive-range-selection-for-a-fixed-activation-packet)
 uses the spare labels of a compact detail record. The final record size stays
 fixed, but preserving both outcomes of a late decision has an exact price.
+When [the peak is late](../results.md#when-a-late-peak-forces-activation-storage),
+even the error limit alone can require most of the original information.
 
 ### Can the range proof yield a short decoder?
 

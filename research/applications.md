@@ -8,6 +8,18 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Late peak or replay
+
+[Proof](results.md#when-a-late-peak-forces-activation-storage) ·
+[Early peak](#choosing-a-range-before-writing-the-skip)
+
+For 64 signed 16-bit detail triples, at least 2701 of the first 2880 bits
+must survive after 60 sites if every input must satisfy the tight bound
+in the fixed-list model. The packet can end in just 704 payload bits and
+a 15-bit peak. An upstream peak or a second read changes the comparison.
+A relative allowance of 1/32 permits ten bits per scalar plus a running peak,
+with updates on exponent changes. The port cost of those updates is separate.
+
 ## Choosing a range before writing the skip
 
 [Derivation](results.md#adaptive-range-selection-for-a-fixed-activation-packet) ·

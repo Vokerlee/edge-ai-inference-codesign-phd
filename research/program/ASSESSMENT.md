@@ -61,7 +61,8 @@ under a realistic observation and issue budget.
 ## V2
 
 **Answer.** [One plan](COMPOSITION.md#joint-continuation-condition)
-must fit accuracy, storage and service. [Pairs](history/V2.md#v2-214)
+must fit accuracy, storage and service. A [late peak](history/V2.md#v2-215)
+can force near-raw storage for a numerical guarantee. [Pairs](history/V2.md#v2-214)
 change width at equal rank. [Haar](history/V2.md#v2-213) and
 [centering](history/V2.md#v2-212) price a shift.
 [Packet incidence](history/V2.md#v2-211) can certify scalar coding.
@@ -78,15 +79,13 @@ connections. A later difference can reverse a precision decision.
 plan. [Storage and traffic](../results.md#storage-and-traffic-in-one-program)
 can be tight together. [Order](../results.md#precision-and-issue-order)
 and [deadlines](../results.md#one-output-deadline) can prevent it.
-[Representation](SERIES.md#representation) groups the tests on
-ties, paths, fusion, feedback and word arithmetic. See the
-[history](history/V2.md) and [design derivation](derivations/graph-to-precision-design.md)
-for their scope.
+See [Representation](SERIES.md#representation), [history](history/V2.md)
+and [design](derivations/graph-to-precision-design.md) for scope.
 
 **Missing.** Determine whether a numerical decision survives a
 trained graph with multiple readers and a physical route.
 
-**Reviewed through.** [V2-214](history/V2.md#v2-214).
+**Reviewed through.** [V2-215](history/V2.md#v2-215).
 
 ## V3
 
