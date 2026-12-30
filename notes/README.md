@@ -123,6 +123,7 @@ Step 145 removes the input quota per channel by pricing the total port capacity 
 Step 146 derives a graph of placement conflicts from integer projection weights and a late correction bit.
 Step 147 derives a safe activation threshold before a dot product and tests independent returns in TinyViT.
 Step 148 derives the static packet alternative when outputs can share field capacity.
+Step 149 derives the exact width for one return per position and prices independent convolution regions without fixing the activation transform.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -359,6 +360,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 146. [When several projections cannot share one activation layout](core/when-several-projections-cannot-share-one-activation-layout.pdf) · [TeX](core/when-several-projections-cannot-share-one-activation-layout.tex) | Every pair of readers fits. Three together force movement or a change to the return interface. One range bit can remove the conflict for a restricted domain. |
 | 147. [How much activation mass fits one matrix return?](core/how-much-activation-mass-fits-one-matrix-return.pdf) · [TeX](core/how-much-activation-mass-fits-one-matrix-return.tex) | A compile-time limit certifies when two absolute sums suffice. An exact converse applies to complete magnitude sets. TinyViT matches the full reduction issue count on eight inputs. |
 | 148. [When column packets replace activation tests](core/when-column-packets-replace-activation-tests.pdf) · [TeX](core/when-column-packets-replace-activation-tests.tex) | A matching decides if a common output order works on both banks. A prefix recurrence prices fixed order. The stronger static control removes the count advantage on TinyViT. |
+| 149. [When one matrix return per position is possible](core/when-one-return-per-position-is-possible.pdf) · [TeX](core/when-one-return-per-position-is-possible.tex) | A basis test becomes a sum of tap ranks for convolution. Triangular probes charge independent regions. A family of directions passes all spatial projection tests at a different width. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

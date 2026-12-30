@@ -1,0 +1,298 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\setlength{\emergencystretch}{2em}
+\title{When one matrix return per position is possible\\
+\large A width threshold independent of activation preparation}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A compiler may change the coordinates of a spatial computation,
+mix neighboring pixels and even mix independent images.
+A lower bound for a prescribed Winograd panel~\cite{panel}
+need not survive these choices. We derive an exact width test
+at one return per output position. For a convolution, translating
+a filter cannot reduce the required width at this budget.
+Independent input regions determine how far the budget must grow.
+We also exhibit a case in which the test cannot decide the design.
+
+\section{An exact test for a linear response}
+
+Work over a field $\F$. At each of $m$ positions the graph must
+produce a vector of $o$ output coordinates. Remove any constant
+bias by subtracting the response at zero. Write the resulting linear
+map as $T:X\to\F^{m\times o}$. Its inputs form a direct sum
+$X=\bigoplus_g X_g$. A feature may use any coordinates within one
+group, but may not mix groups. The partition describes the
+preparation hardware. It need not agree with the spatial partition.
+
+One ordinary issue $i$ has $K$ product slots per output coordinate.
+It returns a vector $v_i$ which contributes in one fixed spatial
+direction $u_i\in\F^m$. Thus
+\[
+  T(x)=\sum_{i=1}^{I}u_i v_i(x)^\top,\qquad
+  v_i(x)=\sum_{j=1}^{K}z_{ij}(x_{g(i,j)})\,w_{ij},
+  \qquad w_{ij}\in\F^o .
+\]
+Each scalar feature $z_{ij}$ is broadcast across the output coordinates.
+The program fixes groups, coefficients and directions for the layer.
+All preparation within a group is free, even if it uses the weights.
+The receiver uses the displayed linear recombination. There is no
+other input path or exchange between output coordinates. We count
+issues, granting arbitrary weight changes between them.
+
+Assume that the input domain contains zero and spans each group
+through variations of that group alone. For a spatial functional
+$f\in(\F^m)^*$ define $T_g(f):X_g\to\F^o$ by applying $f$ to
+the rows of the response to group $g$ alone. Put
+\[
+  c(f)=\sum_g\rk T_g(f).
+\]
+Assume $c(f)>0$ for every nonzero $f$. Otherwise the spatial
+coordinates are redundant and the test applies after deleting
+the redundancy.
+
+\begin{theorem}\label{general}
+At exactly $m$ ordinary issues the minimum width is
+\[
+ K_*=\min\{k:\Span\{f:c(f)\le k\}=(\F^m)^*\}.
+\]
+\end{theorem}
+\begin{proof}
+The $u_i$ must span, since a nonzero annihilating functional
+would have zero cost. With $m$ issues they are a basis. Apply
+the dual functional $f_i$ to isolate $v_i$. Varying group $g$
+alone confines the response differences to the span of the
+coefficient vectors assigned to that group. Thus $c(f_i)\le K$
+even for nonlinear features. Conversely select a basis of
+functionals below the width threshold. Factor each group map
+into as many scalar linear features and output vectors as its
+rank. Use the dual spatial basis for reconstruction.
+\end{proof}
+
+\paragraph{Why the graph matters.}
+Two positions returning $(a,b)$ and $(a,-b)$, for scalar inputs
+$a,b$ in separate groups over the reals, each cost two slots
+in the original basis. Half their sum and half their difference
+cost one slot each. Thus $K_*=1$. The next result rules out
+this saving for a translation-invariant window on free pixels.
+A rank factorization certifies representation, not cheap preparation.
+
+\section{Independent regions and overlapping windows}
+
+Let $\mathcal T$ be a nonempty finite set of tap offsets on an
+integer grid. At each requested origin $p$ the output vector is
+\[
+       y_p=\sum_{a=1}^C\sum_{t\in\mathcal T}x_{p+t,a}\,w_{a,t}.
+\]
+All referenced input sites can vary independently. Padding constants
+and repeated boundary coordinates are excluded. Partition the $C$
+input channels into groups $g$, each spanning all of its spatial sites.
+Stack the output vectors $w_{a,t}^{\top}$ as the rows of $W_g$
+for channels in $g$. Put $R=\sum_g\rk W_g>0$.
+Join two origins when their windows share an input site, and let
+$b$ be the number of connected components across all images.
+Each component has its own independent pixels. Distinct origins
+in a component can overlap arbitrarily.
+
+\begin{theorem}\label{conv}
+For this convolution $K_*=R$. Every ordinary program, including
+one mixing inputs and returns across components, satisfies
+\[
+ I\ \ge\ m-b+\left\lceil\frac{bR}{K}\right\rceil,\qquad I\ge m .
+\]
+\end{theorem}
+\begin{proof}
+Order grid sites lexicographically, so that translation preserves
+the order. In each component $j$ choose the earliest origin $p_j$.
+Consider $b$ functionals $f_i$ whose coefficients on those origins
+form the identity, $f_i(p_j)=\delta_{ij}$, and which may have
+arbitrary coefficients elsewhere. Here $f_i(p)$ denotes the
+coefficient at position $p$.
+
+Probe only the inputs at the chosen windows. For a fixed channel,
+the input at $p_j+t$ contributes $w_{a,t}$ to functional $j$
+through the chosen origin, and zero to the others through that
+origin. Every other contribution is from a later origin $p$ of
+the same component. Its tap $t'=p_j+t-p$ precedes $t$.
+Thus the matrix of probes against all $b$ responses is an
+invertible triangular row transformation of $b$ copies of the
+tap matrix. In increasing tap order its diagonal blocks are
+identities. The same argument applies separately to each channel.
+The stacked response from group $g$ has rank exactly $b\rk W_g$,
+since the rows also lie in the $b$ copies of the row space.
+
+For a single nonzero $f$, use the earliest origin with nonzero
+coefficient in one component and divide by that coefficient.
+The same triangular argument gives $c(f)=R$. This proves the
+threshold by Theorem~\ref{general} and forces the directions to span.
+
+Now restrict the directions to the $m-b$ unchosen origins.
+Select $m-b$ directions independent on these coordinates.
+Their annihilator has a basis of the required $f_i$ since
+the coefficients at the chosen origins can be prescribed freely
+and the remaining linear system is invertible. Applying these
+functionals eliminates the selected issues. Each surviving
+slot contributes along one vector in the stacked response.
+Varying each group separately now gives $K(I-m+b)\ge bR$.
+\end{proof}
+
+\paragraph{Scope of the threshold.}
+With a single unrestricted group $R\le o$. If $K\ge o$, a
+compiler could compute the whole convolution in the feature
+generator and copy the result. Counting only matrix issues cannot
+exclude this solution. With independent channels and nine
+independent tap rows per channel, $R=9C$, even when rows
+from different channels coincide. This difference isolates the
+price of allowing features to mix channels.
+
+\begin{corollary}\label{hybrid}
+Suppose $P$ of $I$ issues may each split their $K$ slots across
+two spatial directions. At deadline $I=m$, a necessary condition is
+\[
+           P\ge\max\{0,\lceil bR/K\rceil-b\}.
+\]
+\end{corollary}
+\begin{proof}
+Replace each split issue by two ordinary issues and pad their
+unused slots. The resulting program has $I+P$ issues, so
+Theorem~\ref{conv} applies. The relaxation grants extra slots
+and need not be tight.
+\end{proof}
+
+\section{A byte-port decision with free transforms}
+
+Take $K=256$, $o=128$ and a $3\times3$ filter with $C=64$.
+Each slot takes one byte from the activation side. Use one
+channel per feature, with arbitrary choice and repetition of
+channels. Assume nine independent tap rows per channel. This
+is possible even with small weights. For example, take the
+first nine output columns in each channel to be the identity
+plus the all-ones matrix. Its determinant is ten. The remaining
+columns may be arbitrary within range. This is a constructed
+family, not a measurement of a trained layer.
+
+Cover $16N$ valid origins by $N$ complete $4\times4$ output
+blocks. Compute with signed integer activations and weights
+of magnitude at most seven. A split issue can perform two of
+the 32 ordinary directions of the periodic construction~\cite{ordinary}
+at once. Each uses two products per channel, hence $128$ slots.
+The four real vertical modes take five directions each. The complex
+mode takes eight directions for the real horizontal modes and four
+for the two complex products. Total cost is $16N$ split issues.
+The activation and weight forms have magnitudes at most $8\cdot7$
+and $6\cdot7$. Each pair of directions can issue on the same
+block, with different weight forms.
+
+\paragraph{Return precision.}
+The rational inverse in~\cite{ordinary} has denominators dividing
+eight. Reduce each half sum modulo $65535$ and use the inverse
+of eight in that ring. A signed direct output has magnitude at
+most $9\cdot64\cdot7^2=28224$, so its centered residue is unique.
+Two 16-bit fields per coordinate use the same 512-byte return as
+128 ordinary 32-bit outputs. Reduction and reconstruction take
+work. The construction establishes capacity only.
+
+For exact linear ordinary programs over the reals the lower
+bound uses real ranks. For programs computing the same linear
+identity modulo $65535$, reduce the identity modulo $257$,
+a prime factor. This requires a linear program in the ring
+or, equivalently for this bound, a valid projected program on
+the input probes. Use ranks over that field. The example
+above has full tap rank over both fields. Arbitrary packed
+arithmetic followed by nonlinear decoding is outside the bound.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Requested positions & Ordinary lower bound & Split construction\\
+\midrule
+$N$ independent blocks & $16N+\lceil5N/4\rceil$ & $16N$\\
+One connected image region & $16N+2$ & $16N$\\
+$b$ window components & $16N+\lceil5b/4\rceil$ & $16N$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here $R=576$ and $R/K=9/4$. The split program can meet one issue
+per site. The ordinary program cannot, even with arbitrary
+activation transforms within a channel, arbitrary slot allocation
+and no obligation to compute a particular intermediate. The
+guaranteed margin per block is extensive only when $b$ grows
+proportionally to $N$. Contiguous tiling can remove almost all
+of this argument for deployment.
+
+\paragraph{Changing the machine.}
+The same construction fits whenever $4C\le K$ with equal halves
+and peaks within the stated return bound. A strict count separation
+requires $R>K$ for this argument. For full tap rank per channel
+and $K=256$, the resulting interval is $29\le C\le64$.
+At $C\le28$ direct window packing fits one issue per site.
+At $C=64$, two groups of 32 channels instead give
+$R\le 2\cdot128=256$, reopening the one-issue ordinary solution
+if arbitrary grouped preprocessing is free. That solution can
+move matrix work outside the priced engine.
+
+\section{Why this does not settle 128 channels}
+
+At $C=128$ the proposed pair of directions no longer fits. For
+independent $4\times4$ blocks the earlier projection bound is
+$23N$~\cite{projection}. The fixed preparation result~\cite{panel}
+separates an ordinary schedule from a $26N$ split program.
+Can testing more projections alone prove that separation for free
+preparation? The following obstruction applies to all linear
+projections of the spatial output, including simultaneous ones.
+
+Consider a single block over the reals. For one channel let
+$S$ be the 36-dimensional space of $16\times9$ patch matrices
+as the input varies. A projection $Q$ killing $k$ out of $I$
+directions requires
+\[
+        \dim Q S\le 2(I-k)
+\]
+at two product slots per channel. For unregulated sharing over
+all channels the same constraint follows by summing their
+rank demands and dividing by $C$ when each tap bank has full rank.
+
+Choose 25 different positive real numbers $t$. Use directions
+$u(t)_{ij}=t^{i+4j}$ for $0\le i,j<4$. Any 16 are independent
+by the Vandermonde determinant. Each is the spatial factor of
+a patch matrix in $S$, obtained from pixels $t^{a+4b}$ for
+$0\le a,b<6$. Its tap factor is nonzero. Killing $k\le15$
+directions therefore also kills at least $k$ independent
+matrices in $S$. Consequently
+\[
+ \dim Q S\le \min\{36-k,9(16-k)\}\le 2(25-k).
+\]
+The first term suffices through $k=14$, the second at $k=15$.
+Killing more directions forces $Q=0$. Repeating the list on
+independent blocks passes even projections mixing blocks,
+since the image dimension of a sum is at most the sum of the
+dimensions of its projected parts.
+
+Thus 25 proposed directions per block pass every such dimension
+test. This is not a construction of a 25-issue program. The
+surviving slots would need the \emph{same} coefficient vectors
+for all projections. A stronger proof at this width must use
+that compatibility or another restriction. Merely changing
+the spatial projection cannot exclude a tie at 26.
+
+\begin{thebibliography}{3}
+\bibitem{projection} \textit{How many independent returns does a
+convolution need?} Core note 128. Spatial elimination and overlap.
+\bibitem{ordinary} \textit{A single-return construction for dense
+spatial blocks.} Core note 133. The 32-direction identity, operand
+bounds and exact inverse.
+\bibitem{panel} \textit{Two destinations on the same activation
+panel.} Core note 143. The fixed-preparation comparison.
+\end{thebibliography}
+\end{document}

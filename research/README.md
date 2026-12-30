@@ -35,6 +35,10 @@ isolates the effect of sending both products to a common destination.
 the last rounding operation to the number of usable return bits.
 [One common input port](results.md#shared-port-without-channel-quotas)
 can still separate the designs without equal channel quotas.
+[An exact width test](results.md#one-return-per-position) removes
+the prescribed input transforms at one issue per position.
+[Changing the width](applications.md#free-preparation-at-64-channels)
+can separate two destinations even on a connected image.
 [Receiver alignment](results.md#tolerant-filter-rank) can decide
 which spatial directions survive a final tolerance even when
 the spectra of the individual channels agree. A [forest of input sites](results.md#position-dependent-affine-programs)

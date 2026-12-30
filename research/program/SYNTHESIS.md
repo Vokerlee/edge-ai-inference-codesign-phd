@@ -20,6 +20,22 @@ show how the same device can require independent destinations
 for one graph and a local exchange for another. The reader
 and its deadline determine which alternative is sufficient.
 
+## Can changing the activation transform erase the gap?
+
+[At one return per position](../results.md#one-return-per-position),
+a change of spatial basis can reduce width for a general linear
+graph. In a valid convolution no spatial basis reduces the sum of
+group tap ranks. Free preprocessing can instead win by enlarging
+the channel groups it can mix. A device comparison must therefore
+specify which channels can meet before a matrix issue.
+
+The [64-channel case](../applications.md#free-preparation-at-64-channels)
+gives a strict count even after allowing arbitrary spatial transforms.
+Its guaranteed margin grows with independent input regions. Counting
+every tile of one image as an independent region would overstate
+that margin. At 128 channels spatial projections alone provably
+cannot close the gap left by the fixed-panel comparison.
+
 ## When does a smaller issue count survive the final consumer?
 
 [Independent blocks](../results.md#spatial-directions-per-issue)

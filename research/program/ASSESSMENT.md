@@ -30,7 +30,8 @@ for both favorable and unfavorable revisions.
 
 ## V1
 
-**Answer.** [Readers](history/V1.md#v1-057) can conflict.
+**Answer.** [Tap ranks](history/V1.md#v1-058) fix width.
+[Readers](history/V1.md#v1-057) can conflict.
 [Isolation](history/V1.md#v1-053) and
 [fixed forms](history/V1.md#v1-056) price returns.
 [Dense](history/V1.md#v1-054) ties change under
@@ -38,15 +39,15 @@ for both favorable and unfavorable revisions.
 [A sum](history/V1.md#v1-052) beats one observation.
 [Maxima](history/V1.md#v1-051) fix an alphabet.
 [Releases](history/V1.md#v1-050) price returns.
-[Joint coding](history/V1.md#v1-049) prices side memory.
+[Coding](history/V1.md#v1-049) prices side memory.
 
-[All panels](history/V1.md#v1-048) share preload.
-[Unknown queries](history/V1.md#v1-047) can share cost.
-[Two orders](history/V1.md#v1-045) set packet traffic. [Source choice](history/V1.md#v1-044)
-suffices with free delivery. [One program](../results.md#one-schedule-for-every-storage-cut)
-can meet all cuts. [Late control](../results.md#when-an-address-can-replace-advance-information)
+[Panels](history/V1.md#v1-048) share preload.
+[Unknown queries](history/V1.md#v1-047) share cost.
+[Two orders](history/V1.md#v1-045) set packet traffic. [Source](history/V1.md#v1-044)
+can suffice. [A plan](../results.md#one-schedule-for-every-storage-cut)
+meets all cuts. [Late control](../results.md#when-an-address-can-replace-advance-information)
 uses disjoint omissions. [Compilation](../results.md#storage-and-traffic-in-one-program)
-also prices prefixes. [Nested reads](history/V1.md#v1-046)
+prices prefixes. [Nested reads](history/V1.md#v1-046)
 admit a packing test.
 
 **Basis.** [Limited reconstruction](../results.md#limited-reconstruction),
@@ -59,9 +60,9 @@ admit a packing test.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [groups](SERIES.md#information).
 
-**Missing.** Free transforms.
+**Missing.** Shared coefficients.
 
-**Reviewed through.** [V1-057](history/V1.md#v1-057).
+**Reviewed through.** [V1-058](history/V1.md#v1-058).
 
 ## V2
 
