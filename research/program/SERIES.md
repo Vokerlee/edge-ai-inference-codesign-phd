@@ -91,7 +91,7 @@ weight arithmetic. For [shared returns](history/V5.md#v5-055),
 reordering can reduce area-sized storage to two slots.
 Recomputation can still pay.
 [Packed replay](history/V5.md#v5-056) can use inline links.
-[Masks](history/V5.md#v5-057) and [alignment](history/V5.md#v5-058) price replay. [Two dots](history/V5.md#v5-059) can need [one shift](history/V3.md#v3-045). [Width](history/V5.md#v5-060) prices [inversion](history/V1.md#v1-090), [ports](history/V5.md#v5-062) and [banking](history/V5.md#v5-063).
+[Masks](history/V5.md#v5-057) and [alignment](history/V5.md#v5-058) price replay. [Two dots](history/V5.md#v5-059) can need [one shift](history/V3.md#v3-045). [Width](history/V5.md#v5-060) prices [inversion](history/V1.md#v1-090), [ports](history/V5.md#v5-062), [banks](history/V5.md#v5-063) and [release](history/V5.md#v5-064).
 
 **Basis.** [Inward arms](history/V5.md#v5-050) support
 [strip](history/V5.md#v5-052) and [image](history/V5.md#v5-053)

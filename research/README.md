@@ -13,7 +13,7 @@ Start with a change that could reverse a hardware decision.
   and [the narrower replay](applications.md#one-return-word-per-column).
   Check [traffic](applications.md#one-idle-panel-without-an-extra-register), [access](applications.md#one-fewer-word-without-a-wider-update) and [banking](applications.md#trading-private-accesses-for-result-traffic).
 - **Storage.** Check [shared data](applications.md#when-shared-data-remove-or-require-memory), [replay](applications.md#which-activation-packet-to-reread), [carry](applications.md#when-two-carry-values-need-three-states), [ownership](applications.md#who-owns-the-high-activation-plane),
-  [timing](applications.md#moving-one-bit-to-the-first-visit), [use](applications.md#one-early-flag-can-replace-a-refinement-store), [codes](applications.md#using-a-quantizer-guarantee-for-early-control), [transforms](applications.md#a-transform-can-save-reads-without-improving-fidelity),
+  [timing](applications.md#moving-one-bit-to-the-first-visit), [use](applications.md#one-early-flag-can-replace-a-refinement-store), [codes](applications.md#using-a-quantizer-guarantee-for-early-control), [release](applications.md#a-bit-saved-by-delaying-a-column), [transforms](applications.md#a-transform-can-save-reads-without-improving-fidelity),
   [simpler codes](applications.md#why-an-optimal-pair-layout-need-not-justify-a-pair-unit)
   and [a whole-packet bound](applications.md#one-fewer-packet-before-a-late-mask).
 - **Delivery.** Compare [mean and worst service](applications.md#a-deadline-advantage-can-be-small-on-average),

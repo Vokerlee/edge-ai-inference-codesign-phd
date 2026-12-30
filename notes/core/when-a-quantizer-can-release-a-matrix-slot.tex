@@ -1,0 +1,210 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{When a quantizer can release a matrix slot}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+A sender that announces a zero upper digit might still need the
+second transfer to finish the lower digit. A scheduler which gives
+that transfer to another operator cannot use such a code. We
+derive a test for genuine release and compare the price with that
+of executing the first product on time.
+
+\section{A conditional second visit}
+A group contains $r\ge 1$ panels of $d$ unsigned bytes each. A
+nonzero common peak scale guarantees that at least one of the
+$rd$ bytes is 255. We require every such record to work. This is
+the exact support for nonnegative inputs at an attainable fixed
+maximum if each level can be generated. For instance the bytes
+themselves, scaled by a maximum of 255, realize the support.
+A zero group is handled separately. There is no free peak address.
+
+For panel $i$ write $x_i=16u_i+v_i$ with digits in
+$\{0,\ldots,15\}^d$. Put $K=16^d$. The final consumer needs
+$W_i x_i$ exactly. The known integer matrix $W_i$ distinguishes
+all byte vectors, for example by full column rank, and the sum
+does not overflow. The scheduler requires the actual set
+$J=\{i:u_i\ne 0\}$ in the first message. A panel outside $J$ must
+finish then. Only the $k=|J|$ remaining panels have late slots,
+each of $4d$ bits. No information passes by timing, feedback,
+slot order or hidden operands. Access to the full group before
+the first message and replay of $u$ at the sender are explicit
+assumptions. The sender can also retain private state. We count
+additional early bits above $4rd$. Unless stated otherwise,
+arbitrary encoding and decoding are allowed.
+
+\begin{theorem}\label{release}
+With unlimited private state the minimum number of early symbols is
+\[
+ A_*=\sum_{k=1}^r {r\choose k}K^{r-k}
+       \left\lceil\frac{(K^2-K)^k-(255^d-K)^k}{K^k}\right\rceil .
+\]
+For $d=128$ the minimum additional bits are zero for one panel,
+one for two panels, two for three panels and $r$ for $4\le r\le K/8$.
+If every first low product $W_i v_i$ is also due, the minimum is
+$r$ for every $r\ge2$.
+\end{theorem}
+
+\begin{proof}
+A distinct first answer is required for every $J$ and every tuple
+of inactive low vectors. For each such answer, an active panel
+has $K^2-K$ byte vectors with nonzero high part. Of these,
+$255^d-K$ avoid a peak. Subtract the tuples with no peak.
+The injective final reader distinguishes all remaining tuples.
+The second message can separate at most $K^k$ records per early
+symbol. Conversely number the remaining records and send the
+quotient first and the remainder later, in base $K^k$. This
+proves equality, without claiming an inexpensive implementation.
+
+Put $q=(255/256)^d$ and $z=1/K$. Ignoring the ceilings gives
+\[
+ D=(2-z)^r-(1+q-z)^r
+ \ \le\ A_*/K^r\ <\ D+(1+z)^r-1 .
+\]
+At $d=128$, $0.605<q<0.607$ by integer powers. For $r=2,3,4$
+the ratio lies respectively in $(1.41,1.43)$, $(3.84,3.88)$
+and $(9.3,9.4)$. A group of one has a known active panel.
+For $4\le r\le K/8$,
+\[
+ D/2^r\ge 1-rz/2-0.804^4>1/2.
+\]
+We retain the upper limit on $r$ because the small loss from
+requiring nonzero high parts need not be negligible for arbitrarily
+many panels. The ordinary mask and low digits always suffice.
+
+For a first low product the early symbols must distinguish all
+low tuples containing a 15 somewhere in the active set.
+There are $K^r(1-(15/16)^{dk})$ such tuples per mask. At
+$d=128$ the total exceeds $0.99(2^r-1)K^r$ for $r\ge2$.
+Sending the mask and all lows meets the resulting bit bound.
+The high vectors can be sent on the remaining slots.
+\end{proof}
+
+\section{What a two-panel implementation must pay}
+For two panels and $d=128$, the one extra bit in
+Theorem~\ref{release} is attainable with one retained bit under
+arbitrary coding. Zero retained bits require two extra bits.
+This distinction concerns only the sender, not receiver storage.
+
+\begin{proof}
+Fix a first answer consisting of $J$ and the inactive lows.
+Write $B=K^k$. For each active high tuple with $h$ nibbles
+equal to 15 there are $w=B(1-(15/16)^h)$ possible active low
+tuples. With no state, at a fixed high tuple the late message
+is fixed. The early alphabet for this answer therefore has at
+least $\max w>0.99B$ symbols. Summing over the three masks and
+inactive lows requires more than $2K^2$.
+
+Now provide $a=5B/8$ early rows per answer for $k=1$ and
+$a=3B/4$ for $k=2$. This uses exactly $2K^2$ early symbols.
+Use $B$ late columns. An assignment of records to distinct
+cells suffices if each high tuple touches at most two columns.
+One bit then selects the late column at the sender. The column
+assignment is the same for every inactive low tuple and $J$ is
+known from the high digits.
+
+Reserve two fresh columns for each tuple with $w>a$. Such
+tuples require at least 16 digits equal to 15 for $k=1$ and
+at least 22 for $k=2$. In each case their number is below $B/8$,
+by the finite integer inequalities
+\[
+  8\sum_{j=t}^{n}{n\choose j}15^{n-j}<16^n,\qquad
+  (n,t)\in\{(128,16),(256,22)\}.
+\]
+The complete population divided by $B^2$ is below $0.40$ and
+$0.64$, respectively, by the count in Theorem~\ref{release}.
+The reserved columns waste less than $aB/8$ cells. Since
+$0.40+5/64<5/8$ and $0.64+3/32<3/4$, all other tuples fit.
+Place their records consecutively down the remaining columns.
+Each run has length at most $a$, so it touches at most two.
+\end{proof}
+
+\paragraph{A field program with twelve retained bits.}
+Transmit one bit saying whether both panels are active. Number
+the bytes from 0 to 255. In the first payload send the eight-bit
+address $i$ of any peak and the low nibbles other than $i,j$.
+Here $j$ is the first position of the same panel unless $i$ is
+first, in which case $j$ is second. The address identifies the
+active panel when only one is active. The omitted low digit at
+$i$ equals 15. Both omissions lie in an active panel, so the
+inactive product can finish immediately. Keep $i$ and $v_j$.
+In the late message replace the peak high nibble, also known
+to be 15, with $v_j$. No slot of an inactive panel is needed.
+
+\paragraph{The price of an immediate product.}
+The active panel containing $i$ can use a zero at $j$ for its
+first issue. With $W$ denoting its matrix, the exact result is
+\[
+ W(v-v_j e_j)+16Wu+v_j W_{:j},
+\]
+where $e_j$ selects column $j$. The correction is a scalar
+times one of two known columns plus an addition per output,
+not a full product. Its read, routing and accumulator access
+all count. The other active panel, if any, uses the ordinary
+two products. The first low product in this program is incomplete.
+If even a single correction path is too costly, sending both
+flags avoids the detector address, the private state and the
+correction.
+
+Could one retain just the ordinary two products and swap their
+order? For an active panel restrict to inputs $x=17u$ with
+$u\ne0$, so that $u=v$. The first digit is then the same in
+either order. The inactive panel still has any low vector.
+For each mask at least a fraction
+$(1-1/K)^k-((15/16)^d-1/K)^k>0.99$ of $K^2$ different
+first operands remain, counting tuples with a peak. Thus the
+two-bit requirement survives adaptive digit order. Moreover
+if the only combination is $Wa+16Wb$ for unsigned nibbles
+$a,b$, injectivity and uniqueness of radix expansion force
+$a=v,b=u$. Other arithmetic can change this conclusion.
+
+\section{A hardware decision with padding}
+An existing \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/110bc537f7f997c5c034bc04ec9f4b8eb6e844ce/reports/statistics/2026-12-30-grouped-banks/README.md}{integer-rank check}
+on ten trained convolution banks found all 1,280 tested
+$128\times126$ matrices injective. The exact projection contract
+therefore has an important control case. If the interface really
+provides 128 nibble positions for 126 inputs, there are eight
+padding bits per panel. A decoder which can read one of them
+before issue and mask the padding can carry an ordinary flag
+there. No wider operand path follows from the theorem. With
+different padding semantics the spare field may be inaccessible.
+
+Four full 128-digit panels occupy 256 bytes. For a common maximum
+over all four, the release test requires four additional bits
+even with arbitrary coding. With a separate maximum per pair
+and the stated support per pair, the two field programs need
+two bits in total and two potential corrections. One bit is
+impossible since the two unrounded population ratios multiply
+to more than two ($1.41^2$ alone would not prove it, but
+$( (2-1/K)^2-(1+0.607-1/K)^2 )^2>2$).
+Changing scale groups can change the numerical output as well.
+
+This is a width calculation, not an assertion that any particular
+array performs four independent projections per cycle. A lockstep
+machine may be unable to reuse a partial vacancy. A rounded
+reader may no longer be injective. An earlier peak address or
+an externally known mask also changes the alphabet. No speedup
+or frequency of vacancies follows from these counts.
+
+\begin{thebibliography}{1}
+\bibitem{support}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/808941c3/notes/core/how-a-quantizer-code-changes-the-value-of-an-early-flag.tex}{How a quantizer code changes the value of an early flag}.
+That model allows both late slots unconditionally. The release
+count, state construction and immediate-product comparison are
+derived here.
+\end{thebibliography}
+\end{document}

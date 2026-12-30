@@ -52,6 +52,7 @@ codes. This lets the early message be arbitrary. A [first matrix
 reader](history/V2.md#v2-247) can force a full refinement store
 with one rank-one projection on a saturated link. A [missing byte
 value](history/V1.md#v1-094) can remove most of that cost.
+[Giving up the late slot](history/V5.md#v5-064) can restore it.
 Allowing [different stored symbols](history/V2.md#v2-242) can make a
 new producer unnecessary.
 

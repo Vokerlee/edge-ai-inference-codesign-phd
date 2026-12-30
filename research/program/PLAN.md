@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a joint quantizer actually release a matrix slot?
-- **Known.** [The encoder](history/V1.md#v1-094) can signal which panels have zero high nibbles. It can still need all the late slots to deliver missing low bits.
-- **Next.** Require the inactive result at the first visit and forbid using its second slot. Derive a lower bound against arbitrary codes. Compare with the cost when a matrix must consume a complete low operand immediately.
-- **Stop.** Identify an implementable alternative and its price, including padding, or withdraw the hardware inference.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). When does moving work from a matrix issue to a correction path shorten a complete schedule?
+- **Known.** [Slot release](history/V5.md#v5-064) prices early information, but a delayed column still needs service. A nominal saving can move the critical path.
+- **Next.** Derive a criterion from the ordered stream of extra products, their replacement work and the final join. Compare against keeping every extra product on the matrix path.
+- **Stop.** A constructive decision with a contrary instance under the same total work. Reject an improvement that assumes unpriced observation or delivery.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Support matters. | Early consumption. |
-| [V2 · Unity](ASSESSMENT.md#v2) | First reader cost. | Spare codes. |
+| [V2 · Unity](ASSESSMENT.md#v2) | First use and codes. | Correction service. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Map lower bound. | Shared lifetime. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Finite cover price. | Early use. |
-| [V5 · Application](ASSESSMENT.md#v5) | Two banks fit. | Reclaim a slot. |
+| [V5 · Application](ASSESSMENT.md#v5) | Release priced. | Cost of correction. |
 
 ## From a fixed issue count to a device choice
 
