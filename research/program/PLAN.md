@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can a feasible width test hide a second matrix product in the decoder?
-- **Known.** [Stationary rank](../results.md#stationary-matrix-weights-under-live-activation-scales) grants an arbitrary affine output transform. An invertible projection trivially passes the column test, even when recovery could be dense.
-- **Next.** Price output mixing across modes under the same resident matrix. Compare a dense transformation, a low-cost vector path and extra activation slots. Separate coefficient traffic from arithmetic lower bounds.
-- **Stop.** Require a general bound that changes a concrete implementation choice. Do not equate density with circuit complexity.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can two ordinary reduction chunks serve a projection with changing group scales even when the program can retile and permute the inputs?
+- **Known.** [The exchange](../applications.md#exchange-the-streams-before-the-product) defeats a fixed-slot lower bound. Restrict recovery to a common scale per returned vector and addition of partial sums in output order. Permit input reassignment and copies in either chunk.
+- **Next.** Derive an occupancy condition for two scale groups. Include uneven group sizes, duplicated inputs and the strongest ordinary rearrangement. Identify a falsifiable choice on the retained TinyViT weights.
+- **Stop.** Require a general construction or obstruction under free reassignment. Return to the cumulative questions before any transfer check.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | A stationary exchange is tight. | Establish practical reach. |
-| [V2 · Unity](ASSESSMENT.md#v2) | A rank test permits dense decoding. | Bound mixing. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Routing can replace dense recovery. | Price movable chunks. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Independent test missed. Broadcast separates. | Assess downstream utility. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Four joint returns can replace six. | Check transfer. |
 | [V5 · Application](ASSESSMENT.md#v5) | Graph cuts can price two scales. | Validate full service. |

@@ -12,7 +12,9 @@ derivation collections remain reference material, not required startup reading.
 [The stationary argument](../results.md#stationary-matrix-weights-under-live-activation-scales)
 links the family of scales, common activation paths, result count and
 vector operations. A lower bound survives final rounding. A short
-vector program withdraws an unconditional hardware claim.
+vector program withdraws an unconditional hardware claim. A separate
+[bound on output dependencies](../results.md#the-price-of-mixing-stationary-matrix-results)
+explains when to change the input order even if the width fits.
 
 ### Can a more accurate packet require a larger producer?
 

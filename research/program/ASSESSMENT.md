@@ -61,7 +61,8 @@ under a realistic observation and issue budget.
 ## V2
 
 **Answer.** [One plan](COMPOSITION.md#joint-continuation-condition)
-must fit accuracy, storage and service. [Broadcast](history/V2.md#v2-216)
+must fit accuracy, storage and service. [Routing](history/V2.md#v2-217)
+can replace dense recovery. [Broadcast](history/V2.md#v2-216)
 trades feeds for sums. A [late peak](history/V2.md#v2-215)
 can force near-raw storage. [Pairs](history/V2.md#v2-214)
 change width at equal rank. [Haar](history/V2.md#v2-213) and
@@ -85,7 +86,7 @@ and [design](derivations/graph-to-precision-design.md) for scope.
 **Missing.** Determine whether a numerical decision survives a
 trained graph with multiple readers and a physical route.
 
-**Reviewed through.** [V2-216](history/V2.md#v2-216).
+**Reviewed through.** [V2-217](history/V2.md#v2-217).
 
 ## V3
 

@@ -8,6 +8,8 @@
 turn compatibility across inputs into a rank and cycle test. The
 [vector alternative](applications.md#one-signed-addition-per-shared-coordinate)
 identifies when a second source per lane replaces output slots.
+[Decoder support](results.md#the-price-of-mixing-stationary-matrix-results)
+prices the connections that a rank test leaves free.
 
 [Precision and delivery](results.md#precision-and-routing-at-a-vector-receiver)
 are linked by the downstream operation. In a
