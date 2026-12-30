@@ -14,7 +14,8 @@ Start with a change that could reverse a hardware decision.
   and [a whole-packet bound](applications.md#one-fewer-packet-before-a-late-mask).
 - **Delivery.** Compare [mean and worst service](applications.md#a-deadline-advantage-can-be-small-on-average),
   [port reuse](applications.md#a-shared-port-changes-from-activations-to-weights)
-  and [observed scores](applications.md#value-words-after-routing).
+  [observed scores](applications.md#value-words-after-routing) and
+  [early control](applications.md#a-two-bit-return-before-the-last-eight-packets).
 - **Final output.** A tighter local bound can lose on [recurrent stereo](applications.md#recurrent-stereo-at-a-fixed-update-bound).
 
 [Column labels](results.md#column-multiplicities-and-one-pass-activation-quantization)

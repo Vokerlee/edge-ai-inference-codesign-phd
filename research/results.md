@@ -7,6 +7,19 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## How early mask information replaces value coding
+
+[Proof](../notes/core/how-early-mask-information-replaces-value-coding.pdf) · [TeX](../notes/core/how-early-mask-information-replaces-value-coding.tex) ·
+[No-feedback optimum](#an-exact-packet-count-for-late-masked-products)
+
+Any menu of affine binary observations reduces to a table
+of omitted suffix lengths. The number of choices needed
+for an improvement grows with the number of readers.
+Local order statistics suffice to identify a safe group.
+For a 16-of-128 mask and tolerance two, four layouts can
+omit at most 36 bits per channel. Exactly 32 already
+attain the best whole packet count.
+
 ## An exact packet count for late masked products
 
 [Proof](../notes/core/an-exact-packet-count-for-late-masked-products.pdf) · [TeX](../notes/core/an-exact-packet-count-for-late-masked-products.tex) ·
