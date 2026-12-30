@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## What a shared program on nine trained banks must keep
+
+[Finite panel theorem](results.md#when-a-finite-filter-panel-forces-the-operand-code) · [Measured rank](https://github.com/Vokerlee/tensor-inference-experiments/blob/110bc537f7f997c5c034bc04ec9f4b8eb6e844ce/reports/statistics/2026-12-30-grouped-banks/README.md)
+
+Any nine archived 128-output banks yield a square full-rank panel
+on 1,152 input coefficients. If reused on the cyclic nine-position
+projection graph, a common input program meeting the minimum-link
+target must have at least 128 activation field uses with at least
+25 values each. No assumption of linear weight encoding is needed.
+The stronger test fails for a full square span. These ranks do not
+establish a specific peak width on trained weights or place the
+projection graph inside the original networks.
+
 ## Choosing the width of individual matrix slots
 
 [Width theorem](results.md#the-activation-width-needed-to-benefit-from-shared-returns)

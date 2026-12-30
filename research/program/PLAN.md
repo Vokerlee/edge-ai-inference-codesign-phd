@@ -6,19 +6,19 @@
 
 ## Current decision
 
-- **Focus V4** · [Originality](ASSESSMENT.md#v4). Is the selective-width requirement a consequence of linear encoding imposed on weights?
-- **Known.** [The grouped decision](history/V2.md#v2-227), [overlapping returns](history/V1.md#v1-077) and [width bound](history/V2.md#v2-228) connect local accuracy to a lane count. They do not exclude an arbitrary four-bit weight code.
-- **Next.** Identify when the observable responses themselves force weight functions to coincide with linear coordinates. Test the strongest routing target, distinguishing exact capacity from slack.
-- **Stop.** A representation-independent certificate or a counterprogram. Keep known filters, real quality and timed delivery separate.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can a shared-filter convolution graph use the projection result when the compiler may regroup across a whole layer?
+- **Known.** [The finite panel](history/V4.md#v4-042) removes linear coding at saturation. Reusing trained weights on an artificial grid does not establish a relevant workload.
+- **Next.** Check actual dilation ratios and spatial extent. Predict how much work fits disjoint grids, then compare with pairing equal taps directly across the original branches. Retain the cheaper alternative if it invalidates a proposed capability.
+- **Stop.** A transfer condition and a constructive control, or rejection by geometry. Do not equate issue savings with latency.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | One star attains the grid guarantee. | General coding. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | One star attains the grid guarantee. | Tiling freedom. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Steps can force wider lanes. | Timed delivery. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Grouped rank predictions hold. | Check numerical quality. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Two ranks miss byte grouping. | Nonlinear weight codes. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Panel rank excludes four bits. | Real graph and quality. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Some weight codes are forced. | Spare capacity. |
 | [V5 · Application](ASSESSMENT.md#v5) | Prefix hits price banks. | Transfer to other graphs. |
 
 ## From a fixed issue count to a device choice

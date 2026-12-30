@@ -30,6 +30,8 @@ allow a design test beyond strips. Equal permitted links can give
 [A shared accumulator](results.md#when-one-accumulator-beats-every-disjoint-pairing)
 changes the design only if its [additional writes](applications.md#pricing-a-running-accumulator-on-seven-position-projections)
 are sufficiently cheap and [the operands fit](results.md#the-activation-width-needed-to-benefit-from-shared-returns).
+[Finite panels](results.md#when-a-finite-filter-panel-forces-the-operand-code)
+separate full rank from identification of the weight code.
 
 [Tiling](results.md#the-exact-tiling-cost-of-two-changing-activation-scales)
 prices a change of activation scale when the receiver adds partial vectors.

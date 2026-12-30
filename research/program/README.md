@@ -27,6 +27,8 @@ error can change the necessary pairing links from a tree to every edge.
 two levels. A single running accumulator suffices even against arbitrary
 overlapping row and column groups. [Operand width](history/V2.md#v2-228)
 can remove the entire advantage even at fixed weight precision.
+At saturation [a finite panel](history/V4.md#v4-042) can force
+the requirement without a linear weight encoder.
 [A projection without convolution](../results.md#when-a-channel-mask-costs-one-matrix-issue)
 isolates the role of bounded input fields at equal ordinary and block ranks.
 

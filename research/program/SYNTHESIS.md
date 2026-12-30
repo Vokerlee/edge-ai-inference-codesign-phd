@@ -36,6 +36,9 @@ The construction shares weights as well as activations. It can fail
 with [four-bit fields](../results.md#the-activation-width-needed-to-benefit-from-shared-returns)
 even on a fully connected device. The proof gives the minimum
 [peak lane count](../applications.md#choosing-the-width-of-individual-matrix-slots) on a sparse alternative.
+[Rank alone](../applications.md#what-a-shared-program-on-nine-trained-banks-must-keep)
+excludes a fully four-bit solution there. The exact widths require
+[a stronger span test](history/V4.md#v4-042) if weight coding is arbitrary.
 
 ## What changes when the meeting point moves?
 
