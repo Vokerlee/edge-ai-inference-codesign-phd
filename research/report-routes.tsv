@@ -1,4 +1,4 @@
-# 07a9eb1bfe3f8780d43961a2a5617daf5592a050
+# 81bdfea807186750bf91f8cc3d43b57b95488645
 reports/2026-11-23-decoder-feedback.md	precision/case-formats-1.md
 reports/2026-11-23-paired-precision.md	precision/case-scaling-1.md
 reports/2026-11-23-spatial-feedback.md	precision/case-rounding-1.md
@@ -186,6 +186,7 @@ reports/statistics/2026-12-27-tied-receiver	convolution/application-shared-filte
 reports/statistics/2026-12-27-winograd-carry	convolution/application-all.md
 reports/statistics/2026-12-30-column-packets	attention/application-all.md
 reports/statistics/2026-12-30-conditioned-image	convolution/application-delivery.md
+reports/statistics/2026-12-30-dilation-return-store	convolution/application-shared-filters.md
 reports/statistics/2026-12-30-group-residual	attention/application-all.md
 reports/statistics/2026-12-30-grouped-banks	convolution/application-shared-filters.md
 reports/statistics/2026-12-30-inward-reductions	convolution/application-delivery.md

@@ -29,7 +29,9 @@ and [filter codes](results.md#when-a-finite-filter-panel-forces-the-operand-code
 determine when [a common sum](results.md#when-one-accumulator-beats-every-disjoint-pairing)
 needs [wider lanes](results.md#the-activation-width-needed-to-benefit-from-shared-returns).
 [Regrouping](results.md#when-a-whole-layer-beats-the-projection-grid) can
-make this unnecessary on [three branches](applications.md#finite-map-controls-for-a-shared-dilation-filter).
+remove this need on [three branches](applications.md#finite-map-controls-for-a-shared-dilation-filter).
+[Transfer prices](results.md#pricing-recomputation-and-live-returns-in-a-shared-convolution)
+can still favor recomputing a shared product.
 
 [Tiling](results.md#the-exact-tiling-cost-of-two-changing-activation-scales)
 prices a change of activation scale when the receiver adds partial vectors.

@@ -99,7 +99,9 @@ usable ticks. For a known trace the [first-sweep rule](history/V5.md#v5-054)
 sizes the second bank exactly. Forwarding or half-word addresses can
 remove the need for that bank. All three choices meet the revised
 [scale-dispatch comparison](history/V2.md#v2-226) without extra
-weight arithmetic.
+weight arithmetic. For [shared returns](history/V5.md#v5-055),
+changing order can replace a return store growing with area by two
+slots. Even then a transfer price can favor computing products twice.
 
 **Basis.** [Inward arms](history/V5.md#v5-050) support
 [strip](history/V5.md#v5-052) and [image](history/V5.md#v5-053)

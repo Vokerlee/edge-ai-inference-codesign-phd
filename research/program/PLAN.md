@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a different legal order replace a large return store for a whole family of shared-filter layers?
-- **Known.** [Whole-layer placement](history/V3.md#v3-041) can remove the need for a specialized grid. Its shifted pairs have two output sites. A saved issue can create a live return or a replay.
-- **Next.** Price peak outstanding products against recomputation, with matched output obligations and a strong alternate order. Separate strict output bytes from the separate-gain program.
-- **Stop.** A constructive storage threshold or a counterexample to transfer from arithmetic alone. Reassess the argument before adding further hardware details.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). What must the accelerator preserve if the rest of the graph only reads a combination of branch outputs?
+- **Known.** [Filter coding](history/V4.md#v4-042) can be forced at saturation. [Whole layers](history/V3.md#v3-041) and [alternate orders](history/V5.md#v5-055) can each remove a proposed hardware need. All three analyses prescribe which individual responses are delivered.
+- **Next.** Derive when downstream vector operations force these separate responses or permit a smaller joint representation. Allow recoding and test a change of reader on the same matrix graph.
+- **Stop.** A sharp condition that changes a hardware choice, or a counterexample to transferring the independent-response bound.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | One star attains the grid guarantee. | Tiling freedom. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | One star attains the grid guarantee. | Fused consumers. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Steps can force wider lanes. | Timed delivery. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Whole-layer grouping reverses a choice. | Measured quality. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Some weight codes are forced. | Spare capacity. |
-| [V5 · Application](ASSESSMENT.md#v5) | Prefix hits price banks. | Cross-site returns. |
+| [V5 · Application](ASSESSMENT.md#v5) | Order prices return storage. | Input and output constraints. |
 
 ## From a fixed issue count to a device choice
 

@@ -20,7 +20,8 @@ changes which weight store meets the worst-case deadline.
 A [shared return](research/results.md#when-one-accumulator-beats-every-disjoint-pairing)
 can force [wider fields](research/results.md#the-activation-width-needed-to-benefit-from-shared-returns).
 On a [whole layer](research/results.md#when-a-whole-layer-beats-the-projection-grid)
-a simpler pairing can beat the guarantee from isolated groups.
+a simpler pairing can win. [Visit order](research/applications.md#trading-return-storage-for-a-new-site-order)
+then determines the live storage needed for full sharing.
 A different [raster decision](research/program/derivations/spatial-decision.md)
 asks whether to split returned sums. [A masked projection](research/applications.md#a-masked-addition-before-a-projection)
 shows why equal multiplication counts can require different returns.

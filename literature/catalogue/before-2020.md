@@ -13,6 +13,7 @@
 | 1959 | [Finite Automata and Their Decision Problems](../papers/1959-rabin-scott-automata.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 1960 | [Kantorovich's Inequality](../papers/1960-newman-kantorovich.md) | [12](../topics/12-adaptive-execution-control.md) · [13](../topics/13-end-to-end-quality.md) |
 | 1964 | [On a combinatory detection problem I](../papers/1964-lindstrom-detecting-matrices.md) | [Related](../related.md) |
+| 1965 | [Maximum Matching and a Polyhedron With 0,1-Vertices](../papers/1965-edmonds-matching-polyhedron.md) | [03](../topics/03-im2col-and-convolution-mapping.md) |
 | 1966 | [A study of replacement algorithms for a virtual-storage computer](../papers/1966-belady-replacement.md) | [11](../topics/11-operator-fusion-and-streaming.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) · [15](../topics/15-accelerator-memory-and-execution.md) |
 | 1966 | [On majorization, factorization, and range inclusion of operators on Hilbert space](../papers/1966-douglas-operator-factorization.md) | [Related](../related.md) |
 | 1966 | [A Generalized Solution of the Orthogonal Procrustes Problem](../papers/1966-schonemann-orthogonal-procrustes.md) | [Related](../related.md) |

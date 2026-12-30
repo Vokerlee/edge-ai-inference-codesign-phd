@@ -183,6 +183,7 @@ Step 205 allows overlapping returns. Eliminating a direction per leaf prices a r
 Step 206 derives when four-bit fields remove all savings and sizes the wider lanes needed to restore them.
 Step 207 allows arbitrary weight codes. Rank forces some widening. A stronger finite panel test fixes the precise widths.
 Step 208 tests the grid against whole-layer regrouping. Three dilation branches can use simpler aligned taps, with a precise change in the numerical contract.
+Step 209 prices a shared return against a repeated product. At full saving, changing site order can replace a store growing with area by two slots.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -479,6 +480,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 206. [The activation width needed to benefit from shared returns](core/the-activation-width-needed-to-benefit-from-shared-returns.pdf) · [TeX](core/the-activation-width-needed-to-benefit-from-shared-returns.tex) | At fixed four-bit weights, local range and destination incidence jointly determine the total and peak use of wider activation fields. |
 | 207. [When a finite filter panel forces the operand code](core/when-a-finite-filter-panel-forces-the-operand-code.pdf) · [TeX](core/when-a-finite-filter-panel-forces-the-operand-code.tex) | At saturation a finite panel can force signed coordinate weights. Rank alone gives a weaker field-width guarantee. |
 | 208. [When a whole layer beats the projection grid](core/when-a-whole-layer-beats-the-projection-grid.pdf) · [TeX](core/when-a-whole-layer-beats-the-projection-grid.tex) | A finite-map placement for shared dilated filters. Exact centre pairs beat complete grids. Changing the gain of one tap can break cancellation. |
+| 209. [Pricing recomputation and live returns in a shared convolution](core/pricing-recomputation-and-live-returns-in-a-shared-convolution.pdf) · [TeX](core/pricing-recomputation-and-live-returns-in-a-shared-convolution.tex) | Exact storage and transfer prices for shared dilated filters with free visits, and a tight raster lower bound. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

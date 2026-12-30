@@ -25,7 +25,8 @@ placement can meet the stronger worst-case deadline.
 valuable. It can require [wider slots](history/V2.md#v2-228) even at
 [known weights](history/V4.md#v4-042). First test [whole-layer
 alternatives](history/V3.md#v3-041). A simpler plan can beat the
-guarantee for complete groups without changing any output.
+guarantee for complete groups. [Site order](history/V5.md#v5-055)
+can replace a large product store when the input is resident.
 [A projection without convolution](../results.md#when-a-channel-mask-costs-one-matrix-issue)
 isolates the role of bounded input fields at equal ordinary and block ranks.
 

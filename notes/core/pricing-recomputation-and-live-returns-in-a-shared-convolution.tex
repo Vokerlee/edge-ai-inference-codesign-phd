@@ -1,0 +1,293 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{Pricing recomputation and live returns\\in a shared convolution}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+A matrix return serving two sites can remove a second computation,
+but needs a destination until both sites have used it. We derive
+the optimal trade between saved issues and intersite transfers under
+three storage budgets. A fixed scan can make the storage needed for
+full pairing grow with image area. Two slots suffice with a suitable
+assignment and site order. All plans produce the same numerical
+outputs.
+
+\section{What is fixed}
+
+Use a square map of side $12d$ with three branches $A,B,C$ of
+a shared $3\times3$ convolution at positive integer rates $d,2d,3d$,
+with stride one and zero padding. These ratios occur in
+KSAC~\cite{ksac}. We study only these operations, before normalization.
+A request is one branch at one output site. For an input site
+vector of magnitude at most 48, choose step $g=4$ up to peak 28,
+and 8 above it. Divide by $g$, round to nearest with ties to even
+and saturate at magnitude six. Use the resulting vector multiplied
+by $g/4$ in a signed five-bit input field. Weights lie in $[-7,7]$.
+Restore the common factor 4 after accumulation. Because the scale
+belongs to the input site, the same source always has the same
+coded value. This differs from a scale for an entire convolution
+window~\cite{parent}. The independent reference also uses site scales.
+
+An issue holds two vectors of products and delivers one sum per
+output channel. Omit padded terms. Pair requests with an odd number
+of real taps in different branches if they have one identical
+physical source at the same filter offset. Sharing that tap saves
+one issue, since their two remaining tap counts are even. Use each
+request in at most one pair. Other products execute locally. A
+program can decline a pair and compute both products.
+
+Visit each output site once, finishing all branches. On a cross-site
+pair the first site produces the common return, which occupies one
+slot until the second site consumes it. Consume incoming returns
+before opening new ones. A slot holds one return vector. Current
+site accumulators, input access and final scatter are separate.
+No partial output at another site can carry a return for free.
+Let $P$ count pairs, $S$ count those between distinct sites and
+$K$ bound the maximum simultaneously live intersite returns.
+Price each intersite transfer, including retention and retrieval,
+at $\lambda\ge0$ issue equivalents. The net benefit is $P-\lambda S$.
+
+\section{Optimum under free site order}
+
+\begin{theorem}\label{th:price}
+The largest net benefit is $d^2$ times the maximum of the
+expressions available at the specified capacity.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Minimum $K$ & Pairs per copy & Transfers per copy & Net per copy\\
+\midrule
+0 & 64 & 0 & $64$\\
+1 & 92 & 28 & $92-28\lambda$\\
+1 & 98 & 46 & $98-46\lambda$\\
+2 & 100 & 56 & $100-56\lambda$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The successive transfer prices at which the optimum changes are
+$1/5$, $1/3$ and $1$, in order of increasing price when $K\ge2$.
+\end{theorem}
+
+Sharing the same filter offset requires the two centres to have the
+same residues modulo $d$. Divide each residue class by $d$ after
+removing its offset. This gives $d^2$ independent copies with
+rates $1,2,3$ on a side of 12. An order restricted to a copy uses
+no more storage than the overall order. Conversely one may finish
+one copy at a time. We henceforth count pairs and transfers per copy.
+
+Use coordinates $0,\ldots,11$. The odd requests are precisely
+the full windows. Their site sets are the nested squares
+\[
+ A:[1,10]^2,\qquad B:[2,9]^2,\qquad C:[3,8]^2
+\]
+on the integer lattice. There are 200 requests. Across the branches
+the allowed moves from a larger to a smaller rate are the difference
+of their rates times a filter offset in $\{-1,0,1\}^2$.
+There are at most 100 pairs and at most 64 local pairs.
+
+\subsection*{Two upper certificates}
+
+Use the vertex and odd-set inequalities for matchings~\cite{edmonds}.
+Here the only odd sets charged are the three requests at one site.
+Let $\ell=\min(i-1,j-1,10-i,10-j)$ be the depth of a site $(i,j)$
+in the first square. In the table each request has its own price
+and $z$ is a bonus available once at a site with a local pair.
+\begin{center}
+\begin{tabular}{rr|rrrr|rrrr}
+\toprule
+& & \multicolumn{4}{c|}{Value $v=3$} & \multicolumn{4}{c}{Value $v=5$}\\
+$\ell$ & Sites & $A$ & $B$ & $C$ & $z$ & $A$ & $B$ & $C$ & $z$\\
+\midrule
+0&36&0&--&--&0&0&--&--&0\\
+1&28&1&2&--&0&1&4&--&0\\
+2&20&2&1&2&0&2&3&4&0\\
+3&12&1&1&1&1&2&3&3&0\\
+4&4 &1&1&1&1&2&2&2&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+At each depth the prices of any two present branches plus $z$
+sum to at least $v$. For an intersite pair the two prices alone
+sum to at least $v-1$. Indeed the depths differ by at most one for
+$AB,BC$ and by at most two for $AC$. Checking those ranges in the
+table suffices. Summing prices over requests and bonuses over sites
+therefore gives
+\[
+              3P-S\le248,\qquad 5P-S\le444.
+\]
+Together with $P\le100$ and $P-S\le64$ these bound the benefit at
+$\lambda=0,1/5,1/3,1$. Between adjacent prices interpolate the
+bounds linearly. Beyond 1 no transfer can help.
+
+\subsection*{Why one slot cannot save more than 98}
+
+Let $Q$ count pairs between $B$ and $C$, and $M$ unmatched
+requests on these two branches. Then $100-P=M+Q$.
+At the four deepest sites all eight $B,C$ requests that use $A$
+must reach the square $[3,8]^2$. At most four can reach its four
+deepest $A$ requests. Each one sent to another site of this square
+uses that site's $A$. At least one of the target's $B,C$ requests
+then cannot be paired to $A$. Otherwise this site has three
+intersite edges, and at least two must be live immediately before
+or immediately after its visit. The targets are distinct.
+Thus the eight requests either use the four deepest $A$ requests,
+fail to use $A$, or force a separate failure outside the deepest
+sites. Hence $M+2Q\ge4$ and $P\le98$. With no slots $P\le64$.
+
+\subsection*{Constructing the four plans}
+
+Every arrow denotes a pair from its tail to the $A$ request at
+its head, except where a $BC$ pair is stated. For an $A$ request
+still free at a site, use an available local $B$ or $C$ if possible.
+Every listed move is by zero or two per axis from $C$ to $A$ and
+by at most one per axis from $B$ to $A$ or between $B,C$.
+This checks both the physical input and the filter offset.
+
+\paragraph{64 or 92 pairs.}
+For 64 pairs use local matches alone. For 92 start with 20 arrows
+from $C$ on the boundary of $[3,8]^2$ to the outer boundary.
+Change each coordinate 3 to 1 and 8 to 10, leaving the others
+fixed. Pair the $4\times4$ interior horizontally in eight adjacent
+$BC$ pairs, one from the left $B$ to the right $C$ of each pair.
+There are still 64 local pairs. The 28 intersite pairs have
+disjoint endpoints, so visit the two sites of each successively.
+
+\paragraph{98 or 100 pairs.}
+Work in the quadrant $[1,5]^2$ and reflect both axes independently
+for the other quadrants. For the five sites $(i,j)$ in $[3,5]^2$
+with $i=3$ or $j=3$, send $C$ to $(i-2,j-2)$.
+Use the following additional paths. The first arrow in a path uses
+the tail's $C$, and subsequent ones each use the new tail's $B$.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Plans & Additional paths per quadrant\\
+\midrule
+Both & $(4,5)\to(2,5)\to(1,5)$\\
+Both & $(5,4)\to(5,2)\to(5,1)$\\
+98 only & $(4,4)\to(2,4)\to(1,4)$\\
+100 only & $(4,4)\to(4,2)\to(4,1)$\\
+100 only & $(5,5)\to(3,5)\to(2,4)\to(1,4)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For 98, also pair the four deepest sites horizontally with two
+$BC$ pairs. Fill remaining local pairs as above. The intersite
+graph is a union of paths, requiring one slot. For 100, a path
+through $(3,5)$ has a side leaf at $(1,3)$. Visit that side leaf
+before continuing, keeping at most two returns. Each quadrant
+uses fourteen intersite pairs in the full plan. This proves
+Theorem~\ref{th:price}.
+
+\begin{center}
+\begin{tikzpicture}[x=.79cm,y=-.79cm,scale=1]
+\foreach \i in {1,...,5}{
+  \node[font=\small] at (0.4,\i) {\i};
+  \node[font=\small] at (\i,0.35) {\i};
+  \foreach \j in {1,...,5}{\fill[black!45] (\j,\i) circle (.075);}
+}
+\draw[very thick,->,shorten >=3pt] (5,5) -- (5,3);
+\draw[very thick,->,shorten >=3pt] (5,3) -- (4,2);
+\draw[very thick,->,shorten >=3pt] (4,2) -- (4,1);
+\draw[thick,dashed,->,shorten >=3pt] (5,3) -- (3,1);
+\draw (5,3) circle (.14);
+\node[anchor=west,text width=9.6cm,align=left] at (6,2.7)
+{The only branch of the full plan in this quadrant. At row 3,
+column 5, consume the incoming return and open two new ones.
+Finish the dashed side first. Other disjoint paths are omitted.};
+\end{tikzpicture}
+\end{center}
+
+\section{Exact storage with raster visits}
+
+\begin{theorem}
+For full pairing on side $12d$, raster order requires and suffices
+with $12d^2+d$ live return slots in this model.
+\end{theorem}
+\begin{proof}
+All $100d^2$ requests of $A$ must use partners from $B,C$.
+In any prefix the excess of $A$ over these partners is a lower
+bound on open returns. Just before site $(3d,2d)$ in zero-based
+raster order, the excess equals
+\[
+       2d\cdot10d-d\cdot8d+d=12d^2+d .
+\]
+This cut does not assume any particular pairing.
+
+For sufficiency use the placement in~\cite{parent} on each copy.
+Match $B$ to $A$ by moving each coordinate from $2,\ldots,5$
+down by one and $6,\ldots,9$ up by one. For each coordinate of
+$C$ use the gap 5 if odd, 6 if even. A site with a coordinate at
+its gap stays local. For the others let $a,b$ be the signs of
+the two displacements from their gaps. In units of two relative
+to the gaps send $(a,b)$ to $(2a,0)$ if $a=b$ and to $(0,2b)$
+otherwise. These moves fill the complement without conflicts.
+
+The following prefix counts give a finite certificate on one copy.
+The open count equals the excess of visited $A$ plus twice the
+number of visited $B,C$ whose partner is later. The table counts
+all such crossings after finishing each indicated row.
+\begin{center}
+\begin{tabular}{r|rrrrrrrrrr}
+\toprule
+Row & 1&2&3&4&5&6&7&8&9&10\\
+\midrule
+Open after row &10&12&12&12&4&12&12&12&10&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Within a row there are at most thirteen. In the first half, rows
+1 and 2 have only unpaired arrivals or one incoming $B$ per site.
+In rows 3 and 4 the first column adds one, columns 2 and 9 balance,
+columns 3 through 6 each reduce the count by one, and columns 7,
+8 and 10 add one each. Row 5 starts with the same extra arrival,
+but no $C$ opens a forward return. Reflection of both axes reverses
+the order and gives the second half. Boundary rows have no pairs.
+At most $d$ copies are partway through a row at any raster cut.
+Thus the total is at most $12(d^2-d)+13d$, as claimed.
+\end{proof}
+
+\paragraph{Implication and limit.}
+At $d=6$ the recorded integer replay~\cite{test} gives 59,040
+independent issues. Both full plans use 55,440, with 438 live
+returns in raster order and two in free order. The latter uses
+2,016 intersite transfers against 2,880 in the tested raster
+placement. One free-order slot permits 55,512 issues and 1,656
+transfers. All integer responses agree before rounding.
+
+These are product slots between visits, not a bound on total memory
+or a measured speedup. The free order assumes access to resident
+activations and scatter of completed sites. An input stream, a
+fixed sink order, compressed products or a fused reduction across
+branches changes the scheduling problem.
+
+\begin{thebibliography}{4}
+\bibitem{ksac}
+Y. Huang et al. \emph{See More Than Once: Kernel-Sharing Atrous Convolution for Semantic Segmentation},
+Fig.~4, \href{https://arxiv.org/abs/1908.09443v4}{2019}.
+\bibitem{edmonds}
+J. Edmonds. \emph{Maximum Matching and a Polyhedron With 0,1-Vertices}.
+\href{https://www.math.u-szeged.hu/~hajnal/courses/MSc_Optimalizalas/Edmonds.pdf}{1965, pp.~125--126}.
+\bibitem{parent}
+\emph{When a whole layer beats the projection grid}.
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/1a84251b/notes/core/when-a-whole-layer-beats-the-projection-grid.tex}{Placement construction}.
+\bibitem{test}
+\emph{Live returns, shared arithmetic and the order of destination visits}.
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/81bdfea807186750bf91f8cc3d43b57b95488645/reports/statistics/2026-12-30-dilation-return-store/README.md}{Predictions, source and recorded results}.
+\end{thebibliography}
+\end{document}
