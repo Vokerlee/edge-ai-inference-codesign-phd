@@ -24,8 +24,9 @@ separate matrix issue counts on small patches. Dense windows
 can share pixels. A [trained width certificate](research/results.md#dense-filtering-widths)
 rules out strictly cheaper ordinary minimal transforms on ten
 layers. [A paired schedule](research/applications.md#paired-spatial-service)
-meets its modeled interval with independent ports. Other product
-counts and end-to-end execution remain open.
+meets its modeled interval with independent ports. For complete
+4×4 outputs an [ordinary construction](research/results.md#ordinary-dense-blocks)
+ties its issue count on eight of ten contracts. Full service costs remain open.
 
 ### Can minimum memory and minimum work coexist?
 

@@ -30,22 +30,21 @@ for both favorable and unfavorable revisions.
 
 ## V1
 
-**Answer.** [Spatial directions](history/V1.md#v1-053) separate equal product budgets.
+**Answer.** [Isolation](history/V1.md#v1-053) separates returns.
+[Dense blocks](history/V1.md#v1-054) can tie.
 [A sum](history/V1.md#v1-052) beats one observation.
 [Unresolved maxima](history/V1.md#v1-051) fix a packet alphabet.
 [Releases](history/V1.md#v1-050) price a second return.
 [Joint coding](history/V1.md#v1-049) prices side memory.
 
 [All panels](history/V1.md#v1-048) share preload.
-[Unknown queries](history/V1.md#v1-047) impose a
-price before exchange that can disappear after pairing.
-[Two orders](history/V1.md#v1-045) jointly set auxiliary traffic
-for spatial packets. [Source choice](history/V1.md#v1-044)
+[Unknown queries](history/V1.md#v1-047) can cost less after pairing.
+[Two orders](history/V1.md#v1-045) set packet traffic. [Source choice](history/V1.md#v1-044)
 suffices with free delivery. [One program](../results.md#one-schedule-for-every-storage-cut)
 can meet every cut. [Late control](../results.md#when-an-address-can-replace-advance-information)
 uses disjoint omissions. [Compilation](../results.md#storage-and-traffic-in-one-program)
 also prices prefixes. [Nested reads](history/V1.md#v1-046)
-admit a packing criterion and a code.
+admit a packing test.
 
 **Basis.** [Limited reconstruction](../results.md#limited-reconstruction),
 [final completion](../results.md#final-completion),
@@ -59,7 +58,7 @@ and [grouped findings](SERIES.md#information).
 
 **Missing.** Routing beyond common directions.
 
-**Reviewed through.** [V1-053](history/V1.md#v1-053).
+**Reviewed through.** [V1-054](history/V1.md#v1-054).
 
 ## V2
 

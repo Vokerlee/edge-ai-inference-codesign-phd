@@ -6,19 +6,19 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can an ordinary return match paired service on a full 4×4 output block by spending extra products?
-- **Known.** [The complete case](derivations/spatial-decision.md) works on sufficiently isolated requests. Coarse blocks used in sparse image editing fail that sufficient test. Larger minimal transforms and general ordinary programs are different competitors.
-- **Next.** Seek an ordinary shared-direction construction at or below 32 issues for 16 outputs, or an obstruction that survives nonminimal arithmetic. Use [joint architecture and mapping comparisons](RESEARCH.md#joint-architecture-and-mapping-comparisons) before claiming a device advantage.
-- **Stop.** [One projection](derivations/spatial-decision.md#why-one-projection-cannot-settle-the-full-block) certifies at most 30 per block. A tie removes the issue-count rationale. Failed search is inconclusive.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can a final receiver allow numerical differences yet still force enough independent filter responses to constrain hardware?
+- **Known.** [Exact ties](../results.md#when-final-codes-identify-a-row) pin an affine map. One code of tolerance can break equality. [Dense blocks](../results.md#ordinary-dense-blocks) already tie the four-tile paired reference on eight contracts.
+- **Next.** Seek a rank certificate that applies to all admissible replacements of an isolated filter. Compare a stationary filter change with a general affine program. Keep final acceptance and routing assumptions explicit.
+- **Stop.** A legal rank loss defeats an argument based on forced rank. Failure of a sufficient test is inconclusive. Keep [joint device and mapping comparisons](RESEARCH.md#joint-architecture-and-mapping-comparisons) for deployment claims.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Isolated patches separate. | Price nonminimal coarse blocks. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Isolated patches separate, dense blocks can tie. | Price service or relax routing. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Final codes can identify an affine map. | Relax exact ties. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Transfer holds on new weights. | Test service independently. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Trained byte ranks exclude minimal grids. | Price nonminimal maps. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Trained byte ranks exclude minimal grids. | Compare shared-direction constructions. |
 | [V5 · Application](ASSESSMENT.md#v5) | Coarse blocks fail the mask test. | Justify deployment. |
 
 ## From a fixed issue count to a device choice

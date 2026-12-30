@@ -1,0 +1,210 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{2em}
+\title{A single-return construction for dense spatial blocks\\
+\large When extra arithmetic replaces independent destinations}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A matrix engine may deliver one sum of $2C$ products or two
+separately addressable sums of $C$ products each. On isolated
+$2\times2$ output tiles a second destination can reduce the
+number of issues~\cite{directions}. Four such tiles placed
+side by side in a square share input pixels. We give an exact
+ordinary program that attains the issue count of the four
+paired tiles in a specified operand range. The distinction
+matters when choosing an interface on the basis of a compiler's
+best available mapping.
+
+\section{The comparison}
+
+Each of $C$ input channels supplies a $6\times6$ integer patch
+$x_c$ with $|x_c|\le D$ entrywise. For each output channel
+choose $3\times3$ integer kernels $g_c$ with $|g_c|\le G$.
+The target at position $(i,j)$, $0\le i,j<4$, is
+\[
+ y_{ij}=\sum_{c=1}^C\sum_{a,b=0}^2
+       x_c(i+a,j+b)\,g_c(a,b).
+\]
+An ordinary issue adds a fixed spatial array $u$ times
+\[
+ \sum_{c=1}^C \bigl(f_1(x_c)h_1(g_c)+f_2(x_c)h_2(g_c)\bigr).
+\]
+The four forms are integer linear. The same activation forms and
+direction $u$ serve all output channels. Rational reconstruction
+is exact. Only two byte operands per side per input channel are
+available at each issue. We price issues, granting preparation,
+reconstruction, storage and delivery for free in both programs.
+
+\begin{theorem}
+If $8D\le127$ and $6G\le127$, 32 ordinary issues suffice.
+They use 64 scalar products per input and output channel pair.
+Every spatial direction has denominator dividing eight.
+\end{theorem}
+
+Four paired $2\times2$ transforms each use 16 products grouped
+into eight issues~\cite{directions}. The ordinary construction
+also spends 64 products, compared with 36 for a minimal real
+$4\times4$ transform. Its extra arithmetic is relative to that
+minimum. A test limited to minimal transforms~\cite{widths}
+cannot rule out the construction.
+
+\section{Two identities for one axis}
+
+For six samples $x_0,\ldots,x_5$ and three taps $w_0,w_1,w_2$
+write $y_j=\sum_{k=0}^2x_{j+k}w_k$ for $0\le j<4$.
+Every formula below expands directly over the integers.
+
+\paragraph{One common contribution and four corrections.}
+Set $q=x_2(w_1+w_2)+x_3w_0$. Subtracting $q$ from each
+output leaves
+\begin{align*}
+ y_0-q&=(x_0-x_3)w_0+(x_1-x_2)w_1,\\
+ y_1-q&=(x_1-x_3)w_0+(x_3-x_2)w_2,\\
+ y_2-q&=(x_2-x_3)(w_0-w_1)+(x_4-x_2)w_2,\\
+ y_3-q&=(x_4-x_2)w_1+(x_5-x_2)w_2 .
+\end{align*}
+The shared sum goes to all four positions. Each correction
+goes to just one. This takes five ordinary issues. It is
+optimal for this line in the stated class. With four issues
+the four directions would have to be a basis since the
+outputs span all four positions. A dual basis row would
+isolate a sum of two products. In fact every nonzero linear
+combination of the outputs has bilinear rank three. Its three
+tap columns are distinct shifts of the same nonzero coefficient
+vector and are independent by their first nonzero positions.
+Restricting to one active input channel gives the same obstruction.
+
+\paragraph{A four-periodic interior and two ends.}
+Let $e_j$ denote unit vectors in output order. Define
+\[
+ p=(1,1,1,1),\quad m=(-1,1,-1,1),\quad
+ r=(0,1,0,-1),\quad s=(-1,0,1,0).
+\]
+The following four rows give one product each. A direction
+already includes its scale.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Activation & Weight & Direction\\
+\midrule
+$x_0-x_4$ & $w_0$ & $e_0$\\
+$x_5-x_1$ & $w_2$ & $e_3$\\
+$x_1+x_2+x_3+x_4$ & $w_0+w_1+w_2$ & $p/4$\\
+$x_1-x_2+x_3-x_4$ & $w_0-w_1+w_2$ & $m/4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Call these the four real terms. For the remaining two directions set
+\[
+ a=x_1-x_3,\quad b=x_2-x_4,\qquad
+ A=w_0-w_2,\quad B=w_1 .
+\]
+Add $(aA+bB)r/2+(bA-aB)s/2$ to the table's contributions.
+To check the identity, repeat $x_1,\dots,x_4$ periodically.
+The sum and alternating sum recover pair averages. The last
+two directions restore pair differences. The first two rows
+replace the periodic samples at sites 0 and 5 by the true ends.
+Write $z=a+\ii b$ and $h=A-\ii B$. The two coefficients before
+halving are the real and imaginary parts of $zh$. This notation
+only groups integer additions and products.
+
+\section{A mixed two-dimensional schedule}
+
+Apply the periodic identity vertically to every column of the
+patch and kernel. The four real terms each leave a six-sample
+horizontal line and three horizontal taps. Use the five-issue
+identity on each. Their spatial directions are outer products
+of the vertical and horizontal directions. This costs 20 issues.
+
+The remaining vertical term gives a complex line $z$ and a
+complex kernel $h$. Apply the periodic identity horizontally.
+For each of its four real rows the activation and weight
+are now complex. The real and imaginary parts of their product
+each fit one issue, for eight more in total.
+
+For the last part let $u,v$ be the horizontal differences
+$a,b$ of $z$, and $U,V$ the horizontal forms $A,B$ of $h$.
+The required complex coefficients are $P=uU+vV$ and $Q=vU-uV$.
+Form the two ordinary complex products
+\[
+ T_+=(u+\ii v)(U-\ii V),\qquad
+ T_-=(u-\ii v)(U+\ii V).
+\]
+Expansion gives $P=(T_++T_-)/2$ and $Q=(T_+-T_-)/(2\ii)$.
+Each product requires two issues. Each of the four returned
+real scalars contributes along one fixed spatial direction,
+obtained by distributing these halves and the two axis
+directions. In particular no issue needs to separate its two
+products after summation. All reconstruction commutes with
+summing over input channels.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Part & Issues & Max.\ $|f|$ & Max.\ $|h|$ & Scale denominator\\
+\midrule
+Real vertical, five horizontal & $4\cdot5$ & $8D$ & $6G$ & 4\\
+Complex vertical, real horizontal & $4\cdot2$ & $8D$ & $6G$ & 8\\
+Complex on both axes & $2\cdot2$ & $8D$ & $5G$ & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The bounds follow from absolute coefficient sums. For example
+the last part combines two disjoint four-sample differences.
+Its real weight combines a four-tap difference and one center
+tap. Its imaginary weight combines two two-tap differences.
+Thus even the largest forms fit the two byte slots under the
+stated conditions. The directions permit a common denominator
+of eight. The issue sum $20+8+4=32$ proves the theorem.
+One signed 32-bit accumulator per output position suffices
+for direct scaled reconstruction at $C=128$. Each scaled
+direction entry has magnitude at most eight, so every partial
+sum is bounded by $32\cdot8\cdot256\cdot127^2<2^{31}$.
+This bound grants access to the full ordinary sum.
+
+\section{Decision and scope}
+
+For the archived signed four-bit filters~\cite{inputs,codes}
+$G=7$. The five SDXL input peaks are $13,15,16,16,14$ and the
+five SD~1.5 peaks are $11,15,14,15,14$. The theorem applies
+unchanged to eight of the ten contracts. Exact spatial sums
+preserve any subsequent common bias, residual, rounding and
+clipping. These are analytical consequences of archived ranges.
+No new model inference or device timing is involved.
+
+For $D=16$ the sum of four vertical samples in one column
+minus that in another can reach 128 by taking opposite extrema.
+This disproves byte safety of this schedule on the whole box.
+It does not exclude other ordinary schedules. Reducing the
+input peak would change the contract.
+
+For a union of $B$ complete blocks the ordinary program can
+repeat independently in $32B$ issues, including when input
+halos overlap. Thus an argument that four small paired tiles
+require strictly fewer issues than every ordinary program fails
+on the admitted blocks. The optimal ordinary count and the best
+paired mapping of the larger block remain open. Transforms,
+live partial sums, ports and clocks could still separate two
+implementations. A device decision needs those costs.
+
+\begin{thebibliography}{5}
+\bibitem{directions} \textit{How many independent returns does a
+convolution need?} Core note 128. Ordinary interface and paired control.
+\bibitem{widths} \textit{Certifying dense filtering widths from trained
+kernels.} Core note 130. Minimal transform restriction.
+\bibitem{inputs} \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/77044b5aa124f591b42347ff1c3a8ca899882440/scripts/verify_dense_operands.py}{Dense operand study, function coded\_layers}.
+Quantizer and peak rule for the two filter cohorts.
+\bibitem{codes} \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/c032ebb01a19acc28de388640c260bbecb0e532b/reports/statistics/2026-12-27-tied-receiver/tied-receiver.json}{Tied receiver record, development and transfer}.
+Per-layer input peaks for the constructed residual graph.
+\end{thebibliography}
+\end{document}
