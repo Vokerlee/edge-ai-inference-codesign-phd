@@ -45,7 +45,9 @@ fixed codes it can add no value at the optimum of the reader loss.
 at sufficient width. Preloaded weight variants can tie its issue count.
 [Compatibility](history/V4.md#v4-039) counts how many are needed.
 Joint configurations and matrices in independent banks can grow at
-different exponential rates.
+different exponential rates. [Service](history/V5.md#v5-049) depends
+on unfinished answers as well. With one slot a trail recovers a tie.
+With many slots an internal scale boundary can save panel visits.
 
 ## When does adapting the range help?
 

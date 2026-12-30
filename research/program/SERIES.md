@@ -98,10 +98,10 @@ static control and has a justified receiver tolerance.
 
 **Status.** consolidated
 
-**Conclusion.** [A reversible shift](history/V5.md#v5-048) trades against
-panels. [A balanced split](history/V5.md#v5-047) can cost row results. [Direct fields](history/V5.md#v5-046) remove a table.
-[Strips](history/V5.md#v5-045) replace pairing when rows can share
-units. More generally, [placement](history/V3.md#v3-012),
+**Conclusion.** [Visits](history/V5.md#v5-049) price a [shift](history/V5.md#v5-048).
+[Cuts](history/V5.md#v5-047) can cost rows. [Fields](history/V5.md#v5-046)
+replace a table. [Strips](history/V5.md#v5-045) share units.
+[Placement](history/V3.md#v3-012),
 [overlap](history/V5.md#v5-012) and [orientation](history/V5.md#v5-044)
 decide if a payload change helps. [Reuse](history/V5.md#v5-021)
 can replace a codec. [Early A4](history/V5.md#v5-022) saves bytes

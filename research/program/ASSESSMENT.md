@@ -159,16 +159,17 @@ jointly.
 
 ## V5
 
-**Answer.** [One word](history/V5.md#v5-048) can absorb a scale change.
+**Answer.** [Visits](history/V5.md#v5-049) depend on storage.
+[One word](history/V5.md#v5-048) can absorb a scale change.
 [Cuts](history/V5.md#v5-047) price extra row results.
-[WaveDiff](history/V5.md#v5-045) permits optimal row storage
+[WaveDiff](history/V5.md#v5-045) can use optimal rows
 with [direct fields](history/V5.md#v5-046).
 [Retiling](history/V5.md#v5-044) defeats a wide correction.
 [Sources](history/V5.md#v5-043) set residency.
 [Pairs](history/V5.md#v5-042) replace guards.
 [Placement](derivations/activation-record-placement.md) and
-[early A4](../applications.md#causal-activation-scales) constrain
-the available choices. A [live copy](../results.md#permanent-slots-and-live-copies)
+[early A4](../applications.md#causal-activation-scales) limit
+choices. A [live copy](../results.md#permanent-slots-and-live-copies)
 can change the [deadline](../results.md#reuse-and-the-projection-deadline).
 
 **Basis.** [Context](../results.md#shared-conditioning),
@@ -187,8 +188,8 @@ can hide [costs](history/V5.md#v5-033).
 [Cold](derivations/spatial-decision.md) separates.
 [Tiles](history/V5.md#v5-037) can tie.
 [Scores](history/V5.md#v5-038) may force links.
-[History](history/V5.md) covers groups, carries, masks, reuse and pools.
+[History](history/V5.md) covers earlier work.
 
 **Missing.** Validate service and downstream quality.
 
-**Reviewed through.** [V5-048](history/V5.md#v5-048).
+**Reviewed through.** [V5-049](history/V5.md#v5-049).

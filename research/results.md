@@ -7,6 +7,26 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## From scale configurations to panel visits
+
+[Proof](../notes/core/from-scale-configurations-to-panel-visits.pdf) · [TeX](../notes/core/from-scale-configurations-to-panel-visits.tex) ·
+[Bank comparison](applications.md#when-more-storage-separates-two-programs) ·
+[Minimum catalogue](results.md#how-many-weight-configurations-serve-changing-activation-groups)
+
+Each token links its two visits. Its edge length counts the cuts
+across which its first answer must survive. Distinct pairs of visits
+must cover the required configurations. Summing the shortest possible
+lengths at each vertex gives a bound for any token permutation and
+any legal assignment. A second bound prices the independent inputs
+that the remaining visit cannot read.
+
+With one token per nonempty binary mask, T tokens and B slots,
+ordinary visits scale as T divided by the square root of B for B
+between one and T. A fixed pair of internally scaled panels needs
+one plus the ceiling of T/B visits. A trail attains equality between
+the programs at B equal to one. The comparison assumes one panel at
+a time and whole output-vector visits.
+
 ## How many weight configurations serve changing activation groups
 
 [Proof](../notes/core/how-many-weight-configurations-serve-changing-activation-groups.pdf) · [TeX](../notes/core/how-many-weight-configurations-serve-changing-activation-groups.tex) ·

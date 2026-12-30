@@ -21,6 +21,8 @@ optimizes selected bit losses and omissions under the same capacity.
 compete with a reversible scale change inside one accumulator.
 [The catalogue bound](../results.md#how-many-weight-configurations-serve-changing-activation-groups)
 prices both joint and independently selected alternatives.
+[The visit law](../results.md#from-scale-configurations-to-panel-visits)
+relates the number of prepared choices to live storage and reprogramming.
 
 [The stationary argument](../results.md#stationary-matrix-weights-under-live-activation-scales)
 links the family of scales, common activation paths, result count and

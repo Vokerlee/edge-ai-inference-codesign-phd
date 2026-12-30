@@ -12,7 +12,8 @@ separate execution of given codes from final logit error.
 connects the weight reference, the reader and chunk capacity.
 [Accumulator state](results.md#a-scale-change-inside-an-integer-accumulator)
 prices a change within a chunk. [A family of masks](results.md#how-many-weight-configurations-serve-changing-activation-groups)
-sets the number of alternative coefficient matrices.
+sets the number of alternative coefficient matrices. [Visit bounds](results.md#from-scale-configurations-to-panel-visits)
+price the storage needed to reuse them.
 [Stationary weights](results.md#stationary-matrix-weights-under-live-activation-scales)
 turn compatibility across inputs into a rank and cycle test. The
 [vector alternative](applications.md#one-signed-addition-per-shared-coordinate)
