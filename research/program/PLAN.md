@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the minimum state and a fixed departure calendar be met simultaneously on every interval of an online matrix reduction?
-- **Known.** [Control order](history/V2.md#v2-244) changes the joint response count. [One record](history/V1.md#v1-089) does not say which parts to send as products arrive. [The square path](history/V5.md#v5-060) loses at a narrow return unless the reduction moves.
-- **Next.** For independent modular contributions at fixed arrival times, test whether all interval response counts give an executable schedule with no extra retained bits. Require a converse against nonlinear encoders and a counterexample to overextending the scope.
-- **Stop.** A synthesis rule or obstruction. Use its conditions to decide whether to move part of a spatial inverse ahead of a port.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can the interval construction keep the shifted square path ahead of the strip on a 256-byte local return?
+- **Known.** [Full-word service](history/V5.md#v5-060) already loses at 384 bytes. The [interval program](history/V1.md#v1-090) predicts a schedule with two retained words per lane before the link. Independence is needed for its lower bound only.
+- **Next.** Freeze a pipeline and test the original ten bank bounds, exact final output, panel order, live state, shared-port alternative, and first failing schedule. Compare reordering with retaining the full product fields and a full inverse before storage.
+- **Stop.** One end-to-end layer replay or a specific failed premise. Withdraw the benefit if the producer cannot keep up.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Local price. | Joint schedule. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Interval law. | Dependence. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Sign order sets packets. | Causal cost. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Packet bounds close on 10366 routes. | Reachability. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
-| [V5 · Application](ASSESSMENT.md#v5) | Order can force a carry. | Score timing. |
+| [V5 · Application](ASSESSMENT.md#v5) | Two registers suffice. | Actual service. |
 
 ## From a fixed issue count to a device choice
 

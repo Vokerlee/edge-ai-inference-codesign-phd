@@ -7,13 +7,14 @@
 Start with a change that could reverse a hardware decision.
 
 - **Arithmetic.** Compare [retiling](results.md#a-linear-penalty-for-local-convolution-fields),
-  [trained shifts](applications.md#a-single-shift-for-trained-winograd-returns)
-  and [the write path](results.md#a-cold-service-bound-for-a-shifted-column).
+  [trained shifts](applications.md#a-single-shift-for-trained-winograd-returns),
+  [the write path](results.md#a-cold-service-bound-for-a-shifted-column)
+  and [the partial inverse](applications.md#two-registers-before-a-spatial-return).
 - **Storage.** Check [shared sources](applications.md#a-transform-can-save-reads-without-improving-fidelity),
   [simpler codes](applications.md#why-an-optimal-pair-layout-need-not-justify-a-pair-unit)
   and [a whole-packet bound](applications.md#one-fewer-packet-before-a-late-mask).
 - **Delivery.** Compare [mean and worst service](applications.md#a-deadline-advantage-can-be-small-on-average),
-  [port reuse](applications.md#a-shared-port-changes-from-activations-to-weights)
+  [port reuse](applications.md#a-shared-port-changes-from-activations-to-weights),
   [observed scores](applications.md#value-words-after-routing),
   [early control](applications.md#a-two-bit-return-before-the-last-eight-packets),
   [windows](applications.md#one-choice-per-window) and

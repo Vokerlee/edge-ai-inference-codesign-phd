@@ -22,12 +22,12 @@ from the address sets. A [bit-plane product](history/V2.md#v2-244)
 shares its entries. Even more control bits can be worthless if
 every column remains individually observable.
 
-**What remains after the control comparison.** Count which distinctions
-the receiver still needs after each message. The three examples above
-permit a single final record. They leave open how to release parts of
-the record before the last products arrive. This is decisive for a
-[narrow spatial return](history/V5.md#v5-060). Another comparison of
-static code widths alone cannot resolve it.
+**From one record to a stream.** For independent modular contributions,
+[intervals](history/V1.md#v1-090) give the exact state at every time.
+Send what cannot merge soon and keep what can. This rule produces a
+different order of paired products at a [narrow return](history/V5.md#v5-060).
+For the actual dependent products it still gives a program. Only the
+independent interface has the matching memory bound.
 A [common source](history/V1.md#v1-087) can lower observation cost.
 Allowing [different stored symbols](history/V2.md#v2-242) can make a
 new producer unnecessary.

@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Two registers before a spatial return
+
+[Theorem and program](results.md#when-every-interval-bound-can-be-met-by-one-matrix-stream) · [Full-word service](results.md#a-cold-service-bound-for-a-shifted-column)
+
+The paired square inverse can send one 16-bit residue per output
+column and tick instead of the two product fields. Alternating
+corner and edge panels allows one carry around four pixels.
+The first two and last two panel spaces overlap. With 128 tiles
+and 128 columns the retained minimum falls from 128 to 64 KiB
+for independent pairs of residues modulo 65535. Actual shifted
+products obey the construction but have a smaller alphabet.
+The bound excludes register access, arithmetic and drain time.
+
 ## Sixty-one bits before a matrix product
 
 [Width proof](results.md#how-many-early-bits-remove-a-matrix-direction) · [Independent positions](applications.md#one-choice-per-window)

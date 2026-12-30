@@ -15,9 +15,9 @@ condition is necessary but does not itself give priority or authorize work.
 unless a [margin](history/V4.md#v4-044) limits them.
 [Rectification](history/V1.md#v1-078) separates affine and general codes.
 [Pair codes](history/V4.md#v4-043) can tie bit packing.
-[Final codes](history/V1.md#v1-071), [routing](history/V2.md#v2-217)
-and [recoding](history/V1.md#v1-070) interact. [Joint returns](history/V4.md#v4-038)
-can replace six sums by four. The [trained count](history/V3.md#v3-038)
+[Codes](history/V1.md#v1-071), [routing](history/V2.md#v2-217)
+and [recoding](history/V1.md#v1-070) interact. [Returns](history/V4.md#v4-038)
+cut six to four. The [trained count](history/V3.md#v3-038)
 leaves three independent sums open. [Joint range](history/V1.md#v1-065)
 can fix the last bit. [Joint rounding](history/V1.md#v1-064)
 can beat [sums](history/V1.md#v1-063). [Sums](history/V3.md#v3-037) and [widths](history/V3.md#v3-036) can fail.
@@ -29,7 +29,7 @@ can beat [sums](history/V1.md#v1-063). [Sums](history/V3.md#v3-037) and [widths]
 [matrix bounds](../results.md#matrix-memory),
 [packet bound](history/V2.md#v2-006),
 [late receiver](history/V2.md#v2-099) and
-[causal reserve](history/V2.md#v2-158).
+[interval law](history/V1.md#v1-090) · [reserve](history/V2.md#v2-158).
 
 **Defense impact.** [Byte outputs](history/V3.md#v3-042) can retain the peak cost. [Banks](history/V3.md#v3-040) pass. [Scales](history/V3.md#v3-039) need a reference. [Inputs](history/V1.md#v1-037) price control. [Parity](history/V3.md#v3-013) filters fixed columns.
 [LTX](history/V3.md#v3-014) needs no guard.
@@ -87,15 +87,15 @@ a trained network. The paired schedule uses a particular reader.
 **Status.** consolidated
 
 **Conclusion.** Earlier raw hits can hide weight traffic only on
-usable ticks. For a known trace the [first-sweep rule](history/V5.md#v5-054)
+usable ticks. The [first-sweep rule](history/V5.md#v5-054)
 sizes the second bank exactly. Forwarding or half-word addresses can
-remove the need for that bank. All three choices meet the revised
+remove the need for that bank. All meet the revised
 [scale-dispatch comparison](history/V2.md#v2-226) without extra
 weight arithmetic. For [shared returns](history/V5.md#v5-055),
 changing order can replace a return store growing with area by two
 slots. Even then a transfer price can favor computing products twice.
 [Packed replay](history/V5.md#v5-056) can use inline links.
-[Masks](history/V5.md#v5-057) and [alignment](history/V5.md#v5-058) price replay. [Two dots](history/V5.md#v5-059) can need [one shift](history/V3.md#v3-045). [Narrow writes](history/V5.md#v5-060) reverse its advantage.
+[Masks](history/V5.md#v5-057) and [alignment](history/V5.md#v5-058) price replay. [Two dots](history/V5.md#v5-059) can need [one shift](history/V3.md#v3-045). [Narrow writes](history/V5.md#v5-060) motivate an [early inverse](history/V1.md#v1-090).
 
 **Basis.** [Inward arms](history/V5.md#v5-050) support
 [strip](history/V5.md#v5-052) and [image](history/V5.md#v5-053)

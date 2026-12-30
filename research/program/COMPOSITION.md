@@ -11,6 +11,10 @@ just before the controller must act.
 
 ## Joint continuation condition
 
+For independent modular arrivals with one additive sink, the
+[interval theorem](history/V1.md#v1-090) replaces the general search below
+by a simultaneous minimum and a constructive ordering rule.
+
 [Dyadic activation branches](../results.md#when-activation-errors-meet-again) give a solved instance.
 One fine record can supply the same separate worst error bounds and
 still fail their sum. For a required shared interface the number of

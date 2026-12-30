@@ -7,6 +7,21 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When every interval bound can be met by one matrix stream
+
+[Proof](../notes/core/when-every-interval-bound-can-be-met-by-one-matrix-stream.pdf) · [TeX](../notes/core/when-every-interval-bound-can-be-met-by-one-matrix-stream.tex) ·
+[Paired inverse](applications.md#two-registers-before-a-spatial-return) · [General condition](program/COMPOSITION.md#joint-continuation-condition) · [Network baseline](../literature/papers/2014-appuswamy-linear-computation.md)
+
+For independent contributions in known subgroups of a finite abelian
+p-group, the least state after each slot is the largest excess of
+interval log-image size over service among intervals ending there,
+or zero if none is positive. One causal program attains all those
+minima. Retain the subgroup directions that first overlap future
+contributions and send the quotient. A nested chain gives one
+choice for all future horizons. An interval of four consecutive
+digits modulo eight shows why cardinalities alone fail outside
+the subgroup premise.
+
 ## How many early bits remove a matrix direction
 
 [Proof](../notes/core/how-many-early-bits-remove-a-matrix-direction.pdf) · [TeX](../notes/core/how-many-early-bits-remove-a-matrix-direction.tex) ·
