@@ -94,14 +94,14 @@ static control at a justified output tolerance.
 
 **Status.** consolidated
 
-**Conclusion.** [Strips](history/V5.md#v5-052) and [rasters](history/V5.md#v5-051) use [arms](history/V5.md#v5-050).
+**Conclusion.** [Dense](history/V5.md#v5-053) and [strip](history/V5.md#v5-052) [rasters](history/V5.md#v5-051) use [arms](history/V5.md#v5-050).
 [Visits](history/V5.md#v5-049) price a [shift](history/V5.md#v5-048).
 [Cuts](history/V5.md#v5-047) can cost rows. [Fields](history/V5.md#v5-046)
 replace a table. [Strips](history/V5.md#v5-045) share units.
 [Placement](history/V3.md#v3-012),
 [overlap](history/V5.md#v5-012) and [orientation](history/V5.md#v5-044)
-decide if a payload change helps. [Reuse](history/V5.md#v5-021)
-can replace a codec. [Early A4](history/V5.md#v5-022) saves bytes
+shape delivery. [Reuse](history/V5.md#v5-021)
+can help. [Early A4](history/V5.md#v5-022) saves bytes
 but [row splitting](history/V1.md#v1-041) may suffice.
 [SANA](../results.md#recomputable-data) recovers signs.
 [Replay](history/V5.md#v5-020) can favor older state.

@@ -5,7 +5,8 @@
 **Status.** A [direct-sum bound](../../results.md#when-output-sharing-cannot-replace-input-mixing)
 separates joint decoding from joint input features at fixed precision.
 A [finite schedule](../../applications.md#serving-two-strips-through-the-sink)
-retains the gain through delivery on independent requests.
+retains the gain on independent requests. [Dense service](../../applications.md#dynamic-scales-on-a-dense-conditioned-image)
+includes the shared image, local quantization and final rounding.
 
 **Basis.** [Output tests](../../../notes/core/the-cost-of-reconstructing-only-part-of-a-spatial-response.pdf) ·
 [Load law](../../../notes/core/the-exact-exchange-budget-at-minimum-matrix-work.pdf) ·
@@ -82,8 +83,9 @@ of one fine integer value. Steps four and eight hide complementary
 changes. A late broadcast byte can expose each unit-tap output
 using the two ties next to zero. The [criterion](../../results.md#when-overlapping-quantized-windows-act-as-independent-requests)
 permits arbitrary local nonlinear fields and visible local scales.
-Its decoder cannot change with the whole map. The prepared-input
-schedule does not by itself establish the dense timing result.
+Its decoder cannot change with the whole map. The [full path](../../applications.md#dynamic-scales-on-a-dense-conditioned-image)
+adds 31 ticks per cold run at two converted sites per tick. The
+benefit depends on this throughput under the stated reread policy.
 
 ## What carries over to known filters?
 

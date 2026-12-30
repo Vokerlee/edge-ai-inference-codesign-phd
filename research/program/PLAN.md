@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can the [dense conditioned graph](../applications.md#a-dense-image-and-one-late-conditioning-byte) beat the unrestricted local-field issue bound on the same memory and matrix paths?
-- **Known.** A scalar cut test transfers the direct-sum penalty to overlapping windows and clipped final bytes. [Prepared strips](../applications.md#serving-two-strips-through-the-sink) meet the deadline without the image addressing, scale selection, delayed metadata and final vector operation.
-- **Next.** Check one continuous image and all service assumptions changed by the proof. Charge the complete path including rereads, range selection, conversion, tags and output ordering. Compare with the local-field bound and identify any additional hardware.
-- **Stop.** A missed deadline withdraws the timing claim. A met deadline establishes the result only for this specified graph. Return to the defense questions before another application.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Does the [dense separation](../applications.md#dynamic-scales-on-a-dense-conditioned-image) survive specialization to trained weights with channel mixing?
+- **Known.** A universal program cannot avoid the local-field penalty with a better decoder. A specialized one can hide weight-dependent work in free activation processing. Per-channel tap spans were checked, but do not certify groups.
+- **Next.** Derive a condition for fixed groups, define where it must fail and freeze a falsifiable grouped prediction for the existing decoder banks. Test the final reader as well as the tap rank. Seek a counterexample without locality.
+- **Stop.** A failed rank certificate alone cannot establish a faster algorithm. Preserve the actual boundary. No new models or service traces unless they change the decision.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Shared output has a limit. | More flexible control. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Scale cuts isolate windows. | Deliver the final graph. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Scale fit predicted, quality missed. | Compare final quality. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Known code, exact signed test. | Price the implementation. |
-| [V5 · Application](ASSESSMENT.md#v5) | Prepared strips work. | Charge dynamic quantization. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Cuts link windows and reader. | More flexible control. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Previous quality forecast missed. | Fixed-bank specialization. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Static code is known. | Compare the proof scope. |
+| [V5 · Application](ASSESSMENT.md#v5) | Dense graph meets its bound. | Trained weights and quality. |
 
 ## From a fixed issue count to a device choice
 

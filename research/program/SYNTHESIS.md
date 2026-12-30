@@ -50,6 +50,8 @@ width of the returned sums and the last exact store separately.
 [Nonlinear identification](history/V2.md#v2-224) extends the issue
 bound to overlapping windows. Different forced scales can hide
 different adjacent values. Two ties distinguish the final codes.
+[Counting conversion and rereads](history/V5.md#v5-053) leaves
+8,966 ticks of model slack. Halving converter width consumes it.
 
 [One path for two readers](history/V5.md#v5-050) closes the gap
 between a prescribed delay and a constructive cell schedule. A
