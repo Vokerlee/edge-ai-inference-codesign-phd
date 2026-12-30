@@ -212,6 +212,7 @@ Step 234 connects the trained shift to a complete schedule and a port reversal.
 Step 235 derives a shift obstruction from final bytes with a late spatial mask.
 Step 236 derives the exact fast bank assignment from a late request graph.
 Step 237 derives the effect of region length and query timing on value service.
+Step 238 compares raw bits and XOR measurements under a vector of tolerances and fine-score control.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -537,6 +538,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 235. [When one mask bit replaces a column shift](core/when-one-mask-bit-replaces-a-column-shift.pdf) · [TeX](core/when-one-mask-bit-replaces-a-column-shift.tex) | Counting future answers excludes eight ordinary issues even with joint decoding in eight columns. One bit before issue restores a plain program. |
 | 236. [Which addresses can replace activation storage](core/which-addresses-can-replace-activation-storage.pdf) · [TeX](core/which-addresses-can-replace-activation-storage.tex) | A late pair reduces to a bank assignment, even for nonlinear retained codes. Split reads, parity and sufficient fast banks can be jointly necessary. |
 | 237. [When routed attention needs split addresses](core/when-routed-attention-needs-split-addresses.pdf) · [TeX](core/when-routed-attention-needs-split-addresses.tex) | At equal storage an odd three-word value region can cost 24 versus 32 service ticks. Joint placement or later score information changes the comparison. |
+| 238. [When parity cannot hide an activation bit](core/when-parity-cannot-hide-an-activation-bit.pdf) · [TeX](core/when-parity-cannot-hide-an-activation-bit.tex) | For a known reader monotone in each bit, raw bits dominate affine bit measurements at equal rank. Distributed attention can force all reads even with fine scores. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+[Sanyal](../papers/2019-sanyal-fourier.md) recalls the fixed parity probe characterization for exact Boolean answers. For a quantized activation specify the tolerated output error and whether observations can adapt to its bits.
+
 For one retained bias, [convex order](../papers/2018-gushchin-quantiles.md) can control repeated external updates. [Incremental stability](../papers/2020-bonassi-gru.md) addresses changes in the future inputs via feedback.
 
 Separate [quantized differences across recurrent inputs](../papers/2022-rezk-shrink.md) from [repeated context projections](../papers/2021-lipson-raft-stereo.md). The latter have fixed storage but variable sensitivity on successive uses.

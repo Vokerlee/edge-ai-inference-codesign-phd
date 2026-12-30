@@ -58,17 +58,16 @@ information, ordering and width results.
 ## V2
 
 **Answer.** [One plan](COMPOSITION.md#joint-continuation-condition)
-connects numerical accuracy to operands, returns and timing.
-[Error](history/V2.md#v2-225) can force [ten issues](history/V1.md#v1-076)
-against nine. [Scale dispatch](history/V2.md#v2-226) can recover one.
-[Sharing](history/V2.md#v2-227) changes links. [Updates](history/V1.md#v1-077)
-can need [wider fields](history/V2.md#v2-228).
-[Moments](history/V2.md#v2-229) constrain codes.
-[Normalization](history/V2.md#v2-230) can force storage.
-[Replay](history/V2.md#v2-231) and [scale tags](history/V2.md#v2-232) reduce it.
+must preserve every required response and serve it on time.
+[Error](history/V2.md#v2-225) and [dispatch](history/V2.md#v2-226)
+change [issue counts](history/V1.md#v1-076).
+[Sharing](history/V2.md#v2-227) and [updates](history/V1.md#v1-077)
+price [width](history/V2.md#v2-228).
+[Moments](history/V2.md#v2-229), [normalization](history/V2.md#v2-230),
+[replay](history/V2.md#v2-231) and [tags](history/V2.md#v2-232) price storage.
 [Pooling](history/V2.md#v2-233), [alignment](history/V2.md#v2-234),
 [joins](history/V2.md#v2-235), [reuse](history/V2.md#v2-236) and [feedback](history/V2.md#v2-237) price bits.
-[Pairs](history/V2.md#v2-238) price banks. [Routes](history/V2.md#v2-239) price word alignment.
+[Pairs](history/V2.md#v2-238), [routing](history/V2.md#v2-239) and [scores](history/V2.md#v2-240) price reads.
 
 **Basis.** [Information loss](../results.md#distortion-under-limited-early-memory),
 [scale timing](../results.md#scale-choice-across-a-stream-boundary),
@@ -80,9 +79,9 @@ and [deadlines](../results.md#one-output-deadline) can prevent it.
 [Representation](SERIES.md#representation), [history](history/V2.md)
 and [design](derivations/graph-to-precision-design.md) give controls.
 
-**Missing.** Do fine scores remove the read bound?
+**Missing.** Can the average and worst cases favor different designs?
 
-**Reviewed through.** [V2-239](history/V2.md#v2-239).
+**Reviewed through.** [V2-240](history/V2.md#v2-240).
 
 ## V3
 

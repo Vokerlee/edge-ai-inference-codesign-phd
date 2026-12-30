@@ -403,6 +403,7 @@
 | 2019 | [Deep Reuse: Streamline CNN Inference On the Fly via Coarse-Grained Computation Reuse](../papers/2019-ning-deep-reuse.md) | [03](../topics/03-im2col-and-convolution-mapping.md) · [09](../topics/09-adaptive-low-rank-computation.md) · [12](../topics/12-adaptive-execution-control.md) |
 | 2019 | [Timeloop: A Systematic Approach to DNN Accelerator Evaluation](../papers/2019-parashar-timeloop.md) | [01](../topics/01-inference-energy.md) · [02](../topics/02-matrix-multiplier-architectures.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2019 | [Accumulation Bit-Width Scaling for Ultra-Low Precision Training of Deep Networks](../papers/2019-sakr-accumulation-width.md) | [08](../topics/08-accumulation-and-block-scaling.md) |
+| 2019 | [Fourier Sparsity and Dimension](../papers/2019-sanyal-fourier.md) | [04](../topics/04-dynamic-activation-quantization.md) |
 | 2019 | [The Singular Values of Convolutional Layers](../papers/2019-sedghi-convolution-singular-values.md) | [03](../topics/03-im2col-and-convolution-mapping.md) |
 | 2019 | [Winograd-based Real-time Super-Resolution System on FPGA](../papers/2019-shi-winograd-super-resolution.md) | [03](../topics/03-im2col-and-convolution-mapping.md) |
 | 2019 | [Hardware-Limited Task-Based Quantization](../papers/2019-shlezinger-hardware-task-quantization.md) | [04](../topics/04-dynamic-activation-quantization.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
