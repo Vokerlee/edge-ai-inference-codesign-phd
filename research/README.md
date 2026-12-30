@@ -4,7 +4,7 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
-[Joint errors](results.md#when-activation-errors-meet-again) price a shared interface. [Moving sensitivity](results.md#the-memory-cost-of-moving-sensitivity) can survive its removal.
+[Joint errors](results.md#when-activation-errors-meet-again) price a shared interface. [Moving sensitivity](results.md#the-memory-cost-of-moving-sensitivity) can survive fusion. [Stereo gates](results.md#joint-precision-for-a-recurrent-stereo-update) have a joint bound.
 [Column labels](results.md#column-multiplicities-and-one-pass-activation-quantization)
 can separate two [equal-rank layers](applications.md#one-byte-before-four-bit-quantization).
 [Ten trained banks](applications.md#a-late-activation-peak-at-a-trained-convolution-byte)

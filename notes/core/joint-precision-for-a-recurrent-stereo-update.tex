@@ -1,0 +1,256 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\sig}{\sigma}
+\newcommand{\atanh}{\operatorname{atanh}}
+\title{Joint precision for a recurrent stereo update\\
+\large A sharp error law for storing two convolution outputs before their uses}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+A stored convolution result can be added to a different tensor at
+each recurrent step. The derivative at the time of storage says
+little about the sensitivity when the result is read. We derive
+the exact distance between two records as seen by an update gate
+and a candidate acting together. There is a range in which one
+stored quantity can lose precision at no increase in the worst
+update error. The range follows from the joint output.
+
+\section{An actual cut and an operator contract}
+
+In the public RAFT-Stereo implementation~\cite{raft,code}, a
+$3\times3$ context convolution at each active resolution computes
+three additive tensors before the disparity iterations. The
+convolutional gated recurrent unit later uses them as follows,
+with $\sig(x)=1/(1+e^{-x})$ applied elementwise:
+\begin{align}
+  z &= \sig(A_z[h,x]+c_z),&
+  r &= \sig(A_r[h,x]+c_r),\\
+  q &= \tanh(A_q[r\odot h,x]+c_q),&
+  h^+&=(1-z)\odot h+z\odot q .
+\end{align}
+Here $h$ is the prior hidden state, $x$ denotes the dynamic
+input, brackets concatenate channels, $\odot$ is elementwise
+multiplication and each $A$ includes its convolution and bias.
+The $c$ tensors come from the context convolution. A bounded
+initial state and this update give $|h_i|\le1$ at every step.
+The repeated use of $c$ is already in the implementation.
+The open choice is how to retain it.
+
+Fix one coordinate. First leave the reset path unchanged and
+compare two stored pairs $(c_z,c_q)$ and $(\tilde c_z,\tilde c_q)$
+at the same $h$ and the same two dynamic preactivations. Treat
+the latter as arbitrary independent reals. Compare the resulting
+$h^+$ values, not separate errors of the two branches. This
+tests a reusable interface under unknown shifts~\cite{moving}.
+It supplies an upper bound if a network restricts those shifts.
+A maximizing pair need not be reachable in the trained network.
+
+\section{Exact distance after the gates meet}
+
+Set $a=|c_z-\tilde c_z|$ and $b=2|c_q-\tilde c_q|$.
+The factor two follows from $\tanh t=2\sig(2t)-1$.
+Define the symmetric nonnegative function
+\[
+ P(a,b)=
+ \begin{cases}
+   \tanh(\max(a,b)/4),& \max(a,b)\ge2\min(a,b),\\[3pt]
+   \displaystyle
+   \frac{(\exp((a+b)/3)-1)^3}{(\exp(a)-1)(\exp(b)-1)},
+       &\text{otherwise}.
+ \end{cases}
+\]
+The first case includes $(0,0)$.
+
+\begin{theorem}[Sharp uniform update error]
+The supremum of the absolute change in $h^+$ over the stated
+operator domain is $2P(a,b)$. If one record label may instead
+stand for two possible pairs and the decoder may output any
+real result after receiving the dynamic inputs, its minimum
+worst error on that pair is $P(a,b)$.
+\end{theorem}
+\begin{proof}
+With both dynamic preactivations fixed, the difference is
+affine in $h$, so an endpoint $h=\pm1$ suffices. At $-1$ the
+output is $-1+2\sig(u)\sig(v)$, with $u$ the full update logit
+and $v$ twice the full candidate preactivation. At $+1$ it is
+$1-2\sig(u)\sig(-v)$. One of these choices aligns the two
+changes, up to exchanging the pair. Even with opposite signs
+the absolute product change cannot exceed the increase between
+the lower and upper corners by monotonicity. The exact problem
+after dividing by two is thus
+\[
+  \sup_{u,v\in\mathbb R}
+    \{\sig(u+a)\sig(v+b)-\sig(u)\sig(v)\}.
+\]
+It is nondecreasing in both arguments. On the boundary of the
+compactified domain in $p=\sig(u)$ and $q'=\sig(v)$ the largest
+value is the larger of the single-gate changes
+$\tanh(a/4)$ and $\tanh(b/4)$. Each single-gate maximum occurs
+when its two logits are symmetric about zero, as follows by
+differentiation.
+
+For $a,b>0$ put $A=e^a$, $B=e^b$, $U=1+(A-1)p$ and
+$V=1+(B-1)q'$. The objective becomes
+$p q'(AB/(UV)-1)$. At an interior stationary point
+$U^2V=UV^2=AB$. Therefore $U=V=(AB)^{1/3}=R$, which
+is interior precisely if $a<2b$ and $b<2a$. In that case
+neither upper edge can maximize. For example, on $q'=1$
+the edge optimum has $U=\sqrt A$, and the derivative in
+$q'$ there is $p(\sqrt A/B-1)<0$, so moving inward improves it.
+The other edge is symmetric. Substitution gives
+$(R-1)^3/((A-1)(B-1))$. Outside the interior regime the
+boundary gives the supremum. A zero argument reduces directly
+to the other gate.
+Finally, at each fixed dynamic input the two desired scalar
+values admit the midpoint as their minimax estimate. Taking
+the supremum gives the second assertion.
+\end{proof}
+
+\paragraph{Consequences for codes.}
+For a rectangular record cell with coordinate spans $s_z$
+in $c_z$ and $s_q$ in $c_q$, the largest distance between
+two possible updates is $2P(s_z,2s_q)$. Thus an arbitrary
+decoder needs worst tolerance at least $P(A_z,2A_q)$ and
+can attain it by taking the midpoint of the extreme updates.
+This may require evaluating more than one update. An ordinary
+decoder reconstructing the cell centre and running the original
+update once instead has exact worst error
+$2P(s_z/2,s_q)$. These statements use the full cell and the
+free-shift contract.
+
+For the ordinary decoder write $\delta_z,\delta_q$ for maximum
+absolute coordinate errors. If $\delta_q\le\delta_z/4$, its
+joint bound is exactly $2\tanh(\delta_z/4)$, independent of
+$\delta_q$ within that region. In the reverse region
+$\delta_z\le\delta_q$ it is $2\tanh(\delta_q/2)$.
+Between them both errors matter. Adding two single-gate bounds
+would charge a positive cost throughout both flat regions.
+
+\section{A finite comparison with an unrestricted control}
+
+Use $c_z\in[-1,1]$ and $2c_q\in[-1,1]$. These are explicit
+design ranges in logit units, not measurements. For the entire
+interval of worst tolerances
+\begin{equation}
+                      1/27\le\epsilon\le1/24
+ \label{eq:band}
+\end{equation}
+eight fixed bits for the pair are necessary and sufficient.
+The same pair requires ten bits to be certified by the additive
+single-gate test with uniform independent cell centres.
+
+\paragraph{Construction.}
+Use 16 equal intervals with midpoint reconstruction on each
+normalized coordinate $c_z,2c_q$. Both errors in those units
+are at most $1/16$. Along equal logit shifts, the derivative
+of the product of two sigmoids with values $p,q'$ is
+$p q'(2-p-q')\le8/27$. The bound follows by maximizing at
+fixed sum, then maximizing over that sum. Consequently
+$2P(1/16,1/16)\le 1/27$. The decoder needs only the two
+centres followed by the ordinary update.
+
+\paragraph{Lower bound without a prescribed decoder.}
+Use 12 equally spaced points including both endpoints on
+each normalized axis. Distinct pairs differ by at least
+$2/11$ in one coordinate. By the theorem their response
+distance is at least $2\tanh(1/22)>2/24$. For example
+$\tanh t\ge t-t^3/3$ for $t\ge0$, by comparing derivatives.
+No two of the $144$ pairs can share a label even with an
+arbitrary joint encoder and arbitrary final decoding. Seven
+bits fail. The eight-bit conclusion concerns a single pair.
+For $n$ independent pairs the same argument gives at least
+$144^n$ labels, which need not round up to $8n$ bits.
+
+\paragraph{What the comparison actually saves.}
+With $k,l$ fixed bits and equal-width centre bins on the
+two normalized coordinates, the separate bound adds to
+\[
+           2\tanh(2^{-k}/4)+2\tanh(2^{-l}/4).
+\]
+Since $\tanh(2^{-k}/4)$ is decreasing and convex for $k\ge0$
+(the second derivative has the sign of $1-2x\tanh x$ for
+$x=2^{-k}/4$), the best split of nine bits is four and five.
+Its bound $2(\tanh(1/64)+\tanh(1/128))$ exceeds $1/24$.
+Five and five give less than $1/32$. The two-bit reduction
+is in the precision needed for a certificate. Both tests
+could run the same eight-bit code. It is the separate proof
+that would reject it.
+
+\section{Returning to the three convolutions}
+
+\paragraph{Reset perturbation.}
+If the reset context also changes, let $B_{ij}$ be the
+coefficient from hidden lane $j$ in the candidate convolution
+for output $i$, including spatial indices. For the same prior
+state and dynamic input, a sufficient candidate argument is
+\[
+ b_i=2\left(|\Delta c_{q,i}|+
+    \sum_j |B_{ij} h_j|\,\tanh(|\Delta c_{r,j}|/4)\right).
+\]
+Indeed each reset change is at most the single-sigmoid
+distance. The candidate preactivation is linear in those
+changes. Monotonicity then gives the upper bound
+$2P(|\Delta c_{z,i}|,b_i)$. Using $|h_j|\le1$ gives a
+state-independent check. The sum need not be tight and its
+evaluation is not a free second convolution. Uniform group
+errors permit row sums of absolute weights prepared offline.
+
+\paragraph{Cache or recompute.}
+The public implementation keeps three projections for reuse.
+For $C$ channels, $S$ spatial sites and $T$ uses at one
+resolution, storing these at a common $w$ bits costs $3CSw$
+bits before metadata. Keeping only the $C$-channel context
+at $w$ bits costs $CSw$ and requires the missing projections
+on use. For direct dense $3\times3$ convolution, repeating
+the full context convolution instead of doing it once adds
+$(T-1)27 C^2 S$ nominal multiply-accumulates including padding.
+This is an operation count. A joint kernel can combine the
+context with dynamic inputs, a different convolution algorithm
+can change the count, and a resident tile can eliminate a
+memory transfer. A cached pair at eight bits with an unchanged
+$w$-bit reset uses $(8+w)CS$ bits. At $w=16$ the three
+payloads per site and channel are $48$, $16$ and $24$ bits.
+The pair alone does not beat the memory of the raw context.
+
+\paragraph{Scope.}
+The formula distinguishes an early convolution result from
+a recurrent state, and complements approaches that sparsify
+successive activation differences~\cite{rezk}. It bounds one
+update at equal recurrent inputs. Later state drift changes
+the next convolutions and the sampling positions. Neither a
+disparity bound nor a reduction in end-to-end time follows.
+Unknown shifts give a robust operator test. For a fixed graph
+they need not be independent, and its context need not lie
+in the example ranges. Data-dependent range metadata, saturation,
+packing, the reset path, multiple resolutions and a strong
+recomputation plan must be included in a device comparison.
+
+\begin{thebibliography}{4}
+\bibitem{raft} L. Lipson, Z. Teed and J. Deng.
+\href{https://arxiv.org/abs/2109.07547}{RAFT-Stereo: Multilevel Recurrent Field Transforms for Stereo Matching}, 2021.
+\bibitem{code} Princeton Vision and Learning Lab.
+\href{https://github.com/princeton-vl/RAFT-Stereo/blob/6e93ed2169bd858dbb43033988563f3b0bb49506/core/raft_stereo.py#L82-L89}{Context projections}
+and \href{https://github.com/princeton-vl/RAFT-Stereo/blob/6e93ed2169bd858dbb43033988563f3b0bb49506/core/update.py#L16-L32}{recurrent update}.
+\bibitem{moving}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/6ed3432b/notes/core/the-memory-cost-of-moving-sensitivity.tex}{The memory cost of moving sensitivity}.
+Common records tested on all future responses.
+\bibitem{rezk} N. M. Rezk, T. Nordstr\"om and Z. Ul-Abdin.
+\href{https://doi.org/10.3390/info13040176}{Shrink and Eliminate: A Study of Post-Training Quantization and Repeated Operations Elimination in RNN Models}.
+Information 13(4), 176, 2022.
+\end{thebibliography}
+\end{document}

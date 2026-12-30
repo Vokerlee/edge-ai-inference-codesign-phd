@@ -7,6 +7,24 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Joint precision for a recurrent stereo update
+
+[Proof](../notes/core/joint-precision-for-a-recurrent-stereo-update.pdf) · [TeX](../notes/core/joint-precision-for-a-recurrent-stereo-update.tex) ·
+[Stereo application](applications.md#retained-context-for-a-stereo-update) · [Final-output principle](results.md#the-memory-cost-of-moving-sensitivity)
+
+The worst one-step distance between two records reduces to the largest
+difference of products of two sigmoids. Inside a factor of two in
+normalized logit changes, an interior extremum controls the error.
+Outside it, the larger change alone determines the bound. This gives
+a test on the joint result of two convolutions, with a separate
+extension for reset perturbations.
+
+For the specified ranges and interval of tolerances an unrestricted
+decoder needs eight bits for one pair. Two four-bit uniform centres
+suffice. Adding the marginal bounds would certify only ten bits
+with that class of bins. The comparison concerns proof tightness.
+Future logits are unrestricted and the recurrent inputs are matched.
+
 ## The memory cost of moving sensitivity
 
 [Proof](../notes/core/the-memory-cost-of-moving-sensitivity.pdf) · [TeX](../notes/core/the-memory-cost-of-moving-sensitivity.tex) ·

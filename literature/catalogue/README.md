@@ -12,6 +12,6 @@ The year follows the record identifier. Check the card for publication and revis
 | [2025](2025.md) | 157 |
 | [2024](2024.md) | 87 |
 | [2023](2023.md) | 77 |
-| [2022](2022.md) | 67 |
-| [2021](2021.md) | 65 |
+| [2022](2022.md) | 68 |
+| [2021](2021.md) | 66 |
 | [2020](2020.md) | 56 |

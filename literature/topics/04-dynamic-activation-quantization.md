@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Separate [quantized differences across recurrent inputs](../papers/2022-rezk-shrink.md) from [repeated context projections](../papers/2021-lipson-raft-stereo.md). The latter have fixed storage but variable sensitivity on successive uses.
+
 [DiscQuant](../papers/2025-chee-discquant.md) applies discrepancy to weight rounding. Distinguish the retained information and allowed decisions before transferring this idea to activation replay.
 
 [Lin et al.](../papers/2020-lin-integer-transformer.md) replace a standard deviation by a scaled mean absolute deviation. Charge the information needed until the mean is known when comparing integer normalization paths.
