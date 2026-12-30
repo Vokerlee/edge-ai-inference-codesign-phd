@@ -6,18 +6,18 @@
 
 ## Current decision
 
-- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Does a carry-state advantage survive a shared image, including a strong raw-digit alternative?
-- **Known.** [The translation law](history/V1.md#v1-093) prices independent groups. On an image, several output windows see the same discarded bits.
-- **Next.** Use a whole-input cut and a constructive upper bound. Test a stride change with a fixed trained depthwise network and exact integer accumulation. Price replay against retaining the completed product.
-- **Stop.** A verified width decision or a reversal after sharing. Do not infer inference speed, final accuracy or a mandatory late summand.
+- **Focus V4** · [Originality](ASSESSMENT.md#v4). Can counting the possible answers at each replay miss a state requirement even when only the final quantized code is visible?
+- **Known.** [The shared image](history/V3.md#v3-047) changes a storage decision at exact accumulation. A consumer that needs only the rounded result could finish early. [Aligned addition](history/V1.md#v1-093) uses a stronger late operand.
+- **Next.** Remove that operand. Compare the best nonlinear encoding under a two-part output link with a receiver given the early message for free at both ends. Include the price of spare output codes.
+- **Stop.** A sharp class or a transfer of an existing coding criterion. A layout heuristic alone is insufficient.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Carry alignment. | Spatial reuse. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Carry and shared maps. | Output coding. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Fixed replay test. | Real inputs. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Packet bounds close on 10366 routes. | Reachability. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Map lower bound. | Shared lifetime. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
 | [V5 · Application](ASSESSMENT.md#v5) | Two banks fit. | Input dependence. |
 

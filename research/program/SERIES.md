@@ -127,7 +127,7 @@ may avoid it. [Pairing](history/V2.md#v2-227) depends on source
 incidence and permitted groups.
 [Finite panels](history/V4.md#v4-042) can force a field width even
 if the compiler can choose arbitrary weight codes.
-[Layers](history/V3.md#v3-041) can reverse a grid choice.
+[Layers](history/V3.md#v3-041) can reverse a grid choice. [Shared replay](history/V3.md#v3-047) can reverse a storage decision.
 [Joint gates](history/V4.md#v4-045) save bits. [Reuse](history/V2.md#v2-236) and [feedback](history/V2.md#v2-237) differ from [task drift](history/V3.md#v3-044).
 
 **Basis.** [Graph conditions](../../notes/supporting/graphs-preserving-resource-requirements.tex)

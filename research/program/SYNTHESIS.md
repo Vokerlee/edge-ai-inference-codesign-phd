@@ -43,8 +43,9 @@ private variations plus the shared output class give the exact
 state limit. [Two tests](history/V2.md#v2-246) identify which fixed replay
 can match an adaptive controller for additive answers. For a high-bit
 read [translated carries](history/V1.md#v1-093) give an exact
-state count at a saturated join. Overlapping windows must still
-be evaluated on one image.
+state count at a saturated join. [On one shared map](history/V3.md#v3-047) a reduction saves
+state only if a coarse copy already exists. At stride one a
+receiver able to form the low dot can instead take raw digits.
 Allowing [different stored symbols](history/V2.md#v2-242) can make a
 new producer unnecessary.
 

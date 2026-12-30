@@ -80,9 +80,9 @@ and [deadlines](../results.md#one-output-deadline) can prevent it.
 
 ## V3
 
-**Answer.** [Routed packets](history/V3.md#v3-046) need a tolerance. [One shift](history/V3.md#v3-045) suffices at six. [Stereo](history/V3.md#v3-044) loses on drift. [Site scales](history/V3.md#v3-043) help. [Ten banks](history/V3.md#v3-042) exclude a byte.
+**Answer.** [Replay](history/V3.md#v3-047) needs a shared lifetime. [Packets](history/V3.md#v3-046) need a tolerance. [One shift](history/V3.md#v3-045) suffices at six. [Stereo](history/V3.md#v3-044) loses on drift. [Site scales](history/V3.md#v3-043) help. [Ten banks](history/V3.md#v3-042) exclude a byte.
 [Centre pairs](history/V3.md#v3-041) beat isolated grids.
-[Fixed banks](history/V3.md#v3-040) pass both rank tests.
+[Banks](history/V3.md#v3-040) pass.
 [Scale tiling](history/V3.md#v3-039) misses quality.
 [RGB](history/V3.md#v3-038) admits three results.
 [Widths](history/V3.md#v3-036) save no transfer.
@@ -103,9 +103,9 @@ within a block. [LTX](../applications.md#trained-filter-control)
 needs no guard in its control. [Paired service](history/V3.md#v3-030)
 meets a steady interval. [History](history/V3.md).
 
-**Missing.** Are the witnesses reachable from one common source?
+**Missing.** Is the lifetime necessary?
 
-**Reviewed through.** [V3-046](history/V3.md#v3-046).
+**Reviewed through.** [V3-047](history/V3.md#v3-047).
 
 ## V4
 
