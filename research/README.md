@@ -14,7 +14,8 @@ for coarse sparse blocks. On complete 4×4 outputs an
 32 issues on eight of the ten archived integer contracts.
 [Receiver alignment](results.md#tolerant-filter-rank) can decide
 which spatial directions survive a final tolerance even when
-the spectra of the individual channels agree.
+the spectra of the individual channels agree. A [forest of input sites](results.md#position-dependent-affine-programs)
+also handles position-dependent affine rows on a suitable input domain.
 
 [Rounding before normalization](results.md#when-rounded-attention-must-keep-the-entire-value-prefix)
 can require the whole shared value prefix after score fusion,

@@ -53,8 +53,8 @@ selector example cannot settle those premises.
 **Status.** consolidated
 
 **Conclusion.** Later readers can expose discarded bits or break cancellation.
-[Reader alignment](history/V2.md#v2-203) can force tap rank even
-with one code of slack. Channel spectra alone miss this condition. [Producer order](history/V2.md#v2-177)
+[Reader alignment](history/V2.md#v2-203) can force rank.
+[Input paths](history/V2.md#v2-204) price position-dependent errors. [Producer order](history/V2.md#v2-177)
 can protect a group without extra general traffic if the receiver
 leaves an acceptable choice for the end.
 [Joins](history/V3.md#v3-016) can erase reader distinctions.

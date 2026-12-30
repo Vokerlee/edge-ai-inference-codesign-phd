@@ -7,6 +7,30 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Position-dependent affine programs
+
+[Proof](../notes/core/from-rounded-output-slack-to-a-spatial-issue-bound.pdf) · [TeX](../notes/core/from-rounded-output-slack-to-a-spatial-issue-bound.tex) ·
+[Stationary case](#tolerant-filter-rank)
+
+Restrict the inputs to a box where the receiver bounds the
+affine error. Two opposite corners charge the absolute row
+error across all channels. Erase one common spatial direction.
+The largest entry of that direction chooses a pivot position.
+An arc joins the pivot input to another position's input at
+the same tap. A path from a zero root to a unit perturbation
+must spend error somewhere. Summing these costs gives a
+test on the reference alone. For n sites, at most r roots per
+pivot and d features per channel, a pass forces at least
+1 + ceil((n−r)/d) issues.
+
+On a constructed 1024-channel family with one code of slack,
+aligned readers need at least nine ordinary issues on one tile.
+A paired control takes eight. Redistributing the readers permits
+four ordinary issues at the same per-channel spectra. This
+changes the width from the earlier example. It does not extend
+the trained-filter check to nonstationary programs or establish
+a batched service rate.
+
 ## Tolerant filter rank
 
 [Proof](../notes/core/when-a-final-code-tolerance-still-forces-filter-rank.pdf) · [TeX](../notes/core/when-a-final-code-tolerance-still-forces-filter-rank.tex) ·

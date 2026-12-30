@@ -62,15 +62,14 @@ and [grouped findings](SERIES.md#information).
 
 ## V2
 
-**Answer.** The reader sets the required responses.
+**Answer.** Readers set demand.
 [One program](../results.md#storage-and-traffic-in-one-program)
-attains a live-source bound.
+meets a live bound.
 
 [Interactions](history/V2.md#v2-193) price outputs.
 [Fusion](history/V2.md#v2-194) can preserve hidden directions.
 [Windows](history/V2.md#v2-190), [replay](history/V2.md#v2-192)
-and [fixed histograms](history/V2.md#v2-191) treat spatial order
-when packets are required.
+and [histograms](history/V2.md#v2-191) price spatial order.
 
 [Repair](history/V2.md#v2-195) and [issues](history/V2.md#v2-196)
 constrain [memory](history/V2.md#v2-197).
@@ -92,12 +91,13 @@ constrain [memory](history/V2.md#v2-197).
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-[Ties](history/V2.md#v2-202) can force equality,
-[slack](history/V2.md#v2-203) can still force rank.
+[Ties](history/V2.md#v2-202) force equality in one regime.
+[Slack](history/V2.md#v2-203) can force rank.
+[Paths](history/V2.md#v2-204) cover varying rows.
 
-**Missing.** Nonstationary replacements.
+**Missing.** Joint batching under slack.
 
-**Reviewed through.** [V2-203](history/V2.md#v2-203).
+**Reviewed through.** [V2-204](history/V2.md#v2-204).
 
 ## V3
 

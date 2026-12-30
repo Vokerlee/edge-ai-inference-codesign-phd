@@ -17,6 +17,8 @@ the bound on independent tiles. A dense graph, altered tie rule
 or unrestricted routing must be assessed separately.
 [A tolerance test](../results.md#tolerant-filter-rank) permits
 changed coefficients and still constrains stationary replacements.
+[An access-graph test](../results.md#position-dependent-affine-programs)
+covers affine replacements that vary by position on a suitable box.
 [Decision and external comparison](derivations/spatial-decision.md)
 give a short route from the assumptions to the deployment boundary.
 
