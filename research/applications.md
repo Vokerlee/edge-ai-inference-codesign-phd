@@ -26,6 +26,35 @@ concerns exact sums under the side budget. It does not exclude
 overlapping measurements, lossy messages with more groups, or
 statistics that retain the locations of large errors.
 
+## Pricing the six QKV records
+
+The [integer witnesses and original prediction](https://github.com/Vokerlee/tensor-inference-experiments/blob/4fd3e17689177ea40e592e61ed0662535f1f33e6/reports/statistics/2026-12-30-group-residual/README.md) use the same
+weights as [the independent-channel comparison](#six-trained-projections).
+Here all 256 fine codes come from a centered, peak-scaled vector.
+A fixed partition supplies one exact residual sum per group after
+retaining three bits per channel. Each row must still meet its
+four-bit midpoint bound on all admissible vectors.
+
+| Lower bound per position | Block 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|---:|
+| Singleton channels required | 51 | 60 | 63 | 62 | 64 | 65 |
+| Side bits, zero total only | 238 | 283 | 298 | 293 | 303 | 308 |
+| Side bits, varying rounded total | 263 | 308 | 323 | 318 | 328 | 333 |
+
+The preregistered test sought at least 55 singletons in each block.
+It settles five. The proof added after seeing block 0 uses the
+fact that centering the real input does not determine the rounded
+total. At fixed prefixes, each choice of 32 residuals per required
+singleton coexists with 253 possible totals. The sums identify
+both, so even 51 singletons require 263 side bits. The 256-bit
+budget fails in every block without a new measurement. The
+55-singleton prediction remains open for block 0.
+
+This is a storage exclusion for that interface. It does not show
+that a running network visits the witness inputs. Moving the joint
+decision ahead of rounding changes the encoder and falls outside
+the exclusion.
+
 ## One sum before the matrix
 
 [Minimax bound](results.md#the-price-of-rounding-a-centered-activation) ·

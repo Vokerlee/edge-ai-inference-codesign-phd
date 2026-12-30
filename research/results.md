@@ -11,6 +11,7 @@ proofs for scrutiny. They do not certify publication priority.
 
 [Proof](../notes/core/what-group-statistics-can-recover-after-activation-quantization.pdf) · [TeX](../notes/core/what-group-statistics-can-recover-after-activation-quantization.tex) ·
 [Packet decision](applications.md#can-group-sums-replace-one-activation-bit) ·
+[Six records](applications.md#pricing-the-six-qkv-records) ·
 [Reachable inputs](#the-price-of-rounding-a-centered-activation)
 
 Fix a partition of the channels and supply labeled uniform prefixes.

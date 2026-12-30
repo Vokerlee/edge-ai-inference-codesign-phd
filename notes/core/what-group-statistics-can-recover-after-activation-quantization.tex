@@ -1,5 +1,5 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=23mm]{geometry}
+\usepackage[margin=21mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -193,9 +193,62 @@ least $32^{54}/7875>2^{256}$. Thus at most 55 exact groups
 can fit even with joint side coding. Such a partition has at most
 54 singleton channels. If (2) fails for $s=54$, then no exact
 group-sum design fits the original packet at the stated row bounds.
-For at most 55 groups even free anonymous statistics cannot meet
-those bounds. For more groups, (3) prices exact sums only. It
+Under that condition even free anonymous statistics cannot meet
+the bounds with 55 or fewer groups. For more groups, (3) prices exact sums only. It
 does not price lossy statistics or an arbitrary side message.
+
+\subsection{What centering leaves unknown}
+
+The previous count used only fine codes summing to zero. Centering
+precedes rounding. The resulting uncertainty in the total also
+costs bits when exact group sums must be delivered.
+
+\begin{lemma}
+If the partition contains at least $s$ singleton channels and
+$(C-2-2s)r\ge C-4$, then at some fixed prefix
+\[
+                        N\ge(C-3)d^s.                           \tag{4}
+\]
+\end{lemma}
+
+\begin{proof}
+Choose $s$ singletons and fix two other channels at opposite
+peaks. Use equal numbers of midpoints $\pm d$ on all remaining
+channels, including the chosen singletons. Assign the latter
+arbitrarily, giving $d^s$ residual tuples with sum $u$,
+$|u|\le sr$. For each tuple choose any even total $S$ of the
+fine codes with $|S|\le C-4$. The $C-2-s$ other free channels
+can supply $S-u$, because its parity agrees with their number
+and $|S-u|\le C-4+sr\le(C-2-s)r$. Every such sum is reachable
+by steps of two from the minimum.
+
+To obtain a centered real input, subtract $S/(C-2)$ from all
+nonanchor fine codes before rounding. This shift has magnitude
+below one. The codes are interior since $d\le q/4$, so the peaks
+and every rounded code are preserved. Given the prefixes, the
+exact sums reveal both the singleton tuple and $S$. There are
+$C-3$ choices for $S$.
+\end{proof}
+
+For the six trained projections in~\cite{frozen}, take
+$\tau_j=15\sum_i|w_{ji}|$, $C=q=256$ and $d=32$.
+The integer witnesses violate (2) for one fewer singleton
+than the lower bounds $s$ below. All six satisfy (4)'s premise.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Block & 0 & 1 & 2 & 3 & 4 & 5\\
+\midrule
+Required singletons, at least & 51 & 60 & 63 & 62 & 64 & 65\\
+Side bits by (3), at least & 238 & 283 & 298 & 293 & 303 & 308\\
+Side bits by (4), at least & 263 & 308 & 323 & 318 & 328 & 333\\
+\bottomrule
+\end{tabular}
+\end{center}
+The original test used $k\ge s+1$ in (3) and left block 0 open.
+The subsequent bound (4) charges $5s+8$ bits and excludes all six
+within 256 bits. These are bounds on a proposed operator interface
+for frozen weights. They do not predict input frequencies.
 
 \section{An independent test using column geometry}
 
@@ -240,10 +293,13 @@ or different partitions chosen per input would change the
 information available to the decoder. Equations (2) and (3)
 cannot be invoked unchanged for such a design.
 
-\begin{thebibliography}{2}
+\small
+\begin{thebibliography}{3}
 \bibitem{late} \textit{When late group sums replace accumulator bits.}
 Core note 125. Median deviations and paired exchanges.
 \bibitem{center} \textit{The price of rounding a centered activation.}
 Core note 161. Reachable prefix collisions, peak scaling and one sum.
+\bibitem{frozen} \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/4fd3e17689177ea40e592e61ed0662535f1f33e6/reports/statistics/2026-12-30-group-residual/README.md}{TinyViT-11M residual groups.}
+Frozen projections, prediction, integer witnesses and audit instructions.
 \end{thebibliography}
 \end{document}
