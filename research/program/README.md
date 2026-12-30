@@ -9,6 +9,10 @@ derivation collections remain reference material, not required startup reading.
 
 ### When do the future operations determine the code?
 
+[Mixtures of rows](../results.md#when-a-mixture-of-output-rows-rules-out-bit-savings)
+can establish that uniform precision already minimizes storage.
+The answer depends on the allowed alphabets and sharing of settings.
+
 [Independent packet bounds](../results.md#when-a-common-reconstruction-costs-an-extra-bit)
 give an exact test under an absolute tolerance. The same source
 can require different storage depending on which operands share a

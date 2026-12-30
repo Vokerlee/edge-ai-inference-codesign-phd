@@ -8,6 +8,26 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Choosing precision before profiling
+
+[Row mixture bounds](results.md#when-a-mixture-of-output-rows-rules-out-bit-savings) ·
+[Calculation](../notes/core/when-a-mixture-of-output-rows-rules-out-bit-savings.pdf)
+
+Match each output's worst absolute error under a four-bit midpoint
+code on byte inputs. Consider four rows, two copies each of
+(8,4,3,1) and (8,4,1,3). Widths (5,4,3,3) save one of 16 bits,
+attaining the bound. Replacing the rows by the four cyclic shifts
+of (8,4,3,1) preserves every row histogram but excludes any saving
+under independent coding. The channel receiving a large coefficient
+matters across rows.
+
+For a single row (2,1) applied at 32 positions, binary interval
+widths cannot improve on 256 bits. With independent channel records
+the exact minimum falls to 254 bits if arbitrary interval lengths
+are packed across positions. The continuous price is about 250.56.
+All three costs preserve the same row bound. None prices the work
+of a nonbinary decoder or the padding of a physical transfer.
+
 ## Storage before direct or transformed windows
 
 [Exact finite code](../notes/core/when-a-common-reconstruction-costs-an-extra-bit.pdf) ·

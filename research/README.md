@@ -9,6 +9,11 @@ are linked by the downstream operation. In a
 [one-byte comparison](applications.md#one-byte-before-a-difference)
 an extra bit can raise the error of a fixed partial computation.
 
+[A row mixture](results.md#when-a-mixture-of-output-rows-rules-out-bit-savings)
+can exclude savings relative to a uniform quantizer. [Matched row
+histograms](applications.md#choosing-precision-before-profiling) can still
+give different bit budgets.
+
 [Independent packet coding](results.md#when-a-common-reconstruction-costs-an-extra-bit)
 links required storage to the incidence of future affine rows.
 [Direct and transformed windows](applications.md#storage-before-direct-or-transformed-windows)

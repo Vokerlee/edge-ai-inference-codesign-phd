@@ -70,6 +70,11 @@ once at most, its separate worst errors can all occur together.
 Then fixed scalar intervals are optimal on the full integer box.
 When operands share a packet the answer can depend on whether
 one approximate input must explain every requested value.
+[Balancing the downstream rows](history/V1.md#v1-062) turns the
+interval criterion into a certificate against unequal precision.
+Multiple individually skewed rows may jointly force a uniform
+allocation. The converse in a fractional model needs actual
+channel replication before it is a hardware construction.
 [Window overlap](../applications.md#storage-before-direct-or-transformed-windows)
 can eliminate that advantage. Always specify the output at which
 the error is judged before distinguishing two factorizations.

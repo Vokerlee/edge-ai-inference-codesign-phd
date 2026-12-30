@@ -7,6 +7,28 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When a mixture of output rows rules out bit savings
+
+[Proof](../notes/core/when-a-mixture-of-output-rows-rules-out-bit-savings.pdf) · [TeX](../notes/core/when-a-mixture-of-output-rows-rules-out-bit-savings.tex) ·
+[Examples](applications.md#choosing-precision-before-profiling) ·
+[Multiple-output allocation](../literature/papers/2006-chan-multiple-output-wordlengths.md)
+
+Fix the maximum absolute error of a uniform code in each output row
+on a full integer input box. Normalize absolute coefficients to sum
+to one in each row. If a mixture of these rows assigns positive
+mass to every channel and the largest mass is at most twice the
+smallest, no binary interval assignment saves bits. When a group
+must share its precision, use its average mass per channel.
+
+For arbitrary [independent packets](#when-a-common-reconstruction-costs-an-extra-bit)
+the analogous threshold uses the two slopes of the finite label
+cost around the reference. The continuous saving bound is the number
+of channels times the relative entropy in bits from uniform channel
+mass to the mixture. A positive fractional saving is realizable on
+a sufficiently replicated rational graph with suitable packing.
+A failed certificate does not guarantee a saving on the original
+hardware. Repeating positions cannot replace channel replication.
+
 ## When a common reconstruction costs an extra bit
 
 [Proof](../notes/core/when-a-common-reconstruction-costs-an-extra-bit.pdf) · [TeX](../notes/core/when-a-common-reconstruction-costs-an-extra-bit.tex) ·

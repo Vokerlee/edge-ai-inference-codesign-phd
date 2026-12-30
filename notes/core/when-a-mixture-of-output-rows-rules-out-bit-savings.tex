@@ -1,0 +1,252 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\lgx}{\log_2}
+\setlength{\emergencystretch}{2em}
+\title{When a mixture of output rows rules out bit savings\\
+\large A deterministic test for uniform activation precision}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A uniform quantizer imposes a different error bound on each output
+row. Can we store fewer bits while matching all those bounds?
+A nonnegative mixture of normalized row magnitudes can certify
+that no saving is possible. Its required balance depends on the
+available quantization alphabet. This yields a test before choosing
+an implementation or collecting activation statistics.
+
+\section{The reference contract}
+
+Let $x_i$, $1\le i\le C$, range independently over $q=2^b$
+consecutive integer levels in common units. A future reader can
+request any of the affine outputs $w_j^\top x+c_j$.
+Stack rows from every possible reader. Ignore zero rows.
+For different known input steps, absorb them into the coefficients.
+The input box is an explicit assumption about the interface.
+It need not describe the activations reached by a network.
+
+A uniform $p$-bit quantizer, $0<p<b$, restores the midpoint of
+each group of $D=2^{b-p}$ consecutive levels. Its maximum absolute
+error at row $j$ is
+\[
+  \varepsilon_j=\frac{D-1}{2}\sum_i |w_{ji}|.
+\]
+Choosing an endpoint per coordinate according to the sign of the
+coefficient attains this bound. We compare maxima row by row.
+This does not require the proposed code to improve each input.
+
+Let $a_{ji}=|w_{ji}|/\sum_k|w_{jk}|$, and write $A=(a_{ji})$.
+For interval sizes $1\le d_i\le q$, matching every reference bound
+is equivalent to
+\[
+                \sum_i a_{ji}d_i\le D\qquad\text{for all }j.      \tag{1}
+\]
+Indeed, one can take a full interval at each coordinate. With
+independent packets and at most one coordinate of each packet
+in any row, even an arbitrary encoding within each packet
+satisfies this test for some $d_i$ and needs at least
+$\prod_{i\in B}\lceil q/d_i\rceil$ labels in packet $B$.
+Take $d_i-1$ equal to the largest diameter in coordinate $i$
+within a label. A Cartesian subgrid of strides $d_i$ requires
+distinct labels. For a given row the diameters can be realized
+together in different packets~\cite{packets}. A block of positions
+of one input channel satisfies the premise for a pointwise
+projection applied separately at each position.
+
+All intervals below are fixed by the graph. The converse covers
+input-dependent packet encoders under the preceding independence
+assumptions. If the reader can be predicted from its input or if
+several terms of one row share a packet, this converse need not hold.
+
+\section{A bound without rounding}
+
+For any nonnegative mixture $z_i=\sum_j\lambda_j a_{ji}$, where
+$\sum_j\lambda_j=1$ and all $z_i>0$, the total saving $S$ from
+$Cp$ bits obeys
+\[
+ S\ \le\ \sum_i\lgx(d_i/D)
+ \ \le\ -\sum_i\lgx(Cz_i).                                  \tag{2}
+\]
+The first inequality drops label and bit rounding.
+For the second, the arithmetic mean of $Cz_id_i/D$ is at most
+one by (1). Bound its geometric mean. Equality in the second
+inequality requires $d_i=D/(Cz_i)$ for every $i$.
+The right side equals $C$ times the base-two relative entropy
+from the uniform distribution to $z$. A uniform mixture of
+channel masses therefore excludes any saving.
+
+Suppose every channel is used somewhere. Minimize the right side
+of (2) over the convex hull of rows of $A$. At the minimizer
+$z_*$ no entry vanishes. The directional derivative towards
+each row gives $\sum_i a_{ji}/z_{*i}\le C$. Thus the equality
+sizes $D/(Cz_{*i})$ satisfy (1). This solves the continuous
+relaxation with positive sizes and no clipping. If these sizes
+are legal divisors of $q$, and the records can carry their labels
+without rounding overhead, the bound is attained in storage too.
+
+\section{How far from uniform is still enough?}
+
+Let $\mathcal D$ be the allowed sizes, including $D$ and at least
+one choice on either side. The saving in logarithmic label count is
+\[
+  s(d)=p-\lgx\lceil q/d\rceil,\quad
+  R=\max_{d>D}\frac{s(d)}{d-D},\quad
+  L=\min_{d<D}\frac{s(d)}{d-D},                              \tag{3}
+\]
+with extrema over $\mathcal D$. Assume $R>0$.
+Here $R$ prices the most efficient way of increasing the interval
+and $L$ the least expensive unit of tightening. Since
+$s(d)\le\lgx(d/D)$ and $s(D)=0$, one has $R<L$ by strict
+concavity of the logarithm.
+
+\begin{theorem}\label{balance}
+If a mixture of the rows of $A$ has positive channel masses with
+\[
+                    \max_i z_i/\min_i z_i\le L/R,             \tag{4}
+\]
+no feasible assignment using this menu saves bits. For the full
+integer menu, this excludes savings by arbitrary local encoders
+under the packet assumption. For the menu of powers of two the
+ratio in (4) is exactly two.
+
+Conversely, if no mixture passes (4), a positive saving is possible
+in a relaxation that splits each coordinate among several sizes
+and charges the corresponding average in each row. When $A$ is
+rational, this yields a fixed assignment with positive bit saving
+on a sufficiently replicated graph defined below.
+\end{theorem}
+
+\begin{proof}
+A nonnegative combination $v_i=\sum_j\eta_j a_{ji}$ satisfying
+$R\le v_i\le L$ exists precisely under (4), by rescaling the
+mixture. For every $i,d$ definition (3) gives
+$s(d)\le v_i(d-D)$. Summing this inequality and using (1) gives
+a nonpositive total saving. Rounding storage up to whole bits
+cannot improve it. For powers of two, the nearest larger and
+smaller sizes $2D$ and $D/2$ attain the two slopes of the
+logarithm, giving $1/D$ and $2/D$.
+
+For the converse let $t_{id}\ge0$ be a multiplicity of the change
+from $D$ to $d$. Consider the linear program
+\[
+ \sup_{t\ge0}\ \sum_{i,d}t_{id}s(d)
+ \quad\text{subject to}\quad
+ \sum_{i,d}a_{ji}t_{id}(d-D)\le0\quad\text{for every }j.       \tag{5}
+\]
+Its dual feasibility condition is
+$s(d)\le\sum_j\eta_j a_{ji}(d-D)$ for all $i,d$ with $\eta_j\ge0$.
+These are exactly the interval bounds on $v_i$ above.
+The zero choice is feasible, so failure of the dual condition
+implies a positive direction by linear programming duality.
+Scale down that direction until every $\sum_d t_{id}\le1$,
+then fill the rest with size $D$. This proves the fractional claim.
+
+For rational $A$ the feasible polytope after normalization is
+rational, so it admits a rational positive-saving choice even
+when $s(d)$ is irrational. Choose a common denominator $m$.
+Replace each input by $m$ independent channels with coefficients
+$w_{ji}/m$ in the \emph{same} output row. Assign $mt_{id}$
+copies to size $d$. Then (1) holds in every row of the expanded
+graph. This expansion is a family of different operators, not a
+way to change the given network for free.
+
+For a nonbinary menu, repeat that expanded projection at $P$
+independent positions and pack each channel's $P$ labels into
+its own record. Rounding costs less than one bit per record and
+the positive saving grows with $P$. For binary menus no such
+packing is needed. Merely repeating positions without splitting
+channels does not realize (5), since each position must satisfy
+its own row bounds.
+\end{proof}
+
+\paragraph{Tied decisions.}
+If a set $G$ of channels must choose one size, its saving is
+$|G|s(d)$ and its coefficient in (1) is $\sum_{i\in G}a_{ji}$.
+The same proof uses $\sum_{i\in G}z_i/|G|$ in the ratio test.
+For the continuous bound (2) replace each $z_i$ by its group
+average. This captures a hardware requirement to share the
+precision setting. The packet assumption is separate from sharing
+a setting.
+
+\section{Two distinctions that affect implementation}
+
+\paragraph{Same histograms, different readers.}
+Let $b=8$ and $p=4$, so $D=16$. The first matrix consists of
+two copies each of $(8,4,3,1)$ and $(8,4,1,3)$. In the second,
+take the four cyclic shifts of $(8,4,3,1)$. The sorted magnitudes
+are identical in every row of either matrix.
+For the first matrix the average normalized row is
+$(8,4,2,2)/16$. Its equality sizes in (2) are $(8,16,32,32)$.
+Both rows have weighted average size 16. Storing $(5,4,3,3)$
+bits instead of $(4,4,4,4)$ saves exactly one bit, the most any
+independent code can save. For the second matrix the average row
+is uniform, so no saving is possible. Tying the first and fourth
+channels and the second and third in the first matrix gives
+group averages $5/16$ and $3/16$. Their ratio $5/3$ already
+rules out a binary saving. This last assertion concerns those
+two shared settings.
+
+\paragraph{One output, three different storage answers.}
+Take one row $(2,1)$ at each of 32 positions, still with eight
+input bits and a four-bit reference. The constraint per position
+is $2d_1+d_2\le48$. The ratio of channel masses is two, so no
+assignment of integer bit widths with binary intervals can improve
+the reference of 256 bits. In the full integer menu the product
+of label counts is at least 240 per position. Indeed, outside
+$9\le d_1\le15$ we have $d_1(48-2d_1)\le256$, forcing at least
+256 labels. Inside that range take the largest feasible $d_2$.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+First interval size $d_1$ &9&10&11&12&13&14&15\\
+Largest second size $d_2$ &30&28&26&24&22&20&18\\
+Label count product &261&260&240&242&240&247&270\\
+\bottomrule
+\end{tabular}
+\end{center}
+By the packet converse even an arbitrary encoder per channel
+requires at least $\lceil32\lgx 240\rceil=254$ bits in total.
+Sizes $(12,24)$ use 22 and 11 labels. Packing the two channels
+separately across positions takes
+$\lceil32\lgx22\rceil+\lceil32\lgx11\rceil=143+111=254$ bits.
+The continuous bound uses the same sizes but would allow a
+total as low as $32\lgx(256^2/(12\cdot24))$, approximately
+250.56 bits. Thus even a continuous solution with integer
+interval lengths can price the packet incorrectly.
+
+\section{Scope and comparison}
+
+Multiple-output word lengths and their continuous relaxation
+are established design tools~\cite{chan}. Functional quantization
+also studies which inputs matter to a later calculation~\cite{misra}.
+Here the contract fixes a separate worst-case maximum for each
+future row on an integer box. The combination of the packet converse,
+the two slope bounds and the replication condition specifies when
+a continuous certificate excludes even adaptive local descriptions,
+and when a fractional improvement instead requires a different graph.
+
+The test is one-sided on the original finite hardware when (4)
+fails. There may be no legal grouping or enough positions to realize
+a saving. A result on bytes delivered per issue must price indexing,
+rounding, signs, decoding and alignment. No timing or inference quality
+claim follows from (1). In particular, if all inputs of a dot product
+can be coded together, storing its output can evade these bounds.
+
+\begin{thebibliography}{3}
+\bibitem{packets} \textit{When a common reconstruction costs an extra
+bit.} Core note 159, Theorem 1. Independent packet criterion.
+\bibitem{chan} S.~C.~Chan and K.~M.~Tsui.
+\href{https://doi.org/10.1109/ISCAS.2006.1693807}{The Wordlength
+Determination Problem of Linear Time Invariant Systems with Multiple
+Outputs}, ISCAS 2006. Output noise power and bit allocation.
+\bibitem{misra} V.~Misra, V.~K.~Goyal and L.~R.~Varshney.
+\href{https://arxiv.org/abs/0811.3617}{Distributed Scalar
+Quantization for Computing}, IEEE Transactions on Information
+Theory, 2011. Distributional and high-resolution comparisons.
+\end{thebibliography}
+\end{document}
