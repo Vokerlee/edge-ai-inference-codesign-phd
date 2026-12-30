@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a different decoder avoid the near-raw producer at the same packet length and tolerance?
-- **Known.** [Late-peak bound](../results.md#when-a-late-peak-forces-activation-storage) fixes the reconstruction grid and independently decoded triples. A competing design can spend some scale bits on finer levels.
-- **Next.** Allocate a finite header, record bits and live prefix state together. Count all fields, access and update costs. Compare replay and a conventional quantizer.
-- **Stop.** Require a concrete replacement with a strict difference or a limit, then reassess the full contribution.
+- **Focus V4** · [Originality](ASSESSMENT.md#v4). When does an extra reduction really require an extra interface?
+- **Known.** [The packet comparison](../results.md#trading-scale-bits-for-one-pass-activation-storage) separates individual row answers on a narrow fixed-weight dot product. The device might fold scales, change weights, widen operands or share answers.
+- **Next.** Compare against existing vector scaling and integer folding. Seek the boundary between software recoding, in-array work and a separate return, under a fixed receiver contract. Use a stronger control before selecting an application.
+- **Stop.** A cheaper ordinary implementation withdraws the corresponding hardware argument. A restricted exclusion must identify the alternative that remains.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Adaptive precision costs prefix state. | Bound policy-independent cost. |
-| [V2 · Unity](ASSESSMENT.md#v2) | A late peak forces storage in one family. | Test other decoders. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Precision and prefix state trade off. | Bound downstream utility. |
+| [V2 · Unity](ASSESSMENT.md#v2) | One-pass replacement fits. | Test a mixed receiver. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | All six exact-sum records overflow. | Test a constructive prediction. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
-| [V5 · Application](ASSESSMENT.md#v5) | Direct decoding can cost live memory. | Reallocate scale bits. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Separate row results may be needed. | Compare scale folding. |
+| [V5 · Application](ASSESSMENT.md#v5) | Graph cuts can price two scales. | Validate full service. |
 
 ## From a fixed issue count to a device choice
 

@@ -20,6 +20,8 @@ the three-detail example to independent linear rows.
 links packing, worst absolute error and the delay before commitment.
 [Peak timing](results.md#when-a-late-peak-forces-activation-storage)
 can impose that delay across all encoders for a fixed family of decoders.
+[Changing the packet](results.md#trading-scale-bits-for-one-pass-activation-storage)
+trades producer storage against the number of row results.
 
 [Filter test](results.md#a-filter-test-for-direct-magnitude-bit-packing).
 The missing magnitude bits can be recovered by decoding positions.

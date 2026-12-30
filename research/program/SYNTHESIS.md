@@ -29,7 +29,10 @@ record length when a joint test passes. An undecided producer must retain
 both outcomes, even if it already knows the peak. A fixed fallback avoids
 that obligation. If the peak arrives late, [the error bound alone](history/V2.md#v2-215)
 can force near-raw storage for independently decoded triples on a common
-odd grid. A small allowance permits coarser streaming records.
+odd grid. A small allowance permits coarser streaming records. At the
+original tolerance [two alternatives](history/V5.md#v5-047) can fit the
+same 90 bytes. Splitting the peak uses less temporary state but can
+force a second result on rows crossing the split.
 
 ## When can the decoder avoid a table?
 

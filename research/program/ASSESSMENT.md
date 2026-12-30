@@ -156,7 +156,8 @@ beyond fixed types.
 
 ## V5
 
-**Answer.** [WaveDiff](history/V5.md#v5-045) permits optimal row storage
+**Answer.** [Balanced cuts](history/V5.md#v5-047) price extra row results.
+[WaveDiff](history/V5.md#v5-045) permits optimal row storage
 with [direct fields](history/V5.md#v5-046).
 [Retiling](history/V5.md#v5-044) defeats a wide correction.
 [Sources](history/V5.md#v5-043) set residency.
@@ -184,6 +185,6 @@ can hide [costs](history/V5.md#v5-033).
 [Scores](history/V5.md#v5-038) may force links.
 [History](history/V5.md) covers groups, carries, masks, reuse and pools.
 
-**Missing.** Match a practical scale and a service deadline.
+**Missing.** Validate service and downstream quality.
 
-**Reviewed through.** [V5-046](history/V5.md#v5-046).
+**Reviewed through.** [V5-047](history/V5.md#v5-047).

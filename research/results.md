@@ -7,6 +7,25 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Trading scale bits for one-pass activation storage
+
+[Proof](../notes/core/trading-scale-bits-for-one-pass-activation-storage.pdf) · [TeX](../notes/core/trading-scale-bits-for-one-pass-activation-storage.tex) ·
+[Fixed-list bound](#when-a-late-peak-forces-activation-storage) ·
+[Choice by graph](applications.md#one-peak-or-two)
+
+Split the error allowance between local rounding, level spacing and endpoint
+coverage. For 64 integer detail triples, an eight-bit range and 13 levels fit
+90 bytes and permit a single-pass producer with 320 bytes of data storage.
+The tolerance is the peak divided by twelve. The previous fixed lists on
+one odd grid fail at this storage budget even with unlimited arithmetic.
+
+Two exact peaks with separate 12-level records also fit and require less
+producer state. A row using both parts can have more possible answers than
+one four-bit integer dot product. For unit-magnitude weights the minimum
+additional row results are the minimum number of cut row supports over
+legal balanced partitions, given exact recovery of this decoded packet.
+This counts row results under a specified interface, not matrix issues.
+
 ## When a late peak forces activation storage
 
 [Proof](../notes/core/when-a-late-peak-forces-activation-storage.pdf) · [TeX](../notes/core/when-a-late-peak-forces-activation-storage.tex) ·
