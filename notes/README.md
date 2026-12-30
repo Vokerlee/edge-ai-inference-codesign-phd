@@ -163,6 +163,7 @@ Step 185 derives the exact linear reuse of shared activations after a peak-selec
 Step 186 recovers a full affine response on one shared image from clipped integer residual codes for seven stored banks.
 Step 187 derives an exact quality threshold for sharing products across overlapping windows and forces the final-code tests for any optimal dyadic selector.
 Step 188 connects the scale guarantee, aligned source and final residual on a single image.
+Step 189 prices any subspace of spatial outputs, including what remains after compressed exchange.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -439,6 +440,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 186. [Identifying overlapping patches through final residual codes](core/identifying-overlapping-patches-through-final-residual-codes.pdf) · [TeX](core/identifying-overlapping-patches-through-final-residual-codes.tex) | Integer controls preserve the selector while exposing rounding boundaries. Seven banks retain a same-panel lower bound after clipping on one image. |
 | 187. [When accuracy forces a loss of window reuse](core/when-accuracy-forces-a-loss-of-window-reuse.pdf) · [TeX](core/when-accuracy-forces-a-loss-of-window-reuse.tex) | A minimax selector allows clipping. The largest scale gap sets its error. Four windows need all direct products up to a sharp relaxation, even with coordinated selection. |
 | 188. [Sharing raw sites across locally quantized windows](core/sharing-raw-sites-across-locally-quantized-windows.pdf) · [TeX](core/sharing-raw-sites-across-locally-quantized-windows.tex) | When two readers share a source, the phase of their row starts can determine whether a matrix schedule is feasible. |
+| 189. [The cost of reconstructing only part of a spatial response](core/the-cost-of-reconstructing-only-part-of-a-spatial-response.pdf) · [TeX](core/the-cost-of-reconstructing-only-part-of-a-spatial-response.tex) | A polynomial restriction prices arbitrary output tests after free input recoding and compressed transfers between readers. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

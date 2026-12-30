@@ -1,0 +1,290 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\title{The cost of reconstructing only part of a spatial response\\
+\large Arbitrary activation forms and compressed exchange between readers}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A compiler can change the input transform and send a few linear
+combinations of results between output units. A bound on the cost
+of a complete rectangle does not say how much work remains after
+such a transfer. We prove a lower bound for \emph{every} subspace
+of output tests, including tests mixing different tiles. It gives
+a necessary exchange rate and an example where exchange replaces
+matrix work exactly at the first useful rate.
+
+\section{An ordinary matrix return}
+
+Use $N$ independent input patches, one common $k\times k$ filter
+and $h\times w$ valid output rectangles. Work over the reals.
+A patch has size $(h+k-1)\times(w+k-1)$ per channel. An ordinary
+issue has one fixed spatial direction $v_i\in\RR^{Nhw}$ and
+contributes
+\[
+             v_i\sum_{j=1}^{bC} z_{ij}(d)\,\ell_{ij}(a) .
+\]
+Here $C$ is the number of input channels, $d$ lists all inputs,
+$a$ lists the $k^2C$ taps, $\ell_{ij}$ are fixed linear forms
+and the arbitrary features $z_{ij}$ are independent of $a$.
+The integer $b$ satisfies $1\le b\le k$. An issue can read
+different patches and channels. Input preparation is free.
+
+An output test is a linear combination of output coordinates.
+Require the correct value only on a subspace $G$ of tests of
+dimension $m$, for every $d,a$. No output samples outside $G$
+are required. The case $G=0$ costs nothing.
+
+\begin{theorem}\label{main}
+If $I$ ordinary issues suffice, then
+\[
+ bI\ \ge\
+ \frac{(h+k-1)(w+k-1)+(b-1)(h-1)(w-1)}{hw}\,m .
+\]
+For a stronger integer test put $L=h+w-1$ and
+$r_0=\ceil{Lm/(hw)}$. Then
+\[
+ bI\ \ge\ bm+(k-b)r_0+k(k-1)\ceil{r_0/L}.
+\]
+\end{theorem}
+For complete rectangles and $b=2,k=3$ this recovers the
+projection bound of~\cite{full}. Uniformity over arbitrary
+subspaces is what permits charging compressed messages.
+
+\newpage
+\section{Restricting the tests to a curve}
+
+Use binary variable pairs $x=(x_0,x_1)$ and $y=(y_0,y_1)$.
+Let $\PP_{u,v}$ denote polynomials homogeneous of degree $u$
+in $x$ and $v$ in $y$, zero for negative degrees. Encode spatial
+indices by exponents of $x_1,y_1$. Thus
+\[
+ G\subseteq(\PP_{h-1,w-1})^N,\qquad K=\PP_{k-1,k-1}.
+\]
+Multiplying a test $f$ by a tap polynomial $a$ adds their
+indices, precisely the coefficients applied to one input
+channel. For a test space $F$ let $FK$ be the span of all
+$(f_1a,\ldots,f_Na)$, using the same $a\in K$ on every patch.
+The dimension of the space of responses from taps to test
+values as inputs vary is exactly $C\dim(FK)$. Indeed, an
+input channel is a functional on the product space.
+Every such functional extends to all patch coefficients,
+and the channels have separate tap coordinates.
+
+\begin{lemma}\label{curve}
+One can choose a bilinear form $q(x,y)$ of matrix rank two
+such that restriction of $G$ to $q=0$ has rank $r\ge r_0$.
+In suitable coordinates this restriction sets $y=x$.
+\end{lemma}
+\begin{proof}
+Evaluate each component at an $h$ by $w$ grid of distinct
+real projective coordinates on the two axes. This is an
+isomorphism by univariate interpolation on each axis.
+Choose $m$ grid entries across the patches that determine
+$G$. Selecting a row and a column uniformly on the same
+grid in every patch covers each chosen entry with probability
+$L/(hw)$. Some union therefore contains at least $r_0$
+independent evaluations.
+
+That union lies on $q_0=0$ for the product of the two linear
+factors defining the row and column. The quotient modulo
+$q_0(\PP_{h-2,w-2})^N$ retains the selected evaluations.
+Its rank on $G$ cannot decrease under a sufficiently small
+perturbation of $q_0$. To see this, concatenate a basis of
+$G$ with $q$ times a basis of $(\PP_{h-2,w-2})^N$. A nonzero
+minor stays nonzero and the second group has constant rank
+for every nonzero $q$. Choose a nearby rank-two form.
+
+Invertible coordinate changes now give $q=x_0y_1-x_1y_0$.
+On $\PP_{u,v}$, setting $y=x$ gives all binary forms of
+degree $u+v$ by splitting monomials. The kernel consists
+of multiples of $q$, by inclusion and the dimension difference
+$(u+1)(v+1)-(u+v+1)=uv$. Thus the quotient rank is exactly
+the claimed restriction rank.
+\end{proof}
+
+\newpage
+\section{Proof of the bound}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $G_0$ be the restriction kernel in Lemma~\ref{curve},
+of dimension $s=m-r$. The spatial directions separate the
+tests in $G$. Otherwise some nonzero test would vanish on
+all issues, although a unit tap can copy any prescribed output.
+Choose $s$ issues giving independent evaluations on $G_0$.
+In $G$ annihilate precisely these constraints, giving a
+subspace $F$ of dimension $r$ with $F\cap G_0=0$.
+These $s$ issues cannot help on $F$. Each remaining one
+contributes at most $bC$ dimensions of responses as $d$ varies.
+Consequently
+\[
+                         b(I-s)\ge\dim(FK).
+\]
+
+We bound the product space by its successive orders of
+divisibility by $q$. For $j=0,\ldots,k-1$ it contains
+\[
+             q^j F\,\PP_{k-1-j,k-1-j}.
+\]
+Divide this part by $q^j$ and restrict to the diagonal.
+The kernel consists of terms divisible by $q^{j+1}$ before
+division. The dimensions obtained at the different orders
+therefore add as lower bounds. Equivalently, independent
+representatives at each order remain independent together,
+by inspecting the smallest order in a proposed dependence.
+
+The diagonal restriction of $F$ consists of $N$-tuples of
+binary forms of degree $h+w-2=L-1$. Order coefficients by
+component and then exponent. An echelon basis has $r$ distinct
+leading positions in at least $\ceil{r/L}$ components.
+For $d'=k-1-j$, all binary forms of degree $2d'$ are available
+as multipliers after restriction. Within one component the set
+of leading exponents grows by at least $2d'$ when shifted by
+$0,\ldots,2d'$. Keep the original positions and the $2d'$
+shifts beyond the largest. Products with distinct leading
+positions are independent. Hence
+\[
+ \dim(FK)\ \ge\ \sum_{j=0}^{k-1}
+ \left(r+2(k-1-j)\ceil{r/L}\right)
+ =kr+k(k-1)\ceil{r/L}.
+\]
+Adding $bs$ proves the integer test since $k\ge b$.
+Dropping the ceilings and substituting $r\ge Lm/(hw)$ gives
+the stated linear inequality.
+\end{proof}
+
+The proof concerns exact identities. For a fixed bank where one
+input channel has nine independent tap rows across outputs, a
+right inverse synthesizes all $3\times3$ filters on that channel.
+Use $C=1,b=2$ if the program uses at most two of its features
+per issue and the same directions in every output channel.
+Apply this reduction after any required identification from
+rounded outputs~\cite{codes}. It does not cover arbitrary
+channel mixing after a matrix issue.
+\newpage
+\section{An exchange condition independent of the input panel}
+
+Divide each $4\times4$ output tile into its two $2\times4$
+halves. Assign every ordinary issue to exactly one reader.
+Each can receive arbitrary linear combinations of remote
+contributions. Count $q_A,q_B$ independent incoming scalar
+directions in the two output spaces. With several output
+channels, each such direction uses one channel vector with
+a common spatial route. Let $Q=q_A+q_B$. The assumption is
+linear delivery before the fixed reader. A shared broadcast
+counts at every receiving side.
+
+Annihilate the incoming directions at side $A$. At least
+$8N-q_A$ tests are left for its local issues. The $2\times4$
+rectangles of this side have independent inputs across tiles.
+The other side can use overlapping pixels because the argument
+counts issues separately, without asserting independence
+between the halves. Theorem~\ref{main} gives, for $k=3,b=2$,
+\[
+ I_A\ge\frac{27}{16}(8N-q_A),\qquad
+                   I+\frac{27}{16}Q\ge27N.
+\]
+The same conclusion holds for a centralized inverse as a
+test of its direction matrix. Partition its columns arbitrarily.
+For each side take the rank of the restriction of the other
+group's columns to this side. The sum must satisfy the
+inequality for \emph{every} partition. Only a physical
+partition turns this rank test into link traffic.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Ordinary issue budget at $N=12288$ & Issues & Required $Q$ at least\\
+\midrule
+All service ticks of the paired schedule~\cite{raster}
+   & 330033 & 1033\\
+Steady matrix issues of that schedule & 319488 & 7282\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Rounding the linear bound gives the displayed necessary counts.
+Additional integer restrictions may increase them. If decoding
+is tile by tile, a tile without exchange costs at least
+$2\ceil{27/2}=28$ issues. With one incoming direction in total,
+the receiving side has $m=7$, $r_0=5$ and needs at least 13
+issues by the integer test. The opposite side still needs 14.
+Thus a 26-issue tile needs at least two directions of exchange
+when it cannot share work with other tiles.
+
+These bounds allow arbitrary linear activation forms, unlike
+the earlier 52-reading comparison~\cite{panel}. They constrain
+a different resource. They neither exclude a sufficiently
+connected ordinary decoder nor show that the paired schedule
+has a cheaper inverse on the same links.
+
+\newpage
+\section{A control where exchange actually saves issues}
+
+Take one row of four outputs with a $3\times3$ filter and one
+input channel. Give consecutive pairs to separate readers.
+Each reader has a $3\times4$ source rectangle. With no exchange,
+the two local costs are at least six issues each. A joint
+calculation on the $3\times6$ source needs at least nine.
+
+\paragraph{Attaining the two bounds.}
+For a row of $w$ outputs and one vertical tap row, a test $f$
+of degree at most $w-1$ times a horizontal tap polynomial
+$a$ of degree at most two has degree at most $w+1$.
+Choose $w+2$ distinct real points. Interpolation gives
+\[
+           d(fa)=\sum_p d(L_p)\,a(p)\,f(p)
+\]
+for the input-row functional $d$ and the cardinal polynomials
+$L_p$ at these points. Each point needs one product with
+output direction $(1,p,\ldots,p^{w-1})$. The three vertical
+rows may use different sets of points. Choose three disjoint
+sets $P_{12},P_{13},P_{23}$, each of size $(w+2)/2$.
+Row $i$ uses the union of the two sets carrying index $i$.
+At every point two products share the same direction. Pack
+them in one ordinary issue.
+
+For $w=2$ this gives six issues per reader. For $w=4$ it gives
+nine issues in total. Compute the joint response at one reader
+and send the two missing outputs to the other. With only one
+transferred scalar the sender still needs six issues. The
+recipient has at least one test left, requiring five issues
+since any nonzero test times the nine taps gives nine independent
+coefficients. The joint minimum of nine is therefore attainable
+with two transferred scalars and impossible with fewer.
+
+\paragraph{Scope.}
+The example demonstrates substitution between arithmetic
+and delivery. It uses real interpolation without operand,
+clock or buffer constraints. The large-image result is a
+necessary condition for an ordinary inverse. Its converse
+and the minimum issue count with an unrestricted inverse
+remain open.
+
+\begin{thebibliography}{4}
+\bibitem{full} Core note 128, \emph{How many independent
+returns does a convolution need?} Complete rectangles and
+the single-direction issue model.
+\bibitem{codes} Core note 186, \emph{Identifying overlapping
+patches through final residual codes}. Conditions for
+recovering the real affine identity.
+\bibitem{panel} Core note 145, \emph{Pricing a shared matrix
+port without channel quotas}. Comparison on fixed input forms.
+\bibitem{raster} Core note 188, \emph{Sharing raw sites across
+locally quantized windows}. Source and service budgets.
+\end{thebibliography}
+\end{document}

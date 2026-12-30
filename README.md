@@ -21,6 +21,8 @@ still imply it for seven filter banks in the designed residual.
 shows when changing the selector cannot avoid this obligation.
 [Raw reuse and separate rounding](research/applications.md#one-raster-through-the-last-scale)
 then deliver the final residual on one raster.
+[Free input forms](research/applications.md#when-two-spatial-readers-share-results)
+move the question to how readers can share results.
 
 ### When does a change of activation scale cost another matrix issue?
 

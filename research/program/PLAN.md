@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Does the separation depend on prescribing the activation panel?
-- **Known.** [One raster](../applications.md#one-raster-through-the-last-scale) closes the service argument at 330033 ticks. The ordinary bound of 331776 uses 52 fixed readings. With unrestricted linear forms the current bound is insufficient.
-- **Next.** Give the ordinary compiler free spatial input forms, including combinations across tiles. Characterize which sets of common output directions can span the tap response with two forms per input channel per issue. Seek a lower bound or an ordinary construction, retaining the rank and output tests.
-- **Stop.** Identify the obstruction that survives this relaxation or state exactly where it fails. Distinguish representability over the reals from executable byte programs. No further trace on the same panel can address the gap.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). When does exchange attain the arithmetic minimum and when can it only remove a necessary bound?
+- **Known.** [Any subspace](../results.md#the-cost-of-reconstructing-only-part-of-a-spatial-response) can be priced after exchange. [Two adjacent output pairs](../applications.md#when-two-spatial-readers-share-results) admit a construction at the joint minimum. A cut inequality alone does not give a construction.
+- **Next.** Derive an exact threshold at the arithmetic minimum for a family of readers with common inputs. Allow coded transfers and multiple requests. Compare the threshold with the output test and the change in work. Identify the obstruction to using the same reasoning on full rectangles.
+- **Stop.** A sharp threshold or a counterexample changes the design method. Reassess the argument before attempting further local schedules. Keep real arithmetic separate from integer execution.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Exact codes can expose overlap. | Allow different input programs. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Error separates arithmetic from reads. | Test other input bases. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Free forms require routing. | Price a free inverse. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Compressed exchange has a price. | Test sufficiency. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Scale fit predicted, quality missed. | Compare final quality. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Two banks change the catalogue. | Check competing realizations. |
 | [V5 · Application](ASSESSMENT.md#v5) | One raster meets the deadline. | Test compiler alternatives. |

@@ -30,7 +30,7 @@ for both favorable and unfavorable revisions.
 
 ## V1
 
-**Answer.** [Final codes](history/V1.md#v1-071) can force independent rows.
+**Answer.** [Output tests](history/V1.md#v1-072) price exchange after [rounding](history/V1.md#v1-071).
 [Recoding](history/V1.md#v1-070) trades work for bits.
 [Tiling](history/V1.md#v1-068) extends to [rows](history/V1.md#v1-069).
 [Stationarity](history/V1.md#v1-067) prices copies. [Adaptive](history/V1.md#v1-066)
@@ -53,10 +53,9 @@ can meet several cuts. [Three readers](history/V1.md#v1-057)
 can defeat pairwise plans. The [group summary](SERIES.md#information)
 and [history](history/V1.md) retain earlier controls.
 
-**Missing.** Bound the gain still available in a trained graph
-under a realistic observation and issue budget.
+**Missing.** Decide the free inverse and physical cost.
 
-**Reviewed through.** [V1-071](history/V1.md#v1-071).
+**Reviewed through.** [V1-072](history/V1.md#v1-072).
 
 ## V2
 

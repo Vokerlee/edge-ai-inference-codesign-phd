@@ -43,6 +43,9 @@ allowed input forms. A uniform absolute bound can reverse it.
 [Raw sharing](history/V5.md#v5-051) still reduces memory traffic
 even when separate rounding is compulsory. Staggering row starts
 makes the two readers fit one port on the proposed block.
+[Output subspaces](history/V1.md#v1-072) put a separate price on
+sharing results. After compressed exchange, every remaining test
+costs a fraction of the projection bound even with free input forms.
 
 ## When does weight reuse constrain the activation path?
 
