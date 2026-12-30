@@ -9,6 +9,8 @@ to record an answer.
 
 ### Which responses must survive fusion?
 
+[A mean computed by the graph](research/results.md#the-storage-cost-of-a-centre-computed-by-the-graph)
+can force a distribution of codes to survive a reduction.
 [Late inputs](research/results.md#when-a-sum-of-rectifiers-requires-every-matrix-response)
 can make a single final sum require every branch. The [position of
 an encoder](research/applications.md#encoding-before-or-after-the-return-store)

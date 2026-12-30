@@ -12,6 +12,8 @@ Each section links a general claim to a proof or a specific comparison.
 Stop at the first level that answers the question. Follow a link to
 challenge a premise, recover a number or test a change of scope.
 
+[A graph-derived threshold](history/V1.md#v1-079) can still reveal
+individual counts in the interval reachable by its remaining inputs.
 [The late dependency graph](history/V1.md#v1-078) determines which
 early responses a fused consumer can tell apart. The same consumer
 may need more information if only linear mixing precedes the store.

@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the graph itself produce the late threshold that determines the memory requirement?
-- **Known.** [Histograms](history/V1.md#v1-078) price independent late tests. [Panel geometry](history/V2.md#v2-229) can change the best linear record. [Bit packing](history/V4.md#v4-043) removes the proposed port distinction for three families. None establishes a need for a freely chosen threshold in a network.
-- **Next.** Replace that external choice by a mean computed on the same stream. Compare absolute and squared centered deviations, first as exact reduction problems. Test which histories a feasible suffix can separate.
-- **Stop.** A storage law for a class of reductions or a counterexample to transferring the independent-threshold argument. Price rereading before recommending a feature.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a one-pass storage requirement survive when the network exposes only the next matrix product?
+- **Known.** [Centred reductions](history/V1.md#v1-079) have different costs. [Bit assembly](history/V4.md#v4-043) overturned a prior hardware recommendation. Assuming a visible intermediate can do the same.
+- **Next.** Analyse a matrix after normalization, with the statistic hidden. Allow a compiler to choose the order and fuse the entire operation. Seek an exact distinction that survives a meaningful competing implementation.
+- **Stop.** A bound on the actual output under a stated contract, or a construction that removes the separation. Keep normalization alternatives numerically distinct.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Late supports price a fused sum. | Endogenous thresholds. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Graph moments price sparse returns. | Reader precision. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Centred functions set storage order. | Fused projection. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Graph moments price sparse returns. | Hidden statistics. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Whole-layer grouping reverses a choice. | Measured quality. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Bit packing ties arbitrary pair codes. | Other cuts. |
 | [V5 · Application](ASSESSMENT.md#v5) | Order prices return storage. | Input and output constraints. |

@@ -187,6 +187,7 @@ Step 209 prices a shared return against a repeated product. At full saving, chan
 Step 210 allows a fused sum of rectified branches. The graph prices a nonlinear record, while any affine record must distinguish the full input cube.
 Step 211 moves the record ahead of a fixed projection. Full rank fixes the paired return count except at power equality. An inverse Gram column then identifies a candidate, but the bias can veto it.
 Step 212 allows arbitrary two-input functions at equal word width. Splitting raw fields attains the exact counts on three panel families, withdrawing a proposed need for specialized mixing.
+Step 213 makes the graph compute its own threshold. At a running mean, a change in the polynomial formula separates moment storage from histogram storage.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -487,6 +488,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 210. [When a sum of rectifiers requires every matrix response](core/when-a-sum-of-rectifiers-requires-every-matrix-response.pdf) · [TeX](core/when-a-sum-of-rectifiers-requires-every-matrix-response.tex) | Count the exact states from late input supports and derive the minimum number of bounded pair returns. |
 | 211. [Which matrix panels can be compressed before a rectified sum?](core/which-matrix-panels-can-be-compressed-before-a-rectified-sum.pdf) · [TeX](core/which-matrix-panels-can-be-compressed-before-a-rectified-sum.tex) | Synthesize bounded two-input returns for a fixed matrix and a late threshold. A bias alone can change the optimum. |
 | 212. [When bit packing removes a matrix port advantage](core/when-bit-packing-removes-a-matrix-port-advantage.pdf) · [TeX](core/when-bit-packing-removes-a-matrix-port-advantage.tex) | Tree separation and a collision probability bound give the exact counts even when a panel permutation is invisible. |
+| 213. [The storage cost of a centre computed by the graph](core/the-storage-cost-of-a-center-computed-by-the-graph.pdf) · [TeX](core/the-storage-cost-of-a-center-computed-by-the-graph.tex) | Count the exact states for the mean absolute deviation. Compare one-pass memory for global and piecewise polynomial statistics. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

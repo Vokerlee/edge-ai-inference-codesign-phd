@@ -7,6 +7,23 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## The storage cost of a centre computed by the graph
+
+[Proof](../notes/core/the-storage-cost-of-a-center-computed-by-the-graph.pdf) · [TeX](../notes/core/the-storage-cost-of-a-center-computed-by-the-graph.tex) ·
+[Eight-bit reduction](applications.md#the-price-of-replacing-a-square-root) ·
+[Application source](../literature/papers/2020-lin-integer-transformer.md)
+
+For a prefix with a given sum, attainable means form a grid. The
+absolute deviation requires individual counts only in the open
+interval of possible means and two count-and-sum summaries outside.
+Every difference in this record has a witnessing suffix. The interval
+shrinks, allowing joint updates. For a fixed continuous polynomial
+on each side of zero, the peak information for the mean and centred
+sum has logarithmic size in length times range if the pieces coincide.
+Otherwise it has the order of the logarithm of the number of histograms.
+The lower bound uses the graph's own means. It also covers absolute
+deviation alone at the specified middle cuts.
+
 ## When bit packing removes a matrix port advantage
 
 [Proof](../notes/core/when-bit-packing-removes-a-matrix-port-advantage.pdf) · [TeX](../notes/core/when-bit-packing-removes-a-matrix-port-advantage.tex) ·

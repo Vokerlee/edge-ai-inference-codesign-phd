@@ -10,14 +10,14 @@ condition is necessary but does not itself give priority or authorize work.
 
 **Status.** consolidated
 
-**Conclusion.** [A rectified sum](history/V1.md#v1-078) can require every
+**Conclusion.** [A mean computed by the graph](history/V1.md#v1-079)
+can expose a whole interval of activation counts. A single polynomial
+needs only moments. [A rectified sum](history/V1.md#v1-078) can require every
 input for affine encoding while a histogram suffices with general coding.
 On fixed panels [arbitrary pair coding](history/V4.md#v4-043) cannot
 beat raw bit splitting even when the final sum hides permutations.
-[Final codes](history/V1.md#v1-071) can expose overlapping inputs.
-[Recoding](history/V1.md#v1-070) can leave a width floor.
-[Routing](history/V2.md#v2-217) and [adaptive range](history/V1.md#v1-066)
-change the relevant prefix. [Joint returns](history/V4.md#v4-038)
+[Final codes](history/V1.md#v1-071), [routing](history/V2.md#v2-217)
+and [recoding](history/V1.md#v1-070) change which distinctions matter. [Joint returns](history/V4.md#v4-038)
 can replace six sums by four. The [trained count](history/V3.md#v3-038)
 leaves three independent sums open. [Joint range](history/V1.md#v1-065)
 can fix the last bit. [Joint rounding](history/V1.md#v1-064)

@@ -1,0 +1,257 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\hist}{\mathop{\rm hist}}
+\title{The storage cost of a centre computed by the graph}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+A low-precision vector unit may use the mean absolute deviation
+instead of the standard deviation to avoid a square root.
+This substitution occurs in L1 layer normalization~\cite{lin}.
+The two reduction circuits have quite different memory requirements.
+We derive an exact one-pass record for the absolute deviation when
+the mean is computed from the same data. The distinction extends
+to any fixed polynomial whose formula changes at the centre.
+We compare the costs of computing each statistic exactly, without
+assuming that the two normalizations give the same outputs.
+
+\section{An endogenous threshold}
+
+Read $N\ge2$ integer codes $x_i\in\{0,\ldots,K\}$, $K\ge1$,
+once, in a given order. All sequences are possible. The required
+output consists of
+\[
+  \mu=\frac1N\sum_{i=1}^N x_i,\qquad
+  D_f=\sum_{i=1}^N f(x_i-\mu).
+\]
+We count deterministic states between arrivals with known position,
+no replay, side channel or early output, and exact arithmetic.
+For $f(v)=|v|$, $D_f/N$ is the mean absolute deviation.
+Also $D_f=2\sum_i\max(0,x_i-\mu)$, so this is a sum of rectified
+branches. Its threshold is constrained by their inputs, unlike an
+independent test~\cite{rect}.
+
+After $p<N$ arrivals let $h_i$ count input code $i$ in the prefix,
+$s=\sum_i i h_i$ and $r=N-p$. A suffix can realize every integer
+total from zero to $rK$. Thus the possible final means are the
+grid
+\[
+              I_s=\{(s+j)/N:0\le j\le rK,\ j\text{ integer}\}.
+\]
+Different $s$ give different output means on the same suffix.
+For fixed $s$, two histories can share a state exactly when their
+prefix functions $G_h(z)=\sum_i h_i f(i-z)$ agree on $I_s$.
+This follows by appending the same suffix to both histories.
+Their suffix contributions agree and every grid point can be
+tested. Conversely equality makes every suffix safe. These are
+the usual one-way state classes~\cite{stream}. They admit joint
+updates because appending the same symbol restricts the remaining
+continuations.
+
+\section{Exact smallest record for the absolute value}
+
+Write $a=\lfloor s/N\rfloor$ and $c=\lceil(s+rK)/N\rceil$.
+The two outer code intervals $[0,a]$ and $[c,K]$ are disjoint.
+The remaining codes are strictly between the extreme possible
+means.
+
+\begin{theorem}\label{t:mad}
+For $f(v)=|v|$, retain the following data:
+\begin{itemize}
+\item the count and sum in each outer interval,
+\item each individual count $h_i$ for $a<i<c$.
+\end{itemize}
+The interval boundaries are determined by $s$, obtained by adding
+the retained sums and the contributions of the individual counts.
+Label the record by $s$ to specify these boundaries. Two prefixes
+are interchangeable precisely when these records agree.
+\end{theorem}
+\begin{proof}
+For all feasible means the low interval contributes its count
+times $z$ minus its sum, and the high interval its sum minus
+its count times $z$. This proves sufficiency.
+
+For necessity, $G_h$ is linear between consecutive integers.
+The grid contains the endpoints of its feasible range and
+every intervening integer. Thus its samples determine the
+whole graph on that range, even if the range is shorter than one.
+At each strictly interior integer $i$, the slope increases by $2h_i$.
+Just to the right of the left endpoint the slope is twice the low
+count minus $p$. At the left endpoint the difference
+$G_h(z)-(s-pz)$ is twice the low count times $z$ minus twice the
+low sum. This recovers the count and sum even when $z$ is an
+integer. The known $p,s$ and the middle entries then give the high
+count and sum.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1.07cm,y=0.83cm,>=stealth]
+\foreach \i in {0,...,7}{\node at (\i,2.1) {$\i$};}
+\foreach \y/\lo/\hi in {1.4/1.5/5,0/2.375/5}{
+  \draw[thin] (0,\y)--(7,\y);
+  \draw[very thick] (\lo,\y)--(\hi,\y);
+  \draw (\lo,\y-.12)--(\lo,\y+.12) (\hi,\y-.12)--(\hi,\y+.12);
+}
+\foreach \i in {2,3,4}{\fill (\i,1.4) circle (.078);}
+\foreach \i in {3,4}{\fill (\i,0) circle (.078);}
+\node[left] at (-.35,1.4) {$p=4$};
+\node[left] at (-.35,0) {$p=5$};
+\node[right] at (7.4,1.4) {$s=12$};
+\node[right] at (7.4,0) {$s=19$};
+\draw[->] (2,1.14) -- (2,.30);
+\end{tikzpicture}
+
+\parbox{.87\linewidth}{For $N=8,K=7$ the thick segments show
+possible mean ranges and the dots mark individual counters.
+Reading a seven makes code two part of the low summary.}
+\end{center}
+
+As inputs arrive the feasible interval only shrinks. Hence one
+may insert the new code, merge newly exterior counters into the
+outer summaries and never split an earlier summary.
+An initial full histogram is unnecessary: untouched entries
+start at zero. This statement concerns state content, not the
+number of register ports required by an update.
+
+\paragraph{Exact count.}
+For a contiguous alphabet $[i,j]$ put
+$P_{ij}(y,z)=\sum_{u=0}^p y^u\sum_{v=iu}^{ju}z^v$.
+All the sums indexed by $v$ here are attainable with $u$ entries.
+Let $a_s,c_s$ denote the boundaries for sum $s$. The exact state
+count at cut $p$ is
+\[
+ C_p=\sum_{s=0}^{pK}[y^p z^s]\;
+ P_{0a_s}(y,z)P_{c_s K}(y,z)
+ \prod_{a_s<i<c_s}(1-yz^i)^{-1}.
+\]
+The two powers track prefix length and total. Each outer summary
+counts once regardless of how its entries are distributed.
+Every choice of the middle counts appears once. Indexing these
+records takes $\lceil\log_2 C_p\rceil$ bits. The maximum over
+$p<N$ is attainable with position-dependent transitions and
+unrestricted update logic. A direct array of counters may use
+more bits.
+
+\paragraph{What if the mean is hidden?}
+At every cut with $(r-2)K\ge N-2$ and $r\ge2$, the same result
+holds for $D_{|\cdot|}$ alone, provided $N>2$ and $K\ge2$.
+For any $s$, choose an integer $v$ in $[1,K-1]$ with
+\[
+              s\le (N-2)v\le s+(r-2)K .
+\]
+The interval spans at least one lattice spacing $N-2$.
+Its right end is at least $N-2$ and its left end is at most
+$(N-2)(K-1)$, proving existence. Set $r-2$ suffix entries
+to total $(N-2)v-s$. Compare the final two entries $(v,v)$
+and $(v-1,v+1)$. Their sum is unchanged, so for a given history
+the entire difference in deviations comes from those entries.
+It is $2\max(0,1-|\mu-v|)$, with value two exactly at $\mu=v$.
+This separates the chosen $s$ from every other prefix sum.
+Once $s$ is known the previous argument applies.
+
+\section{A class distinction for centred reductions}
+
+\begin{theorem}\label{t:family}
+Let $f$ be a fixed continuous function given by rational-coefficient
+polynomials of degree at most $d$ on the two sides of zero.
+The peak state width for $(\mu,D_f)$ satisfies
+\[
+ \begin{cases}
+  \Theta_d(\log_2(NK+1)),&\text{if the two polynomials coincide},\\
+  \Theta_d\!\left(\log_2{N+K\choose K}\right),
+       &\text{otherwise, for } N\ge\max(2,d).
+ \end{cases}
+\]
+The bounds concern required information, with exact evaluation of
+the fixed polynomials. They need no enumeration of late inputs.
+\end{theorem}
+\begin{proof}
+A single polynomial needs only the prefix sums of powers through
+degree $d$ and the first power for the mean. Sum $j$ has at most
+$NK^j+1$ values. Conversely at $p=N-1$ the mean alone distinguishes
+$(N-1)K+1$ prefix totals. A histogram always suffices. There are
+$\binom{p+K}{K}$ histograms of length $p$.
+
+For different polynomials take $p=\lfloor N/2\rfloor$ and restrict
+every prefix code to $[3K/8,5K/8]$. The possible mean interval
+starts at or below $5K/16$ and ends at or above $11K/16$.
+For $K\ge16$, both adjacent unit intervals around every used
+integer $i$ are therefore fully covered. On each, $N+1$ samples
+determine the polynomial for $G_h$. Continue the two adjacent
+polynomials algebraically. Their difference is $h_i$ times
+the nonzero difference between the two pieces of $f(i-z)$.
+All other terms use the same polynomial across $i$.
+Thus every restricted histogram is distinguished.
+
+There are $m=\lfloor5K/8\rfloor-\lceil3K/8\rceil+1$
+available codes. The lower bound is
+$\log_2\binom{p+m-1}{m-1}$, with $p\ge N/3$ and $m-1\ge K/8$.
+With $u$ equal to the smaller argument and $v$ the larger,
+using
+$(1+v/u)^u\le \binom{u+v}{u}\le [e(1+v/u)]^u$
+for $1\le u\le v$ compares the logarithms up to a constant
+factor. Indeed both arguments of the lower count are at least
+one eighth of their counterparts, and
+$\log(1+x/8)\ge\log(1+x)/8$ for $x\ge0$. The lower inequality follows by multiplying
+the factors $(v+j)/j$ and the upper by $u!\ge(u/e)^u$.
+For $K<16$ the first-moment lower bound already suffices.
+\end{proof}
+
+All even absolute powers have the first cost. Odd absolute powers
+and positive-part powers of positive integer order have the second.
+For the absolute value alone, without the mean, the central cut
+argument also applies when $N\ge6$ and $K\ge16$, by the two-entry
+test above. With a binary alphabet, in contrast, both statistics
+can be computed from the count of ones.
+
+\paragraph{Example at activation width eight.}
+At $N=1024$ and $K=255$, the first and second raw moments fit
+in 18 and 26 bits. The squared deviation is obtained from them.
+For the absolute deviation, restrict the first 512 inputs to
+$85,\ldots,170$. The feasible means always cover $[85,170]$.
+Interior counts and the two endpoint summaries in
+Theorem~\ref{t:mad} recover the whole restricted histogram.
+The mean need not be output. There are at least
+$\binom{597}{85}>7^{85}>2^{238}$ distinguishable histories.
+Thus even 238 bits do not suffice in place of the two moment
+accumulators. No claim is made that a literal 256-bin histogram
+is mandatory.
+
+\paragraph{Architectural limit.}
+A second pass with a known mean needs only an accumulated
+deviation. If the full vector is retained anyway to deliver
+normalised activations, the statistic may add no input storage.
+The theorem concerns a one-pass reduction with no such free copy.
+It provides neither a preference between the two trained models
+nor a timing comparison. A rounded denominator, an approximate
+output or a restricted matrix image may remove distinguishing
+continuations.
+
+\begin{thebibliography}{3}
+\bibitem{lin}
+Y. Lin et al. \emph{Towards Fully 8-bit Integer Inference for the
+Transformer Model}. \href{https://www.ijcai.org/Proceedings/2020/0520.pdf}{IJCAI 2020, Sec.~4.2}.
+The application motivates the statistic, not the state bounds.
+\bibitem{rect}
+\emph{When a sum of rectifiers requires every matrix response}.
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/a16b1964/notes/core/when-a-sum-of-rectifiers-requires-every-matrix-response.tex}{Independent threshold comparison}.
+\bibitem{stream}
+T. Roughgarden. \emph{Communication Complexity (for Algorithm Designers)}.
+\href{https://theory.stanford.edu/~tim/w15/l/l2.pdf}{Lecture 2, 2015}.
+\end{thebibliography}
+\end{document}
