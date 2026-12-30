@@ -8,6 +8,17 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## One idle panel without an extra register
+
+[Registers](results.md#a-joint-minimum-for-return-traffic-and-retained-sums) · [Tested alternatives](applications.md#one-return-word-per-column)
+
+The original partial inverse sends eight words per lane. Rewriting
+two signed patterns lets an edge update both retained sums without
+a transfer. Seven words suffice, or 28 MiB on the same shape. A
+three-word state instead predicts five words and 20 MiB. The layer
+replay tested the eight- and four-word programs. The new predictions
+still require a check of private port widths and timing.
+
 ## One return word per column
 
 [Port theorem](results.md#where-to-finish-a-spatial-inverse-at-a-given-port-width) · [Complete comparison](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/076486b1c9c87125280dd73530173281ab83a0de/reports/statistics/2026-12-31-interval-return/README.md) · [Prior return](applications.md#two-registers-before-a-spatial-return)

@@ -38,20 +38,20 @@ cost ten versus nine paired. [Rectangles](history/V1.md#v1-084)
 lose [linearly](history/V1.md#v1-085) within eighteen sites.
 [Shared accumulation](history/V1.md#v1-077) prices return limits.
 [A fused sum](history/V1.md#v1-078) separates affine and nonlinear codes.
-[A late mask](history/V1.md#v1-086) survives joint nonlinear decoding within eight columns.
+[Late masks](history/V1.md#v1-086) survive joint decoding in eight columns.
 
 **Basis.** [The projection proof](history/V1.md#v1-075) carries
 individual byte obstructions through shared decoding. A
 [masked projection](history/V4.md#v4-041) separates this effect from
 ordinary rank. [Limited reconstruction](../results.md#limited-reconstruction)
 and [finite codes](../results.md#finite-activation-codes) specify
-which differences the reader retains. [Intervals](history/V1.md#v1-090) give a joint modular schedule. [Recomputation](history/V1.md#v1-054)
+which differences the reader retains. [Intervals](history/V1.md#v1-090) price [traffic](history/V1.md#v1-091). [Recomputation](history/V1.md#v1-054)
 and [retiling](history/V1.md#v1-055) can reverse a claim based on
 one implementation. [Controls](history/V1.md).
 
 **Missing.** Dependent arrivals?
 
-**Reviewed through.** [V1-090](history/V1.md#v1-090).
+**Reviewed through.** [V1-091](history/V1.md#v1-091).
 
 ## V2
 
@@ -77,7 +77,7 @@ can be tight together. [Order](../results.md#precision-and-issue-order)
 and [deadlines](../results.md#one-output-deadline) can prevent it.
 [Series](SERIES.md#representation) · [History](history/V2.md) · [Design](derivations/graph-to-precision-design.md).
 
-**Missing.** Causal cost?
+**Missing.** Port limits?
 
 **Reviewed through.** [V2-244](history/V2.md#v2-244).
 
@@ -159,6 +159,6 @@ connect the compiler decision to delivery through the sink.
 change the comparator. See [Service](SERIES.md#service) and
 [history](history/V5.md) for prior controls.
 
-**Missing.** Minimum writes?
+**Missing.** Scratch access?
 
 **Reviewed through.** [V5-062](history/V5.md#v5-062).

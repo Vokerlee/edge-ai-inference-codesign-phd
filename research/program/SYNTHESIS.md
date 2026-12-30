@@ -30,8 +30,13 @@ For the actual dependent products it still gives a program. Only the
 independent interface has the matching memory bound.
 The [complete replay](history/V5.md#v5-062) preserves the bytes on a
 256-byte return. Either move the full inverse or spend half as
-much private memory and write twice as many words. The two schedules
-do not establish the minimum traffic at a fixed state limit.
+much private memory and write twice as many words. [Joint synthesis](history/V1.md#v1-091)
+also chooses the departure calendar. Two words of private state
+need seven transmissions instead of the eight initially tested,
+under the independent contract. Three words need five. The central
+remaining objection is that storage capacity does not imply enough
+read and write access for a state change. This question precedes
+any timing comparison of the new schedules.
 A [common source](history/V1.md#v1-087) can lower observation cost.
 Allowing [different stored symbols](history/V2.md#v2-242) can make a
 new producer unnecessary.

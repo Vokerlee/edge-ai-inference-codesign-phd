@@ -7,6 +7,19 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## A joint minimum for return traffic and retained sums
+
+[Proof](../notes/core/a-joint-minimum-for-return-traffic-and-retained-sums.pdf) · [TeX](../notes/core/a-joint-minimum-for-return-traffic-and-retained-sums.tex) ·
+[Program](applications.md#one-idle-panel-without-an-extra-register) · [One calendar](results.md#when-every-interval-bound-can-be-met-by-one-matrix-stream) · [Capacity](results.md#where-to-finish-a-spatial-inverse-at-a-given-port-width)
+
+A longest path gives the minimum cumulative payload at every slot
+of a modular reduction. Backward arcs subtract service counted twice
+at overlapping intervals. The paired square has a closed optimum
+over panel orders. Within its feasible region the traffic is
+max(4, 8−m, 11−2m, 12−2m−c, 16−7m) for m retained words at rate c.
+This uses independent pairs. The upper programs also work on
+bounded products, where a different code might do better.
+
 ## Where to finish a spatial inverse at a given port width
 
 [Proof](../notes/core/where-to-finish-a-spatial-inverse-at-a-given-port-width.pdf) · [TeX](../notes/core/where-to-finish-a-spatial-inverse-at-a-given-port-width.tex) ·

@@ -1,0 +1,285 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{A joint minimum for return traffic and retained sums}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+A peak rate says when a result can cross a link. It does not say
+how often the link must be used. In a paired convolution inverse
+the least-state program tested previously sent eight words. We
+derive an optimal seven-word replacement at the same peak rate
+and state, and a five-word option with one more retained word.
+The derivation begins with a stream of arbitrary modular matrix blocks.
+
+\section{Synthesize the departure calendar}
+
+At slot $i=1,\ldots,T$ one sender sees $x_i\in U_i$, where $U_i$
+is a specified subgroup of a finite abelian $p$-group and $p$ is
+prime. The inputs range independently over the full subgroups.
+The sink needs exactly $\sum_i x_i$. The sender has no replay or
+extra observations. Slot $i$ permits at most $c_i$ base-$p$ digits
+and the state after that slot has at most $m_i$ digits. All budgets
+are nonnegative integers. Include drain slots with zero arrivals
+and set $m_T=0$. Count fixed scheduled digits, with no free timing
+channel. Operations and sink storage are uncharged in this model.
+
+Put $h_{lj}=\log_p|U_l+\cdots+U_j|$. For a schedule of lengths
+$d_i$, the interval theorem~\cite{interval} gives necessity and
+sufficiency of
+\[
+  0\le d_i\le c_i,\qquad
+  \sum_{i=l}^{j}d_i\ge h_{lj}-m_j\quad(1\le l\le j\le T).
+\]
+Its construction keeps what can merge with the nearest future
+contributions. This time $d_i$ are decisions, not input data.
+
+\begin{theorem}
+Use vertices $0,\ldots,T$. For every slot insert arcs
+$i-1\to i$ of weight zero and $i\to i-1$ of weight $-c_i$.
+For every interval insert $l-1\to j$ of weight $h_{lj}-m_j$.
+A positive cycle rules out execution. Otherwise let $D_j$ be the
+maximum walk weight from 0 to $j$. The schedule $d_i=D_i-D_{i-1}$
+is integral, feasible and minimizes cumulative transmission
+simultaneously through every slot. Its total is $D_T$.
+\end{theorem}
+\begin{proof}
+With $s_j=\sum_{i=1}^j d_i$, $s_0=0$, every arc $u\to v$ of
+weight $w$ encodes $s_v\ge s_u+w$. Consequently every walk gives
+a lower bound and a positive cycle contradicts feasibility.
+Without one, deleting cycles never decreases weight. A maximum
+is attained on a simple path, $D_0=0$, and appending an arc proves
+every inequality for $D$. Integer arc weights give integer
+lengths. The interval construction realizes this schedule.
+\end{proof}
+
+This uses standard difference constraints~\cite{potential}. The
+substantive condition is that a \emph{single} physical information
+state can realize all the interval bounds. A path gives a checkable
+lower certificate. A backwards arc subtracts the most an overlapping
+slot can contribute, preventing a double count. If a memory budget
+and a link rate are varied, the path bounds give a convex, piecewise linear
+cost given by the pointwise maximum of affine functions on the feasible region.
+
+\paragraph{Even changing lengths cannot improve the worst case
+under a prefix rule.}
+Allow deterministic messages from a prefix-free code at each
+slot given the preceding transcript. Include every observable
+address and skip signal in its length. Take independent uniform
+arrivals. Conditional on the inputs outside $[l,j]$ the interval
+sum is uniform on its subgroup, since each sum has equally many
+preimages. The interval messages and the final sender state there
+must distinguish that sum. Append a fixed $m_j$-digit state to
+the concatenated interval messages. The resulting strings are
+prefix-free for fixed outside arrivals. Choose a shortest one per
+sum. A prefix-free set of $p^{h_{lj}}$ strings has average length
+at least $h_{lj}$: the disjoint prefix cylinders have total mass
+at most one and the arithmetic mean of $p^{-\text{length}}$ is
+at least its geometric mean. Thus the expected lengths satisfy
+the same inequalities. The same input distribution works for
+all intervals. The optimum fixed total therefore also minimizes
+worst-case total under this rule. This argument makes no claim
+about a nonuniform deployment distribution.
+
+\section{A closed form for a paired spatial inverse}
+
+Use the four-pixel coordinates and eight events of~\cite{port}.
+In cyclic order each $C_j$ supplies $d_j D_j+l_j e_j$ and each
+$E_j$ supplies $p_j e_j+q_j e_{j+1}$, with indices modulo four.
+Here $d_j$ denotes a central coefficient, no longer a message
+length. The $e_j$ are the four coordinate vectors and
+\[
+ D_0=(1,1,1,1),\ D_1=(1,-1,-1,1),\
+ D_2=(1,-1,1,-1),\ D_3=(1,1,-1,-1).
+\]
+The output is the sum of all contributions. Use any odd prime field
+with independent coefficients. Each group consists of the same
+number of lanes, each processing its own independent four-pixel
+problem. Events are batched across all lanes before proceeding.
+Orders may vary across groups but are fixed before the inputs arrive.
+Measure the peak rate $c$ and retained state $m$ in field words per
+lane. Use rational rates by taking common multiples of lanes.
+The program may code across lanes. A finite drain counts toward traffic.
+
+\begin{theorem}\label{rate}
+For arbitrarily many independent groups, feasibility requires
+and is possible at
+\[
+ c\ge\tfrac12,\qquad m\ge\max(0,8-6c,4-2c).
+\]
+In this region the least asymptotic traffic per group and lane is
+\[
+ \boxed{R(c,m)=\max\{4,\ 8-m,\ 11-2m,\ 12-2m-c,\ 16-7m\}.}
+\]
+\end{theorem}
+
+\paragraph{Converse for every order.}
+Each event spans two dimensions, two distinct events span at
+least three, and any three span four~\cite{port}. A boundary
+joining the last $k$ events to the first $k$ of the next group
+has at least $2\min(k+1,4)$ dimensions for $k=1,2,3$.
+The feasibility conditions follow from $k=1,3$ and the total
+rank of every group. For the traffic terms:
+\begin{itemize}
+\item All outputs together require four words per group.
+\item The disjoint six-event boundaries cost $8-m$ each.
+At a finite start and finish replace the missing boundary by
+the first three events ($4-m$) and the last three including
+the drain (four). A negative lower bound is harmless.
+\item The two middle events cost at least $3-m$ in addition.
+Alternatively take three events starting at the third and
+subtract the service cap $c$ for the third event counted twice.
+The middle pair then costs at least $4-m-c$.
+\item Use the two-event boundaries instead. Add the six
+individual interior events at $2-m$ each to the boundary
+cost $4-m$. The same endpoint rule applies.
+\end{itemize}
+These bounds count transmissions, not just distinct final outputs.
+They also hold for the expected lengths under the prefix rule above.
+
+\paragraph{Construction.}
+Use $C_0,E_0,C_1,E_1,C_2,E_2,C_3,E_3$. A nonempty interval of
+length $t$ within a group now has dimension $r_t=\min(t+1,4)$.
+For $0\le m\le4$ repeat the symmetric transmission calendar
+$(u,v,w,z,z,w,v,u)$ from the following table.
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Feasible region & $u$ & $v$ & $w$ & $z$\\
+\midrule
+$c\ge1,\ 0\le m\le1$ & $2-m/2$ & $2-m$ & $2-m$ & $2-m$\\
+$c\ge1,\ 1\le m\le4$ & $2-m/2$ & 1 & 1 & $\max(0,(3-m)/2)$\\
+$c<1,\ m\le4$ & $4-m/2-2c$ & $c$ & $c$ & $\max(0,(4-m-c)/2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+To check the table, every entry is between zero and $c$.
+For lengths one, two and three the first entries have cumulative
+sums at least $r_t-m/2$. Symmetry gives the same for the last
+entries. The internal checks, besides these ends, reduce to
+\[
+  \min(v,w,z)\ge 2-m,\quad
+  \min(v+w,w+z,2z)\ge3-m,\quad
+  \min(v+w+z,w+2z)\ge4-m .
+\]
+They follow by substitution. For the last row use $4-m\le3c$
+and $c\le1$. Longer intervals within a group need no more than
+four dimensions. Complete intervening groups have nonpositive
+deficit. Hence any interval meets the state bound. The sum of
+the entries equals the claimed maximum. Apply the interval
+construction and drain at most $m$ words per lane at the end.
+The bounded drain does not affect the limit. For $m\ge4$ use
+the four-pixel schedule of~\cite{port}, which also covers $c<2/3$
+when the given state is sufficient. \hfill$\square$
+
+\section{Replacing an eight-word implementation at unit rate}
+At $c=1$ the minimum is seven, five and four words for
+$m=2,3,4$ respectively. The schedules below attain these counts
+even for finite groups, including the drain. Each group visits
+the panels clockwise. All formulas are additions, subtractions
+or doublings. Use any odd modulus for the implementations.
+
+\paragraph{Two retained words, seven transmitted.}
+Use
+\[
+ D_1=D_0-2(e_1+e_2),\qquad D_3=-D_2+2(e_0-e_3).
+\]
+In each row of the table $a,b$ on the right refer to the
+\emph{previous} registers. The first transmission is the
+preceding group's last term, absent at startup. Drain the last
+term once. A dash means no transmission or no live state.
+\begin{center}
+\begin{tabular}{clll}
+\toprule
+Event & Transmit & New $a$ & New $b$\\
+\midrule
+$C_0$& previous $a$ & $d_0$ & $l_0$\\
+$E_0$& $b+p_0$ & $a$ & $q_0$\\
+$C_1$& $a+d_1$ & $b+l_1-2d_1$ & $-2d_1$\\
+$E_1$& --- & $a+p_1$ & $b+q_1$\\
+$C_2$& $a$ & $d_2$ & $b+l_2$\\
+$E_2$& $b+p_2$ & $a$ & $q_2$\\
+$C_3$& $a-d_3$ & $2d_3$ & $b+l_3-2d_3$\\
+$E_3$& $b+p_3$ & $a+q_3$ & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write the seven transmissions from $E_0$ through the next $C_0$
+in order as $g,A,r_1,r_2,B,r_3,r_0$. The receiver forms
+\[
+ Y=(A+B+g+r_0,\ A-B+r_1,\ A+B+r_2,\ A-B+r_3).
+\]
+At $E_1$ both contributions overlap what was retained. This
+is the saved transfer. Merely deleting one transmission from
+the previous eight-word schedule~\cite{replay} would lose data.
+
+\paragraph{Three retained words, five transmitted.}
+At $C_0,E_0$ retain successively $(d_0,l_0)$ and
+$(d_0,l_0+p_0,q_0)$. At $C_1$ the sum so far has entries
+\[
+ (d_0+d_1+l_0+p_0,\ d_0-d_1+q_0+l_1,\ d_0-d_1,\ d_0+d_1).
+\]
+Send the sum of its first and last entries, $g$, and subtract
+$g e_0$. Now entry zero is minus entry three. Keep entries
+one, two and three. The $E_1,C_2$ terms preserve this relation,
+so they require neither a fourth register nor a message.
+At $E_2$ form the four updated entries $z$ and send
+$h=z_1+z_2$. Keep $(z_0,z_1,z_3)$. Since $C_3$ has opposite
+coefficients at one and two, and $E_3$ touches neither, $h$
+is the final sum of those two pixels. Send $Y_1$ at $C_3$,
+$Y_3$ at $E_3$ and $Y_0-g$ at the following $C_0$ or drain.
+The sink adds back $g$ and forms $Y_2=h-Y_1$.
+At $m=4$ the finished-pixel version of~\cite{replay} suffices.
+
+\paragraph{What can be claimed for the layer.}
+For independent residues modulo $65535$ and $128$ groups of
+$128\cdot128$ lanes, the same seven and five counts hold when
+charging whole 256-byte transfers per group of 128 columns,
+summed over the stream. Indeed replace each dimension by
+$\log_2(65535)$ bits while charging each retained word at 16 bits.
+The seven-word lower bound uses eleven dimensions and subtracts
+two state allowances per group. The rounding loss over all groups is
+\[
+  11\cdot128^3(16-\log_2 65535)<512\ \text{bits},
+\]
+less than one 2048-bit packet. The five-word bound uses eight
+dimensions and loses even less. The modular programs fit exactly.
+
+With these dimensions the eight-, seven-, five- and four-word
+schedules write 32, 28, 20 and 16 MiB. Only the eight- and
+four-word endpoints have the layer replay in~\cite{replay}.
+The two interior predictions require their own arithmetic timing,
+packing and access checks. The trained layer does not realize an
+arbitrary product of full residues. These programs still work for
+its narrower inputs, but the lower bounds do not transfer to it.
+
+\begin{thebibliography}{4}
+\bibitem{interval}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/d549aea7/notes/core/when-every-interval-bound-can-be-met-by-one-matrix-stream.tex}{When every interval bound can be met by one matrix stream}.
+Necessary and sufficient state inequalities and coset construction.
+\bibitem{potential}
+K. Bringmann, T. D. Hansen and S. Krinninger.
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2017.124}{Improved Algorithms for Computing the Cycle of Minimum Cost-to-Time Ratio in Directed Graphs}, Sec.~2.
+Classical potentials and cycle tests, here with reversed signs.
+\bibitem{port}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/35dd817d/notes/core/where-to-finish-a-spatial-inverse-at-a-given-port-width.tex}{Where to finish a spatial inverse at a given port width}.
+Event geometry, triple ranks and finished-pixel bound.
+\bibitem{replay}
+\href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/076486b1c9c87125280dd73530173281ab83a0de/reports/statistics/2026-12-31-interval-return/README.md}{Two placements of the spatial inverse}.
+Layer dimensions and tested reference programs. The joint traffic
+calculation and the two intermediate schedules are derived here.
+\end{thebibliography}
+\end{document}

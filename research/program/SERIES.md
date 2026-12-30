@@ -29,9 +29,9 @@ can beat [sums](history/V1.md#v1-063). [Sums](history/V3.md#v3-037) and [widths]
 [matrix bounds](../results.md#matrix-memory),
 [packet bound](history/V2.md#v2-006),
 [late receiver](history/V2.md#v2-099) and
-[interval law](history/V1.md#v1-090) · [reserve](history/V2.md#v2-158).
+[intervals](history/V1.md#v1-090), [traffic](history/V1.md#v1-091), [reserve](history/V2.md#v2-158).
 
-**Defense impact.** [Byte outputs](history/V3.md#v3-042) can retain the peak cost. [Banks](history/V3.md#v3-040) pass. [Scales](history/V3.md#v3-039) need a reference. [Inputs](history/V1.md#v1-037) price control. [Parity](history/V3.md#v3-013) filters fixed columns.
+**Defense impact.** [Bytes](history/V3.md#v3-042) retain peak costs. [Banks](history/V3.md#v3-040), [scales](history/V3.md#v3-039), [inputs](history/V1.md#v1-037) and [parity](history/V3.md#v3-013) constrain control.
 [LTX](history/V3.md#v3-014) needs no guard.
 [TinyViT](history/V3.md#v3-032) uses two sums. The
 [SDXL bound](history/V3.md#v3-017) survives
