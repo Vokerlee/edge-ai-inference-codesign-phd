@@ -41,8 +41,10 @@ total movement at equal access prices. A [common source](history/V1.md#v1-087)
 can lower observation cost. For [two linear visits](history/V1.md#v1-092),
 private variations plus the shared output class give the exact
 state limit. [Two tests](history/V2.md#v2-246) identify which fixed replay
-can match an adaptive controller for additive answers. High-bit
-reads and late gates fall outside that proof.
+can match an adaptive controller for additive answers. For a high-bit
+read [translated carries](history/V1.md#v1-093) give an exact
+state count at a saturated join. Overlapping windows must still
+be evaluated on one image.
 Allowing [different stored symbols](history/V2.md#v2-242) can make a
 new producer unnecessary.
 

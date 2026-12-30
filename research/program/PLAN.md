@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). What state is needed when only the high bits of a quantized activation can be read again?
-- **Known.** [Homomorphic replay](history/V2.md#v2-246) can have a fixed address. Truncation does not satisfy its premise. The carry into the retained field depends on the discarded low bits.
-- **Next.** With a fully used two-part link, test whether counting possible carries at each early output suffices. Allow joint codes across output channels and nonlinear endpoints.
-- **Stop.** A sharp law or a counterexample that changes a real width decision. Do not equate exact split arithmetic with approximate quantization.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Does a carry-state advantage survive a shared image, including a strong raw-digit alternative?
+- **Known.** [The translation law](history/V1.md#v1-093) prices independent groups. On an image, several output windows see the same discarded bits.
+- **Next.** Use a whole-input cut and a constructive upper bound. Test a stride change with a fixed trained depthwise network and exact integer accumulation. Price replay against retaining the completed product.
+- **Stop.** A verified width decision or a reversal after sharing. Do not infer inference speed, final accuracy or a mandatory late summand.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Shared activation. | Wider overlaps. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Fixed replay test. | Truncation. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Carry alignment. | Spatial reuse. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Fixed replay test. | Real inputs. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Packet bounds close on 10366 routes. | Reachability. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
 | [V5 · Application](ASSESSMENT.md#v5) | Two banks fit. | Input dependence. |

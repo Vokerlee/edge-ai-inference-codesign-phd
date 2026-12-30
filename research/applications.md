@@ -8,6 +8,18 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## When two carry values need three states
+
+[Carry alignment](results.md#the-state-price-of-a-truncated-activation-across-a-matrix-join)
+
+With a high-bit replay and an even late addition, the row (1,3)
+gives carries {0,2} or {0,1} at the two possible low output bits.
+No shifts make both sets coincide. The joint minimum across 128
+independent rows is 203 bits, versus 128 with a free copy of the
+low output and 256 with separate two-bit fields. Grouping five
+ternary indices gives 206 bits before packet alignment. This does
+not price an entire overlapping image or a clipped-only receiver.
+
 ## Which activation packet to reread
 
 [Adaptive replay theorem](results.md#when-adaptive-replay-cannot-save-a-register)

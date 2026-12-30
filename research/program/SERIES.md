@@ -17,8 +17,7 @@ unless a [margin](history/V4.md#v4-044) limits them.
 [Pair codes](history/V4.md#v4-043) can tie bit packing.
 [Codes](history/V1.md#v1-071), [routing](history/V2.md#v2-217)
 and [recoding](history/V1.md#v1-070) interact. [Returns](history/V4.md#v4-038)
-cut six to four. The [trained count](history/V3.md#v3-038)
-leaves three independent sums open. [Joint range](history/V1.md#v1-065)
+cut six to four. [Three sums](history/V3.md#v3-038) remain open. [Joint range](history/V1.md#v1-065)
 can fix the last bit. [Joint rounding](history/V1.md#v1-064)
 can beat [sums](history/V1.md#v1-063). [Sums](history/V3.md#v3-037) and [widths](history/V3.md#v3-036) can fail.
 [Score access](history/V3.md#v3-035) changes [repair](history/V1.md#v1-061).
@@ -29,7 +28,7 @@ can beat [sums](history/V1.md#v1-063). [Sums](history/V3.md#v3-037) and [widths]
 [matrix bounds](../results.md#matrix-memory),
 [packet bound](history/V2.md#v2-006),
 [late receiver](history/V2.md#v2-099) and
-[intervals](history/V1.md#v1-090), [traffic](history/V1.md#v1-091), [reuse](history/V1.md#v1-092), [reserve](history/V2.md#v2-158).
+[intervals](history/V1.md#v1-090), [traffic](history/V1.md#v1-091), [reuse](history/V1.md#v1-092), [carry](history/V1.md#v1-093), [reserve](history/V2.md#v2-158).
 
 **Defense impact.** [Bytes](history/V3.md#v3-042) retain peak costs. [Banks](history/V3.md#v3-040), [scales](history/V3.md#v3-039), [inputs](history/V1.md#v1-037) and [parity](history/V3.md#v3-013) constrain control.
 [LTX](history/V3.md#v3-014) needs no guard.
@@ -38,7 +37,7 @@ can beat [sums](history/V1.md#v1-063). [Sums](history/V3.md#v3-037) and [widths]
 [limited replay](history/V1.md#v1-040).
 
 **Limit.** State spaces may be large.
-[Block rates](derivations/cooperative-return-comparison.md) can miss exact service.
+[Rates](derivations/cooperative-return-comparison.md) can fail.
 
 **Reopen when.** Observations, input support or reconstruction cost change.
 
