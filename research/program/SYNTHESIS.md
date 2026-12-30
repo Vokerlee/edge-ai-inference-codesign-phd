@@ -20,6 +20,19 @@ show how the same device can require independent destinations
 for one graph and a local exchange for another. The reader
 and its deadline determine which alternative is sufficient.
 
+## When does a smaller issue count survive the final consumer?
+
+[Independent blocks](../results.md#spatial-directions-per-issue)
+can favor two returns. [Extra products](../results.md#ordinary-dense-blocks)
+remove one apparent separation. [Retiling both programs](../results.md#staged-line-programs)
+restores a strict count against staged line evaluation under
+a condition on overlap. [The cold path](../applications.md#retiled-spatial-service)
+then rejects the previous sink and full double buffering.
+A different bank order plus wider delivery preserves a narrow
+margin. This is a conditional hardware proposal. It matters
+whether intermediate results are truly required or can cancel
+before reaching the observer.
+
 ## Which costs can share a budget?
 
 The central question is which hardware resources two operations

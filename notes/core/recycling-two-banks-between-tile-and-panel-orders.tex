@@ -1,0 +1,223 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{Recycling two banks between tile and panel orders\\
+\large A capacity rule and a complete integer projection schedule}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A line transform prepares one tile at a time. A matrix array
+prefers to keep the same weight panel while processing many
+tiles. Delivering results to the inverse transform reverses
+this permutation. Two complete buffers allow simultaneous
+producers and consumers, but their capacity can rule out a
+faster arithmetic program. We derive a smaller allocation and
+check whether it admits the program of~\cite{lines}.
+
+\section{One live group and two spare records}
+
+Let $P$ be the number of panels and $B$ the number of tiles
+in a group. Both are positive and even. The $L=PB$ records
+have logical coordinates $(t,j)$, tile $0\le t<B$ and panel
+$0\le j<P$. One record fits one memory access. Two banks have
+equal depth. Each permits one read or one write per tick.
+
+At the start of an overlap period all $L$ old records are
+resident, with no external payload staging. In the next $L$
+ticks the consumer reads every old record once while the
+producer stores one new record every tick. The two streams
+have different orders. One is tile-major, with panels in
+increasing order. The other is panel-major and may swap the
+two tiles within each adjacent pair. The direction of the
+permutation is fixed for a given store.
+
+\begin{theorem}
+The minimum common depth is $L/2+1$ records per bank, allowing
+two address maps outside the payload banks. The same issue
+order works for an argument store and a result store with
+opposite permutations.
+\end{theorem}
+\begin{proof}
+At depth $L/2$ both banks start full. The first read and
+write must use different banks. The writing bank has no free
+slot, proving necessity under the stated start condition.
+
+Use the low bit of $g+t+j$ for the bank of group $g$.
+At tick $i$ within the period, tile order uses
+$(\lfloor i/P\rfloor,i\bmod P)$. In matrix order set
+\[
+ j=\lfloor i/B\rfloor,\quad
+ d=(j+\lfloor i/P\rfloor)\bmod 2,\quad
+ t=(i\bmod B)\mathbin{\oplus} d ,
+\]
+where $\oplus$ toggles the low bit when $d=1$.
+Because $B$ and $P$ are even, $j$ and $d$ are constant
+on each pair of ticks $2k,2k+1$. The map is a permutation
+within each panel. In both orders the bank is
+\[
+            (g+i+\lfloor i/P\rfloor)\bmod 2.
+\]
+Thus consecutive groups use opposite banks at a common
+offset. Each order visits both banks exactly once per pair.
+
+Initially store each bank's $L/2$ records and leave one
+spare. During a pair, write into each bank's original spare.
+Use the two locations just read as the spares for the next
+pair. No write depends on an address being read in the
+same pair. The invariant holds through the entire period,
+including the transition to the next group. Reversing the
+orders gives the result path.
+\end{proof}
+
+One address table records the slot of each logical entry in
+the outgoing group. A separate table receives the new slots.
+They exchange roles each period. With $a$ bytes per address
+and $s$ bytes per payload, the two tables and both banks cost
+\[
+           2La+(L+2)s.
+\]
+The lower bound concerns payload capacity only. The table
+lookup must supply a slot before access. Registers for new
+and released spare pointers are also required. A bypass,
+pre-reading payloads or additional ports changes the premise.
+
+\section{A case in which matrix work alone cannot help}
+
+Take $P=26$. A tile now means 16 adjacent output positions
+of a dense convolution with 128 channels. A group has $B$
+independent tiles. The matrix consumes two 128-byte input
+vectors and produces two 128-element vectors of 16-bit
+residues each tick. The two stores have separate 2 MiB
+limits. The direct spatial result must lie between $-32767$
+and $32767$ before bias and skip addition. Its signed
+representative is then unique modulo 65535~\cite{lines}.
+The tested graph~\cite{run} rounds and clips the final
+result to one byte per channel and position.
+
+A 64-byte sink alone needs $16\cdot128/64=32$ ticks.
+At $B=128$ two full result buffers would use
+$2\cdot26\cdot128\cdot512=3407872$ bytes. Thus an unchanged
+sink fails even with free storage, while simple double
+buffering fails even with a wider sink. The memory failure
+applies to that allocation, not every possible schedule.
+
+\paragraph{Arithmetic and ports.}
+Use the two line transforms P and S of~\cite{lines}.
+A 128-lane unit issues a vector add or subtract per tick.
+The literal forward circuits take nine operations for P and
+eight for S. The inverse takes eleven for P and eight for S
+using modular addition and fixed rotations. The following
+assignment overlaps successive tiles in double-buffered
+registers. Each entry counts ticks on a single unit.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Units & Lines assigned per unit per period & Busy ticks\\
+\midrule
+3 forward & Two vertical P, one horizontal S & 26\\
+2 forward & Two horizontal P & 18\\
+2 inverse & Two horizontal P & 22\\
+1 inverse & Three horizontal S & 24\\
+2 inverse & Two vertical P & 22\\
+\bottomrule
+\end{tabular}
+\end{center}
+These circuits require 114 and 112 vector operations, respectively.
+Four units per side have only 104 slots. Five suffice for each
+side if the operands are in the indicated registers and dependent
+operations can issue on consecutive ticks. This is a cost for a
+specific implementation. It does not lower-bound other circuits.
+
+A separate 256-byte local port loads one 32768-byte panel into
+the inactive weight context during the preceding sweep. With
+two alternating contexts this requires $B\ge128$. The matrix
+and weight wavefronts have the same cell skew. At $B=128$ the
+first overwrite follows last use by one tick at every cell.
+The 256-tick matrix latency includes result alignment. A separate
+stage folds both signed dots per column to residues in one
+more tick. These ports and arithmetic units are design assumptions.
+
+\paragraph{Storage decision.}
+Using $a=2$ bytes per slot
+index suffices throughout the range below. Including the
+fixed allocations from~\cite{run}, the totals in bytes are
+\begin{align*}
+ M_{\rm arg}(B)&=1966080+26(256+4)(B-128),\\
+ M_{\rm res}(B)&=1798400+26(512+4)(B-128).
+\end{align*}
+The fixed argument allocations include all 26 weight panels,
+two contexts, a ring reserve, stage registers, temporaries
+and control. The result side includes the skip, bias and
+inverse registers. Skew lines and array registers are separate.
+The inequalities $M_{\rm arg},M_{\rm res}\le 2^{21}$ and
+$B\ge128$ leave even $128\le B\le146$. This is an analytical
+range for these allocations. Only $B=128$ was replayed.
+
+\section{A cold decision including the last code}
+
+Let $N$ be the tile count, a multiple of $B$. Each independent
+input occupies 4608 bytes. The fixed on-die source limit is
+\[
+     4608N+851968+256\le 64\cdot2^{20}.
+\]
+The 256-byte source uses 18 reads per tile. The first ten
+hold the border. The last eight contain the center used by
+the skip. The eight otherwise idle reads of each 26-tick
+period retrieve the center of an older tile. A separate
+128-byte sink overwrites only the consumed border. Thus
+no full copy of the output or long queue of skip values
+is required. All steady source ticks are used.
+
+Start with one bias tick, 3328 weight ticks and 128 reserved
+startup ticks. The source for tile $i$ starts at $T_i=3457+26i$.
+The input gather and two transforms take three periods.
+The first store transposes one group. The matrix and fold
+take 257 ticks. The second store transposes another group.
+Result collection and the two inverse stages take three
+further periods. Combining the skip therefore begins at
+\[
+               T_i+6\cdot26+2L+257=T_i+413+2L.
+\]
+Start rereading the skip five ticks earlier. This offset
+is $408+2L$, congruent to 18 modulo 26. The eight reads
+finish before the last corresponding use. Each supplies
+two positions for consecutive ticks. A two-stage final
+unit returns 16 vectors of 128 bytes at one per tick.
+
+The exclusive finish including the last vector is
+\[
+             F(N,B)=26N+3862+52B.
+\]
+For a fixed $N$, choose the smallest feasible even divisor
+$B$ under these conditions to reduce the startup cost.
+For independent tiles the ordinary staged lower bound
+is $27N$ even with joint horizontal processing~\cite{lines}.
+The schedule beats that bound exactly when $N>3862+52B$.
+For a fixed $B$ this test can directly reject an application
+with too few independent tiles. A failure to beat a lower
+bound does not imply a loss to a particular implementation.
+
+\paragraph{Checked point.}
+For $B=128$, $N=12288$, replay~\cite{run} gives $F=330006$
+against $331776$ ordinary issues. With unequal clocks the
+split-to-ordinary frequency ratio must exceed $330006/331776$
+to certify a wall-time lead using this comparison. The
+unrestricted fused bound is only $276480$. A continuous strip,
+a fused compiler or a different numerical contract needs a
+new comparison. The arithmetic program, the bank allocation
+and the issue trace do not establish device speed or area.
+
+\begin{thebibliography}{2}
+\bibitem{lines} \textit{Choosing the second convolution transform
+after the first.} Core note 140. Line formulas and staged bounds.
+\bibitem{run} \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/6d2d250467eaa1f14ac5fc21650e915e1972e1a5/reports/statistics/2026-12-30-staged-service/README.md}{A cold schedule for a 26-issue integer convolution.}
+Analytical controls and hosted replay. The register and memory
+allocation breakdown is in the linked machine-readable record.
+\end{thebibliography}
+\end{document}

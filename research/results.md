@@ -156,6 +156,29 @@ issues per tile. The dispersed case needs at most four ordinary
 issues per tile. These are counts in the shared-direction model.
 No latency, trained accuracy or unrestricted routing follows.
 
+## Recycling banks between tile and panel order
+
+[Proof](../notes/core/recycling-two-banks-between-tile-and-panel-orders.pdf) · [TeX](../notes/core/recycling-two-banks-between-tile-and-panel-orders.tex) ·
+[Replay](applications.md#retiled-spatial-service)
+
+For even panel and tile counts let L be their product.
+Start with L resident records. In each tick read an old record
+and write a new one, with two equally sized single-access banks.
+Allow swaps of neighboring tiles within each weight panel.
+The minimum common depth is L/2 + 1 records. Select the bank
+by tile, panel and group parity. Swap pairs to keep read and
+write banks distinct. Use the two locations released in one
+pair of ticks as spares for the next pair. The two address
+tables, control and stage registers have separate costs.
+
+For the 26-issue integer schedule, the weight reload and
+two capacity constraints admit even group sizes B from 128
+through 146 with the stated allocation. The cold finish for
+N independent tiles in whole groups is 26N + 3862 + 52B
+ticks. This beats the staged 27N bound only if N > 3862 + 52B.
+It requires the specified ports and simultaneous arithmetic.
+Only B = 128 has been replayed.
+
 ## Staged line programs
 
 [Proof and construction](../notes/core/choosing-the-second-convolution-transform-after-the-first.pdf) · [TeX](../notes/core/choosing-the-second-convolution-transform-after-the-first.tex) ·

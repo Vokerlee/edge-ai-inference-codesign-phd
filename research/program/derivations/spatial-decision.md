@@ -171,6 +171,14 @@ staged claim weakens if successive requests share inputs.
 Price the transforms, weights, buffers and reconstruction
 before using the counts for a deployment decision.
 
+[The corresponding schedule](../../applications.md#retiled-spatial-service)
+fails on the previous final sink. With five front and five back
+vector lanes, a wider sink and address recycling it beats the
+independent staged bound by 1770 ticks on 12288 blocks.
+This narrow margin makes clock parity and the intermediate
+contract material assumptions. No comparison with an unrestricted
+fused compiler follows.
+
 ## Decision
 
 Retain the separation for isolated requests. Withdraw a strict

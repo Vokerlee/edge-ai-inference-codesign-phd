@@ -8,6 +8,29 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Retiled spatial service
+
+[Capacity proof](results.md#recycling-banks-between-tile-and-panel-order) ·
+[Fixed comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/28941a368d37c1456038177c0972c8fc58fea848/data/staged-service-20261230/README.md) ·
+[Report](https://github.com/Vokerlee/tensor-inference-experiments/blob/6d2d250467eaa1f14ac5fc21650e915e1972e1a5/reports/statistics/2026-12-30-staged-service/README.md) · [Trace summary](https://github.com/Vokerlee/tensor-inference-experiments/blob/6d2d250467eaa1f14ac5fc21650e915e1972e1a5/reports/statistics/2026-12-30-staged-service/staged-service.json)
+
+The old 64-byte sink alone needs 32 ticks per 4×4 block.
+Two full result buffers require 3407872 bytes. Reuse slots
+across groups, schedule five vector adders on each side,
+reread the skip during unused source ticks and deliver
+128 bytes per active output tick. The two stores then use
+1966080 and 1798400 bytes. The arithmetic comparison checks
+324 input/tap pairs, signed wraps and 131072 rounding cases.
+Without tile swaps 1664 port conflicts occur per overlap period.
+
+For 12288 independent blocks the proposed cold schedule takes
+330006 ticks against at least 331776 for a [staged ordinary
+program](results.md#staged-line-programs). A relative clock
+loss of about 0.53% consumes the margin. The unrestricted
+ordinary bound is 276480. This is a symbolic replay with
+a designed integer residual and reused operand ranges.
+It establishes no hardware speedup or population of real requests.
+
 ## Tolerance at the residual output
 
 [Rank test](results.md#tolerant-filter-rank) ·

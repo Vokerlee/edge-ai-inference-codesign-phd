@@ -46,7 +46,9 @@ meets its modeled interval with independent ports. For complete
 4×4 outputs an [ordinary construction](research/results.md#ordinary-dense-blocks)
 ties its issue count on eight of ten contracts. [Retiling both engines](research/results.md#staged-line-programs)
 gives 26 split issues against at least 30 for an ordinary staged program
-on one block. Fully fused programs and service costs remain open.
+on one block. The [cold schedule](research/applications.md#retiled-spatial-service)
+fits both stores after bank reuse and needs a wider final sink.
+The comparison with fully fused programs remains open.
 For isolated tiles [changing the array shape](research/results.md#array-shape-and-input-reuse)
 can fail even with a cache. Two independent blocks then match the paired control.
 

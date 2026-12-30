@@ -15,6 +15,8 @@ for coarse sparse blocks. On complete 4×4 outputs an
 A [mixed transform](results.md#staged-line-programs) cuts the split
 count to 26 on those ranges. The strict comparison requires a
 staged competitor and depends on overlap.
+[Bank reuse and a wider sink](applications.md#retiled-spatial-service)
+preserve a small cold margin in the model.
 [Receiver alignment](results.md#tolerant-filter-rank) can decide
 which spatial directions survive a final tolerance even when
 the spectra of the individual channels agree. A [forest of input sites](results.md#position-dependent-affine-programs)
