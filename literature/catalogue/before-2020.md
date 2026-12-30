@@ -295,6 +295,7 @@
 | 2017 | [Sensor Synthesis for POMDPs with Reachability Objectives](../papers/2017-chatterjee-sensor-synthesis.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2017 | [MEC: Memory-efficient Convolution for Deep Neural Network](../papers/2017-cho-mec.md) | [03](../topics/03-im2col-and-convolution-mapping.md) |
 | 2017 | [Relational Cost Analysis](../papers/2017-cicek-relational-cost.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
+| 2017 | [Coded convolution for parallel and distributed computing within a deadline](../papers/2017-dutta-coded-convolution.md) | [10](../topics/10-fast-matrix-multiplication.md) |
 | 2017 | [Short-Dot: Computing Large Linear Transforms Distributedly Using Coded Short Dot Products](../papers/2017-dutta-short-dot.md) | [10](../topics/10-fast-matrix-multiplication.md) |
 | 2017 | [Sigmoid-Weighted Linear Units for Neural Network Function Approximation in Reinforcement Learning](../papers/2017-elfwing-silu.md) | [03](../topics/03-im2col-and-convolution-mapping.md) · [04](../topics/04-dynamic-activation-quantization.md) · [11](../topics/11-operator-fusion-and-streaming.md) · [15](../topics/15-accelerator-memory-and-execution.md) |
 | 2017 | [Purity and Separation for Oriented Matroids](../papers/2017-galashin-postnikov-purity.md) | [04](../topics/04-dynamic-activation-quantization.md) · [Related](../related.md) |
