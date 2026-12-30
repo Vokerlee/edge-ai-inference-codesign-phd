@@ -1,0 +1,276 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{The price of an extra late code for quantized outputs}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+A quantized matrix output is needed at a receiver. It can arrive in
+two messages, with a restricted replay of the activation between
+them. The sender would like to forget the first message. Counting
+the outputs still possible after each replay need not give the right
+state size. We reduce this question to a classical block covering
+problem, derive a bound for overlapping answer sets and construct
+an optimal code for a class of consecutive integer answers. No
+late independent operand or exact matrix accumulator is required.
+
+\section{An exact correspondence with indexing}
+The first visit knows $x$, sends one of $A$ symbols and keeps
+a state in an alphabet of size $M$. The second knows only the
+state and $z=R(x)$ and sends one of $L$ symbols. The receiver
+sees exactly the two messages and must return $F(x)$. The replay
+is computable on the first visit too. All sets are finite.
+Local computation and tables are unrestricted. Write
+\[
+           Y_z=\{F(x): R(x)=z\},\qquad
+           Y=\bigcup_z Y_z,\qquad N=|Y|.
+\]
+
+\begin{lemma}\label{index}
+A code exists exactly when there are $L$ blocks of at most $A$
+elements of $Y$ such that every $Y_z$ is covered by at most
+$M$ of the blocks.
+\end{lemma}
+\begin{proof}
+For each late symbol collect all answers the receiver can give
+as the early symbol varies. This is one block. At a fixed $z$,
+at most $M$ late symbols are possible. Conversely, fix a cover
+for each $z$. The first visit chooses a block in that cover
+containing $F(x)$, sends the offset within the block and retains
+the block's index within that cover. The second visit knows the
+cover from $z$, so it can send the global block name. This works
+also with intersecting blocks.
+\end{proof}
+
+This is the static indexing model of Hellerstein et al.~\cite{index},
+with queries $Y_z$, block size $A$ and at most $L$ blocks. There
+is no need to normalize the cover number by query size here.
+A retained state labels a block \emph{locally}. It need not
+store a late symbol or an early symbol. Even when computation
+is free, adding late symbols can therefore reduce retained state.
+The covering abstraction itself is prior work. We derive the
+following finite budget comparison to decide when extra link
+codes buy a smaller register in this execution model.
+
+\section{A bound from neighboring queries}
+Suppose $q$ states are proposed, so each set must use at most
+$q$ blocks. Start with one such set, then visit others, ordering
+them so that each new set shares at least $b$ answers with the
+union of earlier sets. Let $N$ count the answers in this sequence.
+Assume $0\le b<qA$, $L\ge q$ and allow padding each cover to
+$q$ blocks. Then
+\[
+                      N\le qA+(L-q)(qA-b).                    \tag{1}
+\]
+Indeed, the first cover includes at most $qA$ answers. When a
+cover introduces any previously unused block, at least $b$ of
+its at most $qA$ answers are already present. The union of the
+\emph{blocks} therefore grows by at most $qA-b$. A cover made
+of previously used blocks cannot grow that union. There are
+at most $L-q$ introductions. The argument allows arbitrary
+disconnected blocks, repeated answers and nonlinear encoders.
+
+\begin{theorem}\label{window}
+Let $Y=\{0,\ldots,N-1\}$. Suppose every interval of $s$ consecutive
+answers occurs as a replay set and any other replay set is contained
+in such an interval. Put
+\[
+ q=\lceil s/A\rceil,\qquad \delta=qA-s+1,\qquad N\ge qA .
+\]
+If $\delta$ divides $A$, the minimum number of late symbols
+allowing $q$ states is
+\[
+                    L_* = q+\left\lceil\frac{N-qA}{\delta}\right\rceil .
+                                                               \tag{2}
+\]
+The lower bound holds without divisibility. With at least
+$\lceil N/A\rceil$ late symbols, $q+1$ states always suffice.
+When (2) applies, the optimum is therefore $q$ or $q+1$
+according to the late alphabet. Fewer than $\lceil N/A\rceil$
+symbols cannot even label all answers.
+\end{theorem}
+
+\begin{proof}
+One interval already needs $q$ blocks. Scan intervals by unit
+increments in (1), using $b=s-1$. This gives the lower bound.
+A partition into consecutive blocks of length $A$ with a possibly
+short last block meets any interval in at most $q+1$ blocks.
+
+For the sharp construction begin with $q$ consecutive blocks
+covering the first $qA$ integers. Regard this cover as a circular
+array of $qA$ positions. Advance the covered range by $\delta$
+integers per step. Replace the oldest $\delta$ positions with
+the next $\delta$ integers in order. All replacements occur
+in one block since $\delta$ divides $A$. Save each changed
+block as one additional late symbol. Unchanged blocks retain
+their names. Pad the domain at the right and discard padding
+after construction. Every interval of length $s$ is included:
+round its start down to a multiple of $\delta$. The extra length
+needed at the left is at most $\delta-1=qA-s$.
+
+The early offset can remain exactly the answer modulo $A$.
+A replaced position changes by $qA$, preserving its residue.
+Even a nonconsecutive block therefore has distinct offsets.
+The circular array describes code construction. The device need
+not move a table as inputs arrive.
+\end{proof}
+
+\section{A clipped matrix row using signed four-bit weights}
+Let $x_1,x_2,b$ be independent unsigned bytes. For a row with
+weights 7 and 6 require only the byte
+\[
+  Y(x_1,x_2,b)=
+    \min\left(255,\ b+\left\lfloor(7x_1+6x_2)/8\right\rfloor\right).
+\]
+Here $b$ is a residual value visible on both visits. The later
+sender sees $b$ and the high nibbles $z_i=\lfloor x_i/16\rfloor$,
+without the low nibbles $r_i=x_i-16z_i$. Given this replay the
+unclipped answers are
+\[
+ B+\left\lfloor(7r_1+6r_2)/8\right\rfloor,\qquad
+ B=b+14z_1+12z_2.
+\]
+The low contribution runs through all integers from 0 to 24.
+Indeed, going from $(0,0)$ to $(15,15)$ by incrementing one
+coordinate at a time changes the floor by at most one. Taking
+both high nibbles zero and varying $b$ supplies every start
+from 0 to 231. The remaining clipped sets are subsets of the
+last full interval. Thus $N=256$ and $s=25$.
+
+Use four early bits, $A=16$. The single-query count predicts
+at least $q=2$ states. Here $\delta=8$. Theorem~\ref{window}
+requires and suffices with $2+(256-32)/8=30$ late symbols
+for two states. A four-bit late link has only 16 symbols.
+The optimal state then has three values, requiring two separate
+binary storage bits in a scalar implementation. A fifth late
+bit permits a one-bit state. Even 29 late symbols fail.
+
+\paragraph{An implementation without a search.}
+Send the low nibble of $Y$ and retain bit four of $Y$, numbering
+bits from zero. The initial two blocks are $0,\ldots,15$ and
+$16,\ldots,31$. Set $h=\lfloor\min(B,231)/8\rfloor$.
+At step $j$ from 1 to $h$, block
+$\lfloor(j-1)/2\rfloor\bmod 2$ receives a new version with
+late label $1+j$. The first two labels are 0 and 1.
+Send the most recent version of the block selected by the
+retained bit, including its initial label if it has no update.
+Only the last four step numbers can matter. Given a version,
+the receiver knows which values replace each low nibble.
+For example at step one, the first block becomes
+$32,\ldots,39$ and $8,\ldots,15$. The second is unchanged.
+The version matters even for the same early nibble.
+
+\paragraph{Controlled alternatives.}
+At 16 late symbols the simple high nibble is sufficient if
+three states are allowed. Index it within the at most three
+high nibbles compatible with the replay. If the second sender
+also sees the first nibble for free, each fixed residue occurs
+at most twice in any 25-element interval. One retained bit
+selects its occurrence and 16 late symbols suffice. This free
+copy has value, although storing it explicitly would already
+cost four bits. Alternatively, with five early and three late
+bits, intervals meet at most two aligned blocks of 32. The same
+one-bit state requires no increase in total transmitted bits if
+the earlier timing can change.
+
+\section{Can joint coding erase the extra register?}
+Use $d$ independent copies of the byte row. Permit the sender and
+the receiver to mix all channels, with early alphabet $A^d$
+and late alphabet $(N/A)^d$, where $A$ divides $N$. The link is
+saturated. Every output has exactly one code pair. Consequently
+the blocks of Lemma~\ref{index} partition the $N^d$ answers,
+with $A^d$ points in each block. This observation removes the
+freedom to duplicate an answer in two blocks.
+
+\begin{theorem}\label{volume}
+If the replay sets include every axis-aligned box of side $s$
+in the $d$-dimensional integer answer cube, then the joint number
+of retained states satisfies
+\[
+           M\ge
+          \left(\frac{N(A+s-1)}{A(N+s-1)}\right)^d .           \tag{3}
+\]
+\end{theorem}
+\begin{proof}
+Count also translates of a side-$s$ box starting outside the
+answer cube but intersecting it. Each intersection is contained
+in a valid full box, so meets at most $M$ blocks. There are
+$(N+s-1)^d$ such translates.
+
+For one block $B$ the set of starts hitting it is
+$B-\{0,\ldots,s-1\}^d$. Its cardinality is the volume obtained
+by placing a unit cube at each such integer start. The interiors
+do not overlap. The union of these cubes is exactly
+\[
+       (B+[0,1]^d)+[-(s-1),0]^d .
+\]
+The two compact sets have volumes $A^d$ and $(s-1)^d$.
+By Brunn--Minkowski~\cite{ball} the sum has volume at least
+$(A+s-1)^d$. Sum over $(N/A)^d$ blocks and divide the number
+of incidences by the number of translates. This proves (3).
+\end{proof}
+
+For the byte row, $N=256$, $s=25$, $A=16$ yield
+$M\ge(16/7)^d$. With 128 channels and a 512-bit message at each
+visit the state needs at least 153 bits, even for an arbitrary
+joint nonlinear code. Moving 128 bits of delivery from the second
+visit to the first gives 640 and 384 bits with the same total.
+Now a scalar one-bit state per channel suffices by the aligned
+32-element blocks. Thus changing the timing saves \emph{at least}
+25 retained bits. The exact joint optimum at 512 bits per visit
+is not asserted. A fixed per-channel register allocation would
+give a different comparison.
+
+The implication for a fixed 128-bit state is also useful. With
+an equal integer number of early bits per channel and a total of
+eight bits per channel, five early bits are necessary and sufficient.
+Equation (3) rules out four or fewer even under joint coding.
+This is a width decision for an answer family, not a requirement
+that a particular network realizes every box.
+
+\paragraph{Why a different observation can reverse the result.}
+With 16 early and 16 late symbols, restricting the same row
+to replays with $B$ a multiple of 16 makes each set fit
+two blocks, including at the clipping boundary. The same maximum set size now suffices
+with two states using the high nibble. A compiler must inspect
+the actual family of replay sets. Truncating a scalar range
+to a single width statistic loses this distinction.
+
+The result concerns this cut, not a requirement for a new
+instruction in a complete model. The price of recomputing $B$, access to
+the high activations, routing of the residual and the option
+of completing both visits earlier must be evaluated separately.
+Unlike an aligned additive join~\cite{alignment}, a repeated
+answer here may be given more than one code if the link has
+spare symbols.
+
+\begin{thebibliography}{3}
+\bibitem{index}
+J.~M.~Hellerstein, E.~Koutsoupias, D.~P.~Miranker,
+C.~H.~Papadimitriou and V.~Samoladas.
+\href{https://doi.org/10.1145/505241.505244}{On a model of indexability
+and its bounds for range queries}. Journal of the ACM 49(1),
+35--55, 2002. See Section 3 on workloads, blocks and covers.
+\bibitem{ball}
+K.~Ball. \href{https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Ball/ball.pdf}{An elementary introduction to modern convex geometry}.
+MSRI Publications 31, 1997. Lecture 5, Theorem 5.2.
+\bibitem{alignment}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/7f983291/notes/core/the-state-price-of-a-truncated-activation-across-a-matrix-join.tex}{The state price of a truncated activation across a matrix join}.
+The additional late operand imposes a different simultaneous
+translation constraint. The finite interval budget and coding
+comparison above are derived here.
+\end{thebibliography}
+\end{document}

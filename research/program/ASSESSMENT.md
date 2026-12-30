@@ -109,7 +109,7 @@ meets a steady interval. [History](history/V3.md).
 
 ## V4
 
-**Answer.** [A gated update](history/V4.md#v4-045) has a sharp joint distance with two flat regions. [A margin](history/V4.md#v4-044) brings the one-median
+**Answer.** [Cover overlap](history/V4.md#v4-046) sets link width. [Gates](history/V4.md#v4-045) have two flat regions. [A margin](history/V4.md#v4-044) brings the one-median
 exponent to one graph-chosen bit with arbitrary encoders. A
 [masked addition](history/V4.md#v4-041) changes issue cost even
 at fixed ranks. [Short-Dot](history/V4.md#v4-040) supplies the
@@ -119,7 +119,7 @@ without linear weight coding. [Bit assembly](history/V4.md#v4-043)
 removes a projected-panel difference. For those consumers it even
 matches unrestricted two-input encoders over a range of widths.
 
-**Basis.** [Closest comparisons](../../literature/README.md#closest-comparisons)
+**Basis.** [Closest comparisons](../../literature/README.md#closest-comparisons) including [indexing](../../literature/papers/2002-hellerstein-indexability.md)
 and [the affine control](derivations/affine-baseline-equivalence.md)
 separate classical constructions from the machine constraints.
 [Width](../results.md#exact-filtering-at-a-fixed-operand-width),
@@ -131,9 +131,9 @@ minimum. [Extra products](history/V1.md#v1-054) can recover a tie.
 [mask-dependent panels](history/V4.md#v4-039) change the control.
 The [history](history/V4.md) retains the prior reductions and limits.
 
-**Missing.** Determine whether the gate result changes a practical decision beyond the analytical control.
+**Missing.** Which consumers force the timing?
 
-**Reviewed through.** [V4-045](history/V4.md#v4-045).
+**Reviewed through.** [V4-046](history/V4.md#v4-046).
 
 ## V5
 

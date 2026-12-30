@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Moving one bit to the first visit
+
+[Quantized output proof](results.md#the-price-of-an-extra-late-code-for-quantized-outputs)
+
+A clipped two-tap byte row with replay of the high nibbles and a
+residual has all length-25 intervals as possible answer sets.
+With four early bits, two retained states require 30 late symbols.
+With 128 independent rows, two 512-bit messages require at least
+153 retained bits. Changing delivery to 640 then 384 bits makes
+128 retained bits sufficient. This comparison permits the early
+message to be an arbitrary code. It need not feed an immediate
+coarse computation.
+
 ## Who owns the high activation plane
 
 [Map bound](results.md#state-bounds-from-one-shared-activation-map) ·

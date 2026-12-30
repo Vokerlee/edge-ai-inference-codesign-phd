@@ -17,7 +17,12 @@ Compare programs that serve the same future consumers. A
 [late mask](research/results.md#an-exact-packet-count-for-late-masked-products)
 can price a whole activation packet even with arbitrary coding.
 [Control](research/results.md#how-early-mask-information-replaces-value-coding) changes that floor for [windows](research/results.md#how-early-addresses-change-the-price-of-a-matrix-reduction) and [bit planes](research/results.md#how-many-early-bits-remove-a-matrix-direction).
-[Shared activations](research/results.md#the-exact-return-cost-of-a-shared-activation), [replay](research/results.md#when-adaptive-replay-cannot-save-a-register), [carry](research/results.md#the-state-price-of-a-truncated-activation-across-a-matrix-join), [map sharing](research/applications.md#who-owns-the-high-activation-plane), [rounded branches](research/results.md#when-one-rounded-branch-can-replace-another)
+Check [shared activations](research/results.md#the-exact-return-cost-of-a-shared-activation)
+and [replay](research/results.md#when-adaptive-replay-cannot-save-a-register)
+before pricing [carry](research/results.md#the-state-price-of-a-truncated-activation-across-a-matrix-join)
+or [output timing](research/applications.md#moving-one-bit-to-the-first-visit).
+[Map sharing](research/applications.md#who-owns-the-high-activation-plane),
+[rounded branches](research/results.md#when-one-rounded-branch-can-replace-another)
 and [compiler recoding](research/results.md#when-reusing-a-rounded-pair-changes-the-answer)
 change the alternatives. For a convolution test both
 [retiling](research/results.md#a-linear-penalty-for-local-convolution-fields)

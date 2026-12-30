@@ -4,6 +4,12 @@
 two fixed pairings fit two banks. An update that can change the bank
 of a result needs a separate analysis of successive versions.
 
+[Indexability](../papers/2002-hellerstein-indexability.md) supplies
+a static block cover model. At a two-stage output, an early code
+can serve as an offset, a late code as a block name, and a replay
+as a query. This connects the available late alphabet to the amount
+of state required between visits.
+
 [Batch codes](../papers/2004-ishai-batch.md) bound probes per bucket.
 [XOR memories](../papers/2012-laforest-xor.md) trade replication and logic
 for ports. For late gathers, separate the fast redundancy budget from
