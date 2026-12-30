@@ -7,6 +7,18 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## How a first matrix reader prices the rest of an activation
+
+[Proof](../notes/core/how-a-first-matrix-reader-prices-the-rest-of-an-activation.pdf) · [TeX](../notes/core/how-a-first-matrix-reader-prices-the-rest-of-an-activation.tex) ·
+[Matrix and gate examples](applications.md#one-early-flag-can-replace-a-refinement-store)
+
+At a saturated link the first answer fixes a group of rows in a
+decoder table. Connected components of the incidence graph count
+how many columns each coarse input must reach. Consecutive runs
+attain the count. One singleton preimage forces the entire refinement
+state. A tolerance replaces it by a neighborhood count. The proof
+permits arbitrary mixing of channels.
+
 ## The price of an extra late code for quantized outputs
 
 [Proof](../notes/core/the-price-of-an-extra-late-code-for-quantized-outputs.pdf) · [TeX](../notes/core/the-price-of-an-extra-late-code-for-quantized-outputs.tex) ·

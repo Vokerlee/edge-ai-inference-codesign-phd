@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a first consumer doing a matrix operation eliminate the saving from a different order of output bits?
-- **Known.** [The indexing equivalence](history/V4.md#v4-046) allows arbitrary early offsets. The early message may instead have to support a coarse projection before full activations are delivered.
-- **Next.** Derive a joint criterion from the first consumer, including rank-deficient maps and spare link codes. Try to defeat it with a different coding of the same answers.
-- **Stop.** A sharp result for a graph family or a counterexample that separates two readers. No further tuning of the scalar interval.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can an unused quantizer code remove the apparent need for an early control bit?
+- **Known.** [The first-reader law](history/V2.md#v2-247) allows any encoder on a full input box. A signed symmetric quantizer can leave one of 256 byte values unused. This creates room for recoding.
+- **Next.** Price nonuniform refinement classes with a common replay and a fixed end-to-end link. Compare unrestricted coding with a simple packing using only fields and a selector.
+- **Stop.** A sharp result or a controlled gap with a direct hardware decision. Treat an unreachable code as a representation guarantee, never an empirical absence.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Carry and shared maps. | Output coding. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Final code limits. | Multiple readers. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Shared output codes. | Restricted support. |
+| [V2 · Unity](ASSESSMENT.md#v2) | First reader cost. | Spare codes. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Map lower bound. | Shared lifetime. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Finite cover price. | Early use. |
 | [V5 · Application](ASSESSMENT.md#v5) | Two banks fit. | Input dependence. |

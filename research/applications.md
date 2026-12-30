@@ -8,6 +8,18 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## One early flag can replace a refinement store
+
+[First-reader law](results.md#how-a-first-matrix-reader-prices-the-rest-of-an-activation)
+
+With 128 byte channels, equal four-bit stages and replay of the high
+nibbles, a rank-one first row of ones forces 512 retained bits. One
+nonzero coefficient forces four. A test of whether any high nibble
+is nonzero also forces 512 on the full domain. Computing the flag
+at the sender and appending one early bit permits sending low then
+high nibbles without a refinement store. The replay itself, receiver
+storage, test and actual packet size remain separate costs.
+
 ## Moving one bit to the first visit
 
 [Quantized output proof](results.md#the-price-of-an-extra-late-code-for-quantized-outputs)

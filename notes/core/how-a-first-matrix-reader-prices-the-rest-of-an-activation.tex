@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{How a first matrix reader prices the rest of an activation}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+A coarse activation may already be needed for a matrix product
+when a second branch is still waiting for the full activation.
+An output code chosen solely for its eventual reconstruction
+can then be inadmissible. We show that even a rank-one first
+reader can remove all savings from having the coarse tensor
+available again. We give an exact state formula and an explicit
+alternative when the first link can carry some extra information.
+
+\section{Two deadlines and one shared message}
+An input has coarse part $u\in U$ and refinement $v\in V$. Every
+pair occurs, with $|U|=K$ and $|V|=L$. A first visit sees both,
+sends an early message and retains one of $M$ states. The first
+consumer must compute $T(u)$ from that message immediately.
+A later visit sees the retained state and $u$ again, but has no
+free copy of its early message. It sends a late message. A second
+consumer must recover $(u,v)$ exactly from the two messages. The
+first consumer does not send its output back. This is a fixed
+graph cut, including the requirement of a second delivery of
+$u$ to the sender. Local coding and decoding can be arbitrary.
+
+Start with $K$ early symbols and $L$ late symbols. Thus every
+code pair is used exactly once. For each attainable answer $t$
+write $n_t=|\{u:T(u)=t\}|$. The maximum number of states a
+sender can always avoid exceeding is $L$, by retaining $v$.
+
+\begin{theorem}\label{cells}
+The minimum number of states on this cut is
+\[
+  M_*=\max_t\left\lceil
+               \frac{L+n_t-\gcd(L,n_t)}{n_t}
+              \right\rceil.                                    \tag{1}
+\]
+\end{theorem}
+\begin{proof}
+A code is an array with early messages as rows and late messages
+as columns. Every row must belong to a single answer $t$. Exactly
+$n_t$ rows belong to $t$ because its preimage has $n_t L$ full
+answers. Fix such a subarray and write $n=n_t$. Each of its $n$
+coarse values must occupy $L$ cells. For each fixed $u$, at most
+$M$ columns can be reached since the second visit sees only $u$
+and the retained state.
+
+Join each coarse value to all columns containing it. In a connected
+component with $a$ values and $b$ columns the cell counts give
+$aL=bn$. Thus $a$ is a multiple of $n/\gcd(n,L)$ and the graph
+has at most $\gcd(n,L)$ components. At least $n+L-\gcd(n,L)$
+edges are necessary. Dividing by $n$ gives the lower bound.
+
+To attain it, fill the subarray column by column, writing the
+$L$ entries for each coarse value consecutively. Each run starts
+at an offset that is a multiple of $\gcd(n,L)$ within a column,
+so that it meets at most the number of columns in (1). Send the
+row, and store the local index of the column among those met by
+this run. The later visit knows $u$ and uses that index to recover
+the column. Different subarrays can reuse the same state labels.
+\end{proof}
+
+For $n=3$ and $L=8$, dividing the eight refinements among three
+rows would suggest three states. Equation (1) requires four.
+The coefficient of variation across early answers is not the
+decisive quantity. A single answer with one coarse preimage
+forces $M_*=L$, regardless of all the larger classes.
+
+\section{A rank-independent matrix test}
+Let $U=\{0,\ldots,2^b-1\}^d$, $V=\{0,\ldots,2^f-1\}^d$ and
+$T(u)=Wu$ with exact ordinary real or integer arithmetic. Here
+$b,f$ are positive integers and $d$ counts channels. Let $s$
+count the columns of $W$ that are identically zero. Then
+\[
+             \boxed{\quad\log_2 M_*=\max(0,fd-bs).\quad}       \tag{2}
+\]
+Every preimage contains at least $2^{bs}$ coarse vectors.
+Choose a linear combination of the output rows that is nonzero
+on every nonzero column. It exists since finitely many proper
+hyperplanes do not cover a real vector space. Maximizing that
+scalar combination over the input box fixes each visible coordinate
+at its unique maximizing endpoint. The only remaining choices
+are the zero columns. This smallest class attains the stated
+lower bound in (1), since its size and $L$ are powers of two.
+
+For a direct construction, send the high bits of visible channels
+and fill the $bs$ remaining early bits with refinement bits, up
+to their full count. Store the remaining refinements. Send those
+and the missing coarse bits later using the replay. If more than
+$fd$ coarse bits were omitted, send enough of them early to fill
+that slack. No decoder table or matrix operation at the sender is
+needed for this construction.
+
+For two $1\times128$ matrices take $b=f=4$. A row of ones and
+a row with just one nonzero entry both have rank one. The first
+forces 512 retained bits, the second just four. The distinction
+persists under joint coding. An exact dot on a finite alphabet
+can have a single exposed input without being injective elsewhere.
+If the weights wrap around or the output is clipped, test the
+preimages of the actual function instead.
+
+\section{Which restrictions make the difference?}
+
+\paragraph{The replay need not be the coarse value for the obstruction.}
+Let the second visit see any $z$ in place of $u$. If some first
+answer singles out $u_*$ and at one fixed $z$ all $L$ refinements
+of $u_*$ are possible, then $M_*=L$ still holds. Only one row
+serves that answer. Its $L$ columns must be distinguished by the
+state at the fixed replay. Sending $u$ and retaining $v$ still
+attains the bound. For the clipped row family in~\cite{timing},
+each high-nibble class contains 16 consecutive answers, covered
+together by a valid 25-answer interval. This supplies the needed
+replay separately in each channel. Thus a first sum of the high
+nibbles changes the very same byte problem at 128 channels.
+With four early bits per channel the free-offset code can use
+$\lceil128\log_2 3\rceil=203$ bits. The sum forces 512.
+
+\paragraph{Allowing error in the first reader.}
+Suppose its required answer now lies within distance $\epsilon$
+of $T(u)$ in a metric space. Exact final recovery and link
+saturation are unchanged. Fix a coarse value $u_*$ and a replay
+covering all its refinements. Every row that contains any such
+refinement can only contain values $u$ with
+$\operatorname{dist}(T(u),T(u_*))\le2\epsilon$ by the triangle
+inequality. If there are $B$ such coarse values, these rows
+contain at most $BL$ cells in total. Hence at most $B$ rows can
+serve $u_*$. They need at least $\lceil L/B\rceil$ columns to
+carry its $L$ refinements. This bounds $M$ without assuming the
+same approximate answer on all refinements.
+
+For a sum of the 128 high nibbles take $u_*=0$ and allow absolute
+error one in the integer sum. The number of vectors with sum at
+most two is $1+128+128+\binom{128}{2}=8385$. Thus at least
+$\lceil512-\log_2 8385\rceil=499$ retained bits are still needed.
+This is a numerical consequence of that specified tolerance,
+not a choice of task accuracy for a network.
+
+\paragraph{Extra early symbols.}
+Return to replay of $u$ itself. Keep $L$ late symbols but allow
+$A\ge K$ early ones. A necessary condition for $M$ states is
+\[
+             A\ \ge\ \sum_t\max\{n_t,\lceil L/M\rceil\}.       \tag{3}
+\]
+Indeed each answer needs $n_t L$ cells and a single value of $u$
+can reach only $M$ columns. For $M=1$ a stronger bound is exact. Each coarse value
+can use only one late label and needs $L$ rows in that column.
+For a first answer $t$, at least one of the $L$ columns must
+serve $\lceil n_t/L\rceil$ coarse values. Thus the exact
+minimum early alphabet is
+\[
+                      A_0=L\sum_t \lceil n_t/L\rceil .                 \tag{4}
+\]
+This follows by balancing the coarse values across columns,
+independently in each answer's row group.
+
+For $b=f$ the formula reduces to $A_0=L\,|T(U)|$.
+Send the first answer and all refinements early. Send $u$ on
+replay. At 128 channels the sum of the high nibbles takes 1921
+possible values. Eleven extra early bits remove all 512 retained
+bits if the sender forms the sum. A one-bit nonzero test of that
+same sum also has a singleton preimage and forces 512 bits at
+saturation. Just one extra early bit then removes the entire
+requirement. An early test for all zeros is a reduction over
+the coarse codes, not a second dense matrix product.
+
+\paragraph{Extra late symbols are different.}
+The effect of spare late symbols depends on all preimage sizes. With $K$ early labels and $L'$
+late labels, every answer requires at least
+$\lceil n_t L/L'\rceil$ early labels. For a singleton answer
+$t_*$ one can use at most
+\[
+           K-\sum_{t\ne t_*}\lceil n_t L/L'\rceil
+\]
+rows for that answer. Its $L$ refinements still need distinct
+pairs of one such row and one state at the fixed replay. These
+counts are necessary. They need not characterize an arbitrary
+set of replay values.
+
+\paragraph{Interpretation.}
+The early and late consumers share a delivery path. If each
+can receive a separate uncharged packet or if the first
+computation can be postponed, the conclusion changes. Equation
+(2) prices the first reader at a tight link. Equation (4) prices
+moving its computation to the sender with extra early capacity.
+Neither says that the coarse representation is free to retain
+or that an additional bit fits a physical packet. A whole
+architecture must include these costs and the first deadline.
+
+\begin{thebibliography}{1}
+\bibitem{timing}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/014c0a17/notes/core/the-price-of-an-extra-late-code-for-quantized-outputs.tex}{The price of an extra late code for quantized outputs}.
+Block covers and the clipped byte family without an early reader.
+The fixed-row count, matrix criterion and tolerance bounds above
+are derived here.
+\end{thebibliography}
+\end{document}
