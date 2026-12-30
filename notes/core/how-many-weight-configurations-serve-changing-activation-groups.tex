@@ -1,0 +1,289 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\val}{\nu_2}
+\newcommand{\mask}{\mathcal M}
+\newcommand{\one}{\mathbf 1}
+\title{How many weight configurations serve changing activation groups?\\
+\large A compatibility criterion, an exact cover and a separate price for two banks}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Precomputing alternate coefficients can remove the need for a scale
+operation inside a matrix product~\cite{word}. Counting one copy per
+scale mask overstates this cost. Counting only the matrices needed
+for one mask can understate it. We derive which masks can share
+two fixed matrices even if the program can change every input
+assignment. We then distinguish joint choices from independently
+selectable matrices.
+
+\section{Problem}
+
+Take $2h$ groups of $b$ input coordinates, $n=2hb$, with
+$h,b$ positive integers. For a public binary mask $x\in\mask
+\subseteq\{0,1\}^{2h}$ the desired vector is
+\[
+             y_x=\sum_{i=1}^{2h}2^{x_i} W_i q_i .
+\]
+The integer matrix $W=[W_1\ \cdots\ W_{2h}]$ has independent
+columns with entries of magnitude at most seven. Each signed input
+code can take every integer in $[-127,127]$ while the other codes
+are fixed for that variation. The fixing can depend on the coordinate
+and mask. For example, another coordinate may fix a group peak.
+
+A configuration consists of two stationary signed-byte matrices
+$V_1,V_2$ with at most $C=hb+s$ columns each, where $0\le 3s<b$.
+With one gain per partial vector, the program must produce
+\[
+  y_x=g_{1x}V_1 f_{1x}(q)+g_{2x}V_2 f_{2x}(q)+d_x .
+\]
+Each byte position can be constant or any function of one input
+code. The mask can select the sources, repetitions, encoders, gains
+and offset. The input program and gains are shared across output
+tiles. No further mixing of returned coordinates is permitted.
+The comparison is exact, with no overflow or rounding.
+
+\begin{theorem}
+A nonempty family of masks shares one configuration if and only
+if the groups admit a common partition into two sets of $h$ such
+that within each set the differences $x_i-x_j$ are the same for
+all masks in the family. It suffices to check all pairs of masks.
+\end{theorem}
+
+For example, one can test $h=2$ by checking three partitions.
+The proof also gives a direct test at arbitrary $h$. Compare each
+mask to one anchor mask. Ignore uniform differences. Each remaining
+difference must have exactly two values of multiplicity $h$ and
+induce the same unordered partition.
+
+\newpage
+\section{Why alternative encodings cannot avoid the partition}
+
+Fix two masks $x,x'$ and define $\Delta_i=x'_i-x_i$.
+Take any integer threshold $t$ separating the differences into
+nonempty classes $\Delta_i\le t$ and $\Delta_i>t$ with $A$ and
+$B$ coordinates respectively. For a chunk with nonzero gains
+in both modes call it low if $\val(g_{jx'}/g_{jx})\le t$,
+where $\val$ is the exponent of two in a rational number up to
+sign. Other such chunks are high. Assign chunks with zero gain
+in one mode arbitrarily. As in~\cite{tile}, the gains can be
+taken rational by solving the finite linear system with the same
+zero pattern. Let $k$ count low chunks.
+
+\begin{lemma}
+The number $K$ of occupied positions across both masks satisfies
+\[
+    K\ \ge\ n+\max\{0,A-kC,B-(2-k)C\}.
+\]
+\end{lemma}
+\begin{proof}
+Use the two-assignment graph of~\cite{tile}. Each of the $2n$
+vertices represents one coordinate in one mode. Each position
+links the occurrences it reads in the two modes or attaches to
+one vertex. A tree with no singly attached position saves one slot.
+Every other component costs at least its vertex count.
+
+In a saving tree each label has both occurrences. The affine
+subtree lemma of~\cite{tile} applies without assuming equal
+scale ratios within a class. Its proof uses column independence
+and a fixed nonzero ratio between the two occurrences of each
+label. Those ratios here are $2^{\Delta_i}$. It gives a nonempty
+subtree closed under pairing with affine byte slopes of magnitude
+one. In the edge cancellation proof, write $H_{u0}$ and $H_{u1}$
+for the exponents of two of the multipliers at the occurrences of
+coordinate $u$ in group $i$. They satisfy
+\[
+ H_{u0}-H_{u1}=\Delta_i,\qquad
+ H_{u0}-H_{v1}=\val(g_{jx'}/g_{jx})
+\]
+on an edge from $u$ to $v$ supplied by chunk $j$.
+
+A tree entirely from the low class needs a low position. Otherwise
+the neighbor of a maximal $H_{v1}$ exceeds that maximum by more
+than $t$, contrary to the paired bound on every $H_{u0}$.
+Symmetrically a tree entirely from the high class needs a high
+position, by considering the maximal $H_{u0}$. Thus the number of
+saving trees is at most $\min(n,B+kC,A+(2-k)C)$, proving the claim.
+\end{proof}
+
+Since $K\le2C=n+2s$, the lemma requires $A=B=hb$. For $k=0,2$
+a nonempty class already needs $b>2s$ excess positions. At $k=1$
+an imbalance makes the larger class exceed its capacity by at
+least $b-s>2s$. Every proper threshold therefore cuts the same
+number of groups. A nonuniform difference must have exactly two
+values, each on $h$ groups.
+
+\newpage
+\section{From pairs to a whole family}
+
+\begin{proof}[Proof of the theorem]
+Suppose every pair is compatible. Subtract the same anchor mask
+from each member of the family. If two nonuniform differences give
+distinct unordered partitions, all four intersections of their
+halves are nonempty because the halves have equal size. Subtracting
+the two differences gives the four combinations of two distinct
+values minus two distinct values. This has at least three distinct
+values, contradicting the pair condition. Thus a common partition
+exists. If all differences are uniform, use any balanced partition.
+
+Conversely, put the groups of each half in its own chunk, multiplying
+its columns by the gains of the anchor mask. Entries still fit a
+byte. Within a half the difference from the anchor is constant for
+each new mask. Its power of two is the chunk gain. Send the original
+codes. This proves sufficiency and the pair test.
+\end{proof}
+
+\section{Minimum number of joint configurations}
+
+Identify a mask with the set of its raised groups. Call a mask
+balanced if its cardinality is $h$, uniform if it is empty or full.
+A proper nonempty family may contain only some of these masks.
+The pair condition gives the following exhaustive possibilities
+for distinct masks.
+\begin{itemize}
+\item A uniform mask can join either uniform mask and any balanced
+mask. A pair of different balanced masks must be complements.
+\item Among all other masks a compatible pair must be nested
+with cardinalities $k$ and $k+h$, $1\le k<h$.
+\end{itemize}
+Indeed an incomparable pair has differences of both signs, leaving
+no unchanged group. A comparable pair has only one sign and zeros
+unless both masks are uniform.
+
+For the balanced masks in the requested family, count the distinct
+unordered complement pairs represented, even if only one member
+appears. Use one configuration per represented pair and attach the
+uniform masks freely. If there are uniform masks but no balanced
+masks, add one configuration for the uniform masks.
+
+For each $1\le k<h$, form the bipartite graph on requested masks
+of sizes $k$ and $k+h$, with an edge for inclusion. If it has
+$N_k$ vertices and maximum matching size $m_k$, add $N_k-m_k$
+configurations. Indeed, each configuration here serves at most
+two requested masks. Assign each mask to one serving configuration.
+The disjoint served pairs form a matching. Conversely every matching
+saves one configuration per edge. This is an exact algorithm for any
+explicit family, without enumerating byte encoders or layouts.
+
+\newpage
+\section{Two storage organizations}
+
+\paragraph{All binary masks.}
+Let $J_h$ be the minimum number of joint configurations. The rule gives
+\[
+ J_h=\frac12\binom{2h}{h}
+      +\sum_{k=1}^{h-1}\max\left\{\binom{2h}{k},
+                                      \binom{2h}{k+h}\right\}.
+\]
+In each inclusion graph the degrees are positive and constant on
+each side. Counting edges out of any subset of the smaller side
+shows that its neighborhood is at least as large. Thus a matching
+saturates the smaller side. To see the last step, start from an
+unmatched vertex of that side in a maximum matching and follow
+alternating paths. No unmatched opposite vertex is reachable, so
+the reached vertices on the starting side would have fewer
+neighbors than their count, a contradiction.
+
+\paragraph{Independent selection.}
+If the two chunks select matrices independently from disjoint
+banks of sizes $P,Q$, necessarily $PQ\ge J_h$. A fixed partition
+allows $P=Q=2^h-1$ since within each half only the two uniform
+masks share a relative pattern. Thus
+\[
+       \left\lceil2\sqrt{J_h}\right\rceil\le P+Q
+       \quad\text{and a construction uses }2(2^h-1)\text{ matrices}.
+\]
+As each configuration serves at most two nonuniform
+masks, $J_h\ge(2^{2h}-2)/2$. The joint count therefore grows
+as $4^h$ and the minimum total in the two banks as $2^h$.
+These are counts of distinct ready matrices for entire output
+vectors. In one pool available to either chunk, a weaker lower
+bound is $\binom{P}{2}\ge J_h$ for $P$ distinct matrices. Order
+is immaterial. Two copies of the same matrix have insufficient
+combined rank since $C<n$.
+
+\paragraph{Four quarters.}
+For $h=2$, $b=112$, $C=256$, $3s=96<112$. All masks need exactly
+three configurations for balanced and uniform masks and four for
+the other masks. The two-bank bound is six matrices, attained
+by three per bank. For the mask sets in the trained record~\cite{record}
+the first block has three size-three masks and one uniform mask,
+requiring four configurations. The second has representatives of
+all three complement pairs, all four size-three masks and singletons
+2 and 8 in decimal bit notation. They match 7 and 11 respectively,
+so seven configurations are necessary and sufficient. These are
+facts about serving the full code domains of the recorded masks.
+The observations were reused after the measurement.
+
+No bound here counts compressed bytes, on-demand coefficient
+generation, loading time or quality. For example, generating the
+two multiples during a load avoids storing literal copies. Giving
+the receiver its own scale operation or relaxing selected codes
+also changes the comparison~\cite{word,loss}.
+
+\newpage
+\section{Where the criterion stops}
+
+\paragraph{The slack threshold is sharp.}
+Let $h\ge2$ and $b=3s>0$. Take one mask all zero and a second
+with $h-1$ raised groups and $h+1$ unchanged groups. Use one
+chunk of capacity $hb+s$ for that many unchanged inputs. It leaves
+$b-s=2s$ unchanged inputs. The other chunk holds $(h-1)b$
+raised inputs and two copies of each remaining unchanged one,
+using $(h-1)b+4s=hb+s$ positions. Give it gains $1/2,1$.
+Double the raised weight columns. For each copied coordinate use
+columns $2w,w$ and send the code only to the first in mode zero
+or only to the second in mode one. Thus an unbalanced change can
+share a configuration exactly at equality. Widening a tile can
+alter the catalogue even at the same group size.
+
+\paragraph{Relation to prepared scaling.}
+SmoothQuant~\cite{smooth} moves channel factors between activations
+and weights before inference. Integer-exact microscaling~\cite{int}
+absorbs permitted integer multipliers into byte weight operands.
+Both motivate allowing prepared coefficients, including the direct
+construction in this note. VS-Quant~\cite{vs} instead applies scale
+information to vector partials, changing the number of independently
+scaled contributions. Such a path is a competing interface.
+
+The question answered here starts after fixing a family of integer
+targets. It asks for the least number of configurations under a
+specified interface, permitting encoders and placements other than
+the direct construction. The matching argument is elementary.
+The substantive step is the implication from arbitrary mode-dependent
+byte assignments to a common balanced partition. The comparison
+does not establish priority over all possible encoding methods.
+
+\small
+\begin{thebibliography}{7}
+\bibitem{tile} Core note 176, \textit{The exact tiling cost of two
+changing activation scales}. The affine subtree and edge cancellations.
+\bibitem{word} Core note 178, \textit{A scale change inside an integer
+accumulator}. A competing implementation and the prepared panels.
+\bibitem{loss} Core note 177, \textit{The price of relaxing a tiled
+projection}. Numerical changes under a fixed capacity.
+\bibitem{record} \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/b5512a830e0de49cf26a0a035566a7cb23fcf38f/reports/statistics/2026-12-30-scale-tiling/README.md}{Four-quarter
+scale comparison, 30 December 2026}, per-block mask histograms.
+\bibitem{smooth} G. Xiao et al.,
+\href{https://proceedings.mlr.press/v202/xiao23c.html}{\textit{SmoothQuant:
+Accurate and Efficient Post-Training Quantization for Large Language
+Models}}, ICML 2023, pp. 38087--38099.
+\bibitem{int} S. Kang et al.,
+\href{https://arxiv.org/abs/2611.00486v2}{\textit{Integer-Exact Microscaling:
+Accurate 4-Bit Weight Formats for INT8 Matrix Units}}, 2026, Sec. 3.
+\bibitem{vs} S. Dai et al.,
+\href{https://arxiv.org/abs/2102.04503v1}{\textit{VS-Quant:
+Per-vector Scaled Quantization for Accurate Low-Precision Neural
+Network Inference}}, 2021, vector MAC and accumulation collector.
+\end{thebibliography}
+\end{document}

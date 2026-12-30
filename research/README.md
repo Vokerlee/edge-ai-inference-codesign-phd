@@ -11,7 +11,8 @@ separate execution of given codes from final logit error.
 [Selective coarsening](results.md#the-price-of-relaxing-a-tiled-projection)
 connects the weight reference, the reader and chunk capacity.
 [Accumulator state](results.md#a-scale-change-inside-an-integer-accumulator)
-prices a change within a chunk.
+prices a change within a chunk. [A family of masks](results.md#how-many-weight-configurations-serve-changing-activation-groups)
+sets the number of alternative coefficient matrices.
 [Stationary weights](results.md#stationary-matrix-weights-under-live-activation-scales)
 turn compatibility across inputs into a rank and cycle test. The
 [vector alternative](applications.md#one-signed-addition-per-shared-coordinate)

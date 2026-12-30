@@ -43,6 +43,9 @@ and bit losses jointly with tiling. Even if a split saves a chunk at
 fixed codes it can add no value at the optimum of the reader loss.
 [An integer boundary](history/V5.md#v5-048) needs no second register
 at sufficient width. Preloaded weight variants can tie its issue count.
+[Compatibility](history/V4.md#v4-039) counts how many are needed.
+Joint configurations and matrices in independent banks can grow at
+different exponential rates.
 
 ## When does adapting the range help?
 

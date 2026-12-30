@@ -19,6 +19,8 @@ against the floating reference on both blocks. The
 optimizes selected bit losses and omissions under the same capacity.
 [Resident variants](../applications.md#one-integer-word-or-another-resident-panel)
 compete with a reversible scale change inside one accumulator.
+[The catalogue bound](../results.md#how-many-weight-configurations-serve-changing-activation-groups)
+prices both joint and independently selected alternatives.
 
 [The stationary argument](../results.md#stationary-matrix-weights-under-live-activation-scales)
 links the family of scales, common activation paths, result count and

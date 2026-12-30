@@ -6,19 +6,19 @@
 
 ## Current decision
 
-- **Focus V4** · [Originality](ASSESSMENT.md#v4). What can be established over a family of scale masks once ordinary programs may retain multiple coefficient versions?
-- **Known.** [One integer word](../applications.md#one-integer-word-or-another-resident-panel) handles a binary scale boundary, but six prepared variants can tie the issue count. A single observed pair cannot price the competing catalogue.
-- **Next.** Derive when a common program serves several masks. Compare with known placement and grouping methods. Separate the number of joint choices from independently reusable panels and the cost of loading them.
-- **Stop.** Require a transferable compatibility test or a decisive counterexample. Do not equate program counts with bytes or speed.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a library of ordinary coefficient variants serve a stream cheaply when unfinished outputs compete for storage?
+- **Known.** [Mask compatibility](../results.md#how-many-weight-configurations-serve-changing-activation-groups) prices configurations, not visits. [One word](../applications.md#one-integer-word-or-another-resident-panel) can avoid variant changes at the cost of internal scale handling.
+- **Next.** Derive a joint limit on panel visits, live partial information and mask diversity under a common output schedule. Compare a free token order, repeated loads and a local scale boundary. Expose a regime where the limit is inactive.
+- **Stop.** A visit count must survive arbitrary reassignment or carry its narrower scope explicitly. Do not equate state counts with elapsed time.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Relaxation has an exact price. | Generalize to families. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | A family gives a compatibility law. | Test its scope. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Reference weights price relaxation. | Check nonlinear readers. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Scale fit predicted, quality missed. | Compare final quality. |
-| [V4 · Originality](ASSESSMENT.md#v4) | The ordinary rival holds panels. | Price a catalogue. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Two banks change the catalogue. | Price service. |
 | [V5 · Application](ASSESSMENT.md#v5) | A reversible word suffices. | Price panel changes. |
 
 ## From a fixed issue count to a device choice

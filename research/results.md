@@ -7,6 +7,28 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## How many weight configurations serve changing activation groups
+
+[Proof](../notes/core/how-many-weight-configurations-serve-changing-activation-groups.pdf) · [TeX](../notes/core/how-many-weight-configurations-serve-changing-activation-groups.tex) ·
+[Four quarters](applications.md#seven-configurations-and-six-matrices) ·
+[Accumulator control](results.md#a-scale-change-inside-an-integer-accumulator)
+
+For twice h equal groups of signed byte codes and two reduction
+chunks with less than a third of a group spare in each, a common
+pair of matrices exists exactly when relative exponents stay fixed
+inside each half of a common balanced partition. Arbitrary unary
+recoding and channel reassignment cannot improve this decision.
+The threshold on spare positions is sharp.
+
+Pairwise tests suffice for this family. A matching gives the exact
+minimum cover of any set of binary scale masks. The full family's
+joint configuration count grows as four to the power h, while the
+minimum total number of independently selected matrices in two
+banks grows as two to the power h. The deduction concerns the
+number of prepared alternatives beyond familiar
+[scale migration](../literature/papers/2023-xiao-smoothquant.md)
+and [integer folding](../literature/papers/2026-kang-integer-exact-microscaling.md).
+
 ## A scale change inside an integer accumulator
 
 [Proof](../notes/core/a-scale-change-inside-an-integer-accumulator.pdf) · [TeX](../notes/core/a-scale-change-inside-an-integer-accumulator.tex) ·
