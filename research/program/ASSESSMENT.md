@@ -174,7 +174,7 @@ beyond fixed types.
 
 ## V5
 
-**Answer.** [Addresses](history/V5.md#v5-030) trade against preparation.
+**Answer.** [Addresses](history/V5.md#v5-030) price setup.
 [Routes](history/V5.md#v5-028) and [reads](history/V5.md#v5-027)
 constrain scheduling. [Storage](history/V5.md#v5-025)
 and [time](history/V5.md#v5-026) can disagree.
@@ -184,9 +184,9 @@ and [time](history/V5.md#v5-026) can disagree.
 [early A4](../applications.md#causal-activation-scales),
 [reuse](../results.md#reuse-and-the-projection-deadline)
 or a [live copy](../results.md#permanent-slots-and-live-copies)
-can change the hardware decision.
+can change the choice.
 
-**Basis.** [Conditioning](../results.md#shared-conditioning),
+**Basis.** [Context](../results.md#shared-conditioning),
 [completion](../results.md#final-completion),
 [recomputable data](../results.md#recomputable-data),
 [service](SERIES.md#service), [family](SERIES.md#family),
@@ -200,12 +200,14 @@ and [software](ARCHITECTURE.md#tests-that-could-change-the-design).
 [Overlap](history/V5.md#v5-031) and [packing](history/V5.md#v5-032)
 hide [costs](history/V5.md#v5-033).
 [Groups](history/V5.md#v5-034) and [carries](history/V5.md#v5-035) transfer.
-[Cold service](derivations/spatial-decision.md) separates.
+[Cold](derivations/spatial-decision.md) separates.
 [Masks](history/V5.md#v5-036) can fail.
 [Two blocks](history/V5.md#v5-037) can tie.
 [Late scores](history/V5.md#v5-038) can force exchange.
 [Grouping](history/V5.md#v5-039) can avoid it.
 
-**Missing.** A supported deployment.
+[Recycling](history/V5.md#v5-040) fits.
 
-**Reviewed through.** [V5-039](history/V5.md#v5-039).
+**Missing.** Deployment.
+
+**Reviewed through.** [V5-040](history/V5.md#v5-040).

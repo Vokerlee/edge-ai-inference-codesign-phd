@@ -1,4 +1,4 @@
-# bd913d9b3ad6e91e884c2a6bac60236f275badd4
+# 6d2d250467eaa1f14ac5fc21650e915e1972e1a5
 reports/2026-11-23-decoder-feedback.md	precision/case-formats-1.md
 reports/2026-11-23-paired-precision.md	precision/case-scaling-1.md
 reports/2026-11-23-spatial-feedback.md	precision/case-rounding-1.md
@@ -184,3 +184,4 @@ reports/statistics/2026-12-27-sd15-grouped	schedule/application-sd15.md
 reports/statistics/2026-12-27-side-record	schedule/foundation-all.md
 reports/statistics/2026-12-27-tied-receiver	convolution/application-all.md
 reports/statistics/2026-12-27-winograd-carry	convolution/application-all.md
+reports/statistics/2026-12-30-staged-service	convolution/application-all.md

@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can the [26-issue split mapping](../results.md#staged-line-programs) actually be served, and when should the compiler retain the simpler mapping?
-- **Known.** Matrix work separates against staged programs on independent blocks. The stricter batched margin is only one issue. Moving arithmetic to the vector path can erase it.
-- **Next.** Price transforms, return encoding, buffering, input and weight delivery against the same physical limits. Require a feasible schedule or a concrete bottleneck. Give a selection rule.
-- **Stop.** Withdraw a deployment claim where a mandatory stage cannot keep up. Distinguish the assumed hardware from speed measured on a device. No compiler sweep.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can the required work of intermediate branches be deduced from a common final output, even when the compiler may cancel errors between branches?
+- **Known.** [The cold comparison](../applications.md#retiled-spatial-service) assumes separately correct line results. Requiring these by definition weakens the architecture argument.
+- **Next.** Seek an observable part of each branch that other paths cannot supply. Test a complete factorization, a redundant one and a cancellation counterexample. Apply the criterion to the staged spatial program.
+- **Stop.** Return to the final-code requirement. Keep only the costs that survive the new freedom and state the remaining fusion alternative.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Retiling separates staged programs. | Price service or relax fusion. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Late choices have an exact price. | Joint batching under slack. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Readers and ties constrain work. | Deduce intermediate obligations. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Slack test passes on reused weights. | Test service independently. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
-| [V5 · Application](ASSESSMENT.md#v5) | Input placement can replace pooling. | Justify deployment. |
+| [V5 · Application](ASSESSMENT.md#v5) | Retiled service fits with port changes. | Check application need. |
 
 ## From a fixed issue count to a device choice
 

@@ -37,6 +37,8 @@ give a short route from the assumptions to the deployment boundary.
 [Retiling the split path](../results.md#staged-line-programs)
 recovers a strict count against staged line programs on independent
 blocks. The result states where overlap breaks that claim.
+[Cold service](../applications.md#retiled-spatial-service) requires
+a wider sink and reuse of the addresses released by each read.
 
 ### Which numerical target deserves an interface?
 

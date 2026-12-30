@@ -94,11 +94,10 @@ static control and has a justified receiver tolerance.
 
 **Status.** consolidated
 
-**Conclusion.** [One assignment](history/V1.md#v1-042) minimizes storage
-at every cut for equal alphabets. [Two cuts](history/V5.md#v5-014)
-price a handover and [five](history/V2.md#v2-180) its wiring.
-[Overlap](history/V5.md#v5-012) can erase a gain or
-[keep its order](history/V2.md#v2-186).
+**Conclusion.** [One assignment](history/V1.md#v1-042) minimizes equal-alphabet storage. [Two cuts](history/V5.md#v5-014)
+price handover, [five](history/V2.md#v2-180) wiring.
+[Overlap](history/V5.md#v5-012) can erase or
+[preserve a gain](history/V2.md#v2-186).
 [Placement](history/V3.md#v3-012) governs [completion](history/V1.md#v1-031).
 [SANA](../results.md#recomputable-data) allows sign recovery.
 [Reuse](history/V5.md#v5-021) can replace a codec.
@@ -129,10 +128,11 @@ are substitutes.
 [Two instants](history/V1.md#v1-035) price both transfer directions.
 [Shared inputs](history/V2.md#v2-176) may double peak storage.
 [Joint residency](history/V5.md#v5-011) prices replay.
-[Lifetimes](history/V5.md#v5-013) can require every switch.
+[Lifetimes](history/V5.md#v5-013) can force switches.
+[Recycling](history/V5.md#v5-040) saves a panel.
 
 **Limit.** [Staging](history/V3.md#v3-009) and [suffix placement](history/V3.md#v3-011)
-need timely ports. The suffix cannot hold partial sums.
+need timely ports and live sums elsewhere.
 
 **Reopen when.** A measured limit survives compiler controls.
 
