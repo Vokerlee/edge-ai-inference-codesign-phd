@@ -51,15 +51,14 @@ can fail exact service even with unlimited batching.
 a strip needs [ten](history/V1.md#v1-076) against nine paired.
 [Rectangles](history/V1.md#v1-084) lose [linearly](history/V1.md#v1-085).
 [Dispatch](history/V2.md#v2-226) can tie.
-[Overlapping returns](history/V1.md#v1-077) improve on disjoint
-pairs at two scale levels on a grid. Independent central weights
-can eliminate the advantage even at matching steps.
-[Four-bit fields](history/V2.md#v2-228) can remove every saving.
+[Overlap](history/V1.md#v1-077) helps on a two-scale grid.
+Independent centres or [four-bit fields](history/V2.md#v2-228) can erase the gain.
 [Fused sums](history/V2.md#v2-229) can expose a second moment.
 The [centred image](history/V2.md#v2-230) prices fusion and
 [partial replay](history/V2.md#v2-231) trades retained bits for reads.
 [Scale tags](history/V2.md#v2-232) can shorten a broadcast.
 [Pooling](history/V2.md#v2-233), [scales](history/V3.md#v3-043) and [reach](history/V2.md#v2-234) affect [shared errors](history/V2.md#v2-235).
+[Pair graphs](history/V2.md#v2-238) price split reads and coding.
 
 **Basis.** The [complete decision](derivations/mixing-strip-requests.md)
 links [weight access](history/V3.md#v3-040),
@@ -72,10 +71,8 @@ Other [reader constraints](derivations/reader-aware-representation.md),
 [precision fallbacks](../../notes/core/precision-fallback-on-graphs.tex)
 and [finite-word effects](history/V3.md#v3-029) delimit transfer.
 
-**Defense impact.** Compare against a compiler free to
-[move gains](history/V2.md#v2-218), [route values](history/V2.md#v2-217)
-or spend additional products before requiring special arithmetic.
-The same reasoning applies to [late scales](history/V2.md#v2-187),
+**Defense impact.** Test [gain motion](history/V2.md#v2-218), [routing](history/V2.md#v2-217)
+and extra products before adding arithmetic. Compare [late scales](history/V2.md#v2-187),
 [attention](history/V3.md#v3-034) and [Haar coefficients](history/V2.md#v2-213)
 only after fixing their observable quantities and access constraints.
 

@@ -8,6 +8,20 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## A pair graph selects the memory interface
+
+[Port criterion](results.md#which-addresses-can-replace-activation-storage)
+
+For every pair of eight independent 128-byte sites, one
+backing read and one fast read per request cost 896 fast
+bytes with coupled addresses. Splitting the backing and
+using parity gives 768 bytes with four fast banks and 512
+with eight. Replacing the split with one prearranged whole
+address at 512 bytes requires 28 extra backing rows.
+Bipartite requests gain nothing. This application requires
+both sites to be observable and no spare read. It does not
+prescribe an interface for a consumer using only a sum.
+
 ## A bit of control or a shifted accumulator
 
 [Proof](results.md#when-one-mask-bit-replaces-a-column-shift) · [Mask semantics](../literature/papers/2017-uhrig-validity.md)

@@ -1,0 +1,330 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\cov}{\tau}
+\title{Which addresses can replace activation storage?\\
+\large An exact criterion for a late pair and a tight read budget}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Consider an accelerator with a slow store containing all original
+activations and a fast store built before a control decision.
+The next matrix operation needs two selected packets. The
+deadline allows one packet from each store. Splitting the slow
+read into two addresses sometimes reduces the fast capacity.
+The gain requires a compatible organization on \emph{both} sides
+of the link. We derive the optimal storage for every finite
+pair graph. A converse for arbitrary nonlinear codes leads to
+a compiler using only copies and a single XOR per coded site.
+
+\section{A graph and two physical stores}
+
+A vertex $i$ holds a packet $X_i=(a_i,b_i)$ of two halves,
+each a string of $p\ge1$ bits. All inputs are independent
+in the sense of full Cartesian support. A simple graph
+$G=(V,E)$ lists possible late requests. After the fast store
+is built, any edge $ij$ can be selected on every input.
+The answer must determine $X_i,X_j$. It suffices that a
+later observable distinguishes every pair value with the
+same control and no further input-dependent access.
+For example two projected vectors can have this property
+if each projection is injective on the allowed codes.
+An average by itself need not have it.
+
+\begin{itemize}
+\item The backing store holds $a_i$ and $b_i$ at index $i$
+in two banks. A split read can choose different indices.
+A coupled read uses the same index in both banks.
+\item The fast store has $s\ge2$ banks. Each occupied cell
+holds any $p$-bit function of the \emph{entire} input.
+It can deliver two cells in different banks. Count occupied
+cells, with flexible depths for now.
+\item The two stores together can deliver four halves.
+All input-dependent state available to the decoder comes
+from these reads. The query and the program are public,
+the input is not. No extra flags, replay or timing channel
+are available. Decoding can be nonlinear.
+\end{itemize}
+
+We allow both ordinary simultaneous reads and the following
+stronger alternative. First read the backing halves, then
+choose both fast addresses jointly from the query and the
+backing reply. In either case both fast reads are simultaneous.
+A construction below always works in one parallel read phase.
+Interleaved adaptive probes require separate analysis.
+
+\section{From arbitrary codes to sets of banks}
+
+Give each site a set $C_i\subseteq\{1,\ldots,s\}$ of at most
+two distinct bank numbers. Define
+\[
+  L_s(G)=\min\left\{\sum_{i\in V}|C_i|:\quad
+             |C_i\cup C_j|\ge2\quad\text{for every }ij\in E\right\}.
+\]
+A site with two numbers is retained in full. Sites with one
+number are called half sites. The half sites induce a graph
+that must be properly colored by the bank numbers. Every
+neighbor of an empty site must be full. Let $\tau(G)$ be the
+minimum number of vertices meeting all edges.
+
+\begin{theorem}\label{th:main}
+The fast capacity for split backing is exactly $L_s(G)$
+half cells. With coupled backing it is $2\tau(G)$, even
+granting free access to the entire fast record for the
+lower bound. Keeping only fixed subsets of the original bits
+also costs $2\tau(G)$ half cells with split backing.
+For prescribed fast bank depths add to the split test the
+constraint that the number of sets containing each bank
+does not exceed its depth.
+\end{theorem}
+
+\begin{proof}
+We prove each assertion separately.
+\paragraph{Construction.}
+For a full site retain $a_i,b_i$ in its designated banks.
+For a half site retain $a_i\oplus b_i$. If either endpoint
+is full, take it from the fast store and fetch the other
+endpoint from backing. Otherwise both endpoints are half
+sites with different colors. Read their two fast parities
+and fetch $a_i,b_j$. Two XORs give the missing halves.
+An all-full vertex cover works for both backing interfaces.
+
+\paragraph{A tight answer fixes the transcript.}
+Take one edge. The two requested packets have exactly
+$2^{4p}$ possibilities. This is also the maximum number of
+answers to the four reads, ordered by the public protocol.
+Every possible pair is therefore associated with a unique
+transcript and every transcript is used. Reading fewer bits
+for a query cannot help, even if a shorter answer is padded.
+In particular changing any outside packet while fixing both
+endpoints cannot change a read value. The backing reads,
+whose addresses initially depend only on the edge, must
+come from its endpoints.
+
+\paragraph{One common assignment despite adaptive addresses.}
+Fix an arbitrary complete input $x$ and execute every possible
+edge on that same input. A fast cell used by an edge is
+insensitive at $x$ to changing any one site outside that
+edge. This follows from transcript uniqueness, since the
+backing reply and both selected addresses stay fixed.
+
+Each used cell must also be sensitive at $x$ to at least
+one site. To see this, fix the edge and its backing reply.
+The two unread halves have $q^2$ possibilities, $q=2^p$,
+and the two fast cells together are a bijection on these
+possibilities with all outside sites held fixed. One cell
+takes its current value on exactly $q$ of them. If both
+unknown halves are from one site, varying this site can
+change the cell. Otherwise the row and column through the
+current point have $2q-1>q$ elements. The cell cannot be
+constant on both. This step uses simultaneous fast reads.
+
+Assign each used physical cell to one site to which it is
+sensitive at $x$. This single assignment belongs to
+\emph{every} edge using that cell at $x$. Record the bank
+of the cell in that site's set. Each edge reads two different
+banks, hence satisfies the union constraint. Remove duplicates
+and truncate any set of size above two to any two elements.
+No edge can fail and no bank count can increase. This proves
+the split lower bound including fixed depths. Crucially, a
+cell can be an arbitrary function of many packets, and the
+chosen addresses need not be constant over inputs.
+
+\paragraph{One coupled backing address.}
+Fix a fast record and consider the inputs giving it. On
+this set partially order the site variables by functional
+determination, merging mutually determining variables.
+For every edge its endpoints must be functions of the
+one packet read, even if this packet is elsewhere and its
+index depends on the record. Distinct maximal classes
+under this order therefore have no edge between them.
+Choose a representative per maximal class. They determine
+the input and form an independent set of size at most
+$|V|-\tau(G)$. Each record class has size at most
+$2^{2p(|V|-\tau(G))}$. Counting all inputs gives at least
+$2p\tau(G)$ retained bits.
+
+\paragraph{Keeping only original bits.}
+For either backing bank and each edge, at least one of its
+two corresponding endpoint halves must be retained completely.
+Otherwise in that bank an unretained bit at one endpoint
+would remain unread. Thus fully retained halves in each
+bank form a vertex cover. This argument allows fixed
+repacking of the retained bits and even unlimited access
+to them. It relies on the given backing layout.
+\end{proof}
+
+\section{A test using only the pair graph}
+
+Write $\tau_f(G)$ for the minimum of $\sum_i z_i$ over
+$0\le z_i\le1$ with $z_i+z_j\ge1$ for every edge.
+Then
+\[
+  2\tau_f(G)\ \le\ L_s(G)\ \le\ L_2(G)=2\tau(G).
+\]
+Indeed $z_i=|C_i|/2$ is feasible. At two banks each bank
+must meet every edge. With enough banks equality holds on
+the left. To see the required number, take an optimal
+half-integral cover $z$ and properly color the graph induced
+by its half sites. Use the resulting colors for singletons
+and any two banks for each full site. Conversely every
+assignment attaining $2\tau_f$ yields such a cover and coloring.
+Thus the least bank count for this endpoint is the maximum of
+two and the smallest such chromatic number over optimal
+half-integral covers.
+
+For completeness, half integrality follows by thresholding.
+Take an optimal fractional cover. Draw $t$ uniformly in
+$(0,1/2)$. Round entries below $t$ to zero, above $1-t$
+to one and the rest to one half. Every rounded vector
+is feasible since neighbors of an entry below $t$ exceed
+$1-t$. Each entry keeps its expectation. Some outcome
+therefore attains the optimum.
+
+This also gives controls for a compiler. On a bipartite graph
+threshold one part at $t$ and the other at $1-t$, now with
+$t$ uniform on $(0,1)$. The resulting integral cover is
+feasible and preserves the expected objective. Hence no
+number of fast banks helps. An odd cycle can allow a gain
+but is not sufficient. A triangle with a leaf attached to
+one vertex has two disjoint edges and a cover of size two.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+\foreach \x/\k in {0/1,4.6/2,9.2/3}{
+\begin{scope}[shift={(\x,0)}]
+\coordinate (a) at (0,0);
+\coordinate (b) at (2,0);
+\coordinate (c) at (1,1.35);
+\draw[thick] (a)--(b)--(c)--cycle;
+\ifnum\k=1
+\foreach \u in {a,b} \node[fill=blue!12,draw,rounded corners] at (\u) {$1,2$};
+\node[draw,fill=white,circle] at (c) {$\emptyset$};
+\node at (1,-0.65) {Two banks, four halves};
+\fi
+\ifnum\k=2
+\foreach \u/\v in {a/1,b/2,c/3}
+\node[fill=blue!12,draw,circle] at (\u) {$\v$};
+\node at (1,-0.65) {Three banks, three halves};
+\fi
+\ifnum\k=3
+\coordinate (d) at (3,0);
+\draw[thick] (b)--(d);
+\foreach \u in {a,b} \node[fill=blue!12,draw,rounded corners] at (\u) {$1,2$};
+\foreach \u in {c,d} \node[draw,circle,fill=white] at (\u) {$\emptyset$};
+\node at (1.5,-0.65) {A leaf removes the gain};
+\fi
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+The labels are occupied bank numbers at each site. A
+singleton holds parity. At fixed aggregate width, splitting
+the backing alone or adding the parity alone cannot save any
+capacity on the triangle. Even the two together fail if only
+two single-read fast banks are available.
+
+\paragraph{Every pair possible.}
+For a clique on $n\ge2$ sites,
+\[
+                    L_s(K_n)=2n-\min(n,s).
+\]
+An empty site forces all others full. Otherwise no two
+half sites can have the same bank, so at most $\min(n,s)$
+can be half sites and this many suffice. For $n=8$ and
+128-byte packets the coupled baseline uses 896 fast bytes.
+Four banks reduce this to 768, and eight to 512.
+These counts are capacity minima with flexible depths.
+For four banks, for example, put one parity in each bank
+and distribute the four full packets over consecutive bank
+pairs cyclically. Three half cells per bank suffice.
+
+\section{Can changing the backing layout do the same?}
+
+Permit additional backing rows storing any full-packet
+functions of all sites. A single whole address must serve
+each edge. Here all addresses are compiled per edge before
+the reads. The original packets stay available. With a
+budget of $A$ extra rows the minimum fast capacity is exactly
+\[
+ \min_{C}\left\{\sum_i |C_i|:\quad
+   |C_i|\le2,\quad |C_i\cup C_j|\ge2\ (ij\in E),\quad
+   |E(G[\HH])|\le A\right\},\qquad \HH=\{i:|C_i|=1\}.
+\]
+As before, $C_i$ is a subset of the bank numbers.
+For sufficiency, supply each half--half edge with one
+extra row containing $a_i,b_j$. Use the previous decoder.
+
+For necessity, transcript saturation implies that each
+accessed cell is a function only of the endpoints of every
+edge using it. It is not constant. A backing row used by
+two distinct edges must therefore be a function of one
+vertex and, having full range, must identify that packet.
+For every edge using such a row or a raw row, both fast cells
+must depend on the other endpoint. Assign both to that
+endpoint. This assignment cannot conflict with another
+forced assignment, since shared cells depend only on the
+intersection. Assign the remaining cells to any site on
+which they depend. As before truncate to two colors per
+vertex. An edge between two remaining half sites could
+not have used any raw or shared row. Each needs its own
+additional row. This proves necessity even for nonlinear
+backing codes.
+
+For the eight-site clique, reaching 512 fast bytes with
+one backing address instead needs 28 additional full rows,
+or 3584 extra bytes in this placement. An independently
+addressed backing can avoid those copies. On a bipartite
+graph neither the extra rows nor the split is needed.
+
+\section{Scope and sources}
+
+The trade concerns a fixed backing copy, an early fast record
+and a late selector. In a system whose producer can place
+tensor halves differently, that placement is a separate
+resource. The proof uses exact distinctions on a product
+domain and a saturated read budget. A third read, approximate
+answers, correlations, a known early edge or a receiver that
+forgets part of a pair can all change the result. Port count,
+total capacity and the available cells per bank matter
+separately. No inference speed or area follows from the
+capacity saving alone.
+
+Batch codes~\cite{batch} already organize coded buckets for
+parallel retrieval. XOR multiport memories~\cite{xor} use
+parity and replication to build ports. Here the original
+banks are systematic and retained redundancy is priced
+separately for a specified graph of requests. The argument
+derives a bank assignment from arbitrary codes, rather than
+assuming a particular parity layout. The earlier conditional
+reader~\cite{mask} explains why the ability to distinguish
+both sites must be tested at the actual consumer.
+
+\begin{thebibliography}{3}
+\bibitem{batch} Y. Ishai, E. Kushilevitz, R. Ostrovsky and A. Sahai.
+\href{https://web.cs.ucla.edu/~rafail/PUBLIC/62.pdf}{Batch codes and their applications}.
+Definition of parallel bucket access, 2004.
+\bibitem{xor} C. E. LaForest, M. G. Liu, E. R. Rapati and J. G. Steffan.
+\href{https://www.eecg.toronto.edu/~steffan/papers/laforest_xor_fpga12.pdf}{Multi-ported memories for FPGAs via XOR}.
+FPGA, 2012.
+\bibitem{mask}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/b4e2034d/notes/core/when-one-mask-bit-replaces-a-column-shift.tex}{When one mask bit replaces a column shift}.
+Observation after a late spatial choice.
+\end{thebibliography}
+\end{document}

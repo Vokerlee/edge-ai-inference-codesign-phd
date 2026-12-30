@@ -1,5 +1,10 @@
 # 15 — Modern neural accelerator memory hierarchies and matrix/vector execution
 
+[Batch codes](../papers/2004-ishai-batch.md) bound probes per bucket.
+[XOR memories](../papers/2012-laforest-xor.md) trade replication and logic
+for ports. For late gathers, separate the fast redundancy budget from
+the fixed backing layout and check which pairs are possible.
+
 [Common and private messages](../papers/1974-gray-wyner-network.md) describe intersecting read masks. [Joint-type graphs](../papers/2021-yu-joint-types.md) relate their rate constraints to induced densities. Specify the response support before applying either comparison.
 
 The [Pasch–Hausdorff envelope](../papers/2020-gutev-lipschitz.md) propagates local lower bounds through a graph of admissible differences. This separates the effects of alignment width and missing exponent observations.

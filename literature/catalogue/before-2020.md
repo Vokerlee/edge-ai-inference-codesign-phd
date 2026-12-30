@@ -115,6 +115,7 @@
 | 2004 | [The Price of Robustness](../papers/2004-bertsimas-price-robustness.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2004 | [Convex Optimization: dual cones](../papers/2004-boyd-convex-dual-cones.md) | [13](../topics/13-end-to-end-quality.md) |
 | 2004 | [Combinatorial characterization of the null spaces of symmetric H-matrices](../papers/2004-chen-toledo-null-spaces.md) | [Related](../related.md) |
+| 2004 | [Batch Codes and Their Applications](../papers/2004-ishai-batch.md) | [15](../topics/15-accelerator-memory-and-execution.md) |
 | 2004 | [Large deviations for sums of partly dependent random variables](../papers/2004-janson-partly-dependent-sums.md) | [03](../topics/03-im2col-and-convolution-mapping.md) · [13](../topics/13-end-to-end-quality.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2004 | [What Energy Functions Can Be Minimized via Graph Cuts?](../papers/2004-kolmogorov-graph-representability.md) | [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2004 | [Strong Preservation as Completeness in Abstract Interpretation](../papers/2004-ranzato-strong-preservation.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
@@ -195,6 +196,7 @@
 | 2012 | [A tail inequality for quadratic forms of subgaussian random vectors](../papers/2012-hsu-quadratic-tail.md) | [04](../topics/04-dynamic-activation-quantization.md) · [08](../topics/08-accumulation-and-block-scaling.md) · [13](../topics/13-end-to-end-quality.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2012 | [Tight Bounds for Low Dimensional Star Stencils in the Parallel External Memory Model](../papers/2012-hupp-star-stencils.md) | [03](../topics/03-im2col-and-convolution-mapping.md) |
 | 2012 | [Floating-Point Arithmetic on Round-to-Nearest Representations](../papers/2012-kornerup-rn-representation.md) | [08](../topics/08-accumulation-and-block-scaling.md) |
+| 2012 | [Multi-Ported Memories for FPGAs via XOR](../papers/2012-laforest-xor.md) | [15](../topics/15-accelerator-memory-and-execution.md) |
 | 2012 | [The Generalized Wielandt Inequality in Inner Product Spaces](../papers/2012-lin-sinnamon-wielandt.md) | [13](../topics/13-end-to-end-quality.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2012 | [Fast Top-K Similarity Queries Via Matrix Compression](../papers/2012-low-holder-compression.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2012 | [Fundamental Limits of Caching](../papers/2012-maddah-ali-niesen-coded-caching.md) | [15](../topics/15-accelerator-memory-and-execution.md) · [Related](../related.md) |

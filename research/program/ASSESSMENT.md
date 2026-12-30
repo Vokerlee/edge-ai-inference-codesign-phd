@@ -51,7 +51,7 @@ and [retiling](history/V1.md#v1-055) can reverse a claim based on
 one implementation. See [the controls](history/V1.md) for the other
 information, ordering and width results.
 
-**Missing.** Can addressing replace the retained record?
+**Missing.** Can [pair savings](history/V2.md#v2-238) survive actual consumers?
 
 **Reviewed through.** [V1-086](history/V1.md#v1-086).
 
@@ -68,6 +68,7 @@ can need [wider fields](history/V2.md#v2-228).
 [Replay](history/V2.md#v2-231) and [scale tags](history/V2.md#v2-232) reduce it.
 [Pooling](history/V2.md#v2-233), [alignment](history/V2.md#v2-234),
 [joins](history/V2.md#v2-235), [reuse](history/V2.md#v2-236) and [feedback](history/V2.md#v2-237) price bits.
+[Late pairs](history/V2.md#v2-238) turn the same cut into an exact bank assignment.
 
 **Basis.** [Information loss](../results.md#distortion-under-limited-early-memory),
 [scale timing](../results.md#scale-choice-across-a-stream-boundary),
@@ -79,9 +80,9 @@ and [deadlines](../results.md#one-output-deadline) can prevent it.
 [Representation](SERIES.md#representation), [history](history/V2.md)
 and [design](derivations/graph-to-precision-design.md) give controls.
 
-**Missing.** How do bank addresses and early coding interact under replay?
+**Missing.** What changes for larger routed sets?
 
-**Reviewed through.** [V2-237](history/V2.md#v2-237).
+**Reviewed through.** [V2-238](history/V2.md#v2-238).
 
 ## V3
 
