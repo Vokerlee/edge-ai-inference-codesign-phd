@@ -15,6 +15,8 @@ under certified integer conditions. [Minimax selection](results.md#when-accuracy
 explains when these scales are compulsory and when one can be removed.
 [One raster](applications.md#one-raster-through-the-last-scale) connects
 this numerical condition to the source, converter and output deadline.
+[Arbitrary output tests](results.md#the-cost-of-reconstructing-only-part-of-a-spatial-response)
+price the remaining work after compressed transfers.
 
 [Tiling](results.md#the-exact-tiling-cost-of-two-changing-activation-scales)
 prices a change of activation scale when the receiver adds partial vectors.

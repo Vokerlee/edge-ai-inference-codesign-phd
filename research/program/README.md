@@ -24,6 +24,8 @@ forces the hard scale map even under joint selection. The
 uses the earlier [filtering model](../../notes/core/window-dependent-quantization-and-minimal-filtering.pdf).
 [The raster construction](derivations/spatial-decision.md#what-survives-on-one-image)
 separates input reuse from code reuse and includes the last tag.
+[Allowing new input forms](../applications.md#when-two-spatial-readers-share-results)
+yields a required rank of exchange between output groups.
 
 ### What can replace a second weight preparation?
 

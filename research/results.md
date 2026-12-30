@@ -7,6 +7,19 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## The cost of reconstructing only part of a spatial response
+
+[Proof](../notes/core/the-cost-of-reconstructing-only-part-of-a-spatial-response.pdf) · [TeX](../notes/core/the-cost-of-reconstructing-only-part-of-a-spatial-response.tex) ·
+[Application](applications.md#when-two-spatial-readers-share-results)
+
+For any linear subspace of tests on many rectangles, an ordinary
+return pays at least the corresponding fraction of the full
+projection bound. Restrict bivariate tests to a suitably chosen
+curve, erase issues on the kernel and count products at successive
+orders of divisibility. This strengthens the [full rectangle test](../notes/core/how-many-independent-returns-does-a-convolution-need.pdf).
+It also bounds work after removing any subspace of incoming messages.
+The proof permits new input forms and joint execution across tiles.
+
 ## Sharing raw sites across locally quantized windows
 
 [Proof](../notes/core/sharing-raw-sites-across-locally-quantized-windows.pdf) · [TeX](../notes/core/sharing-raw-sites-across-locally-quantized-windows.tex) ·

@@ -8,6 +8,24 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## When two spatial readers share results
+
+[Subspace bound](results.md#the-cost-of-reconstructing-only-part-of-a-spatial-response) · [Earlier panel](applications.md#one-raster-through-the-last-scale)
+
+Divide a 4 by 4 response into two 2 by 4 halves. For any assignment
+of ordinary issues to the halves, count Q independent directions of
+exchange after linear compression. Issue count I on N tiles satisfies
+I + 27Q/16 ≥ 27N. This time the input transform is free. Reaching
+the 330033-tick deadline at one issue per tick requires at least
+1033 directions across the two sides. With a central inverse this
+is a rank test on the routing matrix. It only prices physical traffic
+if decoding is partitioned. The paired schedule also needs routing.
+
+For one row of four outputs from a 3 by 3 filter, two adjacent pairs
+take twelve ordinary issues separately. Sharing two results gives
+nine issues by staggering interpolation points across the three tap
+rows. One scalar cannot attain nine. This control uses real arithmetic.
+
 ## One raster through the last scale
 
 [Proof and construction](results.md#sharing-raw-sites-across-locally-quantized-windows) · [Shared image replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/cb8de632a762d0ae3f4868653272e48c92a7a4b4/reports/statistics/2026-12-30-shared-image/README.md)

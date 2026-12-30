@@ -144,8 +144,8 @@ need timely ports and live sums elsewhere.
 
 **Status.** consolidated
 
-**Conclusion.** [Scale masks](history/V4.md#v4-039) price panels.
-[Responses](history/V2.md#v2-162) constrain
+**Conclusion.** [Fusion](history/V1.md#v1-072) costs links, [masks](history/V4.md#v4-039) panels.
+[Responses](history/V2.md#v2-162) link
 [routes](history/V2.md#v2-189), [products](history/V4.md#v4-029),
 [outputs](history/V2.md#v2-193) and [widths](history/V4.md#v4-031).
 [Order](history/V3.md#v3-021) uses [readers](history/V3.md#v3-022),
@@ -160,14 +160,14 @@ and [timing](history/V1.md#v1-047).
 aids [mixing](history/V2.md#v2-200) yet loses on
 [finite words](history/V3.md#v3-029).
 
-[Isolation](derivations/spatial-decision.md) works with
+[Isolation](derivations/spatial-decision.md) needs
 [slack](history/V3.md#v3-031) for fixed filters.
 [Dense tiles](history/V1.md#v1-054) can tie.
 [Retiling](history/V1.md#v1-055) and
-[equal panels](history/V1.md#v1-056) separate. [Pooling](history/V5.md#v5-041) helps.
+[equal panels](history/V1.md#v1-056) separate. [Pooling](history/V5.md#v5-041).
 [Routes](history/V1.md#v1-059) change [width](history/V1.md#v1-058).
 [Swin2SR](history/V3.md#v3-033) excludes pairs.
-[Groups](history/V1.md#v1-060) set rates.
+[Groups](history/V1.md#v1-060).
 
 **Basis.** [Errors](history/V2.md#v2-171),
 [service](history/V2.md#v2-184),
