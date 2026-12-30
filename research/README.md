@@ -8,6 +8,8 @@
 connect the scale and spatial readers through one issue path. The
 [cut and timing rule](results.md#choosing-the-matrix-cut-from-the-readers)
 includes alternating weights, link delays and the scheduled handoff.
+[Shared inputs](results.md#how-local-quantization-changes-spatial-reuse)
+can retain independent linear obligations after local quantization.
 
 [Tiling](results.md#the-exact-tiling-cost-of-two-changing-activation-scales)
 prices a change of activation scale when the receiver adds partial vectors.

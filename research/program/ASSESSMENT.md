@@ -61,11 +61,10 @@ under a realistic observation and issue budget.
 ## V2
 
 **Answer.** [One plan](COMPOSITION.md#joint-continuation-condition)
-must fit accuracy, storage and service. [Readers](history/V2.md#v2-219) price state,
-[relaxation](history/V2.md#v2-218) prices scales and
-[routing](history/V2.md#v2-217) prices recovery. [Broadcast](history/V2.md#v2-216)
-trades feeds for sums. A [late peak](history/V2.md#v2-215)
-can force near-raw storage. [Pairs](history/V2.md#v2-214)
+must fit error, storage and service. [Overlap](history/V2.md#v2-220) can lose reuse.
+[Readers](history/V2.md#v2-219), [relaxation](history/V2.md#v2-218)
+and [routing](history/V2.md#v2-217) set recovery cost. [Broadcast](history/V2.md#v2-216)
+trades feeds for sums. [Late peaks](history/V2.md#v2-215) can force storage. [Pairs](history/V2.md#v2-214)
 change width at equal rank. [Haar](history/V2.md#v2-213) and
 [centering](history/V2.md#v2-212) price a shift.
 [Packets](history/V2.md#v2-211) certify scalar coding.
@@ -83,10 +82,9 @@ and [deadlines](../results.md#one-output-deadline) can prevent it.
 See [Representation](SERIES.md#representation), [history](history/V2.md)
 and [design](derivations/graph-to-precision-design.md) for scope.
 
-**Missing.** Check the decision on a
-trained graph with multiple readers and a physical route.
+**Missing.** Connect rounding, reuse and service.
 
-**Reviewed through.** [V2-219](history/V2.md#v2-219).
+**Reviewed through.** [V2-220](history/V2.md#v2-220).
 
 ## V3
 

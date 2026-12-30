@@ -55,23 +55,21 @@ can fail exact service even with unlimited batching.
 
 **Status.** consolidated
 
-**Conclusion.** [The reader](history/V2.md#v2-219) prices internal state.
-[Weights](history/V2.md#v2-218) price relaxation. A [late peak](history/V2.md#v2-215) can force near-raw storage.
+**Conclusion.** [Local scales](history/V2.md#v2-220) set linear reuse.
+[The reader](history/V2.md#v2-219) sets state cost, while
+[weights](history/V2.md#v2-218) set the cost of relaxing it.
+A [late peak](history/V2.md#v2-215) can retain nearly every bit.
 [Pairs](history/V2.md#v2-214), [details](history/V2.md#v2-213),
 [centering](history/V2.md#v2-212) and [packets](history/V2.md#v2-211)
-price joint observations.
-[Omissions](history/V2.md#v2-210) change bit value.
-[Attention](history/V3.md#v3-034) changes route choice.
-[Reader alignment](history/V2.md#v2-203) can force rank.
-[Input paths](history/V2.md#v2-204) price varying errors.
-[Late thresholds](history/V2.md#v2-205) can cost more together.
-[Input groups](history/V2.md#v2-206) survive fusion.
-[Word tests](history/V2.md#v2-207) cover overflow.
-[Clipping](history/V2.md#v2-208) can preserve width.
-[Pairs](history/V2.md#v2-209) can fail.
-[Order](history/V2.md#v2-177) and [joins](history/V3.md#v3-016) matter.
-[Release](history/V2.md#v2-178) prices row order.
-[One event](history/V2.md#v2-179) prices replay and bank changes.
+price joint observations. [Omissions](history/V2.md#v2-210) and
+[attention](history/V3.md#v3-034) can reverse a local choice.
+[Alignment](history/V2.md#v2-203), [paths](history/V2.md#v2-204),
+[thresholds](history/V2.md#v2-205) and [fusion](history/V2.md#v2-206)
+constrain joint recovery. Test [overflow](history/V2.md#v2-207),
+[clipping](history/V2.md#v2-208) and [pairwise failures](history/V2.md#v2-209).
+[Order](history/V2.md#v2-177), [joins](history/V3.md#v3-016),
+[release](history/V2.md#v2-178) and [replay](history/V2.md#v2-179)
+can change the decision.
 
 **Basis.** [Precision fallback](../../notes/core/precision-fallback-on-graphs.tex),
 [joint observation](history/V2.md#v2-135),

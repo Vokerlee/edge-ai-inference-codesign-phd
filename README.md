@@ -13,8 +13,8 @@ to record an answer.
 and check [its actual delivery](research/applications.md#two-inward-reductions-on-one-return-port).
 Two inward reductions serve changing scales and separate spatial
 results. A serial width limit no longer applies after moving the
-meeting point. The current spatial comparison requires independent
-requests or a proof that a shared source preserves the obligation.
+meeting point. [Local quantization](research/results.md#how-local-quantization-changes-spatial-reuse)
+can preserve the full affine obligation even on a continuous image.
 
 ### When does a change of activation scale cost another matrix issue?
 
