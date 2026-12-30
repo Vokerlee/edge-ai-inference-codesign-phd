@@ -1,0 +1,218 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\left|#1\right|}
+\setlength{\emergencystretch}{2em}
+\title{When a final code tolerance still forces filter rank\\
+\large A joint test across input channels and output readers}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A compiler may replace a filter if the final rounded outputs
+stay within a specified tolerance. Even a one-code allowance
+can break an argument that identifies every coefficient
+exactly~\cite{exact}. A weaker property can still decide a
+hardware question. We ask whether every admissible replacement
+must preserve all tap directions in at least one input channel.
+
+\section{The acceptance condition}
+
+Consider one position of a convolution with $C$ input and
+$C$ output channels and $m$ taps. The patch $x_c$ of input
+channel $c$ varies independently in $[-D,D]^m\cap\Z^m$ for
+integer $D>0$. The reference response at output $o$ is
+\[
+ F_o(x)=b_o+S x_{o,j}+\sum_{c=1}^C g_{oc}^{\mathsf T}x_c,
+ \qquad Q(t)=\min\{U,\max\{0,\operatorname{round}(t/S)\}\}.
+\]
+Here $j$ is the skip position, $S>0$ the scale, $U$ a
+positive integer, $b_o$ a bias and $|g_{oc,k}|\le G$ for
+every tap $k$. Rounding is to nearest with a fixed tie rule.
+Write $G_c$ for the matrix of rows $g_{oc}^{\mathsf T}$.
+An alternative uses the same skip and receiver, arbitrary
+real filter matrices $H_c$ and arbitrary fixed biases.
+Require $|Q(F'_o(x))-Q(F_o(x))|\le e$ for every integer
+input and output, with integer $e\ge0$. This is a uniform
+code requirement, not an average task metric.
+
+Define
+\[
+ L=(e+\tfrac12)S+G .
+\]
+For each tested reader $o$, require a legal fixed patch
+$x_o$ that puts $B_o=b_o+Sx_{o,j}+g_{oo}^{\mathsf T}x_o$
+strictly between $L$ and $US-L$. This is one sufficient
+interior condition. The patch can depend on the tested reader.
+
+\section{What a discarded direction costs}
+
+For an input channel $c$ whose alternative has rank less
+than $m$, choose $q_c$ in its kernel with
+$\|q_c\|_\infty=1$. Let $J$ be the set of such channels.
+The directions can be real even though the domain is integral.
+
+\begin{lemma}\label{rounding}
+For a real point $z$ of an integer box and a vector $a$
+with $\|a\|_\infty\le G$, the point is a convex combination
+of integer points $v$ in that box with
+$|a^{\mathsf T}(v-z)|\le G$.
+\end{lemma}
+\begin{proof}
+Intersect the box with the plane $a^{\mathsf T}v=a^{\mathsf T}z$.
+At a vertex at most one coordinate can be strictly inside its
+interval. Otherwise a nonzero movement in those coordinates
+would preserve the plane in both directions. Express $z$ as
+a convex combination of vertices. Round each remaining
+fractional coordinate up and down with weights preserving
+its mean. At most one coefficient contributes to the change
+at each resulting integer point.
+\end{proof}
+
+\begin{theorem}\label{main}
+For every tested output $o$ and every such choice of directions,
+\begin{equation}\label{bound}
+ D\sum_{c\in J,\ c\ne o}|g_{oc}^{\mathsf T}q_c|\ \le\ L .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Suppose the left side exceeds $L$. Keep $x_o$ at its fixed
+interior value. Give each other deficient channel the signed
+direction $Dq_c$ with sign chosen to increase the reference
+output. Set the other inputs to zero. Scale the signed directions
+together so the reference increment is $a$ with
+$L<a<\min\{B_o,US-B_o\}$. Negating these directions gives
+the reference pair $B_o\pm a$. Both real points have identical
+alternative responses, since the changed directions lie in
+the kernels.
+
+Apply Lemma~\ref{rounding} to all varying inputs together,
+separately at each point. Every positive-side reference value
+is greater than $B_o+(e+1/2)S$, and every negative-side
+value is less than $B_o-(e+1/2)S$. The two clouds are
+inside the clipping range or farther apart toward its ends.
+Rounding changes each interior value by at most half a code.
+By monotonicity, the smallest positive-side code exceeds the
+largest negative-side code by more than $2e$. The same
+strict ordering therefore holds between all accepted
+positive-side and negative-side alternative codes, with a
+gap of at least one code.
+
+A monotone receiver then strictly orders all the corresponding
+alternative preactivations. Their convex averages must also
+be strictly ordered. Affinity makes these averages equal to
+the alternative responses at the two original points, a
+contradiction.
+\end{proof}
+
+The use of a single plane in Lemma~\ref{rounding} is important.
+It pays $G$ once across the entire patch, independently of
+the number of channels. Independent rounding of each channel
+could lose the obstruction.
+
+\section{A certificate from the reference alone}
+
+Choose nonnegative weights $p_o$ summing to one on the tested
+outputs, and compute
+\[
+ d_c(p)=\min_{\|q\|_\infty=1}\sum_{o\ne c}p_o|g_{oc}^{\mathsf T}q|.
+\]
+This is the minimum over the $2m$ faces $q_k=\pm1$ of a box.
+Each face gives a linear program by introducing one upper
+bound per absolute value. Weighting~\eqref{bound} and
+interchanging the sums gives
+\[
+ D\sum_{c\in J}d_c(p)\le L .
+\]
+Thus $D\sum_c d_c(p)>L$ forces some $H_c$ to have full
+column rank. More generally the sum of the $k$ smallest
+values can rule out $k$ deficient channels. Failure of the
+test does not construct an acceptable replacement.
+
+\section{Equal spectra, different hardware decisions}
+
+Take $C=128$, $m=9$, $D=15$, $G=2$, $S=256$, $U=127$,
+$e=1$ and zero biases. The skip uses the center of the
+$3\times3$ kernel. Fixing that sample to three and the
+rest of its channel to zero gives $762\le B_o\le774$,
+which meets the interior condition for $L=386$.
+
+Each matrix $G_c$ has one row $2e_k^{\mathsf T}$ for
+each of the eight noncentral taps $k$. Its other 120 rows
+are $2e_j^{\mathsf T}$, where $e_k$ denotes a unit vector.
+The two families below differ only by row permutations
+within each input channel. Thus their per-channel singular
+values, nonzero counts, coefficient magnitudes and absolute
+sums per output coincide.
+
+\paragraph{Aligned readers.}
+Use the same eight exceptional rows in every channel. Select
+them and one central row, and put weight $1/9$ on each.
+For at least $128-9=119$ channels the omitted reader $o=c$
+is outside this set, so $d_c(p)=2/9$. Consequently
+\[
+ D\sum_c d_c(p)\ \ge\ 15\cdot119\cdot2/9
+       =396\tfrac23>386 .
+\]
+At least one channel must retain rank nine even though the
+filters need not remain equal to the original ones.
+
+\paragraph{Dispersed readers.}
+Number the rows and channels modulo 128. Assign the exceptional
+taps to rows $c+1,\ldots,c+8$ of matrix $G_c$. Each output
+now sees just eight noncentral coefficients over all channels.
+Drop all of them. The largest possible preactivation change
+is $8\cdot2\cdot15=240<256$. Nearest rounding therefore
+changes by at most one code, and clipping cannot enlarge
+that discrepancy. The remaining operator uses only the
+center, so a pointwise matrix multiplication suffices.
+
+\paragraph{Consequence for spatial issues.}
+Require one stationary replacement convolution on all positions.
+Allow its implementation to mix $T$ independent $4\times4$
+patches, each producing $2\times2$ outputs. One ordinary
+issue combines two linear features per input channel into
+one weighted sum per output channel and returns it in a
+common spatial direction. No separate input path is allowed
+besides the fixed skip. Count issues with free transforms
+and delivery, as in~\cite{directions,exact}.
+
+For aligned readers, restrict to a full-rank channel of the
+replacement and subtract its constant part. A right inverse
+of $H_c^{\mathsf T}$ recovers all translated windows from
+the pre-skip responses. The projection argument of~\cite{exact}
+then requires $T+\lceil15T/2\rceil$ ordinary issues. In brief,
+erase $T$ directions independent on the first output slots.
+A window matrix killed by this projection is determined by the
+first tap on those slots, since each step across the taps reads
+a neighboring output of the preceding column. At most $T$ of
+$16T$ input dimensions disappear. Each remaining issue supplies
+at most two. The exact paired transform of~\cite{directions}
+takes $8T$ issues. Its activation and filter magnitudes are
+bounded by $4D$ and $9G$, both below 128. For dispersed
+readers the center-only replacement takes at most $4T$
+ordinary issues, one per output position.
+
+The example separates the two decisions even though channel
+spectra agree. It is an analytical construction. Execution time
+also depends on preparation, routing, ports and accumulation.
+A position-dependent affine program may have no single
+replacement $H_c$ across the spatial uses. The rank test at one
+position alone cannot justify the same projection in that case.
+The tolerance illustrates a specification and is not inferred
+from accuracy on a deployed model.
+
+\begin{thebibliography}{2}
+\bibitem{exact} \textit{When final rounded codes force the entire
+affine map.} Core note 131. Exact ties and batch projection proof.
+\bibitem{directions} \textit{How many independent returns does a
+convolution need?} Core note 128. Issue model and paired transform.
+\end{thebibliography}
+\end{document}

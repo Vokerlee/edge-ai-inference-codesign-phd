@@ -7,6 +7,29 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Tolerant filter rank
+
+[Proof](../notes/core/when-a-final-code-tolerance-still-forces-filter-rank.pdf) · [TeX](../notes/core/when-a-final-code-tolerance-still-forces-filter-rank.tex) ·
+[Exact case](#when-final-codes-identify-a-row)
+
+A replacement may change a filter while keeping each final
+clipped and rounded response within e codes. A direction
+discarded in each deficient channel can be signed so their
+reference effects add at one output. Rounding the joint input
+inside a single response slice costs at most one largest
+coefficient. The resulting bound applies to real replacements
+on an integer input domain.
+
+With one code of slack, two constructed banks have equal
+per-channel spectra and per-output absolute sums. Aligning the
+affected readers forces full tap rank somewhere. Dispersing
+them permits a pointwise replacement. For a common stationary
+replacement on T independent tiles the aligned case needs
+at least T + ceil(15T/2) ordinary issues versus eight paired
+issues per tile. The dispersed case needs at most four ordinary
+issues per tile. These are counts in the shared-direction model.
+No latency, trained accuracy or unrestricted routing follows.
+
 ## Ordinary dense blocks
 
 [Proof](../notes/core/a-single-return-construction-for-dense-spatial-blocks.pdf) · [TeX](../notes/core/a-single-return-construction-for-dense-spatial-blocks.tex) ·

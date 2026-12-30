@@ -12,6 +12,9 @@ a test for other masks and the limits of transfer.
 for coarse sparse blocks. On complete 4×4 outputs an
 [ordinary program](results.md#ordinary-dense-blocks) reaches the same
 32 issues on eight of the ten archived integer contracts.
+[Receiver alignment](results.md#tolerant-filter-rank) can decide
+which spatial directions survive a final tolerance even when
+the spectra of the individual channels agree.
 
 [Rounding before normalization](results.md#when-rounded-attention-must-keep-the-entire-value-prefix)
 can require the whole shared value prefix after score fusion,
