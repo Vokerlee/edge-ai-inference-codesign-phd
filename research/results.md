@@ -7,6 +7,23 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## A linear penalty for local convolution fields
+
+[Proof](../notes/core/a-linear-penalty-for-local-convolution-fields.pdf) · [TeX](../notes/core/a-linear-penalty-for-local-convolution-fields.tex) ·
+[Rectangular tiling](#a-convolution-connection-after-rectangular-retiling)
+
+Nine directions with twice the channel count in slots per direction
+miss at least a quarter of the channel count in response dimension
+on one square. To make those dimensions available from other tiles
+requires relations among their output spaces. Charging the loss of
+separation and the slots needed for assistance gives at least
+9 + 1/2920 issues per square, uniformly in the channel count.
+
+The mixed rectangular case under the same activation contract
+costs at least 9/4 + 1/327052 issues per output. This excludes
+a vanishing gap, but the explicit constant is far below a useful
+performance estimate.
+
 ## A convolution connection after rectangular retiling
 
 [Proof](../notes/core/a-convolution-connection-after-rectangular-retiling.pdf) · [TeX](../notes/core/a-convolution-connection-after-rectangular-retiling.tex) ·

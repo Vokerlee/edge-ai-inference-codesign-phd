@@ -49,8 +49,8 @@ can fail exact service even with unlimited batching.
 
 **Conclusion.** At tight [activation error](history/V2.md#v2-225)
 a strip needs [ten](history/V1.md#v1-076) against nine paired.
-[Rectangles](history/V1.md#v1-084) still miss nine.
-[Dispatch](history/V2.md#v2-226) can tie given enough waiting.
+[Rectangles](history/V1.md#v1-084) lose [linearly](history/V1.md#v1-085).
+[Dispatch](history/V2.md#v2-226) can tie.
 [Overlapping returns](history/V1.md#v1-077) improve on disjoint
 pairs at two scale levels on a grid. Independent central weights
 can eliminate the advantage even at matching steps.
