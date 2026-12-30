@@ -215,6 +215,7 @@ Step 237 derives the effect of region length and query timing on value service.
 Step 238 compares raw bits and XOR measurements under a vector of tolerances and fine-score control.
 Step 239 separates a worst-case read deadline from mean service on the request family.
 Step 240 derives when a shared port can change use before all the inputs are due.
+Step 241 bounds unread value packets before inspecting the values and tests the bound on trained attention.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -543,6 +544,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 238. [When parity cannot hide an activation bit](core/when-parity-cannot-hide-an-activation-bit.pdf) · [TeX](core/when-parity-cannot-hide-an-activation-bit.tex) | For a known reader monotone in each bit, raw bits dominate affine bit measurements at equal rank. Distributed attention can force all reads even with fine scores. |
 | 239. [A port decision under a read deadline](core/a-port-decision-under-a-read-deadline.pdf) · [TeX](core/a-port-decision-under-a-read-deadline.tex) | One whole-word placement dominates a static code across all requests. The eight-tick worst-case gap falls below one tick in optimized mean. |
 | 240. [Which consumer orders need coded storage](core/which-consumer-orders-need-coded-storage.pdf) · [TeX](core/which-consumer-orders-need-coded-storage.tex) | Tight deadlines constrain the support of every record. One late site admits a group sum, two arbitrary late sites can force finer reads. |
+| 241. [When an activation packet can stay unread](core/when-an-activation-packet-can-stay-unread.pdf) · [TeX](core/when-an-activation-packet-can-stay-unread.tex) | One rounding witness per row bounds all masks. Enough independent channels can confront an adaptive reader with every witness at once. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

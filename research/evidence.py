@@ -8,11 +8,13 @@ import subprocess
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-EXPERIMENTS = "https://github.com/Vokerlee/tensor-inference-experiments/"
+EXPERIMENTS = "https://github.com/Vokerlee/inference-tensor-graph-experiments/"
+PREVIOUS = "https://github.com/Vokerlee/tensor-inference-experiments/"
 REFERENCE = re.compile(
-    re.escape(EXPERIMENTS) + r"(blob|tree)/([^/]+)/([^}\s)#]+)"
+    rf"(?:{re.escape(EXPERIMENTS)}|{re.escape(PREVIOUS)})"
+    r"(blob|tree)/([^/]+)/([^}\s)#]+)"
 )
-CATALOGUE = "2132a3c7caf28e83819ffea6aeda3c103c91432e"
+CATALOGUE = "261407d63efca340a5503d18f6e680e3e9dbb0be"
 ARCHIVE = "abd13bb60fe1faee67c86fadc3cce93d54a09823"
 LEGACY = {
     "convolution-lowering-feed-retirement-and-receiver-20261216",

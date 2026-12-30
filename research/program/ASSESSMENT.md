@@ -51,7 +51,7 @@ and [retiling](history/V1.md#v1-055) can reverse a claim based on
 one implementation. See [the controls](history/V1.md) for the other
 information, ordering and width results.
 
-**Missing.** Can [pair savings](history/V2.md#v2-238) survive actual consumers?
+**Missing.** Can sibling projections substitute for stored words?
 
 **Reviewed through.** [V1-086](history/V1.md#v1-086).
 
@@ -80,19 +80,19 @@ and [deadlines](../results.md#one-output-deadline) can prevent it.
 [Representation](SERIES.md#representation), [history](history/V2.md)
 and [design](derivations/graph-to-precision-design.md) give controls.
 
-**Missing.** What if a trained consumer needs only part of each word?
+**Missing.** What does the shared source change?
 
 **Reviewed through.** [V2-241](history/V2.md#v2-241).
 
 ## V3
 
-**Answer.** [One shift](history/V3.md#v3-045) suffices at six. [Stereo](history/V3.md#v3-044) loses on drift. [Site scales](history/V3.md#v3-043) help. [Ten banks](history/V3.md#v3-042) exclude a byte.
+**Answer.** [Routed packets](history/V3.md#v3-046) need a tolerance. [One shift](history/V3.md#v3-045) suffices at six. [Stereo](history/V3.md#v3-044) loses on drift. [Site scales](history/V3.md#v3-043) help. [Ten banks](history/V3.md#v3-042) exclude a byte.
 [Centre pairs](history/V3.md#v3-041) beat isolated grids.
 [Fixed banks](history/V3.md#v3-040) pass both rank tests.
 [Scale tiling](history/V3.md#v3-039) misses quality.
 [RGB](history/V3.md#v3-038) admits three results.
 [Widths](history/V3.md#v3-036) save no transfer.
-[Exact sums](history/V3.md#v3-037) overflow in all six, five by prediction.
+[Exact sums](history/V3.md#v3-037) overflow in six.
 [Attention](history/V3.md#v3-034) can reverse. [Swin2SR](history/V3.md#v3-033)
 resists complete pairs. [TinyViT](history/V3.md#v3-032) can tie.
 
@@ -103,16 +103,15 @@ excludes 3 MiB without replay for BF16 on its operator domain.
 [Four paths](../applications.md#activation-transfer),
 [receiver limits](history/V3.md#v3-007) and
 [activation packets](../applications.md#activation-packets)
-test transfer across readers and service constraints.
+test transfer.
 [SANA gates](../results.md#gate-dependent-choice) can stay fixed
 within a block. [LTX](../applications.md#trained-filter-control)
 needs no guard in its control. [Paired service](history/V3.md#v3-030)
-meets a steady interval. The [history](history/V3.md) preserves
-earlier controls, ties and counterexamples.
+meets a steady interval. [History](history/V3.md).
 
-**Missing.** Do trained attention scores force value reads?
+**Missing.** Are the witnesses reachable from one common source?
 
-**Reviewed through.** [V3-045](history/V3.md#v3-045).
+**Reviewed through.** [V3-046](history/V3.md#v3-046).
 
 ## V4
 
