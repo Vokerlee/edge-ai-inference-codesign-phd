@@ -80,7 +80,9 @@ can force near-raw storage even if only an error bound is specified.
 [Two packet designs](research/results.md#trading-scale-bits-for-one-pass-activation-storage)
 remove that obstruction. Row supports decide whether splitting the scale
 costs extra reduction results. [Joint decoding](research/results.md#joint-returns-for-independently-scaled-matrix-inputs)
-can lower this cost but need not remove it.
+can lower this cost but need not remove it. On
+[trained RGB weights](research/applications.md#the-independent-rgb-test)
+the independent capacity test leaves three returns open.
 
 [Direct bit fields](research/results.md#a-filter-test-for-direct-magnitude-bit-packing)
 replace a rank table when the filters forbid two large outputs.

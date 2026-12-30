@@ -23,7 +23,8 @@ can impose that delay across all encoders for a fixed family of decoders.
 [Changing the packet](results.md#trading-scale-bits-for-one-pass-activation-storage)
 trades producer storage against the number of row results.
 [Shared returns](results.md#joint-returns-for-independently-scaled-matrix-inputs)
-require a bound on all matrix answers together.
+require a bound on all matrix answers together. A [trained comparison](applications.md#the-independent-rgb-test)
+finds enough modular witnesses but an inconclusive count.
 
 [Filter test](results.md#a-filter-test-for-direct-magnitude-bit-packing).
 The missing magnitude bits can be recovered by decoding positions.

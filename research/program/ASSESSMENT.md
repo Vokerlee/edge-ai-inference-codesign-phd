@@ -89,7 +89,8 @@ trained graph with multiple readers and a physical route.
 
 ## V3
 
-**Answer.** On six matrices [independent widths](history/V3.md#v3-036) save no transfer.
+**Answer.** [The RGB prediction](history/V3.md#v3-038) failed to exclude
+three independent results. On six matrices [independent widths](history/V3.md#v3-036) save no transfer.
 [Exact sums](history/V3.md#v3-037) overflow in all six, five by prediction.
 [Attention routes](history/V3.md#v3-034) can reverse. A [shift](history/V3.md#v3-035)
 helps one block. [Swin2SR](history/V3.md#v3-033) resists regrouping
@@ -113,7 +114,7 @@ earlier controls, ties and counterexamples.
 **Missing.** A useful device decision with measured quality
 and credible service under actual mixtures.
 
-**Reviewed through.** [V3-037](history/V3.md#v3-037).
+**Reviewed through.** [V3-038](history/V3.md#v3-038).
 
 ## V4
 
