@@ -20,6 +20,15 @@ show how the same device can require independent destinations
 for one graph and a local exchange for another. The reader
 and its deadline determine which alternative is sufficient.
 
+## When does adapting the range help?
+
+[The packet proof](../results.md#adaptive-range-selection-for-a-fixed-activation-packet)
+separates three costs. The fallback meets a sharp worst error within a given
+reconstruction family. A group can keep ordinary four-bit labels at the same
+record length when a joint test passes. An undecided producer must retain
+both outcomes, even if it already knows the peak. A fixed fallback avoids
+that obligation. This leaves the cost of the error requirement itself open.
+
 ## When can the decoder avoid a table?
 
 [A fixed half-scale threshold](history/V5.md#v5-046) turns a

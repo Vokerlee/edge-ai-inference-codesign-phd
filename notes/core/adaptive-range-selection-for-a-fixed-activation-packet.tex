@@ -1,0 +1,231 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{Adaptive range selection for a fixed activation packet\\
+\large Minimax error, recoverable precision and temporary storage}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A linear analysis stage emits three detail coefficients at a time.
+With an input bound known in advance, a relation between the three
+coefficients can save a bit at full resolution~\cite{detail,flag}.
+A range chosen from the \emph{actual} coefficients can be much smaller.
+Does the saving survive, and what must the producer retain before it
+knows the range? We separate the label, distortion and timing questions.
+
+\section{Choosing a scale from the legal labels}
+
+A group contains triples $y$ with maximum absolute entry $M$ over the
+group. Unless stated otherwise $M>0$. Use a common scale $S\ge M$,
+preserve the sign (positive at zero) and reconstruct a scalar $t$ by
+\[
+ a_S(t)=\max\{0,\lceil 8|t|/S\rceil-1\},\qquad
+ q_S(t)=\operatorname{sgn}_+(t)(2a_S(t)+1)S/16.
+\]
+Thus $a_S$ ranges from 0 to 7, ties go towards zero and the maximum
+absolute error is at most $S/16$. An all-zero group can use a separate
+zero scale. This signed midpoint quantizer has no zero level at a
+positive scale.
+
+Let $A\subseteq\{0,\ldots,7\}^3$ contain the zero triple and be closed
+under decreasing any magnitude index. All signs are allowed.
+Write $F$ for the minimal excluded triples in the componentwise order.
+For an empty family take the outer maximum to be zero.
+The smallest unclipped scale whose labels all fit is
+\begin{equation}
+ S_*=\max\left\{M,\ \max_{y}\max_{b\in F}
+             \min_{i:b_i>0}\frac{8|y_i|}{b_i}\right\}.
+ \label{eq:threshold}
+\end{equation}
+Indeed, an excluded index dominates at least one $b\in F$. For each
+positive $b_i$, domination in component $i$ requires the strict inequality
+$S<8|y_i|/b_i$. Taking the first scale that breaks every such conjunction
+gives~\eqref{eq:threshold}. For a discrete scale set round up if possible.
+This minimizes the error \emph{bound}. The errors of individual entries
+need not vary monotonically.
+
+For example, the position code in~\cite{flag} allows at most one index
+of 4 or more. It needs $S\ge\max(M,2T)$, where $T$ is the largest
+second magnitude within a triple. Two equal peaks can double the step.
+The issue occurs even with genuine detail coefficients. For
+$x\in[-1,1]^4$ let
+\[
+ y=Bx,\qquad
+ B=\begin{pmatrix}1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1\end{pmatrix}.
+\]
+The complete range satisfies $|y_i|+|y_j|\le4$ for all $i\ne j$.
+In fact the four entries of $B^\top y/4$ can be shifted together
+into $[-1,1]$ exactly when their span is at most two. Their six
+differences are $(y_i\pm y_j)/2$ up to sign. In particular every
+triple in $[-M,M]^3$ is attainable when $M\le2$. Disjoint source
+blocks can realize these choices independently.
+
+\section{An eleven-bit record with two operating points}
+
+Reserve three sign bits. Use the other eight bits for the following
+magnitude triples, with a fixed order of the three positions.
+\begin{itemize}
+\item All $6^3=216$ triples with indices at most 5. Their ranks are
+$36a+6b+c$ for indices $(a,b,c)$.
+\item One index $a_i\in\{6,7\}$ at position $i\in\{0,1,2\}$ and two
+remaining indices with sum at most 2. Rank them by
+$216+12i+6(a_i-6)+j$, where $j=0,\ldots,5$ indexes
+$(0,0)$, $(0,1)$, $(1,0)$, $(0,2)$, $(1,1)$, $(2,0)$ in this order.
+\end{itemize}
+The two rank intervals are disjoint, with $216+36=252$ magnitudes and
+2016 signed records. Inversion requires a radix-six decomposition or a
+small decoder. Its cost cannot be inferred from the packet length.
+
+For sorted absolute entries $u\ge v\ge w$ an illegal triple has largest
+index at least 6 and either second index at least 3, or second at least
+2 and third at least 1. Its contribution to the maximum after $M$
+in~\eqref{eq:threshold} is therefore
+\[
+ \min\{4u/3,\ \max(8v/3,\min(4v,8w))\}.
+\]
+In particular $S_*\le4M/3$. A simpler policy uses just two scales.
+Choose $M$ if every triple passes the membership test at $M$.
+Otherwise choose $4M/3$, when even the peak index is at most 5.
+For example, $(M,0,0)$ passes and $(M,M,0)$ fails.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Policy & Bits per triple & All pass & Some fail\\
+\midrule
+Ordinary 16 levels at $M$ & 12 & $M/16$ & $M/16$\\
+Fixed 12 levels over $[-M,M]$ & 11 & $M/12$ & $M/12$\\
+Two scales, common record & 11 & $M/16$ & $M/12$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two columns give the actual maximum absolute error with
+exact scales. A peak attains the stated bound in each case.
+At $4M/3$ its index is 5, so its reconstruction has magnitude $11M/12$.
+On a passing group the two-scale policy retains every ordinary label
+and reduces maximum error by one quarter relative to the 12-level
+policy. On a failing group it produces exactly the 12-level result.
+The cost of a common scale is separate in all three rows.
+
+\section{Can joint coding lower the worst error?}
+
+\begin{theorem}
+Take 64 independent triples with group peak $M=3/2$. Allow 704 payload
+bits and one canonical 16-bit scale, with possible positive scales in
+$[1,2)$ exactly $k/128$ for $128\le k<256$, and with 2 representable.
+Every decoded scalar must be one of
+$\{\pm(2a+1)S/16:0\le a\le7,\ a\in\mathbb Z\}$ at that common scale.
+The minimum worst absolute error is $M/12$, even allowing joint coding,
+scale-dependent decoding and clipping.
+\end{theorem}
+
+\begin{proof}
+Both operating points are representable, giving the upper bound.
+For the converse use all length-192 vectors over
+$\{jM/6:-6\le j\le6,\ j\in\mathbb Z\}$ containing both a zero and a
+peak in magnitude. All are feasible for $B$. To achieve error strictly
+below $M/12$, the zero requires $S<4M/3=2$ and the peak requires
+$15S/16>11M/12$. Thus $S>44M/45=22/15$, leaving only the 68 scale
+indices $188,\ldots,255$. Two distinct test vectors differ somewhere
+by at least $M/6$ and cannot share a reconstruction. But the number of
+vectors is at least
+\[
+ 13^{192}-12^{192}-11^{192}>68\cdot 2^{704}.
+\]
+There are too few scale and payload pairs.
+\end{proof}
+
+The theorem fixes the reconstruction family. A zero level, extra scale
+tags, a second scale or arbitrary real reconstruction points change the
+converse. A nonrepresentable real scale also changes the error table.
+For upward rounding, test admission at the rounded first scale and use
+the rounded second scale on failure. The bound is the chosen scale
+divided by 16, provided it exists and covers the peak.
+
+\section{What must survive until the decision?}
+
+Assume $0<M\le2$ is already known and both scales are exact. A stream
+must produce the two-scale policy's actual scale and labels, in order.
+There is no replay. Count all data-dependent state, including any
+provisional output accessible later. No final output is released before
+the decision. The cut is after $n$ triples, $1\le n<64$.
+
+\begin{theorem}
+The minimum number of distinguishable states at the cut is
+\[
+ N_n=6768^n+1728^n-560^n.
+\]
+At $n=63$ this requires 802 bits, exceeding the 720 bits of the final
+packet including its scale.
+\end{theorem}
+
+\begin{proof}
+While every triple passes, the suffix can still force either decision.
+It can start with $(M,0,0)$ or $(M,M,0)$ and fill the remaining sites
+with zeros. Two passing prefixes therefore require different states if
+either sequence of candidate labels differs. A failing prefix needs
+only its 12-level labels. A passing and a failing prefix can always be
+distinguished by the first suffix, since their scales differ.
+
+For one fixed sign, the number of coarse magnitude cells intersecting
+each fine magnitude cell, in order from zero, is
+\[
+ (v_0,\ldots,v_7)=(1,2,2,1,1,2,2,1).
+\]
+Indeed the coarse boundaries at $1/6,1/3,2/3,5/6$ of the peak split
+four fine cells. The shared boundary at $1/2$ has the same inward tie.
+Summing the products of these counts over passing fine triples and
+including signs gives
+\[
+ 8\left[\left(\sum_{i=0}^5 v_i\right)^3
+       +3(v_6+v_7)\sum_{b+d\le2}v_bv_d\right]
+ =8(9^3+9\cdot13)=6768 .
+\]
+Signs are independent even in the innermost cells, which contain
+nonzero values of both signs before the sign is fixed.
+
+There are $12^3=1728$ coarse signed triples. The largest possible fine
+indices in the six coarse magnitude cells are $(1,2,3,5,6,7)$.
+A coarse triple admits only passing refinements exactly when all three
+coarse indices are at most 3 or one is 4 or 5 and the other two are zero.
+This accounts for $8(4^3+3\cdot2)=560$ signed triples. A coarse prefix
+can arise from a failure precisely when at least one triple admits a
+failing refinement. Independence thus gives $1728^n-560^n$ coarse
+prefixes reachable after failure. The state classes are sufficient:
+retain the pair sequences until the first failure, then keep only the
+coarse sequence. Finally $2^{801}<N_{63}<2^{802}$.
+\end{proof}
+
+\paragraph{Architecture consequence.}
+The final record takes 90 bytes, while the last undecided prefix alone
+needs at least 101 whole bytes. A simple alternative to ranking whole
+prefixes uses 13 bits per site, since $6768+(1728-560)=7936<8192$.
+Store a pair on a pass and a coarse record on a failure, and keep a
+single running failure bit. On fallback read the coarse part from
+either kind. This takes $13\cdot63+1=820$ bits before the last triple.
+A fixed 12-level policy can emit each label immediately given the peak.
+A late peak cannot invalidate the lower bound, but the construction
+of this temporary record assumes that the peak is already available.
+
+This is a storage price of preserving a particular adaptive decision.
+It does not apply to every policy with the same worst error. It also
+does not predict how often a group passes, the error after a subsequent
+convolution, a task metric or throughput. A device can instead pay for
+replay or overlap the lifetime of this state with a producer buffer.
+These alternatives need a schedule before the extra bits can be counted
+as additional physical memory.
+
+\small
+\begin{thebibliography}{2}
+\bibitem{detail} \textit{Minimum record widths for a Haar detail skip}.
+Core note 164. Detail range and normalization.
+\bibitem{flag} \textit{A filter test for direct magnitude bit packing}.
+Core note 168. Position code for one high field at a fixed scale.
+\end{thebibliography}
+\end{document}

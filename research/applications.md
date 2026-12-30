@@ -8,6 +8,20 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Choosing a range before writing the skip
+
+[Derivation](results.md#adaptive-range-selection-for-a-fixed-activation-packet) ·
+[Fixed layout](#eliminating-the-detail-inverse-table)
+
+With known peak M, one triple (M, 0, 0) can keep the smaller scale,
+while (M, M, 0) forces a fallback for the proposed rule. An AND across
+64 local tests chooses which labels to release. Store 13 bits per early
+triple plus a running bit, or replay the producer. With exact scales,
+maximum absolute error falls from M/12 to M/16 on passing groups and is
+unchanged on the rest. The extra live storage competes with the producer,
+even though the final packet stays at 90 bytes. This is a proposed mode,
+with neither a measured admission rate nor a network quality result.
+
 ## Eliminating the detail inverse table
 
 [Direct fields](results.md#a-filter-test-for-direct-magnitude-bit-packing) ·

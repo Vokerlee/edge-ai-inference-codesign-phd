@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Must preserving the direct code make dynamic quantization less accurate?
-- **Known.** [The filter test](../results.md#a-filter-test-for-direct-magnitude-bit-packing) fixes one scale. An ordinary adaptive quantizer could set a much tighter range after observing the current detail values.
-- **Next.** Price the minimum nonclipping scale for each code using only current data. Compare a static choice and a live selector under a common error contract. Include the price of retaining the values until the decision.
-- **Stop.** Require a general rule and a counterexample to unconditional savings. Do not equate range or an error bound with measured quality.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a late activation peak force storage even if the encoder can change its policy?
+- **Known.** [Adaptive packing](../results.md#adaptive-range-selection-for-a-fixed-activation-packet) prices two specified decisions given the peak. A fixed fallback can avoid that price.
+- **Next.** Allow any encoder satisfying the error contract. Derive which suffixes can force a unique scale across competing alphabets and what the prefix must retain. Compare an early peak or replay.
+- **Stop.** Require a policy-independent statement inside an explicit decoder class. Separate the finite source case from real inputs.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Joint volume can fix width. | Test adaptive scales. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Dependent requests can change width. | Relate the cost to a practical decoder. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Adaptive precision costs prefix state. | Bound policy-independent cost. |
+| [V2 · Unity](ASSESSMENT.md#v2) | The peak is assumed known. | Remove that assumption. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | All six exact-sum records overflow. | Test a constructive prediction. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
 | [V5 · Application](ASSESSMENT.md#v5) | Direct decoding removes the table. | Establish live service. |

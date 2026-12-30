@@ -72,6 +72,10 @@ can require more bits at the same rank and tolerance.
 have a finite width test from their joint range. Even matching
 every proper subset of outputs can miss a whole storage unit.
 
+[Adaptive range selection](research/results.md#adaptive-range-selection-for-a-fixed-activation-packet)
+retains four-bit labels when a group passes. Its late decision can require
+more temporary state than the entire finished packet.
+
 [Direct bit fields](research/results.md#a-filter-test-for-direct-magnitude-bit-packing)
 replace a rank table when the filters forbid two large outputs.
 
