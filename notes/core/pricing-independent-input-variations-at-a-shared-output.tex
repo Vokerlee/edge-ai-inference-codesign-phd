@@ -1,0 +1,444 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\setlength{\emergencystretch}{2em}
+\title{Pricing independent input variations at a shared output\\
+\large A test for retaining a matrix issue bound after fusion}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A compiler can change intermediate values whose effects cancel
+before the observed output. A lower bound that requires every
+branch to be correct may therefore overprice a fused graph.
+We replace that requirement by a restriction on which input
+variations one operation can see. For an integer residual
+projection the test recovers a batched lower bound using only
+the final response and a condition on the data supplied to
+each matrix issue. It also gives a necessary amount of mixing
+for a competitor that evades the bound.
+
+\section{Charging work once}
+
+Suppose a fixed program has $I$ paid operations. After fixing
+free paths and subtracting a reference response, consider a
+family of restricted input variations indexed by $a$. Let
+$H_a$ contain the operations that can contribute to the
+response on variation $a$. Require that deleting the other
+operations gives a legal implementation of the restricted
+task, with any needed constant terms granted for free.
+Let $c_a$ be a proved lower bound on the number of such
+operations for that task. For nonnegative weights $\lambda_a$
+one has
+\[
+  \sum_a \lambda_a c_a
+  \ \le\ \sum_{i=1}^{I}\sum_{a:i\in H_a}\lambda_a .
+\]
+This follows by counting memberships. If every inner sum
+is at most one, the left side bounds $I$. If variation sets
+cover every operation, unit weights instead give
+\begin{equation}\label{cross}
+    I+\sum_{i=1}^I(d_i-1)\ \ge\ \sum_a c_a,
+    \qquad d_i=\abs{\{a:i\in H_a\}} .
+\end{equation}
+Unused operations may be deleted. In general replace
+$d_i-1$ by $\max(0,d_i-1)$ for a valid weaker bound.
+
+The restriction matters. For $y=x_1+x_2$ a single two-input
+sum serves both coordinate variations. Counting two separate
+unit costs would be wrong. For an additive linear readout of
+matrix issues the sets can be obtained from the input maps.
+For a nonlinear graph, a fixed branch may still change how
+another signal is interpreted. Its value must be available
+to the restricted computation, or its cost retained.
+The counting step alone establishes no lower bound for such
+a decoder.
+
+\section{A projection that keeps a chosen input subspace}
+
+Take a length-$(h+k-1)$ real line $x$. A length-$k$ filter
+$w$ gives $h$ valid correlations
+\[
+       (T_w x)_i=\sum_{a=0}^{k-1} w_a x_{i+a},
+       \quad 0\le i<h .
+\]
+Here $h$ and $k$ are positive integers.
+
+\begin{theorem}\label{inject}
+For any subspace $X$ of the input line of dimension $q\le h$,
+some filter $w$ makes $T_w$ injective on $X$.
+\end{theorem}
+\begin{proof}
+For $k=1$ take the unit filter. Otherwise the annihilator of
+$X$ has dimension at least $k-1$. Interpret its coefficient
+vectors as polynomials of degree at most $h+k-2$.
+Select $k-1$ independent polynomials. Their evaluation vectors
+as the real argument varies span $\R^{k-1}$, since a relation
+would give a polynomial vanishing identically. Choose distinct
+points $t_1,\ldots,t_{k-1}$ giving independent evaluation
+vectors.
+
+Take the coefficients of $\prod_{\ell=1}^{k-1}(t-t_\ell)$
+in ascending order for $w$. The $k-1$ vectors
+$(1,t_\ell,\ldots,t_\ell^{h+k-2})$ belong to its kernel and
+are independent by the Vandermonde determinant. They span
+the kernel because the last coefficient of $w$ is one,
+so $h$ output equations determine the last $h$ inputs given
+the initial $k-1$. The chosen annihilator polynomials evaluate
+invertibly on this kernel basis. Its intersection with $X$
+is therefore zero.
+\end{proof}
+
+The filter is a mathematical probe. It need not appear in
+the stored bank or fit a physical multiplier. For use below
+the response to it must follow by linear combination from
+the outputs whose accuracy has already been established.
+
+\section{A bound without intermediate targets}
+
+Take $N$ independent $6\times6$ patches and all valid
+$4\times4$ outputs of a $3\times3$ cross-correlation.
+Restrict to one input channel. Suppose the exact affine
+response before the fixed skip has been identified, and
+the bank of trained filters in this channel has rank nine
+as vectors of nine taps. Each ordinary issue reads at most
+two scalar linear features of this channel across all patches.
+It contributes one common spatial direction across the output
+channels, with arbitrary per-channel coefficients on the two
+features. There is no other input path to the response.
+
+These assumptions permit arbitrary horizontal mixing, free
+linear combination of returns, and cancellation between them.
+There is no intermediate accuracy test. For a known trained
+bank, first subtract the response at zero. Since its taps
+span nine dimensions, fixed combinations of output channels
+synthesize all filters. Each issue still uses the same two
+features and one spatial direction. The coefficients in the
+synthesized response are linear in the requested taps by
+choosing a fixed right inverse.
+
+\begin{theorem}\label{local}
+For a subspace $X\subseteq\R^6$ of dimension $q\le4$,
+restrict every vertical input line independently to $X$.
+At least $\lceil9qN/2\rceil$ ordinary issues must respond to
+that variation.
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{inject} with $h=4,k=3$ to choose a vertical
+probe and vary its three horizontal tap factors freely.
+Apply a left inverse of the vertical probe on $X$ to the
+four rows of each spatial output. This yields $qN$ independent
+length-six input lines undergoing valid horizontal correlation
+with one common three-tap filter. The projection preserves
+the single spatial direction per issue. It can discard some
+issues, which only strengthens the lower bound on those
+originally responding.
+
+For completeness, as the inputs vary, the linear maps from
+the common taps to the $4qN$ outputs form a space of dimension
+$6qN$. Every input is visible in some tap column. The issue
+directions span the output because a unit first tap can copy
+arbitrary values there. Choose $3qN$ directions independent
+on the first three positions of each line and project out
+their span. In a map lost to this projection, those positions
+in the first tap column determine the entire column. Shifting
+by one gives the selected positions of the second, and then
+the third. At most $3qN$ dimensions are lost. Each remaining
+issue supplies at most two filter forms, so at least
+$\lceil3qN/2\rceil$ further issues are necessary. This is
+the projection argument of~\cite{projection} applied to an
+observable part of the final result.
+\end{proof}
+
+\paragraph{From clipped codes to the real identity.}
+For a specific sufficient condition~\cite{ties}, add the
+fixed skip $256x_j$ and integer bias of magnitude at most 128,
+divide by 256, round to nearest with ties to even and clip to
+$[0,127]$. On the integer input box of peak $D$, take any row
+of peak at most seven. Excluding the skip coordinate, let $u$
+count unit weights and $S$ sum absolute weights.
+If $\lfloor D/2\rfloor u\ge7$ and
+$\lfloor D/2\rfloor S\ge263$ on every row,
+equality of all final codes forces the affine identity
+by the reachable-tie criterion. Extra patch coordinates with
+zero target coefficients are allowed. Subtract the fixed
+skip before the probe. The argument extends the identified
+affine maps to real inputs. It does not evaluate arbitrary
+real probes on a finite code alphabet. An approximate acceptance
+test or a nonlinear replacement before rounding needs a new
+identification argument.
+
+\section{What the compiler may mix}
+
+Let the linear observations of a six-entry vertical line be
+grouped into subspaces $V_1,\dots,V_m$ of its dual, forming
+a direct sum of the whole dual. Set $q_a=\dim V_a\le4$.
+An issue touches group $a$ if either input feature has a
+nonzero component there on any vertical line of any patch.
+Equivalently, set
+\[
+      X_a=\bigcap_{b\ne a}\ker V_b,\qquad
+      \ker V_b=\{x:v(x)=0\text{ for all }v\in V_b\}.
+\]
+Then $\dim X_a=q_a$, and exactly the touching input features
+can vary when all lines vary in $X_a$. Cancellations within
+a return can make some such issues unnecessary, so counting
+all touched issues is conservative.
+
+From Theorem~\ref{local} and~\eqref{cross},
+\[
+         I+\sum_i\max(0,d_i-1)\ \ge\
+         \sum_a\lceil9q_aN/2\rceil\ \ge\ 27N .
+\]
+Thus an ordinary program using one group per issue still
+needs at least $27N$ issues. It may tailor all weights to
+the trained bank and freely combine the results of different
+groups at the end. In particular it need not compute a correct
+vertical or horizontal transform separately.
+
+\paragraph{Testing redundant input maps.}
+Start with the row spans of the observed vertical forms.
+Select a basis from their union, express the remaining forms
+in it and join the basis indices used by each form. Join also
+the indices read together by a single issue if that issue is
+to be local. The connected components give disjoint coordinate
+spans. They are the finest compatible grouping: a basis
+expansion involving two groups cannot belong to either alone
+in a direct sum. This test assumes that the observation forms
+are specified individually. When only the composite inputs
+are fixed, use their actual per-line coefficients instead.
+
+For the periodic transform P of~\cite{lines}, take six
+independent forms: the two end differences, the sum, the
+alternating sum and the two interior differences $a,b$.
+The interior four span the four interior entries and each
+end isolates a new entry. The seventh form $a+b$ belongs
+to the two-dimensional span of the differences. For the
+eight-form transform S, the six forms other than the two
+outer end differences span the four interior entries.
+The end differences again add two independent coordinates.
+Thus redundancy need not destroy the test. An issue mixing
+two of these subspaces must be charged to both or the
+subspaces merged, subject to the dimension limit.
+
+\paragraph{A quantitative test for evading the price.}
+Suppose every issue reads at most two distinct coordinates
+of a common vertical basis, with arbitrary mixing of tiles
+and horizontal positions within those coordinates. For each
+of the 15 ways to split the basis into groups of two and four,
+let $m_a$ count the issues reading both groups. Every such cut
+satisfies $I+m_a\ge27N$. An issue using two distinct basis
+coordinates crosses eight cuts, since either endpoint can
+join one of the four other coordinates in the smaller group.
+Writing $M$ for the number of such issues gives
+\[
+                     8M\ \ge\ 15(27N-I).
+\]
+Matching $26N$ therefore requires at least $\lceil15N/8\rceil$
+mixed issues. Matching the complete $330006$-tick schedule
+at $N=12288$~\cite{replay} requires at least 3319 mixed
+issues even if every nonmatrix cost is free and the clocks
+are equal. These are necessary conditions. They do not prove
+that paying for the mixing is sufficient.
+
+\paragraph{Scope.}
+If the only compatible group has dimension six, a single
+vertical probe cannot copy six independent coordinates to
+four outputs. The argument does not imply $27N$ for free
+fusion. The unrestricted projection bound is $22.5N$ rounded
+up. Also, a local issue need not be physically cheaper than
+a mixed one. Quantifying that difference requires a routing
+and timing model.
+
+\section{What survives on a continuous horizontal strip?}
+
+Let $n$ be the number of requested horizontal positions
+on a four-row output strip. Their input windows may overlap.
+Use the same full tap and common direction assumptions as
+above. For a vertical input subspace $X$ define
+\[
+  Y_X=\operatorname{span}\{T_w x:x\in X,\ w\in\R^3\},
+  \qquad p_X=\dim Y_X .
+\]
+On inputs restricted to $X$, at least $np_X$ ordinary issues
+must respond. Indeed, use only the first horizontal tap, vary
+its vertical filter and excite one input column at a time.
+The span of the resulting outputs is a copy of $Y_X$ at
+every requested position. One scalar return has only one
+spatial direction even across the synthesized filters.
+This reasoning needs no independence of overlapping windows.
+
+With direct observation groups as above and no crossing issues,
+$I\ge n\sum_a p_{X_a}$. Theorem~\ref{inject} gives
+$p_{X_a}\ge q_a$. If even one inequality is strict then
+$I\ge7n$. For $n=4N$ this is $28N$ against the constructed
+$26N$ split issues. Here $N$ counts consecutive blocks and
+says nothing about packing independent input records into
+a particular memory. A competitor tying the split count
+must therefore preserve dimension in every group or mix groups.
+
+\paragraph{Which groups preserve dimension?}
+Let $\mathcal P_d$ denote real polynomials of degree at most
+$d$ and identify coefficients with linear functionals.
+For $1\le q=\dim X\le3$, one has $p_X=q$ exactly when
+\begin{equation}\label{rec}
+        X^\perp=g\,\mathcal P_{5-q}
+        \quad\text{for some }0\ne g\in\mathcal P_q .
+\end{equation}
+This means every line in $X$ satisfies all the indicated
+shifts of the same linear recurrence, including the possibility
+of a zero leading or trailing coefficient. For $q=4$ the
+output dimension is always four.
+
+To prove the criterion, put $D=Y_X^\perp\subseteq\mathcal P_3$.
+If $p_X=q$, then $\dim D=m=4-q$.
+Unit taps give $D+tD+t^2D\subseteq X^\perp$.
+Adding a shift to any nonzero polynomial space increases
+dimension by at least one, by taking a polynomial of largest
+degree. Since $\dim X^\perp=m+2$, equality holds throughout,
+including $\dim(D+tD)=m+1$.
+
+Such a $D$ has the form $g\mathcal P_{m-1}$. This follows by
+induction, with the one-dimensional case immediate. For $m>1$
+the space $E=\{f\in D:tf\in D\}$ has dimension $m-1$
+because multiplication by $t$ identifies it with $D\cap tD$.
+Now $E+tE\subseteq D$ has dimension at least $m$, hence
+equals $D$. Apply induction to $E$. Since $D\subseteq\mathcal
+P_3$, the generator $g$ has degree at most $q$. This gives
+\eqref{rec}. Conversely that equation puts
+$g\mathcal P_{3-q}$ in $Y_X^\perp$, giving $p_X\le q$ and
+therefore equality.
+
+\paragraph{Raw input versus a change of basis.}
+With one group for each raw row, the six dimensions $p_X$
+are $1,2,3,3,2,1$. They count the output rows reached by a
+single input site. If each issue reads at most two raw rows,
+and $M$ issues read two distinct rows, \eqref{cross} gives
+\[
+                I+M\ge12n .
+\]
+Thus $I\le26N$ at $n=4N$ requires $M\ge22N$.
+This is a routing requirement for that input representation,
+not a bound on the number of wires. For example, grouping
+even and odd rows separately gives $p_X=4$ for each
+three-dimensional input space, so a program confined to
+one of those two groups per issue needs $8n$ returns.
+
+In contrast, choose six distinct real numbers $t_j$ and
+express each vertical input line in the basis
+$(1,t_j,\ldots,t_j^5)$. Each basis vector produces a
+multiple of $(1,t_j,t_j^2,t_j^3)$ under every vertical
+filter. All six one-dimensional restrictions now have
+$p_X=1$. The sum-of-dimensions bound falls to $6n$.
+This is an explicit escape from the strengthened count.
+It does not supply a byte-compatible implementation or
+prove that $6n$ issues are attainable.
+
+\section{A byte limit closes the scalar basis escape}
+
+The preceding example gives an escape over the reals.
+Now assume that the six vertical basis coordinates are
+fixed across the strip. Each ordinary issue reads only one
+of the six coordinates, but either of its two linear input
+features may combine that coordinate across arbitrary
+horizontal positions. The features presented to the multiplier
+must take integer values in $[-127,127]$ on every integer
+input of peak $D\ge11$. Linear gains after multiplication
+are free. The bound assumes no intermediate target.
+
+\begin{theorem}
+Under these scalar input restrictions the ordinary count
+is at least $8n$ on the horizontal strip. If all six
+one-dimensional input variations preserve dimension, it
+is at least $9n$.
+\end{theorem}
+\begin{proof}
+Write $p_i$ for the response dimension of each of the six
+coordinate variations. The bound $n\sum_i p_i$ suffices
+if at least two of them exceed one. It remains to examine
+five or six dimension-preserving variations.
+
+Every basis coordinate must be read somewhere. Otherwise a
+nonzero input in the corresponding variation is invisible
+despite having a nonzero response under some probe. Each
+multiplier input has integer coefficients on the original
+sites, by testing unit inputs. Consequently each vertical
+basis form has a primitive integer representative, and its
+dual input line admits a rational representative by inversion.
+
+By~\eqref{rec}, each dimension-preserving line is a
+geometric progression with rational ratio, up to scale,
+or the last coordinate axis. Indeed, the recurrence has
+degree at most one. A rational nonzero line determines its
+ratio from consecutive entries when the first is nonzero.
+The last axis is evaluation at infinity in homogeneous
+degree five. Distinct basis lines give distinct points.
+
+Consider any vertical basis form annihilating five such
+lines. As a degree-five homogeneous polynomial its primitive
+integer representative $f$ vanishes at those five rational
+projective points. Thus it is, up to sign, a product of
+five primitive integer linear factors, by Gauss's lemma.
+Write the factors as $a_jX-b_jY$. Then
+\[
+  \|f\|_1\ge \abs{f(\mathrm{i},1)}
+       =\prod_{j=1}^5\sqrt{a_j^2+b_j^2}
+       \ge 1\cdot1\cdot\sqrt{2}\cdot\sqrt{2}\cdot\sqrt{5}>4 .
+\]
+There are only two axes and two diagonal directions of
+length below $\sqrt5$. With a diagonal factor the coefficient
+sum is even modulo two, since $f(1,1)$ or $f(-1,1)$ vanishes.
+The absolute coefficient sum is then also even. Without a
+diagonal factor at least three lengths are at least $\sqrt5$.
+In both cases $\|f\|_1\ge6$.
+
+Any integer feature using this form on two horizontal sites
+has absolute coefficient sum at least 12, since each nonzero
+restriction is an integer multiple of the primitive form.
+The independent box permits magnitude $12D>127$. Hence
+each of the two product slots can read this coordinate at
+only one horizontal site.
+
+For a fixed such site, excite its dual line at that site only.
+If the site enters $s$ requested windows, the output span as
+the filter varies has dimension $sp_i$: the $s$ distinct
+horizontal taps have independent vertical filters and affect
+different output positions. At least $sp_i$ slots must see
+this site. No slot sees two sites, so summing over sites gives
+$3np_i$ slots, or at least $3np_i/2$ issues for this coordinate.
+
+With six dimension-preserving variations, every form has
+the five roots and this last bound sums to $9n$. With exactly
+five, the form for the remaining variation has the five roots
+and $p_i\ge2$. Its $3n$ issues together with the other five
+contributions of at least $n$ each give $8n$.
+\end{proof}
+
+All ten archived peaks in~\cite{lines} are at least 11.
+On the eight admitting the 26-issue split construction, a
+continuous strip of $N$ blocks therefore has an arithmetic
+separation of $26N$ versus at least $32N$ in this scalar
+competitor class. The split program uses a redundant seventh
+form and can pair different forms. The ordinary periodic
+program also mixes forms in a complex line. Neither is
+restricted to one of six scalar coordinates per issue.
+The proof prices this restriction and does not attribute
+the whole gap to a second return field.
+
+\begin{thebibliography}{4}
+\bibitem{projection} \textit{How many independent returns does a
+convolution need?} Core note 128. Projected dimension bound.
+\bibitem{ties} \textit{When final rounded codes force the entire
+affine map.} Core note 131. Identification on a finite input box.
+\bibitem{lines} \textit{Choosing the second convolution transform
+after the first.} Core note 140. Definitions of P and S.
+\bibitem{replay} \textit{Recycling two banks between tile and
+panel orders.} Core note 141. Cold schedule and clock condition.
+\end{thebibliography}
+\end{document}

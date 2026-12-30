@@ -156,6 +156,34 @@ issues per tile. The dispersed case needs at most four ordinary
 issues per tile. These are counts in the shared-direction model.
 No latency, trained accuracy or unrestricted routing follows.
 
+## Input variations after fusion
+
+[Proof](../notes/core/pricing-independent-input-variations-at-a-shared-output.pdf) · [TeX](../notes/core/pricing-independent-input-variations-at-a-shared-output.tex) ·
+[Final-code test](#when-final-codes-identify-a-row) · [Cold schedule](applications.md#retiled-spatial-service)
+
+Test the effect of independent input variations at the shared output.
+Charge each operation only where its input can vary. Count overlaps
+before adding costs. A filter of length k can preserve any selected
+subspace of dimension at most h in h valid output positions. The
+filter is an analytical probe obtained from a full-rank tap bank.
+
+For N independent 6×6 patches, allow arbitrary horizontal mixtures
+and error cancellation in a common-direction linear program.
+If each issue only sees one of several independent vertical observation
+groups of dimension at most four, 27N ordinary issues are necessary.
+One group can include redundant forms. No intermediate needs to be
+correct on its own. With at most two of six basis coordinates per
+issue, matching 26N requires at least ceil(15N/8) mixed issues.
+
+On a four-row strip, each group with response dimension exceeding its
+input dimension raises the spatial count. Dimension preservation in
+a group of size at most three requires a common linear recurrence.
+With one of six scalar basis coordinates per issue, integer byte inputs
+and activation peak at least 11, at least 32N issues are necessary
+for N adjacent 4×4 outputs. The split construction may use redundant
+and mixed forms. The ordinary periodic control also uses mixed forms.
+This bound alone cannot attribute a gain to a second return.
+
 ## Recycling banks between tile and panel order
 
 [Proof](../notes/core/recycling-two-banks-between-tile-and-panel-orders.pdf) · [TeX](../notes/core/recycling-two-banks-between-tile-and-panel-orders.tex) ·

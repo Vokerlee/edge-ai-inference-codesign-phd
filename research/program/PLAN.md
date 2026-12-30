@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can the required work of intermediate branches be deduced from a common final output, even when the compiler may cancel errors between branches?
-- **Known.** [The cold comparison](../applications.md#retiled-spatial-service) assumes separately correct line results. Requiring these by definition weakens the architecture argument.
-- **Next.** Seek an observable part of each branch that other paths cannot supply. Test a complete factorization, a redundant one and a cancellation counterexample. Apply the criterion to the staged spatial program.
-- **Stop.** Return to the final-code requirement. Keep only the costs that survive the new freedom and state the remaining fusion alternative.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Is the [26-issue count](../results.md#staged-line-programs) due to two destinations or the prepared activation forms?
+- **Known.** [Input variations](../results.md#input-variations-after-fusion) remove intermediate targets under limited mixing. The proposed front end can mix. Charging the competitor for that freedom would bias the comparison.
+- **Next.** Give an ordinary issue any two entries of the same prepared panel, with repetition, arbitrary weight coefficients and spatial directions. Seek a dual counting certificate or a matching program. Include a way to test another panel.
+- **Stop.** Separate fixed-panel conclusions from alternative transforms and unconstrained recomputation. Reassess the hardware argument before expanding the search.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Retiling separates staged programs. | Price service or relax fusion. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Readers and ties constrain work. | Deduce intermediate obligations. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Retiling separates staged programs. | Match the prepared panel. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Input groups survive fusion. | Price shared reads under slack. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Slack test passes on reused weights. | Test service independently. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
 | [V5 · Application](ASSESSMENT.md#v5) | Retiled service fits with port changes. | Check application need. |

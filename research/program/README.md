@@ -39,6 +39,8 @@ recovers a strict count against staged line programs on independent
 blocks. The result states where overlap breaks that claim.
 [Cold service](../applications.md#retiled-spatial-service) requires
 a wider sink and reuse of the addresses released by each read.
+[The final-output argument](../results.md#input-variations-after-fusion)
+removes intermediate accuracy assumptions under an explicit routing test.
 
 ### Which numerical target deserves an interface?
 

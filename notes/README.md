@@ -116,6 +116,7 @@ Step 138 prices the uncertainty left about a threshold when two words must serve
 Step 139 prices pooling across columns and shows how input placement can replace it.
 Step 140 lets both convolution engines retile and bounds staged line programs under joint batching.
 Step 141 derives the capacity and cold deadline for tile and panel order on two banks.
+Step 142 charges only input variations visible at the final output and prices mixing between groups.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -345,6 +346,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 139. [How input placement sets the width of a return group](core/how-input-placement-sets-the-width-of-a-return-group.pdf) · [TeX](core/how-input-placement-sets-the-width-of-a-return-group.tex) | A shared vector makes per-column costs nonadditive. One balanced permutation reduces the exact group width from eight to two. Another permits single fields for coarse shifts. |
 | 140. [Choosing the second convolution transform after the first](core/choosing-the-second-convolution-transform-after-the-first.pdf) · [TeX](core/choosing-the-second-convolution-transform-after-the-first.tex) | A mixed line transform gives 26 split issues. Ordinary staged programs need 30 for one block and at least 27 per independent block after batching. Horizontal overlap and fusion weaken the comparison. |
 | 141. [Recycling two banks between tile and panel orders](core/recycling-two-banks-between-tile-and-panel-orders.pdf) · [TeX](core/recycling-two-banks-between-tile-and-panel-orders.tex) | One resident group plus two spare records suffices at full rate. An explicit schedule prices input, output and weight traffic for 26 matrix issues per block. |
+| 142. [Pricing independent input variations at a shared output](core/pricing-independent-input-variations-at-a-shared-output.pdf) · [TeX](core/pricing-independent-input-variations-at-a-shared-output.tex) | A filter probe isolates reachable variations. Cancellation is free. On a continuous strip a recurrence and an integer width constraint distinguish scalar bases from mixed forms. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

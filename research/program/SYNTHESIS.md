@@ -33,6 +33,14 @@ margin. This is a conditional hardware proposal. It matters
 whether intermediate results are truly required or can cancel
 before reaching the observer.
 
+[An input-side alternative](../results.md#input-variations-after-fusion)
+allows cancellation. Probe the independent variations each issue can
+see and count work charged to more than one group. This brings the
+27N bound back under an input routing condition. The strongest
+remaining objection is that the split proposal itself can mix
+several vertical forms. An ordinary engine should receive the
+same prepared inputs when pricing a second destination.
+
 ## Which costs can share a budget?
 
 The central question is which hardware resources two operations
