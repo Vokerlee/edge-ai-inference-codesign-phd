@@ -30,8 +30,8 @@ for both favorable and unfavorable revisions.
 
 ## V1
 
-**Answer.** [Tap ranks](history/V1.md#v1-058) fix width.
-[Readers](history/V1.md#v1-057) can conflict.
+**Answer.** [Routes](history/V1.md#v1-059) change [width](history/V1.md#v1-058).
+[Readers](history/V1.md#v1-057) conflict.
 [Isolation](history/V1.md#v1-053) and
 [fixed forms](history/V1.md#v1-056) price returns.
 [Dense](history/V1.md#v1-054) ties change under
@@ -42,8 +42,8 @@ for both favorable and unfavorable revisions.
 [Coding](history/V1.md#v1-049) prices side memory.
 
 [Panels](history/V1.md#v1-048) share preload.
-[Unknown queries](history/V1.md#v1-047) share cost.
-[Two orders](history/V1.md#v1-045) set packet traffic. [Source](history/V1.md#v1-044)
+[Queries](history/V1.md#v1-047) share cost.
+[Orders](history/V1.md#v1-045) set packet traffic. [Source](history/V1.md#v1-044)
 can suffice. [A plan](../results.md#one-schedule-for-every-storage-cut)
 meets all cuts. [Late control](../results.md#when-an-address-can-replace-advance-information)
 uses disjoint omissions. [Compilation](../results.md#storage-and-traffic-in-one-program)
@@ -60,9 +60,9 @@ admit a packing test.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [groups](SERIES.md#information).
 
-**Missing.** Shared coefficients.
+**Missing.** Training transfer.
 
-**Reviewed through.** [V1-058](history/V1.md#v1-058).
+**Reviewed through.** [V1-059](history/V1.md#v1-059).
 
 ## V2
 

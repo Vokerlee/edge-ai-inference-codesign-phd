@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can per-column spatial routing substitute for splitting the reduction?
-- **Known.** [Tap ranks](../results.md#one-return-per-position) and [code stability](../results.md#width-at-the-clipped-reader) constrain a shared direction. Hardware could instead permit different output destinations on one issue.
-- **Next.** Price the broadcast inputs when each output lane can choose its own spatial basis. Hold the input groups and output budget fixed. Determine what weight structure permits a cheaper schedule.
-- **Stop.** A separating construction or a compiler equivalence settles the comparison. Reassess the argument before adding a device claim or testing a model.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can the [broadcast test](../results.md#independent-column-routes) constrain a trained upsampling convolution when routing is free?
+- **Known.** Routing alone can reverse a width decision on analytical filters. Tap spectra alone cannot decide it. No result here assumes the same offset pattern in a trained layer.
+- **Next.** Derive a certificate from the filter coefficients. Check the two-panel PixelShuffle producer in Swin2SR ×2 on the exact operator domain. Allow the compiler to regroup outputs and state what remains unpriced.
+- **Stop.** A verified obstruction, a feasible schedule or a precise failure to certify concludes this test. No image sweeps or additional models to repair a failed prediction.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Tap ranks fix the one-return width. | Price shared coefficients. |
-| [V2 · Unity](ASSESSMENT.md#v2) | One-code slack can change width. | Test routing freedom. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Routing changes the width threshold. | Test trained filters. |
+| [V2 · Unity](ASSESSMENT.md#v2) | One-code slack can change width. | Combine slack and routing. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | TinyViT preserves the quantized logits. | Establish service cost. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
 | [V5 · Application](ASSESSMENT.md#v5) | Static pairs tie the guard. | Price routing and service. |

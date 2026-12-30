@@ -7,6 +7,28 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Independent column routes
+
+[Proof](../notes/core/independent-column-routes-and-shared-activation-slots.pdf) · [TeX](../notes/core/independent-column-routes-and-shared-activation-slots.tex) ·
+[Two decisions](applications.md#steering-or-splitting) ·
+[Shared route](#one-return-per-position)
+
+At a saturated return port, each reader must receive a basis
+of its spatial outputs. This permits grouping several lanes
+for one reader in an issue. For each issue and input channel,
+contract the reader filters with their individual dual rows.
+The sum of the resulting column ranks over input channels
+prices the common activation broadcast exactly over a field
+with free feature generation.
+
+The first coefficient of a polynomial product appears at the
+sum of the first positions. Two readers can align those positions
+in at most as many input channels as repeat a difference of their
+filter offsets. Count coincident pairs and bound the number of
+distinct first positions from below. This gives a width obstruction
+without enumerating spatial bases. Translating polynomial variables
+makes it apply even when the original filters are dense.
+
 ## Width at the clipped reader
 
 [Proof](../notes/core/when-one-code-changes-the-matrix-width-decision.pdf) · [TeX](../notes/core/when-one-code-changes-the-matrix-width-decision.tex) ·

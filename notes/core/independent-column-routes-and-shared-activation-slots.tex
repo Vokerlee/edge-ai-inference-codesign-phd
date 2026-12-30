@@ -1,0 +1,300 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\setlength{\emergencystretch}{2em}
+\title{Independent column routes and shared activation slots\\
+\large When steering cannot substitute for a second reduction}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A matrix engine may steer its output lanes to different addresses.
+A proof that every lane must use one common spatial direction
+does not price this freedom~\cite{width}. We allow a different
+linear spatial reconstruction for every output channel, and even
+allow several physical lanes to serve the same channel in one issue.
+The remaining constraint is the set of input features broadcast
+to \emph{all} physical lanes. A rearrangement of filters changes
+the width decision while preserving every input channel's tap
+spectrum. We give both sparse and fully dense examples.
+
+\section{A saturated return interface}
+
+Consider $N$ independent $6\times6$ input blocks with $C$ channels.
+Each of $o$ output channels, called readers, needs $m=16N$
+positions of a valid $3\times3$ convolution. For each reader the
+response to at least one input channel is nonzero. Its $m$ shifted
+rows are therefore independent. Indeed the first nonzero coefficient
+of a filter, in lexicographic order, has a distinct first position
+in each shift. Work over the reals and require exact responses on
+a domain containing zero and unit input probes.
+
+One issue broadcasts $K$ scalar activation features to $o$ lanes.
+A feature may use any sites from one input channel. Each lane
+returns one weighted sum of the features. Its value may contribute
+along any fixed spatial direction within one assigned reader.
+Readers do not share returned scalars. Assignments, directions
+and coefficients are fixed before the input arrives. Addresses,
+weight changes and linear decoding are free in the issue comparison.
+
+At most $m$ issues provide at most $mo$ scalars. Each reader needs
+at least $m$ to span its output. Thus meeting this budget forces
+exactly $m$ scalar returns per reader and an invertible spatial
+basis for each. Applying its dual basis to the required response
+isolates the individual scalar messages. This remains true for
+nonlinear features, by differencing at zero.
+
+For one issue, index its messages by $a$. Let $j(a)$ denote
+the assigned reader and $f_a$ its dual spatial row. For input
+channel $c$, let $b_{ca}$ be the coefficient vector on all its
+pixels of this scalar response. In each block, $b_{ca}$ is the
+full convolution of the restricted $f_a$ with the tap array
+$w_{c,j(a)}$. This is a coefficient identity obtained by adding
+the position and tap indices.
+
+\begin{lemma}\label{cost}
+For fixed dual bases and assignments, a necessary broadcast width
+for each issue is
+\[
+           K\ \ge\ \sum_{c=1}^C \rank [\,b_{ca}\,]_a .
+\]
+It is sufficient when arbitrary real linear features are available
+within a channel.
+\end{lemma}
+\begin{proof}
+Probes in channel $c$ can change only its assigned features.
+The response matrix factors through that many scalar values.
+Conversely broadcast a basis of the column space for each
+channel as linear input features. Each lane uses its coordinates
+in these bases. The dual reconstructions finish the program.
+\end{proof}
+
+\section{A collision test requiring no search over spatial bases}
+
+Represent a spatial array by its coefficient polynomial in
+two variables. A product represents full convolution. In each
+block order coefficients lexicographically after an optional
+translation of the polynomial variables. Translation is an
+invertible change of coordinates and preserves products.
+Use the block index first when ordering multiple blocks.
+Write $\tau_{cj}$ for the first exponent pair of a nonzero filter
+and $\lambda_a$ for the first block and exponent pair of $f_a$.
+The first position of $b_{ca}$ is
+\[
+     \lambda_a+\tau_{c,j(a)}
+\]
+where the block index is unchanged. Vectors with distinct first
+positions are independent.
+
+Select a set of readers whose filters are nonzero in all input
+channels. Suppose any two distinct selected readers $j,k$ satisfy
+\[
+ \#\{c:\tau_{cj}-\tau_{ck}=v\}\ \le\ B
+            \qquad\text{for every integer pair }v.             \tag{1}
+\]
+The bound $B$ measures how many input channels can align two
+messages by choosing their relative spatial offsets once.
+
+\begin{theorem}\label{collisions}
+With $h$ selected readers, any program meeting the $m$-issue
+budget satisfies, for each positive integer $q$,
+\[
+ K\ge\left\lceil
+ \frac{Cqh-B\binom h2}{\binom{q+1}2}
+ \right\rceil .
+\]
+\end{theorem}
+\begin{proof}
+Some issue sends at least $h$ messages to the selected readers,
+by averaging over the $mh$ messages. Keep $h$ of them. Within
+a reader the dual rows are independent, so put the retained
+ones in row echelon form. This preserves the response rank
+in every channel, since that reader uses the same filter in
+each of its messages. Messages within that reader now have
+distinct first positions.
+
+For a fixed channel $c$, let $d_c$ be the number of occupied
+first positions and let $P_c$ count unordered pairs of messages
+sharing a first position. By (1), $\sum_c P_c\le B\binom h2$.
+For any integer occupancy $s\ge1$,
+$\binom{s}{2}\ge qs-\binom{q+1}{2}$ because
+$(s-q)(s-q-1)\ge0$. Summing over the occupied positions gives
+$P_c\ge qh-\binom{q+1}{2}d_c$. Use Lemma~\ref{cost} and sum
+$d_c$ to obtain the bound.
+\end{proof}
+
+\paragraph{A common assignment rule for both examples.}
+Use $C=64$, $o=128$ and nine labels $t\in\{0,1,2\}^2$.
+Repeat each label fourteen times and append two more copies of
+$(0,0)$. A label specifies a two-dimensional filter index.
+In the aligned bank the index is $t$ in every input channel.
+In the dispersed bank use
+\[
+         A_{a,b}t\bmod 3,\qquad
+ A_{a,b}=\begin{pmatrix}a&-b\\ b&a\end{pmatrix},
+ \qquad (a,b)\in\{0,1,2\}^2\setminus\{(0,0)\}.
+\]
+Assign each of the eight matrices to eight channels.
+Every matrix is invertible modulo three since $a^2+b^2$ is
+nonzero there. It fixes the zero label. Within each channel
+the two banks thus differ by a permutation of the columns,
+preserving the entire singular spectrum. Individual signs
+may also vary.
+
+Select one reader from each label. For any nonzero label
+difference $v$, the map $(a,b)\mapsto A_{a,b}v\bmod3$
+is invertible by the same determinant calculation. If the
+filter index gives its first exponent pair, any integer
+difference between two readers occurs in at most eight
+channels. Hence (1) holds with $B=8$. Inserting $h=9$ and
+$q=2$ into Theorem~\ref{collisions} gives
+\[
+            K\ge (64\cdot18-8\cdot36)/3=288 .
+\]
+Integrality sharpens the bound. Here $P_c\ge14-2d_c$.
+for $d_c\le4$ use $P_c\ge18-3d_c$, and for $d_c\ge5$
+use $P_c\ge9-d_c$. Therefore
+\[
+      K\ge\sum_c d_c\ge(64\cdot14-8\cdot36)/2=304 .       \tag{2}
+\]
+
+\section{When different addresses are sufficient}
+
+First give each filter exactly one tap of magnitude seven at
+its assigned index. No variable translation is needed in (2).
+For the dispersed assignment even independent linear bases
+cannot meet the deadline at $K=256$.
+
+\begin{theorem}
+The aligned single-tap assignment has minimum width $192$
+under independent reader routing. Address permutations suffice.
+\end{theorem}
+\begin{proof}
+Partition the $6\times6$ input grid by coordinates modulo four.
+There are sixteen classes. Four have four sites each, eight
+have two, and four have one. Every translated $4\times4$ output
+grid for a fixed tap selects exactly one site from every class.
+An issue per class would require up to four input sites per
+channel. Pair each four-site class with a singleton. Split the
+four into two pairs and broadcast each pair with the singleton
+in a separate issue. The reader selects its required site in
+one issue and the singleton in the other. The other eight
+classes each need one issue. This gives sixteen issues with
+at most three sites per channel, and $3\cdot64=192$ slots.
+Each reader scatters its results to the correct positions.
+
+For necessity, in any issue the rank in Lemma~\ref{cost} is
+the same in all channels. All filters have identical shifts
+across channels and differ at most by nonzero scalar factors.
+Across all issues for one input channel the columns span the
+entire $36N$-dimensional pixel space. Each reader has a basis
+on its translated $4\times4$ window per block, and all nine
+translations together cover every pixel. Thus some issue has
+rank at least $\lceil36N/(16N)\rceil=3$ simultaneously in
+every input channel.
+\end{proof}
+
+\section{A fully dense pair of banks}
+
+The separation need not rely on zero taps. In one variable $z$
+set
+\[
+ p_0=1+z+z^2,\qquad
+ p_1=(1-z)(1+2z),\qquad p_2=(1-z)^2 .
+\]
+For index $(a,b)$ use $p_a(x)p_b(y)$ up to sign. Every one
+of its nine coefficients is nonzero and of magnitude at most
+four. After substituting $z=1+u$, the first exponents of the
+three polynomials are zero, one and two. Thus the index is
+again the first exponent pair in these coordinates, so (2)
+still holds for the dispersed bank.
+
+For the aligned bank the following four one-dimensional issues
+each need only two features. A polynomial denotes a dot product
+of its coefficients with six samples. In column $j$ of the
+last three columns the entry is the dual spatial polynomial
+$f_j$ of degree at most three. Its product with $p_j$ is
+one of the two broadcast features. Write $a=1+2z$.
+
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+First feature & Second feature & $f_0$ & $f_1$ & $f_2$\\
+\midrule
+$p_0p_2$ & $p_1$ & $p_2$ & $1$ & $p_0$\\
+$zp_0p_2$ & $z^3p_1$ & $zp_2$ & $z^3$ & $zp_0$\\
+$p_2a$ & $p_0$ & $1$ & $1-z$ & $a$\\
+$zp_2a$ & $zp_0$ & $z$ & $z(1-z)$ & $za$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each dual column is a basis. For $p_0$ use leading degrees,
+and for $p_1$ subtract successive powers. In the last column
+a linear relation would equate a linear multiple of $p_0$ to
+a linear multiple of $a$. The two polynomials are coprime
+and $p_0$ has degree two, forcing both multipliers to vanish.
+Take the tensor product of the table with itself. Sixteen
+issues suffice, each with four features per channel, at width
+$256$. Each reader now needs its own fixed linear inverse.
+The largest coefficient absolute sum of a feature in the table
+is six, attained by $p_2a=1-3z^2+2z^3$. For activation magnitude
+at most three the two-dimensional features therefore fit signed
+bytes since $3\cdot6^2=108$. The lanes only select and sign
+features for this aligned construction.
+
+\section{The interface decision}
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Family & Shared direction & Independent routes & Split at 256\\
+ & minimum width & width at deadline & issues per block\\
+\midrule
+Single tap, aligned & 576 & 192 & 16\\
+Single tap, dispersed & 576 & $\ge304$ & 16\\
+Dense, aligned & 576 & $\le256$ & 16\\
+Dense, dispersed & 576 & $\ge304$ & 16\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The common-direction threshold follows from~\cite{width} since
+each input channel has tap rank nine. Both filter bases span all
+nine taps, as seen from their distinct first exponents.
+For all four families the 32-direction program~\cite{ordinary}
+executes two independent sums of 128 products each per issue.
+Two 16-bit residues suffice for 128 outputs in a 512-byte return
+under the magnitude bounds of~\cite{width}. Here use input peaks
+seven for single taps and three for dense filters.
+
+These are issue and feature counts. The sparse aligned control
+needs only independent addresses. Buffering a tile of 128
+32-bit coordinates for sixteen positions costs 8192 bytes and
+one write to each of 128 separate channel banks per issue.
+The dense control also needs input forms and reader-specific
+inverse arithmetic. Their cost, the clock and the storage ports
+are separate from the rank comparison. The lower bound allows
+free steering but excludes sharing an output scalar across
+readers, mixing channels before broadcast, and nonlinear decoding.
+The leading-position argument uses exact sums. Approximate
+outputs under clipping need a stability test of their own,
+as in the shared-direction case~\cite{tolerance}.
+
+\begin{thebibliography}{3}
+\bibitem{width} \textit{When one matrix return per position is possible.}
+Core note 149. Common-direction theorem and byte construction.
+\bibitem{ordinary} \textit{A single-return construction for dense
+spatial blocks.} Core note 133. Two-product spatial directions.
+\bibitem{tolerance} \textit{When one code changes the matrix width
+decision.} Core note 150. Joint errors for a shared spatial basis.
+\end{thebibliography}
+\end{document}

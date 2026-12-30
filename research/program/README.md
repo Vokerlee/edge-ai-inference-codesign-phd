@@ -91,6 +91,10 @@ the matrix engine. The sum is the exact minimum ordinary width
 over a field. [The same byte port](../applications.md#free-preparation-at-64-channels)
 can therefore need two destinations at 64 independent channels
 and admit one with free 32-channel mixing.
+If [each lane can steer](../results.md#independent-column-routes),
+the activation slots must still serve all readers together.
+[Two assignments](../applications.md#steering-or-splitting) have
+identical channel spectra but permit different hardware choices.
 
 [Spatial correlation](../results.md#spatial-directions-per-issue)
 requires ten or eleven ordinary issues versus eight split for
