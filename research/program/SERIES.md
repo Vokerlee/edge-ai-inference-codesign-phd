@@ -128,6 +128,8 @@ counts, or even equal scalar and unrestricted block ranks, can miss
 a [change of destination](history/V4.md#v4-041) forced by a bounded
 operand. A compiler can sometimes [retile](history/V1.md#v1-055)
 or [recompute](history/V1.md#v1-054) to remove that requirement.
+[Pairing guarantees](history/V2.md#v2-227) require both the source
+incidence and the permissions to group requests.
 
 **Basis.** [Graph conditions](../../notes/supporting/graphs-preserving-resource-requirements.tex)
 and [device comparison](METHODS.md#when-one-graph-can-represent-another-in-a-device-comparison)

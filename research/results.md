@@ -7,6 +7,30 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Shared activations and the links needed for paired projections
+
+[Proof](../notes/core/shared-activations-and-the-links-needed-for-paired-projections.pdf) · [TeX](../notes/core/shared-activations-and-the-links-needed-for-paired-projections.tex) ·
+[Graph comparison](applications.md#a-path-with-two-different-pairing-guarantees)
+
+A request reads m = 2h+1 vectors and can share one source with a
+permitted partner. The controller chooses a legal scale, then the
+scale vector alone selects arbitrary singleton and pair programs.
+Local fields feed 2C signed-byte products per issue. A byte reader
+with a late bias identifies independent variations even at unequal
+steps. One pair saves exactly one issue if the steps agree, zero
+otherwise. The best worst case is (h+1) issues per request less
+the smallest maximum matching on equal labels obtainable by taking
+maxima on the sources.
+
+The [incidence operation](../literature/papers/2014-sebastian-morphological-filtering.md)
+and [bipartite cover theorem](../literature/papers/1931-konig-graphs-matrices.md)
+are established tools. The numerical witnesses restrict which labels
+the adversary can force. In bipartite graphs the saving is the fewest
+requests to delete so sources can expose the rest in at most K
+independent layers, where K depends on the allowed activation error.
+Returns cannot cross groups. The proof does not price buffering or
+ensure the worst case is typical.
+
 ## When retaining activations can hide weight delivery
 
 [Proof](../notes/core/when-retaining-activations-can-hide-weight-delivery.pdf) · [TeX](../notes/core/when-retaining-activations-can-hide-weight-delivery.tex) ·

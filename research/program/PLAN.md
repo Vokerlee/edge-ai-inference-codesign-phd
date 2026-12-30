@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does the dependency graph itself force a saving from dispatch on quantizer labels? The [strip decision](derivations/mixing-strip-requests.md) used a line of sliding windows.
-- **Known.** [An exact local program](history/V1.md#v1-076), [tag dispatch](history/V2.md#v2-226) and [cold delivery](history/V5.md#v5-054) now give one complete comparison. The fragile assumption is the geometry of which inputs can set more than one label.
-- **Next.** Separate the graph of accessible inputs from the graph of allowed pairs. Seek an exact criterion for when a controller can always find compatible work. Test it on a branching family and a counterexample to prediction from pair edges alone.
-- **Stop.** A constructive graph criterion or an explicit limitation of the reduction. Do not start another port refinement or run network sweeps.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can a running accumulator reduce work beyond every disjoint pairing when activations remain local?
+- **Known.** [The grouped theorem](history/V2.md#v2-227) includes arbitrary programs inside each pair. A request used by many neighbours still participates in at most one pair.
+- **Next.** Let each issue reach a leaf, a centre or both. Compare the best legal count with disjoint pairs. Charge all corrections including those that restore the shared output.
+- **Stop.** A sharp separation or a simulation by pairing. Do not infer a latency gain from a lower issue count.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Ten local issues are exact. | Program selection. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Dispatch can recover issues. | General graph support. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Local strip cost is exact. | Shared accumulation. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Sources determine usable pairs. | Larger groups. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Grouped rank predictions hold. | Check numerical quality. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Two ranks miss byte grouping. | Wider codes. |
 | [V5 · Application](ASSESSMENT.md#v5) | Prefix hits price banks. | Transfer to other graphs. |

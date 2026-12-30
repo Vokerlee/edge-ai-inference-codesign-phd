@@ -26,6 +26,10 @@ uses more products and fewer whole returns than a shared grid.
 can also replace a data connection with a label comparison and waiting.
 [Useful early hits](../results.md#when-retaining-activations-can-hide-weight-delivery)
 then determine what weight storage can meet the revised deadline.
+[Beyond strips](../results.md#shared-activations-and-the-links-needed-for-paired-projections),
+distinguish which requests read a source from which can share a return.
+On a grid only a common maximum is forced. With three levels, a single
+missing link can lose the entire guaranteed saving.
 
 ## What changes when the meeting point moves?
 

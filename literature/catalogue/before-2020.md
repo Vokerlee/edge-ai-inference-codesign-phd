@@ -232,6 +232,7 @@
 | 2014 | [Zero overhead block floating point implementation in CPU's](../papers/2014-padaki-hardware-range-monitor.md) | [04](../topics/04-dynamic-activation-quantization.md) · [06](../topics/06-range-prediction-and-tracking.md) · [12](../topics/12-adaptive-execution-control.md) · [15](../topics/15-accelerator-memory-and-execution.md) |
 | 2014 | [On products and powers of linear codes under componentwise multiplication](../papers/2014-randriambololona-code-powers.md) | [04](../topics/04-dynamic-activation-quantization.md) |
 | 2014 | [Mathematical Morphology on Hypergraphs Using Vertex-Hyperedge Correspondence](../papers/2014-sebastian-hypergraph-morphology.md) | [12](../topics/12-adaptive-execution-control.md) |
+| 2014 | [Morphological filtering on hypergraphs](../papers/2014-sebastian-morphological-filtering.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2014 | [Democratic Representations](../papers/2014-studer-democratic-representations.md) | [04](../topics/04-dynamic-activation-quantization.md) · [12](../topics/12-adaptive-execution-control.md) · [13](../topics/13-end-to-end-quality.md) |
 | 2014 | [Inapproximability of Treewidth, One-Shot Pebbling, and Related Layout Problems](../papers/2014-wu-layout.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
 | 2015 | [On Sketching Quadratic Forms](../papers/2015-andoni-sketching-quadratic-forms.md) | [09](../topics/09-adaptive-low-rank-computation.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
