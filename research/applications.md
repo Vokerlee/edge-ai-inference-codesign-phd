@@ -8,6 +8,21 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## One matrix boundary for two readers
+
+[Width proof](results.md#two-spatial-residues-through-one-ordinary-adder) · [Scale mode](results.md#a-scale-change-inside-an-integer-accumulator) · [Convolution](../notes/core/choosing-the-second-convolution-transform-after-the-first.pdf)
+
+At a 128-product boundary a 32-bit path can recode the first partial
+and continue ordinary additions. Binary gains need no side data.
+For two spatial residues, use 14 matched pairs of large forms and
+12 pairs ending in a small form. Two data bits per column and row
+in flight cost 4096 bytes over a 128 by 128 suffix at full occupancy.
+Unrestricted ordering can require 6144 bytes. Both return 512 bytes
+per issue. This worst-case width is for a uniform column interface
+with no intercolumn code and no recoding during the suffix. A
+different adder, extra access to earlier responses or independent
+half-array outputs changes the comparison.
+
 ## Four output tiles with independent visit orders
 
 [Argument](results.md#when-output-tiles-can-share-a-scale-obstruction) · [Integer certificates and failed checks](https://github.com/Vokerlee/tensor-inference-experiments/blob/8c9ae51ac28ab6e125322d38dadafe712497f646/reports/statistics/2026-12-30-tile-bounds/README.md)

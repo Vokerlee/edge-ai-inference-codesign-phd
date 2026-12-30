@@ -1,0 +1,305 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\title{Two spatial residues through one ordinary adder\\
+\large Why a compiler pairing changes the required internal width}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A byte matrix engine can accept two blocks of 128 products and
+return one 32-bit word per output column. In one application
+the receiver needs a weighted sum of the two partials. In another
+it must send them in different spatial directions. Even when both
+answers fit the same return port, the information required along
+the remaining rows of the array can differ. We determine this
+difference for a fixed family of transformed convolutions.
+
+\section{An unchanged addition path}
+
+For one output column let $x$ and $y$ denote the signed sums of
+the first and second blocks. The controller knows the two weight
+vectors, the public mode and the ordering, but sees no other input
+data. At the boundary, an encoder of $x$ writes a $w$-bit word
+$A(x)$ and one of $B$ tags $b(x)$. The second block adds each
+product unmodified, with wraparound and no saturation. Its final
+decoder sees only
+\[
+           \big((A(x)+y)\bmod 2^w,\ b(x)\big).
+\]
+The tag passes unchanged. No other column or previous issue can
+supply information. A uniform path requires $\lceil\log_2 B\rceil$
+extra bits per column. This measures data state during the second
+block. The endpoints, mode delivery and the work to produce $x$
+are separate.
+
+For a prescribed reader $f(x,y)$ let $Y_x$ denote the attainable
+continuations at prefix $x$. Put the label $f(x,y)$ at position
+$y\bmod 2^w$ for each $y\in Y_x$. All positions lie on a circle
+of size $2^w$. If one position already has contradictory labels
+the interface is impossible. Otherwise assign each such labelled
+set a translation $A(x)$ and one of $B$ circles.
+
+\begin{lemma}
+An exact implementation exists if and only if translated sets on
+the same circle agree on every common position.
+\end{lemma}
+\begin{proof}
+A conflicting position forces one observed state to give two
+answers. Conversely decode each occupied position to its common
+label. This also covers noninterval continuations and arbitrary
+nonlinear endpoints.
+\end{proof}
+
+Let $m=65535$. For the spatial reader
+$f(x,y)=(x\bmod m,y\bmod m)$, pick a set $R$ of prefixes with
+different first residues. Regardless of repeated second residues,
+\[
+              \sum_{x\in R}\abs{Y_x\bmod 2^w}\ \le\ B\,2^w.       \tag{1}
+\]
+Different first labels require disjoint positions. Translation
+cannot merge distinct positions of a single set. Counting just the
+number of answers misses this second restriction.
+
+\newpage
+\section{A reader that needs only one sum}
+
+For comparison, let $f(x,y)=x+2y$ and assume the prefix and final
+value fit signed $w$ bits. Write $x=2z+r$ with $r\in\{0,1\}$ and
+put $H=2^{w-1}$. Initialize $A(x)=(z+rH)\bmod 2^w$.
+The low $w-1$ bits of the final word, read as signed, give
+$u=z+y$. The high bit, toggled when $u<0$, recovers $r$.
+This realizes the weighted sum without any data tag~\cite{scale}.
+At 112 products per half of magnitudes at most $127\cdot7$, even
+20 bits suffice for the four combinations of gains one and two.
+
+\section{A reader that needs two spatial directions}
+
+Take a $6\times6$ integer patch in each of 128 channels and a
+$3\times3$ filter per channel and output column. Let $D$ be the
+input peak and $W$ the sum of absolute tap values over all
+channels for one output. Require
+\[
+        D\le15,\qquad \abs{\text{tap}}\le7,\qquad DW\le32767.
+\]
+Every direct spatial output fits the symmetric signed range.
+The P/S transform~\cite{spatial} reconstructs the $4\times4$
+output using sums and divisions by powers of two. Thus it can
+operate modulo $m$, since two is invertible there. Recover the
+signed representative before any nonlinear operation. Each
+transformed dot needs one 16-bit residue at the return port.
+
+For clarity the following rows specify the entire input panel.
+A string of signs on a given support means coefficients in
+increasing index order. All omitted coefficients are zero.
+The two sign choices in a row are taken together.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+Type & Activation line form & Weight line form\\
+\midrule
+P, small & $x_0-x_4,\ x_5-x_1,\ x_1-x_3,\ x_2-x_4$
+         & $w_0,\ w_2,\ w_0-w_2,\ w_1$\\
+P, large & $++++,\ {+}{-}{+}{-},\ {+}{+}{-}{-}$ on $1,2,3,4$
+         & $+++,\ {+}{-}{+},\ {+}{-}{-}$ on $0,1,2$\\
+S, ends  & $x_j-x_{j+2},\ x_{j+3}-x_{j+1}$
+         & $w_0,\ w_2$\\
+S, middle & $x_{j+2}\pm x_{j+1}$ & $w_0\pm w_1+w_2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For S use both $j=0$ and $j=2$. Take vertical P followed by
+horizontal P for each small row and horizontal S for each large
+row. Each two-dimensional form is the outer product of the
+corresponding line coefficients. Each dot sums products of the
+resulting activation and weight forms over channels. There are
+16 activation forms of support four and 36 of support eight.
+All fit in signed bytes, as do the transformed weights.
+
+A program pairs these 52 dots in any order, common to the 128
+output columns, after seeing all weights but before seeing the
+patch. Each of the 26 issues must deliver the two assigned residues
+individually. This excludes changing the panel or combining several
+issues before decoding.
+
+\newpage
+\section{An exact width after software pairing}
+
+\begin{theorem}
+Over the stated family of filters, a 32-bit addition path needs
+exactly two extra data bits per column in the worst case, with
+optimal common pairing. A fixed poor pairing can require three.
+\end{theorem}
+
+\begin{proof}
+\textit{Upper bound.}
+For a pair with a support-four member, use that member second.
+Then $\abs y\le4DW<2^{17}$. For the other pairs we will ensure
+that both activation supports coincide and both weight supports
+coincide, ignoring signs. In this case $x\equiv y\pmod2$.
+Also
+\[
+                        \abs x+\abs y\le8DW.
+\]
+Indeed the two activation sign vectors on their common support
+are orthogonal. Within the table, different large P rows are
+orthogonal, as are the two middle S rows on the same strip.
+There are four agreements and four disagreements in the outer
+products. Thus for the two activation values $u,v$ in each channel,
+$\abs u+\abs v=\max(\abs{u+v},\abs{u-v})\le8D$. Both weight
+values are bounded by that channel's sum of absolute taps.
+Sum over channels.
+
+Write $r=x\bmod m$ in $0,\ldots,65534$. The following encodings
+reserve two tag bits for the high bits of $r$.
+\begin{itemize}
+\item For a small second form write $2^{18}(r\bmod2^{14})+2^{17}$.
+After addition the low 18 bits hold $y+2^{17}$. The rest
+and the tag give $r$.
+\item For a matched pair write, modulo $2^{32}$,
+\[
+  2^{19}\big(\lfloor r/2\rfloor\bmod2^{13}\big)
+       +2^{18}+x+(r\bmod2).
+\]
+After addition the low 19 bits hold $2^{18}+x+y+(r\bmod2)$
+without a final carry or borrow, since $\abs{x+y}\le262136$.
+Their low bit gives $r\bmod2$. The upper field and the tag
+complete $r$. Subtract the bias and the low bit to obtain
+$x+y$, then subtract $r$ modulo $m$ to obtain the second residue.
+No assumption on the parity of the signed representative of $r$
+is needed.
+\end{itemize}
+
+Group support-eight forms by their two unsigned supports.
+For small vertical P and large horizontal P there are four groups
+of three. For large vertical P and horizontal S there are four
+end groups of three and two middle groups of six. Pair within
+each group, leaving eight singles. Pair these with eight small
+forms and pair the remaining eight small forms among themselves.
+Thus 14, 8 and 4 issues of the three kinds suffice.
+
+\newpage
+\noindent\textit{Lower bound against arbitrary pairing.}
+We build one bank of filters before the compiler chooses any
+pairing. Since $36>16$, at least one pair consists of two large
+forms. Denote the two activation rows by $U,V$ and the weight
+rows by $X,Y$ in their chosen order. Two facts follow from
+the table.
+\begin{enumerate}
+\item Distinct large activation rows have either the same support
+and orthogonal signs, or at most four common sites. For two
+different supports of sizes $2\times4$ the two-site axes intersect
+in at most one position. The $4\times2$ case is symmetric.
+Crossing the two shapes gives at most $2\times2$ common sites.
+\item The support of $Y$ contains a full horizontal line in
+one of the three filter rows, or a full vertical line in column
+0 or 2. Hence one of ten templates matches $Y$ on two taps.
+Take the first two positions of any of these five lines and
+allow either relative sign.
+\end{enumerate}
+
+Use $D=15$. Prepare one output column for each of nine possible
+single taps and ten templates, a total of 90 columns, zeroing
+the remaining columns. For the selected pair, consider the column
+whose single tap lies in $X$ and whose template matches $Y$.
+In channels 1 through 39 set the single tap to seven, and in
+channel 40 to one. In channels 41 through 127 set the two template
+taps to magnitude seven with the prescribed relative sign.
+Use just the first template tap at magnitude one in channel 128.
+The column has $W=274+1219=1493$, within the required envelope.
+
+In the first 40 channels $U$ takes every integer from $-120$
+through 120 independently per channel. The unit tap bridges
+the spacing of seven, so $x$ can fill $[-32880,32880]$ if the
+other channels give $U=0$. Fix one such first-group input for
+each of $m$ distinct first residues. This also fixes its
+contribution to $y$.
+
+In the other channels impose $U=0$. Then $V$ can still attain
+every even integer in $[-120,120]$. For equal supports, the
+sums on the agreement and disagreement sets can be opposite
+integers of any magnitude up to 60 in the signs of $U$. For
+different supports, choose $V$ freely, then offset the common
+contribution to $U$ on at least four private sites.
+The template gives coefficients of magnitude 14 and the last
+channel gives one. Dividing the even values by two, the last
+channel bridges the gaps of 14. Consequently at least
+$120\cdot1219+1=146281$ distinct suffix values occur for
+each fixed prefix. Their span is smaller than $2^{32}$.
+By (1),
+\[
+             65535\cdot146281>2\cdot2^{32}.
+\]
+One tag bit is insufficient even if the encoder and decoder are
+chosen separately for each column after pairing.
+
+\newpage
+\noindent\textit{A pairing costing an additional bit.}
+Take the all-positive large vertical P row and the positive middle
+S row in each strip. Both weight forms sum all nine taps.
+The two activation supports are disjoint. In 127 channels choose
+three taps of values $7,7,3$ and in one channel a single unit tap.
+Then $W=2160$, $DW=32400$. Each dot independently fills all
+integers in $[-259200,259200]$. A unit coefficient bridges the
+spacing of 17. Now
+\[
+             65535\cdot518401>7\cdot2^{32}.
+\]
+Eight tags suffice for every pairing. For an arbitrary suffix,
+$\abs y\le8DW<2^{18}$. Put $2^{18}$ in the low 19 bits,
+13 bits of $r$ above it, and the remaining three in the tag.
+This proves the last assertion.
+\end{proof}
+
+\section{A hardware choice and its limits}
+
+The change to an ordinary chain consists of boundary encoding,
+a small delay path and decoding before the spatial return.
+For 128 columns and 128 further rows, two bits carried for every
+in-flight sum occupy $128\cdot128\cdot2/8=4096$ bytes at full
+occupancy. An arbitrary pairing with three bits gives 6144 bytes.
+These are data bits only. The construction avoids a second full
+accumulation path. Neither number includes the control path,
+endpoint arithmetic, routing or any buffering needed to reorder
+the streams.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Reader & Added bits per lane at $w=32$ & Key requirement\\
+\midrule
+Binary scale gains & 0 & One signed sum fits\\
+Two residues, free pairing & 2 in the worst case & Match supports\\
+Two residues, arbitrary order & 3 in the worst case & Allow a large suffix\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All three cases use the same unmodified suffix additions.
+The paired mode still returns two 16-bit fields. At 128 columns
+this is 512 bytes per issue. A change of issue order can change
+weight delivery, buffering and the time when the spatial reader
+can start. The width theorem does not transfer a previous
+execution time to the new order. It also does not rule out
+a cheaper design that changes the addition rule, shares tags
+across output columns, or needs only final pixels rather than
+the two named residues.
+
+\begin{thebibliography}{2}
+\bibitem{scale} Core note 178, \emph{A scale change inside an integer
+accumulator}. Modular encoding for a weighted sum.
+\bibitem{spatial} Core note 140, \emph{Choosing the second convolution
+transform after the first}. Line identities, directions and
+return contract for the P/S panel.
+\end{thebibliography}
+\end{document}

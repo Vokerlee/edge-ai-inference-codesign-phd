@@ -19,6 +19,9 @@ against the floating reference on both blocks. The
 optimizes selected bit losses and omissions under the same capacity.
 [Resident variants](../applications.md#one-integer-word-or-another-resident-panel)
 compete with a reversible scale change inside one accumulator.
+[Changing its reader](../results.md#two-spatial-residues-through-one-ordinary-adder)
+from one weighted sum to two spatial directions prices the information
+that must survive ordinary additions.
 [The catalogue bound](../results.md#how-many-weight-configurations-serve-changing-activation-groups)
 prices both joint and independently selected alternatives.
 [The visit law](../results.md#from-scale-configurations-to-panel-visits)

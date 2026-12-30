@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can one change at an integer accumulator boundary support both scale changes and two independent spatial results?
-- **Known.** [The scale construction](../results.md#a-scale-change-inside-an-integer-accumulator) needs a weighted sum. The 52-form convolution needs two residues. Two 16-bit return fields do not imply that one 32-bit accumulator suffices.
-- **Next.** Price information that must bypass an unchanged suffix adder. Let software reorder the convolution terms. Require an attainable filter witness and a matching program or name the gap.
-- **Stop.** Keep the same input forms and bound direct output magnitude. Separate endpoint storage from precision along the adder, output bandwidth and timing.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can extra recoding operations remove internal storage while keeping ordinary product additions?
+- **Known.** [The two-residue result](../results.md#two-spatial-residues-through-one-ordinary-adder) fixes a single recoding point. A compiler can change the order. The accelerator could also change the number of such points.
+- **Next.** Derive a capacity condition for independent segments, then challenge it on the coupled input panel. Test a checkpoint after every product as a competing solution before proposing extra bits.
+- **Stop.** Require a general law, a valid construction and a failure case. State which output and adder changes bypass the limitation. No timing inference.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | A family gives a compatibility law. | Allow separate input programs. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Readers set return requirements. | Price the accumulator state. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Schedules and readers price state. | Allow repeated recoding. |
+| [V2 · Unity](ASSESSMENT.md#v2) | One adder supports two readers. | Price changes in delivery. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Scale fit predicted, quality missed. | Compare final quality. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Two banks change the catalogue. | Check competing realizations. |
 | [V5 · Application](ASSESSMENT.md#v5) | Ordering survives shared inputs. | Cost independent preparation. |

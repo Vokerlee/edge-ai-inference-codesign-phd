@@ -7,6 +7,20 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Two spatial residues through one ordinary adder
+
+[Proof](../notes/core/two-spatial-residues-through-one-ordinary-adder.pdf) · [TeX](../notes/core/two-spatial-residues-through-one-ordinary-adder.tex) ·
+[Boundary design](applications.md#one-matrix-boundary-for-two-readers)
+
+Translate the attainable suffix sums for each partial result around
+the accumulator modulus. Positions may coincide only if their reader
+labels agree. A weighted sum allows overlap. Two separately returned
+residues force disjoint positions for distinct prefix residues even
+when several raw suffixes have the same residue. In the 52-form panel,
+pair terms on common activation and weight supports. Parity and a joint
+magnitude bound then free one bit. A single bank of 90 filter witnesses
+excludes one tag bit under any common pairing and arbitrary endpoints.
+
 ## When output tiles can share a scale obstruction
 
 [Proof](../notes/core/when-output-tiles-can-share-a-scale-obstruction.pdf) · [TeX](../notes/core/when-output-tiles-can-share-a-scale-obstruction.tex) ·
