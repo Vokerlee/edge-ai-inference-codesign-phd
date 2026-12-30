@@ -30,13 +30,14 @@ for both favorable and unfavorable revisions.
 
 ## V1
 
-**Answer.** [Routes](history/V1.md#v1-059) change [width](history/V1.md#v1-058).
+**Answer.** [Groups](history/V1.md#v1-060) beat pairs.
+[Routes](history/V1.md#v1-059) change [width](history/V1.md#v1-058).
 [Readers](history/V1.md#v1-057) conflict.
 [Isolation](history/V1.md#v1-053) and
 [fixed forms](history/V1.md#v1-056) price returns.
 [Dense](history/V1.md#v1-054) ties change under
 [retiling](history/V1.md#v1-055).
-[A sum](history/V1.md#v1-052) beats one observation.
+[Sums](history/V1.md#v1-052) help.
 [Maxima](history/V1.md#v1-051) fix an alphabet.
 [Releases](history/V1.md#v1-050) price returns.
 [Coding](history/V1.md#v1-049) prices side memory.
@@ -47,8 +48,7 @@ for both favorable and unfavorable revisions.
 can suffice. [A plan](../results.md#one-schedule-for-every-storage-cut)
 meets all cuts. [Late control](../results.md#when-an-address-can-replace-advance-information)
 uses disjoint omissions. [Compilation](../results.md#storage-and-traffic-in-one-program)
-prices prefixes. [Nested reads](history/V1.md#v1-046)
-admit a packing test.
+prices prefixes. [Reads](history/V1.md#v1-046) pack.
 
 **Basis.** [Limited reconstruction](../results.md#limited-reconstruction),
 [final completion](../results.md#final-completion),
@@ -60,9 +60,9 @@ admit a packing test.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [groups](SERIES.md#information).
 
-**Missing.** Training transfer.
+**Missing.** Transfer.
 
-**Reviewed through.** [V1-059](history/V1.md#v1-059).
+**Reviewed through.** [V1-060](history/V1.md#v1-060).
 
 ## V2
 

@@ -7,6 +7,39 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Joint support of a matrix issue
+
+[Proof](../notes/core/joint-support-and-a-retained-activation-strip.pdf) · [TeX](../notes/core/joint-support-and-a-retained-activation-strip.tex) ·
+[Retained input design](applications.md#reusing-one-strip-on-half-the-columns)
+
+Consider a pointwise projection with exact results at m sites.
+One scalar goes to one output reader. Each reader can decode
+its own messages linearly across sites. A broadcast slot carries
+a feature of one input channel. Assign d(j) lanes to each reader j.
+At saturation the input slots required by that issue equal
+
+```
+sum over input channels c of max d(j) among readers j using c.
+```
+
+This is exact in the real model when the issue assignments
+across the schedule give each reader m messages. Necessity follows
+by isolating probes of one channel. For sufficiency, supply
+one shared spatial row per repeat index in each issue. Choose
+the rows so any m are independent. Every reader can reconstruct
+its outputs. The construction need not fit a bounded code alphabet.
+
+The price sums the union sizes of successive groups of readers
+with at least one, two or more lanes. With two lanes all prices
+follow from support sizes and pair overlaps. Larger groups may
+require information missing even from **both** overlap matrices.
+
+If a reader gets e extra messages beyond m, then for every input
+it uses, its cumulative positive shortfall of available input
+slots relative to its assigned lanes is at most e. This follows
+by bounding the rank of the stacked messages. It can turn an
+exclusion at saturation into a cost proportional to m.
+
 ## Common lane assignments
 
 [Proof](../notes/supporting/common-assignments-and-pair-compatibility.pdf) · [TeX](../notes/supporting/common-assignments-and-pair-compatibility.tex) ·

@@ -4,6 +4,11 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Joint support](results.md#joint-support-of-a-matrix-issue)
+determines when one activation vector serves all lanes of a
+pointwise projection. [Two matched masks](applications.md#reusing-one-strip-on-half-the-columns)
+lead to different hardware decisions despite identical pairwise overlaps.
+
 [One activation, several projections](results.md#one-layout-for-several-projections)
 links a late numerical decision to the common bank placement.
 [The design comparison](applications.md#choosing-a-return-for-several-projections)

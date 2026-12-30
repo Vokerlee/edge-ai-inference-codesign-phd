@@ -7,6 +7,15 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+### Which inputs should a group of lanes share?
+
+[The exact group price](../results.md#joint-support-of-a-matrix-issue)
+depends on the union of the supports served together. Two overlap
+matrices can agree while the required rates differ. In the
+[matched construction](../applications.md#reusing-one-strip-on-half-the-columns)
+the group that exceeds the width identifies both the values
+to retain and which half of the lanes must see them.
+
 ### When must two reductions communicate?
 
 [One interface for several readers](../results.md#exchange-before-a-quantized-return)

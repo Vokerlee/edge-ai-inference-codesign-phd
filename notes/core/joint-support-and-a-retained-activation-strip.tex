@@ -1,0 +1,297 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\supp}{\mathop{\rm supp}}
+\newcommand{\pos}[1]{[#1]_+}
+\setlength{\emergencystretch}{2em}
+\title{Joint support and a retained activation strip\\
+\large When two overlap matrices omit a hardware decision}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A compiler wants to issue several output channels together on
+a matrix unit. Two channels can share an input if they both
+read it. Are all pairwise overlap counts enough to size that
+input path? We give an exact criterion for a pointwise layer,
+show where pair counts cease to determine it, and derive a
+small change to the path. The example uses constructed weights.
+Its purpose is to separate two hardware decisions under matched
+statistics.
+
+\section{Which groups can use a common input?}
+
+Let $x_c\in\mathbb R^m$ denote the $m$ site values of input
+channel $c$, for $c=1,\ldots,C$. Reader $j$ needs
+\[
+ y_j=\sum_{c\in S_j}w_{jc}x_c,\qquad
+ S_j=\{c:w_{jc}\ne0\},\qquad 1\le j\le J .
+\]
+Every support is nonempty. This is a linear layer applied at
+each site, including a $1\times1$ convolution. Require exact
+outputs on a domain containing zero and all unit probes.
+
+An ordinary issue offers $K$ input slots to $O$ output lanes.
+One slot carries a scalar feature of one input channel across
+any sites. Each lane returns one weighted sum to a single reader.
+Readers apply arbitrary fixed linear decoding over their own
+messages. The compiler chooses all features, weights and routes
+in advance. It can change them at every issue. Cross-channel
+precomputation, communication between readers and nonlinear
+unpacking of messages are outside this model. Without these
+boundaries a return could implement a different computation.
+
+Write $d_{ij}$ for the number of messages of issue $i$ assigned
+to reader $j$. There are $T$ issues. At saturation $OT=Jm$.
+A scalar return belongs to one reader, even if some weights
+coincide. The lower bounds allow arbitrary real precision.
+
+\begin{theorem}\label{criterion}
+In the real model, saturation is possible exactly when there
+is a nonnegative integer array $d$ satisfying
+\[
+ \sum_j d_{ij}=O,\qquad \sum_i d_{ij}=m,\qquad
+ L(d_i)=\sum_{c=1}^{C}\max_{j:c\in S_j}d_{ij}\le K
+ \quad\text{for all }i ,
+\]
+where the maximum of an empty set is zero.
+\end{theorem}
+\begin{proof}
+For each reader, the map on probes of any active channel
+has rank $m$ after subtracting the zero response. Hence at
+least $m$ messages are needed. At saturation the decoder is square
+and invertible. Every subset of $d_{ij}$ message rows is independent
+on every active channel. This costs at least $d_{ij}$ slots of that
+channel, as in the spatial argument of~\cite{routes}. Taking the
+maximum and summing gives necessity.
+
+For sufficiency choose a spatial row $v_{ik}\in\mathbb R^m$ for
+each issue $i$ and repeat index $1\le k\le\max_j d_{ij}$, with
+any $m$ rows independent. For instance use powers zero through
+$m-1$ of distinct real numbers. For channel $c$ transmit
+$v_{ik}^{\mathsf T}x_c$ for $k$ through its maximum in the formula
+for $L$. Reader $j$ can then obtain $v_{ik}^{\mathsf T}y_j$ for
+$1\le k\le d_{ij}$. Its $m$ distinct rows permit reconstruction.
+This proof can require wide arithmetic. The designs below use raw
+site values and no such coding.
+\end{proof}
+
+The layer sets $U_{ik}=\{j:d_{ij}\ge k\}$ give an equivalent price
+\[
+              L(d_i)=\sum_{k\ge1}\left|\bigcup_{j\in U_{ik}} S_j\right|.
+\]
+For $O\le2$, support sizes and pair intersections determine every
+term. Three lanes can involve a triple intersection. To show that
+this affects the best program one must allow the compiler to regroup
+readers and even to repeat readers in one issue. Local compatibility
+alone can be inconclusive~\cite{common}.
+
+\section{A pair of operators with identical overlaps}
+
+Start with twelve input labels $1,2,\ldots,6,a,b,c,d,e,f$.
+A string denotes a set of labels. Replicate each label into
+28 separate inputs. Thus $C=336$. The following table specifies
+the row supports of a binary mask $M$. A superscript counts distinct
+readers of the indicated type. Each group has 128 readers. The
+first three types in each group will be called the base types.
+The last type contributes two further readers.
+
+\begin{center}
+\begin{tabular}{@{}clrr@{}}
+\toprule
+Group & Supports in $M$ & Union in $M$ & Union in $\bar M$\\
+ & & (labels) & (labels)\\
+\midrule
+$G_0$ & $123456^{42},\ 345abc^{42},\ 346abc^{42},\ 134abc^{2}$ & 9 & 10\\
+$G_1$ & $356def^{42},\ 456def^{42},\ 134def^{42},\ 256def^{2}$ & 9 & 9\\
+$G_2$ & $156abc^{42},\ 235abc^{42},\ 246abc^{42},\ 3456ab^{2}$ & 9 & 10\\
+$G_3$ & $12adef^{42},\ 12bdef^{42},\ 12cdef^{42},\ 12cdef^{2}$ & 8 & 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here $\bar M$ is the entrywise complement of the entire mask.
+Choose arbitrary nonzero coefficients on the indicated supports.
+The equality of overlaps concerns the masks. It does not impose
+equality of the weighted linear maps.
+
+\begin{lemma}
+Both reader and input overlap matrices agree, entry for entry:
+$MM^{\mathsf T}=\bar M\bar M^{\mathsf T}$ and
+$M^{\mathsf T}M=\bar M^{\mathsf T}\bar M$.
+\end{lemma}
+\begin{proof}
+Each row has six labels. Among the twelve base types each label
+occurs six times. The four further types form two complementary
+pairs, so every input has $6\cdot42+4=256$ readers. Each row
+and each column has half of its entries set. Complementing two
+half-size sets preserves their intersection size.
+\end{proof}
+
+\paragraph{The exceptional type.}
+Mark the 42 readers of the first base type of $G_0$. For any
+two other distinct base types the sets of digits they contain
+are distinct triples or copies of the pair $12$. Their intersection
+has at most two digits. Hence in $\bar M$ a marked reader together
+with two readers of distinct other base types requires at least
+ten labels, or 280 input slots. This statement remains true no
+matter how the compiler orders the readers.
+
+\section{Exact width and the cost of missing the target}
+
+Use $O=128$. The site requires $J/O=4$ issues at saturation.
+Let $E=128T-512m$ be the excess lane capacity in a program of
+$T$ issues. Empty lanes may send a zero message assigned to any
+reader. For each issue let $s_{ic}$ count the slots belonging to
+input $c$. The following inequality also holds away from saturation.
+
+\begin{lemma}\label{short}
+For any nonzero coefficient $(j,c)$, with $e_j=\sum_i d_{ij}-m$,
+\[
+      \sum_i\pos{d_{ij}-s_{ic}}\le e_j .
+\]
+\end{lemma}
+\begin{proof}
+On the probes of $c$ the message rows in issue $i$ have rank
+at most $\min(d_{ij},s_{ic})$. Their stacked rank is at least
+$m$ because the decoded output is $w_{jc}$ times the identity.
+Subtract the rank inequality from the total message count.
+\end{proof}
+
+\begin{theorem}\label{gap}
+Mask $M$ can serve $m$ sites in $4m$ issues at $K=256$.
+Mask $\bar M$ needs width at least 280 to do so and attains
+that width. At $K=256$ every ordinary program for $\bar M$ needs
+\[
+                     T\ge 4m+\left\lceil\frac{17m}{512}\right\rceil .
+\]
+\end{theorem}
+\begin{proof}
+The group unions give both constructions directly by issuing a
+group on one site at a time. For $K<280$ at saturation no reader
+can appear twice in an issue, since its 168 input channels would
+then need at least 336 slots. An issue serving a marked reader
+in $\bar M$ can contain at most two base types. Even with all
+eight further readers it can serve at most $84+8=92$ readers.
+It cannot fill the required 128 lanes.
+
+For the rate claim allow repetitions and extra messages. Fix an
+issue. Let $a$ be its number of marked messages, $n$ its number
+of base messages, and $h$ the number of repeated base messages
+beyond the first occurrence of each base reader. Define the
+deficit of a base reader receiving $d$ messages as
+\[
+       D_j=\sum_{c\in S_j}\pos{d-s_{ic}} .
+\]
+After keeping only the first occurrence of each base reader,
+there are $x\ge a-h$ distinct marked readers and
+$\tau=128-n+h$ vacant lanes, counting all further types as vacant.
+
+We can group at least $\max(0,x-\tau)$ disjoint triples of
+these first occurrences, each with a marked reader and two
+different other base types. Indeed, the other readers number
+$128-\tau-x$, with at most 42 per type. Since $x\le42$, when
+$x>\tau$ there are at least $2(x-\tau)$ others, with at least
+$x-\tau$ outside the largest type. These two conditions suffice:
+take $2(x-\tau)$ others with no type used more than $x-\tau$
+times, sort by type and pair the two halves in order.
+
+Each triple is missing at least $280-256=24$ distinct inputs.
+Charge 24 missing incidences to it, at most 24 to any one first
+occurrence. For $d=1$ the charge is covered by $D_j$. For $d\ge2$,
+\[
+           D_j\ge168d-256\ \ge\ 24+48(d-1).
+\]
+Thus every repeat can also pay 48, even if its first occurrence
+was charged. The sum of base deficits in this issue is at least
+\[
+       24(x-\tau)+48h\ \ge\ 24(a+n-128).
+\]
+Over the schedule there are at least $42m$ marked and $504m$
+base messages. Lemma~\ref{short} bounds the sum of all deficits
+by $168\sum_j e_j=168E$. Consequently
+\[
+       168E\ \ge\ 24(546m-128T)=24(34m-E).
+\]
+Substituting $E=128(T-4m)$ and using integrality proves the claim.
+\end{proof}
+
+The lower bound excludes a single start-up penalty even when
+the decoder mixes all sites. It need not be tight. For a finite
+control, one can issue the twelve base types and four further
+types separately, each using 168 slots. A more economical ordinary
+fallback is to split each of the two width-ten groups into two
+halves as below. This gives six issues per site.
+
+\section{Replacing independent input slots by retention}
+
+Keep 256 fresh slots and 128 output lanes with 256 terms per
+lane. Split the lanes into two halves. Permit a strip of $b$
+previously supplied inputs to replace $b$ fresh positions on the
+second half only. These inputs are copied on an earlier issue,
+persist until overwritten and use fixed physical positions.
+Each input position still contributes at most one term per lane.
+Even if the stored values were freely chosen single-channel
+features, at most $256+b$ distinct features could be available.
+Theorem~\ref{gap} therefore requires $b\ge24$ at saturation.
+
+\begin{corollary}
+A strip of exactly 24 inputs suffices for $\bar M$, with no
+increase in fresh width or dot-product length.
+\end{corollary}
+\begin{proof}
+For each site issue $G_3,G_0,G_2,G_1$ in this order. The first
+issue uses 196 slots and supplies all inputs of label 5. Retain
+24 of them. The last issue fits directly in 252 slots. For the
+middle two issues, let a quadruple count readers in the order
+of the table. The entries below list labels unused by the entire
+half, computed by intersecting the original supports in $M$.
+\begin{center}
+\begin{tabular}{@{}clclc@{}}
+\toprule
+Issue & First half & Unused & Second half & Unused\\
+\midrule
+$G_0$ & $(42,22,0,0)$ & $345$ & $(0,20,42,2)$ & $34abc$\\
+$G_2$ & $(42,20,0,2)$ & $5ab$ & $(0,22,42,0)$ & $2abc$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both first halves omit label 5. Omit the retained 24 inputs
+from the fresh union of 280. Place 24 inputs of label $a$ for
+$G_0$, or label 2 for $G_2$, at the replaceable positions.
+The second half does not need those inputs and selects the
+stored strip. All other fresh inputs are shared. The initial
+write and the two selections can use the same positions. Each
+half has all its inputs. Unused coefficients are zero.
+\end{proof}
+
+\paragraph{Scope for a quantized matrix path.}
+With signed byte activations and signed weights of magnitude at
+most seven, the largest possible sum magnitude is
+$168\cdot128\cdot7=150528$, within exact integer representation
+in FP32. The direct schedules need neither spatial coding nor
+rounding. The strip stores 24 bytes, feeds 24 byte selectors
+on one half and requires write and select controls. Selection
+is fixed by the mask and order. The comparison counts issues
+and assumes legal input permutations and weight placement.
+It does not establish a cycle saving with bank conflicts, weight
+reloads or a changed clock. A shared buffer with no second
+destination cannot implement the different simultaneous inputs.
+A different graph allowing cross-reader decoding or a lossy
+output contract requires a new comparison.
+
+\begin{thebibliography}{2}
+\bibitem{routes} \textit{Independent column routes and shared
+activation slots.} Core note 151. Reader assignments and probe rank.
+\bibitem{common} \textit{Common assignments and pair compatibility.}
+Supporting note. A counterexample to combining local witnesses.
+The masks, issue bounds and retained-input construction here are
+analytical. They are not measurements of a trained network.
+\end{thebibliography}
+\end{document}

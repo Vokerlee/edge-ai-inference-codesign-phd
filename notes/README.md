@@ -127,6 +127,7 @@ Step 149 derives the exact width for one return per position and prices independ
 Step 150 tests this deadline at the final clipped reader, with position-dependent replacements across any number of independent blocks.
 Step 151 separates steering the output lanes from splitting the reduction. Identical channel spectra can require different interfaces.
 Step 152 tests filter factors on the trained Swin2SR convolution before pixel shuffle and distinguishes complete panels from arbitrary assignments.
+Step 153 derives an exact group price for a pointwise layer. Equal pairwise overlaps on both sides can hide the need to retain inputs.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -367,6 +368,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 150. [When one code changes the matrix width decision](core/when-one-code-changes-the-matrix-width-decision.pdf) · [TeX](core/when-one-code-changes-the-matrix-width-decision.tex) | A bound on slope and residual error survives arbitrary spatial bases and batch sizes. Two banks with identical exact ranks and ranges admit different interface decisions at one code of slack. |
 | 151. [Independent column routes and shared activation slots](core/independent-column-routes-and-shared-activation-slots.pdf) · [TeX](core/independent-column-routes-and-shared-activation-slots.tex) | A bound on coincident first coefficients prices independent output bases sharing one input. An address-only program reaches the optimum in the aligned single-tap case. Dense filters can also separate the choices. |
 | 152. [Counting filter factors before pixel shuffle](core/counting-filter-factors-before-pixel-shuffle.pdf) · [TeX](core/counting-filter-factors-before-pixel-shuffle.tex) | A rational broadcast space limits the filters served together. Swin2SR requires at least 536 slots across two issues serving all readers once. Independent channel prices leave variable rates open. |
+| 153. [Joint support and a retained activation strip](core/joint-support-and-a-retained-activation-strip.pdf) · [TeX](core/joint-support-and-a-retained-activation-strip.tex) | A common-input criterion, an issue gap that grows with the number of sites and a tight 24-byte alternative on constructed masks. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

@@ -40,6 +40,18 @@ width. Irregular service is open. [Pairwise tests](../results.md#common-lane-ass
 can miss the common assignment even with exact local answers.
 The trained comparison also uses a looser rank price.
 
+## Which graph information is lost by counting pairs?
+
+The [pointwise criterion](../results.md#joint-support-of-a-matrix-issue)
+retains one common assignment. Two lanes need at most pairwise
+overlaps. Wider issues can require higher-order intersections even
+after the compiler optimizes the grouping. [Two masks](../applications.md#reusing-one-strip-on-half-the-columns)
+with the same overlaps on both sides separate ordinary and retained
+service. The extra issue count grows with the number of sites.
+This answers a structural question left open by local tests.
+It does not settle the earlier trained convolution or the cost
+of holding values while weights change.
+
 ## Does exact width still matter at a nonlinear reader?
 
 [One code of error](../applications.md#one-code-two-width-decisions)

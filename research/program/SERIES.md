@@ -148,12 +148,11 @@ need timely ports and live sums elsewhere.
 [Order](history/V3.md#v3-021) uses [readers](history/V3.md#v3-022),
 [sums](history/V5.md#v5-027), [fusion](history/V2.md#v2-194)
 and [timing](history/V1.md#v1-047).
-[Timing](derivations/early-matrix-work.md) trades
+[Time](derivations/early-matrix-work.md) trades
 [repair](history/V2.md#v2-195) for [service](history/V5.md#v5-029).
-[Filters](history/V2.md#v2-198) can lose to
+[Filters](history/V2.md#v2-198) risk
 [padding](history/V4.md#v4-033) or [caching](history/V3.md#v3-027).
-[Releases](history/V1.md#v1-050) and [scale](history/V5.md#v5-034)
-price rows. [Replay](history/V3.md#v3-028) challenges
+[Time](history/V1.md#v1-050) and [scale](history/V5.md#v5-034) price rows. [Replay](history/V3.md#v3-028) challenges
 [fusion](history/V2.md#v2-199). A [sum](history/V1.md#v1-052)
 aids [mixing](history/V2.md#v2-200) yet loses on
 [finite words](history/V3.md#v3-029).
@@ -162,11 +161,12 @@ aids [mixing](history/V2.md#v2-200) yet loses on
 [slack](history/V3.md#v3-031) for fixed filters.
 [Dense tiles](history/V1.md#v1-054) can tie.
 [Retiling](history/V1.md#v1-055) and
-[equal panels](history/V1.md#v1-056) separate. [Pooling](history/V5.md#v5-041) can too.
+[equal panels](history/V1.md#v1-056) separate. [Pooling](history/V5.md#v5-041) helps.
 [Routes](history/V1.md#v1-059) change [width](history/V1.md#v1-058).
 [Swin2SR](history/V3.md#v3-033) excludes pairs.
+[Groups](history/V1.md#v1-060) set rates.
 
-**Basis.** [Coupled errors](history/V2.md#v2-171),
+**Basis.** [Errors](history/V2.md#v2-171),
 [service](history/V2.md#v2-184),
 [replay](history/V2.md#v2-185),
 [late scale](history/V4.md#v4-021),
@@ -175,14 +175,12 @@ aids [mixing](history/V2.md#v2-200) yet loses on
 [cost](../../notes/core/price-of-generality.tex),
 [scope](derivations/price-of-generality.md),
 [graphs](../../notes/supporting/graphs-preserving-resource-requirements.tex),
-[quantifiers](history/V2.md#v2-002),
-[certificate](METHODS.md#certifying-choices-for-the-family) and
-[causality](METHODS.md#when-one-graph-can-represent-another-in-a-device-comparison).
+[scope](history/V2.md#v2-002),
+[test](METHODS.md#certifying-choices-for-the-family) and
+[order](METHODS.md#when-one-graph-can-represent-another-in-a-device-comparison).
 
 **Defense impact.** [Masks](history/V5.md#v5-036) can fail.
-[Tiles](history/V5.md#v5-037) tie. [Late scores](history/V5.md#v5-038)
-may need links. [Groups](history/V5.md#v5-039) and
-[pairs](history/V5.md#v5-042) help.
+[Tiles](history/V5.md#v5-037) tie. [Scores](history/V5.md#v5-038) may need links. [Groups](history/V5.md#v5-039) and [pairs](history/V5.md#v5-042) help.
 
 **Limit.** Post hoc.
 
