@@ -100,8 +100,7 @@ weight arithmetic. For [shared returns](history/V5.md#v5-055),
 changing order can replace a return store growing with area by two
 slots. Even then a transfer price can favor computing products twice.
 [Packed replay](history/V5.md#v5-056) can use inline links.
-[Selective reads](history/V5.md#v5-057) separate minimum storage
-from minimum access even for one dyadic site.
+[Masks](history/V5.md#v5-057) price access. [Alignment](history/V5.md#v5-058) replaces a row offset.
 
 **Basis.** [Inward arms](history/V5.md#v5-050) support
 [strip](history/V5.md#v5-052) and [image](history/V5.md#v5-053)

@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a matrix implementation keep the direct error bound and preserve zero on independently scaled groups?
-- **Known.** [Replay discrepancy](history/V1.md#v1-082) can be cancelled by adding a vector. [Alignment](history/V2.md#v2-234) makes independent shifts useful. A fixed shift underprices the correction.
-- **Next.** Determine what the receiver needs for mixed shifts. Compare an ordinary arithmetic path to transporting extra activation bits. Account for zero and the information already held.
-- **Stop.** A necessary cost and a realizable alternative or a counterexample to the proposed substitution. Then return to the overall choice.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a local replacement keep the same worst error after multiple uses of an activation meet?
+- **Known.** [Scale reach](history/V2.md#v2-234), [tie control](history/V1.md#v1-082) and [side information](history/V5.md#v5-058) price one matrix boundary. Marginal bounds miss dependence between branches.
+- **Next.** Derive a joint error comparison for a family of graph continuations. Test the necessity of a side bit at the common receiver and the limits of extending the result through a nonlinear operation.
+- **Stop.** A transfer condition and a counterexample that actually change the device decision. No independent layer sweep.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Column balance prices replay. | Exact zero. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Alignment width sets observation range. | Approximation. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Scale choice depends on the cut. | Branch interaction. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Site scales improve model fidelity. | Alignment cost. |
 | [V4 · Originality](ASSESSMENT.md#v4) | One-bit margin retains the exponent. | Read access. |
-| [V5 · Application](ASSESSMENT.md#v5) | Two scalar layouts suffice. | Physical service. |
+| [V5 · Application](ASSESSMENT.md#v5) | Alignment replaces correction tags. | Joint outputs. |
 
 ## From a fixed issue count to a device choice
 

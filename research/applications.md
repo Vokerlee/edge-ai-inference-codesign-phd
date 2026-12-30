@@ -8,6 +8,21 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## One binary choice per group
+
+[Width and control proof](results.md#zero-preserving-replay-at-a-matrix-input) · [Receiver error](results.md#activation-replay-and-matrix-discrepancy)
+
+For nine 64-lane U4 groups and four possible shifts, a row correction
+can require the full 18 shift bits. An existing tag path can supply
+them. A 64-output W4 panel with weights in −7 through 7 needs at most
+5760 precomputed bits for the simple correction scheme. It preserves
+a zero group. The alternative keeps four stored bits and uses one
+binary choice per group between unit and half-unit operands. Each
+zero lane survives. Alignment can require a fifth product input bit.
+Joint coding would need only one bit above 2304 across the entire
+panel on the half-step grid, without a cheap decoder guarantee.
+These are different cuts. No hardware time or checkpoint claim follows.
+
 ## Tie control on a common reduction
 
 [Proof](results.md#activation-replay-and-matrix-discrepancy) · [Measured distinction](applications.md#u4-scales-on-shared-decoder-lines)

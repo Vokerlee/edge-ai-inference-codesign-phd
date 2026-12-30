@@ -20,7 +20,7 @@ Announcing the peak in advance removes the obstruction.
 A [shorter tag](history/V2.md#v2-232) can preserve the memory
 benefit for a dyadic rule while leaving the reduction width intact.
 [Different scales](history/V2.md#v2-233) can still require an extra bit at shared sites. Which fields can be reused changes the optimal plan.
-[Read layouts](history/V5.md#v5-057) affect [decoder lines](history/V3.md#v3-043). [Shared scales](history/V2.md#v2-234) carry a peak beyond a window. [Column balance](history/V1.md#v1-082) controls the price of replay.
+[Read layouts](history/V5.md#v5-057) affect [decoder lines](history/V3.md#v3-043). [Shared scales](history/V2.md#v2-234) carry a peak beyond a window. [Column balance](history/V1.md#v1-082) controls [two replay paths](history/V5.md#v5-058) with different zero guarantees.
 [A graph-derived threshold](history/V1.md#v1-079) can still reveal
 individual counts in the interval reachable by its remaining inputs.
 [One projected output](history/V2.md#v2-230) suffices to expose them.

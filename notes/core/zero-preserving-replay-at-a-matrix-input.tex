@@ -1,0 +1,248 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{Zero-preserving replay at a matrix input\\
+\large The information cost of a row correction and a one-bit alignment alternative}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+A stored fine integer code serves a later request at a coarser
+scale. Repeated rounding can violate the error guarantee of a
+single rounding. One alternative corrects the matrix result,
+another changes the scale at the multiplier input. We price the
+information at the two interfaces separately. In both, the
+stored activation has no extra bit.
+
+\section{An unsigned line record and a common reduction}
+
+Let $b\ge3$, $N=2^b$, $Q=N-1$. There are $G$ groups of $c$
+lanes. In group $j$ the true vector in units of the requested
+common step is $x_j=t_j/2^{d_j}$, where $t_j\in[0,Q]^c$.
+The line store has $u_j=\RNE(t_j)$, rounded componentwise
+with ties to even. The shift $d_j\in\{0,\ldots,D\}$ arrives
+later, with $1\le D\le b-1$. We allow the full product domain
+for the shifts and the $t_j$. An external range or a separate
+channel can set a step. Requiring these particular lanes to
+attain a peak may remove some of the witnesses.
+
+The fixed matrix is $A=[A_1\ \cdots\ A_G]$ with $c$ columns
+per block. Let $L_i=\sum_k |A_{ik}|$. For the unrounded
+reference $Ax$ require output $y$ with
+\begin{equation}
+                    |y_i-(Ax)_i|\le L_i/2 .
+ \label{eq:goal}
+\end{equation}
+This is the worst row bound from direct nearest rounding of
+$x$. The goal permits different output codes. The fine step,
+accumulation and any correction are assumed representable.
+
+\section{Keeping the ordinary integer operands}
+
+On each lane use $v=\lfloor u/2^d+1/2\rfloor$ with ties upward.
+When $d=0$ this is just $u$. Consider the cut after this operation,
+where only $v$ and a message depending on $(v,d)$ survive.
+In this notation $d$ also denotes the vector of group shifts
+when used as a message argument. The discarded fine residues
+cannot affect the message. Define
+\[
+  \lambda(0)=0,\qquad \lambda(k)=2^{-k-1}\quad(k>0),
+  \qquad C(d)=\sum_{j=1}^G \lambda(d_j) A_j\mathbf 1 .
+\]
+
+\begin{theorem}[Number of correction messages]
+Even if the receiver sees all of $v$ and has arbitrary decoding,
+the minimum number of message labels for~\eqref{eq:goal} is
+$|\{C(d)\}|$. The same minimum suffices with only the matrix
+result $Av$ and the label. A group whose $v_j$ is zero can be
+made to contribute exactly zero.
+\end{theorem}
+
+\begin{proof}
+For $d>0$, put $r=2^d$. An interior returned code $v$ uses fine
+integers from $rv-r/2$ through $rv+r/2-1$. Its possible true
+values in requested units have closure
+\[
+               [v-1/2-1/(2r),\ v+1/2-1/(2r)] .
+\]
+Endpoint cells are contained in the same interval. At $d=0$
+the usual interval is centred on $v$. Subtracting $C(d)$
+from $Av$ therefore gives~\eqref{eq:goal} by the triangle
+inequality, as in the common-shift case~\cite{balance}.
+If all codes in a group are zero, use label contribution zero
+as for $d_j=0$. Every true entry then lies in $[0,1/2]$.
+This change stays within the label set by the product assumption.
+
+For necessity take $v=\mathbf 1$ in every group. The full
+intervals above are available at every shift since
+$3\cdot2^{b-1}/2-1/2\le Q$. At zero shift the cell about
+1 is interior too. The true inputs independently approach
+either endpoint. For each row the true sums thus approach
+both extremes of the interval with centre $(Av-C(d))_i$
+and radius $L_i/2$. Only the centre meets both error demands.
+For identical $v$, distinct corrections must receive distinct
+labels. This argument admits nonlinear postprocessing.
+\end{proof}
+
+\paragraph{A computable lower bound.}
+For integer weights form the matrix $B$ of group sums
+$B_{:j}=A_j\mathbf 1$. If its rank after reducing entries
+modulo two is $p$, at least $(D+1)^p$ labels are required.
+Choose $p$ independent columns and hold the other shifts fixed.
+In a putative collision multiply the difference by $2^{D+1}$.
+Divide the resulting integer coefficients by the largest
+common power of two. At least one coefficient is odd, contradicting
+independence modulo two. In particular full column rank here
+forces the complete shift tuple. Real column independence
+also suffices by ordinary linear algebra. Conversely groups with
+identical sum vectors can share a combined scalar coefficient.
+If every sum is zero, a single label suffices.
+
+\paragraph{Scope of the lower bound.}
+Giving the receiver the shifts already pays the information
+cost. The theorem does not require sending a second copy.
+Retaining the fine residues past the cut can also help.
+In a single lane, a tie flag is sufficient at all shifts:
+subtract $1/4$ if a coarse tie was rounded up. On a tie
+the true value is within $1/(2r)\le1/4$ of the half-integer.
+Off a tie the original error is already within half a step.
+A group reduction would have to price applying its weights to
+these lane flags. A row correction suppressed for a zero group
+still need not preserve every zero lane inside an active group.
+
+\paragraph{Why test parity when ordinary rank is available?}
+One may try to reduce the number of messages by preselecting
+different tie directions in each group and for each positive
+shift. Let $\sigma_{j,k}\in\{-1,1\}^c$ be those directions,
+independent of the other groups and the data. At $v=\mathbf 1$
+the cells now have centres $1-\lambda(k)\sigma$ per lane.
+Even downward ties have upper endpoint $3\cdot 2^{b-1}/2+1/2
+\le Q$. The same uniqueness argument applies.
+In a difference between two shifts of one group multiply by
+$2^{D+1}$. The term with the larger shift has the smaller
+power of two, times the signed column sum. After dividing
+by the smallest such power across differing groups, every
+surviving signed sum reduces to the original column sum modulo
+two. Thus the $(D+1)^p$ lower bound survives every such
+choice of signs. Ordinary real rank of unsigned sums alone
+does not give this robustness. Two identical scalar weights
+can be assigned opposite signs to cancel their sum.
+
+\section{Moving the decision to the operand side}
+
+Suppose the input can instead choose between two interpretations
+of a $b$-bit word per group: units of one or one half. In the
+latter case a simple implementation aligns the former by a
+one-bit left shift before the common integer product. This can
+cost a wider multiplier or a shift before accumulation.
+For $d=0$ send $u$ in units of one. For $d>0$ send
+\[
+           a=\RNE(2u/2^d)
+           \quad\text{in units of one half}.
+\]
+It fits since $2/2^d\le1$. Each zero lane stays zero. At $d=1$
+the reconstructed error is at most $1/4$. For $d\ge2$ it is
+at most $1/4+1/(2\cdot2^d)\le3/8$. Thus all rows meet
+\eqref{eq:goal} with no offset. The matrix side only needs to
+distinguish zero shift from a positive shift. The line side
+still needs the full shift. This is a different interface from
+the one in the first theorem.
+
+\begin{theorem}[How much of the binary mode must cross?]
+Require each operand to be reconstructed on the half-step grid
+within $1/2$ of its true value, preserving every exact zero.
+Allow arbitrary joint fixed-length communication of fine records
+and shifts after reading them. The minimum number of distinct
+messages for $G$ independent groups is
+\begin{equation}
+          \left[N^c+(N-1)^c-(N/2)^c\right]^G .
+ \label{eq:count}
+\end{equation}
+This contract suffices for every matrix and is necessary if
+identity rows must be served from the same reconstruction.
+\end{theorem}
+
+\begin{proof}
+At $d=0$ each interior fine code forces its integer centre.
+A zero code forces zero because the cell contains true zero.
+At $Q$ the two possibilities are $Q-1/2$ and $Q$, both above
+the remaining centres. Thus $N^c$ messages are necessary.
+For $d=1$ restrict the fine code to $0,\ldots,Q-1$. Each
+positive code has an input interval of radius $1/4$ about
+$u/2$. Only the centre on the half-step grid works for the
+entire interval. Zero again forces zero. This requires another
+$(N-1)^c$ possibilities, of which only $(N/2)^c$ integer
+vectors can overlap the first family. Selecting the corresponding
+distinct requirements in each group gives the product lower
+bound, since differing requirements in one group cannot share
+a reconstruction.
+
+For the converse use the two-mode construction, except that
+at $d=1$ and $u=Q$ send $(Q-1)/2$ in units of one, encoded
+as $Q-1$ half units. The true value lies between $Q/2-1/4$
+and $Q/2$, so this is allowed. All positive shifts now use
+only $0,1/2,\ldots,(Q-1)/2$. The union with the integer
+vectors has exactly the size in~\eqref{eq:count}. Indexing
+the Cartesian product proves sufficiency without asserting
+efficient decoding.
+\end{proof}
+
+\section{What a convolution panel would have to provide}
+
+Consider nine groups of 64 channels with $b=4$, $D=3$, 64
+output rows and integer weights of magnitude at most seven.
+These are design assumptions. No rank or quality claim about
+a trained checkpoint is needed.
+
+\begin{itemize}
+\item On the ordinary product path the shifts take 18 bits.
+That many are necessary at full parity rank. Nine stored
+row-sum vectors require at most $9\cdot64\cdot10=5760$ bits,
+since each signed sum has magnitude at most 448. They are
+computed once per weight panel. At run time, scale the
+correction by 16 to make the coefficients $0,4,2,1$. Its
+magnitude is bounded by $9\cdot4\cdot448=16128$ per row,
+fitting a signed 15-bit correction, before combining with
+the wider result. Charge up to nine shifted vector contributions
+and a final subtraction. Zero groups use the zero coefficient.
+\item With one alignment bit, the simple input uses 2304 data
+bits and nine group flags. Allowing arbitrary joint coding,
+\eqref{eq:count} needs 2305 bits after rounding the logarithm
+up. Indeed $1<(1+(15/16)^{64}-2^{-64})^9<2$.
+The one-bit excess over the raw payload is a capacity result,
+not a reason to implement a large enumerative decoder.
+\item The exact direct-rounding alternative~\cite{reach}
+stores a fifth bit per scalar upstream and needs no row
+correction or extra input alignment for a common requested step.
+Do not charge its stored bits as extra matrix transfers. The
+line width, metadata path and product width are different cuts.
+\end{itemize}
+
+These implementations guarantee the stated worst error before
+subsequent vector operations. They can differ on every other
+quality or performance measure. In particular the activating
+scales, availability of spare width, and cost of consuming the
+corrections determine which alternative is useful.
+
+\begin{thebibliography}{2}
+\bibitem{balance}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/08ee8784/notes/core/activation-replay-and-matrix-discrepancy.tex}{Activation replay and matrix discrepancy}.
+Common-shift interval bounds and offset arithmetic.
+\bibitem{reach}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/e78aa0a5/notes/core/the-reach-of-a-shared-activation-scale.tex}{The reach of a shared activation scale}.
+Direct rounding at the reader and the cost of a shared resolution.
+\end{thebibliography}
+\end{document}

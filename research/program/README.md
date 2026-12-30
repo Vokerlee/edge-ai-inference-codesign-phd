@@ -16,7 +16,7 @@ at a byte output in every fixed site order.
 [Partial knowledge](history/V2.md#v2-232) is cheaper to transmit
 after the maximum than before it for a dyadic scale.
 [Shared storage](history/V2.md#v2-233) changes which projections to place before a barrier.
-[Masks](history/V5.md#v5-057), [decoder fidelity](history/V3.md#v3-043), [scale reach](history/V2.md#v2-234) and [tie decisions](history/V1.md#v1-082) distinguish the costs of shared rounding.
+[Masks](history/V5.md#v5-057), [decoder fidelity](history/V3.md#v3-043), [scale reach](history/V2.md#v2-234) and [tie decisions](history/V1.md#v1-082) lead to [two replay paths](history/V5.md#v5-058).
 
 [Attainable means](history/V1.md#v1-079) separate one-pass costs
 for centred statistics. The [fused law](history/V2.md#v2-230) relates

@@ -199,6 +199,7 @@ Step 221 derives the exact placement cost of overlapping quantization requests u
 Step 222 separates minimum activation storage from the positions each reader must access.
 Step 223 derives how far an activation peak can change a shared code. A read-time decision using one extra bit stops the dependence at one matrix reduction.
 Step 224 derives the exact replay error at a matrix output from ordinary and hereditary discrepancy. A fixed row offset can replace a storage bit for a bounded-error contract.
+Step 225 prices the side information for a corrected reduction with mixed scales. One binary alignment choice per input group preserves each zero lane.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -511,6 +512,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 222. [Storage and selective reads of a shared activation](core/storage-and-selective-reads-of-a-shared-activation.pdf) · [TeX](core/storage-and-selective-reads-of-a-shared-activation.tex) | Two undominated scalar layouts determine the cost of fixed bit-plane reads. A separate path bound survives joint packing for two complete outputs. |
 | 223. [The reach of a shared activation scale](core/the-reach-of-a-shared-activation-scale.pdf) · [TeX](core/the-reach-of-a-shared-activation-scale.tex) | The weighted consumer graph gives the finest exponent field with missing observations. Direct rounding at the reader stops propagation. |
 | 224. [Activation replay and matrix discrepancy](core/activation-replay-and-matrix-discrepancy.pdf) · [TeX](core/activation-replay-and-matrix-discrepancy.tex) | With no spare storage bit, independent and joint tie choices have distinct sharp output errors. A row correction can recover the direct error bound. |
+| 225. [Zero-preserving replay at a matrix input](core/zero-preserving-replay-at-a-matrix-input.pdf) · [TeX](core/zero-preserving-replay-at-a-matrix-input.tex) | Identical replayed operands force distinct row corrections. Half-step operands avoid the correction and preserve zero per lane. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
