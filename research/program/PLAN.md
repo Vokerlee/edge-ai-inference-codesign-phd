@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can shared activations make the [per-column link](../results.md#exchange-before-a-quantized-return) redundant?
-- **Known.** [Cooperative coding](derivations/cooperative-return-comparison.md) distinguishes exact service from asymptotic rates. The scalar necessity proof fixes one field per column.
-- **Next.** Grant joint encoding within groups, raw forwarding and arbitrary decoding. Seek a support certificate from the weight matrix and an explicit alternative at wider groups.
-- **Stop.** Keep a link only where a group obstruction survives. Withdraw any unconditional array-wide claim. Separate recomputation from delivery.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Does the [ordinary 32-issue tie](../results.md#ordinary-dense-blocks) survive when the split engine can also exploit shared pixels?
+- **Known.** A fixed four-tile split mapping loses its issue advantage. Pooled delivery can also replace a link. Neither result settles the price of independently addressable partials on dense work.
+- **Next.** Retile both sides under the byte bounds. Compare to a lower bound for the entire competing class. Separate achievable counts from actual return and reconstruction service.
+- **Stop.** Keep a separation only with a legal construction and a strict bound. If they do not meet, identify what the open interval prevents concluding. Do not rank devices from two schedules.
 
 ## Questions for the defense
 
@@ -18,8 +18,8 @@
 | [V1 · Contribution](ASSESSMENT.md#v1) | Isolated patches separate, dense blocks can tie. | Price service or relax routing. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Late choices have an exact price. | Joint batching under slack. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Slack test passes on reused weights. | Test service independently. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Known model, distinct exact criterion. | Check pooled messages. |
-| [V5 · Application](ASSESSMENT.md#v5) | Reader timing controls exchange. | Justify deployment. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
+| [V5 · Application](ASSESSMENT.md#v5) | Input placement can replace pooling. | Justify deployment. |
 
 ## From a fixed issue count to a device choice
 
