@@ -30,7 +30,7 @@ for both favorable and unfavorable revisions.
 
 ## V1
 
-**Answer.** [Output tests](history/V1.md#v1-072) price exchange after [rounding](history/V1.md#v1-071).
+**Answer.** [Bytes](history/V1.md#v1-073) limit [exchange](history/V1.md#v1-072) after [rounding](history/V1.md#v1-071).
 [Recoding](history/V1.md#v1-070) trades work for bits.
 [Tiling](history/V1.md#v1-068) extends to [rows](history/V1.md#v1-069).
 [Stationarity](history/V1.md#v1-067) prices copies. [Adaptive](history/V1.md#v1-066)
@@ -53,9 +53,9 @@ can meet several cuts. [Three readers](history/V1.md#v1-057)
 can defeat pairwise plans. The [group summary](SERIES.md#information)
 and [history](history/V1.md) retain earlier controls.
 
-**Missing.** Decide the free inverse and physical cost.
+**Missing.** Price extra products and delivery.
 
-**Reviewed through.** [V1-072](history/V1.md#v1-072).
+**Reviewed through.** [V1-073](history/V1.md#v1-073).
 
 ## V2
 

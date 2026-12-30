@@ -5,20 +5,13 @@
 [How to maintain this map](../CONTRIBUTING.md)
 
 [Two inward reductions](applications.md#two-inward-reductions-on-one-return-port)
-connect the scale and spatial readers through one issue path. The
-[cut and timing rule](results.md#choosing-the-matrix-cut-from-the-readers)
-includes alternating weights, link delays and the scheduled handoff.
-[Shared inputs](results.md#how-local-quantization-changes-spatial-reuse)
-can retain independent linear obligations after local quantization,
-even [through final rounding](results.md#identifying-overlapping-patches-through-final-residual-codes)
-under certified integer conditions. [Minimax selection](results.md#when-accuracy-forces-a-loss-of-window-reuse)
-explains when these scales are compulsory and when one can be removed.
-[One raster](applications.md#one-raster-through-the-last-scale) connects
-this numerical condition to the source, converter and output deadline.
-[Arbitrary output tests](results.md#the-cost-of-reconstructing-only-part-of-a-spatial-response)
-price the remaining work after compressed transfers.
-[The exact load interval](results.md#the-exact-exchange-budget-at-minimum-matrix-work)
-shows when two readers can minimize work and exchange together.
+support two readers on one path. For a residual, [activation error](results.md#when-accuracy-forces-a-loss-of-window-reuse)
+can force [distinct logical uses](results.md#how-local-quantization-changes-spatial-reuse)
+of one source. [Final rounding](results.md#identifying-overlapping-patches-through-final-residual-codes)
+can preserve that requirement. [One raster](applications.md#one-raster-through-the-last-scale)
+shows how to supply it. [Arbitrary output tests](results.md#the-cost-of-reconstructing-only-part-of-a-spatial-response)
+price exchanges with free inputs. The [exact load interval](results.md#the-exact-exchange-budget-at-minimum-matrix-work)
+requires a separate [operand test](results.md#a-byte-limit-on-arithmetic-minima-across-batched-strips).
 
 [Tiling](results.md#the-exact-tiling-cost-of-two-changing-activation-scales)
 prices a change of activation scale when the receiver adds partial vectors.

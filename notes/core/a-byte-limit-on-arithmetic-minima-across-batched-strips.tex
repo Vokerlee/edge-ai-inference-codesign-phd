@@ -1,0 +1,265 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\title{A byte limit on arithmetic minima across batched strips\\
+\large A determinant test for activation width and an exact short program}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A schedule that attains the least number of products over
+the reals can require an unrepresentable matrix input. We
+bound the width of the activation features even if the
+compiler mixes strips and changes all interpolation points.
+For two outputs we also give a byte program with an exact
+integer inverse.
+
+\section{Contract}
+
+Take $N$ independent input strips with three rows of length
+$L=W+2$ and $W\ge2$ even. Apply a common $3\times3$ filter
+to obtain $W$ consecutive valid outputs per strip. Start
+with one channel. Each ordinary issue adds two products
+and sends their sum along one fixed spatial direction.
+Each product has an activation feature independent of the
+filter and a linear form of the nine taps. The final inverse
+is linear over the reals. The program must be correct for all
+integer inputs of magnitude at most $D\ge1$ and all integer
+filters of magnitude at most seven. No modular replacement,
+clipping or approximation precedes the exact output.
+
+Require every activation feature to be an integer of magnitude
+at most $A$. Put $B=\lfloor A/D\rfloor$. For a signed byte
+use $A=127$ because both signs of the input are allowed.
+The lower bound grants unrestricted weight and inverse widths.
+
+\begin{theorem}\label{test}
+At the minimum $3NL/2$ issues of the real program~\cite{load},
+the following are necessary:
+\[
+\begin{array}{lll}
+ W=4, & N=1 & B\ge20,\\
+ W=4, & \text{any }N & B\ge11,\\
+ W\ge6, & \text{any }N & B\ge50 .
+\end{array}
+\]
+\end{theorem}
+
+For example, the real four-output control takes nine issues.
+At $D=14$ a byte allows only $B=9$. Even mixing arbitrarily
+many independent requests cannot attain nine per strip.
+The theorem does not determine the optimum with extra products.
+
+\newpage
+\section{A minor that remembers the interpolation points}
+
+Let $d=3N$. Use the strip and vertical row as a single coordinate
+of size $d$. A rank argument from~\cite{load} supplies the
+following basis at equality. Every slot corresponds to
+\[
+             b_i\otimes u_L(p_i),\qquad b_i\in\RR^d,
+\]
+where $u_L(s,t)=(s^{L-1},s^{L-2}t,\ldots,t^{L-1})$
+and $p_i=[s:t]$ is a projective point. In fact
+$b_i=\gamma_i\otimes\lambda_i$ with strip amplitude
+$\gamma_i$ and a three-entry row vector $\lambda_i$.
+The two slots of an issue share $\gamma_i$ and $p_i$.
+This follows because all $dL$ product tensors must form
+a basis of the response space. Constancy along adjacent
+antidiagonals forces the same geometric ratio in each strip
+and tap row. Testing all coordinate inputs and tap vectors
+suffices for the real span argument.
+
+Write $Z$ for the matrix of activation features, with one
+row per slot. Although arbitrary features were allowed,
+uniqueness of basis coordinates forces their values on the
+integer box to be the restrictions of the dual linear map.
+Testing unit inputs makes $Z$ integral. Choosing signs separately
+in a row gives $\norm{Z_i}_1\le B$. The columns of $Z^{-1}$
+are the displayed basis vectors, so their ratios give
+\emph{rational} points. Use primitive integer representatives,
+absorbing any factor into $b_i$.
+
+Reshape row $i$ into a $d$-component vector polynomial $F_i(s,t)$
+of degree $L-1$, grouped by the spatial powers. Then
+\[
+                        F_i(p_j)b_j=\delta_{ij}.
+\]
+At a point $p$ let $m_p$ count the slots there. Their vectors
+$b_j$ are independent, so $m_p\le d$. For $N=1$ the count
+is even and therefore at most two.
+
+\paragraph{Choice of minor.}
+Select $d$ rows whose values at zero $[1:0]$ are independent,
+including every slot at zero. This is possible because $Z$
+is invertible and the indicated rows are independent there.
+For the resulting square polynomial matrix $F$ let $s_p$
+count its selected slots at $p$. Set $M=\det F$. It is a
+nonzero integer form of degree $d(L-1)$.
+
+\newpage
+\section{A width certificate}
+
+At $p$ the matrix $F(p)$ kills each unselected vector $b_j$
+belonging to that point. A constant change of column basis
+therefore gives $m_p-s_p$ columns vanishing at $p$.
+Each such column is divisible by the linear factor of $p$.
+These multiplicities sum to $dL-d$, exactly the determinant
+degree. For $p=[a_p:b_p']$ in primitive coordinates,
+\[
+ M(s,t)=c\prod_p(a_p t-b_p's)^{m_p-s_p},
+                 \qquad 0\ne c\in\mathbb Z .
+\]
+Indeed the product is primitive since it remains nonzero
+modulo every prime, and the proportionality factor is rational.
+At $(1,\mathrm i)$, where $\mathrm i^2=-1$, each row has
+Euclidean norm at most its coefficient sum $B$. Hadamard's
+determinant inequality now yields
+\[
+ B^d\ge\abs{M(1,\mathrm i)}
+ \ge\prod_{p\ne0}\left(\sqrt{a_p^2+(b_p')^2}\right)^{m_p-s_p}.
+ \tag{1}
+\]
+Zero has been removed. Among the remaining primitive points
+up to sign, infinity has length one, two points have length
+$\sqrt2$, four have length $\sqrt5$ and all others have
+length at least $\sqrt{10}$. To get a lower bound, take the
+$d(L-1)$ cheapest factors respecting multiplicities.
+
+\paragraph{Four outputs and one strip.}
+Here $d=3$ and fifteen factors are needed, at most two per
+point. Thus $B^3\ge(\sqrt2)^4(\sqrt5)^8\sqrt{10}
+=2500\sqrt{10}>19^3$. For arbitrary $N$, at most $d$ copies
+per point give $B\ge(\sqrt2)^2(\sqrt5)^2=10$.
+
+\paragraph{Six or more outputs.}
+At least $7d$ factors are needed. The same count gives
+$B\ge(\sqrt2)^2(\sqrt5)^4=50$. This last obstruction
+does not rely on how the two slots are paired.
+
+\paragraph{Why the determinant matters.}
+One activation feature can mix all strips and need not
+vanish at any other point. Its evaluations need only kill
+particular strip and tap-row combinations. The minor counts
+these combinations without prescribing a separate polynomial
+for each row or a shared grid for the batch.
+\newpage
+\section{Why equality at ten fails}
+
+It remains to exclude $B=10$ when $W=4$. Repeat the minor
+argument selecting all slots at infinity and completing to
+a basis there. The lower bound ten is unchanged by swapping
+the two projective coordinates. Equality requires the full
+$d$ copies of the unique remaining length-one point, zero.
+Consequently $m_0=d$.
+
+Return to the minor chosen at zero. Its $d$ rows are exactly
+the slots at zero. All inequalities in (1) must be equalities.
+For each selected row the Euclidean norm of its value at
+$(1,\mathrm i)$ equals the sum of absolute values of its
+integer coefficients. If two components had any nonzero
+coefficients, the Euclidean norm would be strictly below
+the sum of the component coefficient norms. Thus every row
+uses just one strip and vertical row coordinate. Since $F(1,0)$
+is invertible, this is a scaled permutation at zero.
+
+The $d$ basis vectors $b_j$ at zero are its dual columns.
+They too are scaled coordinate vectors. Each of the $N$
+strips therefore owns three slots at zero, one per tap row.
+An ordinary issue at zero must pair two slots of the same
+strip because its spatial direction includes the same
+amplitude $\gamma$ in both products. Three slots cannot be
+partitioned into pairs. This proves Theorem~\ref{test}.
+
+\section{A feasible byte program at two outputs}
+
+Use one strip $W=2$ with three activation rows $x_c$ of
+length four and filter rows $a_c$ of length three. For a
+polynomial $F$ of degree at most three let
+$X_c(F)=\sum_{j=0}^3 x_{cj}[t^j]F$.
+Write $a_c(p)=a_{c0}+p a_{c1}+p^2a_{c2}$ at a finite point
+and $a_c(\infty)=a_{c2}$. The three rows use the point sets
+\[
+  \{0,\infty,2,-2\},\quad
+  \{0,2,1,-1\},\quad
+  \{\infty,-2,1,-1\}.
+\]
+Each point belongs to two rows $c,e$. At this point form
+one sum
+\[
+ z_p=X_c(F_c)\,\alpha a_c(p)+X_e(F_e)\,\eta a_e(p).
+\]
+The following integer table specifies all inputs and weights.
+Use direction $v_p=(1,p)$ at finite points and
+$v_\infty=(0,1)$ at infinity.
+
+\newpage
+\begin{center}
+\begin{tabular}{crllrrr}
+\toprule
+$p$ & $ce$ & $F_c$ & $F_e$ & $\alpha$ & $\eta$ & $m$\\
+\midrule
+$0$ & 12 & $t^2-4$ & $(t-2)(t^2-1)$ & $-1$ & 2 & 4\\
+$\infty$ & 13 & $t(t^2-4)$ & $(t+2)(t^2-1)$ & 1 & 1 & 1\\
+$2$ & 12 & $3t(t+2)$ & $2t(t^2-1)$ & 1 & 2 & 24\\
+$-2$ & 13 & $3t(t-2)$ & $4(t^2-1)$ & 1 & 2 & 24\\
+$1$ & 23 & $t(t-2)(t+1)$ & $(t+2)(t+1)$ & $-3$ & 1 & 6\\
+$-1$ & 23 & $t(t-2)(t-1)$ & $(t+2)(t-1)$ & $-1$ & $-3$ & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each listed polynomial vanishes at the three other points
+of its own row. Evaluation at infinity means the coefficient
+of $t^3$ for these forms. Direct substitution gives
+$\alpha F_c(p)=\eta F_e(p)=m$. Hence interpolation of
+the product of a linear output test and a quadratic tap row
+gives the exact output pair
+\[
+                         y=\frac1{24}\sum_p\frac{24}{m}v_p z_p.
+\]
+Only the final division is needed and the numerator is a
+multiple of 24. The activation coefficient sum never exceeds
+nine. The largest weight coefficient sum is fourteen,
+from doubling the evaluation at $2$ or $-2$.
+Thus $D\le14$ and tap peak seven give magnitudes at most
+126 and 98 respectively. Both fit signed bytes.
+
+Repeat the two slots across 128 input channels and use the
+same direction for all output channels. One 256-byte issue
+per point suffices on this interface. The absolute numerator
+per output is bounded by $6\cdot24\cdot256\cdot126\cdot98<2^{31}$,
+including a bound on every partial sum. Six issues attain
+the product minimum for this strip, versus ten for a separate
+dense nine-tap dot per output at two slots per channel.
+This counts matrix issues only. It does not price the input
+additions, output links or division by 24.
+
+\paragraph{Scope.}
+The lower bounds are for a universal one-channel filter, or
+for an independent channel with the same two-slot quota and
+a reduction to all filters. A larger pooled channel budget,
+a smaller attainable activation set, nonlinear decoding or
+a modular inverse can change the answer. The method is
+complementary to pricing trained weight forms~\cite{weights}.
+It does not exclude other arithmetic above the product minimum.
+
+\begin{thebibliography}{2}
+\bibitem{load} Core note 190, \emph{The exact exchange budget at
+minimum matrix work}. Rank-one directions and the real control.
+\bibitem{weights} Core note 130, \emph{Certifying dense filtering
+widths from trained kernels}. Weight-side point restrictions.
+\end{thebibliography}
+\end{document}
