@@ -66,8 +66,9 @@ can recover the difference if data wait. [Shared inputs](history/V2.md#v2-227)
 condition the links. [Repeated updates](history/V1.md#v1-077)
 can need [wider fields](history/V2.md#v2-228).
 A [second moment](history/V2.md#v2-229) constrains port codes.
-A [normalized product](history/V2.md#v2-230) can expose the whole
-statistical cost even through one scalar.
+One [normalized product](history/V2.md#v2-230) can expose hidden
+statistics. [Partial replay](history/V2.md#v2-231) exchanges local
+state for a high-field layout and later reads.
 
 **Basis.** [Information loss](../results.md#distortion-under-limited-early-memory),
 [scale timing](../results.md#scale-choice-across-a-stream-boundary),
@@ -80,10 +81,10 @@ See [Representation](SERIES.md#representation), [history](history/V2.md)
 and [design](derivations/graph-to-precision-design.md) for additional
 controls, including rounding, routing, late peaks and code support.
 
-**Missing.** Rounding can hide the witness of the hidden statistic.
-The [strip schedule](history/V5.md#v5-054) does not cover the grid.
+**Missing.** The bound counts scalar probes. Packed transfers and
+state updates can reverse a device choice.
 
-**Reviewed through.** [V2-230](history/V2.md#v2-230).
+**Reviewed through.** [V2-231](history/V2.md#v2-231).
 
 ## V3
 

@@ -15,7 +15,8 @@ can force a distribution of codes to survive a reduction.
 determines whether the cost still matters after fusion.
 [One output bit](research/applications.md#one-output-bit-at-two-thresholds)
 can preserve it even with adaptive reads. [A decision margin](research/results.md#how-a-decision-margin-prices-one-pass-normalization)
-changes the memory law.
+changes the memory law. [Partial replay](research/applications.md#high-field-placement-and-a-replay-budget)
+can replace retained state even at exact output.
 [Late inputs](research/results.md#when-a-sum-of-rectifiers-requires-every-matrix-response)
 can make a single final sum require every branch. The [position of
 an encoder](research/applications.md#encoding-before-or-after-the-return-store)
