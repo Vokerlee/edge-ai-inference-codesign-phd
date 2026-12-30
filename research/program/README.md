@@ -7,6 +7,13 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+### Does a vector operation change the matrix decision?
+
+[Centering and peak scaling](../results.md#the-price-of-rounding-a-centered-activation)
+preserve certain extreme errors even though the input coordinates
+become dependent. [Supplying a rounded sum](../applications.md#one-sum-before-the-matrix)
+can change the minimum precision at the same row guarantee.
+
 ### When do the future operations determine the code?
 
 [Mixtures of rows](../results.md#when-a-mixture-of-output-rows-rules-out-bit-savings)

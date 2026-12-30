@@ -1,0 +1,285 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{The price of rounding a centered activation\\
+\large A sharp error bound for a vector operation followed by a matrix}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Centering removes one direction in real arithmetic. Rounding
+restores uncertainty in that direction. We characterize the best
+possible recovery of a matrix response from prefixes of activation
+codes. The result distinguishes three cases: using the usual
+midpoints, using the known centering constraint, and receiving
+one additional sum. No distribution or accuracy threshold is fitted.
+
+\section{Which outputs must agree?}
+
+Let $C$ be the channel count, $q=2^b$ the number of fine grid
+levels and $Q=q-1$. Assume $b\ge3$. For a nonconstant real vector
+$x$, subtract its mean $\bar x$ and scale by the current peak:
+\[
+  z=Q\frac{x-\bar x{\bf1}}{\|x-\bar x{\bf1}\|_\infty}.
+\]
+Thus $\sum_i z_i=0$ and $\|z\|_\infty=Q$. Conversely every such
+$z$ is possible by taking $x=z$. This is a model of a centered
+vector followed by peak scaling. A common positive divisor before
+peak scaling cancels. Channel-dependent affine modulation in
+between generally does not. No additional statistic of $x$ is
+available to the decoder. A common scale can be fixed throughout.
+
+Round each coordinate to a nearest odd integer in $[-Q,Q]$,
+calling the result $a_i$. Ties may use any fixed rule. The target
+is the fine-code dot product $w^\top a$ for a fixed real row $w$.
+Errors are in these doubled grid units, before any common rescaling.
+The target is neither the original real dot product nor an
+end-to-end quality metric.
+
+For channel $i$ keep the prefix that identifies an interval of
+$d_i=2^{b-p_i}$ consecutive codes, where $p_i$ is the retained
+bit count. The intervals start at $-Q$ and partition the grid.
+Let $m_i$ denote the interval midpoint and $r_i=d_i-1$ its radius.
+A decoder sees all these prefixes. It may also receive the exact
+sum $S=\sum_i a_i$ if specified. Define its error by taking the
+maximum absolute discrepancy over all possible $z$.
+
+\section{Which full-box errors survive centering?}
+
+Using $w^\top m$ gives the bound $\sum_i |w_i|r_i$ on independent
+fine codes. The following result shows why mean centering alone
+need not reduce this bound.
+
+\begin{theorem}\label{ordinary}
+Suppose every channel keeps at least one bit.
+For $C\ge q/2+1$ every vector of endpoint signs is reachable:
+for any $s_i\in\{-1,1\}$ there is a centered, peak-scaled input
+with $a_i-m_i=s_i r_i$ for all $i$. In particular the midpoint
+rule retains its exact full-box worst error on every matrix row.
+The dimension threshold is sharp as a uniform statement.
+\end{theorem}
+
+\begin{proof}
+The upper endpoints of intervals include $-1$ and $Q$, and the
+lower endpoints include $1$ and $-Q$. This uses divisibility of
+$q/2$ by $d_i$. For mixed signs choose one positive and one
+negative index. Put their real values at $Q$ and $-Q$. Put the
+other values at $-s_i\delta$ with $\delta>0$ small enough that
+their sum has magnitude less than one and $\delta<1$.
+Cancel that sum by moving the appropriate extreme inward by less
+than one. One extreme stays fixed and both still round to their
+respective endpoints. The other coordinates round to $-s_i$.
+
+For all positive signs set one value to $Q$ and all others to
+$-Q/(C-1)$, strictly between $-2$ and zero. Negate for the other
+case. None of these constructions depends on a rounding tie.
+
+For $C=q/2$, let every channel keep one bit and require all upper
+endpoints. A peak must equal $Q$ because $-Q$ is a lower endpoint.
+The other real values must be at least $-2$, since the only
+possible codes are $-1$ and $Q$. Their sum cannot cancel $Q$.
+Negation also excludes all lower endpoints. The full-box error
+for an all-ones row cannot be attained.
+\end{proof}
+
+For the byte grid and 256 channels, this transfers comparisons
+of ordinary midpoint widths retaining at least one bit per
+channel to the centered interface. A full-box proof for an
+arbitrary decoder~\cite{balance} does not transfer by the same
+reasoning. The worst error of one decoder says little about
+which inputs remain indistinguishable to another.
+
+\section{Optimal response from the same prefixes}
+
+One real peak is an exact fine code. Every other coordinate has
+rounding error at most one. Since $S$ has the parity of $C$,
+\[
+                 |S|\le C-2.                               \tag{1}
+\]
+In particular, centering does not generally imply $S=0$.
+There are at most $C-1$ possible sums for even $C$.
+
+\begin{theorem}\label{optimal}
+Suppose $C$ is even, $2\le d_i\le q/4$, every distinct length
+has even multiplicity and some length occurs at least four
+times. Write $B=C-2$ when the sum is hidden and $B=0$ when it
+is given exactly. The minimum worst error over all decoders is
+\[
+  R_B(w)=\min_{\lambda\in\mathbb R}
+           \left(\sum_i r_i|w_i-\lambda|+B|\lambda|\right).   \tag{2}
+\]
+Choose a weighted median of the $w_i$ with weights $r_i$ and an
+extra mass $B$ at zero. With this choice of $\lambda$, an optimal
+answer is
+\[
+         w^\top m+\lambda\left(S_{\rm used}-\sum_i m_i\right),
+ \quad S_{\rm used}=
+  \begin{cases}
+    0 &\text{when hidden},\\
+    S &\text{when given}.
+  \end{cases}                                                \tag{3}
+\]
+The bound and decoder apply row by row to a whole matrix.
+\end{theorem}
+
+\begin{proof}
+Subtract (3) from $w^\top a$. The residual is
+$(w-\lambda{\bf1})^\top(a-m)+\lambda(S-S_{\rm used})$.
+The triangle inequality and (1) prove the upper bound. A
+weighted median minimizes this sum of absolute deviations.
+
+For the converse, first consider the linear problem
+\[
+      \max_{u}\ w^\top u
+   \quad\text{subject to}\quad |u_i|\le r_i,\quad
+                               \left|\sum_i u_i\right|\le B.  \tag{4}
+\]
+Its value is (2). For example, dualize the two sum constraints
+with nonnegative multipliers. Their difference is $\lambda$ and
+their smallest possible sum is $|\lambda|$. Maximizing over the
+box gives the remaining absolute values. Linear programming
+duality applies to the nonempty bounded primal.
+
+Take a maximizing vertex in (4). All but at most one coordinate
+are at their bounds, since otherwise two interior coordinates can
+move oppositely. With one interior coordinate the sum constraint
+is active. The $r_i$ are odd and $B$ is even. Hence, even in this
+case, every $u_i$ is an odd integer.
+
+It remains to realize this vertex by two genuine inputs with
+the same prefixes. Among four coordinates of one length $d$,
+at least three are saturated, so two have the same signed value
+of $u_i$. Give those two midpoints $q-d$ and $-(q-d)$.
+In each remaining length class assign half its coordinates
+midpoint $d_i$ and half $-d_i$. All are legal midpoints and
+$\sum_i m_i=0$. Define
+\[
+                        a^\pm=m\pm u.
+\]
+Both fine vectors belong to the same prefix cells. They each
+contain exactly one extreme of magnitude $Q$ from the chosen
+pair. The other member of the pair is strictly interior because
+$d\ge2$. All other codes have magnitude at most $2d_i-1<Q$.
+
+For either fine vector keep that extreme unchanged and subtract
+its vector sum divided by $C-1$ from every other coordinate.
+The shift has magnitude at most $(C-2)/(C-1)<1$. This gives a
+real centered vector with an exact peak and the prescribed
+rounding. The two inputs have identical observed prefixes, and
+in the supplied-sum case both sums equal zero. Their exact dot
+products differ by $2w^\top u$. Half this distance is unavoidable
+for any decoder. This proves equality in (2).
+\end{proof}
+
+The multiplicity conditions guarantee a pair of legal peaks and
+balanced midpoints. Formula (3) still gives an upper bound outside
+these conditions. In particular, we will use it with one-bit
+prefixes without claiming the converse there.
+
+\section{When should a row use the correction?}
+
+Define $P,N,Z$ as the sums of radii on positive, negative and
+zero weights respectively. The ordinary midpoint answer is
+minimax exactly when zero is a minimizer of (2), that is,
+\[
+                     |P-N|\le Z+B.                         \tag{5}
+\]
+Indeed, neither side of a weighted median can have more than
+half the total mass. A channel with zero weight can therefore
+affect the decision because it participates in centering.
+For integer weights a minimizing median can be chosen among
+the weights and zero. Compute the scalar in parentheses in (3)
+once for all rows, then multiply by one coefficient per output.
+This does not require a second dense matrix product.
+The cost includes a reduction, its broadcast, coefficient access
+and the additional multiply-adds. Supplying $S$ also requires
+accumulation before the fine codes are discarded.
+
+\section{Identical magnitudes and spectra, different decisions}
+
+Consider $C=q=256$. Let $J$ have all entries one, let $I$ be
+the identity and let $D$ be diagonal with 128 entries of each
+sign, all of unit magnitude. Define
+\[
+                 W_+=J-2I,\qquad W_-=(J-2I)D.
+\]
+Their entry magnitudes agree. Right multiplication by an orthogonal
+matrix preserves singular values. The difference is alignment to
+the direction removed by the preceding vector operation.
+
+For each matrix require its own minimum possible worst row error
+using uniform four-bit prefixes with the fine sum hidden. All
+rows of either matrix have the same bound within that matrix.
+The reference allows every decoder. The following entries are
+errors in doubled units from (2), except for the marked upper
+bound.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Information & $W_+$ & $W_-$\\
+\midrule
+Four bits, midpoint decoder &3840&3840\\
+Four bits, best decoder without $S$ &284&3840\\
+Three bits, best decoder without $S$ &316&7936\\
+Three bits, best decoder with $S$ &62&7874\\
+One bit with $S$, explicit upper bound &254& ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In $W_+$ each row has one negative coefficient. For radius
+$r=15$ or $31$, the median is one and (2) gives $2r+B$.
+One-bit midpoints have $r=127$ and using $\lambda=1$ with $S$
+gives error at most $254$. This beats its four-bit reference
+bound of $284$. The sum alone cannot suffice: a vector with
+128 peaks of each sign and its negative both have sum zero,
+but half their output difference is $510$ on every row.
+
+For $W_-$ the sign counts are 129 and 127 in some order.
+When $S$ is hidden, zero is a median for both four and three bits.
+Even an exact sum at three bits leaves $254\cdot31=7874$, above
+its four-bit target. Coarser uniform prefixes cannot improve this
+lower bound because they discard information already present at
+three bits. Likewise three bits without the sum fail for $W_+$.
+
+Thus 256 one-bit prefixes plus eight bits for the fine sum can
+replace 1024 prefix bits in the first case under the stated
+contract. This says nothing about a deployment speedup. The
+matrices admit simple arithmetic factorizations. A different
+side signal can also change the decision. For example, sending
+$\sum_i D_{ii}a_i$ instead of $S$ would expose the large common
+term of $W_-$ directly, but (1) does not bound that signed sum.
+Both the permitted statistic and its width matter.
+
+\section{Interpretation}
+
+Moving centering into a linear map, correcting a mean with a
+rank-one term and using medians for known exact sums have
+precedents~\cite{slice,centriq,late}. Here the unknown is the
+sum \emph{after} rounding a centered vector. The matching
+lower bound needs two centered inputs, each attaining its own
+scaling peak, that collide at the same prefixes. The fine grid,
+the order of operations and the allowed side statistic are
+part of the mathematical statement. A symmetric grid containing
+zero, scale clipping, a separately transmitted norm or an affine
+shift before peak scaling calls for its own analysis.
+
+\begin{thebibliography}{4}
+\bibitem{balance} \textit{When a mixture of output rows rules out
+bit savings.} Core note 160. Independent input domain and bit menus.
+\bibitem{slice} S.~Ashkboos et al.
+\href{https://arxiv.org/abs/2401.15024}{SliceGPT}, ICLR 2024.
+Algebraic movement of the centering operation.
+\bibitem{centriq} N.~Jovanovi\'c et al.
+\href{https://arxiv.org/abs/2610.06260}{CentriQ}, 2026 preprint.
+Reintroduction of a removed mean through a shared correction.
+\bibitem{late} \textit{When late group sums replace accumulator
+bits.} Core note 125. Median shifts with supplied integer sums.
+\end{thebibliography}
+\end{document}

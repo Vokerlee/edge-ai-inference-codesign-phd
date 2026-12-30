@@ -54,7 +54,8 @@ can fail exact service even with unlimited batching.
 
 **Status.** consolidated
 
-**Conclusion.** [Packets](history/V2.md#v2-211) can make scalar coding optimal.
+**Conclusion.** [Centering](history/V2.md#v2-212) prices a sum.
+[Packets](history/V2.md#v2-211) can make scalar coding optimal.
 [Omissions](history/V2.md#v2-210) change bit value.
 [Attention](history/V3.md#v3-034) changes route choice.
 [Reader alignment](history/V2.md#v2-203) can force rank.
@@ -64,8 +65,7 @@ can fail exact service even with unlimited batching.
 [Word tests](history/V2.md#v2-207) cover overflow.
 [Clipping](history/V2.md#v2-208) can preserve width.
 [Pairs](history/V2.md#v2-209) can fail.
-[Order](history/V2.md#v2-177) can protect a group.
-[Joins](history/V3.md#v3-016) can erase reader distinctions.
+[Order](history/V2.md#v2-177) and [joins](history/V3.md#v3-016) matter.
 [Release](history/V2.md#v2-178) prices row order.
 [One event](history/V2.md#v2-179) prices replay and bank changes.
 

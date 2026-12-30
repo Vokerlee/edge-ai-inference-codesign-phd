@@ -7,6 +7,35 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## The price of rounding a centered activation
+
+[Proof](../notes/core/the-price-of-rounding-a-centered-activation.pdf) · [TeX](../notes/core/the-price-of-rounding-a-centered-activation.tex) ·
+[Matched matrices](applications.md#one-sum-before-the-matrix) ·
+[Known group sums](../notes/core/when-late-group-sums-replace-accumulator-bits.pdf) ·
+[CentriQ](../literature/papers/2026-jovanovic-centriq.md)
+
+Subtract the channel mean, scale to the current peak and round to
+a symmetric grid of $q$ odd-integer codes in doubled units. For
+$C\ge q/2+1$ channels every combination of signed prefix errors is
+reachable under ordinary midpoint reconstruction if every channel
+keeps at least one bit. This transfers the binary midpoint test.
+It does not transfer a lower bound for all decoders.
+
+Let $r_i$ be the radius of prefix cell $i$. For a row $w$ the best
+possible maximum error relative to the fine dot product is
+
+$$
+\min_{\lambda}\left(\sum_i r_i |w_i-\lambda|+B|\lambda|\right).
+$$
+
+Here $B=C-2$ with the fine sum hidden and zero if it is supplied.
+The decoder corrects the ordinary dot product by a weighted median
+times the difference of the supplied sum (or zero) and the midpoint
+sum. The matching proof constructs two centered vectors with
+the same prefixes and an exact peak each. Equality needs the even
+multiplicities and cell widths in the proof. The upper bound
+requires no such multiplicities.
+
 ## When a mixture of output rows rules out bit savings
 
 [Proof](../notes/core/when-a-mixture-of-output-rows-rules-out-bit-savings.pdf) · [TeX](../notes/core/when-a-mixture-of-output-rows-rules-out-bit-savings.tex) ·
