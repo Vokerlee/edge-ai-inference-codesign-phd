@@ -43,6 +43,10 @@ can separate two destinations even on a connected image.
 which spatial directions survive a final tolerance even when
 the spectra of the individual channels agree. A [forest of input sites](results.md#position-dependent-affine-programs)
 also handles position-dependent affine rows on a suitable input domain.
+[The clipped reader](results.md#width-at-the-clipped-reader)
+can still exclude a change of spatial basis across a whole batch.
+[A matched control](applications.md#one-code-two-width-decisions)
+admits a cheaper replacement at the same tolerance.
 [Reshaping the array](results.md#array-shape-and-input-reuse)
 is a separate choice. Input delivery can limit every fixed rectangle.
 For two blocks the [arrival of the comparison score](results.md#exchange-before-a-quantized-return)

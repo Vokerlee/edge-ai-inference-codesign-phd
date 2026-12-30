@@ -1,0 +1,312 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\setlength{\emergencystretch}{2em}
+\title{When one code changes the matrix width decision\\
+\large A stability test across spatial bases and independent blocks}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Two convolutions have the same dimensions, exact tap ranks, largest
+weight and worst output magnitude at every reader. Both require
+more than one ordinary matrix issue per position for exact sums.
+If the final rounded code may change by one, one convolution
+admits a byte program at this budget. The other still excludes
+it, even if a compiler changes the response at every position
+and mixes arbitrarily many independent blocks. We extend the single-tile setting of~\cite{forest} to a
+batch with no restriction on the spatial basis.
+
+\section{What can change}
+
+There are $N\ge1$ independent $6\times6$ input blocks with
+$C$ channels. Each yields $4\times4$ valid output positions
+for a $3\times3$ convolution. The $m=16N$ positions share
+the weights. Each scalar input can independently take any
+integer from $-D$ to $D$, with $D$ a positive integer.
+A reader is one output channel at a position. It reports
+\[
+   Q(y)=\max\{-L,\min\{L,\operatorname{round}(y/s)\}\},
+   \quad s>0,
+\]
+with nearest rounding. For integer $0\le e<L-1$ require
+$|Q(\widetilde y)-Q(y)|\le e$ at every reader for every input.
+The reference preactivation is linear. The competing preactivation
+may be any real affine map, including a different bias.
+
+An ordinary issue broadcasts $K$ scalar features to the output
+channels. Each uses inputs from just one input channel, from any
+spatial sites. Its output coefficients are free. The returned
+vector contributes along one common spatial direction.
+The program fixes these choices before seeing the input.
+For a spatial functional $f\in\R^m$ contract each output
+channel with $f$. If the program uses at most $m$ issues,
+some nonzero $f$ eliminates all but at most one issue.
+Indeed annihilate any $m-1$ directions, padding with zeros.
+The contracted linear response from channel $c$ to any selected
+readers then has rank $k_c$ satisfying
+\[
+                 \sum_{c=1}^C k_c\le K.                 \tag{1}
+\]
+To see this, vary channel $c$ alone and subtract the response
+at zero. Only its slots in the surviving issue can contribute.
+This is the necessity part of the basis test~\cite{width}.
+We will exclude (1) without presuming that the alternative is a
+stationary convolution.
+
+\section{What clipping permits}
+
+For one reader write $y=w^\top x$ and
+$\widetilde y=(w+a)^\top x+d$, where $x$ includes all inputs.
+Let $G$ bound every absolute scalar weight. Define
+\[
+    B=(e+1)s,\qquad H=(L-e-1)s-G,\qquad
+    \alpha=B/H,\qquad \beta=B/D .
+\]
+Assume $H>0$. These constants use the code spacing, the interior
+of the unsaturated range and the input box.
+
+\begin{lemma}\label{slab}
+There is a scalar $\lambda$ and a vector $r$ for each reader with
+\[
+       a=\lambda w+r,\qquad H|\lambda|+D\norm{r}_1\le B .
+\]
+In particular $|\lambda|\le\alpha$ and $\norm{r}_1\le\beta$.
+\end{lemma}
+\begin{proof}
+On integer inputs with $|w^\top x|\le H+G$, the reference
+code has magnitude at most $L-e-1$. The alternative code
+therefore has magnitude at most $L-1$. Neither value is clipped.
+The two rounding errors together cost at most $s$, so
+$|a^\top x+d|\le B$. Using $x$ and $-x$ removes $d$.
+
+Intersect the real box $[-D,D]^{\dim x}$ with
+$|w^\top x|\le H$. At a vertex at most one coordinate can
+be off a box face, since at most one independent slab constraint
+is active. Rounding that coordinate to either adjacent integer
+stays within $H+G$. The vertex is a convex combination of those
+integer points. Hence $|a^\top x|\le B$ throughout the intersection.
+Linear programming duality gives its support in direction $a$ as
+\[
+   \min_{\lambda\in\R}
+       \bigl(D\norm{a-\lambda w}_1+H|\lambda|\bigr).
+\]
+Indeed the two slab multipliers have difference $\lambda$
+and minimum sum $|\lambda|$. The remaining box constraints
+supply the first term. This proves the claim.
+\end{proof}
+
+The lemma retains all channels together as in~\cite{rank}.
+The slope $\lambda$ is necessary in this argument. Clipping can
+hide a larger error parallel to the reference than in a direction
+visible close to zero. The error budget $\beta$ covers the entire
+row, including unwanted dependencies on other blocks.
+
+\section{A lower bound that survives a change of basis}
+
+For a block of coefficients $f_n\in\R^{4\times4}$ let $S(f_n)$
+be the $36\times6$ matrix of its six shifts into a $6\times6$
+array by the taps in $\{0,2\}\times\{0,1,2\}$. An array norm
+here is the Euclidean norm of its entries. Let
+\[
+     \gamma=\sqrt{\frac{(1-\cos(\pi/5))(1-\cos(\pi/6))}{3}}
+                   >1/11 .
+\]
+
+\begin{lemma}\label{shift}
+For every $h\in\R^6$,
+$\norm{S(f_n)h}_2\ge\gamma\norm{f_n}_2\norm h_2$.
+\end{lemma}
+\begin{proof}
+Identify arrays with coefficient polynomials. Multiplication is
+full convolution, so no coefficients are discarded. For a complex
+length-$q$ sequence $u$ convolved with a length-two sequence $v$,
+\[
+ \norm{u*v}_2^2\ge
+    (1-\cos(\pi/(q+1)))\,\norm u_2^2\norm v_2^2 .
+\]
+The Gram matrix has diagonal $\norm v_2^2$ and adjacent entries
+of modulus $|v_0v_1|$. A phase rotation makes them real.
+The sine vectors of the path give the smallest eigenvalue
+$\norm v_2^2-2|v_0v_1|\cos(\pi/(q+1))$.
+
+Factor a length-three filter into two length-two factors over
+the complex numbers, padding degrees if necessary. Its squared
+norm is at most $3/2$ times the product of their squared norms
+by the same Gram matrix with $q=2$. For a length-four input,
+applying the lower bound first at $q=4$ and then at $q=5$
+therefore gives squared factor
+$2(1-\cos(\pi/5))(1-\cos(\pi/6))/3$.
+
+In the vertical coordinate the two filter indices are zero and
+two. Even and odd rows each give a length-two input and a
+length-two filter with squared factor $1/2$. Apply this bound
+at each horizontal frequency on the unit circle. Its right side
+contains products of squared moduli of horizontal input and
+filter polynomials. Integrating each product gives the squared
+norm of the corresponding horizontal convolution by orthogonality
+of monomials. Apply the length-four bound to every such pair.
+The factors multiply to $\gamma^2$.
+\end{proof}
+
+Select six output channels. In each input channel suppose their
+six filters pick the six indicated taps in any order, with
+individual signs and common magnitude $A>0$. Permutations and
+signs may differ across input channels. Other outputs are free
+within the weight bound.
+
+\begin{theorem}\label{stable}
+Put $d_0=6C-K>0$. If
+\[
+  \frac{A}{4}\bigl(\gamma d_0-\alpha\sqrt{6C d_0}\bigr)
+           >6\beta,                                      \tag{2}
+\]
+then more than $16N$ ordinary issues are necessary for the
+final-code requirement, for every $N$.
+\end{theorem}
+
+\begin{proof}
+Suppose (1) holds for the selected readers. Write $f=(f_n)_{n=1}^N$
+and $d_c=6-k_c$. The contracted alternative from channel $c$
+is a matrix with six columns, one per reader, and rows for all
+its pixels. Its right kernel contains $d_c$ orthonormal columns
+$V_c$. The same $V_c$ annihilates each input block of that
+matrix, even if the program blends the blocks.
+
+On input block $n$, the reference matrix is $A S(f_n)$ up to
+column signs and order. The gain perturbation in
+Lemma~\ref{slab} replaces the coefficients of each shifted
+column by position-dependent multiples bounded by $\alpha$
+in absolute value relative to that column. Its Frobenius norm
+is at most $A\alpha\sqrt6\norm{f_n}_2$. Write $E_{cn}$ for
+the remaining contracted error from the vectors $r$, restricted
+to this channel and input block. Multiplying the sum of all
+three matrices by $V_c$ gives zero. With $\norm{\cdot}_*$ the
+sum of singular values, the triangle inequality gives
+\[
+ \norm{E_{cn}}_*\ge \norm{E_{cn}V_c}_*
+       \ge A\bigl(\gamma d_c-\alpha\sqrt{6d_c}\bigr)\norm{f_n}_2 .
+\]
+Indeed the reference restricted to those columns has $d_c$
+singular values bounded below by Lemma~\ref{shift}. The gain
+term has nuclear norm at most $\sqrt{d_c}$ times its Frobenius norm.
+
+Set $d=\sum_c d_c\ge d_0$. Summing and applying Cauchy--Schwarz
+gives the lower factor $\gamma d-\alpha\sqrt{6Cd}$, increasing
+for $d\ge d_0$ when (2) holds. Each block has 16 coefficients,
+so $\sum_n\norm{f_n}_2\ge\norm f_1/4$. Conversely, the nuclear
+norm never exceeds the sum of absolute entries. Each of the six
+readers at a site pays at most $\beta$ across \emph{all} inputs.
+Thus
+\[
+ \frac{A}{4}\bigl(\gamma d_0-\alpha\sqrt{6Cd_0}\bigr)\norm f_1
+ \ \le\ \sum_{c,n}\norm{E_{cn}}_*
+ \ \le\ 6\beta\norm f_1 .
+\]
+Since $f\ne0$, this contradicts (2). Summing the block norms
+before comparing with the row budget avoids any dependence
+on the batch size.
+\end{proof}
+
+\section{Two decisions under the same code contract}
+
+Use $C=64$, $K=256$, 128 output channels, $D=G=7$,
+$L=127$, $s=8$ and $e=1$. The last parameter is a specified
+output tolerance. It is not a measured task threshold.
+
+\paragraph{First bank.}
+For each input channel the first six output channels select the
+six taps of Lemma~\ref{shift} with coefficients of magnitude seven.
+Three further outputs select the remaining three taps. Each
+other output selects one tap per channel, also of magnitude seven.
+The exact tap rank is nine in each channel. Every output row has
+absolute sum $64\cdot7=448$. The input box reaches magnitude 3136
+and clipping is active. Now $d_0=128$, $\alpha=16/993$ and
+$\beta=16/7$. The left side of (2) is
+\[
+ 224(\gamma-\sqrt3\,\alpha)
+    >224\left(\frac1{11}-\frac{28}{993}\right)
+    >\frac{96}7=6\beta .
+\]
+Even a position-dependent replacement within one output code
+cannot meet the ordinary budget. The split construction
+of~\cite{width} computes exact sums in $16N$ issues and therefore
+meets the tolerance.
+
+\paragraph{Second bank.}
+For each input channel divide its nine taps into a triple and
+three pairs. In these disjoint coordinates define four vectors
+\[
+ v_0=(7,1,2),\qquad v_i=(7,1)\quad(1\le i\le3),
+\]
+extended by zeros elsewhere. In channel $c=0,\ldots,63$ and
+output $j=0,\ldots,127$ use offset $a=(j-2c)\bmod128$.
+The table specifies the true weight column and its replacement.
+The symbols $e_{i,1}$ denote the unit on the first tap of pair $i$.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Offset & Reference column & Replacement\\
+\midrule
+0 & $(3,0,1)$ on the triple & $3v_0/7$\\
+1 & $(1,0,0)$ on the triple & $v_0/7$\\
+2, 3, 4 & $e_{a-1,1}$ & $v_{a-1}/7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+On remaining even offsets, use $v_0$ once, a pair vector 54 times
+and zero otherwise. On remaining odd offsets, use $v_0$ three
+times, a pair vector 52 times and zero otherwise. Use increasing
+offset order and cycle through $v_1,v_2,v_3$ for the pair vectors.
+Keep these columns unchanged.
+
+The triple columns span three dimensions by determinant of
+magnitude one. Each pair spans two. Exact rank is again nine
+per input channel. Each output sees all offsets of its parity
+once. Even rows have absolute sum $6+10+54\cdot8=448$, and odd
+rows have $2+30+52\cdot8=448$. The worst preactivation magnitude
+is again 3136.
+
+The first two changes cost $4/7$ and $3/7$ in absolute coefficient
+sum. Each pair change costs $1/7$. The total per output is $6/7$
+on even rows or $4/7$ on odd rows. Thus the sum changes by at
+most six, strictly less than the spacing eight. Rounding and
+clipping can change the final code by at most one.
+
+Form the four scalar products with $v_i$ in each input channel.
+These local linear forms fit signed bytes since $10D=70$.
+The ordinary issue uses $4C=256$ slots with integer mixing
+coefficients zero, one, three or seven. Divide the resulting
+sum by 56 at the final round, incorporating both the denominator
+seven and the code spacing. This attains $16N$ issues.
+
+\paragraph{What has changed.}
+The two exact problems both have width threshold $9C=576$
+by~\cite{width}. At the same nonzero tolerance their decisions
+differ. The first bank requires additional ordinary returns.
+The second admits a constructive reduction to four features
+per channel. No throughput ratio follows. The first obstruction
+only excludes the deadline, and the second implementation spends
+vector work on local forms. Both banks are analytical controls.
+Spatially nonlinear replacements, arbitrary channel mixing,
+different activation domains or position-dependent routing
+of individual output channels require a new comparison.
+
+\begin{thebibliography}{3}
+\bibitem{rank} \textit{When a final code tolerance still forces filter
+rank.} Core note 134. Joint input budgets and rounding on a slice.
+\bibitem{forest} \textit{From rounded output slack to a spatial issue
+bound.} Core note 135. Earlier single-tile test for nonstationary maps.
+\bibitem{width} \textit{When one matrix return per position is possible.}
+Core note 149. Basis test and exact two-destination construction.
+\end{thebibliography}
+\end{document}

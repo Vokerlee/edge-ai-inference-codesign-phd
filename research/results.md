@@ -7,6 +7,31 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Width at the clipped reader
+
+[Proof](../notes/core/when-one-code-changes-the-matrix-width-decision.pdf) · [TeX](../notes/core/when-one-code-changes-the-matrix-width-decision.tex) ·
+[Opposite decisions](applications.md#one-code-two-width-decisions) ·
+[Earlier single-tile test](#position-dependent-affine-programs)
+
+Use the unsaturated slice of the integer input box. Extending
+it by rounding one free coordinate and taking a linear dual
+splits each admissible affine change into a bounded gain along
+the reference row and a residual. One absolute residual budget
+covers all input channels and all spatial positions together.
+
+If an ordinary program meets one issue per position, some nonzero
+combination of positions sees at most one issue. For six readers
+selecting the two outer rows of a 3×3 window, full convolution
+bounds the singular values of their responses to this combination.
+The aggregate rank lost at a narrow port costs a minimum residual
+at the readers. Compare this with their common budget. Summing
+norms over independent blocks before summing over channels keeps
+the obstruction valid for arbitrary batch size. Positions and
+blocks may be mixed by the competing affine map.
+
+This is a sufficient test for the stated tap pattern and a shared
+spatial direction. It does not estimate a task-level error tolerance.
+
 ## One return per position
 
 [Proof](../notes/core/when-one-return-per-position-is-possible.pdf) · [TeX](../notes/core/when-one-return-per-position-is-possible.tex) ·

@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does [the width obstruction](../results.md#one-return-per-position) survive when only the clipped output within a code matters?
-- **Known.** Free transforms still separate 64-channel spatial programs for exact dots. [Position-dependent alternatives](../results.md#position-dependent-affine-programs) under tolerance were tested on a single tile.
-- **Next.** Seek a condition for all changes of spatial basis, allowing error across positions, channels and independent blocks. Price the joint response at the actual numerical receiver.
-- **Stop.** A stable width obstruction or a feasible lower-rank competitor decides the case. A test of errors on another trace cannot decide the universal condition.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can per-column spatial routing substitute for splitting the reduction?
+- **Known.** [Tap ranks](../results.md#one-return-per-position) and [code stability](../results.md#width-at-the-clipped-reader) constrain a shared direction. Hardware could instead permit different output destinations on one issue.
+- **Next.** Price the broadcast inputs when each output lane can choose its own spatial basis. Hold the input groups and output budget fixed. Determine what weight structure permits a cheaper schedule.
+- **Stop.** A separating construction or a compiler equivalence settles the comparison. Reassess the argument before adding a device claim or testing a model.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Tap ranks fix the one-return width. | Price shared coefficients. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Final codes can pin words. | Handle nonlinear alternatives. |
+| [V2 · Unity](ASSESSMENT.md#v2) | One-code slack can change width. | Test routing freedom. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | TinyViT preserves the quantized logits. | Establish service cost. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
 | [V5 · Application](ASSESSMENT.md#v5) | Static pairs tie the guard. | Price routing and service. |

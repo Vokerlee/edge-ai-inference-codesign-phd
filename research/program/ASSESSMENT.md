@@ -66,17 +66,18 @@ and [groups](SERIES.md#information).
 
 ## V2
 
-**Answer.** Readers can identify [words](history/V2.md#v2-207).
-[One program](../results.md#storage-and-traffic-in-one-program)
-meets a bound.
+**Answer.** [Slack](history/V2.md#v2-208) can preserve width.
+Readers identify [words](history/V2.md#v2-207).
+[A plan](../results.md#storage-and-traffic-in-one-program)
+is tight.
 
 [Interactions](history/V2.md#v2-193) price outputs.
 [Fusion](history/V2.md#v2-194) keeps directions.
 [Windows](history/V2.md#v2-190), [replay](history/V2.md#v2-192)
-and [histograms](history/V2.md#v2-191) price spatial order.
+and [histograms](history/V2.md#v2-191) price order.
 
 [Repair](history/V2.md#v2-195) and [issues](history/V2.md#v2-196)
-constrain [memory](history/V2.md#v2-197).
+price [memory](history/V2.md#v2-197).
 [Overlap](history/V2.md#v2-198) limits early work. [Fusion](history/V2.md#v2-199) can bind.
 [Mixing](history/V2.md#v2-200) and [sums](history/V2.md#v2-201) set widths.
 
@@ -85,7 +86,7 @@ constrain [memory](history/V2.md#v2-197).
 [overlap](../results.md#opening-shared-projections),
 [rank](../results.md#arithmetic-recovery),
 [order](../results.md#precision-and-issue-order),
-[receiver tests](SERIES.md#representation),
+[tests](SERIES.md#representation),
 [error test](../results.md#collective-error),
 [deadline](../results.md#one-output-deadline),
 [interactions](history/V2.md),
@@ -93,15 +94,15 @@ constrain [memory](history/V2.md#v2-197).
 [design](derivations/graph-to-precision-design.md) and
 [condition](COMPOSITION.md#joint-continuation-condition).
 
-[Ties](history/V2.md#v2-202) can force equality.
+[Ties](history/V2.md#v2-202) can bind.
 [Slack](history/V2.md#v2-203) can force rank.
 [Paths](history/V2.md#v2-204) vary by row.
 [Delay](history/V2.md#v2-205) costs bits.
 [Groups](history/V2.md#v2-206) price fusion.
 
-**Missing.** Joint slack.
+**Missing.** Routing.
 
-**Reviewed through.** [V2-207](history/V2.md#v2-207).
+**Reviewed through.** [V2-208](history/V2.md#v2-208).
 
 ## V3
 

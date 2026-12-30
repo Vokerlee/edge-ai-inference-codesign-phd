@@ -58,6 +58,12 @@ removes a channel quota for real programs with sufficient tap coverage.
 
 ### Which numerical target deserves an interface?
 
+[One code of slack](../applications.md#one-code-two-width-decisions)
+turns the [width threshold](../results.md#one-return-per-position)
+into a stability question. Bounding the [joint error](../results.md#width-at-the-clipped-reader)
+over all inputs can rule out every spatial basis at a given
+width, even with affine replacements varying by position.
+
 [Common normalization](../results.md#when-rounded-attention-must-keep-the-entire-value-prefix)
 can retain all values, or
 [move the burden](../results.md#when-one-possible-maximum-step-changes-a-packet)
