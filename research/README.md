@@ -25,6 +25,8 @@ trades producer storage against the number of row results.
 [Shared returns](results.md#joint-returns-for-independently-scaled-matrix-inputs)
 require a bound on all matrix answers together. A [trained comparison](applications.md#the-independent-rgb-test)
 finds enough modular witnesses but an inconclusive count.
+[Broadcast](results.md#the-number-of-answers-on-a-broadcast-matrix-port)
+changes the feasible joint range without changing the trained example.
 
 [Filter test](results.md#a-filter-test-for-direct-magnitude-bit-packing).
 The missing magnitude bits can be recovered by decoding positions.

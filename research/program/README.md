@@ -20,7 +20,8 @@ also requires a second reduction under separate decoding. A
 [joint decoder](../results.md#joint-returns-for-independently-scaled-matrix-inputs)
 can replace six separate sums by four, with a matching lower bound.
 [The trained test](../applications.md#the-independent-rgb-test)
-does not exclude three independent returns.
+does not exclude three independent returns. With one shared vector
+[more outputs can save input traffic](../applications.md#one-stream-for-the-rgb-columns).
 
 ### Can the range proof yield a short decoder?
 

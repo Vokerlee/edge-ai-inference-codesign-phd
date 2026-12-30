@@ -147,6 +147,7 @@ Step 169 derives the error and temporary state of an adaptive eleven-bit record.
 Step 170 derives the one-pass storage price of an error requirement with a late peak.
 Step 171 derives two equal-length packets and a graph test for the reduction count.
 Step 172 bounds joint integer returns and constructs four in place of six.
+Step 173 derives the joint capacity of a matrix broadcast and prices extra input feeds.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -407,6 +408,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 170. [When a late peak forces activation storage](core/when-a-late-peak-forces-activation-storage.pdf) · [TeX](core/when-a-late-peak-forces-activation-storage.tex) | Four suffix triples constrain any fixed 11-bit list decoder on a common odd grid. The number of bits depends logarithmically on error slack. |
 | 171. [Trading scale bits for one-pass activation storage](core/trading-scale-bits-for-one-pass-activation-storage.pdf) · [TeX](core/trading-scale-bits-for-one-pass-activation-storage.tex) | A shorter scale field saves live storage under the same tolerance. A two-peak control costs less state but can require more reduction results. |
 | 172. [Joint returns for independently scaled matrix inputs](core/joint-returns-for-independently-scaled-matrix-inputs.pdf) · [TeX](core/joint-returns-for-independently-scaled-matrix-inputs.tex) | A joint answer count is tight on a three-output family. Four byte dots suffice even when three fail, and an error allowance can restore three. |
+| 173. [The number of answers on a broadcast matrix port](core/the-number-of-answers-on-a-broadcast-matrix-port.pdf) · [TeX](core/the-number-of-answers-on-a-broadcast-matrix-port.tex) | A joint capacity law and a constructive exchange between input feeds and returned sums. Three simultaneous byte results need at least eight feeds where six fit in five. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
