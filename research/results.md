@@ -7,6 +7,28 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When one accumulator beats every disjoint pairing
+
+[Proof](../notes/core/when-one-accumulator-beats-every-disjoint-pairing.pdf) · [TeX](../notes/core/when-one-accumulator-beats-every-disjoint-pairing.tex) ·
+[Seven positions](applications.md#pricing-a-running-accumulator-on-seven-position-projections) · [Disjoint control](results.md#shared-activations-and-the-links-needed-for-paired-projections)
+
+A centre shares one input with each leaf. Eliminate one mixed return
+per participating leaf, reserve slots for private variations and
+unshared central positions, then count the remaining filter directions
+in a quotient space. The cost is exact for partially tied filters and
+one common shared position at the leaves. With independent central
+filters even perfect agreement of codes saves nothing. With aligned
+weights one final correction can serve a whole group.
+
+On odd m by m grids, 5 ≤ m ≤ 21, allow arbitrary overlapping links
+between row and column requests. One star plus pairs suffices for
+optimal worst-case savings. With two available levels a target b
+between two and (m−1)/2 needs exactly m(2b−1) enabled links and
+2b−1 mixed issues at worst. One and three levels have no advantage
+over pairs. The proof uses local signed-byte fields, linear filter
+forms, routing by steps and a late byte reader. It leaves service
+and narrow input fields open.
+
 ## Shared activations and the links needed for paired projections
 
 [Proof](../notes/core/shared-activations-and-the-links-needed-for-paired-projections.pdf) · [TeX](../notes/core/shared-activations-and-the-links-needed-for-paired-projections.tex) ·

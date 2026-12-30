@@ -179,6 +179,7 @@ Step 201 closes the strip comparison at ten local returns against nine with pair
 Step 202 derives the exact worst case for a scale dispatcher. The archived image admits all pairs and cannot show a gap against this control.
 Step 203 uses early raw hits to size a second weight bank. Splitting addresses can instead remove one of three weight records.
 Step 204 derives the links needed to guarantee compatible pairs from the users of each activation and the permitted error.
+Step 205 allows overlapping returns. Eliminating a direction per leaf prices a running sum and identifies the tolerance where it helps.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -471,6 +472,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 202. [How scale tags can replace activation access](core/how-scale-tags-can-replace-activation-access.pdf) · [TeX](core/how-scale-tags-can-replace-activation-access.tex) | A sliding maximum forces repeated labels. Optimal equal-step pairing turns the accuracy floor and waiting distance into a worst-case issue count for two programs. |
 | 203. [When retaining activations can hide weight delivery](core/when-retaining-activations-can-hide-weight-delivery.pdf) · [TeX](core/when-retaining-activations-can-hide-weight-delivery.tex) | A prefix bound and a chain of writes give the exact preload delay. Half addresses and direct forwarding can change the bank requirement. |
 | 204. [Shared activations and the links needed for paired projections](core/shared-activations-and-the-links-needed-for-paired-projections.pdf) · [TeX](core/shared-activations-and-the-links-needed-for-paired-projections.tex) | An exact grouped issue count, an independent-layer criterion and a change from a spanning tree to all links. |
+| 205. [When one accumulator beats every disjoint pairing](core/when-one-accumulator-beats-every-disjoint-pairing.pdf) · [TeX](core/when-one-accumulator-beats-every-disjoint-pairing.tex) | An exact star cost with partially tied weights. Even unrestricted row–column returns cannot beat one running sum in the worst case. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

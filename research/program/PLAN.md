@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can a running accumulator reduce work beyond every disjoint pairing when activations remain local?
-- **Known.** [The grouped theorem](history/V2.md#v2-227) includes arbitrary programs inside each pair. A request used by many neighbours still participates in at most one pair.
-- **Next.** Let each issue reach a leaf, a centre or both. Compare the best legal count with disjoint pairs. Charge all corrections including those that restore the shared output.
-- **Stop.** A sharp separation or a simulation by pairing. Do not infer a latency gain from a lower issue count.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can the return advantage survive when every matrix field must stay at the original four bits?
+- **Known.** [The optimal shared accumulator](history/V1.md#v1-077) uses sums and differences of narrow operands. Its lower bound relaxes field width.
+- **Next.** Retain the reader and raw scales. Test whether a different program avoids widening. Include overlapping destinations and quantify how many wider fields are actually necessary if it cannot.
+- **Stop.** A width separation, an equal-cost construction or a precise obstruction to the proof. Then reassess the full decision from accuracy to delivery.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Local strip cost is exact. | Shared accumulation. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Sources determine usable pairs. | Larger groups. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | One star attains the grid guarantee. | Narrow fields. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Steps and weight sharing matter. | Width of corrections. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Grouped rank predictions hold. | Check numerical quality. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Two ranks miss byte grouping. | Wider codes. |
 | [V5 · Application](ASSESSMENT.md#v5) | Prefix hits price banks. | Transfer to other graphs. |

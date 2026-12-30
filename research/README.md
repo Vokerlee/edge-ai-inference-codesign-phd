@@ -27,6 +27,9 @@ addresses the stronger control.
 [Shared sources](results.md#shared-activations-and-the-links-needed-for-paired-projections)
 allow a design test beyond strips. Equal permitted links can give
 [different guarantees](applications.md#a-path-with-two-different-pairing-guarantees).
+[A shared accumulator](results.md#when-one-accumulator-beats-every-disjoint-pairing)
+changes the design only if its [additional writes](applications.md#pricing-a-running-accumulator-on-seven-position-projections)
+are sufficiently cheap.
 
 [Tiling](results.md#the-exact-tiling-cost-of-two-changing-activation-scales)
 prices a change of activation scale when the receiver adds partial vectors.
