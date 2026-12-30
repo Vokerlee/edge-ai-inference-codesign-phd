@@ -68,9 +68,8 @@ against nine. [Scale dispatch](history/V2.md#v2-226) can recover one.
 can need [wider fields](history/V2.md#v2-228).
 [Moments](history/V2.md#v2-229) constrain codes.
 [Normalization](history/V2.md#v2-230) can force storage.
-[Replay](history/V2.md#v2-231) can reduce it. [Early scale information](history/V2.md#v2-232)
-prices memory by remaining codes and links by tag runs.
-[Pooling](history/V2.md#v2-233) can turn joint placement into a cut.
+[Replay](history/V2.md#v2-231) and [scale tags](history/V2.md#v2-232) reduce it.
+[Pooling](history/V2.md#v2-233) changes placement. [Alignment width](history/V2.md#v2-234) sets observation range.
 
 **Basis.** [Information loss](../results.md#distortion-under-limited-early-memory),
 [scale timing](../results.md#scale-choice-across-a-stream-boundary),
@@ -82,10 +81,9 @@ and [deadlines](../results.md#one-output-deadline) can prevent it.
 [Representation](SERIES.md#representation), [history](history/V2.md)
 and [design](derivations/graph-to-precision-design.md) give controls.
 
-**Missing.** [Selective reads](history/V5.md#v5-057) price one request.
-A complete design has to charge simultaneous uses and their control.
+**Missing.** Price [selective reads](history/V5.md#v5-057) against approximation and control.
 
-**Reviewed through.** [V2-233](history/V2.md#v2-233).
+**Reviewed through.** [V2-234](history/V2.md#v2-234).
 
 ## V3
 

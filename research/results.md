@@ -7,6 +7,27 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## The reach of a shared activation scale
+
+[Proof](../notes/core/the-reach-of-a-shared-activation-scale.pdf) · [TeX](../notes/core/the-reach-of-a-shared-activation-scale.tex) ·
+[Decoder comparison](applications.md#u4-scales-on-shared-decoder-lines)
+
+Join sites reduced together and weight each edge by the number of
+alignment bits. With shared codes, the finest feasible exponent at a
+site is the largest peak exponent less path distance. With imperfect
+visibility, each missing pair also imposes a worst-case floor at the
+committing site. That floor propagates through the same graph, even
+to a fully informed neighbor. The construction gives necessary and
+sufficient observation pairs for a specified excess step on the full
+product domain. Fixed summaries and correlated fields admit a separate
+graph on observation classes.
+
+A consumer-specific record breaks the propagation. One additional
+scalar bit suffices to round directly at any coarser dyadic step and
+can be necessary for two requests. All statements fix a full-field
+shift interface. Changing weights, splitting the sum, allowing
+approximation or changing the target can change the decision.
+
 ## Storage and selective reads of a shared activation
 
 [Proof](../notes/core/storage-and-selective-reads-of-a-shared-activation.pdf) · [TeX](../notes/core/storage-and-selective-reads-of-a-shared-activation.tex) ·

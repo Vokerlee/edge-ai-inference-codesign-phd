@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Six positions ahead or one additional bit
+
+[Graph derivation](results.md#the-reach-of-a-shared-activation-scale) · [Line evidence](applications.md#u4-scales-on-shared-decoder-lines)
+
+In a stride-one convolution of width three, a five-bit matrix input
+can align a four-bit activation by one position. For exponents zero
+through four, a shared code needs six future sites to guarantee the
+finest fully informed resolution. Two future sites can force a step
+four times as large. With five stored bits each window can choose
+its own finest compatible steps using only the two future sites.
+This compares resolution and reach. It supplies no device timing
+or trained output guarantee.
+
 ## U4 scales on shared decoder lines
 
 [Two pretrained decoders](https://github.com/Vokerlee/tensor-inference-experiments/blob/f0efa825d42cea6cae938b487cd5fc908df0aa04/reports/statistics/2026-12-30-activation-plane-service/README.md) expose the cost of deciding which scale the matrix actually needs.

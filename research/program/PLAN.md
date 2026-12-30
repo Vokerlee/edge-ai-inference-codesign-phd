@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). When does sharing the same activation code across consumers force a loss of resolution outside its window?
-- **Known.** [Placement](history/V2.md#v2-233) and [line reads](history/V5.md#v5-057) price a specified scale. [Decoder evidence](history/V3.md#v3-043) favours site scales, but the dot product must align them.
-- **Next.** Derive the finest feasible exponents from the consumer graph and the available integer width. Compare finite lookahead to allowing one record to answer different requests.
-- **Stop.** A sharp feasibility boundary or a counterexample under a fixed receiver contract. No more layout sweeps.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). What is the smallest loss of resolution that makes the extra storage bit dispensable?
+- **Known.** [Late rounding](history/V2.md#v2-234) removes long-distance dependencies. Its fifth bit protects exact codes. [Repeated rounding](history/V3.md#v3-043) changes the image.
+- **Next.** Allow arbitrary encoders, demand a bound in units of each requested step and price the error at the matrix receiver. Check whether ordinary repeated rounding is optimal.
+- **Stop.** A sharp trade or a demonstrated failure of the scalar premise. Do not equate step error with image quality.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Column labels price a late peak. | Restricted alphabets. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Shared reads barely need two layouts. | Shared scale decisions. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Column labels price a late peak. | Relaxed rounding. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Alignment width sets observation range. | Approximation. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Site scales improve model fidelity. | Alignment cost. |
 | [V4 · Originality](ASSESSMENT.md#v4) | One-bit margin retains the exponent. | Read access. |
 | [V5 · Application](ASSESSMENT.md#v5) | Two scalar layouts suffice. | Physical service. |

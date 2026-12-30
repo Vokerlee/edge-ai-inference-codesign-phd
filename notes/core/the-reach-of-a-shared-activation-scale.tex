@@ -1,0 +1,253 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{The reach of a shared activation scale\\
+\large Matrix width, observation deadlines and direct rounding}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+A stored activation can enter several matrix products. One scale
+per site preserves spatial variation. A common scale per product
+makes an integer reduction simpler. When both requirements apply
+to the same code, overlap can carry a remote peak through many
+products. We derive the finest permitted grid and the information
+that must be visible when committing it. A different line record
+can stop the dependence at one product.
+
+\section{A contract for a graph of reductions}
+
+Let $I$ be a finite set of sites, each holding a vector of
+nonnegative activations after a rectifier. Fix $b\ge3$, $Q=2^b-1$
+and choose units so that allowed steps are $2^a$, $a=0,\ldots,D$.
+At site $i$ let $m_i$ be the smallest allowed exponent for which
+the largest entry is at most $Q2^{m_i}$. Exclude overflow beyond
+the last step. Choosing $a_i\ge m_i$ gives the code
+$\RNE(x/2^{a_i})$ for each entry $x$, with ties to even.
+The error bound is $2^{a_i-1}$. On these nested grids a finer
+admissible step cannot increase absolute input error. Cancellation,
+nonlinearities and later computations preclude a corresponding
+ordering of final errors.
+
+A consumer $w\subseteq I$ takes one integer reduction over
+several sites. Examples include a lowered convolution window and
+a reduction chunk in a matrix kernel. Fix the grouping and the
+weights. A consumer accepts a full $b$-bit field shifted left by
+at most $g_w$ places before multiplication. The width is $b+g_w$.
+It has one output step, then any prescribed vector operations.
+Assume enough accumulator range. One stored code per site must
+serve all consumers without a second rounding.
+
+If the base exponent at $w$ is $p_w$, extraction requires
+$0\le a_i-p_w\le g_w$ for all $i\in w$. Choosing $p_w=\min_{i\in w}a_i$
+eliminates that variable. Join each pair in $w$ by an edge of
+length $g_w$, allowing zero lengths. Let $d$ be the resulting
+shortest path distance with $\infty$ across components. The
+complete conditions on the scale field are
+\begin{equation}
+  m_i\le a_i\le D,\qquad |a_i-a_j|\le d(i,j).
+  \label{eq:constraints}
+\end{equation}
+The direct shifts just described implement every feasible field.
+This is a full-field shift contract. A data-dependent leading-zero
+test, a change to the weights, separate partial sums, or a wider
+format can change the constraints~\cite{stationary}.
+
+\section{When missing information changes scale elsewhere}
+
+Let $m$ run over the full product $\{0,\ldots,D\}^I$. At commitment
+site $i$ knows $m_k$ for a fixed subset $O_i$ containing $i$.
+No other information about the field is available. The subsets
+can differ across sites. The controller must be correct on every
+field. For any vector $v$ put
+\[
+  (Lv)_i=\max_k\{v_k-d(i,k)\}.
+\]
+This least Lipschitz majorant is a classical envelope~\cite{gutev}.
+Indeed, it dominates $v$ by the term $k=i$, is feasible for the
+distance constraints by the triangle inequality, and is bounded
+above by every feasible majorant. In particular $L^2=L$. With
+all observations allowed, the finest exponents are $Lm$.
+
+\begin{theorem}[Resolution with prescribed observations]
+Define the missing-information floor and its propagation by
+\[
+  f_j=\max\bigl(\{0\}\cup\{D-d(j,k): k\notin O_j\}\bigr),
+  \qquad F=Lf .
+\]
+The following choice is implementable and is pointwise the least
+choice among all deterministic policies satisfying~\eqref{eq:constraints}:
+\begin{equation}
+ a_i(m)=\max\left(F_i,\ \max_{k\in O_i}\{m_k-d(i,k)\}\right)
+       =\max\bigl(F_i,(Lm)_i\bigr).
+ \label{eq:policy}
+\end{equation}
+In particular the worst excess exponent at $i$ over full
+information is exactly $F_i$. All sites attain it simultaneously
+on the all-zero exponent field.
+\end{theorem}
+
+\begin{proof}
+For each $k$ hidden at $j$, the controller at $j$ must make the
+same choice if only $m_k$ changes to $D$. The path constraints
+in that field force $a_j\ge D-d(j,k)$, hence $a_j\ge f_j$ on
+every field. In the actual field all other sites must accommodate
+that choice, giving $a\ge Lf$. Also $a\ge Lm$.
+Conversely the maximum of these two majorants satisfies the path
+constraints and is at most $D$. Every hidden term of $(Lm)_i$
+is bounded by $f_i\le F_i$, so site $i$ can implement the first
+expression in~\eqref{eq:policy}. The floor is static. Finally
+$Lm=0$ on the zero field, proving tightness.
+\end{proof}
+
+\paragraph{Exact observation requirement.}
+Let $r_i\ge0$ be the permitted excess in exponent steps at site
+$i$ over the fully informed shared choice. Under the product
+domain, an admissible policy exists exactly when every site $j$
+sees every $k$ such that
+\begin{equation}
+ d(j,k)< D-\min_i\{r_i+d(i,j)\}.
+ \label{eq:reach}
+\end{equation}
+Indeed, $F_i\le r_i$ for all $i$ holds if and only if every
+missing pair $(j,k)$ satisfies $D-d(j,k)-d(i,j)\le r_i$
+for every $i$. Thus the mandatory observation pairs are sufficient
+together. This prices dependencies. A message summarizing many
+observations can cost much less than sending all of them.
+
+\paragraph{A fully informed site can still lose resolution.}
+On the path $1,2,3$ with unit lengths, take $D=4$ and let only
+site 1 lack knowledge of site 3. At $m=(0,0,0)$ the local floors
+are $(2,0,0)$. Committing them would violate the first edge.
+The actual least field is $(2,1,0)$. Site 2 has all the information
+and must still give up one bit of resolution.
+
+\paragraph{Correlated inputs and summaries.}
+For a finite family of legal fields with fixed observations
+$z_i(m)$ the same argument gives a finite exact construction.
+Make one vertex for each pair $(i,z_i)$ occurring in a legal
+field, with demand equal to the largest $m_i$ for that pair.
+For each field put its original edges between the corresponding
+vertices. Take the least majorant on this graph. A policy assigns
+one exponent per vertex, and every edge is required by an actual
+field. Hence feasibility and optimality follow from exactly those
+constraints. The product-domain shortcut need not apply. If all
+exponents are equal, observing one's own site suffices for $g_w=0$.
+This construction assumes fixed observations independent of the
+chosen policy and can grow exponentially.
+
+\section{An alternative that ends the dependence at one consumer}
+
+Suppose the buffer can answer each consumer separately, rounding
+directly from the original activation. Let $M_w=\max_{j\in w}m_j$.
+The finest feasible field within a single consumer is
+\begin{equation}
+  a_{i,w}=\max(m_i,M_w-g_w),\qquad i\in w .
+  \label{eq:split}
+\end{equation}
+Every field needs this lower bound since its largest exponent
+is at least $M_w$. The formula attains it and uses base exponent
+$\min_{i\in w} a_{i,w}$. It needs only the local exponent at
+write time and the other exponents of $w$ by read time.
+No dependency reaches another consumer through a shared site.
+
+\begin{theorem}[One additional stored bit]
+For direct rounding under~\eqref{eq:split}, $b+1$ fixed bits per
+scalar always suffice in addition to the site exponent. They
+are necessary for a scalar record if, at a fixed site exponent,
+a future consumer can require either that exponent or the next
+and the varying scalar spans a quarter-step grid from 0 to $Q$
+in site units. The scalar is the only source for its returned
+code, apart from the exponents and the request.
+\end{theorem}
+
+\begin{proof}
+Write $t=x/2^{m_i}\in[0,Q]$. The answers at shift
+$d=a_{i,w}-m_i$ are $\RNE(t/2^d)$. The fine answer changes at
+half-integers. All coarser boundaries are positive integers,
+each used by a single shift because a positive integer has a
+unique odd part. At a tie only one component can change, so
+the entire ordered list has at most $2Q+1$ states including
+the initial one. Store the boundary index or the native fine
+code and one side bit~\cite{access}. This works for real inputs
+as well. For necessity, the fine answer alone takes $2^b$
+values. The inputs $3/4$ and $5/4$ both give fine code 1 but
+different answers at shift 1. Thus more than $2^b$ records
+are necessary. A separate fixed channel can anchor the site
+peak while this scalar varies.
+\end{proof}
+
+\paragraph{Example with spatial reuse.}
+In a long one-dimensional stride-one convolution of width three,
+two sites at separation $s$ have distance $g\lceil s/2\rceil$
+for uniform $g$. Take $b=4$, $D=4$ and $g=1$. Exact fully
+informed shared resolution requires observing through six future
+sites at an interior position. With only two future sites visible,
+even if the entire past is known, the first hidden distance is
+two. The worst excess there is two exponent steps, a factor
+of four in step size. With one additional stored bit, each
+width-three window can use~\eqref{eq:split} after at most two
+future sites, with the same five-bit matrix input. It can even
+retain finer steps than full-information sharing.
+
+\begin{center}
+\begin{tikzpicture}[x=1.02cm,y=.53cm,every node/.style={font=\small}]
+\foreach \x/\m/\a/\p in {0/0/1/2,1/0/1/2,2/0/2/2,3/0/2/2,4/0/3/3,5/0/3/3,6/4/4/4}{
+ \node at (\x,3){\m};
+ \node at (\x,2){\a};
+ \node at (\x,1){\p};
+}
+\node[anchor=east] at (-.6,3){Minimum $m$};
+\node[anchor=east] at (-.6,2){Shared, full information};
+\node[anchor=east] at (-.6,1){Shared, two future sites};
+\node[anchor=east] at (-.6,0){First window, separate};
+\foreach \x in {0,1,2}{\node at (\x,0){0};}
+\draw[rounded corners] (-.43,-.46) rectangle (2.43,.46);
+\draw[->] (6,3.8) -- (6,3.35);
+\end{tikzpicture}
+\end{center}
+The displayed segment is interior to a longer line. Outside
+minimum exponents are zero. The shown peak lies outside the first
+window. The two middle rows include its effect along paths of
+overlapping reductions. The last row has no such path.
+
+\paragraph{What must be compared.}
+A wider input, a different grouping or enough prior observations
+can all remove the extra storage requirement in suitable cases.
+For $g_w\ge D$ the natural site exponents work immediately.
+At $g_w=0$ a shared connected component takes a single peak,
+whereas separate requests reduce to direct window quantization.
+The two decoder traces~\cite{trace} compare the latter with
+unchanged site scales. They do not measure an intermediate
+alignment width. The theorem fixes a local rounding contract.
+It does not imply a trained model quality ranking, a bound for
+joint vector codes, or a speed advantage.
+
+\begin{thebibliography}{4}
+\bibitem{gutev} V. Gutev.
+\href{https://arxiv.org/pdf/2002.07205}{Lipschitz Extensions and Approximations},
+2020, Section 2. Pasch--Hausdorff envelopes.
+\bibitem{stationary}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/c7cf5d76/notes/core/stationary-matrix-weights-under-live-activation-scales.tex}{Stationary matrix weights under live activation scales}.
+Allowing general mixing and changes to a resident panel.
+\bibitem{access}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/c7cf5d76/notes/core/storage-and-selective-reads-of-a-shared-activation.tex}{Storage and selective reads of a shared activation}.
+The boundary-index decoder and fixed read masks.
+\bibitem{trace}
+\href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/f0efa825d42cea6cae938b487cd5fc908df0aa04/reports/statistics/2026-12-30-activation-plane-service/README.md}{Which U4 scale survives a shared decoder line?}
+Input domains, held-out images and limits of the comparison.
+\end{thebibliography}
+\end{document}
