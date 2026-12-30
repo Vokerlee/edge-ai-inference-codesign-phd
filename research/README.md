@@ -11,6 +11,7 @@ also exclude an input byte under a late peak.
 [Early messages](results.md#how-much-of-an-activation-scale-must-arrive-early)
 trade retained bits for information at a specific graph cut.
 [Overlapping requests](results.md#how-storage-pooling-changes-the-placement-of-matrix-work) give a joint placement rule.
+[Selective access](results.md#storage-and-selective-reads-of-a-shared-activation) separates stored bits from read bits.
 [The graph can compute the threshold](results.md#the-storage-cost-of-a-centre-computed-by-the-graph)
 that determines [one-pass storage](applications.md#the-price-of-replacing-a-square-root).
 [Projection size](applications.md#one-scalar-or-a-broad-normalized-projection)

@@ -100,9 +100,9 @@ remove the need for that bank. All three choices meet the revised
 weight arithmetic. For [shared returns](history/V5.md#v5-055),
 changing order can replace a return store growing with area by two
 slots. Even then a transfer price can favor computing products twice.
-[Packed replay](history/V5.md#v5-056) trades a first page per band
-for inline links. Independent ports and the receiver decide whether
-the saving fits the original scratch reservation.
+[Packed replay](history/V5.md#v5-056) can use inline links.
+[Selective reads](history/V5.md#v5-057) separate minimum storage
+from minimum access even for one dyadic site.
 
 **Basis.** [Inward arms](history/V5.md#v5-050) support
 [strip](history/V5.md#v5-052) and [image](history/V5.md#v5-053)

@@ -7,6 +7,21 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Storage and selective reads of a shared activation
+
+[Proof](../notes/core/storage-and-selective-reads-of-a-shared-activation.pdf) · [TeX](../notes/core/storage-and-selective-reads-of-a-shared-activation.tex) ·
+[Port comparison](applications.md#choosing-a-read-layout-for-overlapping-scales) · [Storage costs](#how-storage-pooling-changes-the-placement-of-matrix-work)
+
+With a minimum-width record, reading the local code at its
+individual minimum forces every nontrivial coarser request to
+read the whole word. Numbering the transition boundaries instead
+meets every individual coarse minimum at the cost of a full local
+read. The proof allows arbitrary scalar encoders and fixed masks.
+For signed codes a separate product bound excludes two native-width
+reads of the fine vector and the entire coarse profile even with
+arbitrary joint packing. This second statement requires one common
+coarse read.
+
 ## How storage pooling changes the placement of matrix work
 
 [Proof](../notes/core/how-storage-pooling-changes-the-placement-of-matrix-work.pdf) · [TeX](../notes/core/how-storage-pooling-changes-the-placement-of-matrix-work.tex) ·

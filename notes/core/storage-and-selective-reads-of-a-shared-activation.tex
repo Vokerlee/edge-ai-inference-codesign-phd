@@ -1,0 +1,291 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\ind}[1]{\mathbf1\{#1\}}
+\title{Storage and selective reads of a shared activation\\
+\large When a cost decomposition cannot be wired as a data path}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+A stored activation can supply an exact local code or be rounded
+with several coarser steps. Counting the information in each request
+separately suggests that a minimum-size store could also supply
+each request at its own minimum width. We show why this fails,
+derive the two optimal scalar layouts and give a separate obstruction
+to coding across lanes.
+
+\section{The requests and the port}
+
+Measure a scalar $t$ in units of its finest step. Take $b\ge4$,
+$Q=2^{b-1}-1$, and the grid of multiples of $1/4$ in $[-Q,Q]$.
+For $d=0,\ldots,b-1$ request
+\[
+                     q_d(t)=\RNE(t/2^d)
+\]
+with ties to even. Finer grids containing this grid have the same
+distinctions. Larger shifts give zero. A site shared by overlapping
+convolutions can receive any of these requests depending on the
+other sites that set a window maximum. Assume the format must
+support all requests before the particular one is known. A known
+subset can change the width~\cite{pool}.
+
+Use one binary word per scalar. Each $d$ selects a fixed subset
+of bit positions independent of the stored value. The decoder
+can be any function of those bits and $d$. Charge the number of
+selected positions. The word can be arbitrary, including nonlinear
+coding. Choose one representative word for each distinct tuple
+of answers. Removing other words only relaxes the lower bound.
+This models independently readable bit planes. A wide memory
+that always reads the entire word would give a different cost.
+
+\paragraph{The path of possible answers.}
+Write $F=q_0$ and $G=(q_1,\ldots,q_{b-1})$. For positive $t$,
+a half-integer boundary changes $F$. Each positive integer
+$n\le Q$ changes exactly one coarser response, at
+$d=1+\nu_2(n)$, where $\nu_2$ counts factors of two.
+The last boundary at $Q$ is attained since $Q\equiv3\bmod4$.
+Every tie belongs to one of the two neighboring responses.
+Reflecting by oddness gives
+\[
+       |\mathrm{range}(F)|=|\mathrm{range}(G)|=2Q+1,\qquad
+       |\mathrm{range}(F,G)|=4Q+1=2^{b+1}-3.
+\]
+In increasing order of $t$ the changes alternate between $F$
+and $G$. Treat each attainable pair as an edge between the
+corresponding labels. The resulting bipartite graph is a path.
+Each nonzero fine label occurs in two words and zero in one.
+
+\section{A complete scalar choice at minimum storage}
+
+\begin{theorem}\label{front}
+At the minimum width of $b+1$ bits the undominated fixed read
+counts, in order $d=0,\ldots,b-1$, are
+\[
+             (b,b+1,\ldots,b+1)
+             \quad\text{and}\quad
+             (b+1,b,b-1,\ldots,2).
+\]
+\end{theorem}
+
+\paragraph{Constructions.}
+For the first layout store the signed fine code and a flag
+choosing its occurrence. This is the earlier site record~\cite{window}.
+For the second, number the nonnegative states in increasing
+order by $\ell=0,\ldots,2Q$. Store sign and $b$ magnitude bits
+for $\ell$, identifying the zero response. The answer magnitude is
+\begin{equation}\label{shift}
+             |q_d|=\left\lfloor
+                  \frac{\ell+2^d}{2^{d+1}}\right\rfloor .
+\end{equation}
+Indeed, for $t\ge0$ number all boundaries by $j/2$ with
+$j=1,\ldots,2Q$. Boundary $j$ affects $q_d$ precisely when
+$j/2^d$ is an odd integer. Assign equality to the upper side
+if this odd part is three modulo four. Thus $\ell$ counts
+crossed boundaries, including ties on their prescribed side.
+Counting the boundaries of each type proves~\eqref{shift}.
+The low $d$ bits can be omitted. For $d\ge1$ there are
+$2^{b-d}+1$ possible signed answers, requiring $b+1-d$ bits.
+The second layout meets all these individual minima.
+
+\paragraph{Why a minimum fine read precludes every coarse saving.}
+Suppose $F$ reads $b$ positions, omitting position $i$. Group
+the selected words in pairs of slots differing only in $i$.
+Call each pair of slots a column. There are $2^b$ columns for
+$2^b-1$ fine labels. Consequently there are only two possibilities.
+\begin{itemize}
+ \item One empty column, one singleton for zero, and every
+       nonzero fine label in a full column.
+ \item Two singleton columns splitting one nonzero fine label,
+       one singleton for zero, and all other columns full.
+\end{itemize}
+A coarse request $d$ changes within a fine label whenever
+$\nu_2(|F|)=d-1$. There are $2^{b-d}$ such labels.
+At most one is split, so some full column has different $q_d$
+answers. Hence the coarse reader must use $i$.
+
+If the coarse reader could omit another position $j$, flipping
+$j$ would match columns in pairs. Whenever the corresponding
+slots are occupied they must have identical $q_d$ answers.
+
+For $d=1$ there are $2^{b-1}$ changing fine labels. Two full
+columns cannot have the same two different $q_1$ answers:
+a given transition between consecutive coarse values occurs at
+only one fine label. Each full changing column thus requires
+a distinct nonfull partner. There are at least $2^{b-1}-1$
+such full columns but at most three partners.
+
+For $d\ge2$ consider the maximum and minimum $q_d$ values
+separately. Each occurs in $2^d-1$ words by~\eqref{shift}.
+At either end, one word is in a changing fine label. The rest
+form $2^{d-1}-1$ full constant pairs before any split. This
+number is odd. With no split, each end therefore needs an
+empty partner column: the zero singleton cannot match either
+extreme. One empty column cannot serve both. With a split, at
+least one extreme does not occur in either split singleton,
+since one fine label gives identical or adjacent coarse answers.
+At that end the odd number of full constant columns has no
+available nonfull partner. In all cases a contradiction follows.
+
+Thus every coarse request reads the entire word if the fine
+reader uses $b$ bits. If the fine reader uses all $b+1$ bits,
+the second construction already minimizes every coarser read.
+This proves Theorem~\ref{front}.
+
+\paragraph{Unsigned activations.}
+After a rectifier an unsigned $b$-bit choice can instead use
+$0\le t\le 2^b-1$ with $b\ge 3$. Now $d=0,\ldots,b$.
+The same formulas apply without a sign field to the index
+$\ell=0,\ldots,2(2^b-1)$. The two frontiers become
+\[
+           (b,b+1,\ldots,b+1),\qquad (b+1,b,b-1,\ldots,1).
+\]
+Indeed a $b$-bit fine read uses every column. Only the zero
+column is a singleton. For $d<b$ there are $2^{b-d}\ge2$
+changing columns, so no matching can accommodate them. For
+$d=b$ the single changing column needs the singleton partner.
+But the maximum answer also has $2^{b-1}-1$ full constant pairs
+and no possible partner for the odd remainder. This proves the
+same choice rule below with the sum extended through $d=b$.
+The subsequent joint bounds refer to the signed case.
+
+\paragraph{When more storage helps.}
+A separate early product may need $F$ while a later stage
+wants one reusable record answering all of $G$. If both ports
+read $b$ fixed bits, the smallest scalar storage is exactly
+$2b-1$ bits. To see this, suppose they share $s$ positions.
+Each of the $2^s$ common strings permits at most $2^{b-s}$
+labels on either side. An induced subgraph of a path on that
+many vertices per side has at most $2^{b-s+1}-1$ edges.
+Hence $2^{b+1}-3\le2^{b+1}-2^s$ and $s\le1$. Conversely
+share a sign and store both the magnitude of $F$ and
+$\lfloor\ell/2\rfloor$ in $b-1$ bits each. This also reaches
+the individual coarse minima. The storage bound here requires
+the entire coarse profile to be recoverable from one fixed read.
+
+\section{Can joint packing remove the shared-read obstruction?}
+
+Take $m$ independent scalars. Permit any encoding into $S$ bits,
+with two fixed reads of $R_F$ and $R_G$ bits returning the fine
+vector and the vector of full coarse profiles. This is a
+common and two private descriptions problem~\cite{gray}. Bounds
+on attainable pairs in restricted rectangles are related to
+type-graph methods~\cite{yu}. We need a finite, zero-error
+statement for every input, with no source distribution.
+
+\begin{theorem}\label{block}
+Every such encoding obeys
+\[
+ R_F+R_G+2S\ \ge\
+ m\left(4\log_2(4Q+1)-\log_2(8/3)\right).
+\]
+In particular $S=(b+1)m$ and $R_F=R_G=bm$ are incompatible
+for every $m\ge1$ and $b\ge4$.
+\end{theorem}
+
+\begin{proof}
+Put $K=(8/3)^{1/4}$. For nonnegative weights $f_x,g_y$ on
+the two vertex sets of the scalar path, we first prove
+\[
+      \sum_{x\sim y} f_xg_y
+      \le K\left(\sum_x f_x^{4/3}\right)^{3/4}
+            \left(\sum_y g_y^{4/3}\right)^{3/4}.
+\]
+Order the fine vertices along the path and extend by zeros.
+Each coarse vertex meets at most two consecutive fine vertices.
+By H\"older's inequality it suffices to bound the sum of
+$(f_i+f_{i+1})^4$ over the extended line. Write
+$u=f_i^{4/3}$ and $v=f_{i+1}^{4/3}$. Then
+\[
+ (u^{3/4}+v^{3/4})^4
+ \le \tfrac43(u^3+v^3)+8(u^2v+uv^2).
+\]
+Indeed $4u^{9/4}v^{3/4}\le u^3/3+3\sqrt[3]{3}\,u^2v$
+by weighted arithmetic and geometric means, and
+$6(uv)^{3/2}\le3(u^2v+uv^2)$. Add the reflected term.
+Summing gives at most $(8/3)(\sum_i f_i^{4/3})^3$,
+as required.
+
+For sets $A,B$ of length-$m$ fine and coarse words, the number
+of attainable pairs in $A\times B$ is at most
+$K^m |A|^{3/4}|B|^{3/4}$. For one coordinate take indicator
+weights. For the induction step partition both sets by their
+first letter, apply the preceding bound for $m-1$ to the
+remaining words, and apply the scalar inequality with weights
+$|A_x|^{3/4}$ and $|B_y|^{3/4}$ for the first-letter groups.
+
+Now fix the $s$ bits common to both reads. At most
+$2^{R_F-s}$ fine vectors and $2^{R_G-s}$ coarse vectors can
+be returned. Summing over the common bits gives
+\[
+ (4Q+1)^m\le
+ K^m 2^{3(R_F+R_G)/4-s/2}
+ \le K^m 2^{(R_F+R_G)/4+S/2},
+\]
+since $s\ge R_F+R_G-S$. Taking logarithms proves the bound.
+For the asserted incompatibility,
+$(4Q+1)/2^{b-1}\ge29/8$ and $(29/8)^4>64\cdot8/3$.
+\end{proof}
+
+\section{A design rule}
+
+For nonnegative request counts $f_d$, the first scalar layout
+minimizes total read bits precisely when
+\[
+                 f_0\ \ge\ \sum_{d=1}^{b-1} d f_d .
+\]
+This follows by subtracting the two exact costs. It applies
+also to expected counts for a fixed format and linear price
+per enabled bit. For $b=4$ and 128 lanes the two choices are
+as follows. Each row gives bits per complete vector.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Fixed scalar format & Stored & Local & Shift 1 & Shift 2 & Shift 3\\
+\midrule
+Fine code and flag &640&512&640&640&640\\
+Boundary index &640&640&512&384&256\\
+Two magnitudes, shared sign &896&512&512&384&256\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Theorem~\ref{block} precludes a 640-bit joint word with two
+512-bit reads if one supplies all coarse requests together.
+It does not prove a 896-bit lower bound for arbitrary block
+coding, or exclude different nonnested masks per coarse request
+in a joint encoding. The scalar frontier uses no nesting
+assumption. Neither proof covers value-dependent probes.
+Under full-word reads all layouts of the same width cost the
+same traffic. Independent enables, the overhead of decoding
+and any stored format selector must be priced before inferring
+a device advantage.
+
+\begin{thebibliography}{4}
+\bibitem{pool}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/6a4af7b0/notes/core/how-storage-pooling-changes-the-placement-of-matrix-work.tex}{How storage pooling changes the placement of matrix work}.
+Field counts and the distinction between cost tokens and wiring.
+\bibitem{window}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/6a4af7b0/notes/core/memory-across-unfinished-convolution-windows.tex}{Memory across unfinished convolution windows}.
+The fine code, one continuation bit and the full 29-class example.
+\bibitem{gray} R. M. Gray and A. D. Wyner.
+\href{https://www.nokia.com/bell-labs/publications-and-media/publications/source-coding-for-a-simple-network/}{Source Coding for a Simple Network}.
+Bell System Technical Journal, 1974. Shared and private messages.
+\bibitem{yu} L. Yu, V. Anantharam and J. Chen.
+\href{https://arxiv.org/pdf/2102.00668v5}{Graphs of Joint Types, Noninteractive Simulation, and Stronger Hypercontractivity}.
+Theorem 1 and Remark 1 on induced density and source coding.
+\end{thebibliography}
+\end{document}

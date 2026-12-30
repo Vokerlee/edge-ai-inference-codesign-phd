@@ -20,6 +20,7 @@ Announcing the peak in advance removes the obstruction.
 A [shorter tag](history/V2.md#v2-232) can preserve the memory
 benefit for a dyadic rule while leaving the reduction width intact.
 [Different scales](history/V2.md#v2-233) can still require an extra bit at shared sites. Which fields can be reused changes the optimal plan.
+[Two scalar layouts](history/V5.md#v5-057) trade a minimum local read for minimum coarse reads.
 [A graph-derived threshold](history/V1.md#v1-079) can still reveal
 individual counts in the interval reachable by its remaining inputs.
 [One projected output](history/V2.md#v2-230) suffices to expose them.
