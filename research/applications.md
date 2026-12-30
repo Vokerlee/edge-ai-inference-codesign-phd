@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## When a narrower return reverses the schedule choice
+
+[Schedule](results.md#a-cold-service-bound-for-a-shifted-column) · [Ledger](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/2132a3c7caf28e83819ffea6aeda3c103c91432e/reports/statistics/2026-12-30-square-service/README.md)
+
+With a 512-byte local result path the shifted square finishes
+in 134715 ticks against 152570 for the earlier strip program.
+At 384 bytes the unchanged square writes alone need at least
+174763 ticks. The strip fits. A pair of rows and two latches
+read each input word once. All 8388608 final bytes on one
+designed image match direct correlation on the same codes.
+Different scale partitions need not match. The counts assume
+specified throughputs at one clock and exclude network quality.
+
 ## A single shift for trained Winograd returns
 
 [Ten frozen weight banks](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/b55dee79fd2843de96ee0797bb7e3be91712ba48/reports/statistics/2026-12-30-square-return/README.md) ·

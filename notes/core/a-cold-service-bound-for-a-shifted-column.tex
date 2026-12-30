@@ -1,0 +1,350 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+
+\title{A cold service bound for a shifted column\\
+\large From the codes of trained filters to a complete image}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Reducing the number of matrix requests is useful only if the
+operand and return paths can sustain the new schedule. Here one
+fixed shift of a partial sum lets a serial column deliver two
+Winograd coordinates. We give both a lower bound for ordinary
+local fields on the same trained filters and a schedule that
+finishes below that bound, including the first load and last
+write. Narrowing one port reverses the comparison with an
+existing strip schedule. All times are ticks in an explicit
+model at one fixed clock.
+
+\section{One layer and two interfaces}
+
+Consider valid $3\times3$ cross-correlation with 128 input and
+128 output channels and $N=256^2$ output positions. Use any
+of the ten fixed signed four-bit filter banks in~\cite{rank}.
+The shared memory initially holds a $258\times258$ image of
+integer channel vectors in $[-48,48]$, prepared weight panels
+and 128 signed bias bytes. A rectangle of outputs uses its full
+input rectangle, extended by two sites in each dimension. For
+peak absolute entry $P$ there choose a step $g\in\{1,2,4,8\}$.
+With nearest-even rounding require
+\[
+ q=\clip_{[-6,6]}(\RNE(x/g)),\qquad
+ \max |x-gq|\le \max(P/7,2).
+\]
+Our program chooses the first step with $P\le 7g$. Clipping
+loses at most $P/7$ and unbounded rounding loses at most $g/2$.
+For $g>1$, $P>7g/2$ by minimality. At unit step only clipping
+can change an integer. Thus the program even meets $P/7$ alone.
+For the exact dot $y$ on the local codes return
+\[
+           \clip_{[-128,127]}(\RNE((gy+b)/128)),
+\]
+where $b$ is the late bias of this channel shared by all
+positions. Correctness is for every legal input and bias.
+Bias does not affect the program before this last operation.
+
+An issue multiplies up to 256 signed byte pairs per column
+in 128 columns. The activation bytes are common to all columns.
+An ordinary issue returns one whole dot, distributed by one
+fixed real vector over the spatial outputs, identically in all
+columns. The output decoder is linear up to step restoration
+and the late byte operation. A slot uses any byte function of
+one rectangle's step and codes and a fixed weight per column.
+An issue can combine slots from several rectangles. Compare
+with a second interface which shifts the first 128-product sum
+left by 15 before adding the last 128 products, all modulo
+$2^{32}$. It also allows the fixed signed unpacking below.
+
+\begin{theorem}
+Use at most one issue per tick. The shifted interface serves
+the prescribed $2\times2$ partition in 134715 ticks under
+the service assumptions below. With the identical partition
+and step rule, ordinary local programs require at least
+147462 issues in either of the following classes.
+\begin{enumerate}
+\item For a single bank, partition input channels into consecutive
+groups of at most fourteen. Each slot reads codes of one group,
+with access to the whole window's step.
+\item For any nine banks, share the activation fields and spatial
+decoder across them, allowing unrestricted channel access.
+The weights of the slots may change with the bank.
+\end{enumerate}
+Even giving either ordinary class its own static tiling with
+at most eighteen input sites per rectangle and any admissible
+step policy still requires at least 147457 issues. Shared
+programs use a common tiling. Different scale partitions need
+only meet the same tolerance and need not produce equal bytes.
+\end{theorem}
+
+\section{How fixed weights supply the required tests}
+
+The square bound of~\cite{area} needs a span condition.
+Per rectangle, slot tensors $d\otimes u$ must span all
+responses to changes of a single input code, viewed as
+formal tap coefficients at every output. Here $d$ is the
+issue's spatial direction and $u$ a tap vector. We verify
+this condition despite the fixed filters and final byte reader.
+
+Fix one rectangle and one scalar entry. Reserve two other
+entries inside for $22$ and $4$. Put one $48$ in a single
+channel at each outside site and zero elsewhere. Change the
+tested entry from $2$ to $3$. As in~\cite{tile}, no input
+window contains another, since eroding both would imply
+containment of the disjoint output rectangles. The chosen
+window must use step four. Smaller steps clip $22$ too far,
+and eight misses $4$ by more than the tolerance. Other
+windows must use eight. Only the chosen code changes, by
+one. Both tests give $|gy|\le7(9\cdot48+3\cdot24)=3528$
+at every position.
+
+For such an integer $gy$, among 256 consecutive biases the
+two ties have opposite rounding directions and are far from
+saturation. A nonzero real error before rounding therefore
+changes at least one observable byte. The decoded unscaled
+responses must agree exactly. Subtract the two tests. Only
+slots in the chosen group and rectangle can change.
+
+Stack the output channels of the chosen banks. At each position
+the difference equals the trained tap matrix times the formal
+unit response, restricted to the tested group. For every bank
+the matrix for each consecutive fourteen channels has rank
+$126=9\cdot14$, so all shorter groups have full column rank
+as well. Stacking any nine banks gives rank $1152$ on the full
+channel set~\cite{rank}. These are integer rank certificates.
+Apply a left inverse for the relevant group to the difference.
+It maps each slot's column weights to a formal tap vector
+supported in that group and leaves $d$ unchanged. Varying
+the tested entry supplies the required span with no duplicate
+charge for any slot. Consequently~\cite{area} gives
+\[
+ M\ge (9+1/2920)N/4\quad\text{for squares},\qquad
+ M\ge 9N/4+N/327052\quad\text{for mixed rectangles}.
+\]
+Rounding up proves the issue claims. This use of trained
+filters does not assume that a single bank can isolate all
+channels when fields mix them freely.
+
+\section{Eight issues without a variable width}
+
+For completeness the transform used in~\cite{word} takes a
+line $a$ of four codes and $w$ of three taps to
+\[
+ Ba=(a_0-a_2,a_1+a_2,a_2-a_1,a_1-a_3),\quad
+ Gw=(w_0,w_0+w_1+w_2,w_0-w_1+w_2,w_2).
+\]
+Apply these maps on both axes. Both factors remain signed bytes.
+In row-major order pair the sixteen transformed channel dots as
+\[
+ (5,0),(6,3),(9,12),(10,15),(1,2),(13,14),(4,8),(7,11).
+\]
+Let $x,y$ denote the two sums in a pair. For these banks the
+exact coefficient bounds in~\cite{ranges} give
+$|x|\le59544$, $|y|\le10248$. In fact each bound is 24 times
+the largest sum of absolute transformed weights for the selected
+positions. Let $[\,\cdot\,]_s$ mean the signed representative
+modulo $2^s$. For the unsigned returned word $Z$ recover
+\[
+     Z=(2^{15}x+y)\bmod 2^{32},\qquad
+     y=[Z]_{15},\qquad
+     x=[\lfloor Z/2^{15}\rfloor+\mathbf 1_{y<0}]_{17}.
+\]
+The increment undoes the borrow from a negative low part.
+A fixed split in halves would overflow on every bank for
+some inputs. The unequal widths avoid the more general
+residue encoder of~\cite{word}. Finally apply
+\[
+                Lm=(m_1+m_2+2m_0,\ m_1-m_2-2m_3)
+\]
+first horizontally then vertically and divide by four exactly.
+Indeed $L((Ba)\odot(Gw))/2$ gives the two line correlations.
+The largest intermediate magnitude is bounded by
+$16\cdot59544$, within a signed 32-bit lane.
+
+\section{An explicit service schedule}
+
+The shared memory has one 256-byte read and a separate 128-byte
+write per tick. Local argument and result memories each have
+two independent banks for the transpose. Weight panels and
+input reuse have separate local paths. All streams are
+deterministic. Register stages can read their operands in
+parallel. A 128-element vector add or subtract, including
+a fixed input shift, takes one tick.
+
+\paragraph{Raw words.}
+Each aligned word holds two complete sites. Visit square tiles
+in raster order $(u,v)$ with $0\le u,v<128$. A tile reads
+columns $v,v+1$ of four rows of words starting at $2u$, in
+row order, one word per tick. Keep two rows of 129 words and
+two latches. Top rows, except at $u=0$, are read from this
+store. For $v>0$ the left word of each top row comes from
+its previous right latch. Bottom rows fetch both words at
+$v=0$ and just the right word thereafter. Each fresh bottom
+word replaces the corresponding top slot, whose last use
+has passed or is held in a latch. A repeated bottom word
+uses the store. A single access per tick suffices.
+
+This fetches all $258\cdot129$ words once. In fact 260 live
+words are necessary for this raster under unchanged raw
+retention with no reread. Just after an interior tile with
+$v<127$ and another tile row to follow, each top row still
+needs the $128-v$ words starting at $v+1$ while each bottom
+row must retain its $v+2$ words for the next row. This counts
+all raw copies, including any held in staging. Partial data
+or transformed representations need a different argument.
+
+\paragraph{Input pipeline.}
+Load one bias vector and $8\cdot128$ prepared weight words,
+then reserve 128 ticks. Relative to the resulting intake time
+$t=1153+8(128u+v)$, the following offsets apply. Four rotating
+groups of eight raw registers accept offsets 0 through 7.
+Compare the 256 entries against the three magnitude thresholds
+in parallel. Eight pairwise OR levels, a running OR and priority
+selection permit the tag write at 19. Read the registers at
+24 through 31. A two-stage converter accepting 256 entries
+per tick produces codes at 26 through 33. Four vector lanes
+execute one line of $B$ per tick, first rows at 34 through
+37 and then columns at 38 through 41. Alternating buffers
+let the next tile start while eight transformed pairs enter
+the argument bank at 42 through 49.
+
+\paragraph{Transposes and cells.}
+Each tile row is one group of 128 tiles. Groups alternate banks
+of 1024 words per side. In tile order word $8v+j$ holds pair
+$j$. In the next period read it at offset $128j+v$, thus
+reusing a panel for 128 consecutive issues. The result banks
+perform the opposite permutation. The following offsets refer
+to the start of the group, not to an arbitrary tile.
+\[
+ I=42+1024,\qquad R=I+385,\qquad G=R+1024 .
+\]
+They denote the starts of issue, return and gather respectively.
+
+Inject one weight vector per tick independently of the
+activation read. For a panel beginning at issue $S$, write
+column $c$ of the next context starting at $S-128+c$.
+In row $r$ use skew $s_r=r+\mathbf1_{r\ge128}$ on both
+feeds to allow the extra shift stage. With the column's
+additional traversal the update lies strictly between the last
+old use and first new use:
+\[
+          S-129+s_r+c < S-128+s_r+2c < S+s_r+c
+              \quad (0\le c<128).
+\]
+Use alternating contexts. Alignment to the last row and
+column with two further stages takes $255+1+127+2=385$
+ticks. This is a specified serial path. An array with two
+inward arms could instead shift at their join. The schedule
+does not establish the need for a new interconnect.
+
+\paragraph{Readout.}
+Relative to tile time $t$, gather at $G$ through $G+7$.
+One return lane unpacks signed pairs at $G+1$ through $G+8$.
+The other three lanes use four two-tick intervals to execute
+the twelve outputs of line transforms. Each forms the middle
+sum or difference and then combines it with one shifted
+endpoint. In the table $h_{ik}$ is result $k$ of row $i$ and
+$v_{ik}$ is result $k$ of column $i$ of the horizontal result.
+\[
+\begin{array}{c|ccc}
+\text{start after }G &1&2&3\\\hline
+ 9 & h_{00}&h_{10}&h_{20}\\
+11 & h_{30}&h_{01}&h_{11}\\
+13 & v_{00}&h_{21}&h_{31}\\
+15 & v_{01}&v_{10}&v_{11}
+\end{array}
+\]
+Read the scale tag at $G+15$ from a 512-slot ring.
+The elapsed time from write is $2471<512\cdot8$ and is
+not divisible by eight, so reads cannot collide with writes.
+Using two more 128-element stages for scale, bias and
+rounding, store four final site vectors at $G+19$ through
+$G+22$. Thus completion, exclusive of the last occupied tick, is
+\[
+               1153+8(16384-1)+2475+23=134715 .
+\]
+The next tile starts eight ticks later in each stage. The
+readout has no spare vector add slot at this rate.
+
+\paragraph{Storage and the reversal.}
+The argument budget in bytes is
+\[
+  2\cdot1024\cdot256 +8\cdot32768+2\cdot32768
+       +2\cdot131072=1114112 .
+\]
+This covers two banks, eight panels, two array contexts,
+the raw ring reservation and staging. In staging the two
+input skew paths use $2\sum_r s_r=65536$ bytes. The raw
+registers take 8192, two signed code tiles 4096 and even
+four complete byte transform tiles only 8192. The remainder
+covers threshold logic registers and stream latches.
+On the result side $2\cdot1024\cdot512+131072=1179648$
+bytes suffice. In the reserve, alignment uses at most
+$4\sum_{c=0}^{127}c=32512$ bytes, two sets of sixteen
+unpacked, twenty-four scratch and four final vectors use
+45056, with room for tags, bias and output stages. These
+are storage allowances, not estimates of logic area.
+The shared allocation is
+$258^2\cdot128+256^2\cdot128+262144+128=17171072$ bytes.
+All fit two separate 2 MiB budgets and a shared 64 MiB.
+
+The archived paired strips~\cite{strip} take 152570 ticks with
+a different inverse and 24-bit local columns. At 384 bytes
+per tick they still fit. Storing all unchanged square returns
+now takes at least
+$\lceil131072\cdot512/384\rceil=174763$ ticks. Likewise
+a converter halved to 128 values per tick requires at least
+262144 ticks on the fixed square trace. These lower bounds
+exclude neither earlier inversion nor reuse of converted codes.
+They identify conditions under which reducing the issue count
+alone makes the wrong prediction.
+
+\paragraph{Evidence and scope.}
+The replay~\cite{run} checks the address lifetimes and a
+designed image with one fixed bank. All 8388608 output
+bytes match direct integer convolution on the same codes.
+Deleting the unpacking increment changes 8361935 intermediate
+prefix values. The proof, not sample coverage, extends to
+other inputs. These are isolated layer guarantees. Hardware
+frequency, compiled code on a commercial device, unrestricted
+nonlinear decoders and final generative quality are outside
+the claim.
+
+\begin{thebibliography}{9}
+\bibitem{rank}
+\href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/110bc537f7f997c5c034bc04ec9f4b8eb6e844ce/reports/statistics/2026-12-30-grouped-banks/README.md}{Grouped filter certificates}.
+Trained integer weights and channel tests.
+\bibitem{tile}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/c3f898aa/notes/core/a-convolution-connection-after-rectangular-retiling.tex}{A convolution connection after rectangular retiling}.
+Isolation of overlapping input windows.
+\bibitem{area}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/c3f898aa/notes/core/a-linear-penalty-for-local-convolution-fields.tex}{A linear penalty for local convolution fields}.
+Span bounds with arbitrary linear spatial routing.
+\bibitem{word}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/c3f898aa/notes/core/two-winograd-sums-in-one-word.tex}{Two Winograd sums in one word}.
+Transform identity, full-range coding and earlier sources.
+\bibitem{ranges}
+\href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/b55dee79fd2843de96ee0797bb7e3be91712ba48/reports/statistics/2026-12-30-square-return/README.md}{Trained square ranges}.
+Digests, weight orientations and signed widths.
+\bibitem{strip}
+\href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/f0acdef3b3802cf5f290075ebe751b823d287248/reports/statistics/2026-12-30-weight-arrivals/README.md}{Loading weights on ticks released by raw window reuse}.
+Previous cold service and the strip port.
+\bibitem{run}
+\href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/2132a3c7caf28e83819ffea6aeda3c103c91432e/reports/statistics/2026-12-30-square-service/README.md}{A square schedule with a shifted partial sum}.
+Timing replay, inverse dependencies and integer reference.
+\end{thebibliography}
+\end{document}

@@ -50,7 +50,7 @@ and [retiling](history/V1.md#v1-055) can reverse a claim based on
 one implementation. See [the controls](history/V1.md) for the other
 information, ordering and width results.
 
-**Missing.** The extensive gap is small. Can a word carry two sums?
+**Missing.** [A shift](history/V5.md#v5-060) works. Can a nonlinear decoder recover both sums without it?
 
 **Reviewed through.** [V1-085](history/V1.md#v1-085).
 
@@ -142,20 +142,18 @@ The [history](history/V4.md) retains the prior reductions and limits.
 
 ## V5
 
-**Answer.** A [shared input design](history/V5.md#v5-054) can serve
-the conditioned image by retaining raw sites and reading two
-independently addressed weight halves. This avoids an additional
-weight transform unit and saves a third of the local weight bytes.
-It crosses the worst-case deadline for [two specified programs](history/V2.md#v2-226).
-For rigid records, 214 words in a second bank are sufficient
-and necessary at the same startup convention without forwarding.
+**Answer.** [Raw reuse and split addresses](history/V5.md#v5-054)
+save a third of the local weight bytes and beat
+[two specified programs](history/V2.md#v2-226). Rigid records
+need exactly 214 secondary words without forwarding.
 [Shared dilations](history/V5.md#v5-055) give a second decision.
 With resident input and flexible scatter, two live product slots
 reach a saving requiring storage proportional to area in raster order.
 [Byte links](history/V5.md#v5-056) let one exact gate trade live
 state for reads within the packed input capacity.
 [Masks](history/V5.md#v5-057) and [alignment](history/V5.md#v5-058) price replay.
-[A prefix change](history/V5.md#v5-059) packs two sums into 32 bits.
+[Pair coding](history/V5.md#v5-059) by [one trained shift](history/V3.md#v3-045)
+beats a linear issue floor. [Port width](history/V5.md#v5-060) can reverse the choice.
 
 **Basis.** The [two arms](history/V5.md#v5-050), [local exact program](history/V1.md#v1-076),
 [paired transform](history/V5.md#v5-052) and [dense path](history/V5.md#v5-053)
@@ -165,6 +163,6 @@ connect the compiler decision to delivery through the sink.
 change the comparator. See [Service](SERIES.md#service) and
 [history](history/V5.md) for prior controls.
 
-**Missing.** Do trained weights even require the full code?
+**Missing.** Can earlier inversion avoid the wide store?
 
-**Reviewed through.** [V5-059](history/V5.md#v5-059).
+**Reviewed through.** [V5-060](history/V5.md#v5-060).

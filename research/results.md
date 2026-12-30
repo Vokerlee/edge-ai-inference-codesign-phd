@@ -7,6 +7,23 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## A cold service bound for a shifted column
+
+[Proof](../notes/core/a-cold-service-bound-for-a-shifted-column.pdf) · [TeX](../notes/core/a-cold-service-bound-for-a-shifted-column.tex) ·
+[Replay](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/2132a3c7caf28e83819ffea6aeda3c103c91432e/reports/statistics/2026-12-30-square-service/README.md)
+
+A single 15-bit shift after product 128 and a signed unpack
+deliver the square in 134715 modeled ticks through the final
+byte. At identical square coding the single-direction linear
+program needs at least 147462 issues. This comparison allows
+arbitrary local byte functions within groups of fourteen input
+channels on one trained bank or unrestricted channel fields
+shared across nine. Consecutive group ranks and sparse
+peak markers supply the same response span as formal taps.
+Changing to rectangles of at most eighteen input sites and
+other admissible scale decisions leaves a floor of 147457 issues.
+The result does not price all nonlinear decoders.
+
 ## Two Winograd sums in one word
 
 [Proof](../notes/core/two-winograd-sums-in-one-word.pdf) · [TeX](../notes/core/two-winograd-sums-in-one-word.tex) ·

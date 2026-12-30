@@ -98,7 +98,7 @@ weight arithmetic. For [shared returns](history/V5.md#v5-055),
 changing order can replace a return store growing with area by two
 slots. Even then a transfer price can favor computing products twice.
 [Packed replay](history/V5.md#v5-056) can use inline links.
-[Masks](history/V5.md#v5-057) and [alignment](history/V5.md#v5-058) price replay. [Two dots](history/V5.md#v5-059) can need [one shift](history/V3.md#v3-045).
+[Masks](history/V5.md#v5-057) and [alignment](history/V5.md#v5-058) price replay. [Two dots](history/V5.md#v5-059) can need [one shift](history/V3.md#v3-045). [Narrow writes](history/V5.md#v5-060) reverse its advantage.
 
 **Basis.** [Inward arms](history/V5.md#v5-050) support
 [strip](history/V5.md#v5-052) and [image](history/V5.md#v5-053)
