@@ -62,6 +62,24 @@ whether a common bandwidth budget can hide the cost of one destination.
 No comparison here combines arbitrary new forms, binary wraparound,
 pooled inputs and shared pixels.
 
+## When can two independent halves cover several graphs?
+
+A common output can serve a dense dot product directly. Splitting
+the reductions helps the spatial program but leaves less space per
+partial sum. To keep the split, [test each reader](../results.md#grouping-return-fields)
+on the values its decoder must distinguish, then intersect the
+allowed placements **before** choosing the input order.
+
+[Three projections](../results.md#one-layout-for-several-projections)
+show why checking pairs alone fails. A late bit turns an arithmetic
+constraint into an edge between inputs. Odd cycles or an imbalance
+of the components can rule out a common placement. The resulting
+[design choice](../applications.md#choosing-a-return-for-several-projections)
+depends on the price of changing banks, steering one wire, encoding
+two outputs together or passing an activation range from the producer.
+The graph is a witness of a trade. A trained bank must be evaluated
+from its own attainable sums.
+
 ## Which costs can share a budget?
 
 The central question is which hardware resources two operations

@@ -1,0 +1,327 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\left|#1\right|}
+\setlength{\emergencystretch}{2em}
+\title{When several projections cannot share one activation layout\\
+\large An exact exchange between placement, return routing and a late bit}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+A compiler can reorder the inputs of a matrix together with the
+corresponding weights. If several projections read the same resident
+activation, using a different order for each one may require moving
+the data. We derive a family in which every pair of readers can
+avoid both movement and communication. Three readers together
+cannot. The obstruction disappears when one bit arrives earlier,
+when two output columns can share their return fields, or under a
+specific change to the quantization contract.
+
+\section{A local test for each projection}
+
+A producer writes $2n$ signed integers $x_i\in[-D,D]$ once,
+placing $n$ in each of two banks. Each projection column computes
+a dot product. The two matrix halves see only their own inputs
+and send $w$ bits each to that column's decoder. They may compute
+arbitrary local functions. There is no cross-column decoding,
+input broadcast, second read or variable message length. The
+placement and schedule are independent of data. Every input in
+the box must work.
+
+Write $a,b$ for the partial sums. After the messages leave the
+halves, another graph branch supplies a bit $z\in\{0,1\}$.
+The decoder must return
+\[
+       F_z(a+b)=\operatorname{clip}_{[-128,127]}
+                     \left(\left\lfloor\frac{a+b+z}{s}\right\rfloor\right)
+\]
+for a fixed positive integer $s$. Both bit values are possible
+on every input. An example of this timing is a unit correction
+from another integer operation committed after the projection.
+We compare exact codes on a specified domain, without assuming
+that a particular application needs these codes.
+
+\paragraph{Counting distinguishable partials.}
+For a fixed placement, collect the attainable sums $A,B$ of the
+two banks. Two $a$ values may share a message precisely when
+their vectors $(F_z(a+b))_{b\in B,z\in\{0,1\}}$ coincide.
+A different entry supplies a common opposite input and a bit
+that distinguish the answers. Conversely both sides can send
+their equivalence classes. Changing one representative at a
+time preserves the answer. This is the one-column form of
+the receiver test in~\cite{groups,late}. It relies on the Cartesian
+product of the two domains. Correlated inputs are treated
+separately below.
+
+\section{Turning numerical constraints into a graph}
+
+Take $n\ge4$, $D\ge1$. Every weight has magnitude two except
+at two distinguished input coordinates $u,v$, where the magnitudes
+are three and four, respectively. All signs are arbitrary and
+can differ across columns. A padding column may use magnitude two
+everywhere. Set $A_*=(2n+3)D$. Assume
+\begin{align}
+ (2n+2)D &\le 2^{w-1}-1,\qquad A_*>2^{w-1}, \label{window}\\
+ [-A_*,A_*]\cap\Z &\subseteq
+ \{js-b-z: -127\le j\le127,\ b\in2([-nD,nD]\cap\Z),\
+ z\in\{0,1\}\}. \label{cover}
+\end{align}
+Here $j$ is an integer indexing a code transition. The first
+condition puts the word limit between two different placements.
+The second makes every integer in the larger range observable.
+Both hold for
+\[
+        n=128,\qquad D=127,\qquad w=16,\qquad s=512 .
+\]
+Indeed the two peaks are 32766 and 32893. Choose the nearest
+multiple of 512, with index between $-64$ and 64. The adjustment
+of magnitude at most 256 can always be made by an even $b$
+and the bit $z$.
+
+\begin{theorem}\label{edge}
+Under \eqref{window}--\eqref{cover} a column fits the two
+independent fields exactly when $u$ and $v$ occupy opposite
+banks. Padding columns always fit. Thus all readers can use
+one placement exactly when the union of their edges $\{u,v\}$
+has a proper two-coloring with $n$ vertices of each color.
+\end{theorem}
+
+\begin{proof}
+Separate the two distinguished inputs. The largest sum of
+magnitudes in a bank is $2n+2$, so both signed sums fit.
+If they are together, call that half the heavy side. It has
+$n-2$ ordinary weights and the weights three and four.
+Translate each signed coordinate to an interval of integers
+from zero through $2D$, absorbing the weight sign. The even
+weights fill all even values from zero to $4nD$.
+Adding the progression $0,3,\ldots,6D$ fills the interval
+from zero to $2A_*$ except 1 and $2A_*-1$. Indeed the
+even and odd translates separately overlap on their parity
+classes. Hence the heavy side has $2A_*-1>2^w$ sums.
+
+The other side attains every even value from $-2nD$ to $2nD$.
+For any two different heavy sums take the larger one as
+$js-b-z$ in~\eqref{cover}. Its code reaches $j$, the smaller
+one falls below it, even with clipping. The heavy side would
+need a distinct message for each sum. Applying this test to
+every column proves the coloring claim.
+\end{proof}
+
+\paragraph{Compiler decision.}
+A traversal detects an odd cycle or gives two color classes
+in each connected component. If their sizes are $l_i,r_i$,
+start with $\{0\}$ and replace the current set $S$ by
+$(S+l_i)\cup(S+r_i)$ for each component, retaining values
+at most $n$. Keep a predecessor for reconstruction. The final
+set must contain $n$. This accounts for isolated vertices
+and for bank capacity even when all cycles are even.
+Weights may be permuted with the chosen input placement.
+
+\paragraph{Density and rank control.}
+The graph construction does not rely on zero weights or a
+low-rank matrix. For the numerical example choose 128 distinct
+columns of a $256\times256$ sign matrix with entries
+$(-1)^{i\cdot j}$, using eight-bit labels and binary inner
+products. Any two distinct columns are orthogonal by pairing
+labels that differ in a bit where the column indices differ.
+If $H$ is the chosen sign matrix, then
+$\|2Hy\|_2=32\|y\|_2$. The changes in magnitudes have
+Frobenius norm at most $\sqrt{128(1^2+2^2)}<32$. By the
+triangle inequality every resulting projection has full column
+rank, for any graph with at most 128 edges per reader.
+
+\section{What sharing a producer costs}
+
+Keep the numerical parameters above. Permit a configurable
+ownership of a single bit in each 32-bit column return. On a
+conflicting edge with both endpoints on the same side, assign
+17 bits to the heavy side and 15 to the other. The latter sends
+$b/2$ in $[-16256,16256]$. The former sends the full $a$ in
+$[-32893,32893]$. This uses the same number of wires at the
+decoder but changes which side drives one bit. With fixed
+16-bit fields one internal bit also suffices. Send the parity
+of $a$ to the other half. Return $\lfloor a/2\rfloor$ and
+$2(b/2+16256)+(a\bmod2)$, the latter at most 65025.
+Both constructions keep the correction bit late. Theorem~\ref{edge}
+excludes zero change on a conflicting column under its assumptions.
+
+For one fixed layout, the minimum number of conflicting columns
+equals the number of edges minus the maximum size of a balanced
+cut. Repeated edges count separately. For ordered readers indexed
+by $i$, let $P_i$ be the set of inputs in the first bank at their
+respective reads. If at most $r$ swaps are allowed, the exact
+minimum number of column uses requiring unequal fields is
+\begin{equation}\label{front}
+ \min_{\substack{\abs{P_i}=n\\
+          \sum_i\abs{P_{i+1}\setminus P_i}\le r}}
+      \sum_i\#\{\{u,v\}\in E_i :
+          [u\in P_i]=[v\in P_i]\}.
+\end{equation}
+Here $E_i$ is the column multiset of reader $i$ and brackets
+denote indicators. The transition sum ends at the penultimate
+reader. Any two balanced placements can be related by swapping
+exactly their differing pairs. This objective counts column
+uses with a local exception, not the physical area of the
+switches or the number of independent bits under joint encoding.
+
+\begin{theorem}\label{triangle}
+There are three dense full-column-rank projections of shape
+$256\times128$ such that every pair admits a common layout
+with no exceptions. For all three the value of~\eqref{front}
+is exactly $\max(0,85-2r)$.
+\end{theorem}
+\begin{proof}
+Partition 255 inputs into 85 triples $(A,B,C)$, leaving
+one spare. Use edge $AB$ in the first reader, $BC$ in the
+second and $CA$ in the third, on every triple. Fill the
+remaining columns with padding. Any two readers form paths.
+Use opposite colorings on 43 and 42 paths and put the spare
+on the smaller side. With all three readers a triple that
+never moves contains a conflicting edge. A swap touches at
+most two triples, proving the lower bound.
+
+Initially put $A,C$ together, with $B$ opposite. Use both
+orientations in the same 43 to 42 ratio. After the second
+read swap the $A$ inputs of two oppositely oriented triples.
+Both now satisfy their third reader. Do this for up to 42
+pairs. A final swap of the remaining $A$ with the spare
+solves the last triple.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(145,32)
+\put(14,24){\circle{6}}\put(14,24){\makebox(0,0){$A$}}
+\put(4,4){\circle{6}}\put(4,4){\makebox(0,0){$B$}}
+\put(24,4){\circle{6}}\put(24,4){\makebox(0,0){$C$}}
+\put(5.5,7){\line(1,2){7}}\put(15.5,21){\line(1,-2){7}}
+\put(7,4){\line(1,0){14}}
+\put(5,15){\makebox(0,0){1}}\put(14,1){\makebox(0,0){2}}
+\put(23,15){\makebox(0,0){3}}
+\put(39,26){\makebox(35,4){Before reads 1 and 2}}
+\put(39,15){\framebox(35,7){$A,\ C$}}\put(39,5){\framebox(35,7){$B$}}
+\put(78,14){\vector(1,0){21}}
+\put(88,19){\makebox(0,0){swap $A$}}
+\put(103,26){\makebox(35,4){Before read 3}}
+\put(103,15){\framebox(35,7){$C$}}\put(103,5){\framebox(35,7){$A,\ B$}}
+\end{picture}
+\caption{One triple. Edge numbers denote readers. The boxes
+are the two banks. A second triple in the opposite orientation
+supplies the other input of the swap.}
+\end{figure}
+
+Eliminating all exceptions costs 43 swaps, hence 86 input bytes
+changing banks per activation vector. This is payload only.
+Under one port accepting one swap per tick and no overlap it
+costs 43 additional ticks. With no movement, the minimum peak
+number of exceptional columns per reader is 29. At least one
+of the three reads must see $\lceil85/3\rceil$ conflicts.
+Choose which edge fails separately on each triple, assigning
+29, 28 and 28 failures, and use the orientation freedom to
+balance the banks. This attains the peak. With free output
+reordering these exceptions can use the same 29 configurable
+columns, provided either ownership direction is supported.
+
+\section{Controls that change the design}
+
+\paragraph{Earlier correction or one code of slack.}
+If the heavy encoder sees $z$ early, it can send
+$\lfloor(a+z)/2\rfloor$ in 16 bits. Add $b/2$ at the decoder
+and apply the remaining floor division by 256 and clipping.
+This is exact for negative inputs too. With one code of
+allowed error, use zero in place of the unknown bit, since
+adjacent integer numerators can change the clipped code by
+at most one. These two alternatives require neither movement
+nor return switches. Early access has to be scheduled and paid.
+
+\paragraph{A range flag from activation quantization.}
+Suppose every input vector omits at least one signed endpoint
+of $[-127,127]$. Its coordinates then lie in $[-127,126]$ or
+$[-126,127]$. A common bit specifying a valid interval suffices
+for all readers. Each heavy partial lies in a known translated
+interval of at most $253\cdot259+1=65528$ integers. The heavy
+side can send its low 16 bits. Only the decoder needs the
+interval to lift the residue uniquely. The weights and hence
+the endpoints for either choice can be known at compile time.
+
+The promise alone need not suffice. Give the first triple's
+edge column all positive signs in each reader by including the
+constant sign column in each rank control. Every fixed balanced
+layout leaves at least one such edge conflicting. On that heavy
+side the two possible intervals of sums have union from
+$-32893$ through $32893$ apart from the two neighbors of the
+outer endpoints. This follows by the same parity count as in
+Theorem~\ref{edge}, now with 253 steps per input and a translation
+of 259 between the intervals. Any two such sums can still be
+distinguished with a common opposite input in $[-126,126]^{128}$.
+That box supplies all required even adjustments of magnitude at
+most 256. Both complete vectors obey the promise. Hence without
+any indicator that column still exceeds 16 bits. One shared bit
+is sufficient and sometimes necessary when layout and field
+boundaries are fixed.
+
+A producer computing extrema can accumulate two endpoint flags.
+If neither endpoint is missing, this mode has no guarantee.
+Testing the flags after the first irreversible decode is too late.
+A variable mode covering all inputs needs a fallback and a way to
+signal it. This result gives no frequency estimate for a trained
+quantizer.
+
+\paragraph{Sharing fields between two columns.}
+Even on the full box, adjacent pairs suffice if a bank may
+jointly encode two partials. For columns with bank weights
+$u,v$, write their partials as $a_1,a_2$ and let
+\[
+ j=a_1+a_2,\quad k=a_1-a_2,\qquad
+ A=127\|u+v\|_1,\quad B=127\|u-v\|_1 .
+\]
+Then $\abs j\le A,\ \abs k\le B$ and
+\[
+ A+B=254\sum_i\max(\abs{u_i},\abs{v_i})
+       \le254(256+6)=66548 .
+\]
+Store the low 14 bits of $j+A$ and bits 1 through 13 of
+$k+B$ (bit zero is least significant). The missing low bit
+follows from $j\equiv k\bmod 2$ and the known offsets.
+The high parts above these 14 bits have maxima
+$\lfloor2A/2^{14}\rfloor$ and $\lfloor2B/2^{14}\rfloor$,
+whose sum is at most eight. Hence at most $5\cdot5=25$
+high pairs need indices. A five-bit index gives a 32-bit
+packet with exact recovery by addition and halving.
+This needs two local sums, access to neighboring lanes and
+a small static encoding of the high parts. It does not need
+inter-bank communication. Independent columns fail on the
+triangle family, so two is the smallest sufficient maximum
+group size with fixed layout and symmetric fields there.
+
+\paragraph{Architectural decision.}
+A conventional complete 32-bit sum also works by merging
+the two halves before returning the result. A delay until
+$z$ arrives works if the partials can be retained or recomputed.
+Neither is free on isolated halves with an immediate return.
+For an existing pair encoder the placement objection disappears.
+For isolated column decoders one can instead trade movement for
+a programmable split of the same word. A common range flag can
+remove the need on a restricted input domain. The effect comes
+from the joint graph and the time of its side information.
+
+The construction uses dense but designed integer weights. Its
+conflict count applies to this family, not to arbitrary trained
+matrices. Clock frequency, control cost and buffering can
+change the preferred implementation. The tests concern exact
+functionality and payload, not measured inference speed.
+
+\begin{thebibliography}{2}
+\bibitem{groups} \textit{How input placement sets the width of
+a return group.} Core note 139. Local equivalence and group controls.
+\bibitem{late} \textit{The price of an unknown comparison threshold.}
+Core note 138. Independent and cooperating encoders for a late input.
+\end{thebibliography}
+\end{document}

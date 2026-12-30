@@ -30,20 +30,21 @@ for both favorable and unfavorable revisions.
 
 ## V1
 
-**Answer.** [Isolation](history/V1.md#v1-053) and
+**Answer.** [Readers](history/V1.md#v1-057) can conflict.
+[Isolation](history/V1.md#v1-053) and
 [fixed forms](history/V1.md#v1-056) price returns.
 [Dense](history/V1.md#v1-054) ties change under
 [retiling](history/V1.md#v1-055).
 [A sum](history/V1.md#v1-052) beats one observation.
 [Maxima](history/V1.md#v1-051) fix an alphabet.
-[Releases](history/V1.md#v1-050) price a second return.
+[Releases](history/V1.md#v1-050) price returns.
 [Joint coding](history/V1.md#v1-049) prices side memory.
 
 [All panels](history/V1.md#v1-048) share preload.
-[Unknown queries](history/V1.md#v1-047) can cost less after pairing.
+[Unknown queries](history/V1.md#v1-047) can share cost.
 [Two orders](history/V1.md#v1-045) set packet traffic. [Source choice](history/V1.md#v1-044)
 suffices with free delivery. [One program](../results.md#one-schedule-for-every-storage-cut)
-can meet every cut. [Late control](../results.md#when-an-address-can-replace-advance-information)
+can meet all cuts. [Late control](../results.md#when-an-address-can-replace-advance-information)
 uses disjoint omissions. [Compilation](../results.md#storage-and-traffic-in-one-program)
 also prices prefixes. [Nested reads](history/V1.md#v1-046)
 admit a packing test.
@@ -56,11 +57,11 @@ admit a packing test.
 [routing law](../results.md#routing-and-retention),
 [read obligation](../results.md#collective-error),
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
-and [grouped findings](SERIES.md#information).
+and [groups](SERIES.md#information).
 
 **Missing.** Free transforms.
 
-**Reviewed through.** [V1-056](history/V1.md#v1-056).
+**Reviewed through.** [V1-057](history/V1.md#v1-057).
 
 ## V2
 

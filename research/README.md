@@ -4,6 +4,11 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[One activation, several projections](results.md#one-layout-for-several-projections)
+links a late numerical decision to the common bank placement.
+[The design comparison](applications.md#choosing-a-return-for-several-projections)
+prices reordering, a range indicator and return wiring.
+
 [A complete residual comparison](applications.md#cold-residual-finish)
 links final codes, matrix issues, skip lifetime and a cold deadline.
 [The proof](results.md#when-final-codes-identify-a-row) gives

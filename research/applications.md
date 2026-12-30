@@ -8,6 +8,31 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Choosing a return for several projections
+
+[Graph and exact trade](results.md#one-layout-for-several-projections) ·
+[Alternative with joint decoding](results.md#grouping-return-fields)
+
+Two independent matrix halves can serve the [spatial program](#retiled-spatial-service).
+Before retaining that interface for a dense projection, check whether
+its partial sums fit the separate fields. Check all readers of the same
+resident activation with a single placement. For the constructed
+three-reader graph the following alternatives are sufficient.
+
+| Change to the original two 16-bit fields | Service to provide | When it works |
+|---|---|---|
+| Keep both fields fixed | Move 86 activation bytes between banks | Reordering is allowed between reads. |
+| Change one bit owner per conflicting column | 17 and 15 bits instead of 16 each | With free output permutation, 29 configurable columns cover the peak. |
+| Encode neighboring pairs | A 32-bit packet per pair on each side | Local sums and a small index decoder are available. |
+| Supply the rounding correction early | A bit available to the heavier side before return | Waiting or moving the correction preserves the deadline. |
+| Supply one interval bit per activation vector | The decoder lifts a residue in a known interval | At least one of the endpoints −127 and 127 is absent. |
+
+A complete sum before return also works if a reduction across halves
+is already present. The interval mode needs a fallback when both
+endpoints occur. This is a designed graph and an exact payload
+comparison. It does not show the frequency of conflicts or the cost
+of switches on a device.
+
 ## Retiled spatial service
 
 [Capacity proof](results.md#recycling-banks-between-tile-and-panel-order) ·

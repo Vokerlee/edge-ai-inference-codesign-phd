@@ -7,6 +7,27 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## One layout for several projections
+
+[Proof](../notes/core/when-several-projections-cannot-share-one-activation-layout.pdf) · [TeX](../notes/core/when-several-projections-cannot-share-one-activation-layout.tex) ·
+[Decision](applications.md#choosing-a-return-for-several-projections) ·
+[Single reader](#grouping-return-fields)
+
+A producer writes a vector of 256 signed bytes into two equal banks.
+Several projections read it. Each decoder receives one 16-bit field
+per side and a late unit correction before shifting and clipping.
+For a family of dense integer filters, the reachable rounding transitions
+make two designated inputs of each column incompatible in one bank.
+All readers fit a single placement exactly when the union graph has a
+balanced two-coloring. Component orientations determine the balance.
+
+Three full-column-rank projections can each admit a common placement
+with either of the other two, yet every fixed placement conflicts on
+at least 85 column uses across the three. With r swaps the minimum is
+max(0, 85 − 2r). An unequal ownership of one return bit suffices per
+conflict. This counts changes under isolated column decoding. Sharing
+two columns, earlier control or one code of slack removes that need.
+
 ## Grouping return fields
 
 [Proof](../notes/core/how-input-placement-sets-the-width-of-a-return-group.pdf) · [TeX](../notes/core/how-input-placement-sets-the-width-of-a-return-group.tex) ·
