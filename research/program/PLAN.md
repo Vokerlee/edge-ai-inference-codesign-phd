@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can a shared choice before rounding avoid the storage cost of repairing errors afterwards?
-- **Known.** [Independent widths](../applications.md#six-trained-projections) and [exact group sums](../applications.md#pricing-the-six-qkv-records) both fail within their distinct interfaces. Neither constrains an encoder that jointly chooses the errors.
-- **Next.** Derive a finite grouped code with a cheap selector. Compare at the same row bounds against both earlier families on a common domain. Include selector bits, endpoint cases and a failure class.
-- **Stop.** Require a strict separation with a constructive inverse or withdraw it. A bit reduction alone says nothing about matrix time.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can the downstream graph remove both the selector and the correction while preserving the packet advantage?
+- **Known.** [The grouped code](../applications.md#paying-for-the-grid-choice) can require additional terms after the product. A common shift is hidden only if the downstream operations cannot distinguish it.
+- **Next.** Derive a condition for removing the grid phase. Test if a finite four-channel record still beats scalar labels with sums under exactly the same receiver. Charge the inverse and the matrix fields.
+- **Stop.** Require an explicit packet, a separation and a counterexample. Do not equate packet width with arithmetic width.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Grouped repairs can overflow. | Can joint rounding avoid this? |
-| [V2 · Unity](ASSESSMENT.md#v2) | Rounding leaves the total unknown. | Separate choice from repair. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Joint rounding can beat exact sums. | Price decoding. |
+| [V2 · Unity](ASSESSMENT.md#v2) | A shared choice controls the errors. | Can the graph hide its cost? |
 | [V3 · Prediction](ASSESSMENT.md#v3) | All six exact-sum records overflow. | Test a constructive prediction. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
 | [V5 · Application](ASSESSMENT.md#v5) | Retiling can erase a correction gain. | Bound live service. |

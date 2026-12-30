@@ -10,7 +10,8 @@ condition is necessary but does not itself give priority or authorize work.
 
 **Status.** consolidated
 
-**Conclusion.** [Groups](history/V1.md#v1-063) [overflow](history/V3.md#v3-037).
+**Conclusion.** [Choosing errors](history/V1.md#v1-064) can beat [sums](history/V1.md#v1-063).
+[Trained sums](history/V3.md#v3-037) overflow.
 [Balance](history/V1.md#v1-062) [excludes a payload gain](history/V3.md#v3-036).
 [Repair](history/V1.md#v1-061) can need all sources.
 [Score access](history/V3.md#v3-035) beats uniform means in two blocks.

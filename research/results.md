@@ -7,6 +7,32 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Choosing a shared grid before activation rounding
+
+[Proof](../notes/core/choosing-a-shared-grid-before-activation-rounding.pdf) · [TeX](../notes/core/choosing-a-shared-grid-before-activation-rounding.tex) ·
+[Packet and decoder](applications.md#paying-for-the-grid-choice) ·
+[Classical lattice search](../literature/papers/1982-conway-sloane-lattice-decoding.md)
+
+The input consists of independent odd integers from −255 to 255.
+Fix the maximum absolute error in every matrix row at its uniform
+four-bit midpoint bound. Share one choice between two nine-level
+grids on eight channels. At each input the two distances add to
+30. A comparison of their sums therefore bounds the selected total
+by 120. The exact error of a row is 30 times the sum of its four
+largest absolute weights per group, added over groups. This meets
+the target precisely when each row has equal magnitudes within
+each group.
+
+For sign rows admitting a probability mixture whose second moment
+is bounded above by 4/3 times the identity, independent scalar
+labels require four bits per channel. Disjoint groups of scalar
+intervals with optional exact signed sums require more than 55/16
+bits per channel even with joint packing and arbitrary decoding.
+The two grids take 27/8 including the selector. The proof combines
+a count conditional on all labels with one price on row error.
+It concerns the full byte box. The earlier [centered-input test](applications.md#pricing-the-six-qkv-records)
+has a different source contract.
+
 ## What group statistics can recover after activation quantization
 
 [Proof](../notes/core/what-group-statistics-can-recover-after-activation-quantization.pdf) · [TeX](../notes/core/what-group-statistics-can-recover-after-activation-quantization.tex) ·

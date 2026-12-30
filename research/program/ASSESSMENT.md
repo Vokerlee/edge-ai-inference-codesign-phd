@@ -30,9 +30,9 @@ for both favorable and unfavorable revisions.
 
 ## V1
 
-**Answer.** [Column distances](history/V1.md#v1-063) limit group sums.
-[Row balance](history/V1.md#v1-062) can exclude bit
-savings under a uniform code's worst row errors. In a real linear model a
+**Answer.** [Joint rounding](history/V1.md#v1-064) can beat scalar labels
+with exact sums. [Column prices](history/V1.md#v1-063) and [row balance](history/V1.md#v1-062)
+exclude alternatives. In a real linear model a
 [uniform fraction of recoverable gain](history/V1.md#v1-061)
 requires the same observation span as exact correction.
 At a matrix issue, [joint support](history/V1.md#v1-060)
@@ -55,7 +55,7 @@ orders, products and release.
 **Missing.** Bound the gain still available in a trained graph
 under a realistic observation and issue budget.
 
-**Reviewed through.** [V1-063](history/V1.md#v1-063).
+**Reviewed through.** [V1-064](history/V1.md#v1-064).
 
 ## V2
 

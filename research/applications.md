@@ -8,6 +8,29 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Paying for the grid choice
+
+[Joint rounding proof](results.md#choosing-a-shared-grid-before-activation-rounding)
+
+Take 256 orthogonal sign columns with uniform row prices. For 196
+vectors, pack all records consecutively and round up only at the
+end. The common unit is 256 bytes.
+
+| Input interface | Bits per vector | Payload units |
+|---|---:|---:|
+| Independent labels | 1,024 | 98 |
+| Intervals with optional exact signed sums | at least 929 | at least 89 |
+| Two grids on each group of eight | 864 | 83 |
+
+These counts compare the same per-row worst errors. Padding each
+vector to a whole unit erases the difference between the first and
+last formats. A four-bit multiplier can consume the main digits
+after unpacking, but then needs an offset proportional to the
+group weight sum and the transmitted phase sign. With general
+weights that correction can be dense. Reading just one channel
+of an eight-channel group already doubles the permitted error.
+This is a constructed comparison, without a timing claim.
+
 ## Can group sums replace one activation bit?
 
 [Group statistic bounds](results.md#what-group-statistics-can-recover-after-activation-quantization) ·

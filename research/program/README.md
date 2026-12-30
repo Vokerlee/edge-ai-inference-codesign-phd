@@ -7,6 +7,13 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+### Can a choice before rounding replace a message afterwards?
+
+[Selecting a common grid](../results.md#choosing-a-shared-grid-before-activation-rounding)
+trades a restriction on simultaneous errors for smaller packets.
+A [finite comparison](../applications.md#paying-for-the-grid-choice)
+includes both selector bits and the competing sum records.
+
 ### Which part of a residual must keep its channel label?
 
 [Grouped summaries](../results.md#what-group-statistics-can-recover-after-activation-quantization)

@@ -65,6 +65,11 @@ sum is omitted, refining the rest can increase the worst final error.
 [A one-byte comparison](research/applications.md#one-byte-before-a-difference)
 identifies when changing weights or moving a sum changes the choice.
 
+[Choosing a grid before rounding](research/results.md#choosing-a-shared-grid-before-activation-rounding)
+costs 27 bits for eight channels on a sign-matrix family. At the same
+row limits even variably sized scalar intervals with exact disjoint
+sums require more storage.
+
 [Grouped residuals](research/results.md#what-group-statistics-can-recover-after-activation-quantization)
 need only one sum per group for optimal worst error if their channel
 labels are unavailable. [All six tested projections](research/applications.md#pricing-the-six-qkv-records) exceed the budget for those exact sums.
