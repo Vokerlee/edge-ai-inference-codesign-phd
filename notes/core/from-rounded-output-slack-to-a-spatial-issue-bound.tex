@@ -1,0 +1,224 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\setlength{\emergencystretch}{2em}
+\title{From rounded output slack to a spatial issue bound\\
+\large A graph condition for position-dependent affine programs}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A rank test on an approximate convolution can constrain a compiler
+that uses the same replacement kernel everywhere~\cite{rank}.
+If the implementation can vary by position, separate inverses at
+each position can destroy the shared spatial directions needed
+by that proof. We instead apply a fixed linear test to the
+reference and budget the error of the entire competing program.
+
+\section{The observable and the machine}
+
+Select $n$ variable input sites in each channel $c$ of a set
+$\mathcal C$. Their coordinates independently take all integer
+values in $[-D,D]$, with $D$ a positive integer. Other inputs
+are fixed. A position $p$ and a tap $a\in\{1,\dots,m\}$ read
+site $\sigma(p,a)$. At each position the reference response
+over the selected output channels is
+\[
+  f_p=b_p+\sum_{c\in\mathcal C}G_c
+           (x_{c,\sigma(p,a)})_{a=1}^m .
+\]
+The matrix $G_c$ has one row per selected output channel and
+one column per tap. Biases and fixed inputs contribute to
+$b_p$. An identical additive skip on the two paths can be
+subtracted after bounding the preactivation difference.
+
+The competing response $h$ is affine on these coordinates.
+Its coefficients can change arbitrarily with position.
+Suppose the required final outputs imply
+\begin{equation}\label{accepted}
+    |h_{po}-f_{po}|\le B_{po}
+\end{equation}
+on this subbox for all selected readers $(p,o)$. For example,
+after a common skip, divide by $S>0$, round to nearest and
+clip to $[0,U]$. Require at most $e$ codes of error, where
+$e$ is a nonnegative integer. If the reference codes lie
+in $[e+1,U-e-1]$ throughout the subbox, both results are
+interior. Then $B_{po}=(e+1)S$ suffices by adding the two
+half-code rounding errors. Saturated samples outside the
+subbox impose no obstacle to this necessary test.
+
+An ordinary issue contributes one fixed vector of position
+coefficients times one scalar per output channel. That scalar
+is a weighted sum of at most $d$ linear input forms per input
+channel. Each form may use every site in its channel and is
+shared across output channels. Different channels may have
+different forms. Apart from input-independent constants and
+the specified skip, these issues must supply the entire
+response. Spatial coefficients can depend on the trained
+parameters. Within one issue the direction is common to all
+output channels. The same issue model was used for exact
+products in~\cite{directions}.
+
+\section{A certificate on the access graph}
+
+For each possible pivot position $p_0$, build a graph on the
+$n$ sites. Include an arc
+\[
+             \sigma(p_0,a)\longrightarrow \sigma(p,a)
+                   \quad\text{labelled by }(p,a)
+\]
+for each $p\ne p_0$ and each tap $a$. Choose a directed forest
+covering the sites, with at most $r$ roots, oriented away
+from its roots. A forest edge uses two entries $(p,a)$ and
+$(p_0,a)$. Denote their union over the forest by $E_{p_0}$,
+counting repeated entries only once.
+
+Choose test matrices $R_c$ with $m$ rows and one column per
+selected output channel such that
+\[
+ R_cG_c=\lambda_c I_m,\quad \lambda_c\ge0,\qquad
+ |(R_c)_{ao}|\le M_{ao}\quad(c\in\mathcal C).
+\]
+The nonnegative envelope $M$ is common to the channels.
+One can ignore a channel by taking $R_c=0$.
+These tests are part of the proof and require no runtime work.
+
+\begin{theorem}\label{main}
+If the forests and tests satisfy
+\begin{equation}\label{certificate}
+ D\sum_{c\in\mathcal C}\lambda_c >
+ \max_{p_0}\ \sum_{(p,a)\in E_{p_0}}\sum_o M_{ao}B_{po},
+\end{equation}
+every admissible ordinary program needs at least
+$1+\lceil(n-r)/d\rceil$ issues when $n>r$.
+\end{theorem}
+
+\begin{proof}
+Write $\Delta_{po,c}$ for the row of linear coefficient
+errors on the $n$ sites of channel $c$. Evaluate
+\eqref{accepted} at the two opposite corners that match
+the signs of these coefficients. Subtraction cancels the bias
+and gives
+\begin{equation}\label{budget}
+   D\sum_c \|\Delta_{po,c}\|_1\le B_{po}.
+\end{equation}
+This inequality controls real directional tests even though
+the receiver guarantee was required only on integer inputs.
+
+Suppose $q$ issues suffice with $d(q-1)<n-r$. A program
+using no issues can be padded to one zero issue. Take the
+direction $u$ of one issue and let $p_0$ maximize $|u_p|$.
+For a zero direction give it any nonzero direction and zero
+weights. Define $\alpha_p=u_p/u_{p_0}$, so $|\alpha_p|\le1$.
+
+For each $c$ choose a vector $z_c$ with $\|z_c\|_\infty=1$
+that vanishes on the roots and kills that channel's forms
+in all other issues. There are fewer than $n$ homogeneous
+linear constraints. The linear part of the competing response
+on $z_c$ is proportional to $u$ at each reader. Applying
+$R_c$ to this response preserves that spatial direction.
+The transformed reference at $(p,a)$ is
+$\lambda_c z_{c,\sigma(p,a)}$. Its difference from the
+transformed alternative has magnitude at most
+\[
+       t_{pa,c}=\sum_o M_{ao}\|\Delta_{po,c}\|_1 .
+\]
+For a forest edge from $i=\sigma(p_0,a)$ to $j=\sigma(p,a)$
+subtract $\alpha_p$ times the pivot entry. The issue cancels,
+so
+\[
+   \lambda_c |z_{c,j}|
+      \le \lambda_c |z_{c,i}|+t_{pa,c}+t_{p_0a,c}.
+\]
+Follow the path to a site of magnitude one from its zero
+root. A pivot entry cannot recur on this path because its
+tap fixes the parent site and the path has no repeated
+vertex. Each nonpivot entry also fixes its child. Thus
+$\lambda_c\le\sum_{(p,a)\in E_{p_0}}t_{pa,c}$. Sum over
+channels and apply~\eqref{budget}. This contradicts
+\eqref{certificate}.
+\end{proof}
+
+For a fixed choice of forests, one can normalize
+$\sum_c\lambda_c=1$ and minimize the right side over the
+test matrices and their envelope by a linear program.
+The condition is sufficient. A nonpass has no implication
+for the existence of an ordinary program.
+
+\section{A separation with a one-code allowance}
+
+Take the aligned and dispersed filter families of~\cite{rank}
+with 1024 input and output channels. This changes their size.
+It does not change the three-by-three window, peak $D=15$,
+scale $S=256$, nearest rounding, clipping to $[0,127]$ or
+the allowance $e=1$. The bias is zero and the skip adds
+$S$ times the matching input channel at the window center.
+We count logical issues at $d=2$ and full channel width.
+
+Each input channel supplies coefficient two at a single tap
+to each output channel. Eight exceptional readers each take
+a different noncentral tap. All other readers take the center.
+Each per-input-channel matrix has the same singular values
+in the following two arrangements.
+
+\paragraph{Aligned.}
+The eight exceptions are the same in all channels. Select
+them and one central reader. Fix 512 input channels, including
+the nine skip sources, to 13 at every site. The fixed offset
+in units of $S$ is $512\cdot2\cdot13/256+13=65$.
+The 512 free channels can change any selected output by
+at most $512\cdot2\cdot15/256=60$ codes. All reference
+codes on this subbox are between 5 and 125, so
+$B_{po}=512$ is valid.
+
+For one $2\times2$ output the input has 16 sites. From any
+pivot corner reflect the coordinate axes to make it the
+top left. Give a nonroot site $(i,j)$, indexed from zero,
+parent $(\max(0,i-1),\max(0,j-1))$. This is an allowed
+arc because the parent is a tap of the pivot and the step
+is an output displacement. The tree has fifteen nonpivot
+entries and at most nine distinct pivot entries.
+Order the readers by tap. Then $G_c=2I_9$ on them, so use
+$R_c=M=I_9$ and $\lambda_c=2$. The test reads
+\[
+     15\cdot512\cdot2=15360 > 24\cdot512=12288.
+\]
+At least $1+\lceil15/2\rceil=9$ ordinary issues are
+necessary. Two separate sums per issue suffice in eight
+issues by the exact small-tile transform~\cite{directions}.
+Its input and weight bounds are $4D=60$ and $9\cdot2=18$.
+Exact wide accumulation and free reconstruction are assumed.
+
+\paragraph{Dispersed.}
+Move the eight exceptions in channel $c$ to the next eight
+output indices modulo 1024. Dropping every noncentral
+coefficient changes each preactivation by at most
+$8\cdot2\cdot15=240<256$. Thus the final code changes by
+at most one. A pointwise operation takes four ordinary
+issues, one per output position.
+
+\paragraph{Scope.}
+The separated case allows arbitrary position-dependent affine
+coefficients on one tile. For a schedule prohibited from
+mixing tiles the count adds across tiles. The proof does not
+give nine per tile under unrestricted joint batching. It
+also does not establish a lower bound for features mixing
+input channels. In particular the aligned example has
+substantial reuse if cross-channel sums are allowed.
+The constructed width illustrates a class of interfaces.
+It is not a timing prediction for a narrower array or a
+validation on trained filters.
+
+\begin{thebibliography}{2}
+\bibitem{rank} \textit{When a final code tolerance still forces filter rank.}
+Core note 134. Stationary replacements and the two filter families.
+\bibitem{directions} \textit{How many independent returns does a
+convolution need?} Core note 128. Interface and paired construction.
+\end{thebibliography}
+\end{document}

@@ -18,6 +18,8 @@ meets a tighter deadline under explicit port and patch conditions.
 also shows why a sparse edit can fail the test.
 [Allowing a code of error](research/results.md#tolerant-filter-rank)
 can leave a rank requirement in place even when coefficients may change.
+[The access graph](research/results.md#position-dependent-affine-programs)
+gives a separate test for position-dependent programs.
 
 ### Can a larger convolution window remove a hardware advantage?
 
