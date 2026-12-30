@@ -61,8 +61,8 @@ can eliminate the advantage even at matching steps.
 [Fused sums](history/V2.md#v2-229) can expose a second moment.
 The [centred image](history/V2.md#v2-230) prices fusion and
 [partial replay](history/V2.md#v2-231) trades retained bits for reads.
-[Scale tags](history/V2.md#v2-232) can compress a broadcast without
-compressing the preceding reduction.
+[Scale tags](history/V2.md#v2-232) can shorten a broadcast.
+[Pooling](history/V2.md#v2-233) can reverse early placement.
 
 **Basis.** The [complete decision](derivations/mixing-strip-requests.md)
 links [weight access](history/V3.md#v3-040),

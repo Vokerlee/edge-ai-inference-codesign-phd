@@ -8,6 +8,20 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## One stencil and two memory organizations
+
+[Placement argument](results.md#how-storage-pooling-changes-the-placement-of-matrix-work) · [Earlier window record](../notes/core/memory-across-unfinished-convolution-windows.pdf)
+
+In a periodic 3 by 3 convolution, one band alternates high columns
+and low neighbors while the other is uniformly low. Every individual
+early decision increases storage from the all-late plan. In a shared
+pool, opening a whole band beats both uniform plans for the specified
+accumulator price. With permanently reserved four-bit fields the
+all-late plan is strictly optimal. The costs refer to retained bits
+at one barrier, assuming available scales and separate site records.
+Timing, premature compression of results and joint operand coding
+can change the comparison.
+
 ## Two bits after the maximum
 
 [Argument](results.md#how-much-of-an-activation-scale-must-arrive-early) · [Earlier site record](../notes/core/memory-across-unfinished-convolution-windows.pdf)

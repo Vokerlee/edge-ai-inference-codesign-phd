@@ -69,7 +69,8 @@ can need [wider fields](history/V2.md#v2-228).
 [Moments](history/V2.md#v2-229) constrain codes.
 [Normalization](history/V2.md#v2-230) can force storage.
 [Replay](history/V2.md#v2-231) can reduce it. [Early scale information](history/V2.md#v2-232)
-prices memory by remaining codes and reduction links by tag runs.
+prices memory by remaining codes and links by tag runs.
+[Pooling](history/V2.md#v2-233) can turn joint placement into a cut.
 
 **Basis.** [Information loss](../results.md#distortion-under-limited-early-memory),
 [scale timing](../results.md#scale-choice-across-a-stream-boundary),
@@ -78,15 +79,13 @@ prices memory by remaining codes and reduction links by tag runs.
 plan. [Storage and traffic](../results.md#storage-and-traffic-in-one-program)
 can be tight together. [Order](../results.md#precision-and-issue-order)
 and [deadlines](../results.md#one-output-deadline) can prevent it.
-See [Representation](SERIES.md#representation), [history](history/V2.md)
-and [design](derivations/graph-to-precision-design.md) for additional
-controls, including rounding, routing, late peaks and code support.
+[Representation](SERIES.md#representation), [history](history/V2.md)
+and [design](derivations/graph-to-precision-design.md) give controls.
 
 **Missing.** [Packed words](history/V5.md#v5-056) price one receiver.
-Sharing an activation across differently scaled readers needs a
-joint account of what can be discarded.
+Does a shared minimum-width record also minimize operand reads?
 
-**Reviewed through.** [V2-232](history/V2.md#v2-232).
+**Reviewed through.** [V2-233](history/V2.md#v2-233).
 
 ## V3
 

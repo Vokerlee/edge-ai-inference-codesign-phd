@@ -1,0 +1,341 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\ind}[1]{\mathbf1\{#1\}}
+\newcommand{\late}{\mathcal L}
+\newcommand{\tasks}{\mathcal A}
+\title{How storage pooling changes the placement of matrix work\\
+\large A cut construction for multiple quantization requests}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+Suppose the scales of every convolution window are already known.
+A site reused in two windows may still require two roundings.
+Computing some of the matrix projections early removes requests
+from this shared record at the price of retaining their results.
+We derive an exact choice for one storage boundary. The way
+hardware charges freed slots changes both the choice and the
+computational complexity of finding it.
+
+\section{One boundary and several readers}
+
+Site $i$ has $C_i$ variable lanes $x_i$ with independent entries
+from a finite ordered alphabet $X_i$. Reader $a\in\tasks$ requires
+\[
+             y_a=\sum_{i\in N(a)}W_{ai}\,q_{ia}(x_i)
+\]
+where $q_{ia}$ is a specified scalar code applied lane by lane.
+One example is a spatial convolution with a scale per patch.
+A later operation, such as a late bias and rounding, requires
+the results after a barrier. The original activations are available
+before the barrier only. The weights and scales are known on both
+sides. If an endpoint is determined from data, a separate fixed
+anchor can enforce it while the variable lanes range independently.
+Charge anchors, tags and control separately as common costs.
+This assumption matters for the lower bound.
+
+A reader can run early and keep its result in a prescribed slot of
+$P_a$ bits. Otherwise it runs late and its original operand codes
+must be recoverable from the retained sites. Each site is encoded
+separately. No borrowing of numerical information from an early
+result to reconstruct a late operand is allowed. Within this model,
+reserving an accumulator to process only some incident sites cannot
+improve capacity: if it costs the same, finish the reader early.
+There is no compute deadline in this comparison. Programs fusing
+several readers into an arbitrary numerical record belong to a
+different class.
+
+Let $\late\subseteq\tasks$ be the late readers. The cost at the
+barrier is the sum of $\sum_{a\notin\late}P_a$ and the retained
+activation cost. We compare a pool where any released bit can pay
+for another record and a design with permanently reserved base
+fields. A saved value shared by many users is a familiar graph
+cut decision~\cite{compiler,opening}. Here its width changes with
+the \emph{set of outstanding numerical requests}.
+
+\section{From numerical boundaries to a cut}
+
+Assume $q_{ia}$ is monotone. Mark each gap between consecutive
+symbols of $X_i$ at which its value changes. Call the set of gaps
+$D_{ia}$ and put $D_{ia}=\varnothing$ for nonreaders. The number
+of distinguishable scalar responses at site $i$ is exactly
+\[
+      T_i(\late)=1+\left|\bigcup_{a\in\late}D_{ia}\right|.
+\]
+Two consecutive symbols produce different tuples precisely across
+a marked gap. Monotonicity prevents the tuple from returning to
+an earlier value. Independent lanes therefore admit exactly
+$T_i(\late)^{C_i}$ tuples. A uniform field needs
+$\lceil\log_2 T_i(\late)\rceil$ bits per lane. Packing the whole
+site jointly needs $\lceil C_i\log_2 T_i(\late)\rceil$ bits.
+
+\paragraph{Pooled costs with decreasing increments.}
+For a site with $m$ distinct possible gaps let $f(s)$ price
+$s$ selected gaps, with $f(0)=0$ and increments
+$\delta_j=f(j)-f(j-1)$ nonnegative and nonincreasing.
+The ideal rate $C_i\log_2(1+s)$ has this property. It is the
+limit per copy for joint packing of many independent copies with
+one plan. Rounding to whole fields need not preserve the property.
+
+A single minimum directed cut suffices. Put late readers on the
+source side, with a source arc of capacity $P_a$ to each reader.
+For each site create one node per gap. An arc of prohibitive
+capacity from a reader to each of its gaps forces them to the
+source side when needed. To price their number $s$, use
+\[
+         f(s)=\sum_{j=1}^m(\delta_j-\delta_{j+1})\min(s,j),
+                     \qquad \delta_{m+1}=0 .
+\]
+For each positive coefficient $\alpha_j=\delta_j-\delta_{j+1}$
+add an auxiliary node with an arc of capacity $j\alpha_j$ to
+the sink. Each gap points to the node with capacity $\alpha_j$.
+Choosing its side minimizes between $j\alpha_j$ and $s\alpha_j$.
+Extra gaps cannot lower the cost. Prohibitive means greater than
+the total finite capacity. This is a representation argument,
+using standard cut constructions~\cite{cuts}. The ideal-rate
+calculation treats capacities as real numbers.
+
+\section{Exact fixed fields for dyadic activation scales}
+
+Let $b\ge3$, $Q=2^{b-1}-1$. At site $i$ write an activation in
+units of the local step as $t$, with $|t|\le Q$. A reader asks
+for $\RNE(t/2^d)$ with integer $d\ge0$. Use ties to even.
+Assume a sufficiently fine symmetric input grid, for example
+all multiples of $1/4$ on $[-Q,Q]$. The local step can be forced
+by an anchor of magnitude $Q$ in these units. The reader uses
+the largest site step in its input group. Thus $d$ is the
+difference between two actual step exponents.
+
+For $d=0$ the positive transitions occur at the $Q$ half integers.
+For $d\ge1$ they occur at odd multiples of $2^{d-1}$.
+These sets are disjoint. At $d=1$ the transition at $Q$ is
+included because $Q\equiv3\bmod4$, so the tie rounds upwards.
+The numbers of positive transitions are
+\[
+        c_0=Q,\quad c_d=2^{b-1-d}\ (1\le d<b),\quad c_d=0\ (d\ge b).
+\]
+Ignore the last, identically zero requests. Let $D$ now denote
+the remaining distinct requested offsets at one site.
+The exact uniform field width is
+\[
+ w(D)=\left\lceil\log_2\left(1+2\sum_{d\in D}c_d\right)\right\rceil
+ =
+ \begin{cases}
+ 0 & D=\varnothing,\\
+ b & D=\{0\},\\
+ b+1 & 0\in D,\quad D\ne\{0\},\\
+ b+1-\min D & 0\notin D,\quad D\ne\varnothing .
+ \end{cases}
+\]
+For the last line the largest remaining power of two bounds the
+sum from below and twice that power strictly bounds it from above.
+For $b=4$, one local and one next-coarser request give 23 responses.
+All four distances together give the familiar 29~\cite{window}.
+
+\begin{theorem}\label{p}
+With reusable space the minimum sum of result slots and uniform
+site fields is a directed minimum cut. There are at most $b+1$
+auxiliary nodes per site and $O(b)$ arcs per incidence.
+\end{theorem}
+\begin{proof}
+Introduce cost tokens $1,\ldots,b-1,F,H$. Request zero requires
+$1,\ldots,b-1,F$. A request $0<d<b$ requires $1,\ldots,b-d,H$.
+The number of tokens in the union is $w(D)$ in each of the four
+cases. Give every token its own arc of capacity $C_i$ to the sink
+and use prohibitive arcs from readers to their required tokens.
+The minimum cut charges for each required token exactly once.
+Conversely a chosen plan can use the minimum-width code for
+each site, chosen \emph{after} fixing $D$.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=.75cm,every node/.style={font=\small}]
+\node (s) at (0,0) {source};
+\node[draw,rounded corners] (f) at (2.5,1.3) {local reader};
+\node[draw,rounded corners] (c) at (2.5,-1.3) {coarse reader};
+\node[draw] (u) at (6,2) {$F$};
+\node[draw] (v) at (6,0) {$1,2,3$};
+\node[draw] (w) at (6,-2) {$H$};
+\node (t) at (9,0) {sink};
+\draw[->] (s)--node[above left]{$P_f$}(f);
+\draw[->] (s)--node[below left]{$P_c$}(c);
+\draw[->] (f)--(u);
+\draw[->] (f)--(v);
+\draw[->] (c)--(v);
+\draw[->] (c)--(w);
+\draw[->] (u)--node[above right]{$C_i$}(t);
+\draw[->] (v)--node[above]{$3C_i$}(t);
+\draw[->] (w)--node[below right]{$C_i$}(t);
+\end{tikzpicture}
+
+\small Two requests at distances zero and one for $b=4$.
+Unlabelled arcs are prohibitive. The three identical cost nodes
+are grouped here.
+\end{center}
+
+Tokens account for storage. They do not prove that the two readers
+can extract their codes by wiring the same three bits to both
+ports. Nor is the result an exact cut for arbitrary word alignment,
+coupled timing or cross-site coding.
+
+\section{A separate base store changes the problem}
+
+Now give every site a permanent $b$-bit field per lane. No released
+base bit can pay for an early result or for another site.
+Minimize the additional storage, including early results.
+Only a site with both a late local reader and a late, nonzero
+coarser request needs its $C_i$-bit extension. This follows
+directly from the width formula.
+
+\begin{theorem}\label{split}
+For two adjacent step levels the additional cost is minimized
+by a cut. With three consecutive step levels the placement
+problem is NP-hard on general incidence graphs, even for
+$b=4$ and at most two readers per shared site.
+\end{theorem}
+\begin{proof}
+With two levels a conflict is possible only at a low site.
+Place a late low reader on the source side and a late high reader
+on the sink side. Charge early readers by arcs from the source
+to low nodes and from high nodes to the sink. For each low site
+use a pair of nodes joined by a directed arc of capacity $C_i$.
+Point prohibitive arcs from its low readers to the first node
+and from the second node to its high readers. The paid arc
+must be cut exactly when both kinds of late reader occur.
+If either is absent its endpoints can be placed together at
+no cost.
+
+For hardness start with vertex cover~\cite{karp}. Replace each
+edge $uv$ by $u\,a\,b\,v$ with private new vertices $a,b$.
+The graph is tripartite: originals, first internal vertices and
+second internal vertices. Its minimum cover size equals the
+old optimum plus the original edge count. Each path needs
+one internal vertex if an endpoint is chosen and two otherwise.
+Adding an endpoint for each uncovered original edge costs no
+more than those extra internal vertices.
+
+Give each vertex of the new graph a reader at the step level
+of its part, zero, one or two. Use a private anchor to force that
+level. Each edge has one shared site at the lower endpoint's level,
+with the full variable grid and a fixed anchor. The maximum over
+each reader's sources has exactly the prescribed level. Every
+edge has a fine request and a coarser one at distance one or two.
+In common units let every result slot and every extension cost
+one. The objective counts early vertices plus edges with two late
+endpoints. A cover pays only its size. Any placement can be made
+a cover at no greater cost by choosing one endpoint per uncovered
+edge. This proves the reduction without assigning infeasible
+window scales.
+\end{proof}
+
+The hard family is an arbitrary graph of shared operands.
+The proof does not establish hardness for a fixed rectangular
+stencil. A permanently reserved field changes which savings are
+fungible. Simply subtracting a constant from the pooled objective
+would miss this difference.
+
+\section{One convolution, opposite placement decisions}
+
+Use a periodic map of height $H\ge3$ and width $10L$, $L>6$,
+with stride-one $3\times3$ windows at every position. Each site
+has $C=128$ variable lanes plus a fixed scale anchor. The variable
+lanes require all operand codes at the late matrix port.
+Each early projection keeps eighteen 32-bit outputs, so
+$P=576=4.5C$ bits. This is a fixed accumulator format, not a
+claim that an arbitrary lossless output needs that many bits.
+
+Use two step levels. In the first $5L$ columns place high sites
+in every row of columns $2+5j$ for $0\le j<L$, numbering from
+zero. All other sites are low. Each high column makes three
+columns of windows high. The four low columns per period in
+the first band each have both low and high readers. The other
+$5L$ columns have only low readers. These facts follow by
+taking the maximum over each actual window.
+
+\begin{center}
+\begin{tikzpicture}[x=.52cm,y=.57cm,every node/.style={font=\small}]
+\foreach \x in {0,...,14}{
+  \foreach \y in {0,1,2}{
+    \draw[gray] (\x,\y) rectangle ++(1,1);
+  }
+}
+\foreach \x in {2,7}{\fill[black!75] (\x,2) rectangle ++(1,1);}
+\foreach \x in {1,2,3,6,7,8}{\fill[black!75] (\x,1) rectangle ++(1,1);}
+\foreach \x in {0,1,3,4,5,6,8,9}{\fill[black!35] (\x,0) rectangle ++(1,1);}
+\node[anchor=east] at (0,2.5){high sites};
+\node[anchor=east] at (0,1.5){high windows};
+\node[anchor=east] at (0,.5){extra field};
+\draw[thick] (10,0)--(10,3);
+\end{tikzpicture}
+
+\small Two periods next to the all-low region. Each row
+describes the horizontal pattern repeated at every height.
+\end{center}
+
+With all readers late the pooled cost is
+$(4\cdot10L+4L)CH=44LCH$. With all early it is $45LCH$.
+Opening any one early reader alone gives no storage relief:
+each request type at an incident site occurs at least three
+times vertically. Yet running every window that intersects
+the first band early costs at most
+\[
+           [4.5(5L+2)+4\cdot5L]CH=(42.5L+9)CH<44LCH .
+\]
+Thus both uniform choices and a rule accepting only immediate
+individual improvements fail. Theorem~\ref{p} finds a plan
+at least this good.
+
+With fixed base fields, making a site lose the extra bit
+requires at least three early incidences there. A window
+supplies at most nine. Opening $k$ readers saves at most
+$3kC$ bits while their slots cost $4.5kC$. Consequently
+all late is strictly optimal. The same legal activation
+ranges, projections and output slots give a different decision
+solely because released fields cannot pay for results.
+
+\paragraph{Scope for design.}
+If hardware reserves input and output memories separately, the
+pooled improvement cannot be credited without a path and a format
+for sharing them. Conversely, if results can be compressed, the
+slot price must be recomputed. Advance scales themselves require
+communication~\cite{tags}. The inequalities concern storage at
+one boundary. They do not measure throughput, accuracy loss
+from quantization or layer-wide energy.
+
+\begin{thebibliography}{6}
+\bibitem{compiler}
+C. He. \href{https://dev-discuss.pytorch.org/t/min-cut-optimal-recomputation-i-e-activation-checkpointing-with-aotautograd/467}{Min-cut optimal recomputation with AOTAutograd}, 2022.
+Sharing a saved value under fusion assumptions.
+\bibitem{opening}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/f86f1368/notes/core/memory-while-opening-shared-projections.tex}{Memory while opening shared projections}.
+A weighted crossing cover for fixed-size records.
+\bibitem{cuts}
+V. Kolmogorov and R. Zabih.
+\href{https://www.cs.cornell.edu/~rdz/Papers/KZ-PAMI04.pdf}{What Energy Functions Can Be Minimized via Graph Cuts?}
+IEEE TPAMI, 2004, Sec.~4. Binary cut representations and the
+effect of reversing a label convention.
+\bibitem{window}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/f86f1368/notes/core/memory-across-unfinished-convolution-windows.tex}{Memory across unfinished convolution windows}.
+Dyadic site records and the full four-bit request alphabet.
+\bibitem{karp}
+R. M. Karp. \href{https://www.cs.umd.edu/~gasarch/BLOGPAPERS/Karp.pdf\#page=14}{Reducibility Among Combinatorial Problems},
+1972, p.~94. The node cover problem.
+\bibitem{tags}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/f86f1368/notes/core/how-much-of-an-activation-scale-must-arrive-early.tex}{How much of an activation scale must arrive early?}
+Single-scale information and its delivery.
+\end{thebibliography}
+\end{document}
