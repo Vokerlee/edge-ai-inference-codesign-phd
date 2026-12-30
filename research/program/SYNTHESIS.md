@@ -16,7 +16,8 @@ challenge a premise, recover a number or test a change of scope.
 early responses a fused consumer can tell apart. The same consumer
 may need more information if only linear mixing precedes the store.
 [The matrix kernel](history/V2.md#v2-229) then excludes most collisions
-without assuming independent branch responses.
+without assuming independent branch responses. [Bit packing](history/V4.md#v4-043)
+can erase the arithmetic distinction at the same cut.
 
 [A complete decision](derivations/early-matrix-work.md)
 connects the numerical question to instruction budgets and

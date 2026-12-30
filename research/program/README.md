@@ -13,7 +13,9 @@ derivation collections remain reference material, not required startup reading.
 One scalar sum can force injective linear coding while permitting
 a much smaller nonlinear record. At the [input of a fixed matrix](history/V2.md#v2-229),
 its second moment excludes interior collisions. A bias can decide
-which boundary collisions save returns.
+which boundary collisions save returns. [Raw fields](history/V4.md#v4-043)
+can tie unrestricted pair functions. This removes the panel distinction
+when a bit assembly path is available.
 
 ### Can an accuracy target determine which units need to communicate?
 

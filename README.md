@@ -15,6 +15,8 @@ an encoder](research/applications.md#encoding-before-or-after-the-return-store)
 then determines which storage reductions are possible.
 Moving the cut to a [matrix input](research/results.md#which-matrix-panels-can-be-compressed-before-a-rectified-sum)
 can make a one-code bias change the port requirement.
+[Ordinary bit assembly](research/applications.md#ordinary-bit-assembly-at-the-projection-cut)
+removes this distinction if raw fields are available.
 
 ### When does accuracy require a connection before multiplication?
 

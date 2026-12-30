@@ -7,6 +7,21 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When bit packing removes a matrix port advantage
+
+[Proof](../notes/core/when-bit-packing-removes-a-matrix-port-advantage.pdf) · [TeX](../notes/core/when-bit-packing-removes-a-matrix-port-advantage.tex) ·
+[Packet comparison](applications.md#ordinary-bit-assembly-at-the-projection-cut) ·
+[Classical detection](../literature/papers/1964-lindstrom-detecting-matrices.md)
+
+For three projected ReLU sums, replace each linear pair return by
+an arbitrary function of two input coordinates. With words at least
+as wide as a source and activations of two through thirteen bits,
+splitting raw fields over stars is optimal. A tree cannot save a
+word at equal width. With spare bits, varying an exterior partner
+identifies each unmatched input. Even the permitted permutations of
+complete pairs leave too many distinct records for a smaller tree.
+This proof does not assume that the full raw input can be recovered.
+
 ## Which matrix panels can be compressed before a rectified sum?
 
 [Proof](../notes/core/which-matrix-panels-can-be-compressed-before-a-rectified-sum.pdf) · [TeX](../notes/core/which-matrix-panels-can-be-compressed-before-a-rectified-sum.tex) ·

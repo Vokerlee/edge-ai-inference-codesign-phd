@@ -1,0 +1,258 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\pos}[1]{[#1]_+}
+\title{When bit packing removes a matrix port advantage}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+A pair of bounded multipliers can distinguish two neural computations
+that ordinary bit packing serves at identical cost. Could a specialized
+nonlinear code outperform even bit packing by exploiting the symmetry
+of a fused sum? For three projection families we show that it cannot,
+over all word widths at least as large as an input and activation
+widths from two through thirteen bits. The proof allows every
+message to be an arbitrary function of its two inputs.
+The result separates a requirement of the numerical graph from
+a restriction of the arithmetic interface.
+
+\section{Matched controls}
+
+Take $n=2h$ independent unsigned $b$-bit inputs in pairs $(a_i,c_i)$,
+where $h\ge1$, $B=2^b$ and $K=B-1$. Use one of the following fixed
+panels on every pair:
+\[
+ U=(a_i,K-a_i,a_i+Kc_i),\quad
+ V=(a_i,a_i,a_i+Kc_i),\quad
+ Z=(a_i,K+1-a_i,a_i+Kc_i).
+\]
+Let $x$ concatenate the resulting triples. The only required output
+is $F(t)=\sum_j\pos{x_j-t}$, where $\pos{v}=\max(0,v)$ and a common
+late integer threshold $t$ can range from zero to $K+K^2$.
+All arithmetic is exact. The port sends a fixed list of $w$-bit
+messages before $t$ arrives. Each is an arbitrary function of at most
+two fixed early coordinates. No external storage, reread or other
+early information is available to the decoder.
+
+With integer linear coefficients of magnitude at most $K$, the
+minimum counts are $h$ for $U$ and $n-\lfloor n/3\rfloor$ for
+$V,Z$ given adequate return precision~\cite{panel}. With arbitrary
+functions even the stronger requirement of identifying all inputs
+can cost just $h$ messages. Concatenate each pair if $w\ge2b$.
+For narrower messages, the usual bounded kernel test for a linear
+detecting matrix~\cite{detect} no longer settles the question.
+We allow the decoder to conflate every pair of inputs giving
+identical responses for all $t$.
+
+\begin{theorem}\label{t}
+Let $2\le b\le13$ and $w\ge b$ be integers. For each of $U,V,Z$
+the minimum message count is
+\[
+  T(n,b,w)=
+  \begin{cases}
+     n, & w=b,\\[2pt]
+     n-\left\lfloor n/(k+1)\right\rfloor,\quad
+          k=\lceil b/(w-b)\rceil, & w>b .
+  \end{cases}
+\]
+The same result holds for any $b\ge2$ if $w=b$ or $k\le3$.
+\end{theorem}
+
+\paragraph{Construction.}
+For equal widths transmit raw coordinates. Otherwise group $k+1$
+coordinates into a star. Split the centre's $b$ bits into $k$
+pieces of at most $w-b$ bits. Each leaf sends its own full code
+and one piece of the centre. Send any remaining inputs individually.
+This code is independent of the graph weights. The centre has to
+be available to $k$ messages. That access is permitted equally
+for all codes in the comparison.
+
+\section{Why a small component cannot save a word}
+
+Use one vertex per input and an edge per message reading two
+coordinates. A component with $s$ vertices saves at most one word.
+To save it the component must be a tree with no singleton message.
+Every coordinate influences $F(0)$ with a strictly positive
+coefficient. Consequently no isolated vertex can be omitted. For
+fixed neighbours the tuple of incident messages must distinguish
+all values of the vertex.
+
+\paragraph{Equal widths.}
+Root a proposed saving tree at any vertex. A leaf must send a
+permutation of its alphabet for each fixed parent value. Inductively,
+suppose this holds for all edges below a vertex. For each fixed
+value of the vertex, the descendant assignments map bijectively
+to all descendant message lists, by decoding down the tree.
+If two vertex values gave the same message up to their fixed
+parent, average $F(0)$ over all descendant lists with the exterior
+fixed. The two averages would agree by exact decoding. In fact
+the descendants are uniform in both averages and the vertex
+makes a nonzero difference. Thus the message up to the parent
+is also a permutation. At the root the same argument gives a
+contradiction, since there is no message to a parent.
+This part uses only an accessible affine output with every
+coefficient nonzero.
+
+\paragraph{Extra bits.}
+Write $q=w-b>0$ and $M=2^w$. If $s\le k$ then
+$(s-1)q\le b-1$. The available records on a saving tree satisfy
+\[
+                       M^{s-1}\le B^s/2.                    \tag{1}
+\]
+We prove that more records are needed. It follows that every
+saving costs at least $k+1$ vertices, as in the construction.
+
+Call a pair $(a_i,c_i)$ complete if both vertices belong to the
+tree. Let $\ell$ count complete pairs. Two assignments with the
+same tree record must give equal outputs for every fixed exterior,
+since all other records are then identical. Equivalently they give
+the same histogram of $x$ for every exterior, since $F(t-1)-F(t)$
+counts the entries at least $t$. In particular they agree in
+$\sum_j x_j^2$.
+
+Every input whose partner is outside the tree must therefore
+agree individually. Vary that partner by one and subtract the
+two equalities of second moments. The only mixed term is
+$2K a_i c_i$ and its coefficient is nonzero. After removing the
+known triples, the histograms from the complete pairs must agree.
+
+When $\ell=0$, all $B^s$ records are needed. With one complete
+pair, $V$ identifies both coordinates by the repeated value.
+For $U,Z$, the sum of the triple identifies $a_i+Kc_i$, which
+takes $B^2-B+1$ values. Thus at least
+$B^{s-2}(B^2-B+1)>B^s/2$ records are needed. This covers $k\le3$.
+
+\section{Permutations cannot halve the record count}
+
+Suppose now $4\le s\le k\le b$. Restrict each complete pair to
+\[
+                  1\le a_i\le K-1,\qquad 2\le c_i\le K .
+\]
+Both alphabets have size $R=B-2$. All other inputs in the
+tree still range over $B$ values. Call this box $\Omega$, with
+$N=R^{2\ell} B^{s-2\ell}$ assignments. In the complete triples
+the entries above $K+1$ identify precisely the codes $a_i+Kc_i$,
+each now invertible. Equal records in this box can therefore
+differ only by permuting complete pairs together. We will not
+assume the pairs are distinct.
+
+Let $E(u)$ be the tree record for a uniform $u\in\Omega$ and
+$p_r$ its probability of taking value $r$. Put
+\[
+             P=N\sum_r p_r^2 .
+\]
+This is the mean number of assignments sharing a sampled record,
+including the sampled assignment. By Cauchy--Schwarz the record
+count is at least $N/P$. Each other assignment sharing the record
+is obtained by at least one nonidentity permutation $\sigma$ of
+the $\ell$ pairs. Write $(\sigma u)_i=u_{\sigma(i)}$ on coordinates.
+Counting even permutations that fix the particular assignment,
+\[
+ P\le 1+(\ell!-1)\max_{\sigma\ne1}
+                 \Pr\{E(u)=E(\sigma u)\}.                  \tag{2}
+\]
+
+\begin{lemma}
+For every such permutation, the probability in (2) is at most
+\[
+             \max\{2/R,\ M^{s-2}P/N\}.
+\]
+\end{lemma}
+\begin{proof}
+If an edge $e$ and the image of its two coordinates under
+$\sigma$ are disjoint, the two evaluations of the message on
+$e$ are independent with the same distribution. The probability
+that they agree is the sum of squares of its marginal probabilities.
+For each fixed message on $e$ there are at most $M^{s-2}$
+possible records. Applying Cauchy--Schwarz inside each fibre
+bounds the marginal sum of squares by
+$M^{s-2}\sum_r p_r^2$.
+
+Otherwise every edge meets its image. If a moved vertex $i$
+has no neighbour mapped to $i$, fix all coordinates except $u_i$.
+The incident messages evaluated on $\sigma u$ are then fixed,
+and at most one value of $u_i$ can match them by the vertex
+injectivity proved above. This event has probability at most $1/R$.
+
+In the remaining case every moved vertex is adjacent to its
+predecessor under the permutation. Cycles of length at least
+three would be cycles in a tree. Thus the moved vertices are
+transposed in adjacent pairs. No edge joins different transposed
+pairs, since it would be disjoint from its image. If the records
+agree, applying just one of these coordinate transpositions
+therefore also preserves the record. It exchanges two values
+of the same type ($a$ or $c$), leaving their respective partners
+fixed. The multiset of complete pairs can then agree only if
+the exchanged values are equal or their partners are equal.
+Those two events together have probability at most $2/R$.
+\end{proof}
+
+Set $\eta=(1-2/B)^b$ and $D=\lfloor b/2\rfloor!-1$.
+Then $N\ge\eta B^s$ and, by (1),
+$M^{s-2}/N\le1/(2\eta M)\le1/(4\eta B)$.
+Consequently
+\[
+         P\le 1+D\max\{2/R,\ P/(4\eta B)\}.
+\]
+Whenever $2D/R<2\eta-1$, this implies $P<2\eta$.
+Indeed if $P\ge2\eta$, dividing by $P$ would give
+$1\le 1/(2\eta)+\max\{D/(\eta R),D/(4\eta B)\}<1$.
+The inequality holds at $b=4$, since $2/14<2(7/8)^4-1$.
+For $5\le b\le13$, $\eta\ge1-2b/2^b\ge 11/16$.
+At $b=5,6,8,10,12$ the respective values of $2D/R$ are
+\[
+              2/30,\quad 10/62,\quad 46/254,\quad
+              238/1022,\quad 1438/4094 .
+\]
+They are less than $3/8$ and increasing an even width by one
+only decreases the ratio. Thus $N/P>B^s/2$, contradicting (1)
+and proving Theorem~\ref{t}. The width limit bounds this argument.
+It is not a claim that the optimum changes at fourteen bits.
+
+\section{Decision for a paired port}
+
+For $n=64$, $b=3$ the exact counts are as follows.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Word width in bits & 3 & 4 & 5 & 6 or more\\
+\midrule
+Messages for each panel & 64 & 48 & 43 & 32\\
+\bottomrule
+\end{tabular}
+\end{center}
+The bounded arithmetic constructions in the earlier comparison
+require up to six bits per nonnegative return. At six bits a
+concatenation serves every panel with 32 messages. Thus the
+32 versus 43 separation is real for a coefficient-limited
+arithmetic path, but it does not justify specializing that path
+when ordinary bit assembly is equally available. At smaller
+widths even arbitrary pair functions cannot improve on splitting
+raw fields. The decoder of the packed raw record must still
+compute the projection. No latency comparison follows without
+charging that work, source access, routing and packet handling.
+
+\begin{thebibliography}{2}
+\bibitem{panel}
+\emph{Which matrix panels can be compressed before a rectified sum?}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/446f370c/notes/core/which-matrix-panels-can-be-compressed-before-a-rectified-sum.tex}{Linear port theorem and panel definitions}.
+\bibitem{detect}
+B. Lindstr\"om. \emph{On a combinatory detection problem I}.
+\href{https://real.mtak.hu/189070/1/cut_MATKUTINT_1964_1_-_2_pp195_-_207.pdf}{1964, pp.~195--196}.
+The kernel criterion concerns detection of binary vectors.
+\end{thebibliography}
+\end{document}

@@ -6,19 +6,19 @@
 
 ## Current decision
 
-- **Focus V4** · [Originality](ASSESSMENT.md#v4). Is the difference between two panels a property of the graph or of forbidding ordinary bit packing?
-- **Known.** [The fused consumer](history/V1.md#v1-078) permits a nonlinear record. [A one-code bias change](history/V2.md#v2-229) still moves the optimum for bounded affine returns from 32 to 43.
-- **Next.** Give the same two-input port arbitrary fixed functions per return with a common word width. Compare against exact bit packing and the finite-alphabet detection criterion.
-- **Stop.** A sharp price or a stronger control that removes the proposed need. Then reassess which restriction can matter for real inference.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the graph itself produce the late threshold that determines the memory requirement?
+- **Known.** [Histograms](history/V1.md#v1-078) price independent late tests. [Panel geometry](history/V2.md#v2-229) can change the best linear record. [Bit packing](history/V4.md#v4-043) removes the proposed port distinction for three families. None establishes a need for a freely chosen threshold in a network.
+- **Next.** Replace that external choice by a mean computed on the same stream. Compare absolute and squared centered deviations, first as exact reduction problems. Test which histories a feasible suffix can separate.
+- **Stop.** A storage law for a class of reductions or a counterexample to transferring the independent-threshold argument. Price rereading before recommending a feature.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Affine coding can require all branches. | Reachable thresholds. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Graph moments price sparse returns. | Nonlinear encoding. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Late supports price a fused sum. | Endogenous thresholds. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Graph moments price sparse returns. | Reader precision. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Whole-layer grouping reverses a choice. | Measured quality. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Some weight codes are forced. | Bit packing. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Bit packing ties arbitrary pair codes. | Other cuts. |
 | [V5 · Application](ASSESSMENT.md#v5) | Order prices return storage. | Input and output constraints. |
 
 ## From a fixed issue count to a device choice

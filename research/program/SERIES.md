@@ -12,6 +12,8 @@ condition is necessary but does not itself give priority or authorize work.
 
 **Conclusion.** [A rectified sum](history/V1.md#v1-078) can require every
 input for affine encoding while a histogram suffices with general coding.
+On fixed panels [arbitrary pair coding](history/V4.md#v4-043) cannot
+beat raw bit splitting even when the final sum hides permutations.
 [Final codes](history/V1.md#v1-071) can expose overlapping inputs.
 [Recoding](history/V1.md#v1-070) can leave a width floor.
 [Routing](history/V2.md#v2-217) and [adaptive range](history/V1.md#v1-066)
