@@ -6,18 +6,18 @@
 
 ## Current decision
 
-- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Does a delivery choice at the value projection survive the attention output?
-- **Known.** [Omitted terms and discarded bits](../results.md#precision-and-routing-at-a-vector-receiver) interact. A downstream linear reader can defeat the choice made for the intermediate tensor.
-- **Next.** Derive a test over independent head mixtures. Compare a common byte path with packed fields and per-row selection on trained projections. Keep the attention scores fixed across implementations and charge the different paths.
-- **Stop.** Preserve any gap between a local certificate, a downstream bound and feasible execution. No new network search to rescue a failed comparison.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). What is the minimum shared correction for a family of token mixtures?
+- **Known.** [Two trained blocks](../applications.md#value-delivery-in-the-final-attention-stage) reverse the local decision, yet actual outputs can suffer large errors. Preserving the mean of a value tensor is a known control.
+- **Next.** Derive which error component can be repaired before the dense product using aggregated inputs. Compare uniform centering with actual score weights, and price access to the latter. Keep a strong static fallback.
+- **Stop.** A necessary and sufficient condition, a counterexample or a reduction to an existing centering scheme. No parameter sweep on the failed operator.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Pair overlaps can miss an issue gap. | Transfer to trained operators. |
-| [V2 · Unity](ASSESSMENT.md#v2) | A single error test prices bits and routing. | Transfer to a real reader. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Swin2SR excludes complete pairs. | Full rate with irregular service is open. |
+| [V2 · Unity](ASSESSMENT.md#v2) | A single error test prices bits and routing. | Price the repair. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | The attention decision changes. | Protect observed outputs. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
 | [V5 · Application](ASSESSMENT.md#v5) | Sources set residency. Extra reads can tie. | Transfer to a real graph. |
 

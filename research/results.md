@@ -7,6 +7,28 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Value delivery through attention
+
+[Proof](../notes/core/value-delivery-through-attention.pdf) · [TeX](../notes/core/value-delivery-through-attention.tex) ·
+[Trained test](applications.md#value-delivery-in-the-final-attention-stage) ·
+[Single reader](#precision-and-routing-at-a-vector-receiver)
+
+Keep the same attention weights in the reference and candidate.
+Allow each head an arbitrary probability vector over independent
+tokens. For one projected coordinate, sum the headwise peak
+errors after the corresponding output columns. This is exact
+when there are at least as many tokens as heads. Each head can
+place all its mass on a different maximizing token. With scores
+constrained by the inputs the sum remains an upper bound.
+
+For whole-head panels sharing a subset of full input bytes,
+a missing input costs its dense response through that head.
+Select the largest combined costs within a panel. A recurrence
+over the remaining head set then optimizes the partition.
+The same construction at the value reader can give a different
+decision. The denominator is the sum of dense peak magnitudes,
+with separate maximizers for different coordinates.
+
 ## Precision and routing at a vector receiver
 
 [Proof](../notes/core/precision-and-routing-at-a-vector-receiver.pdf) · [TeX](../notes/core/precision-and-routing-at-a-vector-receiver.tex) ·
