@@ -153,7 +153,8 @@ beyond fixed types.
 
 ## V5
 
-**Answer.** [Sources](history/V5.md#v5-043) set residency.
+**Answer.** [Retiling](history/V5.md#v5-044) defeats a wide correction.
+[Sources](history/V5.md#v5-043) set residency.
 [Pairs](history/V5.md#v5-042) replace guards.
 [Setup](history/V5.md#v5-030),
 [routes](history/V5.md#v5-028) and [reads](history/V5.md#v5-027) bind. [Storage](history/V5.md#v5-025)
@@ -164,7 +165,7 @@ and [time](history/V5.md#v5-026) differ.
 [early A4](../applications.md#causal-activation-scales),
 [reuse](../results.md#reuse-and-the-projection-deadline)
 or a [live copy](../results.md#permanent-slots-and-live-copies)
-affect cost.
+bind.
 
 **Basis.** [Context](../results.md#shared-conditioning),
 [completion](../results.md#final-completion),
@@ -174,20 +175,16 @@ affect cost.
 and [software](ARCHITECTURE.md#tests-that-could-change-the-design).
 
 [Return](../applications.md#volume-return-path) and
-[queues](../applications.md#interleaved-returns) limit service.
+[queues](../applications.md#interleaved-returns) bind.
 [Bias](history/V5.md#v5-029) may fit.
 
-[Overlap](history/V5.md#v5-031) plus [packing](history/V5.md#v5-032)
-hide [costs](history/V5.md#v5-033).
-[Groups](history/V5.md#v5-034) and [carries](history/V5.md#v5-035) help.
+[Overlap](history/V5.md#v5-031) and [packing](history/V5.md#v5-032)
+can hide [costs](history/V5.md#v5-033).
 [Cold](derivations/spatial-decision.md) separates.
-[Masks](history/V5.md#v5-036) can fail.
 [Tiles](history/V5.md#v5-037) can tie.
 [Scores](history/V5.md#v5-038) may force links.
-[Groups](history/V5.md#v5-039) help.
-
-[Reuse](history/V5.md#v5-040) fits. [Pools](history/V5.md#v5-041) can fail.
+[History](history/V5.md) covers groups, carries, masks, reuse and pools.
 
 **Missing.** Deployment.
 
-**Reviewed through.** [V5-043](history/V5.md#v5-043).
+**Reviewed through.** [V5-044](history/V5.md#v5-044).

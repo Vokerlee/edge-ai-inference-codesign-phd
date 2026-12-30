@@ -1,0 +1,322 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{The matrix cost of a late attention correction\\
+\large When a smaller product leaves room for a weighted mean}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A low-precision value path can lose an almost constant vector across
+queries. One can recover that component by applying the original
+value projection to weighted input means~\cite{repair}. Computing
+the means also uses products. We derive when the two steps fit
+inside the issue count released by changing the value path.
+All counts below concern one window. The comparison permits
+retiling the dense reference.
+
+\section{What has to be delivered}
+
+Let $T$ denote both the token count and the query count in a window.
+Head $h$ has value matrix $V_h$ with $C$ input channels and $d$
+outputs. There are $H$ heads and $Hd=C$. Write $a_{hqt}$ for the
+normalized weight given to token $t$ by query $q$, and $\hat y_{hq}$
+for the already computed approximate head output. Use the same
+weights for the two main paths. In real arithmetic the mean head
+error, added once to each query, is
+\[
+ c_h=V_h\sum_{t=1}^T \mu_{ht} x_t-\frac1T\sum_{q=1}^T \hat y_{hq},
+ \qquad
+ \mu_{ht}=\frac1T\sum_{q=1}^T a_{hqt}.
+\]
+The two sums commute with the linear maps. Hence the projected
+correction removes the mean error after any common linear projection.
+A finite implementation may introduce further error.
+
+Use byte input codes $z_{ti}$ representing $x_{ti}=2z_{ti}-255$ in
+common scale units. For the correction only, represent each score
+row by nonnegative integers of sum 255. Write $m_{ht}$ for the
+sum of these entries over queries, so $\sum_t m_{ht}=255T$.
+For $32\le T\le64$ each mass fits in two unsigned bytes.
+Writing $m_{ht}=m^{(0)}_{ht}+256m^{(1)}_{ht}$ gives the tasks
+\[
+  p_{hbi}=\sum_t m^{(b)}_{ht}z_{ti},\qquad
+  n_{hi}=2(p_{h0i}+256p_{h1i})-255^2T,\qquad
+  u_{hi}=n_{hi}/(255T).
+\]
+Here $i$ denotes an input channel, $b\in\{0,1\}$ a digit.
+We count two options for $V_hu_h$. The first rounds $u_{hi}$
+back to the nearest original code (even code index at a tie).
+The second uses three signed base-256 digits for the exact numerator,
+then rescales. Indeed $|n_{hi}|\le64\cdot255^2$ fits in their
+balanced range with digits $-128,\ldots,127$. These options need
+not give the same output.
+
+\section{The issue model and the dense competitor}
+
+One issue supplies $K$ byte entries on the left and a programmable
+right matrix of $K$ rows and $O$ columns. It returns $O$ scalar dot
+products. We allow unsigned byte products, signed weight products,
+zero filling, permutations and external summation. A direct dot
+product consumes one input position per term. One returned partial
+belongs to one destination. Transform codes across tokens, joint
+encoding of multiple outputs in a scalar and simultaneous use of
+unused lanes by another stage are outside this model.
+
+Take $C=448$, $H=14$, $d=32$, $K=256$ and $O=128$ as in
+the delivery example~\cite{reader}. The dense reference computes
+all $C$ terms per row even for zero weights. Each row needs at
+least two partials. Consequently each token needs at least seven
+issues in aggregate. Rounding input and output tiles separately
+would give $2\cdot4=8$.
+
+\paragraph{Seven suffice.}
+Partition inputs and outputs separately into seven groups of 64.
+All group indices are modulo seven. Issue $j$ omits input groups
+$j,j+2,j+4$ and broadcasts the other four. Consecutive omission
+sets are disjoint. Give output group $j$ to issues $j$ and $j+1$.
+Use all broadcast inputs on its first issue and just the three
+previously omitted groups on its second. The remaining weights
+are zero. Each issue serves two groups of 64 outputs. The exact
+dense count is therefore $7T$. Affine code offsets can be applied
+using static weight sums. A program that skips individual zeros
+or transforms the operands need not obey this bound.
+
+\paragraph{Reduced main path.}
+Allow a routed primitive that sends all 448 four-bit prefixes
+in 224 bytes and selects two per group of four separately in each
+output lane. This needs 224 products and 112 selectors per lane.
+Four output panels suffice per token. We charge $4T$ issues for
+this construction. Its extra selection logic is an assumption
+about the accelerator. The following two correction stages use
+ordinary byte products.
+
+\section{Which operand stays on the right?}
+
+Let $D=2H=28$ be the number of digit profiles. There are $CD$
+full token dots $p_{hbi}$. The lane bound is
+$L=\lceil CD/O\rceil=98$. First put the profiles on the right.
+An issue broadcasts up to $g=\lfloor K/T\rfloor$ complete source
+channels. A lane reads one of these channels against one profile.
+We count direct full dots, including known zero coefficients.
+
+\begin{theorem}
+For $32\le T\le64$, the minimum issue count for this orientation
+with freely assigned profiles is
+\[
+ A_{\rm src}(T)=
+ \begin{cases}
+ 98 & 32\le T\le42,\\
+ 100 & 43\le T\le51,\\
+ 112 & 52\le T\le64.
+ \end{cases}
+\]
+If every lane has one permanent profile label during the window,
+the minimum is 112 throughout. Transposing the product attains
+98 throughout with channel data on the right.
+\end{theorem}
+
+\begin{proof}
+For $g\ge6$ concatenate the $D$ dots of each channel and take
+$O$ consecutive dots per issue. At most
+$1+\lceil(O-1)/D\rceil=6$ channels are touched.
+For $g=4$, four channels per issue give the sharp bound of 112.
+
+For $g=5$, call a channel split if it appears in more than one
+issue. Let $I$ be the issue count and $s$ the number of split
+channels. At most four complete channels fit in each issue, since
+$5D>O$. Counting complete channels and then incidences gives
+\[
+ C-s\le4I,\qquad C+s\le5I,\qquad I\ge\lceil2C/9\rceil=100.
+\]
+Use 48 pairs of issues for 432 channels. Each issue handles four
+complete channels and 14 dots of the ninth channel. Four further
+issues handle the remaining 16 channels. The regular four groups
+of 28 lanes keep their profiles. The 14 extra lanes handle digit
+zero first for all split channels and digit one afterwards.
+Changing just those 14 profiles once suffices. For the last four
+issues disable the extra group by sending zeros.
+
+With fixed profile labels, at least one profile has at most
+$\lfloor O/D\rfloor=4$ lanes. That profile needs 448 answers.
+Four complete channels per issue attain the resulting bound.
+This argument assumes one profile per lane, excluding a lane
+with multiple selectable coefficient groups.
+
+For the transpose, place channels in columns on the right.
+For the first 384 channels use three panels of 128 and supply
+the 28 profiles in succession. For the last 64 channels store
+the same entries twice in disjoint row and column groups.
+Broadcast two profiles at once in $2T\le K$ slots. This takes
+$3\cdot28+14=98$ issues, equal to the lane bound. For $5T\le K$
+all four panels fit in one right matrix. Assign the first three
+panels disjoint row ranges and the duplicated panel two more.
+Activate only the relevant ranges on the left.
+\end{proof}
+
+\section{The cost of choosing a single orientation}
+
+Charge $T$ bytes to place one right vector in one lane. Count copies
+and changed labels separately. The following bounds assume each
+direct dot selects a complete, uncompressed right vector. In
+particular, changing a label costs a full vector even if some
+entries agree. The number of writes can change with a different
+memory interface.
+
+\begin{theorem}
+At $T=49$, for $I\le112$, the undominated pairs (issues, right vector writes) for
+the two pure orientations together are
+\[
+           (112,112),\qquad (100,140),\qquad (98,512).
+\]
+Allowing both orientations in one issue admits $(98,260)$.
+\end{theorem}
+
+\begin{proof}
+With profiles on the right, each profile must have been placed
+in at least $\lceil C/I\rceil$ different lanes over $I$ issues.
+For $100\le I<112$ this requires at least $28\cdot5=140$ writes.
+The single change construction uses $126+14=140$. At $I=112$ the same bound gives 112 writes,
+attained by fixed profiles. Slower schedules can use fewer writes.
+
+With channels on the right each unsplit channel needs 28 issues
+on one lane. If $I<112$, at most three such channels fit per
+lane. At least $448-3\cdot128=64$ channels must therefore appear
+on two or more lanes, costing at least 512 writes. The transpose
+above attains this bound. At 112 issues this orientation still
+requires at least 448 writes.
+
+For the mixed construction reserve three token vectors on the
+left for channels and two for profiles. They fit since $5T\le K$.
+Use $3\cdot28=84$ lanes to compute every profile on each of
+three fresh channels per issue. Across 98 issues this finishes
+294 channels. Divide the remaining 154 into seven groups of 22.
+The remaining 44 lanes process two groups against the same
+profile for 28 issues. Do this for three disjoint pairs, then
+replicate the last group to process two profiles per issue for
+14 issues. This fills all lanes. The first 84 lanes retain their
+coefficients. The other lanes receive four successive sets of
+44 channel vectors. Thus $84+4\cdot44=260$ writes suffice.
+\end{proof}
+
+The general construction uses a saturated issue count
+$L=CD/O$ assumed integral and even $D$. Reserve $a$ source
+slots and two profile slots with $(a+2)T\le K$. If
+$y=(O-aD)/2$ is a positive integer and $C-aL$ is a positive
+multiple of $y$, put $G=(C-aL)/y$. Pair the $G$ remaining
+groups as above. Since $GD/2=L$, the two parts end together.
+The right volume is $(aD+2y\lceil G/2\rceil)T$ bytes.
+This construction changes the placement of dot products without
+changing their arithmetic. It makes no optimality claim over
+mixed schedules.
+
+\section{A window threshold and service costs}
+
+The final value product on the aggregate consumes $r$ byte fields
+per head and input channel, with $r=1$ or $3$. Deliver all fields
+directly. Concatenate the length-$C$ vectors by head and digit.
+Each $K$ consecutive entries touch at most two vectors. Two
+groups of $d$ output lanes fit, so the port bound is attained:
+\[
+ B_r=\left\lceil rHC/K\right\rceil,\qquad B_1=25,\quad B_3=74.
+\]
+We require every digit to cross the port separately. Folding
+digits into coefficients or exploiting dependent profiles can
+change the problem.
+
+Suppose the stages are serialized. Let $A$ be the aggregate
+issue count and $F$ the extra exposed service time in issue
+intervals relative to the retiled dense program. Include setup,
+coefficient delivery, score processing, reductions, buffering and
+returns in $F$, subtracting the corresponding dense costs.
+The proposed route takes less time exactly when
+\[
+           4T+A+B_r+F<7T
+   \quad\Longleftrightarrow\quad
+           F<3T-A-B_r.                                      \tag{1}
+\]
+For $A=98$ and zero differential overhead, the first winning
+integer $T$ in the range is 42 for one byte and 58 for three.
+These are conditional thresholds for two different computations.
+At $T=49$ the one-byte route takes 319 issues before overhead,
+leaving a difference of 24. Three digits take 368, already 25
+above the dense count of 343. Comparing against 392 would have
+reversed the latter verdict.
+
+\paragraph{A load model that can reverse the preferred orientation.}
+For $T=49$ assume right-side writes can target selected coefficient
+entries, unused positions start at zero, and written replicas cost
+one byte each. Suppose writes occupy the matrix exclusively, at
+$b$ bytes per interval, without overlap. Charge one rounded transfer
+per image or update. Count only the aggregate stage below.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Schedule & Issues & Bytes loaded & $b=64$ & $b=512$ \\
+\midrule
+Fixed profiles &112 & $112T=5488$ &198&123\\
+One change &100 & $126T+14T=6860$ &208&115\\
+Mixed &98 & $260T=12740$ &298&126\\
+Transposed &98 & $512T=25088$ &490&147\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two columns give issues plus load intervals. The first
+image of the middle row contains four sets of 28 profiles and
+14 extra profiles. Its update changes only the extra lanes.
+The mixed layout writes $128T$ bytes once and $44T$ three times.
+The transpose stores 384 channels once and 64 twice.
+At $b=16384$ the totals become 113, 102, 102 and 100.
+All three pure schedules win at different rates among these four.
+Mixed delivery reduces the bytes at 98 issues but needs updates.
+Other packing, replicated writes, masked rows, prefetched
+contexts or overlap can change the ranking.
+
+At $b=512$ the single change schedule leaves $147-25-115=7$ intervals
+for all other differences. If the dense and sparse stages read
+one packed copy of each required weight panel, the correction
+restores the full dense value weights to the route. An additional
+packed sparse copy uses
+\[
+   448(224\cdot4+112\cdot3)/8=68992\ \text{bytes}.
+\]
+On the same exclusive port this alone costs at least 135 intervals
+if loaded anew for each window. With one such load across $N$
+windows and all other differences zero, $135/N<7$ requires
+$N\ge20$. This is an optimistic necessary condition under that
+charging rule. It assumes no extra padding or duplicated dense
+panels. Deriving masked weights from resident dense weights,
+compressing selectors or overlapping transfers changes this charge.
+
+\section{Scope and evidence}
+
+The two measured blocks~\cite{probes} have $T=49$. The one-byte
+and three-digit routes gave the same disagreement counts in eight
+probes but different errors. There is no measured quality claim
+for other window sizes. The counts above neither time softmax
+nor make score masses free. For instance, a separate pass over
+$HT^2=33614$ scores would have to fit in the remaining difference
+along with all other overheads. The correction also needs the
+original inputs after scores become available. Consequently an
+efficient product alone is insufficient grounds for adding a
+dedicated unit. A credible design must specify data lifetimes and
+which transfers can actually be hidden.
+
+\begin{thebibliography}{3}
+\bibitem{repair} \textit{The price of repairing a shared error.}
+Core note 157. Mean correction and the direct aggregate delivery
+construction.
+\bibitem{reader} \textit{Value delivery through attention.}
+Core note 156. The value path, routed primitive and precision choices.
+\bibitem{probes}
+\href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/3d6503270879aeb34cb85cafedc0524ffd0fd9df/reports/statistics/2026-12-30-query-repair/README.md}{Frozen TinyViT attention comparison}.
+The two numerical contracts and measurements. The issue bounds
+in this note are derived above from the dimensions and assumptions.
+\end{thebibliography}
+\end{document}

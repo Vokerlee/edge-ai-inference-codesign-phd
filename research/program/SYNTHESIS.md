@@ -76,6 +76,10 @@ does not determine the required input storage.
 profiles removes most of the projected error energy. A uniform mean
 can increase error. The choice of observation matters even when
 both remedies add a single vector to every query.
+[Costing the remedy](history/V5.md#v5-044) requires retiling both
+programs. A correction that fits under separate rounding of dense
+panels can exceed an attainable overlapping schedule. Combining
+product orientations saves writes but adds update points.
 
 ## Which graph information is lost by counting pairs?
 

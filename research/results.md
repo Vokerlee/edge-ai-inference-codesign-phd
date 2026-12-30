@@ -7,6 +7,29 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## The matrix cost of a late attention correction
+
+[Proof](../notes/core/the-matrix-cost-of-a-late-attention-correction.pdf) · [TeX](../notes/core/the-matrix-cost-of-a-late-attention-correction.tex) ·
+[Service comparison](applications.md#window-length-and-correction-service) ·
+[What the correction preserves](#the-price-of-repairing-a-shared-error)
+
+A window of 49 tokens needs 28 integer digit profiles applied to
+448 source channels. With 256 byte entries and 128 full dot outputs
+per issue, each source issue touches at most five channels. At most
+four can finish all profiles within one issue. Counting split channels
+and their appearances gives an exact minimum of 100 issues with
+profiles on the right, or 112 with a fixed label per lane.
+
+Transposing the product takes 98 issues. At that count at most
+three whole channels fit on one lane. At least 64 must split,
+requiring at least 512 right vector writes, replicas included.
+Keeping only one orientation throughout an issue sequence thus
+has a price. With three channel vectors and two profiles on the
+left in every issue, 84 lanes serve one orientation and 44 the
+other. This gives the same 98 issues with 260 writes. The proof
+states the divisibility conditions for other shapes. It does not
+claim a minimum write count over arbitrary mixed schedules.
+
 ## The price of repairing a shared error
 
 [Proof](../notes/core/the-price-of-repairing-a-shared-error.pdf) · [TeX](../notes/core/the-price-of-repairing-a-shared-error.tex) ·
