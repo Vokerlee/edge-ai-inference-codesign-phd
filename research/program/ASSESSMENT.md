@@ -83,7 +83,7 @@ and [design](derivations/graph-to-precision-design.md) give controls.
 
 ## V3
 
-**Answer.** [Site scales](history/V3.md#v3-043) minimize FP32 drift among tested U4 rules. [Ten banks](history/V3.md#v3-042) exclude a byte before the peak.
+**Answer.** [Stereo](history/V3.md#v3-044) saves certified bits but loses on drift. [Site scales](history/V3.md#v3-043) reduce U4 drift. [Ten banks](history/V3.md#v3-042) exclude a byte.
 [Centre pairs](history/V3.md#v3-041) beat isolated grids.
 [Fixed banks](history/V3.md#v3-040) pass both rank tests.
 [Scale tiling](history/V3.md#v3-039) misses quality.
@@ -107,9 +107,9 @@ needs no guard in its control. [Paired service](history/V3.md#v3-030)
 meets a steady interval. The [history](history/V3.md) preserves
 earlier controls, ties and counterexamples.
 
-**Missing.** Price mixed scales against measured fidelity.
+**Missing.** Separate repeated use from feedback.
 
-**Reviewed through.** [V3-043](history/V3.md#v3-043).
+**Reviewed through.** [V3-044](history/V3.md#v3-044).
 
 ## V4
 

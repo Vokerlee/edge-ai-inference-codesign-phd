@@ -8,6 +8,23 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Recurrent stereo at a fixed update bound
+
+[Six labeled scenes](https://github.com/Vokerlee/tensor-inference-experiments/blob/f537ea06a50d41b99047b790d892185f63118cd4/reports/statistics/2026-12-30-recurrent-stereo/README.md) test the
+[joint update law](results.md#joint-precision-for-a-recurrent-stereo-update)
+in the two-level RAFT-Stereo graph. Against separate gate bounds
+the coupled rule saves 8.77% of the two encoded contexts and 2.94%
+of all three including the FP32 reset. It meets the specified
+1/24 bound at matched recurrent inputs. The chord upper bound
+requires only 0.43% more total cache than the exact rule.
+
+A static format chosen with hindsight within the same byte budget
+has maximum matched error 0.15913 against 0.04163. It nevertheless
+drifts less from FP32 on all six final disparity maps. Labeled
+mean errors differ by only 0.000061 pixels. Reject the proposed
+final quality advantage. The unprojected context is smaller still
+if one pays for repeated convolution. No device speedup follows.
+
 ## Retained context for a stereo update
 
 [Joint bound](results.md#joint-precision-for-a-recurrent-stereo-update) · [Model and code](../literature/papers/2021-lipson-raft-stereo.md) · [Delta control](../literature/papers/2022-rezk-shrink.md)
