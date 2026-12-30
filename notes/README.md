@@ -234,6 +234,7 @@ Step 256 uses fresh sites to price an entire spatial map under two replay owners
 Step 257 connects a clipped output to indexing and derives the late alphabet and joint state bounds.
 Step 258 prices a first matrix reader by the sizes of its coarse preimages.
 Step 259 uses guaranteed quantizer exclusions to price two activation deliveries.
+Step 260 requires useful computation before returning a matrix slot to the scheduler.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -581,6 +582,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 257. [The price of an extra late code for quantized outputs](core/the-price-of-an-extra-late-code-for-quantized-outputs.pdf) · [TeX](core/the-price-of-an-extra-late-code-for-quantized-outputs.tex) | Overlapping ranges determine a sharp late alphabet for a divisible family. A volume argument forces extra state even under joint coding of 128 clipped channels. |
 | 258. [How a first matrix reader prices the rest of an activation](core/how-a-first-matrix-reader-prices-the-rest-of-an-activation.pdf) · [TeX](core/how-a-first-matrix-reader-prices-the-rest-of-an-activation.tex) | Exact coarse replay gives a cell count. For a full input box the zero columns of the first exact matrix control the state, even for nonlinear codes. |
 | 259. [How a quantizer code changes the value of an early flag](core/how-a-quantizer-code-changes-the-value-of-an-early-flag.pdf) · [TeX](core/how-a-quantizer-code-changes-the-value-of-an-early-flag.tex) | One excluded byte replaces 504 retained bits. Coupling two panels under a common peak changes the answer again. |
+| 260. [When a quantizer can release a matrix slot](core/when-a-quantizer-can-release-a-matrix-slot.pdf) · [TeX](core/when-a-quantizer-can-release-a-matrix-slot.tex) | Reclaiming an inactive transfer costs more than early control. Finishing the first low product can cost more again. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

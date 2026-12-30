@@ -8,6 +8,25 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## A bit saved by delaying a column
+
+[Decision](../notes/core/when-a-quantizer-can-release-a-matrix-slot.pdf) ·
+[Rank controls](https://github.com/Vokerlee/tensor-inference-experiments/blob/110bc537f7f997c5c034bc04ec9f4b8eb6e844ce/reports/statistics/2026-12-30-grouped-banks/README.md)
+
+For two 128-byte panels sharing an attained 255, one additional
+early bit suffices to release every unnecessary high slot. A
+field encoder retains twelve bits and can require one column
+correction. With ordinary immediate products two bits are
+necessary, even if digit order can change. Four panels at one
+scale need four bits even without the product restriction.
+
+This is conditional on an exact injective projection. The tested
+126-input groups illustrate a contrary decision. Their two spare
+nibble positions in a 128-position transfer can hold the ordinary
+flag if accessible. Paying for a correction or a wider link then
+has no justification from this count. A released transfer still
+needs an independent consumer to do useful work.
+
 ## Using a quantizer guarantee for early control
 
 [Construction](../notes/core/how-a-quantizer-code-changes-the-value-of-an-early-flag.pdf)

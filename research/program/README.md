@@ -18,7 +18,7 @@ identifies which inverse terms can move ahead of that constraint.
 [Joint synthesis](history/V1.md#v1-091) reduces traffic. [Ports](history/V2.md#v2-245) can require a new order and [placement](history/V5.md#v5-063).
 For storage, begin with [what a consumer needs](history/V3.md#v3-046).
 Then test [common inputs](history/V1.md#v1-087), [shared activations](history/V1.md#v1-092), [replay](history/V2.md#v2-246), [carry](history/V1.md#v1-093), [ownership](history/V3.md#v3-047),
-[timing](history/V4.md#v4-046), [use](history/V2.md#v2-247), [codes](history/V1.md#v1-094),
+[timing](history/V4.md#v4-046), [use](history/V2.md#v2-247), [codes](history/V1.md#v1-094), [release](history/V5.md#v5-064),
 [replacement encoders](history/V2.md#v2-242) and the
 [best packet count](history/V1.md#v1-088) at a given
 [control deadline](history/V2.md#v2-243). [Local windows](history/V1.md#v1-089)

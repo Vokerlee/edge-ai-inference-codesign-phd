@@ -7,6 +7,18 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When a quantizer can release a matrix slot
+
+[Proof](../notes/core/when-a-quantizer-can-release-a-matrix-slot.pdf) · [TeX](../notes/core/when-a-quantizer-can-release-a-matrix-slot.tex) ·
+[Support](program/history/V1.md#v1-094)
+
+When inactive results must finish on the first visit, each early
+answer has its own late capacity. Allocate disjoint early symbols
+by dividing the number of final records under that answer by its
+remaining slots in message space and rounding up. Counting answers
+also distinguishes the price of an immediate low product from
+that of an incomplete product with one column correction.
+
 ## How a quantizer code changes the value of an early flag
 
 [Proof](../notes/core/how-a-quantizer-code-changes-the-value-of-an-early-flag.pdf) · [TeX](../notes/core/how-a-quantizer-code-changes-the-value-of-an-early-flag.tex) ·
