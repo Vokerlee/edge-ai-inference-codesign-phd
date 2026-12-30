@@ -15,6 +15,10 @@ or one bit in each direction. Even two one-bit comparisons
 can require different links when one threshold arrives late.
 The proof gives a narrow interface proposal and a competing
 schedule when latency can increase.
+[Sharing an activation](research/results.md#one-layout-for-several-projections)
+can make three projections incompatible even when every pair fits.
+The graph determines how many input swaps replace a programmable
+return. Earlier information can remove both costs.
 [The threshold rule](research/results.md#unknown-threshold-radius)
 determines when one internal bit suffices, even if the decoder
 never sees it. [Shared activations](research/results.md#grouping-return-fields)

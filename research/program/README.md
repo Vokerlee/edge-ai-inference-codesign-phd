@@ -19,6 +19,9 @@ determines an exact boundary for one bit of local communication.
 [Pooling fields](../results.md#grouping-return-fields) can avoid
 communication. The minimum pooling depends on input placement
 and the quantizer following the projection.
+[Several readers](../results.md#one-layout-for-several-projections)
+can force a change that every pair avoids. An exact trade connects
+input swaps, return routing and the time of a correction bit.
 
 ### Can a final code require two independent returns?
 

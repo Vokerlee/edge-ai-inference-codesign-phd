@@ -6,18 +6,18 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). When does one shared activation force a capability that each projection alone can avoid?
-- **Known.** [Return grouping](../results.md#grouping-return-fields) depends on input placement. [Slot pooling](../results.md#shared-port-without-channel-quotas) shows how a shared capacity changes a per-channel rule. A separate optimal placement per reader may be impossible.
-- **Next.** Derive a reusable condition for several quantized readers of one resident activation. Price the least change in input placement, control timing or communication. Include a case where software removes the hardware need.
-- **Stop.** Compare against reordering inputs, shared encoding, a later result and an earlier decision before claiming a need. Return to the application gap after this test.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Does a trained multi-reader projection need a change of return interface, and can a statistic of the activation remove it?
+- **Known.** [The graph construction](../results.md#one-layout-for-several-projections) separates early information, movement and communication. Its coefficients were chosen for that purpose. The fitted spatial deadline has little margin.
+- **Next.** Select an independent bank with several real readers. Derive a test on its actual support, then freeze competing predictions and a static alternative before opening results. Keep model timing separate from arithmetic feasibility.
+- **Stop.** A principal design choice must change or a proposed transfer must be rejected. Do not tune a new receiver to produce conflicts.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Equal panels separate returns. | Resolve competing readers. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Shared placement can fail jointly. | Price other representations. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Final codes can pin words. | Handle nonlinear alternatives. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Slack test passes on reused weights. | Test service independently. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Slack test passes on reused weights. | Test an independent reader family. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
 | [V5 · Application](ASSESSMENT.md#v5) | A full port still has a limit. | Establish application demand. |
 
