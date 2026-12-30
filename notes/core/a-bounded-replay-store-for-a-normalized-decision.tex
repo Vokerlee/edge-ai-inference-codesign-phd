@@ -1,0 +1,223 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{A bounded replay store for a normalized decision}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+A matrix producer emits activation codes. A receiver must decide
+whether one signed spatial contrast accounts for more than half
+of the centred magnitude, with a one-unit offset. Saving only a
+histogram is too expensive in local bits. A full second pass is
+too expensive in reads. We size a third option and identify which
+ordinary programs the comparison excludes.
+
+\section{What has to cross the interface}
+
+Consider one lane of $N=65\,536$ codes $x_i\in\{0,\ldots,4095\}$.
+For example a $256\times256$ feature plane can have a fixed
+positive half and a negative half. Let $\sigma_i\in\{-1,1\}$ be
+the balanced sign row and define
+\[
+ S=\sum_i x_i,\quad \mu=S/N,\quad P=\sum_i\sigma_i x_i,\quad
+ D=\sum_i|x_i-\mu|,\qquad b=\mathbf1\{2P>D+1\}.
+\]
+The mean cancels in $P$. If $J$ is the absolute centred mass at
+positions with $\sigma_i(x_i-\mu)<0$, then $P=D-2J$. The gate
+accepts exactly when $4J<D-1$. This gives the bit a spatial
+interpretation. It does not imply useful decisions in a trained
+model. No other consumer of the original plane is assumed.
+
+Each lane accepts one code per tick and retains at most 5,120
+local bits. It has a private 16-bit scratch port allowing one
+write per arrival tick or one read per later tick. The producer
+cannot be repeated. The scratch reservation may not exceed one
+packed input, or $49\,152$ words. Acquisition, initialization and
+completion all count. The sign and quantized input are supplied
+at the interface. Addresses may differ across parallel lanes.
+
+\begin{theorem}
+Under the update costs specified below an exact program needs
+at most $78\,256$ ticks and $32\,768$ scratch words per lane.
+Without scratch the local bits do not suffice. The class of
+direct logs defined below needs at least $86\,010$ ticks on
+some input. A complete packed scan takes $114\,688$ ticks before
+control.
+\end{theorem}
+
+\paragraph{No external state.}
+The adaptive one-pass bound~\cite{gate}, with $m=N/8=8192$
+and $d=1365$, requires at least
+\[
+ \left\lceil\log_2
+ \frac{\binom{m+d}{d}}{(md+1)(2md+1)}\right\rceil
+ = 5600
+\]
+bits, evaluated by integer comparison~\cite{audit}. This excludes
+even a lossless compressed state without a copy elsewhere.
+An ordinary table of $4096$ independent counts uses $69\,632$ bits.
+
+\paragraph{Direct logs.}
+Allow an arbitrary static partition of the code alphabet into
+contiguous ranges. For width $w$ retain an absolute count and
+offset sum in direct full-width fields. Grant optional extrema,
+the global signed sum and sum, and free addressing. Append every
+offset of a range to its own densely packed, aligned log in
+arrival order, using $f=\lceil\log_2 w\rceil$ bits per offset.
+A final incomplete word may stay in a register. Addressing and
+control reveal no extra field values. There are no other
+data-dependent summaries, copies or rewrites. Allow adaptive
+post-stream reads and arbitrary terminal computation.
+
+For $1\le w\le16$, the fields require at least
+$17+\lceil\log_2(N(w-1)+1)\rceil\ge37w/16$ bits by substitution.
+If all widths qualified, they would need at least $9472$ bits.
+Choose a wider range, so $5\le f\le12$. Place every offset at
+$t=5$ except for $t+4$ on a positive site, $t-4$ on a negative
+site, and $t+3,t-3$ on two further positive sites.
+Then $P=8$ and $D=14$. There is no incomplete word.
+
+Every word contains both low bits of at least one offset, since
+a field starts at most eleven bits into the word. More than six
+unread words leave at least three ordinary sites with these
+bits unobserved, hence two of one sign. Change those two to
+$t+1,t-1$. Only these bits change. Sums and extrema stay fixed,
+but $D=16$. The same adaptive transcript would give the wrong
+answer on one input. Thus acquisition and replay take at least
+$N+5N/16-6$ ticks. A full scan of all twelve bits costs
+$N+12N/16$. These arguments do not bound all possible firmware.
+
+\section{Capped placement with a link in each page}
+
+Use 64 bands of width 64. Write $a$ for a band's least code.
+For its first $N/2$ arrivals retain the count $n$, sum $\ell$
+of offsets $u=x_i-a$ and a packed log of the six-bit offsets.
+Only one band can receive more than $N/2$ entries. Count its
+additional offsets in a single 64-entry histogram with a band tag.
+In particular, this histogram never needs retroactive filling.
+
+\paragraph{Which band needs replay.}
+Work in units of $1/N$ for deviations. After acquisition, write
+$\delta=S-Na$. For $\delta\le0$ or $\delta\ge63N$,
+all $Nu-\delta$ in a band have one sign. The contribution to
+$ND$ equals $|N\ell-n\delta|$. At most one nonempty band remains.
+The excess histogram always gives its own exact contribution by
+multiplying each count by the corresponding absolute deviation.
+Subtract all known contributions from $2NP-N$ to obtain $T$.
+
+With no unresolved band return $\mathbf1\{T>0\}$. Otherwise the
+unresolved sum $F$ obeys
+\[
+ |N\ell-n\delta|\ \le\ F=\sum |Nu-\delta|\
+ \le\ \frac{(63n-\ell)\delta+\ell(63N-\delta)}{63}.
+\]
+The lower bound is the triangle inequality. The upper bound
+sums the chords between $u=0$ and $u=63$ of the convex summand.
+Return zero when $T$ is at most the lower bound and one when
+it strictly exceeds the upper bound. Otherwise read the log of
+that band and test $T>F$. The screen is optional for correctness.
+
+\paragraph{Store.}
+Each page starts with its eight-bit predecessor and holds
+$340$ offsets, exactly $128$ words including the link. Allocate
+pages sequentially. The first page in a band uses a dummy zero
+link. Its count identifies the end of replay, so page zero is
+also a valid predecessor. Even allocating on the first arrival,
+the number of pages satisfies
+\[
+ \sum_a \lceil n_a/340\rceil
+ < 64 + N/340 <257 .
+\]
+When a page starts, the link and one offset occupy fourteen bits.
+Thereafter append six bits at a time, low bits first, issuing
+at most one word and keeping at most fourteen bits. The index
+within a page follows from the count modulo 340. With count
+$4q+r$, $0\le r<4$, fold the high and low bytes of $q$ by addition
+modulo 85 since $256\equiv1\bmod85$. Two conditional subtractions
+of 170 then 85 suffice. The remainder is $4(q\bmod85)+r$.
+
+Read in reverse starting with the fragment. Extract complete
+offsets from the high end. When reaching a page's first word
+exclude its lowest byte from decoding and use it to find the
+preceding page. A last page containing one offset needs no read.
+At each ordinary step at most four pending bits meet sixteen
+new ones, so three decoders suffice. At a page boundary use the
+link for the next tick's address. For $n\le32\,768$ the number
+of words read is at most
+\[
+ \left\lfloor\frac{6n+8\lceil n/340\rceil}{16}\right\rfloor
+ \le 12\,336 .
+\]
+
+\paragraph{Full charge.}
+The local bits are
+\[
+ 64(16+21+14+8)+64\cdot16+7+9+56+240=5112 .
+\]
+The four band fields are count, offset sum, fragment and page
+number. The remaining terms pay for excess counts, valid tag,
+allocator, $S$ and signed $P$ (28 bits each), and transient state.
+For example 240 bits accommodate a 44-bit sum, a 47-bit signed
+threshold or lower bound, a 50-bit scaled upper bound, a 15-bit
+address, a 16-bit remaining count, a 20-bit decoder, two 6-bit
+labels, a 17-bit loop counter and 19 bits of control. Wider
+temporary comparisons are combinational. No numerical division
+is needed.
+
+Assume one indexed register update with bypass, simultaneous
+updates of $S,P$ and optional packed store per arrival. Allow
+one count-times-deviation product and accumulation per summary
+tick, and three absolute differences with accumulation per read.
+Allow 128 ticks to clear the arrays, 128 to scan both arrays,
+and another 128 for startup, final tests and fragment handling.
+The last allowance suffices even with serial shift-add for
+the two 21-bit factors of the chord (at most 42 additions).
+Thus $N+384+12\,336=78\,256$ ticks suffice. There is slack of
+$7754$ ticks against the direct-log floor. Charging an additional
+tick on every read would consume more than this slack.
+
+\section{Decision and limits}
+
+For 128 independent lanes the pooled store reserves 8 MiB
+against a 12 MiB packed input. A fixed first page of 2048 words
+per band with twelve spare pages used only 4979 local bits but
+reserved 38 MiB. Pooling removed this failure at a cost of
+48 extra worst-case reads. Tests~\cite{audit} exercised all 256
+pages, the partial link and opposite decisions at the same
+summary. The proof, rather than the frequency of these cases,
+determines the worst-case bound.
+
+An earlier scalar-probe tradeoff~\cite{probe} motivated placement
+by high bits. Here every word and link is charged. The construction
+can be implemented by a programmable receiver with the specified
+operations. It does not show that a dedicated hardware unit is
+necessary. Shared ports, the cost of the indexed registers,
+a second consumer requiring the original tensor or a different
+normalization can remove the benefit.
+
+\begin{thebibliography}{3}
+\bibitem{gate}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/7f5ebe6c/notes/core/one-output-bit-can-expose-a-hidden-normalization-histogram.tex}{One output bit can expose a hidden normalization histogram}.
+Theorem 1 gives the input-state count.
+\bibitem{probe}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/5de0cb46/notes/core/how-partial-replay-replaces-state-at-a-normalized-gate.tex}{How partial replay replaces state at a normalized gate}.
+Scalar records and the distinction between placement and free information.
+\bibitem{audit}
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/0cf400920ec55e75de1bec5e93d94ffd2431c9e7/reports/statistics/2026-12-30-range-replay/README.md}{Trading register state for reads at a normalized binary projection}.
+Input construction, exact reference, page audit and replay counts.
+\end{thebibliography}
+\end{document}

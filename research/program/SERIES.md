@@ -98,6 +98,9 @@ remove the need for that bank. All three choices meet the revised
 weight arithmetic. For [shared returns](history/V5.md#v5-055),
 changing order can replace a return store growing with area by two
 slots. Even then a transfer price can favor computing products twice.
+[Packed replay](history/V5.md#v5-056) trades a first page per band
+for inline links. Independent ports and the receiver decide whether
+the saving fits the original scratch reservation.
 
 **Basis.** [Inward arms](history/V5.md#v5-050) support
 [strip](history/V5.md#v5-052) and [image](history/V5.md#v5-053)
@@ -114,7 +117,7 @@ after raw retention. The width of the independently addressable
 unit then changes the design choice. A modeled deadline can
 exclude a placement without establishing a device speedup.
 
-**Limit.** Deterministic acquired words and fixed replay. An actual
+**Limit.** Deterministic ports and specified record families. An actual
 kernel can use another sweep, placement or receiver. The numerical
 agreement is with the specified operand contract.
 

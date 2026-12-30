@@ -192,6 +192,7 @@ Step 214 moves the boundary past both normalization and the next matrix. Its cen
 Step 215 keeps only a single threshold bit after normalization. A zero threshold needs one accumulator, a half can still expose a histogram even with adaptive addresses.
 Step 216 allows a margin at the binary reader. The required bits depend on the inverse square root of the margin up to logarithmic factors, capped by length and range.
 Step 217 allows partial activation replay and prices its address information. A page path and a trial-count lower bound give the storage law up to logarithms.
+Step 218 prices packed replay and gives an equal-capacity comparison.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -497,6 +498,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 215. [One output bit can expose a hidden normalization histogram](core/one-output-bit-can-expose-a-hidden-normalization-histogram.pdf) · [TeX](core/one-output-bit-can-expose-a-hidden-normalization-histogram.tex) | Use integer margins, suffix reflection and essential-address tests to price a binary decision after centring. |
 | 216. [How a decision margin prices one-pass normalization](core/how-a-decision-margin-prices-one-pass-normalization.pdf) · [TeX](core/how-a-decision-margin-prices-one-pass-normalization.tex) | An integer interval summary and a single-bit lower bound with adaptive addresses delimit the cost of relaxing an exact decision. |
 | 217. [How partial replay replaces state at a normalized gate](core/how-partial-replay-replaces-state-at-a-normalized-gate.pdf) · [TeX](core/how-partial-replay-replaces-state-at-a-normalized-gate.tex) | Trade retained bits against adaptive reads. Route by high fields and charge raw reservation, directory and working information separately. |
+| 218. [A bounded replay store for a normalized decision](core/a-bounded-replay-store-for-a-normalized-decision.pdf) · [TeX](core/a-bounded-replay-store-for-a-normalized-decision.tex) | A capped directory with byte links fits the input reservation and beats direct logs under an explicit port contract. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

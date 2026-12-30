@@ -8,6 +8,20 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## One contrast bit per plane
+
+[Argument](results.md#a-bounded-replay-store-for-a-normalized-decision) · [Packed and pooled streams](https://github.com/Vokerlee/tensor-inference-experiments/blob/0cf400920ec55e75de1bec5e93d94ffd2431c9e7/reports/statistics/2026-12-30-range-replay/README.md)
+
+A balanced signed spatial projection tests whether the contrast
+exceeds half of one plus the centred absolute mass. Over 128 lanes
+of 65,536 twelve-bit codes, a packed full scan reserves 12 MiB.
+Dedicated first pages need 38 MiB. Pooling with inline links needs
+8 MiB and adds 48 reads to the worst-case bound. Both decisions one
+unit from equality force full band replay even after screening.
+A coherent input avoids all post-stream reads. This is a receiver
+design for that output alone, without measured task quality or
+device timings.
+
 ## High-field placement and a replay budget
 
 [Placement proof](results.md#how-partial-replay-replaces-state-at-a-normalized-gate)

@@ -7,6 +7,20 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## A bounded replay store for a normalized decision
+
+[Proof](../notes/core/a-bounded-replay-store-for-a-normalized-decision.pdf) · [TeX](../notes/core/a-bounded-replay-store-for-a-normalized-decision.tex) ·
+[Stream audit](https://github.com/Vokerlee/tensor-inference-experiments/blob/0cf400920ec55e75de1bec5e93d94ffd2431c9e7/reports/statistics/2026-12-30-range-replay/README.md) · [State and reads](#how-partial-replay-replaces-state-at-a-normalized-gate)
+
+A 5,120-bit lane cannot decide the exact normalized bit online
+without external state. A direct count and sum per range with an
+uncapped packed log still needs at least 86,010 ticks in the worst
+case. Limiting each log to half the input lets a single histogram
+handle excess records. A link fits with 340 fields in 128 words.
+The resulting [program](applications.md#one-contrast-bit-per-plane)
+uses 5,112 retained bits and at most 78,256 ticks. This separation
+is against named programs and grants independent ports.
+
 ## How partial replay replaces state at a normalized gate
 
 [Proof](../notes/core/how-partial-replay-replaces-state-at-a-normalized-gate.pdf) · [TeX](../notes/core/how-partial-replay-replaces-state-at-a-normalized-gate.tex) ·

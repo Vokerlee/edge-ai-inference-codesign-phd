@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a priced range placement improve on an ordinary second pass under a real word width and local storage cap?
-- **Known.** [The exact gate](history/V1.md#v1-080) requires live information. [Partial replay](history/V2.md#v2-231) can help, but reserves storage. [Bit packing](history/V4.md#v4-043) has already defeated an arithmetic argument.
-- **Next.** Size a stream handler from the proof. Charge packed fields, addresses, updates, unused cells, tail reads and the competing histogram. Let the simpler controls retune their grouping.
-- **Stop.** A realizable choice under a stated budget or a withdrawal if tighter packing or a better ordinary mapping matches it.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can an ordinary linear contraction forget its input if activation quantization uses a peak that is still growing?
+- **Known.** [Precision slack](history/V4.md#v4-044), [replay](history/V2.md#v2-231) and [word service](history/V5.md#v5-056) change a special gate. The open issue is relevance to normal matrix execution.
+- **Next.** Compare all attainable peak completions at one matrix output. Look for an exact criterion involving the weight columns, an alternative using early partial sums and a failure of a rank-only prediction.
+- **Stop.** A receiver-dependent bound with a testable consequence for stored weights, or withdrawal if an ordinary linear summary suffices. No new gate variants.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | A binary gate can expose counts. | Actual inputs. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Replay trades local bits for reads. | Word costs. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | A binary gate can expose counts. | Matrix contraction. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Replay trades local bits for reads. | Unrestricted placement. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Whole-layer grouping reverses a choice. | Measured quality. |
 | [V4 · Originality](ASSESSMENT.md#v4) | One-bit margin retains the exponent. | Read access. |
-| [V5 · Application](ASSESSMENT.md#v5) | Order prices return storage. | Replay implementation. |
+| [V5 · Application](ASSESSMENT.md#v5) | Linked pages fit the original log. | Deployed reader. |
 
 ## From a fixed issue count to a device choice
 
