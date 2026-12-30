@@ -15,6 +15,7 @@ for a late quantization step even when the real rank does not change.
 at a byte output in every fixed site order.
 [Partial knowledge](history/V2.md#v2-232) is cheaper to transmit
 after the maximum than before it for a dyadic scale.
+[Shared storage](history/V2.md#v2-233) changes which projections to place before a barrier.
 
 [Attainable means](history/V1.md#v1-079) separate one-pass costs
 for centred statistics. The [fused law](history/V2.md#v2-230) relates

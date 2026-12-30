@@ -21,6 +21,7 @@
 | 1968 | [Sorting networks and their applications](../papers/1968-batcher-sorting-networks.md) | [05](../topics/05-outliers-and-selective-precision.md) · [06](../topics/06-range-prediction-and-tracking.md) · [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) · [15](../topics/15-accelerator-memory-and-execution.md) |
 | 1969 | [Condition Numbers and Equilibration of Matrices](../papers/1969-van-der-sluis-equilibration.md) | [04](../topics/04-dynamic-activation-quantization.md) · [13](../topics/13-end-to-end-quality.md) |
 | 1971 | [Matroids and the greedy algorithm](../papers/1971-edmonds-matroid-greedy.md) | [12](../topics/12-adaptive-execution-control.md) |
+| 1972 | [Reducibility Among Combinatorial Problems](../papers/1972-karp-reducibility.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
 | 1973 | [An n^(5/2) Algorithm for Maximum Matchings in Bipartite Graphs](../papers/1973-hopcroft-karp-matching.md) | [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 1975 | [Cones of diagonally dominant matrices](../papers/1975-barker-carlson-diagonal-cones.md) | [13](../topics/13-end-to-end-quality.md) |
 | 1975 | [Guarded Commands, Nondeterminacy and Formal Derivation of Programs](../papers/1975-dijkstra-guarded-commands.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |

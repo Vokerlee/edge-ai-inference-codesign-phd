@@ -7,6 +7,21 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## How storage pooling changes the placement of matrix work
+
+[Proof](../notes/core/how-storage-pooling-changes-the-placement-of-matrix-work.pdf) · [TeX](../notes/core/how-storage-pooling-changes-the-placement-of-matrix-work.tex) ·
+[Spatial decision](applications.md#one-stencil-and-two-memory-organizations) · [Early tags](#how-much-of-an-activation-scale-must-arrive-early) · [Cut precedent](../literature/papers/2022-he-aotautograd-cut.md)
+
+The union of scalar transition boundaries counts all codes that a
+retained site must answer. With dyadic scales even the integer
+field width can be written as a union cost. A directed minimum
+cut selects whole early projections and the remaining widths
+jointly. When a base field cannot be reused, only simultaneous
+fine and coarser requests incur an extension charge. A cut still
+works for two adjacent levels. Three levels can encode vertex
+cover on general incidence graphs. This does not imply hardness
+for a regular convolution stencil.
+
 ## How much of an activation scale must arrive early?
 
 [Proof](../notes/core/how-much-of-an-activation-scale-must-arrive-early.pdf) · [TeX](../notes/core/how-much-of-an-activation-scale-must-arrive-early.tex) ·

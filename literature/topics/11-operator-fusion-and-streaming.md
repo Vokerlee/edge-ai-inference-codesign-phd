@@ -458,6 +458,7 @@ Additional comparator: [llvm2026scaledcontract](../papers/2026-llvm-scaled-contr
 - [`roughgarden2015streaming`](../papers/2015-roughgarden-streaming-communication.md): Streaming state as a one-way message is an established acquisition-memory lower-bound method; a small completed observation does not guarantee small forward working state.
 - [Stanley](../papers/1986-stanley-order-polytope.md) gives the order structure behind common-threshold compilation of many copies of one graph.
 - [Rau](../papers/1994-rau-modulo-scheduling.md) explains periodic issue and dependence constraints. A resource bound needs a feasible period.
+- [Node cover](../papers/1972-karp-reducibility.md) supplies a hardness control for sharing an activation extension across multiple readers when the base fields cannot be reassigned.
 - [AOTAutograd](../papers/2022-he-aotautograd-cut.md) gives a compiler precedent for selecting a shared saved value under fusion assumptions.
 - [POET](../papers/2022-patil-poet.md) jointly plans recomputation and paging, including transfer timing.
 

@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). When does an input shared by multiple convolution windows still need extra state with every scale announced?
-- **Known.** [Column classes](history/V1.md#v1-081) transfer to a [trained byte](history/V3.md#v3-042). [Early tags](history/V2.md#v2-232) suffice for a common scale. Different windows ask simultaneous questions about one activation.
-- **Next.** Derive a criterion from the graph of outstanding requests. Compare an early tag with the existing untagged record and with immediate partial products. Use legal scale maps, not independent window assignments.
-- **Stop.** A sharp storage or scheduling condition that changes the design choice, or a counterexample to the proposed benefit of scale delivery.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a shared dyadic record use minimum storage and minimum reads for each matrix request at the same time?
+- **Known.** [Early tags](history/V2.md#v2-232) can shorten one request. [Pooling](history/V2.md#v2-233) prices storage across many. Its cost tokens are not physical bit assignments.
+- **Next.** Allow arbitrary scalar encoders and fixed independently gated bit planes. Compare minimum probes for direct and coarser consumers with a constructive layout and the earlier five-bit record.
+- **Stop.** A realizable choice under a priced port, or withdrawal if an ordinary encoding reaches the same bound. No claim about traffic under a wide unconditional read.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Column labels price a late peak. | Restricted alphabets. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Tag location controls state and links. | Concurrent requests. |
+| [V2 · Unity](ASSESSMENT.md#v2) | The storage pool changes placement. | Physical reads. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | A late peak exceeds the byte budget. | Peak delivery. |
 | [V4 · Originality](ASSESSMENT.md#v4) | One-bit margin retains the exponent. | Read access. |
-| [V5 · Application](ASSESSMENT.md#v5) | Linked pages fit the original log. | Deployed reader. |
+| [V5 · Application](ASSESSMENT.md#v5) | Overlapping scales share fields. | Gated reads. |
 
 ## From a fixed issue count to a device choice
 

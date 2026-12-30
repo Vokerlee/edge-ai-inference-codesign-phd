@@ -195,6 +195,7 @@ Step 217 allows partial activation replay and prices its address information. A 
 Step 218 prices packed replay and gives an equal-capacity comparison.
 Step 219 derives one-pass memory from the multiplicities of signed matrix columns.
 Step 220 prices early scale information before and after the reduction producing it.
+Step 221 derives the exact placement cost of overlapping quantization requests under two storage organizations.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -503,6 +504,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 218. [A bounded replay store for a normalized decision](core/a-bounded-replay-store-for-a-normalized-decision.pdf) · [TeX](core/a-bounded-replay-store-for-a-normalized-decision.tex) | A capped directory with byte links fits the input reservation and beats direct logs under an explicit port contract. |
 | 219. [Column multiplicities and one-pass activation quantization](core/column-multiplicities-and-one-pass-activation-quantization.pdf) · [TeX](core/column-multiplicities-and-one-pass-activation-quantization.tex) | With enough attainable peaks, column-label entropy gives the leading state cost for a sign matrix, even with adaptive addresses and binary outputs. |
 | 220. [How much of an activation scale must arrive early?](core/how-much-of-an-activation-scale-must-arrive-early.pdf) · [TeX](core/how-much-of-an-activation-scale-must-arrive-early.tex) | Count remaining code responses for each tag. Two exponent bits can suffice after a maximum reduction although every input link still needs the full exponent. |
+| 221. [How storage pooling changes the placement of matrix work](core/how-storage-pooling-changes-the-placement-of-matrix-work.pdf) · [TeX](core/how-storage-pooling-changes-the-placement-of-matrix-work.tex) | A cut minimizes reusable dyadic fields. With fixed base storage, the extension problem is a cut at two levels and NP-hard on general three-level graphs. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
