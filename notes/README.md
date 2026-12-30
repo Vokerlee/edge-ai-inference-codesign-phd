@@ -164,6 +164,7 @@ Step 186 recovers a full affine response on one shared image from clipped intege
 Step 187 derives an exact quality threshold for sharing products across overlapping windows and forces the final-code tests for any optimal dyadic selector.
 Step 188 connects the scale guarantee, aligned source and final residual on a single image.
 Step 189 prices any subspace of spatial outputs, including what remains after compressed exchange.
+Step 190 gives the exact load interval at jointly minimum communication and arithmetic on adjacent strips.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -441,6 +442,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 187. [When accuracy forces a loss of window reuse](core/when-accuracy-forces-a-loss-of-window-reuse.pdf) · [TeX](core/when-accuracy-forces-a-loss-of-window-reuse.tex) | A minimax selector allows clipping. The largest scale gap sets its error. Four windows need all direct products up to a sharp relaxation, even with coordinated selection. |
 | 188. [Sharing raw sites across locally quantized windows](core/sharing-raw-sites-across-locally-quantized-windows.pdf) · [TeX](core/sharing-raw-sites-across-locally-quantized-windows.tex) | When two readers share a source, the phase of their row starts can determine whether a matrix schedule is feasible. |
 | 189. [The cost of reconstructing only part of a spatial response](core/the-cost-of-reconstructing-only-part-of-a-spatial-response.pdf) · [TeX](core/the-cost-of-reconstructing-only-part-of-a-spatial-response.tex) | A polynomial restriction prices arbitrary output tests after free input recoding and compressed transfers between readers. |
+| 190. [The exact exchange budget at minimum matrix work](core/the-exact-exchange-budget-at-minimum-matrix-work.pdf) · [TeX](core/the-exact-exchange-budget-at-minimum-matrix-work.tex) | Balancing two units can double traffic on one request. A batch can recover both minima by assigning endpoint work. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

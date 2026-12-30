@@ -26,6 +26,8 @@ uses the earlier [filtering model](../../notes/core/window-dependent-quantizatio
 separates input reuse from code reuse and includes the last tag.
 [Allowing new input forms](../applications.md#when-two-spatial-readers-share-results)
 yields a required rank of exchange between output groups.
+[For strips](../results.md#the-exact-exchange-budget-at-minimum-matrix-work)
+the least exchange at minimum work is attainable at specific loads.
 
 ### What can replace a second weight preparation?
 

@@ -60,8 +60,7 @@ and [history](history/V1.md) retain earlier controls.
 ## V2
 
 **Answer.** [One plan](COMPOSITION.md#joint-continuation-condition)
-must fit error, storage and service. [Accuracy](history/V2.md#v2-221) can prevent
-[reuse](history/V2.md#v2-220).
+must fit [work and delivery](history/V2.md#v2-222). [Error](history/V2.md#v2-221) limits [reuse](history/V2.md#v2-220).
 [Readers](history/V2.md#v2-219), [relaxation](history/V2.md#v2-218)
 and [routing](history/V2.md#v2-217) set recovery cost. [Broadcast](history/V2.md#v2-216)
 trades feeds for sums. [Late peaks](history/V2.md#v2-215) can force storage. [Pairs](history/V2.md#v2-214)
@@ -81,9 +80,9 @@ and [deadlines](../results.md#one-output-deadline) can prevent it.
 See [Representation](SERIES.md#representation), [history](history/V2.md)
 and [design](derivations/graph-to-precision-design.md) for scope.
 
-**Missing.** Price source and skip delivery.
+**Missing.** Test the joint minimum at finite width.
 
-**Reviewed through.** [V2-221](history/V2.md#v2-221).
+**Reviewed through.** [V2-222](history/V2.md#v2-222).
 
 ## V3
 

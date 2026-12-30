@@ -22,6 +22,16 @@ and its deadline determine which alternative is sufficient.
 
 ## What changes when the meeting point moves?
 
+The question is which resource is still necessary when the
+compiler can replace it. The [continuous schedule](history/V5.md#v5-051)
+gives a realizable path under a specified integer contract.
+[Subspace costs](history/V1.md#v1-072) retain a routing condition
+after freeing the activation transform. For adjacent strips the
+[exchange law](history/V2.md#v2-222) also decides sufficiency
+at minimum work. A faster local split can require a wider link.
+The three conclusions have different assumptions. A real strip
+construction cannot certify byte feasibility or a full rectangle.
+
 [One path for two readers](history/V5.md#v5-050) closes the gap
 between a prescribed delay and a constructive cell schedule. A
 serial width obstruction identifies information that has to
