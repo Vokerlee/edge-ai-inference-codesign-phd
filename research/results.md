@@ -7,6 +7,35 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## The price of repairing a shared error
+
+[Proof](../notes/core/the-price-of-repairing-a-shared-error.pdf) · [TeX](../notes/core/the-price-of-repairing-a-shared-error.tex) ·
+[Attention construction](applications.md#one-correction-across-queries) ·
+[Earlier integer observation](#one-more-observation-of-the-value-matrix)
+
+For any fixed linear space of output corrections, the optimal
+reduction in squared error is the energy of the error projected
+onto that space. A proposed correction loses the squared distance
+to this projection. For a common correction across m sites the
+optimum is their mean error and its gain is m times the squared
+norm of that mean.
+
+Suppose the optimal coefficients depend linearly on hidden source
+variations near zero. The continuation is revealed after linear
+measurements are taken. To guarantee any fixed positive fraction
+of the best gain for all inputs, the measurement rows must span
+the target rows of all possible continuations. Otherwise opposite
+hidden variations need incompatible answers. The same observations
+suffice for exact correction. If each feature can use only one
+channel, sum the ranks separately. Shared profiles instead use
+the joint row span across channels.
+
+This rank statement needs a common real neighborhood for the
+relative guarantee. Exact linear decoding needs only spanning
+differences. Arbitrary decoding on finite inputs requires a
+separate information argument. A later choice of any one of
+n independent signs already forces n retained bits.
+
 ## Value delivery through attention
 
 [Proof](../notes/core/value-delivery-through-attention.pdf) · [TeX](../notes/core/value-delivery-through-attention.tex) ·

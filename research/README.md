@@ -9,6 +9,11 @@ are linked by the downstream operation. In a
 [one-byte comparison](applications.md#one-byte-before-a-difference)
 an extra bit can raise the error of a fixed partial computation.
 
+[The correction price](results.md#the-price-of-repairing-a-shared-error)
+distinguishes how much error can be removed from how much information
+must be retained. [An attention construction](applications.md#one-correction-across-queries)
+moves the exact product after token aggregation.
+
 [Independent attention mixtures](results.md#value-delivery-through-attention)
 give an exact comparison on a larger domain. [Two TinyViT blocks](applications.md#value-delivery-in-the-final-attention-stage)
 show why local value error and the actual reader can disagree.

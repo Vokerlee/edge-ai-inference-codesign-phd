@@ -1,0 +1,245 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{The price of repairing a shared error\\
+\large A relative guarantee, late graph choices and matrix inputs}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Instead of computing a dense reference for every token, consider
+a correction shared by several outputs. How much information must
+survive the approximate path to guarantee a prescribed fraction
+of the best possible gain? We separate the size of the correction
+from the size of the information needed to produce it. A single
+output vector may require access to every original token.
+
+\section{What can one correction recover?}
+
+Let $E\in\mathbb R^{Q\times J}$ be the reference output minus
+the current output at $Q$ sites, each with $J$ coordinates. Let
+$U\in\mathbb R^{Q\times k}$ have orthonormal columns specifying
+the allowed shapes of a correction across sites. The implementation
+adds $UB$ to the current output. Put $B_*=U^{\mathsf T}E$.
+By orthogonality the reduction in squared error is
+\[
+  \|E\|_F^2-\|E-UB\|_F^2
+       =\|B_*\|_F^2-\|B-B_*\|_F^2 .                         \tag{1}
+\]
+Taking $U$ to be the constant unit vector yields one correction
+$\bar e=Q^{-1}\sum_q E_{q:}$ added at each site. Its optimal
+gain is $Q\|\bar e\|_2^2$. If the mean vanishes, this correction
+cannot improve the result. A regionwise correction uses one
+normalized indicator per disjoint region.
+
+\section{Information before a choice}
+
+Stack the unknown source variations in a vector $z$. Stack the
+entries of the desired $B_*$ in a vector as well. A later choice
+$s$ of graph continuation gives a known linear target $L_s z$.
+Any common side information has been fixed. Assume that for each
+$s$ the allowed variations contain a neighborhood of zero in the
+same real vector space. A program retains linear observations
+$Mz$ before learning $s$. The decoder sees $s$ and $Mz$ and
+may be nonlinear.
+
+\begin{theorem}\label{fraction}
+For any fixed $0<\gamma\le1$, guaranteeing at least the fraction
+$\gamma$ of the best gain in (1) on every allowed input and for
+every $s$ requires and suffices that
+\[
+       \operatorname{row} M\ \supseteq\
+       \operatorname{span}_{s}\operatorname{row} L_s .
+                                                               \tag{2}
+\]
+The minimum number of unrestricted linear observations is
+the dimension on the right, independent of $\gamma$.
+\end{theorem}
+\begin{proof}
+Suppose some $v$ satisfies $Mv=0$ but $L_s v\ne0$. At zero gain
+the guarantee allows no worsening. The answer at $z=0$ must
+therefore be zero. At $z=\epsilon v$ with sufficiently small
+nonzero $\epsilon$ the decoder sees the same data and achieves
+zero gain although the optimum is positive. Equivalently, on
+opposite variations the two relative-error balls of radius
+$\sqrt{1-\gamma}\|\epsilon L_s v\|_2$ are disjoint.
+Thus $\ker M\subseteq\ker L_s$ for each $s$, which is (2).
+Conversely (2) permits exact reconstruction by a linear decoder.
+\end{proof}
+
+The conclusion prices observations with exact real arithmetic,
+not compute time or bits per observation. For $\gamma=0$, doing
+nothing always works. For an absolute tolerance, a weak direction
+can instead be discarded. For a biased target on a small region
+that excludes zero, returning the known bias alone can capture
+a positive fraction. The common neighborhood and relative guarantee
+are substantive assumptions.
+
+\paragraph{Finite inputs.}
+On a finite grid a real scalar with unbounded precision can
+encode the entire input. The necessity in Theorem~\ref{fraction}
+does not follow on such a grid with an arbitrary decoder.
+For exact reconstruction with a linear decoder, (2) still
+follows if differences of admissible sources span the space.
+A different finite lower bound holds for a late coordinate
+choice. Let $n$ independent signs be unknown and let $s$ select
+one sign as a scalar target. Any two distinct strings differ at
+some choice. The permitted relative-error intervals around $1$
+and $-1$ are disjoint for $\gamma>0$. Hence even an arbitrary
+deterministic early code needs at least $n$ bits for that family.
+
+\section{Two meanings of a shared activation measurement}
+
+Write the source as $C$ channels $z_i\in\mathbb R^T$, each
+over $T$ tokens. Write $L_{si}$ for the columns of $L_s$
+multiplying $z_i$ and put
+\[
+        \mathcal L_i=\operatorname{span}_{s}
+                           \operatorname{row}L_{si}.
+\]
+If one feature may use only one channel, the exact number of
+scalar features under Theorem~\ref{fraction} is
+$\sum_i\dim\mathcal L_i$. Necessity follows by varying one channel
+at a time. Separate bases suffice. If the hardware computes the
+same token profiles in every channel, the minimum number of
+profiles is $\dim\sum_i\mathcal L_i$, where the sum denotes
+the span of the union. Those profiles produce $C$ scalars each.
+An output can have small dimension and still require many
+single-channel features.
+
+\section{Application to an attention value path}
+
+Let $a_{hqt}$ be the normalized nonnegative weight assigned to
+input token $t$ by query $q$ of head $h$. Keep the scores common
+to the exact and approximate programs. Let $V_h$ be the exact
+value matrix and $P_h$ the corresponding block of the output
+projection. The approximate path already produces head outputs
+$\widehat y_{hq}$. Ignore common biases. Define
+\[
+       \mu_{ht}=\frac1Q\sum_q a_{hqt},\qquad
+       c_h=V_h\left(\sum_t\mu_{ht}x_t\right)
+                    -\frac1Q\sum_q\widehat y_{hq}.
+\]
+One adds $\sum_h P_h c_h$ to every projected output, or adds
+$c_h$ to each head before the existing projection. In exact
+arithmetic this is the optimal constant correction of (1) on
+the actual inputs. The identity follows by exchanging the two
+finite sums. It requires one exact value product per head for
+the aggregated input, independently of the number of queries.
+There is no need to evaluate the dense values separately at
+all tokens. The same identity holds if the final reader is a
+fixed linear map of the projected outputs.
+
+\paragraph{The access price.}
+For each input channel form the matrix $D_i$ whose column $h$
+is $(P_hV_h)_{:i}$. For the exact mean response, channel $i$
+contributes $D_i\mu z_i$, with $\mu$ the matrix of head profiles.
+Consequently the channel price is the dimension of the span of
+the rows of $D_i\mu$ over all mixtures still possible when input
+features are formed. If $D_i$ has full column rank, a known $\mu$
+costs $\operatorname{rank}\mu$ scalar observations on this channel.
+If all heads can instead agree on an arbitrary token distribution
+revealed late and $D_i{\bf1}\ne0$, their combined possibilities
+require $T$ observations, even though each separate matrix has
+rank one. Strictly positive probability vectors already span the
+token space.
+
+For a fixed approximate path, subtracting its known mean preserves
+the exact linear reconstruction requirement on source variations
+that leave that path unchanged. An omitted or coarsely coded
+coordinate can provide such variations. A relative guarantee
+needs the centered linear target assumptions of
+Theorem~\ref{fraction} as well. Actual self-attention need not
+admit independent variations at fixed scores. The correction
+identity is pointwise and does not require that independence.
+
+\section{Mapping the correction to matrix issues}
+
+A matrix issue broadcasts $K$ single-channel scalars to $O$ lanes.
+Suppose $H$ heads of width $d$ each need a different aggregate
+across $C$ channels. Consider the case of independent profiles
+with full column rank $D_i$ for every $i$. The required $CH$
+scalars imply at least $\lceil CH/K\rceil$ issues if all such
+information must cross this port. For $C\ge K$ and $2d\le O$
+one can attain this count with full-width features, freely placed
+weights and external accumulation. Concatenate the $H$ vectors
+of length $C$ and take $K$ consecutive scalars at a time.
+An issue touches at most two vectors. Assign one group of $d$
+lanes to each active head, zeroing irrelevant weights. Add the
+partial results. This construction uses the same matrix
+principle as~\cite{groups} but the requisite directions now
+come from downstream token mixtures.
+
+\paragraph{Width matters.}
+For the shape of the two trained blocks in~\cite{reader},
+$C=448$, $H=14$, $d=32$, $Q=T=49$, $K=256$ and $O=128$.
+The construction takes 25 issues for full-width aggregate scalars
+versus 392 for the conventional two-chunk dense value projection
+on all tokens. This does not imply 25 byte issues. For an explicit
+integer alternative suppose each score row has nonnegative integer
+entries summing to 255. This is a separate numerical contract.
+The column sums over 49 queries need 14 unsigned bits. With input
+magnitudes at most 255 in doubled units, each aggregate numerator
+has magnitude at most $49\cdot255^2=3186225$. Three signed radix-256
+digits suffice. Concatenating the 42 head-digit vectors takes
+$\lceil42\cdot448/256\rceil=74$ byte issues. Assign separate
+lanes to the two head-digit segments of a crossing issue. Shift
+and add segment results in a wide accumulator before dividing
+by $49\cdot255$. With weight magnitudes at most seven, a signed
+64-bit accumulator suffices. This is an upper bound with a
+changed score format. It is not a measured timing.
+
+\paragraph{Costs outside the matrix.}
+There are $14\cdot49$ column sums to form. Computing all weighted
+input aggregates by direct reduction takes
+$14\cdot49\cdot448=307328$ scalar products. The inputs must be
+available until the score mass is known. A streaming softmax that
+discards unnormalized tiles may need extra passes. The approximate
+outputs must be accumulated and held or corrected downstream.
+Moving the constant through $P_h$ is legal, moving it through
+a general nonlinearity is not. Charge the corresponding read,
+buffer, normalization and broadcast paths before comparing time.
+
+\section{Controls and limits}
+
+For a fixed set of value errors, uniform token centering and
+the query-mean correction coincide if each head has uniform
+column mass. They can otherwise disagree even in sign. For one
+head and two scalar value errors $1$ and $-3$, always reading
+the first token gives optimal correction $1$ while the uniform
+error mean is $-1$. Adding the latter quadruples the squared error.
+Uniform restoration is therefore a necessary control rather than
+a guarantee on the measured mixture.
+
+Value centering and restoration of removed components already
+appear in low-bit attention~\cite{sage,vc}. A shared response
+can also change the reconstruction error of integer probability
+products~\cite{values}. The question here is how many source
+measurements are required for a relative guarantee on the
+part of the output that a given correction can change.
+The identity (1) is orthogonal projection. It also shows precisely
+when this entire approach cannot help. Error orthogonal to the
+chosen query shapes survives even exact correction.
+
+\begin{thebibliography}{5}
+\bibitem{groups} \textit{Joint support and a retained activation strip.}
+Core note 153. Shared inputs and independent destinations.
+\bibitem{reader} \textit{Value delivery through attention.}
+Core note 156. Two trained graph shapes and the failure of
+a local delivery test to protect actual outputs.
+\bibitem{sage} J.~Zhang et al.
+\href{https://arxiv.org/abs/2411.10958}{SageAttention2}.
+Outlier smoothing and optional centering of values.
+\bibitem{vc} X.~Li et al.
+\href{https://arxiv.org/abs/2609.15810}{VC-Attention}.
+Grouped value smoothing and restoration by probability masses.
+\bibitem{values} \textit{What one shared value sum adds to a matrix
+product.} Core note 124 on bounded integer probability rows.
+\end{thebibliography}
+\end{document}

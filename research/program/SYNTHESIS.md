@@ -62,6 +62,17 @@ The prediction establishes a change of decision under a stated
 criterion. It cannot certify typical quality. Any repair must
 account for the scores actually mixing the value errors.
 
+## What can still be repaired?
+
+Fix the space of corrections before measuring a benefit.
+[Projection](../results.md#the-price-of-repairing-a-shared-error)
+sets the best possible gain. For a real linear target, guaranteeing
+a positive fraction uniformly can cost the same observations as
+exact repair. [In attention](../applications.md#one-correction-across-queries),
+the useful average may depend on scores observed after the input
+would normally be released. The correction's output size therefore
+does not determine the required input storage.
+
 ## Which graph information is lost by counting pairs?
 
 The [pointwise criterion](../results.md#joint-support-of-a-matrix-issue)

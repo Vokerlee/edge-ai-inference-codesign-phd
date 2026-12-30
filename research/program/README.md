@@ -7,6 +7,15 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+### How much error can a shared correction remove?
+
+[Projection of the error](../results.md#the-price-of-repairing-a-shared-error)
+sets a ceiling before implementation. The span of possible reader
+directions determines how much information must survive a late
+choice. [Attention](../applications.md#one-correction-across-queries)
+gives an example where a single correction can require the original
+tokens if their weights arrive late.
+
 ### When do precision and data routing interact?
 
 [Price the missing terms after the reader](../results.md#precision-and-routing-at-a-vector-receiver).

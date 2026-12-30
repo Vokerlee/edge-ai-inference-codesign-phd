@@ -8,6 +8,30 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## One correction across queries
+
+[Observation criterion](results.md#the-price-of-repairing-a-shared-error) ·
+[Motivating disagreement](#value-delivery-in-the-final-attention-stage) ·
+[Value smoothing control](../literature/papers/2026-li-vc-attention.md)
+
+For a fixed attention head, average each token's normalized weight
+over queries. Form that weighted sum of the original inputs, apply
+the dense value projection once and subtract the mean of the
+approximate head outputs already produced. Add the result to all
+queries before the output projection. This removes exactly the
+query-constant component of the projected error in real arithmetic.
+
+For 14 heads and 448 inputs, concatenated weighted inputs fit in
+25 issues at 256 full-width scalars per issue. A byte port need
+not attain this count. An explicit alternative with integer score
+rows summing to 255 takes 74 byte issues for the numerator products
+using three digits. Both constructions require access to sources
+after score formation. The direct weighted aggregations cost
+307328 scalar products on a 49-token window. The changed score
+precision, temporary sums, loads and output correction all need
+separate pricing. Neither count establishes that the removable
+component is large on real inputs.
+
 ## Value delivery in the final attention stage
 
 [Reader criterion](results.md#value-delivery-through-attention) ·

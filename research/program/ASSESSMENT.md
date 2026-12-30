@@ -30,39 +30,31 @@ for both favorable and unfavorable revisions.
 
 ## V1
 
-**Answer.** [Groups](history/V1.md#v1-060) beat pairs.
-[Routes](history/V1.md#v1-059) change [width](history/V1.md#v1-058).
-[Readers](history/V1.md#v1-057) conflict.
-[Isolation](history/V1.md#v1-053) and
-[fixed forms](history/V1.md#v1-056) price returns.
-[Dense](history/V1.md#v1-054) ties change under
-[retiling](history/V1.md#v1-055).
-[Sums](history/V1.md#v1-052) help.
-[Maxima](history/V1.md#v1-051) fix an alphabet.
-[Releases](history/V1.md#v1-050) price returns.
-[Coding](history/V1.md#v1-049) prices side memory.
-
-[Panels](history/V1.md#v1-048) share preload.
-[Queries](history/V1.md#v1-047) share cost.
-[Orders](history/V1.md#v1-045) set packet traffic. [Source](history/V1.md#v1-044)
-can suffice. [A plan](../results.md#one-schedule-for-every-storage-cut)
-meets all cuts. [Late control](../results.md#when-an-address-can-replace-advance-information)
-uses disjoint omissions. [Compilation](../results.md#storage-and-traffic-in-one-program)
-prices prefixes. [Reads](history/V1.md#v1-046) pack.
+**Answer.** The required observations depend on the receiver
+and on when it becomes known. In a real linear model a
+[uniform fraction of recoverable gain](history/V1.md#v1-061)
+requires the same observation span as exact correction.
+At a matrix issue, [joint support](history/V1.md#v1-060)
+can separate two masks with identical pair overlaps. [Routing](history/V1.md#v1-059)
+changes the [width price](history/V1.md#v1-058). An ordinary
+[dense alternative](history/V1.md#v1-054) can tie, while
+[retiling](history/V1.md#v1-055) or a [fixed panel](history/V1.md#v1-056)
+can separate the choices.
 
 **Basis.** [Limited reconstruction](../results.md#limited-reconstruction),
-[final completion](../results.md#final-completion),
-[shared producer](../results.md#shared-matrix-producer),
 [finite codes](../results.md#finite-activation-codes),
-[score test](../results.md#score-observations),
-[routing law](../results.md#routing-and-retention),
-[read obligation](../results.md#collective-error),
-[successive cuts](../../notes/core/decision-memory-across-cuts.tex)
-and [groups](SERIES.md#information).
+[score observations](../results.md#score-observations) and
+[routing](../results.md#routing-and-retention) count the information
+that must cross a cut. [One schedule](../results.md#one-schedule-for-every-storage-cut)
+can meet several cuts. [Three readers](history/V1.md#v1-057)
+can defeat pairwise plans. The [group summary](SERIES.md#information)
+and [history](history/V1.md) preserve earlier controls on storage,
+orders, products and release.
 
-**Missing.** Transfer.
+**Missing.** Bound the gain still available in a trained graph
+under a realistic observation and issue budget.
 
-**Reviewed through.** [V1-060](history/V1.md#v1-060).
+**Reviewed through.** [V1-061](history/V1.md#v1-061).
 
 ## V2
 

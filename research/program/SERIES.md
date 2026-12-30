@@ -10,7 +10,8 @@ condition is necessary but does not itself give priority or authorize work.
 
 **Status.** consolidated
 
-**Conclusion.** [Products](history/V1.md#v1-049) and [lanes](history/V2.md#v2-197) price side memory.
+**Conclusion.** [Shared repair](history/V1.md#v1-061) can require every source.
+[Products](history/V1.md#v1-049) and [lanes](history/V2.md#v2-197) price side memory.
 [Reader directions](history/V2.md#v2-183) constrain replay.
 [Ordered responses](history/V2.md#v2-188) price approximate answers.
 [Late reads](history/V1.md#v1-043) can replace an early signal.
@@ -18,9 +19,7 @@ Separate cut minima may conflict. [Reader triples](history/V1.md#v1-057)
 can force a bank move even when all pairs fit.
 With independent candidate blocks, the [routing law](../results.md#routing-and-retention)
 also prices arbitrary binary route queries and exact finite codes.
-The [caching comparison and score bound](../results.md#score-observations)
-separate the receiver term from the cost of producing a request partition.
-A partial maximum can be costly.
+[Scores](../results.md#score-observations) cost work before the request is known.
 [Codes](../results.md#finite-activation-codes),
 [fusion](history/V1.md#v1-038) and [window labels](history/V1.md#v1-039)
 price reader distinctions.
