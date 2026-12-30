@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a static decoder shared by a few adjacent columns remove the need to inspect activations on the [trained projections](../applications.md#independent-fields-on-tinyvit)?
-- **Known.** Two sums suffice on the trace. The full adder ties the count. The [pair construction](../results.md#one-layout-for-several-projections) for special weights cannot be assumed on trained ones.
-- **Next.** Derive a compiler decision between a local static codec and the guarded path. Use the same signed input box, 512-byte return, integer weights and consumer. Charge the information needed to decode.
-- **Stop.** A static one-pass construction withdraws the issue-count case for dynamic control on that interface. A failed construction alone cannot establish that control is necessary.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the compiler remove the spatial issue gap by choosing its own linear forms?
+- **Known.** [Fixing the activation panel](../results.md#equal-activation-panels) separates the interfaces. [Free preparation](../results.md#staged-line-programs) leaves 23 through 26 ordinary issues unresolved. A [dense control](../applications.md#static-column-packets) already erased a different apparent need for adaptation.
+- **Next.** Price the dimension lost when two filter forms share one spatial direction. Permit arbitrary activation preparation. Seek an obstruction or a construction that explains when paying for two destinations matters.
+- **Stop.** If the unrestricted argument only repeats the projection bound, identify its precise failure before changing assumptions. Keep the existing results conditional on their stated interfaces.
 
 ## Questions for the defense
 
@@ -19,7 +19,7 @@
 | [V2 · Unity](ASSESSMENT.md#v2) | Final codes can pin words. | Handle nonlinear alternatives. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | TinyViT preserves the quantized logits. | Establish service cost. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
-| [V5 · Application](ASSESSMENT.md#v5) | A full port still has a limit. | Price decoder sharing. |
+| [V5 · Application](ASSESSMENT.md#v5) | Static pairs tie the guard. | Price routing and service. |
 
 ## From a fixed issue count to a device choice
 

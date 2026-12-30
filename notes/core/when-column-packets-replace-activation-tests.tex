@@ -1,0 +1,195 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{When column packets replace activation tests\\
+\large Certifying a split matrix return for all inputs}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A matrix engine with two independent halves can use them for
+different spatial terms of a convolution~\cite{spatial}.
+A dense projection instead needs the sum of two partial products
+for each output. Giving each half a narrow field can cause overflow.
+One response is to inspect activation magnitudes and schedule
+extra work when needed~\cite{guard}. We ask when sharing field
+capacity among outputs makes that inspection unnecessary at the
+same issue count.
+
+\section{What the receiver must recover}
+
+Fix an input order and a panel of $n$ output columns. Bank $b$
+owns a disjoint subset $I_b$ of input coordinates. Let $w_{ki}$
+be the integer weight at input $k$ and output $i$, and let $x_k$
+be the corresponding integer activation with $|x_k|\le A$.
+The receiver sums the partials $s_{bi}=\sum_{k\in I_b}w_{ki}x_k$
+before restoring scales and bias. The banks cannot exchange data.
+Varying one bank while fixing the others shows that distinct
+attainable vectors of partials for a group must be distinguishable
+in its message if no side information is available.
+
+Let $d_{bi}$ be the greatest common divisor of the absolute
+weights in this bank and column, using one for an all-zero set.
+The normalized magnitude sum $L_{bi}$ and a biased code $z_{bi}$
+satisfy
+\[
+ L_{bi}=\sum_{k\in I_b}|w_{ki}|/d_{bi},\qquad
+ z_{bi}=s_{bi}/d_{bi}+A L_{bi},\qquad
+ 0\le z_{bi}<M_{bi}=2A L_{bi}+1 .
+\]
+This follows from divisibility and the triangle inequality.
+A decoder restores $s_{bi}=d_{bi}(z_{bi}-A L_{bi})$.
+Our static control covers the Cartesian product of these intervals.
+It may include unattainable vectors.
+
+\paragraph{Example.}
+Set $A=127$ and assign 16 bits per field. For masses 300 and
+200 the intervals have sizes 76201 and 50801. The first is too
+large for its field. Passing the low 12 bits of each biased code
+separately leaves 19 and 13 high-digit possibilities. Their
+product, 247, fits the remaining eight bits. With only one high
+bit per field available to the joint encoder, the product would
+be $3\cdot 2>4$. The same grouping must also pass on the other
+bank.
+
+\section{Compile the least restrictive grouping the interface permits}
+
+Each column has $f$ bits per bank. Choose $r$ high bits to share,
+$0\le r\le f$, and put $U=2^{f-r}$. A group $G$ transmits the
+remainders $z_{bi}\bmod U$ separately. Its remaining $r|G|$ bits
+identify the tuple of high digits $\lfloor z_{bi}/U\rfloor$.
+The group partition is common to all banks. Radices can differ.
+
+\begin{theorem}
+For the stated interval product, a group fits exactly when
+\[
+   \prod_{i\in G} H_{bi}(r)\le 2^{r|G|}\quad
+   \text{for every bank } b,\qquad
+   H_{bi}(r)=\left\lceil M_{bi}/U\right\rceil .
+\]
+Feasibility is monotone in $r$. For groups of size at most two,
+the minimum number of columns left without a one-pass guarantee is
+\[
+  |D|-\max_{P}\sum_{\{i,j\}\in P}
+       \bigl(\mathbf 1_{i\in D}+\mathbf 1_{j\in D}\bigr),
+\]
+where $D$ contains columns failing alone and $P$ ranges over matchings
+of pairs passing the group test. If the panel must be issued together,
+exactly zero uncovered columns certifies one pass in this class.
+\end{theorem}
+
+\begin{proof}
+Set all remainders to zero. Every combination of high digits
+remains possible in the product, giving the lower bound even
+if the decoder sees the low bits. Conversely, in each bank
+initialize a packet index to zero and for each column multiply
+it by $H_{bi}$ and add the high digit. Reversing the operations
+with quotient and remainder recovers the digits. Each radix at
+most doubles when $r$ increases by one, so feasibility persists.
+Legal disjoint pairs are precisely matchings. A pair saves the
+failing singletons at its endpoints, and each uncovered column
+outside $D$ fits alone. This proves the formula.
+\end{proof}
+
+\paragraph{When ordering is fixed.}
+If the hardware can encode contiguous groups, let $F(j)$ be the
+smallest possible maximum group length covering the first $j$
+columns. With $F(0)=0$ and an empty minimum interpreted as infinity,
+\[
+ F(j)=\min_{\substack{0\le i<j\\\{i+1,\ldots,j\}\ \mathrm{fits}}}
+               \max\{F(i),j-i\}.
+\]
+Removing the last group of any cover gives a feasible prefix.
+Conversely appending this group to a minimizing prefix realizes
+the displayed cost. Multiplying legal-group inequalities shows
+that an infinite $F(n)$ rules out even a single full-panel
+envelope packet at this $r$.
+
+\paragraph{Limit of the converse.}
+Take two identical columns of mass 300 on one bank. Even at $r=16$
+the envelope product $76201^2$ exceeds $2^{32}$. Both partials
+are identical, so their true response set fits in 17 bits.
+Correlations may change the answer. Conversely two disjoint
+supports with independent complete intervals really do require
+the product. For example, on 128 inputs take two separate groups
+of 60 coefficients equal to five and one coefficient equal to one
+per column. Each mass is 301. With $A=127$ the unit coefficient
+fills the gaps between consecutive multiples of five. Each
+interval then has 76455 attainable values, too many for a pair
+of 16-bit fields even with arbitrary joint coding.
+
+\section{Decision on six trained projections}
+
+Reuse the six TinyViT-11M query, key and value projections
+from~\cite{guard}. Each has 256 inputs, divided equally, and
+768 outputs in six panels of 128. Activation codes run from
+$-127$ to $127$ and weight codes from $-7$ to $7$. All bank
+divisors equal one. The independent return offers
+$2\cdot128\cdot16$ bits per issue. Keep both the input order
+and the exact integer result fixed. In this order 576 of 4608
+columns need more than one field to cover their individual intervals. The earlier lower
+bound of 264 allowed separate input permutations per column.
+
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/94e915ffa08976fc57f4801306bd95d778d1f353/reports/statistics/2026-12-30-column-packets/README.md}{compiler audit}
+verified the weight codes against the original digests.
+It uses no new inference inputs. The following counts are
+for the whole box, including its unreachable combinations.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Shared bits & Failed fixed & Uncovered after & Panels failing & Peak active\\
+per field & pairs of 2304 & matching of 4608 & of 36 & pairs per panel\\
+\midrule
+1  & 525 & 456 & 30 & 11\\
+4  & 172 & 0   & 0  & 32\\
+16 & 120 & 0   & 0  & 28\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column describes the saved construction. The matching
+minimizes uncovered columns. It need not minimize active pairs.
+With no permutation, the largest $F(128)$ over the 36 panels
+is six at $r=4$ and four at $r=16$.
+
+\paragraph{Configuration and service.}
+For $r=4$, place at most 32 active pairs first and let the other
+columns bypass the joint encoder. Within each pair, order the
+digits separately per bank so the second radix is the smaller.
+It is at most 16 since the product is at most 256. A descriptor
+can reserve 64 enable bits, 128 seven-bit destinations and,
+per active pair and bank, two ten-bit masses ($L\le896$), one
+swap bit and four bits for the smaller radix minus one.
+Reserving the peak gives
+\[
+ 64+128\cdot7+32\cdot2(20+1+4)=2560\ \text{bits}.
+\]
+That is 320 bytes per 16384-byte weight panel, reusable across
+tokens. Sustaining one issue per tick may require 32 high-digit
+encodes and decodes per bank per tick. The bias must enter the
+partial sum before extracting the low bits and be removed before
+rescaling. Restore column order before the attention heads consume
+their coordinates. Configuration capacity alone does not provide
+that routing or service rate.
+
+\paragraph{Consequence.}
+On this interface both the static construction and the full adder
+tie the guarded issue count on the recorded inputs. The static
+construction extends that count to the entire signed code box. Comparing
+the guard with isolated fields alone overstates the reason to
+build a runtime test. Its remaining case depends on the price of
+joint arithmetic, routing and occasional recovery.
+
+\begin{thebibliography}{2}
+\bibitem{spatial} \textit{Recycling two banks between tile and
+panel orders.} Core note 141. Independent spatial returns.
+\bibitem{guard} \textit{How much activation mass fits one matrix
+return?} Core note 147. Magnitude bounds, trained projections
+and the independent-field control.
+\end{thebibliography}
+\end{document}

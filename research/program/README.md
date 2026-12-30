@@ -25,6 +25,8 @@ input swaps, return routing and the time of a correction bit.
 [An independent TinyViT test](../applications.md#independent-fields-on-tinyvit)
 transfers the decision to exact quantized projections. Two absolute
 sums admit all observed panels, matching a complete reduction.
+[Static joint fields](../applications.md#static-column-packets)
+recover that count without inspecting tokens.
 
 ### Can a final code require two independent returns?
 
