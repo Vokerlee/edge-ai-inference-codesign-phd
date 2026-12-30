@@ -15,6 +15,11 @@ enumerating all activation vectors. [One byte](../applications.md#one-byte-befor
 shows why the legal weight gains and the location of the encoder
 belong in the hardware comparison.
 
+[Following value errors through attention](../results.md#value-delivery-through-attention)
+changes the preferred route in [two trained blocks](../applications.md#value-delivery-in-the-final-attention-stage).
+The observed outputs still suffer large errors. This limits the
+use of a box criterion for selecting a deployed path.
+
 ### Which inputs should a group of lanes share?
 
 [The exact group price](../results.md#joint-support-of-a-matrix-issue)

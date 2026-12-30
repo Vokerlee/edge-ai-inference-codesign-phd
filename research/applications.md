@@ -8,6 +8,37 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Value delivery in the final attention stage
+
+[Reader criterion](results.md#value-delivery-through-attention) ·
+[TinyViT](../literature/papers/2022-wu-tinyvit.md) ·
+[Integer replay and probes](https://github.com/Vokerlee/tensor-inference-experiments/blob/7762f8a6519e874308d73274a24f4ed78d1044b6/reports/statistics/2026-12-30-value-delivery/README.md)
+
+Compare the two final 448-wide blocks with four issues per
+token for the value projection. Optimize common byte selection
+over all 1,576,575 whole-head partitions separately at each
+reader. Compare it with two retained weights per group of four
+and packed activation prefixes. Lower peak ratios are better.
+
+| Delivery | Block 0 value / projected | Block 1 value / projected |
+|---|---:|---:|
+| Common optimized separately | 39.13% / 39.43% | 39.42% / 39.64% |
+| Routed four bits | 29.23% / 39.69% | 29.32% / 39.78% |
+| Routed mixed by output | 28.58% / 39.13% | 28.67% / 39.23% |
+
+The common path wins narrowly at the projected reader only
+after reoptimization. Using 32 spare bytes for higher precision
+reverses that decision again. The hardware needs per-lane
+selection. The issue counts omit reordering and selector cost.
+
+The actual attention-output norm error for routed four bits
+against the dense quantized control is 28.94% on block 0 and
+199.00% on block 1 over the eight probes. The latter intervention
+changes seven top classes. The ratio of peak sums cannot predict
+this input-specific statistic. Preserve this failure when
+considering any correction. No general accuracy or timing
+claim follows.
+
 ## One byte before a difference
 
 [Minimax test and full example](results.md#precision-and-routing-at-a-vector-receiver)

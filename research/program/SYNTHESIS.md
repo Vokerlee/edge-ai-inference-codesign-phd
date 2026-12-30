@@ -51,6 +51,17 @@ can reverse that decision. The result requires fixed bin labels
 and a product input domain. It says nothing about data-dependent
 metadata shared among activations.
 
+## What did the reader prediction miss?
+
+[The exact head-mixture test](../results.md#value-delivery-through-attention)
+requires independent worst-case tokens. In [two trained blocks](../applications.md#value-delivery-in-the-final-attention-stage),
+moving the comparison past the output projection reversed the
+local decision. The observed norm ordering disagreed between
+blocks. The common path had to be optimized for each reader.
+The prediction establishes a change of decision under a stated
+criterion. It cannot certify typical quality. Any repair must
+account for the scores actually mixing the value errors.
+
 ## Which graph information is lost by counting pairs?
 
 The [pointwise criterion](../results.md#joint-support-of-a-matrix-issue)

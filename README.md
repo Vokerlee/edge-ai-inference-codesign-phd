@@ -65,6 +65,10 @@ sum is omitted, refining the rest can increase the worst final error.
 [A one-byte comparison](research/applications.md#one-byte-before-a-difference)
 identifies when changing weights or moving a sum changes the choice.
 
+[On two trained attention blocks](research/applications.md#value-delivery-in-the-final-attention-stage)
+the preferred route changes after the output projection. That
+worst-case comparison alone did not protect the measured outputs.
+
 [Pointwise layers](research/results.md#joint-support-of-a-matrix-issue)
 can even have identical pairwise overlaps on both sides and require
 different issue rates. [Retaining 24 inputs](research/applications.md#reusing-one-strip-on-half-the-columns)

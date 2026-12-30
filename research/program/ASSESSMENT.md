@@ -92,38 +92,32 @@ trained graph with multiple readers and a physical route.
 
 ## V3
 
-**Answer.** [Swin2SR](history/V3.md#v3-033) excludes pairs.
-[TinyViT](history/V3.md#v3-032) ties a merged sum.
-[Paired service](history/V3.md#v3-030) meets a steady interval.
-[Expansion](history/V3.md#v3-022) hides an update. [Context](history/V3.md#v3-021)
-separates placements. A [decoder](history/V3.md#v3-020) excludes
-a store after skip and ReLU. [Geometry](history/V3.md#v3-019)
-was known. [Slack](history/V3.md#v3-031) still forces tap rank.
+**Answer.** A predicted [change of input route](history/V3.md#v3-034)
+holds at two trained attention readers under independent mixtures.
+One block still loses seven of eight decisions. On [Swin2SR](history/V3.md#v3-033)
+the complete-pair obstruction survives regrouping but irregular rates
+remain open. [Earlier TinyViT returns](history/V3.md#v3-032)
+tie a static alternative. [Slack](history/V3.md#v3-031) need not
+remove a rank obstruction.
 
-**Basis.** [Four paths](../applications.md#activation-transfer)
-and the [matrix test](../results.md#activation-effects-with-quantized-weights).
-The [trained SDXL suffix](../applications.md#trained-terminal-test)
-excludes 3 MiB for BF16 without replay on its operator domain.
+**Basis.** The [SDXL suffix](../applications.md#trained-terminal-test)
+excludes 3 MiB without replay for BF16 on its operator domain.
 [Clipped bytes](../results.md#replay-control) exclude only 2 MiB.
 [Video](../applications.md#temporal-projection) preserves the step.
-[Receiver limits](history/V3.md#v3-007) restrict transfer.
-
-[Issue search](../results.md#staged-operands),
-[finite service](../applications.md#finite-projection) and
+[Four paths](../applications.md#activation-transfer),
+[receiver limits](history/V3.md#v3-007) and
 [activation packets](../applications.md#activation-packets)
-test compiler scheduling.
+test transfer across readers and service constraints.
 [SANA gates](../results.md#gate-dependent-choice) can stay fixed
 within a block. [LTX](../applications.md#trained-filter-control)
-needs no guard in its control.
+needs no guard in its control. [Paired service](history/V3.md#v3-030)
+meets a steady interval. The [history](history/V3.md) preserves
+earlier controls, ties and counterexamples.
 
-[Join](history/V3.md#v3-025) and [BF16](history/V3.md#v3-026) pass.
-[Cache](history/V3.md#v3-027) limits [service](history/V3.md#v3-024).
-[Exact](history/V3.md#v3-028) and [narrow](history/V3.md#v3-029)
-can lose.
+**Missing.** A useful device decision with measured quality
+and credible service under actual mixtures.
 
-**Missing.** Device advantage.
-
-**Reviewed through.** [V3-033](history/V3.md#v3-033).
+**Reviewed through.** [V3-034](history/V3.md#v3-034).
 
 ## V4
 

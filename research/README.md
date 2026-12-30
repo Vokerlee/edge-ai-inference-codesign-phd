@@ -9,6 +9,10 @@ are linked by the downstream operation. In a
 [one-byte comparison](applications.md#one-byte-before-a-difference)
 an extra bit can raise the error of a fixed partial computation.
 
+[Independent attention mixtures](results.md#value-delivery-through-attention)
+give an exact comparison on a larger domain. [Two TinyViT blocks](applications.md#value-delivery-in-the-final-attention-stage)
+show why local value error and the actual reader can disagree.
+
 [Joint support](results.md#joint-support-of-a-matrix-issue)
 determines when one activation vector serves all lanes of a
 pointwise projection. [Two matched masks](applications.md#reusing-one-strip-on-half-the-columns)

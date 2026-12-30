@@ -130,6 +130,7 @@ Step 152 tests filter factors on the trained Swin2SR convolution before pixel sh
 Step 153 derives an exact group price for a pointwise layer. Equal pairwise overlaps on both sides can hide the need to retain inputs.
 Step 154 derives when keeping several weight panels resident prevents repeated loads. It prices the activation lifetime, bank copies and a competing port.
 Step 155 prices precision and the omission of terms together after a vector reader. Changing a gain or moving a sum across the bus can reverse the decision.
+Step 156 follows the activation decision through attention. The preferred input path changes after the output projection in two trained blocks.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -373,6 +374,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 153. [Joint support and a retained activation strip](core/joint-support-and-a-retained-activation-strip.pdf) · [TeX](core/joint-support-and-a-retained-activation-strip.tex) | A common-input criterion, an issue gap that grows with the number of sites and a tight 24-byte alternative on constructed masks. |
 | 154. [Weight residency for retained activations](core/weight-residency-for-retained-activations.pdf) · [TeX](core/weight-residency-for-retained-activations.tex) | A source assignment sets the resident panel count at bounded record capacity. On the constructed layer a second read path ties the retained design. |
 | 155. [Precision and routing at a vector receiver](core/precision-and-routing-at-a-vector-receiver.pdf) · [TeX](core/precision-and-routing-at-a-vector-receiver.tex) | A finite minimax test for additive decoders. More precise retained terms can increase the downstream error of a fixed partial sum. |
+| 156. [Value delivery through attention](core/value-delivery-through-attention.pdf) · [TeX](core/value-delivery-through-attention.tex) | Exact peak ratios over independent head mixtures, optimal common delivery in whole-head panels and a disagreement on real inputs. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

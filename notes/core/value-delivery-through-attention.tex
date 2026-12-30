@@ -1,0 +1,193 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\abs}[1]{\left|#1\right|}
+\setlength{\emergencystretch}{2em}
+\title{Value delivery through attention\\
+\large When the reader changes a matrix input choice}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A matrix unit can supply the same activation coordinates to all
+output lanes, or deliver packed codes and let each lane select
+its own subset. The value projection in an attention block gives
+one decision criterion. A second criterion follows the values
+through the mixing of tokens and the output projection. Both
+can be computed exactly on an enlarged activation domain without
+enumerating all tokens or assuming a distribution of input errors.
+
+\section{An exact test under independent head mixtures}
+
+For head $h=1,\ldots,H$ let $V_h$ be its value matrix and
+$P_h$ its columns of the output projection. At one query token
+the desired output is
+\[
+             y=\sum_{h=1}^H\sum_{t=1}^T
+                    \alpha_{ht} P_h V_h x_t .
+\]
+Each $x_t$ is an independent choice from the same product of
+centered uniform grids. All heads see that token. The mixing
+weights are nonnegative and sum to one over $t$ for each head.
+They are held identical across implementations. Biases common
+to both programs cancel. Score computation is outside the cut.
+
+An implementation uses matrices $Z_h$ and selected activation
+prefixes. For head $h$ and component $i$ let $R_i$ be the
+input radius and $r_{hi}$ the residual radius inside a bin.
+When $p$ original bits describe the odd integers from
+$-(2^p-1)$ to $2^p-1$, keeping $b$ bits gives $r=2^{p-b}-1$.
+Write $u_{ht}$ for the bin midpoint vector used instead of $x_t$.
+The implementation substitutes $P_h Z_h u_{ht}$ for $P_h V_h x_t$.
+All codes and routes are fixed before the input arrives.
+
+\begin{theorem}
+Allow an arbitrary probability vector for each head. If $T\ge H$,
+the exact peak absolute error at output coordinate $j$ is
+\[
+ E_j=\sum_{h,i}
+ \left(
+ r_{hi}\abs{(P_h V_h)_{ji}}+
+ (R_i-r_{hi})\abs{(P_h(V_h-Z_h))_{ji}}
+ \right).
+\]
+\end{theorem}
+\begin{proof}
+A head has the indicated componentwise bound by the endpoint
+argument of~\cite{codes}. A convex combination of its token
+responses has the same bound. For a fixed $j$, assign each head
+a distinct token. Choose the signs of the midpoint and residual
+endpoints independently on that token to maximize the positive
+error for that head. Assign unit mass to the chosen token.
+This attains the sum without imposing conflicting inputs on
+different heads. With strictly positive weights allowing limits
+at every vertex the statement concerns a supremum.
+\end{proof}
+
+Actual attention scores may be linked across heads or depend on
+the activations. The upper bound survives such restrictions if
+the same scores are used. Attainability need not survive. For
+example, two equal values with opposite output coefficients cancel
+under equal mixtures but can differ under distinct mixtures.
+
+\section{An optimized common-input baseline}
+
+Use the sum of the coordinate peaks divided by the sum of
+the corresponding dense peak magnitudes. This is a relative
+measure of worst absolute responses. Different output coordinates
+may have different maximizing inputs. It is not the maximum of
+a summed sample error. At the value reader define
+$c_{hi}=\sum_k |(V_h)_{ki}|$, and at the projected reader define
+$c_{hi}=\sum_j |(P_hV_h)_{ji}|$.
+
+For a group of whole heads $G$ assigned to one common issue,
+choose up to $K$ input coordinates. Each missing coordinate
+costs $\sum_{h\in G}R_i c_{hi}$ and each supplied full code
+can realize zero error on that coordinate. Keep the $K$ largest
+costs. This is optimal even if the surviving weights are refitted
+within the linear model. Denote the resulting loss by $L(G)$.
+For remaining heads $S$, $p$ issues and at most $g$ heads per issue,
+the optimum obeys
+\[
+ F(S,p)=\min_{\substack{\varnothing\ne G\subseteq S,\ \min S\in G\\
+                          |G|\le g}}
+          \{L(G)+F(S\setminus G,p-1)\}.
+\]
+The empty set costs zero at zero issues and impossible states
+have infinite cost. Every unordered partition has one group
+containing the first remaining head. This proves the recurrence.
+The optimum is for a class in which a head cannot split across panels.
+
+For routed fields, keep the mask $Z_h$ fixed. From the theorem
+the saving for an upgrade is the reduction in radius times
+\[
+          \sum_{h,j}
+       \left(\abs{(P_hV_h)_{ji}}-\abs{(P_h(V_h-Z_h))_{ji}}\right)
+\]
+when every head uses the new width. For equal-size groups
+of upgrades sum this saving within each group and select the
+largest positive totals that fit. At the value reader apply
+the same calculation without the output matrix.
+
+\section{Two trained blocks}
+
+The \href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/6dbd08162d4a4b435e5c99bab2568a8201302eba/data/value-delivery-20261230/README.md}{fixed comparison}
+uses both 448-wide final attention blocks of TinyViT-11M~\cite{tiny}
+with 49 tokens and 14 heads of 32 rows. Code each value row
+to signed magnitude seven, fold its scale into the output
+projection and code that projection to signed magnitude 127.
+The operators are derived from trained weights. The new integer
+formats and pruning are interventions, not properties of the
+checkpoint.
+
+The reference uses all 448 byte codes. An issue supplies at
+most 256 bytes to 128 lanes with 256 terms each. A conventional
+dense two-chunk reduction per panel takes eight issues. All
+in-budget candidates below use four panels. The common path
+selects 256 full bytes. The recurrence covers 1,576,575
+admissible unordered partitions. The routed path keeps the
+two greatest absolute weight codes in every group of four,
+separately for every row, and sends all four-bit prefixes in
+224 bytes. The remaining 32 bytes can upgrade sixteen groups
+of four inputs to eight bits. The routed path needs 112
+pair selections per lane with six possible pairs each.
+Static indices, selection and activation rearrangement are
+real costs. Only the value product is counted here.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Block 0, peak ratio (\%)} &
+\multicolumn{2}{c}{Block 1, peak ratio (\%)}\\
+Delivery and selection & Value & Projected & Value & Projected\\
+\midrule
+Common by value     & 39.1310 & 39.7120 & 39.4245 & 39.8959\\
+Common by output    & 39.4252 & 39.4250 & 39.6649 & 39.6428\\
+Routed four bits    & 29.2314 & 39.6908 & 29.3205 & 39.7834\\
+Mixed by value      & 28.5762 & 39.1332 & 28.6717 & 39.2311\\
+Mixed by output     & 28.5800 & 39.1311 & 28.6731 & 39.2278\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Both predictions hold. Routed four-bit inputs beat the best
+common path at the value reader. Optimizing the common plan
+for the output instead reverses this comparison after projection
+in both blocks. The difference is small. If the common plan is
+left at its value optimum, the reversal disappears. Upgrading
+fields reverses the order again. Choosing upgrades by the output
+instead of the values improves the projected ratio by less than
+0.004 percentage points. The spare bytes matter more here than
+this change of objective.
+
+\paragraph{Observed inputs.}
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/7762f8a6519e874308d73274a24f4ed78d1044b6/reports/statistics/2026-12-30-value-delivery/README.md}{archive}
+contains the operator bytes, exact replay and isolated interventions
+on eight unlabelled images. Compare the norm of the concatenated
+attention-output error with the norm of the dense quantized
+reference. For block 0 the common plan optimized for the output
+gives 47.55\% and routed four bits give 28.94\%. For block 1
+the same numbers are 137.90\% and 199.00\%. The latter path
+changes seven of eight top classes against the dense control.
+
+These norms and the peak ratios have different denominators
+and measure different properties. The test rejects a deployment
+inference from either the local value criterion or the full-box
+comparison. It does not evaluate classification accuracy or
+measure an accelerator speedup. A stronger approximation must
+identify which part of the error the actual mixtures preserve.
+
+\begin{thebibliography}{2}
+\bibitem{codes} \textit{Precision and routing at a vector receiver.}
+Core note 155. Endpoint signs and omission costs.
+\bibitem{tiny} K.~Wu et al.
+\href{https://arxiv.org/abs/2207.10666v1}{TinyViT: Fast Pretraining
+Distillation for Small Vision Transformers}, 2022.
+\href{https://github.com/huggingface/pytorch-image-models/blob/v1.0.22/timm/models/tiny_vit.py}{Implementation}
+and \href{https://huggingface.co/timm/tiny_vit_11m_224.dist_in22k_ft_in1k/tree/47df2afc2abd1405d5917a6ceabf9b921ca3d5ad}{checkpoint}.
+\end{thebibliography}
+\end{document}
