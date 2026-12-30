@@ -149,9 +149,9 @@ need timely ports and live sums elsewhere.
 [Order](history/V3.md#v3-021) uses [readers](history/V3.md#v3-022),
 [sums](history/V5.md#v5-027), [fusion](history/V2.md#v2-194)
 and [timing](history/V1.md#v1-047).
-[Early work](derivations/early-matrix-work.md) trades
+[Timing](derivations/early-matrix-work.md) trades
 [repair](history/V2.md#v2-195) for [service](history/V5.md#v5-029).
-[Early filtering](history/V2.md#v2-198) can lose to
+[Filtering](history/V2.md#v2-198) can lose to
 [padding](history/V4.md#v4-033) or [caching](history/V3.md#v3-027).
 [Releases](history/V1.md#v1-050) and [scale](history/V5.md#v5-034)
 price rows. [Replay](history/V3.md#v3-028) challenges
@@ -160,10 +160,11 @@ aids [mixing](history/V2.md#v2-200) yet loses on
 [finite words](history/V3.md#v3-029).
 
 [Isolation](derivations/spatial-decision.md) works with
-[slack](history/V3.md#v3-031) for stationary filters.
+[slack](history/V3.md#v3-031) for fixed filters.
 [Dense tiles](history/V1.md#v1-054) can tie.
 [Retiling](history/V1.md#v1-055) and
-[equal panels](history/V1.md#v1-056) separate. [Pooling](history/V5.md#v5-041) can preserve this.
+[equal panels](history/V1.md#v1-056) separate. [Pooling](history/V5.md#v5-041) can too.
+[Tap ranks](history/V1.md#v1-058) fix width.
 
 **Basis.** [Coupled errors](history/V2.md#v2-171),
 [service](history/V2.md#v2-184),
@@ -183,6 +184,6 @@ aids [mixing](history/V2.md#v2-200) yet loses on
 may need links. [Pooling](history/V5.md#v5-039) or
 [pairs](history/V5.md#v5-042) can help.
 
-**Limit.** Schedules may overprice. Data guided design.
+**Limit.** Data guided design. Costs may vary.
 
-**Reopen when.** A receiver or [service order](derivations/producer-order-decision.md) changes the baseline.
+**Reopen when.** A reader or [order](derivations/producer-order-decision.md) changes cost.

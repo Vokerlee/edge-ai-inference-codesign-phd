@@ -46,6 +46,12 @@ gives a separate test for position-dependent programs.
 
 ### Can a larger convolution window remove a hardware advantage?
 
+[One return per site](research/results.md#one-return-per-position)
+has an exact width threshold even when the compiler chooses its
+own input transforms. A [64-channel construction](research/applications.md#free-preparation-at-64-channels)
+separates the interfaces. The guaranteed margin depends on how
+many input regions are independent.
+
 [Two independent returns](research/results.md#spatial-directions-per-issue)
 separate matrix issue counts on small patches. Dense windows
 can share pixels. A [trained width certificate](research/results.md#dense-filtering-widths)

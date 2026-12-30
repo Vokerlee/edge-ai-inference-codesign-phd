@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the compiler remove the spatial issue gap by choosing its own linear forms?
-- **Known.** [Fixing the activation panel](../results.md#equal-activation-panels) separates the interfaces. [Free preparation](../results.md#staged-line-programs) leaves 23 through 26 ordinary issues unresolved. A [dense control](../applications.md#static-column-packets) already erased a different apparent need for adaptation.
-- **Next.** Price the dimension lost when two filter forms share one spatial direction. Permit arbitrary activation preparation. Seek an obstruction or a construction that explains when paying for two destinations matters.
-- **Stop.** If the unrestricted argument only repeats the projection bound, identify its precise failure before changing assumptions. Keep the existing results conditional on their stated interfaces.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does [the width obstruction](../results.md#one-return-per-position) survive when only the clipped output within a code matters?
+- **Known.** Free transforms still separate 64-channel spatial programs for exact dots. [Position-dependent alternatives](../results.md#position-dependent-affine-programs) under tolerance were tested on a single tile.
+- **Next.** Seek a condition for all changes of spatial basis, allowing error across positions, channels and independent blocks. Price the joint response at the actual numerical receiver.
+- **Stop.** A stable width obstruction or a feasible lower-rank competitor decides the case. A test of errors on another trace cannot decide the universal condition.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Shared placement can fail jointly. | Price other representations. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Tap ranks fix the one-return width. | Price shared coefficients. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Final codes can pin words. | Handle nonlinear alternatives. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | TinyViT preserves the quantized logits. | Establish service cost. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |

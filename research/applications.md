@@ -8,6 +8,35 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Free preparation at 64 channels
+
+[Width theorem](results.md#one-return-per-position) ·
+[32-direction identity](results.md#ordinary-dense-blocks) ·
+[Comparison with staging](results.md#staged-line-programs)
+
+Use a 256-byte activation issue with 128 output coordinates.
+One feature may mix any pixels of one channel. Take 64 independent
+channels of a valid 3×3 convolution with nine independent tap rows
+per channel. With magnitude-seven inputs and weights, two ordinary
+directions of the earlier construction fit each issue. Two residues
+modulo 65535 fit the 512-byte return. The inverse needs only division
+by powers of two in the ring and the direct result is in range.
+
+| Geometry of N complete 4×4 blocks | Ordinary lower bound | Split schedule |
+|---|---:|---:|
+| Independent inputs | 16N + ceil(5N/4) | 16N |
+| One connected window region | 16N + 2 | 16N |
+
+No prescribed activation forms are required for the lower bound.
+It applies to real linear reconstruction, or to the same modular
+identity with tap ranks modulo 257. The constructed banks admit
+both. At 29–64 full-rank channels, the deadline of one issue
+per site separates the interfaces. Up to 28 channels direct
+window packing suffices. At 64 channels, unrestricted mixing
+within two groups of 32 also suffices over a field if all that
+preprocessing is free. The argument does not price this work,
+weight traffic, inverse service or device time.
+
 ## Static column packets
 
 [Rule](results.md#compiling-shared-column-fields) ·

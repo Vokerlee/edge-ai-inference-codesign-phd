@@ -7,6 +7,36 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## One return per position
+
+[Proof](../notes/core/when-one-return-per-position-is-possible.pdf) · [TeX](../notes/core/when-one-return-per-position-is-possible.tex) ·
+[Byte-port decision](applications.md#free-preparation-at-64-channels) ·
+[Fixed preparation](#equal-activation-panels)
+
+Allow arbitrary scalar features within each input group. One
+issue sends its output vector in one common spatial direction.
+At exactly as many issues as independent output positions,
+the directions form a basis. For every candidate dual row,
+sum the ranks of its responses to the input groups. The
+least width at which affordable rows span is necessary and
+sufficient over a field with free preparation.
+
+For a valid convolution on free pixels, every nonzero dual
+row has the same cost R, the sum of the tap matrix ranks.
+If m origins have b independent window components, a port
+with K slots needs at least m − b + ceil(bR/K) ordinary issues.
+Eliminate m − b directions, leaving one normalized coordinate
+on the first window of each component. Earlier taps enter
+triangularly, preserving b copies of every group rank.
+This allows arbitrary cross-component fusion and slot allocation.
+
+At 128 channels and K = 256 the result does not exclude a tie
+at 26 issues per independent block. Even **all** spatial rank
+projections together admit a list of 25 directions built from
+geometric progressions. They do not provide common coefficient
+vectors for those directions. A proof must price that compatibility
+or add a different constraint.
+
 ## Compiling shared column fields
 
 [Proof](../notes/core/when-column-packets-replace-activation-tests.pdf) · [TeX](../notes/core/when-column-packets-replace-activation-tests.tex) ·

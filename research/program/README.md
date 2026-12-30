@@ -79,6 +79,13 @@ preserve direct four-bit weight choices but can lose with free precision.
 
 ### Can software replace a second accumulator output?
 
+[At one issue per position](../results.md#one-return-per-position)
+count the tap rank in each set of channels that can mix before
+the matrix engine. The sum is the exact minimum ordinary width
+over a field. [The same byte port](../applications.md#free-preparation-at-64-channels)
+can therefore need two destinations at 64 independent channels
+and admit one with free 32-channel mixing.
+
 [Spatial correlation](../results.md#spatial-directions-per-issue)
 requires ten or eleven ordinary issues versus eight split for
 one patch. For a dense strip the obstruction weakens.
