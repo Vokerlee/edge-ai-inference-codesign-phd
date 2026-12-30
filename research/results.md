@@ -7,6 +7,20 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Reusing one rounded record through gated updates
+
+[Proof](../notes/core/reusing-one-error-through-gated-updates.pdf) · [TeX](../notes/core/reusing-one-error-through-gated-updates.tex) ·
+[One use](#joint-precision-for-a-recurrent-stereo-update)
+
+A context value is rounded once. At every use it shifts the same two
+logits. Given external control signals, the surviving weight of each
+candidate changes by a ratio that decreases with age. Comparing upper
+tails of these ratios gives the exact worst state deviation over all
+horizons. With a gate shift alone the first-order sensitivity in a
+unit interval rises from 1/4 to 1/e. With both shifts present even
+the smaller one matters for the uniform guarantee. A scalar feedback
+example defeats every small-error bound based on the record alone.
+
 ## Joint precision for a recurrent stereo update
 
 [Proof](../notes/core/joint-precision-for-a-recurrent-stereo-update.pdf) · [TeX](../notes/core/joint-precision-for-a-recurrent-stereo-update.tex) ·

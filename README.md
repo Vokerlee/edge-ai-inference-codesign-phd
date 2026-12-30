@@ -9,7 +9,7 @@ to record an answer.
 
 ### Which responses must survive fusion?
 
-[Branch errors](research/results.md#when-activation-errors-meet-again) can reinforce or cancel. [Moving sensitivity](research/results.md#the-memory-cost-of-moving-sensitivity) prices delayed outputs. [Stereo updates](research/applications.md#retained-context-for-a-stereo-update) expose a coupled precision choice.
+[Branch errors](research/results.md#when-activation-errors-meet-again) can reinforce or cancel. [Moving sensitivity](research/results.md#the-memory-cost-of-moving-sensitivity) prices delayed outputs. [Stereo updates](research/applications.md#retained-context-for-a-stereo-update) couple precision to [reuse](research/applications.md#retention-across-repeated-updates).
 
 [Column multiplicities](research/results.md#column-multiplicities-and-one-pass-activation-quantization)
 can set the memory cost when a peak selects the quantization step.

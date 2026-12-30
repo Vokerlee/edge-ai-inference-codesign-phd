@@ -127,17 +127,15 @@ the dispatch choice takes time that the schedule cannot hide.
 **Status.** consolidated
 
 **Conclusion.** Match a [graph family](METHODS.md#certifying-choices-for-the-family)
-to a device through the responses it must deliver. Equal operation
-counts, or even equal scalar and unrestricted block ranks, can miss
-a [change of destination](history/V4.md#v4-041) forced by a bounded
-operand. A compiler can sometimes [retile](history/V1.md#v1-055)
-or [recompute](history/V1.md#v1-054) to remove that requirement.
-[Pairing guarantees](history/V2.md#v2-227) require both the source
-incidence and the permissions to group requests.
+by required responses. Equal ranks can hide a
+[destination change](history/V4.md#v4-041) due to bounded operands.
+[Retiling](history/V1.md#v1-055) or [recomputation](history/V1.md#v1-054)
+may avoid it. [Pairing](history/V2.md#v2-227) depends on source
+incidence and permitted groups.
 [Finite panels](history/V4.md#v4-042) can force a field width even
 if the compiler can choose arbitrary weight codes.
 [Layers](history/V3.md#v3-041) can reverse a grid choice.
-[Joint gates](history/V4.md#v4-045) save bits but [drift](history/V3.md#v3-044) can increase.
+[Joint gates](history/V4.md#v4-045) save bits. [Reuse](history/V2.md#v2-236) has a sharp law until feedback, relevant to [drift](history/V3.md#v3-044).
 
 **Basis.** [Graph conditions](../../notes/supporting/graphs-preserving-resource-requirements.tex)
 and [device comparison](METHODS.md#when-one-graph-can-represent-another-in-a-device-comparison)

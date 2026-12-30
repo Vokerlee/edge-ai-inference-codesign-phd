@@ -1,0 +1,238 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+
+\newcommand{\sig}{\sigma}
+\title{Reusing one rounded record through gated updates}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A matrix product computed once may supply a bias to every
+step of a recurrent network. Rounding the stored bias changes
+each update in the same direction in logit space. Can a memory
+controller select the precision once, independently of how often
+the network will read the record? A one-step calculation
+\cite{pair} cannot answer this question. In a stereo example
+\cite{stereo} the ordering by local error even reversed on
+the final disparity maps. We separate two effects mathematically.
+The first is repeated use with the other inputs held fixed.
+The second is a change in those inputs via feedback.
+
+\section{A state with external control signals}
+
+Let $\sig(u)=(1+\exp(-u))^{-1}$. In the original state units,
+a scalar update retains a fraction $1-z$ of $h\in[-1,1]$
+and adds $z$ times a candidate $\tanh(v/2)$. In units
+$w=(h+1)/2$, write the chronological recurrence as
+\[
+  w^+=(1-z)w+zq,\qquad z=\sig(u),\qquad q=\sig(v).
+\]
+The two runs start at the same $w_0\in[0,1]$. At every step
+the first uses arbitrary real external signals $(u,v)$ and
+the second uses $(u+\alpha,v+\beta)$. The shifts are fixed
+throughout. For errors in the gate bias and the pre-tanh bias,
+respectively, $\alpha$ is the first error and $\beta$ is twice
+the second. The only state dependence allowed so far is the
+explicit term $(1-z)w$.
+
+Let $D_T$ denote the supremum of the absolute difference in $w$
+after $T\ge1$ steps, over those signals and the common initial
+state. Multiply by two to recover the error in $h$. Interchanging
+the runs reverses both shifts. Complementing the states and
+candidates reverses just the second. Hence we may take
+$a=|\alpha|$, $b=|\beta|$, $A=e^a$, $B=e^b$ and shifts $+a,+b$.
+For this orientation it suffices to maximize the second state
+minus the first. Indeed the opposite difference is equivalent
+under complementation to a positive difference with shift $-b$,
+which cannot improve it by monotonicity of the second state in
+all its candidates.
+
+\section{What the surviving weights reveal}
+
+Index the steps in reverse, with $i=1$ the newest. A candidate
+at step $i$ receives final weight $p_i$ in the first run. Write
+\[
+ s_0=1,\quad s_i=\prod_{j=1}^i(1-z_j),\quad
+ p_i=s_{i-1}-s_i,\quad p_{T+1}=s_T .
+\]
+The last mass belongs to the initial state. Use primes for the
+second run. Since $z'_j=A z_j/(1+(A-1)z_j)$, the ratios of
+the surviving weights satisfy
+\[
+ s'_i=\frac{s_i}{\prod_{j=1}^{i}(1+(A-1)z_j)},\qquad
+ L_i=\frac{p'_i}{p_i}
+ =\frac{A}{\prod_{j=1}^{i}(1+(A-1)z_j)},\quad
+ L_{T+1}=\frac{s'_T}{s_T}=\frac{L_T}{A}.
+\]
+Thus $L_i$ is nonincreasing with age. For any $L\ge0$ define
+\[
+ \phi_B(L)=\max_{0\le q\le 1}
+ \left(\frac{LB q}{1+(B-1)q}-q\right).
+\]
+This is convex as a maximum of affine functions of $L$. For
+$B=1$ it is $(L-1)_+=\max(0,L-1)$. For $B>1$ the derivative
+in $q$ is $LB/(1+(B-1)q)^2-1$. Checking its zero and the two
+endpoints gives
+\[
+ \phi_B(L)=
+ \begin{cases}
+ 0& L\le 1/B,\\
+ (\sqrt{BL}-1)^2/(B-1)&1/B<L<B,\\
+ L-1&L\ge B.
+ \end{cases}
+\]
+With fixed gates, each external candidate maximizes its own
+contribution independently. Endpoints are approached by finite
+logits. The initial contribution is nonpositive and can be zero.
+Consequently the finite problem reduces exactly to
+\begin{equation}\label{eq:finite}
+ D_T(a,b)=\sup_{0<z_1,\ldots,z_T<1}
+           \sum_{i=1}^{T}p_i\phi_B(L_i).
+\end{equation}
+For $a=0$ this gives $D_T(0,b)=\phi_B(1)=\tanh(b/4)$
+by letting the latest gate approach one.
+
+\section{An exact horizon law for a gate error}
+
+\begin{theorem}
+For $a>0$ and an unperturbed candidate,
+\[
+ D_T(a,0)=\frac{(A^{T/(T+1)}-1)^{T+1}}{(A-1)^T}.
+\]
+\end{theorem}
+\begin{proof}
+The indices with $L_i>1$ form a prefix. Its excess mass is
+$\max_{0\le i\le T}(s_i-s'_i)$. For fixed $s_i$ the numbers
+$t_j=-\log(1-z_j)$ in this prefix have fixed sum. The logarithm
+of each denominator factor is
+$\log(A-(A-1)e^{-t_j})$, concave for $t_j\ge0$.
+Jensen's inequality minimizes $s'_i$ at equal $t_j$.
+Extending a shorter prefix with gates approaching zero shows
+that the largest possible prefix excess is attained in the
+limit or exceeded by optimizing the full length. With common
+one-step retention $s$, maximize
+\[
+ F(s)=s^T-\left(\frac{s}{A-(A-1)s}\right)^T,\qquad 0\le s\le1 .
+\]
+Its derivative is $Ts^{T-1}(1-A/(A-(A-1)s)^{T+1})$.
+Substitution of the maximizer $s=(A-A^{1/(T+1)})/(A-1)$
+proves the formula. Taking all candidates close to one and the
+initial state zero realizes this excess arbitrarily closely.
+\end{proof}
+The first-order coefficient at $a=0$ is $(T/(T+1))^{T+1}$.
+It increases from $1/4$ to $1/e$. Even a very long externally
+controlled sequence has a bounded sensitivity to a gate shift.
+
+\section{An exact test for an arbitrary number of uses}
+
+\begin{theorem}
+Over all finite horizons,
+\[
+ D_\infty(a,b):=\sup_{T\ge1}D_T(a,b)
+      =\int_0^1\phi_B(A s^{A-1})\,ds .
+\]
+For $a>0$, $D_\infty(a,0)=(1-1/A)A^{-1/(A-1)}$.
+For $a,b>0$ the joint value strictly exceeds both
+$D_\infty(a,0)$ and $D_\infty(0,b)$.
+\end{theorem}
+\begin{proof}
+The case $a=0$ was computed above. For $a>0$, convexity gives
+$(1-z)^{-(A-1)}\ge1+(A-1)z$, so $s'_i\ge s_i^A$.
+Form the increasing step function $L(s)=L_i$ on
+$(s_i,s_{i-1}]$ with $L=L_{T+1}$ on $[0,s_T]$. At every knot,
+\[
+ \int_{s_i}^1 L(s)\,ds=1-s'_i\le1-s_i^A
+             =\int_{s_i}^1 A s^{A-1}\,ds .
+\]
+Both totals are one. Between knots the left tail integral is
+affine and the right one concave, so the inequality holds at
+every threshold.
+
+This is the integrated quantile test for convex order
+\cite{order}. To see directly why it suffices, for an increasing
+function $g$ and any $c$ the integral of $(g-c)_+$ is the
+maximum over $x\in[0,1]$ of $\int_x^1 (g(s)-c)\,ds$.
+Thus every such hinge has smaller or equal integral for $L$
+than for $A s^{A-1}$. An affine function has equal integrals.
+A convex piecewise linear function is affine plus a nonnegative
+sum of hinges. Uniform interpolation on $[0,A]$ gives the same
+comparison for $\phi_B$. Including the initial mass in this
+integral only adds a nonnegative term to~\eqref{eq:finite}.
+
+For sharpness take all $z_i=T^{-1/2}$ for $T\ge2$.
+Then $s_T\to0$. For fixed $s>0$ the right and left endpoints
+of its interval tend to $s$. On that interval $L(s)=A s_i^{d_T}$
+with $d_T=-\log(1+(A-1)T^{-1/2})/\log(1-T^{-1/2})\to A-1$.
+The ratios are bounded by $A$, and the extra initial contribution
+vanishes. Dominated convergence proves attainability in the limit.
+
+For $B=1$ the integrand is positive above $s=A^{-1/(A-1)}$,
+giving the stated closed form. For $B>1$ it strictly improves
+on the hinge near $A s^{A-1}=1$. Also $\phi_B$ is strictly
+convex near the mean one. Its tangent there is strictly below
+the function elsewhere, giving a strict improvement on
+$\phi_B(1)$ as well.
+\end{proof}
+
+For a single use, once the larger logit error reaches twice
+the smaller, the smaller one can be ignored in the sharp
+worst-case calculation~\cite{pair}. This equality disappears
+when the same record must be safe over unrestricted reuse.
+The result gives a test for a pair of precision choices in
+the external-signal model. Evaluate twice the integral at the
+two maximum absolute shifts and compare it with the allowed
+state error. Monotonicity in $b$ follows from the candidate
+formula. For $a$ it follows by the same tail comparison since
+$1-s^A$ increases with $A$. This test is sharp for a box
+containing its corner. It does not assert that every finite
+sequence realizes that corner or needs more bits.
+
+\section{A feedback boundary}
+
+In original units let $h_0=0$ and use
+\[
+ h^+=\tfrac12 h+\tfrac12\tanh(2h+\delta).
+\]
+With $\delta=0$ the state stays at zero. For every $\delta>0$
+the perturbed sequence passes $1/2$. Indeed $\tanh(2h)>h$ on
+$(0,1/2]$ by concavity and the endpoint values. The perturbed
+update exceeds $h$ everywhere on $[0,1/2]$. If it stayed there,
+monotone convergence and continuity would give an impossible
+fixed point. Thus arbitrarily fine storage alone cannot ensure
+a small uniform error over this larger class.
+
+A genuine recurrent unit needs a condition controlling how
+its states change the input signals, as in incremental
+stability analysis~\cite{stability}. Neither the external
+formula nor this counterexample establishes the stability
+of a particular trained network or a bound on its task output.
+
+\begin{thebibliography}{4}
+\bibitem{pair}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/28498e19/notes/core/joint-precision-for-a-recurrent-stereo-update.tex}{Joint precision for a recurrent stereo update}.
+One-step error with an identical incoming state.
+\bibitem{stereo}
+\href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/f537ea06a50d41b99047b790d892185f63118cd4/reports/statistics/2026-12-30-recurrent-stereo/README.md}{Recurrent stereo experiment}.
+Separate local and final errors on six scenes.
+\bibitem{order} A. A. Gushchin and D. A. Borzykh.
+\href{https://arxiv.org/abs/1801.00977}{Integrated quantile functions: properties and applications}.
+Theorem 5, arXiv preprint, 2018.
+\bibitem{stability} F. Bonassi, M. Farina and R. Scattolini.
+\href{https://arxiv.org/abs/2011.06806}{On the stability properties of Gated Recurrent Units neural networks}.
+Theorem 2, arXiv preprint, 2020, revised 2021.
+\end{thebibliography}
+\end{document}
