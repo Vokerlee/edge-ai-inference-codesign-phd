@@ -60,6 +60,9 @@ threshold, the best fixed local program for a strip needs
 A common step can remove that need. [Scale dispatch](history/V2.md#v2-226)
 already saves some returns below the threshold and ties on the
 archived image. Its worst case depends on how long data can wait.
+[Overlapping returns](history/V1.md#v1-077) improve on disjoint
+pairs at two scale levels on a grid. Independent central weights
+can eliminate the advantage even at matching steps.
 
 **Basis.** The [complete decision](derivations/mixing-strip-requests.md)
 links [weight access](history/V3.md#v3-040),

@@ -37,6 +37,8 @@ exactly ten. Nine per strip suffice with paired inputs at the common
 peak. A row-dependent compiler spends extra products to reduce the
 ordinary count from twelve to ten. The distinction survives
 [overlap and rounding](history/V2.md#v2-225) under a fixed program.
+[Eliminating a return](history/V1.md#v1-077) prices shared accumulation
+and gives tight grouping and write requirements on projection grids.
 
 **Basis.** [The projection proof](history/V1.md#v1-075) carries
 individual byte obstructions through shared decoding. A
@@ -49,11 +51,10 @@ and [retiling](history/V1.md#v1-055) can reverse a claim based on
 one implementation. See [the controls](history/V1.md) for the other
 information, ordering and width results.
 
-**Missing.** Which part of the overhead survives dispatch on the
-scale map, extra output directions or another tiling? The ten-issue
-certificate fixes the strip geometry.
+**Missing.** The strip proof fixes tiling. The grid construction
+can exceed four bits even for four-bit source codes.
 
-**Reviewed through.** [V1-076](history/V1.md#v1-076).
+**Reviewed through.** [V1-077](history/V1.md#v1-077).
 
 ## V2
 

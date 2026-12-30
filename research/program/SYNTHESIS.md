@@ -30,6 +30,9 @@ then determine what weight storage can meet the revised deadline.
 distinguish which requests read a source from which can share a return.
 On a grid only a common maximum is forced. With three levels, a single
 missing link can lose the entire guaranteed saving.
+At two levels [a shared accumulator](../results.md#when-one-accumulator-beats-every-disjoint-pairing)
+can do better than disjoint pairs, with an exact price per extra write.
+The construction shares weights as well as activations.
 
 ## What changes when the meeting point moves?
 

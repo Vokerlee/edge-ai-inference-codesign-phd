@@ -1,0 +1,425 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{When one accumulator beats every disjoint pairing}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+Suppose a matrix result can be added to two destinations. Must the
+controller pick disjoint pairs, or should one destination keep receiving
+contributions while its partners change? The second option improves a
+worst-case guarantee at an intermediate numerical tolerance. At both
+neighbouring tolerances the extra capability loses its advantage.
+We give an exact count allowing arbitrary local activation functions
+and linear filter forms, including programs that spend extra products
+to simplify the output routing.
+
+\section{A projection and its neighbours}
+
+Use $m=2h+1\ge3$ positions and $C\ge3$ channels. A central request
+reads $m$ vectors. Leaf $j$ shares the central vector at position $j$,
+which it uses at position $t$ in its own list. There is at most one
+leaf per central position. The index $t$ is common to the leaves.
+No other input is shared within the group. One example is a horizontal
+line through a grid with vertical lines as leaves.
+
+All leaves use the same filter matrices $W_k$ with $C$ rows,
+$O\ge1$ columns and independent integer entries in $[-7,7]$.
+The central matrices $B_j$ have the same dimensions. For a partial
+injection $\pi$ on the positions, $B_j=W_{\pi(j)}$ where defined.
+The others vary independently of the leaves and one another.
+These are identities across filters, not coincidences at one value.
+For row vectors of codes $X_k$ the required response before scaling
+is $y=\sum_{k=1}^m X_k W_k$ at a leaf and uses $B_k$ at the centre.
+The request has one positive step $g$. Its final output is a signed
+byte in each column, obtained by rounding $(g y+b)/128$ to nearest
+with ties to even and saturating, with any late signed-byte bias $b$.
+
+\paragraph{Observability.}
+Assume codes in $[-6,6]$, steps in $\{1,2,4,8\}$, and the following
+probes for a fixed vector of steps. A unit change is possible on each
+coordinate, changing no other code except its copy at the same step.
+Copies at different steps can be tested independently. These probes
+need not share a base point. The program is fixed across all such
+inputs. For a single unit filter the pre-bias scaled value has magnitude
+at most 48. Biases $64-gy$ and $-64-gy$ both give zero and together
+force the exact response. We can therefore test each filter coordinate
+before rounding. Section~\ref{sec:grid} supplies the probes.
+
+\paragraph{Routing.}
+One issue returns a sum of at most $2C$ products per output column.
+A product uses any signed-byte function of one recipient's coded
+window and a signed-byte linear form of the full filter column.
+Each issue goes to one request or to the centre and one leaf, with
+fixed nonzero real coefficients at its destinations. A singleton
+issue reads only its own window. Programs cannot exchange fields
+or completed values between groups. All combinations before the
+final reader are linear in the returns. The cost is the number of
+issues. Take $m\le21$ so a sum of $m$ codes fits a signed byte.
+
+\section{Exact cost of a star}
+
+Let $S$ contain the central positions $j$ with a leaf using the
+central step \emph{and} with $\pi(j)$ defined.
+Write $n$ for the number of leaves, $d=|S|$,
+$U=\{1,\ldots,m\}\setminus S$ and $u=|U|$.
+Set $\epsilon=1$ if both of the following hold, and zero otherwise.
+\begin{itemize}
+\item Some $j\in S$ has $\pi(j)\ne t$.
+\item None of the matrices $B_j$ for $j\in U$ equals $W_t$ by design.
+\end{itemize}
+The two tests say whether there is a correction and whether it lacks
+a position in the remaining central work.
+
+\begin{theorem}\label{th:star}
+The exact cost is
+\[
+ n(h+1)+\left\lceil\frac{u+\epsilon}{2}\right\rceil .
+\]
+Equivalently the saving over independent requests is
+$\lceil(d-\epsilon)/2\rceil$ issues.
+\end{theorem}
+
+\paragraph{A common correction.}
+Write $x_j$ for central codes and $v_k$ for codes of the current
+leaf. If $j\in S$, then $v_t=x_j$. Write $k=\pi(j)$. For $k\ne t$ send the mixed
+return
+\[
+ R_j=x_j(W_t-W_k)
+\]
+to the leaf with coefficient $+1$ and the centre with coefficient
+$-1$. At the leaf use $(v_k+x_j)W_k$ in place of $v_kW_k$ and omit
+position $t$. All $m-1$ remaining positions fit in $h$ issues.
+This implements the original leaf exactly. When $k=t$, simply
+send $x_jW_t$ to both with coefficient $+1$ and pack the rest locally.
+Unmatched leaves execute independently.
+
+The part still due to the centre is
+\[
+ \sum_{j\in U}x_jB_j+
+ \left(\sum_{j\in S,\,\pi(j)\ne t}x_j\right)W_t .
+\]
+If $W_t$ occurs in the first sum, fold the second term into the existing field for $W_t$.
+Otherwise it needs one position exactly when $\epsilon=1$.
+This uses at most $6m$ for an activation sum and 14 for a weight
+difference. Only local input fields were used. All shared returns
+can update one running central sum in succession.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small},
+ box/.style={draw,rounded corners=2pt,minimum width=1.6cm,minimum height=.56cm}]
+\node[box] (a) at (0,0) {$R_j$};
+\node[box] (b) at (3.4,.65) {leaf $j$};
+\node[box] (c) at (3.4,-.78) {centre};
+\node[box] (d) at (7,.65) {other leaf terms};
+\node[box] (e) at (7,-.78) {one correction};
+\draw[->] (a)--node[above,sloped] {$+1$}(b);
+\draw[->] (a)--node[below,sloped] {$-1$}(c);
+\draw[->] (d)--(b);
+\draw[->] (e)--(c);
+\draw[->] (c) edge[loop below] node{next leaf} (c);
+\end{tikzpicture}
+
+\small Each off-diagonal match changes the same central sum. The
+correction is applied once after all such matches.
+\end{center}
+
+\subsection*{Proof of necessity by eliminating one return per leaf}
+
+Work in a single output column. A weight vector lists the coefficients
+of a linear form on the independent filter entries. A matrix symbol
+$B_j$ or $W_k$ in a span stands for the $C$ coordinate vectors of
+its column. Thus an activation probe gives a response vector in
+weight space. Each product slot supplies at most one dimension,
+even if its activation function is nonlinear.
+
+Each leaf needs at least $h+1$ incident issues to span its $mC$
+responses. For leaf $j$ write the count as $h+1+e_j$.
+Let $b_0$ count centre-only issues and put $E=b_0+\sum_j e_j$.
+We need a lower bound on $E$.
+
+\paragraph{Eliminate one direction.}
+At each leaf that receives a mixed return, choose one such return
+and let $\alpha_j\ne0$ be its central coefficient divided by its
+leaf coefficient. For a leaf without a mixed return omit the entire
+leaf from the following sum. Form the auxiliary output
+\[
+  Z=y_{\rm centre}-\sum_{j\ {\rm with\ mixed\ return}}\alpha_j y_j .
+\]
+This eliminates one issue at each participating leaf. The other
+leaves contribute no issues to $Z$ at all. It is an identity for
+the observed responses, without an extra device operation.
+
+Write $H$ for the span of $W_k$ with $k\ne t$.
+At a participating leaf the private probes change $Z$ by the
+corresponding basis of $H$ times $-\alpha_j$. Only slots reading
+that leaf can respond to these changes. Thus its remaining
+$h+e_j$ issues must devote at least $(m-1)C=2hC$ slots to leaf
+fields, and their weight vectors span a space containing $H$.
+In particular, after accounting for these private dimensions at
+each participating leaf, at most $2CE$ slots remain. Omitting
+nonparticipating leaves only makes this allowance more generous.
+
+\paragraph{Charge the central fields before taking a quotient.}
+Let $J$ be the set of participating leaves that have the central
+step, including those with independent weights. Put
+$D=\operatorname{span}\{B_j:j\notin J\}$.
+For $j\notin J$ a central probe leaves every participating leaf
+fixed. Only centre fields can respond. Their weight vectors must
+therefore span $D$, of dimension $(m-|J|)C$. These slots are
+distinct from the private slots above, even if $D$ intersects $H$.
+
+For $j\in J$ the central probe changes $Z$ according to
+$B_j-\alpha_j W_t$, entry by entry. Passing to the quotient by
+$H+D$ removes the already charged directions. With
+$\operatorname{rank}_{/(H+D)}$ denoting the dimension spanned by
+the images of those vectors in this quotient, we obtain
+\[
+ 2CE\ \ge\ (m-|J|)C+
+ \operatorname{rank}_{/(H+D)}
+       \{ B_j-\alpha_j W_t:j\in J\}.
+\]
+Indeed the span of remaining leaf slots contributes at most their
+count less the private dimensions charged separately at each leaf.
+The span of remaining centre slots contributes at most their count
+less $\dim D$. This is why the first term cannot be dropped even
+if all central weights are tied.
+
+\paragraph{Evaluate the residual rank.}
+Write $S'=J\cap\operatorname{dom}\pi$. For each $j\in J\setminus S'$
+the independent $B_j$ contributes $C$ fresh dimensions even after
+subtracting a multiple of $W_t$. For $j\in S'$ with $\pi(j)\ne t$
+the image is $-\alpha_j W_t$ in the quotient. It contributes $C$
+additional dimensions once if $W_t$ is absent from $D$.
+The aligned case $\pi(j)=t$ cannot lower this rank.
+Thus $2E\ge m-|S'|+\epsilon'$, with the two tests for $\epsilon$
+applied to $S'$ instead of $S$. Indeed independent matrices do not
+affect the second test. Since $S'\subseteq S$, enlarging it by one
+element reduces the first term by one and increases the indicator
+by at most one. This proves Theorem~\ref{th:star}.
+
+\paragraph{Two controls.}
+Independent central filters give $S=\varnothing$ and no saving,
+even when all codes agree. With $B_j=W_j$ and identical steps on
+all $m$ leaves, $d=m$ and the correction costs one issue.
+The saving grows to $h$, whereas at most one disjoint pair can
+use the centre.
+
+\section{When the additional routing matters}\label{sec:grid}
+
+Consider the projections of all rows and columns of an $m\times m$
+grid in increasing position order, with the same filter on both axes. One vector at each site supplies
+both projections. Enabled links join rows to columns. Allow any number of issues on each link, with arbitrary overlaps
+between links at both ends. An issue may still read fields only
+from its one or two recipients. Choose the entire program using
+the step vector alone.
+
+\paragraph{Numerical source of the test patterns.}
+For clarity we recall the argument of~\cite{pair}. Each entry lies
+in $[-48,48]\cap\frac14\mathbb Z$. Divide by the selected step, round
+to nearest with ties to even and clip to $[-6,6]$. Each reconstruction
+error must be at most $\max(\rho P,\tau)$, where $P$ is the largest
+absolute entry of that request, $1/7\le\rho<2/11$ and $1/2\le\tau\le4$.
+Let $g_0$ be the largest step at most $2\tau$ and $K$ the number
+of steps from $g_0$ to 8. Choose the smallest $g\ge g_0$ with $P\le7g$.
+Rounding costs at most $g/2$, covered by $\tau$ at the base and
+by $P/7$ after an increase. Clipping costs at most $P/7$.
+
+The maximum chosen step among rows and among columns must coincide
+under this rule. Conversely any such labels from the $K$ levels
+can be forced. Give each cell the lesser of its incident labels.
+Insert two markers $(5,1),(11,2),(22,4),(48,0)$ for steps $1,2,4,8$
+respectively. The highest marker pair in the request fixes its
+step. A finer step misses the peak and a coarser one loses the small
+marker beyond tolerance. To probe a coordinate, move the markers to
+two other entries of its vector and change the coordinate from $g/2$
+to $g/2+1/4$. The peak stays fixed and only the code at step $g$
+changes. Thus Theorem~\ref{th:star} applies at every forced pattern.
+
+\subsection*{Two bounds that allow overlapping destinations}
+
+The lower bounds need only the responses to the probes. Relax a
+slot to allow arbitrary real weight vectors and arbitrary field
+differences on probes that change its own input, with zero elsewhere.
+The proof of necessity for a star still applies. Any signed-byte
+implementation gives such a table of responses.
+
+\begin{lemma}
+On the grid a link used by $p$ issues supplies at most $2pC$
+dimensions in total to its two endpoints, counting the ranks at
+the endpoints separately. If the steps differ, one can replace the
+link with at most $p$ singletons in the relaxed response problem.
+\end{lemma}
+\begin{proof}
+For a probe seen by just one endpoint, the other must receive zero
+from this link. Indeed the only possible additional observer of
+the probe is parallel to the other endpoint, and two rows or two
+columns cannot send to each other. No other incident link at that
+endpoint can cancel a change.
+
+Suppose $k$ slots read the first endpoint. If its weight vectors span
+$r$ dimensions, the maps from scalar differences on those slots to
+either endpoint both have rank $r$ because both decoder coefficients
+are nonzero on every issue. On probes exclusive to the first endpoint
+the second map must vanish. The contribution at the first therefore
+has rank at most $\min(r,k-r)\le k/2$. Apply the same bound to the
+remaining slots in the other direction. The exclusive contributions
+have total rank at most $pC$. The only common probes are at the
+intersection and add at most $C$ dimensions per endpoint.
+For $p\ge2$ the sum is at most $pC+2C\le2pC$. For $p=1$ the
+exclusive contributions vanish since the two responses are proportional.
+
+For different steps there are no common probes. If the two residual
+ranks are $r_1,r_2$, a basis at each endpoint reproduces the responses
+in $\lceil r_1/(2C)\rceil+\lceil r_2/(2C)\rceil$ singleton issues.
+For $p\ge2$ this is at most $\lceil p/2\rceil+1\le p$.
+For $p=1$ both ranks vanish. This replacement is used only for
+the lower bound and makes no byte implementation claim.
+\end{proof}
+
+\begin{theorem}
+For odd $5\le m\le21$, the largest guaranteed savings from the
+$2m(h+1)$ independent issues and the minimum numbers of links
+attaining those guarantees are as follows. A link is permission to
+group two requests, without an assumption about physical wiring.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+&\multicolumn{2}{c}{Disjoint pairs~\cite{pair}}&
+\multicolumn{2}{c}{Overlapping links}\\
+Levels & Saved & Links & Saved & Links\\
+\midrule
+$K=1$ & $m$ & $m$ & $m$ & $m$\\
+$K=2$ & $1$ & $2m-1$ & $h$ & $m(m-2)$\\
+$K\ge3$ & $1$ & $m^2$ & $1$ & $m^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At most one star with multiple leaves is needed per plan.
+\end{theorem}
+
+\begin{proof}
+Each request needs $mC$ dimensions on its probes. Summing the
+link bound and the $2C$ bound on singleton issues gives a minimum
+of $m^2$ issues. With one level a perfect matching attains that count.
+Fewer than $m$ links leave an isolated request. Its $h+1$ singletons
+waste at least $C$ dimensions, making equality impossible.
+
+For the other lower bounds remove all links between different steps
+using the lemma. This leaves only stars and isolated vertices in the
+following adversarial patterns, so the star bound applies even to
+overlapping programs. With at least three levels a single high row and column, all other rows at the
+middle level and other columns low, allow exactly one equal pair.
+Either endpoint can be chosen arbitrarily. All links are necessary,
+and pairing the maxima suffices.
+
+With two levels force one high row and all columns high.
+Even with all $m$ links the correction leaves a saving of $h$.
+With fewer neighbours at most $h$ can be saved. The following theorem supplies the matching
+upper bound, including intermediate targets.
+\end{proof}
+
+\subsection*{Minimum connectivity and return traffic at two levels}
+
+Call an issue with two destinations a mixed issue. The following
+bounds hold simultaneously, allowing the topology to be chosen
+once, before the labels are known.
+
+\begin{theorem}
+For two levels and a target of $b$ guaranteed saved issues,
+$2\le b\le h$, the minimum link count and the minimum worst-case
+number of mixed issues are respectively
+\[
+             m(2b-1)\qquad\text{and}\qquad 2b-1 .
+\]
+For $b=1$ the corresponding numbers are $2m-1$ and one.
+\end{theorem}
+\begin{proof}
+A vertex of degree less than $2b-1$ can be made the sole high vertex
+on its side, with the opposite side high. Removing unequal links
+leaves a star. By Theorem~\ref{th:star} fewer than $2b-1$ distinct
+neighbours receiving mixed issues cannot save $b$. This gives both
+lower bounds, since the argument applies at every vertex.
+For $b=1$ a disconnected graph may be properly two-coloured with
+a high vertex on each side, eliminating all equal links. A spanning
+tree forces one equal edge, as shown in~\cite{pair}.
+
+For $b\ge2$ set $k=2b-1$ and link row $i$ to columns
+$i+1,\ldots,i+k$ cyclically. The diagonal is absent, so a centre
+with $d$ matched neighbours saves $\lceil d/2\rceil$ without an
+extra correction position. Deleting fewer than $b$ vertices leaves
+this graph connected. Indeed if $a$ rows and $c$ columns were
+deleted, consecutive surviving rows are separated by at most
+$a+1$ and retain at least $k-a-1-c\ge b-1$ common neighbours.
+Every surviving column still touches a row.
+
+If $b$ disjoint equal edges exist, use them. Otherwise by K\H{o}nig's
+theorem~\cite{konig} all equal edges are covered by fewer than $b$
+vertices. Removing that cover leaves a connected graph with opposite
+labels on the two sides. Call the higher of the two present labels
+high. On one side all but $r$ vertices are low, and on the other
+all but $s$ are high, with $r+s<b$. There must be a high vertex on
+the first side by equality of the two maxima, so $r\ge1$.
+
+Choose one such high vertex and $k-s$ of its high neighbours for
+a star. Separately pair the $s$ low vertices on the second side
+with distinct low neighbours. Each has at least $k-r\ge s$
+candidates, so greedy pairing suffices. This uses $k$ mixed issues
+and saves at least $\lceil(k-s)/2\rceil+s\ge b$. At $b=h$ this
+construction supplies the promised $m(m-2)$ links.
+\end{proof}
+
+\paragraph{Price of the second destination.}
+If each mixed issue adds cost $\lambda\ge0$ in units of one issue,
+with no overlap or other costs, the best guaranteed net saving with
+unrestricted links at two levels is
+\[
+ \max\{0,\ 1-\lambda,\ h-(2h-1)\lambda\}.
+\]
+Indeed the single high vertex forces at least $2b-1$ mixed issues
+for any positive saving $b$, and each bound is attained by its
+corresponding plan. The net saving is affine in positive $b$.
+Above half an issue per additional write, one pair suffices until
+even that pair ceases to pay at $\lambda=1$.
+
+\paragraph{A decision at seven positions.}
+For $m=7$ independent execution costs 56 issues. At two levels,
+a 13-link tree guarantees 55 by pairing. With 21 links and three
+mixed issues the guarantee improves to 54. With 35 links and five
+mixed issues it reaches 53, and even all 49 links cannot improve
+this worst case with two recipients per issue. At one level both policies
+can reach 49. At three levels both need all 49 links to guarantee 55.
+The additional destination lifetime helps only in the intermediate
+regime. For instance, with $\tau=2$ the two levels are 4 and 8.
+
+\paragraph{Limits.}
+The count charges the final correction but leaves pre-additions, weight
+preparation, accumulation traffic and scheduling time unpriced. The grid result keeps tied weights and excludes dense joint
+decoding, reads from nonrecipients and payload-dependent routing.
+It does not establish learned-model quality. A hardware recommendation also needs a delivery argument.
+
+\begin{thebibliography}{2}
+\bibitem{konig}
+D. K\H{o}nig. \emph{Graphs and matrices}, 1931.
+\href{https://arxiv.org/abs/2009.03780}{English translation by
+G. Sz\'arnyas}, 2020.
+\bibitem{pair}
+\emph{Shared activations and the links needed for paired projections}.
+Companion derivation of the numerical probes and the pair bound,
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/40b234ba/notes/core/shared-activations-and-the-links-needed-for-paired-projections.tex}{source}.
+\end{thebibliography}
+\end{document}

@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Pricing a running accumulator on seven-position projections
+
+[Elimination and routing proof](results.md#when-one-accumulator-beats-every-disjoint-pairing)
+
+At two available levels, 56 independent issues become 55, 54 or 53
+with respectively 13, 21 or 35 permitted links. The corresponding
+worst-case second writes are one, three and five. With additive cost
+per extra write the threshold for moving beyond one pair is half a
+matrix issue. This follows from the minimum write count at every
+positive guarantee. A link denotes grouping permission, not a physical
+wire. The calculation does not assume physical write overlap, trained
+accuracy or a particular clock period.
+
 ## A path with two different pairing guarantees
 
 [Graph theorem](results.md#shared-activations-and-the-links-needed-for-paired-projections)
