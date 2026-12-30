@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## A dense image and one late conditioning byte
+
+[Proof](results.md#when-overlapping-quantized-windows-act-as-independent-requests) · [Earlier residual](results.md#identifying-overlapping-patches-through-final-residual-codes)
+
+With activation steps 1, 2, 4 and 8, two signed ties recover all unit
+filter responses from final clipped bytes. One signed conditioning
+byte per channel at the reader suffices. For each strip of four
+outputs a local-field program requires at least ten matrix issues on
+average. A paired program uses nine even with differing scales.
+Removing step eight leaves a shared threshold bit. Fixing the byte
+at zero defeats the unit probes. Neither failure proves a cheaper
+implementation.
+
 ## Which side of the matrix needs a connection
 
 [Direct sum](results.md#when-output-sharing-cannot-replace-input-mixing) · [Finite schedule](#serving-two-strips-through-the-sink)

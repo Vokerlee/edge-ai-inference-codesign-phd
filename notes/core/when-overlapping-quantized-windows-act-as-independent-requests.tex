@@ -1,0 +1,237 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\Z}{\mathbb Z}
+\title{When overlapping quantized windows act as independent requests\\
+\large A test for nonlinear local functions and a rounded convolution reader}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Neighboring convolution windows reuse many of the same pixels.
+The raw pixels are physically shared. Their quantized uses can
+nevertheless impose the same matrix issue penalty as independent
+requests, even when every activation field is an arbitrary nonlinear
+function of one coded window and its scale. We give an exact test
+for the separation of such local functions and identify which
+information the final integer reader must retain.
+
+\section{An observation problem}
+
+Let $\Omega$ be a finite set of scalar locations. A window is a
+nonempty subset $W\subseteq\Omega$, and all windows in the family
+$\mathcal W$ are distinct. Raw integers $x_s$ vary independently
+over an interval containing $I=[-D,D]\cap\Z$, for integer $D>0$.
+A local observation $Q_W$ consists of the scale selected in $W$
+and a code for each entry of $W$. Assume:
+\begin{enumerate}
+\item On $I^W$ the observation is $(1,x_W)$.
+\item For every other scale $g$ a raw marker $h_g$ exists.
+When a window has one or more entries equal to $h_g$ and all
+remaining entries in $I$, it selects $g$.
+\item At a selected scale $g$ each entry is observed through
+the same nondecreasing scalar map $q_g$ on the raw interval.
+There are no other local observations. At scale one this map
+equals the identity on $I$.
+\end{enumerate}
+
+Let $F_W$ be any function of $Q_W$ into a common real vector
+space. Say that local contributions are \emph{identified on the
+fine cube} if
+\[
+  \sum_{W\in\mathcal W} F_W(Q_W(x))=0\quad\text{for every raw }x
+  \quad\Longrightarrow\quad
+  F_W(1,z)=F_W(1,0)\quad (z\in I^W,\ W\in\mathcal W).
+\]
+Constants can cancel. Only the variations need to be identified.
+The premise requires all inputs, including those outside the fine
+cube. We make no claim of statistical independence.
+
+\section{A scalar test for a family of windows}
+
+\begin{theorem}\label{scalar}
+For a family with at least one overlap, identification on the
+fine cube holds if and only if
+\[
+   \text{for each }t=-D,\ldots,D-1
+    \text{ there exists }g\ne1\text{ with }q_g(t)=q_g(t+1).
+   \tag{1}
+\]
+For disjoint windows identification always holds.
+\end{theorem}
+\begin{proof}
+Fix $W$ and two fine assignments on $W$ differing at one site
+by $t$ versus $t+1$. Choose $g$ as in (1). Fill the entire
+complement of $W$ by $h_g$, identically in both assignments.
+Every window not contained in $W$ selects $g$. Its observation
+is unchanged, even if it reads the differing site. Subtract
+the two global identities. Only contributions of windows
+contained in $W$ remain. All are at scale one.
+
+Proceed in order of increasing cardinality. Proper subwindows
+already have constant fine contributions. The single remaining
+term is the difference of the two values of $F_W$. Hence it
+vanishes on every adjacent edge of the fine cube, which proves
+constancy by connectedness. This argument needs no site private
+to $W$, no restriction on the number of overlaps and no
+linearity of the functions.
+
+Conversely, if a threshold $t$ survives at every scale, then at
+a shared site $s$ the bit
+\[
+               {\bf1}\{x_s>t\}={\bf1}\{q_g(x_s)>q_g(t)\}
+\]
+is locally known in both windows, by monotonicity and strict
+separation at that threshold. Use it with opposite signs in
+the two terms. It varies on the fine cube and cancels everywhere.
+For disjoint windows vary one at a time.
+\end{proof}
+
+\paragraph{Example with visible scales.}
+Let $D=6$, raw integers range from $-48$ to $48$ and
+$g\in\{1,2,4,8\}$. In each window select the smallest $g$ with
+peak magnitude at most $7g$. Set
+\[
+     q_g(z)=\clip_{[-6,6]}(\RNE(z/g)),
+\]
+where $\RNE$ is nearest with ties to even. This is the dyadic
+minimax rule of~\cite{accuracy} for local error relative to
+the window peak, with bound $1/7$. It says nothing about the
+accuracy of a trained network.
+The integer $6g$ forces scale $g>1$ in a fine background.
+On $I$ the only positive cut positions for step four are
+$2$ and $5$, meaning a change after that value. Step eight
+changes after $4$. Negative positions follow by reflection.
+Hence no cut survives both steps. With only steps one, two
+and four, allowing the last scale to saturate, the cut between
+two and three survives. Local knowledge of the scale then
+allows a common nonlinear bit.
+
+\paragraph{If the scale is hidden.}
+With only steps one and two, nearest-even rounding still
+identifies the fine contributions if the fields see only
+codes. For a fixed $W$, put markers outside it as above,
+and compare the resulting identity to an all-fine assignment
+with the same fine values on $W$. Their difference says the
+sum of all terms not contained in $W$ agrees on the original
+fine assignment and on the fine assignment obtained by
+replacing $W$ by its step-two rounding and the complement by
+the marker code. Indeed those terms all see step-two codes
+in the marked input, and the contained terms never change.
+The replacement can be iterated, and every entry of $W$
+reaches zero. The sum of the outside terms is constant.
+Hence so is the sum of the contained terms. Induction over
+inclusion gives the claim. With visible scale the surviving
+two-to-three cut precludes this argument.
+
+\section{From one final byte to separate matrix equations}
+
+Consider a dense valid $3\times3$ cross-correlation with $C$
+input channels on one image, tiled into horizontal strips of four
+outputs in every output row. Each strip reads a window of three
+rows by six sites including all channels. Use the four-scale
+quantizer above. Activations are coded separately in each
+window. Write $z_W$ for its code vector, $g_W$ for its scale,
+and $T_W(z_W)w$ for its four unscaled outputs for a filter
+$w\in[-7,7]^{9C}\cap\Z^{9C}$. At a position of strip $W$ the
+reader of an unscaled value $y$ returns
+\[
+  R(y,g_W,b)
+  =\clip_{[-128,127]}\left(\RNE\left(\frac{g_W y+b}{128}\right)\right).
+\]
+Here $b$ is a signed byte supplied by a conditioning input at
+the reader. One byte per output channel broadcast to all sites
+suffices. It varies independently of both image and weights.
+
+A program must agree only on these final bytes for every input,
+filter and conditioning byte. Each product uses an integer byte
+field of one $(g_V,z_V)$ and a linear form of the filter. Issues
+of $2C$ products each have one spatial decoding direction across
+all strips. The program and linear decoder are fixed over inputs,
+weights and conditioning values. The unscaled value at the reader
+may be real. Only the reader can use $b$, and it applies the
+same external restoration by $g_W$ to the program and reference.
+
+\begin{theorem}\label{strip}
+If there are $n$ strips, any such local-field program needs at
+least $10n$ issues. With cross-window fields, $9n$ issues suffice
+for even $n$ using byte weights as well.
+\end{theorem}
+
+\begin{proof}
+Test a unit tap. Every reference value obeys $\abs{g_W y}\le48$.
+Both integers $b=64-g_W y$ and $b=-64-g_W y$ lie in
+$[-112,112]$. Both yield zero at the reference. Any strictly
+larger candidate gives a positive code at the first tie and
+any strictly smaller one gives a negative code at the second.
+Thus equality of final bytes forces equality of the unscaled
+outputs on every unit tap and every image. Different positions
+may use different input tests even though $b$ is broadcast.
+Linearity in the filter identifies the full response map.
+
+Group the product tensors by the window supplying their fields.
+For each $V$ subtract its reference response, embedded in its
+own output coordinates. The resulting local functions $F_V$
+take values in the space of maps from filters to \emph{all}
+outputs. Their sum vanishes. Theorem~\ref{scalar} identifies
+each one on the fine cube up to its constant. Subtract the value
+at zero in each window separately. The resulting equations are
+precisely the individual centred equations used in~\cite{sum}.
+No simultaneous assignment of independent copies of overlapping
+pixels was required.
+
+For each strip the response dimension is $18C$, or nine issues.
+The individual byte obstruction of~\cite{pair,sum} excludes a
+nine-issue basis even with unrestricted filter forms. The
+direct-sum bound therefore gives $10n$. Pairing any two coded
+windows and forming differences after quantization attains
+18 issues per pair by~\cite{pair}. The external scale restoration
+comes after the inverse, so different scales are allowed.
+\end{proof}
+
+\section{What changes the decision?}
+
+The local scale rule specifies the graph. A competitor can apply
+arbitrary local nonlinear functions to the complete coded window
+and its scale. It can pack slots from different windows into the
+same issue and reconstruct all outputs jointly. The theorem
+does not cover a field computed from the raw image, an extra
+neighboring scale, a changed quantization policy or a decoder
+selected from the entire scale map. Nor does it cover an
+implementation specialized to one filter or conditioning byte.
+
+The negative control with three visible scales invalidates
+identification of arbitrary functions. It does not construct
+a faster convolution. Likewise, fixing $b=0$ makes every
+unit-tap probe return zero, but larger filter probes might still
+distinguish the programs. These distinctions separate a lost
+proof from a practical improvement.
+
+This is an issue comparison on a specified mixed graph. The
+independent-strip schedule of~\cite{service} does not yet
+charge the image layout, local peak computation, delayed scale
+tags and final conditioning operation used here.
+
+\begin{thebibliography}{4}
+\bibitem{accuracy} Core note 187, \emph{When accuracy forces a
+loss of window reuse}. Dyadic selector and reconstruction error.
+\bibitem{pair} Core note 193, \emph{When two requests fit a byte
+program that one cannot}. Strip determinant and paired construction.
+\bibitem{sum} Core note 196, \emph{When output sharing cannot
+replace input mixing}. Centred equations and issue penalty.
+\bibitem{service} Core note 195, \emph{Retaining a strip advantage
+through the last output bit}. Service contract for prepared inputs.
+\end{thebibliography}
+\end{document}

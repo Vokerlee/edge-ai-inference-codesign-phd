@@ -23,7 +23,8 @@ can remain necessary even at large batch size. At another range
 can attain a minimum impossible with [output sharing alone](research/results.md#when-output-sharing-cannot-replace-input-mixing).
 A [signed test](research/results.md#when-three-short-products-fit-the-resident-weights)
 decides when the same weight rows suffice. [Cold delivery](research/applications.md#serving-two-strips-through-the-sink)
-requires a compatible output layout.
+requires a compatible output layout. [Overlapping windows](research/results.md#when-overlapping-quantized-windows-act-as-independent-requests)
+can impose the same issue penalty on a dense image.
 
 ### When does a change of activation scale cost another matrix issue?
 
