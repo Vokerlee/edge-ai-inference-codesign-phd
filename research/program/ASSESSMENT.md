@@ -117,11 +117,11 @@ at measured quality.
 
 ## V4
 
-**Answer.** A [masked addition](history/V4.md#v4-041) changes the byte
-issue cost while both scalar rank and unrestricted block count stay
-fixed. [Short-Dot](history/V4.md#v4-040) gives the underlying static
-code. The additional question is when the code fits and which
-restrictions prevent a compiler from avoiding it.
+**Answer.** [A margin](history/V4.md#v4-044) brings the one-median
+exponent to one graph-chosen bit with arbitrary encoders. A
+[masked addition](history/V4.md#v4-041) changes issue cost even
+at fixed ranks. [Short-Dot](history/V4.md#v4-040) supplies the
+unrestricted static code.
 [Finite panels](history/V4.md#v4-042) force some activation widening
 without linear weight coding. [Bit assembly](history/V4.md#v4-043)
 removes a projected-panel difference. For those consumers it even
@@ -139,10 +139,10 @@ minimum. [Extra products](history/V1.md#v1-054) can recover a tie.
 [mask-dependent panels](history/V4.md#v4-039) change the control.
 The [history](history/V4.md) retains the prior reductions and limits.
 
-**Missing.** A sharp result for one port need not survive a cut
-change. With spare capacity the finite-panel basis argument fails.
+**Missing.** Test partial rereads. A sharp bound for one port need
+not survive moving the cut.
 
-**Reviewed through.** [V4-043](history/V4.md#v4-043).
+**Reviewed through.** [V4-044](history/V4.md#v4-044).
 
 ## V5
 

@@ -13,6 +13,7 @@ derivation collections remain reference material, not required startup reading.
 for centred statistics. The [fused law](history/V2.md#v2-230) relates
 them to the number of centred products even with the statistic hidden.
 [One output bit](history/V1.md#v1-080) can retain the obstruction.
+[Allowing a margin](history/V4.md#v4-044) changes the memory cost.
 For external thresholds the
 [late support sets](history/V1.md#v1-078) determine what to retain.
 One scalar sum can force injective linear coding while permitting

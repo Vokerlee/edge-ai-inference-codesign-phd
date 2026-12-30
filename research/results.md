@@ -7,6 +7,21 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## How a decision margin prices one-pass normalization
+
+[Proof](../notes/core/how-a-decision-margin-prices-one-pass-normalization.pdf) · [TeX](../notes/core/how-a-decision-margin-prices-one-pass-normalization.tex) ·
+[One gate versus all queries](applications.md#when-a-gate-allows-a-decision-margin) ·
+[One-median control](../literature/papers/2023-huang-small-dimensional-coresets.md) ·
+[Dyadic control](../literature/papers/2004-shrivastava-qdigest.md)
+
+Up to logarithmic factors the one-pass bit cost for a balanced
+threshold gate is the minimum of length, code range and the
+inverse square root of the tolerated margin. Merge dyadic counts
+and sums using a running lower estimate of the absolute deviation.
+The matching exponent in the lower bound uses one mean fixed
+by the graph, one bit and no restriction to weighted subsets.
+The construction allows adaptive reads but excludes revisits.
+
 ## One output bit can expose a hidden normalization histogram
 
 [Proof](../notes/core/one-output-bit-can-expose-a-hidden-normalization-histogram.pdf) · [TeX](../notes/core/one-output-bit-can-expose-a-hidden-normalization-histogram.tex) ·

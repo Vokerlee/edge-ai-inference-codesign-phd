@@ -11,10 +11,10 @@ condition is necessary but does not itself give priority or authorize work.
 **Status.** consolidated
 
 **Conclusion.** [A mean computed by the graph](history/V1.md#v1-079)
-can expose activation counts even through [one bit](history/V1.md#v1-080).
+can expose counts through [one bit](history/V1.md#v1-080).
+[A decision margin](history/V4.md#v4-044) caps this need up to logarithms.
 [A rectified sum](history/V1.md#v1-078) separates affine and general coding.
-On fixed panels [arbitrary pair coding](history/V4.md#v4-043) cannot
-beat raw bit splitting even when the final sum hides permutations.
+[General pair codes](history/V4.md#v4-043) can tie raw bit assembly.
 [Final codes](history/V1.md#v1-071), [routing](history/V2.md#v2-217)
 and [recoding](history/V1.md#v1-070) change which distinctions matter. [Joint returns](history/V4.md#v4-038)
 can replace six sums by four. The [trained count](history/V3.md#v3-038)

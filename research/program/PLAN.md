@@ -6,19 +6,19 @@
 
 ## Current decision
 
-- **Focus V4** · [Originality](ASSESSMENT.md#v4). Is the histogram obstruction an artefact of exact classification arbitrarily close to a rounding threshold?
-- **Known.** [The mean](history/V1.md#v1-079) can expose counts after [matrix fusion](history/V2.md#v2-230) and even at [one bit](history/V1.md#v1-080). The guaranteed separation of the last test can shrink with the input size.
-- **Next.** For a specified decision margin compare the best affordable approximation of the deviation function with a bound for one graph-derived threshold. Distinguish the existing problem of estimating costs at arbitrary centres from the one-bit task.
-- **Stop.** A quantitative dependence on the margin or a construction that rules out the original extrapolation. Do not equate exact hidden states with a deployed memory bottleneck.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). How many retained bits can a budget of extra activation reads actually replace?
+- **Known.** [One bit](history/V1.md#v1-080) can force histogram-order state without rereads. [Tolerance](history/V4.md#v4-044) permits a smaller summary, but a second pass also computes the exact result. These endpoints do not price partial replay.
+- **Next.** Derive an exact-output tradeoff for a stream of quantized matrix results. Specify what a read can reveal, how values are stored and what placement or tags cost. Compare against adaptive rereads of the original data.
+- **Stop.** A lower bound and a realizable layout in the same model, or a counterexample to a universal exchange rate. Reject a benefit requiring an unpaid index.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | A binary gate can expose counts. | Decision margin. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | A binary gate can expose counts. | Partial replay. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Centred image prices both paths. | Revisit cost. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Whole-layer grouping reverses a choice. | Measured quality. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Bit packing ties arbitrary pair codes. | Approximation baseline. |
+| [V4 · Originality](ASSESSMENT.md#v4) | One-bit margin retains the exponent. | Read access. |
 | [V5 · Application](ASSESSMENT.md#v5) | Order prices return storage. | Input and output constraints. |
 
 ## From a fixed issue count to a device choice

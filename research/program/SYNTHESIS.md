@@ -18,6 +18,7 @@ individual counts in the interval reachable by its remaining inputs.
 For a broad projection its own image can dominate storage instead.
 A [single decision](history/V1.md#v1-080) can still reveal a histogram
 when the normalization affects which side of a threshold is visible.
+[Approximation](history/V4.md#v4-044) caps this need even for general codes.
 [The late dependency graph](history/V1.md#v1-078) determines which
 early responses a fused consumer can tell apart. The same consumer
 may need more information if only linear mixing precedes the store.
