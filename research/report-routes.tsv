@@ -188,6 +188,7 @@ reports/statistics/2026-12-30-column-packets	attention/application-all.md
 reports/statistics/2026-12-30-group-residual	attention/application-all.md
 reports/statistics/2026-12-30-joint-broadcast	convolution/application-broadcast.md
 reports/statistics/2026-12-30-rgb-returns	matrix/foundation-all.md
+reports/statistics/2026-12-30-scale-tiling	attention/application-all.md
 reports/statistics/2026-12-30-staged-service	convolution/application-all.md
 reports/statistics/2026-12-30-swin2sr-broadcast	convolution/application-all.md
 reports/statistics/2026-12-30-tinyvit-return	attention/application-all.md

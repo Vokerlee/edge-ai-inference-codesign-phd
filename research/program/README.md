@@ -17,6 +17,8 @@ confirms the predicted obstruction. Independent paired scales still win
 against the floating reference on both blocks. The
 [relaxed problem](../results.md#the-price-of-relaxing-a-tiled-projection)
 optimizes selected bit losses and omissions under the same capacity.
+[Resident variants](../applications.md#one-integer-word-or-another-resident-panel)
+compete with a reversible scale change inside one accumulator.
 
 [The stationary argument](../results.md#stationary-matrix-weights-under-live-activation-scales)
 links the family of scales, common activation paths, result count and

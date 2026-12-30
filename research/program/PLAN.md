@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a scale change within a reduction chunk use the existing integer accumulator and ordinary suffix additions?
-- **Known.** [Relaxation](../results.md#the-price-of-relaxing-a-tiled-projection) can remove the need for a split. For an exact receiver, [three ordinary chunks](../applications.md#four-moving-groups-in-a-value-projection) still compete with two split chunks.
-- **Next.** Price the state that must survive a change of scale. Include a construction using spare accumulator bits, loss of a low bit as a control, the common result bus and a retiled ordinary path.
-- **Stop.** Require a general criterion that decides whether a second partial register is necessary. A bit count does not establish a timing advantage or useful end quality.
+- **Focus V4** · [Originality](ASSESSMENT.md#v4). What can be established over a family of scale masks once ordinary programs may retain multiple coefficient versions?
+- **Known.** [One integer word](../applications.md#one-integer-word-or-another-resident-panel) handles a binary scale boundary, but six prepared variants can tie the issue count. A single observed pair cannot price the competing catalogue.
+- **Next.** Derive when a common program serves several masks. Compare with known placement and grouping methods. Separate the number of joint choices from independently reusable panels and the cost of loading them.
+- **Stop.** Require a transferable compatibility test or a decisive counterexample. Do not equate program counts with bytes or speed.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Two-scale tiling transfers. | Price the loss. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Relaxation has an exact price. | Generalize to families. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Reference weights price relaxation. | Check nonlinear readers. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Scale fit predicted, quality missed. | Compare final quality. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Four joint returns can replace six. | Check transfer. |
-| [V5 · Application](ASSESSMENT.md#v5) | A split can save a chunk. | Price the boundary. |
+| [V4 · Originality](ASSESSMENT.md#v4) | The ordinary rival holds panels. | Price a catalogue. |
+| [V5 · Application](ASSESSMENT.md#v5) | A reversible word suffices. | Price panel changes. |
 
 ## From a fixed issue count to a device choice
 

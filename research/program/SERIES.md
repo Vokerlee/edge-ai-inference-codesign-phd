@@ -98,8 +98,8 @@ static control and has a justified receiver tolerance.
 
 **Status.** consolidated
 
-**Conclusion.** [A balanced split](history/V5.md#v5-047) can save state but
-cost row results. [Direct fields](history/V5.md#v5-046) remove a table.
+**Conclusion.** [A reversible shift](history/V5.md#v5-048) trades against
+panels. [A balanced split](history/V5.md#v5-047) can cost row results. [Direct fields](history/V5.md#v5-046) remove a table.
 [Strips](history/V5.md#v5-045) replace pairing when rows can share
 units. More generally, [placement](history/V3.md#v3-012),
 [overlap](history/V5.md#v5-012) and [orientation](history/V5.md#v5-044)

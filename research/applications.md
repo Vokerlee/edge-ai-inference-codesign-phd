@@ -8,6 +8,24 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## One integer word or another resident panel
+
+[Derivation and service model](results.md#a-scale-change-inside-an-integer-accumulator) ·
+[Trained contract](applications.md#four-moving-groups-in-a-value-projection)
+
+One 20-bit word is sufficient for a 112 plus 112 reduction with four-bit
+weights and either of two shifts per half. A realizable row rules out
+19 bits without side state. The proposed boundary transformation can
+therefore implement two split chunks without a second partial register.
+
+The competing ordinary program can group tokens by the relative scale
+of each pair of input groups. Six coefficient variants across the two
+chunks need at most 786,432 padded weight bytes for 448 outputs and tie
+the eight matrix issues per token. This fits the proposed 2 MiB operand
+store. An advantage over such a program requires costly panel changes,
+routing or buffering. A wider internal return with local merging can
+also change the comparison. The clock and final quality remain open.
+
 ## Sixteen low bits or eight channels
 
 [Optimal relaxation](results.md#the-price-of-relaxing-a-tiled-projection) ·

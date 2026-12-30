@@ -158,7 +158,8 @@ beyond fixed types.
 
 ## V5
 
-**Answer.** [Balanced cuts](history/V5.md#v5-047) price extra row results.
+**Answer.** [One word](history/V5.md#v5-048) can absorb a scale change.
+[Cuts](history/V5.md#v5-047) price extra row results.
 [WaveDiff](history/V5.md#v5-045) permits optimal row storage
 with [direct fields](history/V5.md#v5-046).
 [Retiling](history/V5.md#v5-044) defeats a wide correction.
@@ -189,4 +190,4 @@ can hide [costs](history/V5.md#v5-033).
 
 **Missing.** Validate service and downstream quality.
 
-**Reviewed through.** [V5-047](history/V5.md#v5-047).
+**Reviewed through.** [V5-048](history/V5.md#v5-048).

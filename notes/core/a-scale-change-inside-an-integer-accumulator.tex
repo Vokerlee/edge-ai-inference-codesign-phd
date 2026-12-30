@@ -1,0 +1,247 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\title{A scale change inside an integer accumulator\\
+\large Exact state, a one-bit circuit identity and the price of changing panels}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A stationary projection can require a third reduction chunk when
+two groups change scales~\cite{tile}. One alternative is to change
+scale part way through a dot product. We ask whether this needs a
+second partial register or a change to every multiplier. The placement
+of one reversible operation depends on the order in which the two
+groups arrive.
+
+\section{The interface}
+
+A prefix produces an integer $x$. An ordinary chain of additions
+will subsequently contribute an integer $y$. For a known positive
+integer $d$ the answer is
+\[
+                             x+d y .
+\]
+At the boundary an encoder writes a $w$-bit word $A(x)$ and one of
+$B$ tags $b(x)$. The suffix adds its terms unmodified, modulo
+$M=2^w$, leaving the tag unchanged. The only observations at the end
+are $(A(x)+y\bmod M,b(x))$. The decoder also knows the public mode.
+No saturation or intermediate rounding is allowed. The prefix itself
+must be available at the boundary. Any earlier cost to produce it is
+separate. For the next result $x$ and $y$ independently span finite
+integer intervals, with $L$ possible values of $y$.
+
+\begin{theorem}
+Let $n_r$ be the number of prefixes with remainder $r$ modulo $d$.
+Exact recovery is possible precisely when nonnegative integers
+$m_{rj}$ exist for remainders $0\le r<d$ and tags $1\le j\le B$
+such that
+\[
+ \sum_j m_{rj}=n_r,\qquad
+ \sum_{r:m_{rj}>0} (m_{rj}+L-1)\le M\quad\text{for every }j .
+\]
+\end{theorem}
+\begin{proof}
+For a fixed remainder and tag with $m$ assigned prefixes, write
+$x=d z+r$. The $m$ different quotients plus the interval of $y$
+give at least $m+L-1$ distinct sums. For instance take the smallest
+quotient plus all suffixes, then the larger quotients plus the largest
+suffix. Different remainders give disjoint answers, so the register
+must distinguish all the displayed counts for each tag.
+
+Conversely, partition the consecutive quotients of each remainder
+into consecutive pieces of the specified sizes. Assign each piece
+a disjoint interval of $m+L-1$ register values inside its tag.
+For piece minimum $z_0$, suffix minimum $y_0$ and allocated start $s$,
+write $A=s+z-z_0-y_0$ modulo $M$. The final word identifies the
+piece and recovers $z+y$ exactly. The decoder returns $d(z+y)+r$.
+\end{proof}
+
+\newpage
+\section{When a tag is unnecessary}
+
+With one tag, the minimum register capacity is the number of distinct
+final answers rounded up to a power of two. Multiple tags need not
+pack this tightly. For $x=0,1,2$, $y=0,\ldots,4$, $d=4$ and $M=8$,
+fifteen answers fit a count of sixteen states. Yet two tags fail.
+Each remainder needs five values in one tag and no tag can host two.
+The restricted update operation matters in addition to the count.
+
+\paragraph{A direct encoding for powers of two.}
+Suppose $d=2^e$, $0\le e<w$, and the final total fits a signed
+$w$-bit word. Write $x=dz+r$ with $0\le r<d$. Let $H=2^{w-e}$.
+Use no tag and write
+\[
+         A(x)=(z+rH)\bmod 2^w .
+\]
+After the additions let $F=(A(x)+y)\bmod 2^w$. Read the low $w-e$
+bits as a signed integer $u$. Since $d(z+y)+r$ fits the signed range,
+$-H/2\le z+y<H/2$, and hence $u=z+y$. The upper bits recover
+\[
+      r=\bigl(\lfloor F/H\rfloor+\mathbf 1_{\{u<0\}}\bigr)\bmod d.
+\]
+Indeed a negative $u$ borrows one unit from the upper field. Return
+$du+r$. This argument needs only the range condition. It does not
+require dense intervals or independent inputs.
+
+\paragraph{One-bit scale change.}
+For $d=2$ the encoder puts the arithmetic right shift of $x$ in
+the low $w-1$ bits and the exclusive OR of the original low bit and
+sign in the top bit. The decoder concatenates the low $w-1$ bits
+of $F$ with the exclusive OR of its two highest bits. The sign
+correction matters. At $w=5$, $x=-3$, $y=4$, one obtains
+$z=-2$, $r=1$, $A=14$, $F=18$ and the decoded answer $5$.
+A plain right shift loses the distinction between $x=-4$ and $x=-3$.
+
+\begin{center}
+\begin{tabular}{clll}
+\toprule
+Requested sum & Boundary & Remaining additions & Final operation\\
+\midrule
+$x+y$ & pass & unchanged & pass\\
+$2x+y$ & left shift & unchanged & pass\\
+$x+2y$ & encode & unchanged & decode\\
+$2x+2y$ & pass & unchanged & left shift\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All four cases use the same word width when the prefix and requested
+total fit. Shifts of a two's-complement word and additions use modular
+semantics. Changing the mode along the path requires forwarding the
+control bits to the matching output. This is a proposed datapath for
+a serial integer reduction. A tree with two already available partials
+can instead shift before its final adder.
+
+\newpage
+\section{The cost at a matrix boundary}
+
+Consider a proposed integer mode with 256 byte inputs and 128
+returned scalars per issue. A stationary array reduces along the
+256 rows. In each half take 112 active products with signed codes
+of magnitude at most 127 and weights of magnitude at most seven.
+Each half sum has magnitude at most $112\cdot127\cdot7=99\,568$.
+The largest requested total has magnitude at most 398,272. A signed
+20-bit word is sufficient for all four pairs of gains.
+
+\paragraph{A lower bound at the same geometry.}
+Take one weight equal to one and 111 equal to seven in each half.
+Then each sum fills $[-98\,806,98\,806]$. The coefficient-one
+term bridges the spacing of seven between adjacent attainable
+multiples. For $x+2y$ there are 592,837 distinct totals. A single
+19-bit accumulator cannot serve this row without side state.
+With an 18-bit word the suffix has $L=197\,613$ possibilities.
+Each tag can contain just one remainder and at most
+$262\,144-L+1=64\,532$ prefixes. The two remainders have 98,807
+and 98,806 prefixes respectively, so four tags are necessary and
+sufficient, even though a total count suggests three.
+
+\paragraph{Physical placement.}
+Use one conversion after row 128 in each column and one at the end.
+The one-bit case uses wiring, exclusive OR and mode selection around
+the existing adders. A registered conversion could add latency.
+For 128 columns a boundary word stage at 20 bits takes 320 bytes
+plus controls. Two bits per token and chunk identify the mode.
+Even propagating both bits independently with every column across
+the last 128 rows requires 4,096 bits per 16 columns, or 4 KiB
+across the array. Shared row controls or an external delay line
+can reduce this. No claim about clock rate follows from these counts.
+
+\paragraph{Connection to the four-group projection.}
+The numerical contract and observed scale masks are recorded in
+the trained comparison~\cite{record}. Four groups of 112 inputs
+feed 448 outputs. Each group has one of two gains per token.
+Two split chunks implement the four groups exactly. With one fixed
+program across output tiles and no internal change of gain, a pair
+of masks differing on one group rules out two ordinary chunks for
+the full code domain at full rank~\cite{tile}. Three suffice.
+
+For completeness let the four gains be $a,b,c,d\in\{1,2\}$.
+Give the first three groups gains $a/2,b/2,c$ and weight multipliers
+$2,2,1$. For a code $q$ of the fourth, use spare slots of the first
+two with multipliers $1,3$ and inputs $u,v$ satisfying
+$a u+3b v=2d q$. It suffices to treat $0\le q\le127$ by symmetry.
+Round $2dq/(3b)$ to the nearest integer in $[0,127]$, using only
+even candidates when $(a,b)=(2,1)$. Then $u$ is integral. Away
+from saturation its magnitude is at most three. At saturation $b=1$,
+$d=2$, and the endpoint residual is at most $508-381=127$ for
+$a=1$ or $(508-378)/2=65$ for $a=2$.
+
+\newpage
+\section{A control that can remove the issue advantage}
+
+The one-panel premise must be tested. For each of two paired chunks,
+store weight variants $[W_1,W_2]$, $[2W_1,W_2]$, $[W_1,2W_2]$ for
+its two groups. A common factor handles equal gains. Each token
+can now use two ordinary chunks. Group tokens by variant separately
+for each chunk, and keep partial results indexed by token. The
+program needs a choice of resident coefficients. It can trade
+panel changes for the internal conversion.
+
+For a window of $T$ tokens use four output tiles of at most 128
+channels. Assume one issue per tick and a nonoverlapped fixed cost
+$F$ per panel visit, including fill and drain. The two paired
+chunks use $m$ distinct variants in total, $2\le m\le6$. For a
+fixed assignment of quarters, charge a visit only for a used
+variant. An optimizer may choose the best fixed pairing and then
+the best order. Denote residual nonoverlapped costs of the three
+programs by $X,E,V$ in the same time units. These include different
+conversion, token routing, merging and buffering costs.
+\begin{center}
+\begin{tabular}{lrrl}
+\toprule
+Program & Issues & Visits & Total service in this model\\
+\midrule
+Two split chunks & $8T$ & 8 & $8T+8F+X$\\
+Three ordinary chunks & $12T$ &12& $12T+12F+E$\\
+Two chunks with variants & $8T$ &$4m$& $8T+4mF+V$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The split wins both comparisons exactly when
+\[
+             X<\min\{4T+4F+E,\ 4(m-2)F+V\}.
+\]
+Minimize the second expression over legal pairings if their routing
+costs differ. With free panel selection and routing there is no
+strict advantage. These are service expressions for the stated
+programs, not an optimal scheduling theorem.
+
+\paragraph{Storage and retuning.}
+At $T=49$ all 24 padded byte panels for the variant program occupy
+786,432 bytes. The 49 activation vectors take 21,952 bytes before
+metadata. Even a pair of padded 256-byte slots per token leaves
+ample room within a shared 2 MiB operand store. All $8T$ partial
+vectors of 128 four-byte scalars occupy 200,704 bytes in a separate
+2 MiB store. Capacity alone does not establish port service.
+
+With a limit of 128 directly returned scalars and 256 input bytes
+per issue, rectangular tiles covering the entire projection require
+at least four output panels and two input chunks per panel. A
+different interface can tie eight issues: four 112-input chunks by
+two 224-output panels use 25,088 products per issue, within a
+32,768-product budget. They require a wider internal output and
+local merging or extra bus service. Emitting every partial separately
+would require at least 14 bus ticks per token even with perfect packing.
+
+\small
+\begin{thebibliography}{3}
+\bibitem{tile} Core note 176, \textit{The exact tiling cost of two changing
+activation scales}.
+\bibitem{record} \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/b5512a830e0de49cf26a0a035566a7cb23fcf38f/reports/statistics/2026-12-30-scale-tiling/README.md}{Four-quarter
+scale comparison, 30 December 2026}. The stronger logit-quality
+prediction failed. Exact arithmetic is a conditional requirement.
+\bibitem{relax} Core note 177, \textit{The price of relaxing a tiled
+projection}. Relaxing the codes can remove the need for the boundary.
+\end{thebibliography}
+\end{document}
