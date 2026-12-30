@@ -52,6 +52,9 @@ bound to overlapping windows. Different forced scales can hide
 different adjacent values. Two ties distinguish the final codes.
 [Counting conversion and rereads](history/V5.md#v5-053) leaves
 8,966 ticks of model slack. Halving converter width consumes it.
+[Known filters](history/V3.md#v3-040) preserve the bound under grouped
+access or a shared repertoire. Unrestricted preprocessing at fixed
+weights can move the entire convolution ahead of the issue port.
 
 [One path for two readers](history/V5.md#v5-050) closes the gap
 between a prescribed delay and a constructive cell schedule. A

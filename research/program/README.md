@@ -29,6 +29,7 @@ beats [arbitrary joint linear decoding](../results.md#when-output-sharing-cannot
 of unmixed requests when the sink accepts exact packed results.
 [Local scale choices](history/V2.md#v2-224) can preserve the issue
 penalty with [one image and a rounded output](../applications.md#dynamic-scales-on-a-dense-conditioned-image).
+[Known weights](history/V3.md#v3-040) suffice under two input access rules.
 
 ### What can replace a second weight preparation?
 

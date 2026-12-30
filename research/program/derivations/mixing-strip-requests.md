@@ -16,9 +16,8 @@ includes the shared image, local quantization and final rounding.
 
 **Limit.** For the base case, independent patches, same filter, integer input codes,
 exact convolution, linear reconstruction with common directions.
-For trained banks, keep individual activation features within one
-input channel. Changing the code requirement or input graph changes
-the comparison.
+Known weights require an access rule as described below. Changing
+the code requirement or input graph changes the comparison.
 
 ## Which alternatives are being compared?
 
@@ -97,6 +96,14 @@ values and reassign slots. The issue separation still holds for the
 specified task. This says nothing about the frequency of independent
 strip requests in those models. A dense rectangle can have a better
 [retiling alternative](spatial-decision.md).
+
+The [stronger grouped test](../../applications.md#specializing-the-program-to-trained-weights)
+allows a fixed partition into consecutive groups of up to fourteen
+channels for each bank, or a common input program over any nine
+banks with all channels. It includes the conditioned image reader.
+Without either restriction a free weight-specific field generator
+can compute the entire answer and send its digits in eight issues.
+A cost comparison must account for such work.
 
 ## What should the controller compute?
 

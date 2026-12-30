@@ -7,6 +7,19 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## How many trained filters can replace universal tap tests
+
+[Proof](../notes/core/how-many-trained-filters-can-replace-universal-tap-tests.pdf) · [TeX](../notes/core/how-many-trained-filters-can-replace-universal-tap-tests.tex) ·
+[Grouped certificates](https://github.com/Vokerlee/tensor-inference-experiments/blob/110bc537f7f997c5c034bc04ec9f4b8eb6e844ce/reports/statistics/2026-12-30-grouped-banks/README.md) · [Reader test](#when-overlapping-quantized-windows-act-as-independent-requests)
+
+For a fixed partition into channel groups of c inputs and a common
+input program across k banks, stack the known filter tests on each
+group. Full rank on 9c columns suffices. Probes supported on at
+most 22 fine scalars preserve the byte obstruction without saturating
+the reader. One fixed bank with unrestricted free input processing
+instead permits eight issues per strip by hiding the convolution
+in the field generator.
+
 ## When overlapping quantized windows act as independent requests
 
 [Proof](../notes/core/when-overlapping-quantized-windows-act-as-independent-requests.pdf) · [TeX](../notes/core/when-overlapping-quantized-windows-act-as-independent-requests.tex) ·

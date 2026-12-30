@@ -37,9 +37,7 @@ prices binary queries.
 [late receiver](history/V2.md#v2-099) and
 [causal reserve](history/V2.md#v2-158).
 
-**Defense impact.** [Scale grouping](history/V3.md#v3-039) needs a fixed
-reference. [Shared inputs](history/V1.md#v1-037) give
-an exact price of early control. [Parity](history/V3.md#v3-013) filters fixed columns.
+**Defense impact.** [Banks](history/V3.md#v3-040) pass. [Scales](history/V3.md#v3-039) need a reference. [Inputs](history/V1.md#v1-037) price control. [Parity](history/V3.md#v3-013) filters fixed columns.
 [LTX](history/V3.md#v3-014) needs no guard.
 [TinyViT](history/V3.md#v3-032) uses two sums. The
 [SDXL bound](history/V3.md#v3-017) survives
