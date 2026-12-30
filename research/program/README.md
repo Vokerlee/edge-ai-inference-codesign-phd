@@ -19,6 +19,8 @@ removes that requirement. The graph decides whether a second scale
 also requires a second reduction under separate decoding. A
 [joint decoder](../results.md#joint-returns-for-independently-scaled-matrix-inputs)
 can replace six separate sums by four, with a matching lower bound.
+[The trained test](../applications.md#the-independent-rgb-test)
+does not exclude three independent returns.
 
 ### Can the range proof yield a short decoder?
 

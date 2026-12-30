@@ -8,6 +8,26 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## The independent RGB test
+
+[Frozen test and report](https://github.com/Vokerlee/tensor-inference-experiments/blob/824dbc3249fd681231190f24547bdc40478e4ebc/reports/statistics/2026-12-30-rgb-returns/README.md) ·
+[Counting argument](results.md#joint-returns-for-independently-scaled-matrix-inputs)
+
+The independent-output prediction failed on the trained SDXL decoder.
+Use one interior convolution window and the stored order of the three
+four-bit rows. Modular witnesses exist in groups 0, 2, 4 and 6.
+Among the remaining 760 free columns, only 370 are nonzero.
+Counting 5,992,377 independent triples gives a joint answer lower
+bound reaching 56.5% of the independent capacity bound. That does
+not settle whether three byte dot results suffice under an average
+budget of 1536 products per result.
+
+Six results with one shared input are sufficient. Three suffice when
+rounding the peaks to multiples of 144. The resulting deviation stays
+below 0.011% of the row envelope, which can greatly exceed the actual
+output. No generated image, latency or task score is involved. Whether
+the three results must use the same input is a separate premise.
+
 ## Sharing a return across three outputs
 
 [Exact comparison](results.md#joint-returns-for-independently-scaled-matrix-inputs) ·

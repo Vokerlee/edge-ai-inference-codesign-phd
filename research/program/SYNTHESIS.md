@@ -35,6 +35,8 @@ same 90 bytes. Splitting the peak uses less temporary state but can
 force a second result on rows crossing the split. [Shared decoding](history/V4.md#v4-038)
 reduces six sums to four in one family. Three can still fail, even after
 changing the weights. A relaxed output tolerance can reverse that decision.
+[The trained RGB test](history/V3.md#v3-038) leaves a gap for three
+independently recoded results, with a six-result ordinary implementation.
 
 ## When can the decoder avoid a table?
 

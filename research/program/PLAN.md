@@ -6,18 +6,18 @@
 
 ## Current decision
 
-- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can joint decoding still fail after replacing designed columns with a trained projection?
-- **Known.** [A whole-matrix count](../results.md#joint-returns-for-independently-scaled-matrix-inputs) rules out three results and attains four on repeated directions. That alone says little about a trained reader.
-- **Next.** Freeze an operator-domain prediction for the trained SDXL RGB convolution. Test modular columns and independent triples, with a matching common-peak control and constructive upper bound. Account for legal retiling and for the output tolerance.
-- **Stop.** Preserve any failed certificate. No extra variants to rescue a miss. Distinguish the need for additional integer results from any need for extra issues.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does broadcasting one operand change the number of observable output vectors?
+- **Known.** [The frozen RGB test](../applications.md#the-independent-rgb-test) reached only 56.5% of the bound that allows independent input recoding. It did not establish the exclusion.
+- **Next.** Derive a joint upper bound for fixed public weights with arbitrary shared input recoding. Apply it to the same recorded answer count. Compare independent inputs, spare output columns and an ordinary six-return schedule.
+- **Stop.** Keep the original result intact. No other weights, thresholds, graphs or numerical runs. Reassess the series after the derivation.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Precision and prefix state trade off. | Bound downstream utility. |
-| [V2 · Unity](ASSESSMENT.md#v2) | One-pass replacement fits. | Test a mixed receiver. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Repeated directions admit a tight count. | Test the trained reader. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Shared reception can change the test. | Bound broadcast capacity. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Trained independent test misses. | Price the physical coupling. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Four joint returns can replace six. | Check transfer. |
 | [V5 · Application](ASSESSMENT.md#v5) | Graph cuts can price two scales. | Validate full service. |
 
