@@ -7,6 +7,19 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## How a quantizer code changes the value of an early flag
+
+[Proof](../notes/core/how-a-quantizer-code-changes-the-value-of-an-early-flag.pdf) · [TeX](../notes/core/how-a-quantizer-code-changes-the-value-of-an-early-flag.tex) ·
+[First use](program/history/V2.md#v2-247)
+
+A small exceptional class can require substantial state on a full
+link. An unused code alters that conclusion. Allocate early messages
+to each answer by two counts, its total population divided by late
+capacity and its largest fixed-coarse class divided by retained
+states. A contiguous arrangement is within one state of the
+necessary test. This prices a quantizer guarantee independently
+of observed activation frequencies.
+
 ## How a first matrix reader prices the rest of an activation
 
 [Proof](../notes/core/how-a-first-matrix-reader-prices-the-rest-of-an-activation.pdf) · [TeX](../notes/core/how-a-first-matrix-reader-prices-the-rest-of-an-activation.tex) ·

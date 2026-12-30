@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can an unused quantizer code remove the apparent need for an early control bit?
-- **Known.** [The first-reader law](history/V2.md#v2-247) allows any encoder on a full input box. A signed symmetric quantizer can leave one of 256 byte values unused. This creates room for recoding.
-- **Next.** Price nonuniform refinement classes with a common replay and a fixed end-to-end link. Compare unrestricted coding with a simple packing using only fields and a selector.
-- **Stop.** A sharp result or a controlled gap with a direct hardware decision. Treat an unreachable code as a representation guarantee, never an empirical absence.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a joint quantizer actually release a matrix slot?
+- **Known.** [The encoder](history/V1.md#v1-094) can signal which panels have zero high nibbles. It can still need all the late slots to deliver missing low bits.
+- **Next.** Require the inactive result at the first visit and forbid using its second slot. Derive a lower bound against arbitrary codes. Compare with the cost when a matrix must consume a complete low operand immediately.
+- **Stop.** Identify an implementable alternative and its price, including padding, or withdraw the hardware inference.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Shared output codes. | Restricted support. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Support matters. | Early consumption. |
 | [V2 · Unity](ASSESSMENT.md#v2) | First reader cost. | Spare codes. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Map lower bound. | Shared lifetime. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Finite cover price. | Early use. |
-| [V5 · Application](ASSESSMENT.md#v5) | Two banks fit. | Input dependence. |
+| [V5 · Application](ASSESSMENT.md#v5) | Two banks fit. | Reclaim a slot. |
 
 ## From a fixed issue count to a device choice
 

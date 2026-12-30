@@ -28,7 +28,7 @@ can beat [sums](history/V1.md#v1-063). [Sums](history/V3.md#v3-037) and [widths]
 [matrix bounds](../results.md#matrix-memory),
 [packet bound](history/V2.md#v2-006),
 [late receiver](history/V2.md#v2-099) and
-[intervals](history/V1.md#v1-090), [traffic](history/V1.md#v1-091), [reuse](history/V1.md#v1-092), [carry](history/V1.md#v1-093), [reserve](history/V2.md#v2-158).
+[intervals](history/V1.md#v1-090), [traffic](history/V1.md#v1-091), [reuse](history/V1.md#v1-092), [carry](history/V1.md#v1-093), [support](history/V1.md#v1-094), [reserve](history/V2.md#v2-158).
 
 **Defense impact.** [Bytes](history/V3.md#v3-042) retain peak costs. [Banks](history/V3.md#v3-040), [scales](history/V3.md#v3-039), [inputs](history/V1.md#v1-037) and [parity](history/V3.md#v3-013) constrain control.
 [LTX](history/V3.md#v3-014) needs no guard.
@@ -56,7 +56,7 @@ The [centred image](history/V2.md#v2-230) prices fusion and
 [replay](history/V2.md#v2-231) trades bits for reads.
 [Scale tags](history/V2.md#v2-232) can shorten a broadcast.
 [Pooling](history/V2.md#v2-233), [scales](history/V3.md#v3-043), [reach](history/V2.md#v2-234) and [joins](history/V2.md#v2-235) interact.
-[Pairs](history/V2.md#v2-238), [regions](history/V2.md#v2-239), [scores](history/V2.md#v2-240), [order](history/V2.md#v2-241) and [trained rows](history/V3.md#v3-046) price reads. [Grid](history/V2.md#v2-242), [control](history/V2.md#v2-243), [planes](history/V2.md#v2-244), [ports](history/V2.md#v2-245) and [replay](history/V2.md#v2-246) and [readers](history/V2.md#v2-247) interact.
+[Pairs](history/V2.md#v2-238), [regions](history/V2.md#v2-239), [scores](history/V2.md#v2-240), [order](history/V2.md#v2-241) and [trained rows](history/V3.md#v3-046) price reads. [Grid](history/V2.md#v2-242), [control](history/V2.md#v2-243), [planes](history/V2.md#v2-244), [ports](history/V2.md#v2-245), [replay](history/V2.md#v2-246) and [readers](history/V2.md#v2-247) interact.
 
 **Basis.** [Decisions](derivations/mixing-strip-requests.md) link [weight access](history/V3.md#v3-040),
 [overlap](history/V2.md#v2-224),
