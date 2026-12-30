@@ -20,6 +20,17 @@ show how the same device can require independent destinations
 for one graph and a local exchange for another. The reader
 and its deadline determine which alternative is sufficient.
 
+## Does exact width still matter at a nonlinear reader?
+
+[One code of error](../applications.md#one-code-two-width-decisions)
+can remove an exact need for more slots. That is a possibility,
+not a rule. The [stability test](../results.md#width-at-the-clipped-reader)
+finds another bank at the same ranks and output ranges for which
+a global change of basis cannot meet the deadline. The proof
+charges a single error budget over all blocks visible at each
+reader. It does not require the replacement to be a convolution.
+Both cases fix how the columns share a spatial destination.
+
 ## Can changing the activation transform erase the gap?
 
 [At one return per position](../results.md#one-return-per-position),

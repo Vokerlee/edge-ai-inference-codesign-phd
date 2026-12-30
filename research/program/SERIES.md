@@ -60,6 +60,7 @@ input support or cost of local reconstruction. More selectors alone cannot settl
 [Late thresholds](history/V2.md#v2-205) can cost more together.
 [Input groups](history/V2.md#v2-206) survive fusion.
 [Word tests](history/V2.md#v2-207) cover overflow.
+[Clipping](history/V2.md#v2-208) can preserve width.
 [Order](history/V2.md#v2-177) can protect a group.
 [Joins](history/V3.md#v3-016) can erase reader distinctions.
 [Release](history/V2.md#v2-178) prices row order.
@@ -84,10 +85,7 @@ and [FP4 access](history/V4.md#v4-026) price scale information.
 [Four paths](history/V3.md#v3-018) test joint precision.
 [A scale bit](history/V2.md#v2-187) can require earlier state.
 
-**Limit.** Some proofs assume exact lattices, known suffix support or a
-fixed arithmetic order. Admission, task quality and cost require evidence. The synthesis has no
-independent payload mechanism beyond matched affine coding. Origin state and
-metadata still require a physical price at a capacity threshold.
+**Limit.** Some proofs fix lattices, suffix support or arithmetic order. Admission, task quality and cost require evidence. Payload gains rely on matched affine coding. Origin state and metadata cost capacity.
 
 **Reopen when.** A required step in the central theorem needs one of these
 conditions, or an identified application bottleneck survives the strongest

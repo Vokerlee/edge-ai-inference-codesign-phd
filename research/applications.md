@@ -8,6 +8,29 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## One code, two width decisions
+
+[Stability test and both constructions](results.md#width-at-the-clipped-reader) ·
+[Exact baseline](#free-preparation-at-64-channels)
+
+For any number of independent 4×4 output blocks, use 64 input
+channels, 128 readers, a 256-byte activation issue and one common
+spatial direction. Both analytical banks have tap rank nine per
+channel, code peaks seven and maximum absolute preactivation
+3136 at every reader. Round at spacing eight and saturate to
+[−127, 127]. Require at most one final code of error for all
+signed inputs. This is a specified numerical contract.
+
+| Reference | Exact ordinary width at one issue per position | At most one code of error |
+|---|---:|---|
+| Six readers select six separated shifts | 576 | Width 256 excluded even with position-dependent affine replacements. Two destinations suffice. |
+| A triple and three nearly dependent tap pairs | 576 | Four local linear forms per channel fit width 256. The sum changes by at most six. |
+
+The first result excludes the deadline. It does not retain the
+entire issue margin of the exact bound. The second requires
+formation of the local features and a modified final scale.
+Neither construction measures end-to-end execution or model accuracy.
+
 ## Free preparation at 64 channels
 
 [Width theorem](results.md#one-return-per-position) ·

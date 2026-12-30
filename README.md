@@ -43,6 +43,10 @@ also shows why a sparse edit can fail the test.
 can leave a rank requirement in place even when coefficients may change.
 [The access graph](research/results.md#position-dependent-affine-programs)
 gives a separate test for position-dependent programs.
+[A joint test](research/results.md#width-at-the-clipped-reader)
+allows position-dependent approximations across independent blocks.
+At one code of slack, equal tap ranks and output ranges can give
+opposite decisions about a second return.
 
 ### Can a larger convolution window remove a hardware advantage?
 
