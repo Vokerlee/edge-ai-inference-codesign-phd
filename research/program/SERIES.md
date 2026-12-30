@@ -42,7 +42,8 @@ an exact price of early control. [Parity](history/V3.md#v3-013) filters fixed co
 [limited replay](history/V1.md#v1-040).
 
 **Limit.** The general state space may be impractical.
-Prior frameworks and efficient synthesis remain open comparisons.
+[Block rates](derivations/cooperative-return-comparison.md)
+can fail exact service even with unlimited batching.
 
 **Reopen when.** A real interface changes the available observations,
 input support or cost of local reconstruction. A further independent

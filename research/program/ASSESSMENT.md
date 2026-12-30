@@ -142,31 +142,34 @@ separate arithmetic and access.
 
 **Basis.** [Score proof](../results.md#score-observations),
 [static caching](../../literature/papers/2016-wang-sequential-coding.md),
-[closest comparisons](../../literature/README.md#closest-comparisons),
+[comparisons](../../literature/README.md#closest-comparisons),
 [segmented construction](history/V4.md#v4-018) and
 [affine control](derivations/affine-baseline-equivalence.md).
 
 [Split stores](../results.md#separate-store-prices) defeat additive prices.
 [Resident selection](../results.md#weight-residency-as-an-alternative)
-changes the graph cuts themselves at the same numerical contract.
+changes cuts at fixed accuracy.
 
 [Operand width](../results.md#exact-filtering-at-a-fixed-operand-width)
 prices narrow products. [Correction sharing](history/V4.md#v4-030)
-survives arbitrary prediction menus and reassignment.
+survives reassignment and prediction.
 
 [Interface widths](history/V4.md#v4-031) match classical gradient
-spans to global bit rates, simultaneously on a tree.
+spans to tree rates.
 
 [Read counts](history/V4.md#v4-032) also depend on signed range.
 [Padding](history/V4.md#v4-033) changes filter choice.
 [Variable sums](history/V4.md#v4-034) price lanes and accumulation
-beyond fixed types and consistent normalization.
+beyond fixed types.
 [Division](history/V4.md#v4-035) prices a return.
-[Trained rank](history/V4.md#v4-036) excludes larger minimal grids.
+[Trained rank](history/V4.md#v4-036) excludes minimal grids.
 
-**Missing.** Nonminimal alternatives.
+[Extra products](history/V1.md#v1-054) can tie.
+[Cooperation](history/V4.md#v4-037) separates error criteria.
 
-**Reviewed through.** [V4-036](history/V4.md#v4-036).
+**Missing.** Joint returns.
+
+**Reviewed through.** [V4-037](history/V4.md#v4-037).
 
 ## V5
 

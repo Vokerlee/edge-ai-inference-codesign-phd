@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V4** · [Originality](ASSESSMENT.md#v4). Does a known distributed computation result already imply the [one-bit threshold boundary](../results.md#unknown-threshold-radius) with a hidden encoder message?
-- **Known.** Joint distinctions for several functions are established. The new comparison has two separately bounded return fields, one hidden bit and a delayed reader.
-- **Next.** Compare encoder visibility, allowed error, support, block length and decoder access. Derive a separating instance or a reduction to the closest existing apparatus.
-- **Stop.** Once the exact overlap and remaining claim are clear, return to the architectural decision. No general literature survey.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can shared activations make the [per-column link](../results.md#exchange-before-a-quantized-return) redundant?
+- **Known.** [Cooperative coding](derivations/cooperative-return-comparison.md) distinguishes exact service from asymptotic rates. The scalar necessity proof fixes one field per column.
+- **Next.** Grant joint encoding within groups, raw forwarding and arbitrary decoding. Seek a support certificate from the weight matrix and an explicit alternative at wider groups.
+- **Stop.** Keep a link only where a group obstruction survives. Withdraw any unconditional array-wide claim. Separate recomputation from delivery.
 
 ## Questions for the defense
 
@@ -18,7 +18,7 @@
 | [V1 · Contribution](ASSESSMENT.md#v1) | Isolated patches separate, dense blocks can tie. | Price service or relax routing. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Late choices have an exact price. | Joint batching under slack. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Slack test passes on reused weights. | Test service independently. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Nonminimal maps can tie. | Isolate the hidden message result. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Known model, distinct exact criterion. | Check pooled messages. |
 | [V5 · Application](ASSESSMENT.md#v5) | Reader timing controls exchange. | Justify deployment. |
 
 ## From a fixed issue count to a device choice

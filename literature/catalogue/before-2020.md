@@ -247,6 +247,7 @@
 | 2015 | [Monitoring and Debugging the Quality of Results in Approximate Programs](../papers/2015-ringenburg-quality-monitoring.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2015 | [Communication Complexity (for Algorithm Designers): streaming state](../papers/2015-roughgarden-streaming-communication.md) | [11](../topics/11-operator-fusion-and-streaming.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2015 | [Output Constrained Lossy Source Coding with Limited Common Randomness](../papers/2015-saldi-output-constrained-coding.md) | [04](../topics/04-dynamic-activation-quantization.md) |
+| 2015 | [On Cooperation in Multi-Terminal Computation and Rate Distortion](../papers/2015-sefidgaran-cooperative-computation.md) | [12](../topics/12-adaptive-execution-control.md) · [Related](../related.md) |
 | 2015 | [High Speed Hashing for Integers and Strings](../papers/2015-thorup-high-speed-hashing.md) | [04](../topics/04-dynamic-activation-quantization.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2015 | [Stability analysis of sampled-data switched systems with quantization](../papers/2015-wakaiki-quantized-mode-mismatch.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2015 | [The Minimal k-Core Problem for Modeling k-Assemblies](../papers/2015-wood-minimal-k-core.md) | [13](../topics/13-end-to-end-quality.md) |
