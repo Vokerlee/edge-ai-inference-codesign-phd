@@ -8,6 +8,8 @@
 connect a [final code contract](../research/results.md#when-final-codes-identify-a-row)
 to an execution comparison on independent patches. The graph
 uses trained weights and a designed integer receiver.
+[One code of slack](https://github.com/Vokerlee/tensor-inference-experiments/blob/bd913d9b3ad6e91e884c2a6bac60236f275badd4/reports/statistics/2026-12-30-tolerant-rank/README.md)
+still forces full tap rank somewhere in each stationary replacement.
 
 [Trained filter certificates](https://github.com/Vokerlee/tensor-inference-experiments/blob/77044b5aa124f591b42347ff1c3a8ca899882440/reports/statistics/2026-12-27-dense-operands/README.md)
 test whether known weights allow cheaper dense minimal filtering.

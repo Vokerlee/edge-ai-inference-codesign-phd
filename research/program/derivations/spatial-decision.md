@@ -74,6 +74,17 @@ condition can be tested before committing to that design.
    Each tile touches a constant number of cells. Dynamic
    dispatch must account for building or obtaining that set.
 
+## When the receiver allows one code of error
+
+With one stationary replacement filter the proof can use
+[rank instead of coefficient identity](../../results.md#tolerant-filter-rank).
+Every [tested bank](../../applications.md#tolerance-at-the-residual-output)
+still requires at least one full-rank input channel. Thus the
+same projection and isolated cold comparison apply. This
+changes the receiver and restricts the replacement class at
+the same time. Neither equivalence of the two tests nor a
+bound for all position-dependent programs follows.
+
 ## Two different objections
 
 **Can ordinary dense filtering simply use a larger transform?**

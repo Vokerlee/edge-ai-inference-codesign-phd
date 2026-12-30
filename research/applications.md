@@ -8,6 +8,21 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Tolerance at the residual output
+
+[Rank test](results.md#tolerant-filter-rank) ·
+[Prediction](https://github.com/Vokerlee/tensor-inference-experiments/blob/cfeb7168355eef3ce4949a945fe7716289269481/data/tolerant-rank-20261230/README.md) ·
+[Report](https://github.com/Vokerlee/tensor-inference-experiments/blob/bd913d9b3ad6e91e884c2a6bac60236f275badd4/reports/statistics/2026-12-30-tolerant-rank/README.md) · [Channel bounds](https://github.com/Vokerlee/tensor-inference-experiments/blob/bd913d9b3ad6e91e884c2a6bac60236f275badd4/reports/statistics/2026-12-30-tolerant-rank/tolerant-rank.json)
+
+At least three of five passes per cohort were predicted.
+All ten banks pass. The layer-specific lower bounds range from 12 to 92
+of 128 input channels retaining full tap rank in every
+stationary replacement at one code of slack. One such
+channel suffices for the [isolated patch comparison](#cold-residual-finish).
+The computation reused earlier weights and a designed
+receiver. It establishes neither deployment quality nor
+the same restriction for position-dependent replacements.
+
 ## Cold residual finish
 
 [Argument](results.md#when-final-codes-identify-a-row) ·

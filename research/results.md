@@ -10,7 +10,8 @@ proofs for scrutiny. They do not certify publication priority.
 ## Tolerant filter rank
 
 [Proof](../notes/core/when-a-final-code-tolerance-still-forces-filter-rank.pdf) · [TeX](../notes/core/when-a-final-code-tolerance-still-forces-filter-rank.tex) ·
-[Exact case](#when-final-codes-identify-a-row)
+[Exact case](#when-final-codes-identify-a-row) ·
+[Trained filter check](applications.md#tolerance-at-the-residual-output)
 
 A replacement may change a filter while keeping each final
 clipped and rounded response within e codes. A direction
