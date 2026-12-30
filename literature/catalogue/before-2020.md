@@ -123,6 +123,7 @@
 | 2005 | [Sign Bit Reduction Encoding for Low Power Applications](../papers/2005-saneei-sign-bit-reduction.md) | [15](../topics/15-accelerator-memory-and-execution.md) |
 | 2006 | [Sigma–Delta Quantization and Finite Frames](../papers/2006-benedetto-sigma-delta-frames.md) | [04](../topics/04-dynamic-activation-quantization.md) |
 | 2006 | [A Block-Floating-Point-Based Realization of the Block LMS Algorithm](../papers/2006-chakraborty-block-lms.md) | [08](../topics/08-accumulation-and-block-scaling.md) |
+| 2006 | [The Wordlength Determination Problem of Linear Time Invariant Systems with Multiple Outputs — A Geometric Programming Approach](../papers/2006-chan-multiple-output-wordlengths.md) | [04](../topics/04-dynamic-activation-quantization.md) |
 | 2006 | [Precompression Quality-Control Algorithm for JPEG 2000](../papers/2006-chang-precompression-quality.md) | [10](../topics/10-fast-matrix-multiplication.md) · [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2006 | [Balanced matrices](../papers/2006-conforti-balanced-matrices.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2006 | [On some remarkable properties of the two-dimensional Hammersley point set in base 2](../papers/2006-kritzer-hammersley-nets.md) | [04](../topics/04-dynamic-activation-quantization.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
@@ -390,6 +391,7 @@
 | 2019 | [The Singular Values of Convolutional Layers](../papers/2019-sedghi-convolution-singular-values.md) | [03](../topics/03-im2col-and-convolution-mapping.md) |
 | 2019 | [Winograd-based Real-time Super-Resolution System on FPGA](../papers/2019-shi-winograd-super-resolution.md) | [03](../topics/03-im2col-and-convolution-mapping.md) |
 | 2019 | [Hardware-Limited Task-Based Quantization](../papers/2019-shlezinger-hardware-task-quantization.md) | [04](../topics/04-dynamic-activation-quantization.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
+| 2019 | [Multi-Criteria Dimensionality Reduction with Applications to Fairness](../papers/2019-tantipongpipat-multicriteria-dimensions.md) | [09](../topics/09-adaptive-low-rank-computation.md) |
 | 2019 | [Slalom: Fast, Verifiable and Private Execution of Neural Networks in Trusted Hardware](../papers/2019-tramer-slalom.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2019 | [On Coded Caching with Correlated Files](../papers/2019-wan-correlated-files.md) | [15](../topics/15-accelerator-memory-and-execution.md) |
 | 2019 | [A None-Sparse Inference Accelerator that Distills and Reuses the Computation Redundancy in CNNs](../papers/2019-wang-cavoluche.md) | [02](../topics/02-matrix-multiplier-architectures.md) |
