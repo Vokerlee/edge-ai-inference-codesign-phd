@@ -84,10 +84,18 @@ from its own attainable sums.
 columns fail on their own under the full code box. Sorting the
 weights gives [limits on the input](../results.md#one-pass-activation-threshold)
 before the matrix issue. This avoids extra passes on the trace
-and ties a complete reduction. A static decoder shared across
-columns could remove the need for the input test. The next design
-decision should compare these capabilities before choosing an
-implementation.
+and ties a complete reduction. [A shared decoder](../applications.md#static-column-packets)
+also ties that count for every code vector. This removes the
+issue argument for observing activations on that interface.
+
+The [reader conflict](history/V1.md#v1-057), the [input guard](history/V3.md#v3-032)
+and the [static packets](history/V5.md#v5-042) settle different
+quantifiers. First fix the legal input domain and the placement
+shared by readers. Then fix which outputs may be decoded together.
+Only after those decisions can passing on the observed inputs
+support a claim about adaptation. This closes the trained comparison
+at the issue level. The unresolved spatial comparison concerns a
+different freedom, changing the activation forms themselves.
 
 ## Which costs can share a budget?
 

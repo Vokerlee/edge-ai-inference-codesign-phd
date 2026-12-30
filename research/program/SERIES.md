@@ -146,7 +146,7 @@ need timely ports and live sums elsewhere.
 **Conclusion.** [Responses](history/V2.md#v2-162) constrain
 [routes](history/V2.md#v2-189), [products](history/V4.md#v4-029),
 [outputs](history/V2.md#v2-193) and [widths](history/V4.md#v4-031).
-[Placement](history/V3.md#v3-021) depends on [readers](history/V3.md#v3-022),
+[Order](history/V3.md#v3-021) uses [readers](history/V3.md#v3-022),
 [sums](history/V5.md#v5-027), [fusion](history/V2.md#v2-194)
 and [timing](history/V1.md#v1-047).
 [Early work](derivations/early-matrix-work.md) trades
@@ -179,10 +179,10 @@ aids [mixing](history/V2.md#v2-200) yet loses on
 [causality](METHODS.md#when-one-graph-can-represent-another-in-a-device-comparison).
 
 **Defense impact.** [Masks](history/V5.md#v5-036) limit deployment.
-[Two blocks](history/V5.md#v5-037) can tie. [Late readers](history/V5.md#v5-038)
-can force a link. [Pooling](history/V5.md#v5-039)
-can avoid it.
+[Tiles](history/V5.md#v5-037) tie. [Late scores](history/V5.md#v5-038)
+may need links. [Pooling](history/V5.md#v5-039) or
+[pairs](history/V5.md#v5-042) can help.
 
-**Limit.** Schedules may overprice. Archives guided design.
+**Limit.** Schedules may overprice. Data guided design.
 
 **Reopen when.** A receiver or [service order](derivations/producer-order-decision.md) changes the baseline.

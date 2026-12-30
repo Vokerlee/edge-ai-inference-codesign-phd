@@ -8,6 +8,28 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Static column packets
+
+[Rule](results.md#compiling-shared-column-fields) ·
+[Report](https://github.com/Vokerlee/tensor-inference-experiments/blob/94e915ffa08976fc57f4801306bd95d778d1f353/reports/statistics/2026-12-30-column-packets/README.md) ·
+[Plans](https://github.com/Vokerlee/tensor-inference-experiments/blob/94e915ffa08976fc57f4801306bd95d778d1f353/reports/statistics/2026-12-30-column-packets/column-packets.json)
+
+Reuse the [same six projections](#independent-fields-on-tinyvit)
+and keep the exact integer result and the 512-byte return.
+Allow pairs of columns within each 128-column panel to pool
+the four high bits of each biased partial. Fixed adjacent pairs
+fail 172 times. One common permutation per panel admits all 36
+panels on both banks for the entire input box. With fixed order,
+contiguous groups of up to six also suffice. With only one high
+bit available even a free pairing leaves 456 columns uncovered.
+
+The count advantage of testing the input disappears. One sufficient
+configuration costs 320 bytes per 16 KiB weight panel and up to 32
+pair codecs per bank at full rate. Reordering the weights must be
+matched by restoring the output coordinates. Neither a latency win
+nor a cheaper datapath follows. The hardware choice turns on the
+service cost of these alternatives.
+
 ## Independent fields on TinyViT
 
 [Prediction](https://github.com/Vokerlee/tensor-inference-experiments/blob/b8a91ec81dbf76baddbcf5d6ae992edb65e65501/data/tinyvit-return-20261230/README.md) ·

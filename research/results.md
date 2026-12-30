@@ -7,6 +7,26 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Compiling shared column fields
+
+[Proof](../notes/core/when-column-packets-replace-activation-tests.pdf) · [TeX](../notes/core/when-column-packets-replace-activation-tests.tex) ·
+[Decision on TinyViT](applications.md#static-column-packets)
+
+Normalize each partial by its weight divisor and offset the
+result to start at zero. Pass its low bits individually.
+Encode the high digits together. Within the Cartesian product of
+the integer intervals, the product of high digit counts on each
+bank must fit its group of fields. Setting all low bits to zero
+proves necessity. Mixed radix gives a decoder. Correlated columns
+can have a smaller true response set.
+
+For pairs, intersect the legal edges across banks. Weight each edge
+by the number of endpoints that would fail on their own. Maximum
+weight matching minimizes the number still uncovered. For fixed
+order, split at every possible last group and minimize the largest
+group length using prefix solutions. Both controls keep the
+[receiver](#one-pass-activation-threshold) unchanged.
+
 ## One-pass activation threshold
 
 [Proof](../notes/core/how-much-activation-mass-fits-one-matrix-return.pdf) · [TeX](../notes/core/how-much-activation-mass-fits-one-matrix-return.tex) ·
