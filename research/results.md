@@ -7,6 +7,25 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When activation errors meet again
+
+[Proof](../notes/core/when-activation-errors-meet-again.pdf) · [TeX](../notes/core/when-activation-errors-meet-again.tex) ·
+[A storage decision](applications.md#when-a-skip-changes-the-value-of-a-bit) · [Common execution](program/COMPOSITION.md#joint-continuation-condition)
+
+For a fixed affine output, collect the fine coefficient and the
+sum of all coarse coefficients of each independent scalar. Centred
+replay changes its exact worst radius by half the difference between
+the absolute combined coefficient and the larger individual magnitude.
+Coarse-only uses agree. A fine branch can change the sign of the
+difference. A clipped receiver need not preserve even coarse-only equality.
+
+A triangular family of positive mixtures forces an exact joint
+state count for all affine guarantees under a common output grid
+per branch and an exact fine code. Even one nonzero integer projection
+of those mixtures excludes the bare fine record unless all alignment
+places are available. If the branch interface can be fused away the
+argument no longer establishes this cost.
+
 ## Zero-preserving replay at a matrix input
 
 [Proof](../notes/core/zero-preserving-replay-at-a-matrix-input.pdf) · [TeX](../notes/core/zero-preserving-replay-at-a-matrix-input.tex) ·

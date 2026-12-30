@@ -4,6 +4,7 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Joint errors](results.md#when-activation-errors-meet-again) price a shared record at the final sum or difference.
 [Column labels](results.md#column-multiplicities-and-one-pass-activation-quantization)
 can separate two [equal-rank layers](applications.md#one-byte-before-four-bit-quantization).
 [Ten trained banks](applications.md#a-late-activation-peak-at-a-trained-convolution-byte)

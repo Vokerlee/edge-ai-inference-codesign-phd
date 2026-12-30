@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## When a skip changes the value of a bit
+
+[Joint error and proof](results.md#when-activation-errors-meet-again)
+
+At fine and double steps, direct rounding gives radius one for either
+sum or difference. Centred replay gives 1.5 for the sum and 0.5 for
+the difference. The marginal branch bounds are identical. With four
+U4 scales, preserving the direct worst bounds of all affine outputs
+needs 29, 27, 23 or 16 record labels per independent scalar as alignment
+grows from zero to three places. The lower bound allows joint coding.
+It fixes branch grids. A compiler allowed to replace a final weighted
+sum directly can bypass those grids.
+
 ## One binary choice per group
 
 [Width and control proof](results.md#zero-preserving-replay-at-a-matrix-input) · [Receiver error](results.md#activation-replay-and-matrix-discrepancy)

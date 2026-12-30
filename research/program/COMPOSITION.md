@@ -11,6 +11,12 @@ just before the controller must act.
 
 ## Joint continuation condition
 
+[Dyadic activation branches](../results.md#when-activation-errors-meet-again) give a solved instance.
+One fine record can supply the same separate worst error bounds and
+still fail their sum. For a required shared interface the number of
+labels follows from the joint tests. With fusion permitted, compare
+only the final outputs before claiming that cost.
+
 At an event let $p$ be the visible physical state: slot ownership,
 available credits, pending commands and time. Let $B$ be the set
 of reachable true histories compatible with the controller's

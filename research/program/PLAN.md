@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a local replacement keep the same worst error after multiple uses of an activation meet?
-- **Known.** [Scale reach](history/V2.md#v2-234), [tie control](history/V1.md#v1-082) and [side information](history/V5.md#v5-058) price one matrix boundary. Marginal bounds miss dependence between branches.
-- **Next.** Derive a joint error comparison for a family of graph continuations. Test the necessity of a side bit at the common receiver and the limits of extending the result through a nonlinear operation.
-- **Stop.** A transfer condition and a counterexample that actually change the device decision. No independent layer sweep.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the final task alone force extra state when a compiler can fuse or recode every internal branch?
+- **Known.** [Affine joins](history/V2.md#v2-235) force width at a specified branch interface. Directly computing the final mixtures bypasses that obstruction.
+- **Next.** Remove internal code requirements. Compare a late nonlinear continuation with the same continuation known before storage. Allow arbitrary joint coding and constrain only final error. Check a dense projection and a control where no extra bit is needed.
+- **Stop.** A resource law or a proof that fusion always suffices for the proposed class. Keep synthetic and deployed conclusions separate.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Column balance prices replay. | Exact zero. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Scale choice depends on the cut. | Branch interaction. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Column balance prices replay. | Final outputs alone. |
+| [V2 · Unity](ASSESSMENT.md#v2) | A shared interface prices joins. | Fusion freedom. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Site scales improve model fidelity. | Alignment cost. |
 | [V4 · Originality](ASSESSMENT.md#v4) | One-bit margin retains the exponent. | Read access. |
 | [V5 · Application](ASSESSMENT.md#v5) | Alignment replaces correction tags. | Joint outputs. |

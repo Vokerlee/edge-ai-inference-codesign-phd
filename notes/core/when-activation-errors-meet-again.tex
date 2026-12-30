@@ -1,0 +1,304 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ones}{\mathbf 1}
+\title{When activation errors meet again\\
+\large A sharp trade between retained states and matrix alignment\\
+under common graph outputs}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+Suppose several branches read one activation at different precisions.
+A replacement preserves the worst error of each individual branch.
+Does it preserve the bound after the branches are added? We give
+an exact test for affine continuations. A short family of positive
+weighted sums then forces a sharp memory cost even when the
+individual coarse codes need not agree with direct rounding.
+A separate result needs just one nonzero integer projection,
+which may discard almost every input direction.
+
+\section{A shared value and its uses}
+
+In fine units take $t\in[0,Q]$, $Q=N-1$, $N=2^b$, $b\ge3$.
+The shifts are $d=0,\ldots,D$, with $1\le D\le b-1$.
+A branch with shift $d$ uses a step of $2^d$.
+The ideal graph would receive $t$ in every branch. The
+direct reference and the alternative using a single fine code
+$u=\RNE(t)$ are
+\begin{align}
+  X_d(t)&=2^d\RNE(t/2^d),\\
+  Y_0(t)&=u,\qquad
+  Y_d(t)=2^d\lfloor u/2^d+1/2\rfloor-1/2\quad(d>0).
+  \label{eq:replay}
+\end{align}
+Here $\RNE$ denotes rounding to nearest with ties to even.
+The alternative uses upward ties at coarse reads and subtracts
+one half of a fine step. A matrix can apply this offset to its
+row sums~\cite{balance,zero}. We first use the offset without a
+zero exception. The two rules have the same single-branch worst
+absolute errors.
+
+For a fixed affine continuation to a scalar output, collect the
+coefficient of each use of this value into $a_d$. This includes
+matrix entries, fixed gains and additions along every path. A
+missing use has coefficient zero. Let $H_X(a)$ be the supremum
+of $|\sum_d a_d(X_d(t)-t)|$, with $H_Y(a)$ defined similarly.
+Multiple inputs are independent unless stated otherwise.
+A single input used twice is still one variable.
+
+\section{Exact joint error}
+
+Write
+\[
+ S=\sum_{d=1}^D a_d,\qquad
+ c_k=2^k\left(a_{k+1}-\sum_{d=k+2}^{D}a_d\right)
+       \quad(0\le k<D).
+\]
+Empty sums are zero. Coefficients are signed and no statistical
+independence between rounding errors is assumed.
+
+\begin{theorem}[A test at the receiver]
+The two exact worst errors are
+\begin{align}
+ H_X(a)&=\tfrac12\left(\sum_{k=0}^{D-1}|c_k|
+                              +\max(|a_0|,|S|)\right),\\
+ H_Y(a)&=\tfrac12\left(\sum_{k=0}^{D-1}|c_k|
+                              +|a_0+S|\right).
+ \label{eq:radius}
+\end{align}
+For independent input scalars the radii add, after collecting
+the paths of each scalar separately. Apply this row by row to
+a vector output with componentwise tolerances.
+\end{theorem}
+
+\begin{proof}
+Away from boundaries put $t=m+\alpha$, with $m$ integral and
+$0<\alpha<1$. Write $z_k$ for bit $k$ of $m$, starting at bit
+zero. At shift $d>0$ the rounding increment is selected by
+$z_{d-1}$. The error is
+\[
+  2^{d-1}z_{d-1}-\sum_{k=0}^{d-2}2^k z_k-\alpha .
+\]
+The signed coefficients of the bits in this expression sum
+to one. Centring each bit at $1/2$ and putting $f=1/2-\alpha$
+therefore gives the total direct error
+\[
+ \sum_k c_k(z_k-1/2)+Sf+a_0(f-\tfrac12\operatorname{sign}(f)).
+\]
+The last two terms trace two line segments. At their endpoints
+the values are $\pm S/2$ and $\pm a_0/2$ in the closure.
+All bit combinations are available independently of $\alpha$
+over one complete period. At a rounding boundary only one
+distinct shift can tie, by the unique power of two dividing a
+positive integer. The chosen value is a one-sided limit.
+Endpoints of the input interval do not enlarge the bound.
+
+For replay, use the bits of $u$ instead. For each positive
+shift the half-step offset cancels the bit centring constant.
+All shifts now have the same remaining term $\eta=u-t$.
+The total error is
+\[
+             \sum_k c_k(z_k-1/2)+(a_0+S)\eta .
+\]
+The interior fine codes $1,\ldots,2^D$ realize every low-bit
+pattern with the full closure $-1/2\le\eta\le1/2$.
+Both extrema in each formula are thus approachable, with
+opposite signs. Independent inputs can reinforce either one.
+\end{proof}
+
+\paragraph{Consequences.}
+For a scalar the change is
+$\Delta=\tfrac12(|a_0+S|-\max(|a_0|,|S|))$.
+It is positive for nonzero coefficients of the same sign,
+negative for opposite signs and zero if either vanishes.
+In particular, an affine continuation using only coarse
+reads pays no worst-case penalty, even for many different
+shifts. For $D=1$ the following entries are in fine units.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Output & Direct & Centred replay\\
+\midrule
+Fine branch & $1/2$ & $1/2$\\
+Coarse branch & $1$ & $1$\\
+Sum & $1$ & $3/2$\\
+Difference & $1$ & $1/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+If an extra bit enables direct rounding for selected scalars,
+their individual changes add. For one output and a fixed count
+of extra bits, protect the largest positive changes first.
+For several outputs the same choice has different signed
+effects on each row. Replacing replay by direct rounding on
+all inputs need not minimize the worst error of every row.
+
+\section{A bound for every affine continuation}
+
+We now allow an arbitrary deterministic record of $n$ independent
+scalars in $[0,Q]$. After it is written, the original inputs are
+unavailable. The record supplies one vector $Z_d$ at each shift,
+before any later choice of output matrix. Require the exact fine
+code $Z_0=u$. At shift $d$ the hardware admits the grid
+\[
+             Z_d\in\left(2^{\max(0,d-h)}\Z\right)^n,
+             \qquad 0\le h\le D ,
+\]
+where $h$ is the number of binary alignment places available below
+the requested step. The freedom to use a finer grid describes a
+different matrix input, not a row correction after multiplication.
+No exact coarse code is required. Ask for the worst error of each
+affine output to be no larger than its own direct bound from
+the first theorem. This compares suprema, not individual inputs.
+
+\paragraph{A small family of tests.}
+For $0\le k<D$ define the following combination of branch values $Z$:
+\begin{equation}
+ P_k(Z)=Z_0+\sum_{j=1}^{k}2^{-j}Z_j+2^{-k}Z_{k+1}.
+ \label{eq:probe}
+\end{equation}
+The ideal answer is $2t$. Each test has direct radius one per
+coordinate. Indeed $a_0=S=1$ and the $c$ vector is the $k$th
+unit vector. These tests contain no negative weights. The first
+two are $Z_0+Z_1$ and $Z_0+(Z_1+Z_2)/2$.
+
+\begin{theorem}[Exact record size]\label{th:count}
+Let $R=2^{D-h}$ and
+\[
+       M=N+\#\{m\in\{1,\ldots,Q-1\}:\ R\nmid m\}.
+\]
+Exactly $M^n$ record labels are necessary and sufficient for all
+affine outputs. Necessity already holds with the $D$ tests
+in~\eqref{eq:probe} evaluated coordinatewise. Sufficiency uses
+an independent scalar record. An arbitrary joint binary word
+needs $\lceil n\log_2 M\rceil$ bits.
+\end{theorem}
+
+\begin{proof}
+Fix a fine integer vector $u$. At each interior coordinate $u_i$
+not divisible by $R$, choose either outer end
+$u_i\pm(1/2-\epsilon)$ of its fine cell, where
+$0<2\epsilon<2^{-D}$. Keep the other coordinates at their
+integer centres. If two choices differing in coordinate $i$
+shared a record, each $(P_k(Z))_i$ would have to be within one
+of both ideal results. Hence it must lie within $2\epsilon$ of
+$2u_i$. The grid of the test lies in $2^{-D}\Z$, so it must
+equal $2u_i$. Starting at $k=0$, triangular substitution forces
+$(Z_d)_i=u_i$ for every $d$. This contradicts the coarsest grid.
+Thus the binary choices require separate records. Fine vectors
+already differ at $Z_0$. Summing the resulting products over
+all fine vectors gives exactly the stated lower bound.
+
+For sufficiency, at an interior fine code divisible by $R$
+return $u_i$ at every shift. This lies on all grids. The radius
+of this choice for a scalar row is at most $|a_0+S|/2$.
+Since $\sum_k c_k=S$, this is at most $H_X(a)$.
+At every other fine code use the direct values. Within a fine
+cell the only possible coarse transition is at its integer
+centre. There is at most one such transition, so a single
+choice bit, assigned according to the required tie convention,
+suffices. The lower endpoint 0 never transitions. At $Q$ use the
+left limit for the entire terminal cell, including $t_i=Q$.
+This keeps the fine code. Even when it changes the coarser
+tie at that endpoint, its error vector lies in the closure of
+direct errors. Thus the bound holds for every row, including
+mixtures of the two kinds of cells. There is only one label at
+each endpoint.
+\end{proof}
+
+\paragraph{Example.}
+For a U4 record and $D=3$, the numbers of labels at $h=0,1,2,3$
+are respectively $29,27,23,16$. This follows from
+$M=2N-1-N/R$ for $R>1$ and $M=N$ for $R=1$. The last step alone
+brings a scalar record down to four bits. Joint packing can
+use the intermediate reductions. This is a label count. It
+does not price decoding time, matrix ports or the delivery
+of the shifts.
+
+\section{Even a rank-one projection can rule out the fine record}
+
+The preceding product lower bound uses coordinatewise outputs.
+There is a distinct obstruction when only one projection is visible.
+
+\begin{theorem}[One receiver row]\label{th:row}
+Let $w$ be any nonzero integer row. Keep the fine-code and grid
+requirements. A record of at most $bn$ bits meeting the direct
+worst errors of all $D$ scalar outputs $wP_k(Z)$ exists if and
+only if $h=D$. The same holds for any fixed nonzero row gain.
+\end{theorem}
+
+\begin{proof}
+The direct radius is $\|w\|_1$ by independence. Every fine
+vector exhausts one of the $N^n$ labels, so the record is fixed
+throughout each open fine cell. For an interior fine vector $u$
+the ideal scalar $2wt$ approaches $2wu\pm\|w\|_1$.
+Thus $wP_k(Z)=2wu$ for every $k$, forcing $wZ_D=wu$.
+Divide $w$ by the largest common power of two in its entries
+and choose a coordinate with odd coefficient. Two interior
+vectors differing by one there have projected centres differing
+by an odd integer. With $h<D$, their coarsest projected values
+can differ only by a multiple of two. This is impossible.
+The difference argument also cancels a fixed output offset.
+For $h=D$ supply $u$ everywhere as in Theorem~\ref{th:count}.
+\end{proof}
+
+The tests can be simultaneous outputs of one graph. They must
+share their branch values. If a compiler is free to discard the
+branches and compute each final combination directly from $u$,
+it can return $2wu$ for every test. Such fusion changes the
+interface and eliminates this obstruction. A required shared
+tensor, another reader of the encoded outputs or an external
+interface must justify the branch contract in an application.
+
+\section{Where the result stops}
+
+\paragraph{A nonlinear receiver.}
+Take only shift 1 and
+$F(z)=\min(1,\max(0,z-1/2))$, implementable with two rectifiers.
+The worst difference between $F(X_1(t))$ and $F(t)$ is $1/2$:
+the jump between the two relevant codes occurs at 1.
+For $t$ just above $1/2$, the replay value $Y_1$ is $3/2$ and
+$F(t)$ is close to zero. The worst replay difference is one.
+Thus even with no fine branch, a nonlinear stage can expose
+where the error occurs. A norm bound on the unprocessed error
+is insufficient to transfer the exact comparison.
+
+\paragraph{Scope.}
+The formulas fix the requests, affine coefficients and product
+domain. If the same activation sets the shift through its own
+peak, some bit patterns may be impossible. Nonlinear coupling,
+shared encoders with access to the original input, separately
+chosen graphs, and average loss on a data distribution are
+different comparisons. The proof uses the dyadic partition,
+the common fine code and an explicit set of final readers.
+Neither a statistical noise model nor a claim about physical
+throughput is needed.
+
+\begin{thebibliography}{3}
+\bibitem{balance}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/08ee8784/notes/core/activation-replay-and-matrix-discrepancy.tex}{Activation replay and matrix discrepancy}.
+The scalar interval and matrix offset for one consumer.
+\bibitem{zero}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/9d1a0259/notes/core/zero-preserving-replay-at-a-matrix-input.tex}{Zero-preserving replay at a matrix input}.
+The correction path, alignment alternative and choice of cut.
+\bibitem{reach}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/e78aa0a5/notes/core/the-reach-of-a-shared-activation-scale.tex}{The reach of a shared activation scale}.
+How overlapping consumers can require several steps for one site.
+\end{thebibliography}
+\end{document}

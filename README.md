@@ -9,6 +9,8 @@ to record an answer.
 
 ### Which responses must survive fusion?
 
+[Branch errors](research/results.md#when-activation-errors-meet-again) can reinforce or cancel even when every individual bound is preserved.
+
 [Column multiplicities](research/results.md#column-multiplicities-and-one-pass-activation-quantization)
 can set the memory cost when a peak selects the quantization step.
 [Early information](research/applications.md#two-bits-after-the-maximum)
