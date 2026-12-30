@@ -7,6 +7,20 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## How much of an activation scale must arrive early?
+
+[Proof](../notes/core/how-much-of-an-activation-scale-must-arrive-early.pdf) · [TeX](../notes/core/how-much-of-an-activation-scale-must-arrive-early.tex) ·
+[Reduction example](applications.md#two-bits-after-the-maximum) · [Column bound](#column-multiplicities-and-one-pass-activation-quantization) · [Side information](../literature/papers/2024-charpenay-side-information-design.md)
+
+Let T be the largest number of distinct scalar code lists across
+the future scales in one announced tag class, restricted to values
+that could already have arrived. For n entries the leading memory
+cost is n log₂ T for all codes and for a family of sign matrices
+with only O(n / log n) output bits. The proof permits adaptive
+addresses. The least alphabet on each full-support input link of a
+maximum tree counts constant runs of the tag, even with separate
+encodings on different links.
+
 ## Column multiplicities and one-pass activation quantization
 
 [Proof](../notes/core/column-multiplicities-and-one-pass-activation-quantization.pdf) · [TeX](../notes/core/column-multiplicities-and-one-pass-activation-quantization.tex) ·

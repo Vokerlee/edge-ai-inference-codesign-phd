@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Two bits after the maximum
+
+[Argument](results.md#how-much-of-an-activation-scale-must-arrive-early) · [Earlier site record](../notes/core/memory-across-unfinished-convolution-windows.pdf)
+
+For a four-bit symmetric quantizer with dyadic endpoints, one, two,
+three and four tag values give optimal response counts 29, 19, 17
+and 15. Two low exponent bits leave candidates a factor of sixteen
+apart. On promotion all earlier codes become zero. One start index
+avoids rewriting the buffer. This applies to one common scale. The
+root of a maximum tree can send this tag downstream. Independently
+variable subtrees still need the full exponent alphabet upstream.
+Waiting, overlap and the quality of dyadic scaling are separate costs.
+
 ## A late activation peak at a trained convolution byte
 
 [Column test](results.md#column-multiplicities-and-one-pass-activation-quantization) · [Frozen predictions and all pairs](https://github.com/Vokerlee/tensor-inference-experiments/blob/88641e2954301a1899874fc548e87c7de5b8259f/reports/statistics/2026-12-30-peak-columns/README.md)

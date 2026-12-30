@@ -17,6 +17,8 @@ at the sign of a product. Their entropy sets a memory law even with
 adaptive reads. [Ten trained banks](history/V3.md#v3-042) exclude
 a byte per input even at clipped output in any fixed site order.
 Announcing the peak in advance removes the obstruction.
+A [shorter tag](history/V2.md#v2-232) can preserve the memory
+benefit for a dyadic rule while leaving the reduction width intact.
 [A graph-derived threshold](history/V1.md#v1-079) can still reveal
 individual counts in the interval reachable by its remaining inputs.
 [One projected output](history/V2.md#v2-230) suffices to expose them.

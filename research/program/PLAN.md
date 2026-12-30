@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). How much of a future peak must a producer reveal before the consumer reads the activations?
-- **Known.** [Column classes](history/V1.md#v1-081) and [trained banks](history/V3.md#v3-042) separate absent and complete information. Charging a free exact peak would beg the design question.
-- **Next.** Derive a law for the exchange of a small early message and retained bits. Compare arbitrary early partitions with a realizable encoding, even for narrow matrix outputs.
-- **Stop.** A matching bound in a stated family or an explicit obstruction. Then return to the whole-graph design and the cost of obtaining the message.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). When does an input shared by multiple convolution windows still need extra state with every scale announced?
+- **Known.** [Column classes](history/V1.md#v1-081) transfer to a [trained byte](history/V3.md#v3-042). [Early tags](history/V2.md#v2-232) suffice for a common scale. Different windows ask simultaneous questions about one activation.
+- **Next.** Derive a criterion from the graph of outstanding requests. Compare an early tag with the existing untagged record and with immediate partial products. Use legal scale maps, not independent window assignments.
+- **Stop.** A sharp storage or scheduling condition that changes the design choice, or a counterexample to the proposed benefit of scale delivery.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Column labels price a late peak. | Restricted alphabets. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Peak timing changes the state cost. | Partial information. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Tag location controls state and links. | Concurrent requests. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | A late peak exceeds the byte budget. | Peak delivery. |
 | [V4 · Originality](ASSESSMENT.md#v4) | One-bit margin retains the exponent. | Read access. |
 | [V5 · Application](ASSESSMENT.md#v5) | Linked pages fit the original log. | Deployed reader. |

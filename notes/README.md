@@ -194,6 +194,7 @@ Step 216 allows a margin at the binary reader. The required bits depend on the i
 Step 217 allows partial activation replay and prices its address information. A page path and a trial-count lower bound give the storage law up to logarithms.
 Step 218 prices packed replay and gives an equal-capacity comparison.
 Step 219 derives one-pass memory from the multiplicities of signed matrix columns.
+Step 220 prices early scale information before and after the reduction producing it.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -501,6 +502,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 217. [How partial replay replaces state at a normalized gate](core/how-partial-replay-replaces-state-at-a-normalized-gate.pdf) · [TeX](core/how-partial-replay-replaces-state-at-a-normalized-gate.tex) | Trade retained bits against adaptive reads. Route by high fields and charge raw reservation, directory and working information separately. |
 | 218. [A bounded replay store for a normalized decision](core/a-bounded-replay-store-for-a-normalized-decision.pdf) · [TeX](core/a-bounded-replay-store-for-a-normalized-decision.tex) | A capped directory with byte links fits the input reservation and beats direct logs under an explicit port contract. |
 | 219. [Column multiplicities and one-pass activation quantization](core/column-multiplicities-and-one-pass-activation-quantization.pdf) · [TeX](core/column-multiplicities-and-one-pass-activation-quantization.tex) | With enough attainable peaks, column-label entropy gives the leading state cost for a sign matrix, even with adaptive addresses and binary outputs. |
+| 220. [How much of an activation scale must arrive early?](core/how-much-of-an-activation-scale-must-arrive-early.pdf) · [TeX](core/how-much-of-an-activation-scale-must-arrive-early.tex) | Count remaining code responses for each tag. Two exponent bits can suffice after a maximum reduction although every input link still needs the full exponent. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
