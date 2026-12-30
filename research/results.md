@@ -7,6 +7,20 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Joint returns for independently scaled matrix inputs
+
+[Proof](../notes/core/joint-returns-for-independently-scaled-matrix-inputs.pdf) · [TeX](../notes/core/joint-returns-for-independently-scaled-matrix-inputs.tex) ·
+[Row control](#trading-scale-bits-for-one-pass-activation-storage) ·
+[One input, four sums](applications.md#sharing-a-return-across-three-outputs)
+
+Bound the number of distinguishable output vectors by the range of all
+returned integers, allowing arbitrary shared decoding, recoding and
+changes of weights. A three-output family needs exactly four 256-term
+byte results at fixed peaks. Separate partial sums would use six.
+A common multiplier or a small output tolerance can instead permit three.
+A modular projection and a count of independent sets give a transferable
+matrix test for unrepeated weights.
+
 ## Trading scale bits for one-pass activation storage
 
 [Proof](../notes/core/trading-scale-bits-for-one-pass-activation-storage.pdf) · [TeX](../notes/core/trading-scale-bits-for-one-pass-activation-storage.tex) ·

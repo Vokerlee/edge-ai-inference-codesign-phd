@@ -12,7 +12,8 @@ condition is necessary but does not itself give priority or authorize work.
 
 **Conclusion.** The price of a record depends on what readers
 can distinguish together. [Adaptive range](history/V1.md#v1-066)
-can make a prefix larger than a finished packet. [Joint range](history/V1.md#v1-065)
+can make a prefix larger than a finished packet. [Joint returns](history/V4.md#v4-038)
+can replace six separate results by exactly four. [Joint range](history/V1.md#v1-065)
 can fix the last bit. [Joint rounding](history/V1.md#v1-064)
 can beat [sums](history/V1.md#v1-063). On trained weights both
 [exact sums](history/V3.md#v3-037) and [independent widths](history/V3.md#v3-036)

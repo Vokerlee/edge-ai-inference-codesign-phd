@@ -117,11 +117,10 @@ and credible service under actual mixtures.
 
 ## V4
 
-**Answer.** [Matched filters](history/V4.md#v4-028) defeat
-structural tests. [Private operands](history/V4.md#v4-029)
-price directions. [FP4](../results.md#scale-storage-and-access)
-and [scales](../results.md#late-activation-scale)
-separate arithmetic and access.
+**Answer.** [Shared decoding](history/V4.md#v4-038) can need four of six sums.
+[Matched filters](history/V4.md#v4-028) defeat
+structural tests. [Private operands](history/V4.md#v4-029), [FP4](../results.md#scale-storage-and-access)
+and [scales](../results.md#late-activation-scale) constrain access.
 
 **Basis.** [Score proof](../results.md#score-observations),
 [static caching](../../literature/papers/2016-wang-sequential-coding.md),
@@ -150,9 +149,9 @@ beyond fixed types.
 [Extra products](history/V1.md#v1-054) can tie.
 [Cooperation](history/V4.md#v4-037) separates error criteria.
 
-**Missing.** Joint returns.
+**Missing.** Transfer the joint bound to trained weights.
 
-**Reviewed through.** [V4-037](history/V4.md#v4-037).
+**Reviewed through.** [V4-038](history/V4.md#v4-038).
 
 ## V5
 

@@ -8,6 +8,20 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Sharing a return across three outputs
+
+[Exact comparison](results.md#joint-returns-for-independently-scaled-matrix-inputs) ·
+[Two peaks](#one-peak-or-two)
+
+Three dense rows over two independently scaled halves can be evaluated
+using a 195-byte vector and four columns. This replaces six separate sums
+by trading sparse transformed weights, digit extraction and small linear
+combinations for two fewer results. A decoder observing three sums cannot
+recover the exact outputs on the constructed family, even if it shares
+all three. A wide array may issue all six sums at once. There is no
+latency claim. For close peaks a common scale can suffice under a
+slightly different output contract.
+
 ## One peak or two
 
 [Derivation and controls](results.md#trading-scale-bits-for-one-pass-activation-storage) ·
