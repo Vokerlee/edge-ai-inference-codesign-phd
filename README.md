@@ -7,7 +7,9 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
-### Which responses must survive fusion?
+### What survives a change of compiler plan?
+
+[Retiling a convolution](research/results.md#a-convolution-connection-after-rectangular-retiling) can reduce its input footprint without saving enough matrix returns.
 
 [Branch errors](research/results.md#when-activation-errors-meet-again) can reinforce or cancel. [Moving sensitivity](research/results.md#the-memory-cost-of-moving-sensitivity) prices delayed outputs. [Stereo updates](research/applications.md#retained-context-for-a-stereo-update) separate [reuse](research/applications.md#retention-across-repeated-updates) and [feedback](research/results.md#signed-feedback-and-the-precision-of-a-retained-record).
 

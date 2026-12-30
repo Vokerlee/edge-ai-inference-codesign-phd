@@ -7,7 +7,9 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
-### Does a final sum remove the individual branches?
+### What freedom does the compiler have?
+
+[Smaller rectangles](history/V1.md#v1-084) save input space without meeting the paired deadline.
 
 [Affine joins](history/V2.md#v2-235) permit an escape by fusion. [Moving sensitivity](history/V1.md#v1-083) survives that freedom in one family. [Stereo](history/V4.md#v4-045) separates [reuse](history/V2.md#v2-236), [feedback](history/V2.md#v2-237) and [drift](history/V3.md#v3-044).
 

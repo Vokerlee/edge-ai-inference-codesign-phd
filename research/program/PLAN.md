@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the compiler remove the need for an input connection by choosing different quantization tiles?
-- **Known.** [Feedback](history/V2.md#v2-237) now gives a width rule, but [stereo](history/V3.md#v3-044) does not give a task advantage. Close this series. Return to the [strip](history/V1.md#v1-076) under an explicit footprint budget.
-- **Next.** At most eighteen input sites per rectangular tile permits a two-by-two output square. Test whether nine ordinary returns per square can meet the paired strip rate, including shared output decoding.
-- **Stop.** A legal competing program or an obstruction that survives arbitrary tiling within the stated footprint. If only a single square is excluded, keep the shared case open.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the local penalty per square vanish on large images?
+- **Known.** [Rectangular tiling](history/V1.md#v1-084) excludes equality at the paired deadline. An extra issue per image need not pay for a connection.
+- **Next.** Seek an extensive lower bound or an amortizing construction for joint decoding. Count the cost of making a missing direction available through other tiles.
+- **Stop.** A size-independent margin, an approaching sequence or a precise obstruction to the proof. Separate any physically restricted decoder from the unrestricted question.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Strips need a connection. | Compiler tiling. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Rectangles still miss nine. | Margin per tile. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Signed feedback prices bits. | A common tile budget. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Static wins final drift in stereo. | State to task. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
