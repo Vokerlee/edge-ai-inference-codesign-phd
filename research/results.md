@@ -7,6 +7,26 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## The exact exchange budget at minimum matrix work
+
+[Proof](../notes/core/the-exact-exchange-budget-at-minimum-matrix-work.pdf) · [TeX](../notes/core/the-exact-exchange-budget-at-minimum-matrix-work.tex) ·
+[Load example](applications.md#when-balancing-two-matrix-units-doubles-traffic) · [Subspace price](#the-cost-of-reconstructing-only-part-of-a-spatial-response)
+
+On N independent strips of 2w outputs, one ordinary two-product
+issue gives one direction. For a common 3 by 3 filter the two
+minima are KN issues, K = 3(w + 1), and Nw linear messages at
+this issue count. A load s on the left attains both precisely
+when some integer r from 0 to N satisfies
+
+    Kr − floor(3r/2) ≤ s ≤ Kr + floor(3(N−r)/2).
+
+At minimum work the input basis forces point evaluations. The
+nonendpoint directions span both halves. Equality in the traffic
+bound partitions their strip amplitudes, leaving only endpoint
+freedom. Mixing two strips realizes three endpoint issues.
+On a full rectangle two taps cannot share a direction at that
+product minimum, so the strip rule cannot simply be extrapolated.
+
 ## The cost of reconstructing only part of a spatial response
 
 [Proof](../notes/core/the-cost-of-reconstructing-only-part-of-a-spatial-response.pdf) · [TeX](../notes/core/the-cost-of-reconstructing-only-part-of-a-spatial-response.tex) ·

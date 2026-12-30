@@ -17,6 +17,8 @@ explains when these scales are compulsory and when one can be removed.
 this numerical condition to the source, converter and output deadline.
 [Arbitrary output tests](results.md#the-cost-of-reconstructing-only-part-of-a-spatial-response)
 price the remaining work after compressed transfers.
+[The exact load interval](results.md#the-exact-exchange-budget-at-minimum-matrix-work)
+shows when two readers can minimize work and exchange together.
 
 [Tiling](results.md#the-exact-tiling-cost-of-two-changing-activation-scales)
 prices a change of activation scale when the receiver adds partial vectors.

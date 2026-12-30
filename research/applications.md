@@ -8,6 +8,20 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## When balancing two matrix units doubles traffic
+
+[Proof and construction](results.md#the-exact-exchange-budget-at-minimum-matrix-work) · [Transfer bound](#when-two-spatial-readers-share-results)
+
+For one strip of eight outputs, two independent groups of four
+cost 18 ordinary issues in total. The joint minimum is 15. A split
+of 14 and one attains four transfers. A split of eight and seven
+requires eight. Two independent strips can balance at 15 issues
+on each side and four transfers per strip. For seven strips a
+balanced division at that traffic is impossible. For nine strips
+it is attainable by moving seven endpoint issues. These results
+concern exact real programs with arbitrary preprocessing. They
+exclude finite operand ranges and link timing.
+
 ## When two spatial readers share results
 
 [Subspace bound](results.md#the-cost-of-reconstructing-only-part-of-a-spatial-response) · [Earlier panel](applications.md#one-raster-through-the-last-scale)

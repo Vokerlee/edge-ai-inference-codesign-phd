@@ -55,9 +55,8 @@ can fail exact service even with unlimited batching.
 
 **Status.** consolidated
 
-**Conclusion.** [Accuracy](history/V2.md#v2-221) can force [different local scales](history/V2.md#v2-220).
-[The reader](history/V2.md#v2-219) sets state cost, while
-[weights](history/V2.md#v2-218) set the cost of relaxing it.
+**Conclusion.** [Balance](history/V2.md#v2-222) costs exchange. [Error](history/V2.md#v2-221) limits [reuse](history/V2.md#v2-220).
+[Readers](history/V2.md#v2-219) and [weights](history/V2.md#v2-218) price state.
 A [late peak](history/V2.md#v2-215) can retain nearly every bit.
 [Pairs](history/V2.md#v2-214), [details](history/V2.md#v2-213),
 [centering](history/V2.md#v2-212) and [packets](history/V2.md#v2-211)

@@ -1,0 +1,335 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\spanof}{\operatorname{span}}
+\title{The exact exchange budget at minimum matrix work\\
+\large Balancing two readers of adjacent convolution outputs}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+For a single output strip, balancing two matrix units can double
+the least traffic required across their link. With a batch,
+both objectives may be attainable together. We derive the exact
+condition even when the program mixes requests before multiplication
+and compresses the returned results before transfer.
+
+\section{Decision and scope}
+
+Fix $N$ independent strips. Each has three input rows of length
+$W+2$, with $W=2w$ and $w\ge1$. Apply the same arbitrary
+$3\times3$ filter $a$ to obtain one row of $W$ valid outputs
+per strip. For $r=1,\ldots,N$ and $j=0,\ldots,W-1$ these are
+\[
+             y_{rj}=\sum_{c=1}^3\sum_{t=0}^2
+                         x_{rc,j+t}a_{ct}.
+\]
+Reader A owns the first $w$ outputs of every strip and B the last
+$w$. Both can use all raw inputs for preprocessing. An ordinary
+matrix issue produces one scalar with two product slots,
+\[
+                 z_1(x)\ell_1(a)+z_2(x)\ell_2(a).
+\]
+Features $z_i$ are independent of the filter. Forms $\ell_i$
+are linear and fixed. Each issue belongs to one side. After issue
+the only data available for reconstruction are the returned
+scalars. Allow any fixed linear combinations and interactive
+linear exchange. Count the total number $Q$ of scalar transfers,
+adding both directions. Work over the reals.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+\node[draw,rounded corners,minimum width=3.5cm,minimum height=0.98cm]
+(a) at (0,0) {A runs $s$ issues};
+\node[draw,rounded corners,minimum width=3.5cm,minimum height=0.98cm]
+(b) at (8,0) {B runs $I-s$ issues};
+\draw[->] ([yshift=2mm]a.east)--node[above]{right contributions}([yshift=2mm]b.west);
+\draw[<-] ([yshift=-2mm]a.east)--node[below]{left contributions}([yshift=-2mm]b.west);
+\draw[->] (a.south)--++(0,-0.6) node[below]{$N$ left halves};
+\draw[->] (b.south)--++(0,-0.6) node[below]{$N$ right halves};
+\end{tikzpicture}
+\end{center}
+
+We fix total issue count at its minimum and ask which divisions
+of that work attain the least exchange. A balanced division can
+reduce the issue phase if both units can run concurrently.
+The result prices linear messages. It does not stipulate when
+a message is ready or measure the time of a physical link.
+
+\newpage
+\section{A criterion for the two budgets}
+
+\begin{theorem}\label{front}
+Set $K=3(w+1)$. The minimum total number of ordinary issues
+is $I=KN$. At this count the minimum exchange is $Nw$.
+For a prescribed number $s$ of issues on A the two minima
+are simultaneously attainable if and only if some integer
+$r\in[0,N]$ satisfies
+\[
+    Kr-\left\lfloor\frac{3r}{2}\right\rfloor
+    \ \le\ s\ \le\
+    Kr+\left\lfloor\frac{3(N-r)}2\right\rfloor .
+    \tag{1}
+\]
+For a single strip the exact exchange at every load is
+\[
+ Q_{\min}(s)=
+ \min\{w,(s-1)_+\}+\min\{w,(K-s-1)_+\},
+ \qquad t_+=\max\{t,0\}.
+ \tag{2}
+\]
+\end{theorem}
+
+\paragraph{Example.}
+Take $w=4$. Local processing without exchange costs nine
+issues on each side by the strip construction of~\cite{partial}.
+Joint computation uses 15 issues. By (2), a division of 14 and
+one costs only four messages. A division of eight and seven
+costs eight. Minimizing total arithmetic can increase the
+longer local issue sequence if the link is narrow.
+
+\begin{center}
+\begin{tabular}{lrrrl}
+\toprule
+Strips & Total & A & B & At most four transfers per strip?\\
+\midrule
+1 & 15 & 8 & 7 & No, eight required\\
+2 & 30 & 15 & 15 & Yes, assign one strip to each\\
+7 & 105 & 53 & 52 & No, first feasible $s$ above 52 is 54\\
+9 & 135 & 68 & 67 & Yes, take $r=5$ and move seven issues\\
+\bottomrule
+\end{tabular}
+\end{center}
+For seven strips, the interval with $r=3$ ends at 51
+and the interval with $r=4$ starts at 54. For nine strips,
+five on A would cost 75 issues. Transfer seven computations
+whose results are needed only on B. The proof constructs them
+by mixing pairs of strips. The condition concerns linear algebra.
+It does not assume that the given accelerator supports these
+changes of basis.
+
+\paragraph{Why a subspace bound alone is insufficient.}
+For a reader with even one test remaining, the other reader
+cannot take over all work by sending a single scalar.
+The general projection test~\cite{partial} prices that remainder.
+Equality in the total arithmetic bound yields much more
+information about which directions can carry it.
+
+\newpage
+\section{What equality forces on the returned scalars}
+
+As the inputs vary, their linear responses to all filters form
+a space $S$ of dimension $3N(W+2)$. Every input is visible
+to a unit tap. One product slot contributes one fixed tensor
+$v\otimes\ell$ to the span, with $v$ the final spatial
+direction of its issue after all exchanges. Therefore $2I$
+is at least $\dim S$. At equality those tensors form a basis
+of $S$. In particular each separately belongs to $S$, the two
+forms per issue are independent and every vector of feature
+values is attainable. Indeed, the feature values must be the
+unique coordinates of the response in that basis. At a fixed
+generic filter each issue can therefore vary independently.
+
+For a real point $p$ set $u_d(p)=(1,p,\ldots,p^{d-1})$ and
+$u_d(\infty)=(0,\ldots,0,1)$. Every nonzero rank-one tensor in
+$S$ has the form
+\[
+      v=\gamma\otimes u_W(p),\qquad
+      \ell=\lambda\otimes u_3(p)
+      \quad(\gamma\in\RR^N,\ \lambda\in\RR^3).
+\]
+Here the second equation identifies a form with its coefficients.
+To prove this, take a nonzero strip of $v$ and a nonzero
+tap row of $\ell$. Their outer product is constant along each
+antidiagonal, since output position and tap index add.
+If both initial entries are nonzero, equality of adjacent
+products forces a common ratio along the row and column.
+Otherwise the first nonzero product can occur only at the
+last corner. Any intermediate antidiagonal includes a zero
+next to that first product, a contradiction. This is the
+point at infinity. Fixing either nonzero factor forces the
+same point for all other strips and rows.
+
+The point is consequently common to both slots of each issue.
+The corresponding input basis vectors have the form
+$\gamma\otimes\lambda\otimes u_{W+2}(p)$.
+At an ordinary finite nonzero point the two output halves
+have proportional directions, with factor $p^w$. The points
+zero and infinity serve only A and B respectively.
+
+\paragraph{Communication.}
+For any assignment of issues, the transfer count from A
+to B is at least the rank of the right restrictions of A's
+directions. Hold the scalars of B fixed and vary those of A
+independently. The resulting range at B must pass through the
+incoming messages. This proof includes interactive recoding.
+Sending coordinates of the partial output in a basis of this
+range suffices. Apply the same argument from B to A.
+\newpage
+\section{Necessity for a batch}
+
+For $D$ equal to A or B and $t\ge1$ define the space
+\[
+ V_D(t)=\spanof\{\gamma_i\otimes u_t(p_i):
+       i\text{ assigned to }D,\quad p_i\notin\{0,\infty\}\},
+ \qquad d_D(t)=\dim V_D(t).
+\]
+Dropping the first and last coordinates along the spatial axis
+of every input basis vector removes both endpoint types. The
+remaining vectors still span the interior input coordinates.
+The factor $p_i$ in the shifted vectors is nonzero.
+Projecting to one tap row shows
+\[
+ V_A(W)+V_B(W)=\RR^{NW},\qquad
+ V_A(w)+V_B(w)=\RR^{Nw}.
+\]
+Thus $Q\ge d_A(w)+d_B(w)\ge Nw$.
+
+\paragraph{Consequences of equality.}
+The increments $d_D(t)-d_D(t-1)$ are nonincreasing, with
+$d_D(0)=0$. Indeed, let $E$ be the row span of the matrix
+of columns $\gamma_i$ and $P$ diagonal with entries $p_i$
+for these issues. The rank $d_D(t)$ is the dimension of
+$E+EP+\cdots+EP^{t-1}$. Multiplication by $P$ maps each
+successive quotient onto the next. In particular
+$d_D(2w)\le 2d_D(w)$. When $Q=Nw$,
+\[
+ 2Nw\le d_A(2w)+d_B(2w)
+       \le 2d_A(w)+2d_B(w)=2Nw .
+\]
+So all increments through $2w$ are constant on each side.
+
+Let $\Gamma_D$ be the span of its nonendpoint amplitudes
+$\gamma_i$. We have
+$V_D(w)=\Gamma_D\otimes\RR^w$ and
+$\Gamma_A\oplus\Gamma_B=\RR^N$. Put $r=\dim\Gamma_A$.
+Endpoint issues at zero assigned to B contribute to A.
+Their amplitudes must lie in $\Gamma_B$, since the allowed
+incoming rank at A is already exhausted. Likewise infinity
+issues on A must have amplitudes in $\Gamma_A$.
+
+Project the input basis onto the quotient by $\Gamma_B$
+in the strip coordinate and delete the last spatial entry.
+All issues on B vanish there, including its infinity issues.
+The resulting dimension is $3r(W+1)$. Thus
+$2s\ge3r(W+1)$. Reversing the roles and deleting the first
+entry gives $2(I-s)\ge3(N-r)(W+1)$. These integer constraints
+are exactly (1).
+
+\newpage
+\section{Sufficiency and the one-strip law}
+
+\paragraph{Independent strips.}
+For one strip use three disjoint sets of $w+1$ distinct real
+projective points labeled by the row pairs $12,13,23$.
+Each vertical row has $W+2$ points. At each point its two
+participating rows use the two slots, with the shared direction
+$u_W(p)$. The resulting input basis spans by interpolation
+in each row~\cite{partial}. Include zero and infinity.
+One may use either endpoint locally at its own reader
+without any transfer.
+
+For $N=1$ the three-dimensional space of forms at any fixed
+point cannot support two issues, since four independent forms
+would be necessary. All points are therefore distinct.
+The right restrictions of $s$ issues on A have rank at least
+$\min\{w,(s-1)_+\}$ by Vandermonde independence. The only
+point lost is zero. On B only infinity is lost. Assign zero
+to A and infinity to B whenever each has work. This attains
+(2), also when one side does everything.
+
+\paragraph{Moving three issues for two strips.}
+Start with $r$ strips on A and the rest on B. For each single
+strip on A one infinity issue can move to B, and for each
+single strip on B one zero issue can move to A. To move
+three at once for two strips, use $W+2$ common distinct
+points including both endpoints. At each point assign three
+issues with strip amplitudes and tap-row pairs
+\[
+               (e_1,12),\qquad(e_2,23),\qquad(e_1+e_2,13).
+\]
+For each tap row the two amplitudes are independent. Thus the
+six slots span the strip and row factors at the point, and
+interpolation makes the complete input basis invertible.
+Use its inverse to obtain the features. The three endpoint
+issues for the far reader can all run there. This uses exactly
+$3(W+2)=2K$ issues for the pair, as required.
+
+In a group of $r$ strips, pair disjoint strips and leave
+one single if needed. Each pair permits transfers of zero
+through three issues and each single zero or one, attaining
+every count through $\lfloor3r/2\rfloor$. Use the appropriate
+side of (1). All moved results affect only their new owner.
+Sending the remote halves of the remaining contributions takes
+at most $Nw$ scalars. Necessity proves equality and completes
+Theorem~\ref{front}.
+
+\newpage
+\section{Why two output dimensions change the problem}
+
+The strip result exploits a specific property of the graph.
+The three vertical tap rows are independent, but the output
+has no vertical shift. Two products can therefore share one
+spatial direction even at the minimum number of products.
+
+\begin{lemma}
+For independent full output rectangles with both side lengths
+at least two and an arbitrary $3\times3$ filter on a single
+input channel, an ordinary two-slot program cannot simultaneously
+fill every slot and attain the input-dimension product bound.
+\end{lemma}
+\begin{proof}
+At the bound every term belongs to the response space~\cite{full}.
+For a fixed nonzero spatial direction choose a nonzero row
+and a nonzero column in some tile. The preceding antidiagonal
+argument on that row forces every horizontal tap row to be
+proportional to a single three-entry vector determined by the
+spatial row. The same argument on the column forces a common
+vertical vector. Hence the entire tap matrix lies on one line.
+The second slot with the same spatial direction cannot be
+independent. This contradicts equality.
+\end{proof}
+
+This obstruction says nothing about the exact count with
+additional products. In particular it cannot prove the need
+for a second return at 26 issues per $4\times4$ tile. The
+projection bound of~\cite{partial} and its delivery test
+do not assume equality in the product count.
+
+\paragraph{Design consequence.}
+First identify the spatial variation retained by the consumer.
+When the graph calls for strips, (1) decides whether changing
+the batch or giving up load balance can avoid increasing link
+capacity at minimum work. For a full rectangle the same
+product-minimal starting point is unattainable on one ordinary
+two-slot path. Price additional products or change the interface
+before sizing the link.
+
+All constructions permit arbitrary real features and coefficients.
+They price communication between the two consumers, excluding
+input gathering, cross-strip feature preparation, arithmetic widths,
+inverse timing and network accuracy. The four-scale residual
+schedule~\cite{raster} is a separate integer comparison.
+
+\begin{thebibliography}{3}
+\bibitem{partial} Core note 189, \emph{The cost of reconstructing
+only part of a spatial response}. The strip control, interpolation
+identity and bounds without assuming product minimality.
+\bibitem{full} Core note 128, \emph{How many independent returns
+does a convolution need?} Response-space argument for full rectangles.
+\bibitem{raster} Core note 188, \emph{Sharing raw sites across
+locally quantized windows}. Cold integer deadline and restrictions.
+\end{thebibliography}
+\end{document}

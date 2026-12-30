@@ -23,6 +23,8 @@ shows when changing the selector cannot avoid this obligation.
 then deliver the final residual on one raster.
 [Free input forms](research/applications.md#when-two-spatial-readers-share-results)
 move the question to how readers can share results.
+[The strip example](research/applications.md#when-balancing-two-matrix-units-doubles-traffic)
+shows why balanced execution can double exchange.
 
 ### When does a change of activation scale cost another matrix issue?
 
