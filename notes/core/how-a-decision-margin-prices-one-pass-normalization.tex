@@ -1,0 +1,265 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\cost}{\mathcal C}
+\title{How a decision margin prices\\one-pass normalization}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+A gate can ignore inputs arbitrarily close to its threshold if
+they fall within a specified tolerance. We show how the tolerance
+changes the one-pass information requirement. A processor can
+compress a distribution online with integer counts and sums.
+Conversely a single output bit with a mean fixed by the graph
+still requires the inverse square root dependence on the margin
+up to logarithmic factors, until length or the code alphabet
+limits the construction.
+
+\section{One decision and the comparison class}
+
+Read $N=8m$ independent codes in $\{0,\ldots,K\}$. The sign row
+$\sigma$ contains $4m$ positive and $4m$ negative units.
+For mean $\mu$, define
+\[
+ P=\sum_i\sigma_i x_i,\quad D=\sum_i|x_i-\mu|,\qquad
+ Y=\frac{P}{D+1}.
+\]
+This is a centred, normalized projection because $\sum_i\sigma_i=0$.
+Output the bit for $Y>1/2$. Either answer is allowed when
+$|Y-1/2|<\eta$, where $0<\eta<1/2$. As in the exact
+problem~\cite{exact}, count retained bits between reads.
+Allow any deterministic adaptive address policy with no repeated
+reads or other input copies. Address state counts. The no-repeat
+condition holds on every input, including those with no output
+obligation. Correct early termination is allowed.
+
+Estimating $D$ at every possible centre is the one-dimensional
+one-median cost problem. The inverse square root dependence for
+small weighted summaries is already known up to logarithms in
+that problem~\cite{huang}. Dyadic pooling of counts occurs in
+q-digest~\cite{digest}. Neither a size bound on a weighted set
+nor a lower bound for all queries directly gives a lower bound
+on arbitrary bit records used to answer one threshold at the
+mean of the same stream. We give both directions for this gate.
+
+\begin{theorem}\label{t}
+Put $h=\lceil\log_2(K+1)\rceil$ and
+$L=\min(N,K,\eta^{-1/2})$. As $L$ grows, the minimum state
+width lies between
+\[
+                 \Omega(L)\quad\text{and}\quad
+                 O\big(Lh\log_2(NK+1)\big)\text{ bits}.
+\]
+The lower bound permits unrestricted encodings. The upper bound
+uses a fixed order. The constants are not a device sizing rule.
+\end{theorem}
+
+\section{A one-pass construction}
+
+Use a complete binary interval tree on the codes padded to $2^h$.
+A live node owns a disjoint collection of arrivals from its
+interval and records only their count and sum. Its children
+may separately own other arrivals. The root is at the top and
+a leaf covers a single code. Insert a new entry at its leaf.
+Keep the total sum, count and $P$ separately. For any centre $z$,
+the current estimate is
+\[
+       \widehat \cost(z)=\sum_v |s_v-n_v z|,\qquad
+       \cost(z)=\sum_{i\ {\rm seen}}|x_i-z|,
+\]
+where $n_v,s_v$ are the count and sum at node $v$.
+Let $\bar x$ denote the current mean, $D_t=\cost(\bar x)$
+after $t$ reads, and $M$ the running maximum of
+$\widehat\cost(\bar x)$ sampled after insertion and before merging.
+Initially $M=0$. Set
+\[
+                             \tau=\frac{\eta M}{4h}.
+\]
+Move a nonempty child into its parent whenever
+\[
+     (n_{\rm child}+n_{\rm parent})\,w_{\rm parent}\le\tau ,
+\]
+where $w$ counts codes in the padded interval. An absent parent
+has zero count. Transfer the child's own count and sum only.
+Repeat until no such move exists. Each move decreases the total
+depth of the owned arrivals. No arrival is read again.
+
+\paragraph{Error.}
+The estimate is a lower bound by the triangle inequality.
+A node is exact unless its interval straddles the query.
+At most one interval per level straddles it. For each nonleaf
+the current count times width is at most $\tau$, because
+$M$ is nondecreasing. That product bounds the node's error.
+Leaves are exact. Thus at any query the error is at most $h\tau$,
+including all past merges.
+
+For any earlier prefix of length $j\le t$,
+\[
+  D_j\le2\sum_{i\le j}|x_i-\bar x_t|\le2D_t,
+\]
+by bounding the change of mean with the average distance to
+$\bar x_t$. It follows that $M\le2D_t$. Just before merging,
+the error at the current mean is at most $\eta D_t/2$ by the
+same argument with the old maximum. Hence $M\ge D_t/2$.
+At the end, $\widehat D=\widehat\cost(\mu)$ satisfies
+$0\le D-\widehat D\le\eta D/2$. Since $|P|\le D$,
+\[
+        \left|\frac{P}{\widehat D+1}-Y\right|
+                \le\frac{\eta}{2-\eta}<\eta.
+\]
+Rounding $\eta$ down to a power of two within a factor two
+keeps these tests rational. For $\eta^{-1/2}$ larger than $N$
+or $K$ simply use a raw record or histogram, respectively.
+
+\paragraph{Simultaneous size.}
+At a stable cut with $D_t>0$, count at each parent level $j$
+the $k_j$ intervals with at least one live immediate child.
+For each such parent, its own mass and that of its immediate
+children together exceed $\tau/w_j$. The sum of the distances
+from the current mean to these intervals is at least
+$w_j(k_j-2)_+^2/4$, where $v_+=\max(v,0)$.
+Indeed at most $2+2u/w_j$ intervals are within distance $u$.
+Integrate the remaining count from zero to $w_j(k_j-2)_+/2$.
+The original values attached to a parent and its immediate
+children all lie inside the interval. Each arrival is charged
+at most twice over all levels, once at its own node and once
+at the parent. Therefore
+\[
+  \sum_j(k_j-2)_+^2\le 8D_t/\tau\le64h/\eta .
+\]
+There are at most $1+2\sum_j k_j\le1+4h+16h/\sqrt\eta$
+live nodes by Cauchy--Schwarz. If $D_t=0$, a single leaf suffices.
+An insertion adds at most one node, and moves never increase the
+number. Counts, sums, node addresses and the rational maximum
+need $O(\log(NK+1))$ bits each. One can scan live nodes for
+updates. This is a memory result, not a constant-time guarantee.
+
+\section{A lower bound for the single bit}
+
+Let $d=\lfloor K/3\rfloor$. Choose a positive integer $r$ with
+\[
+             m\ge8r,\qquad d\ge8r,\qquad
+             \eta\le \frac{1}{5000r^2}.
+\]
+We will force at least $r-19-4\log_2 r$ bits. Choosing the largest
+permitted $r$ proves the asymptotic lower bound.
+
+\paragraph{Independent variations.}
+Put $q=\lfloor m/(2r)\rfloor$, $g=\lfloor d/(4r)\rfloor$
+and $Q=qg$. For $j=1,\ldots,r$ set $t_j=d+(2j-1)g$.
+For each of $r$ independent bits, include $q$ copies of either
+$(t_j,t_j)$ or $(t_j-g,t_j+g)$. Pad to $m$ entries with $d$.
+All the input lists have the same sum and lie in $[d,d+d/2]$.
+Their functions $G(t)=\sum_{\rm list}|x_i-t|$ agree at $t_j$
+except for the choice at $j$, which changes $G(t_j)$ by $2Q$.
+This follows since all other pairs lie on one side of $t_j$.
+
+\paragraph{Reaching the cut.}
+Serve a list in a fixed order on the first $m$ reads irrespective
+of the addresses. At every shorter prefix, choose a centre $t_j$.
+For each seen entry put $2t_j-x_i$ on an unseen coordinate of
+the same sign. Both levels are legal. Fill remaining entries
+with $t_j$. The mean is now $t_j$, the signed sum vanishes and
+the deviation is twice the prefix deviation about $t_j$.
+At least $2m$ unused positions of each sign were available after
+the reflections. Increasing $m$ positive entries by $d$ and
+decreasing $m$ negative entries by $d$ yields
+$Y\ge2md/(3md+1)$. Interchanging these changes gives a negative
+result. Both are outside the tolerance. The processor cannot
+stop before $m$ reads.
+
+\paragraph{Removing address information from the adversary.}
+The signed prefix may depend on the adaptive policy. Group the
+$2^r$ histories using
+\[
+       B=\sum_{\rm seen}\sigma_i(x_i-d),\qquad
+       C=\sum_{\rm seen}\sigma_i .
+\]
+Use bins of width $Q/8$ for $B$ and $Q/(8d)$ for $C$.
+Since $|B|\le md$, $|C|\le m$ and $Q\ge md/(32r^2)$,
+each quantity has at most $2+16md/Q\le514r^2$ bins.
+For two histories in the same group and any $t_j$, the signed
+sums relative to $t_j$ differ by less than
+\[
+            Q/8+(d/2)Q/(8d)=3Q/16.                         \tag{1}
+\]
+
+Suppose two different lists in such a group give the same state.
+Pick a differing bit $j$, write $t=t_j$ and order the lists so
+$G_2(t)=G_1(t)+2Q$. At least $2m$ addresses of each sign remain
+unread in \emph{both} histories. Use these common positions to
+reflect the first list as above. At least $m$ common opposite-sign
+pairs remain. On these pairs place $t+v,t-v$ in positive and
+negative order, with $0\le v\le d$ and total increment
+\[
+                        U=G_1(t)+\lceil Q/2\rceil .
+\]
+There is room since $G_1(t)\le md/2$ and $Q\le md/8$.
+Fill all other unseen positions in each history with $t$.
+
+This construction gives identical entries on every commonly
+unread address, even if the two previously visited sets differ.
+Equal states would make all subsequent queries identical:
+the first query outside the common unseen set would be a reread
+on one run. Thus both executions must produce the same bit.
+
+\paragraph{Margin at the output.}
+Both means are $t$, since the two lists have equal sum.
+For the first history $P=2U$, $D=2G_1(t)+2U$, and
+\[
+                 2P-D-1=2\lceil Q/2\rceil-1\in[Q-1,Q].
+\]
+The second deviation is larger by $2Q$. The signed sums differ
+by less than $3Q/16$ by (1), since every noncentral suffix
+entry is common. The second margin is at most $-5Q/8$.
+Both absolute margins are at least $Q/2$ since $Q\ge8$.
+Therefore
+\[
+          |Y-1/2|\ge\frac{Q}{4(NK+1)}
+                       \ge\frac{1}{5000r^2}\ge\eta,
+\]
+using $NK+1\le33md$. The two required bits differ.
+The largest bin group consequently needs at least
+$2^r/(514r^2)^2$ states, completing the proof.
+
+\section{Decision boundary}
+
+With a fixed positive margin and increasing length and range,
+exact histogram retention is no longer an information requirement.
+At sufficiently small margin even one graph-chosen query forces
+a growing record. A practical unit should compare the explicit
+summary with raw storage, a histogram and rereading. The order
+bound alone gives no advantage at a particular eight-bit width.
+The accuracy contract here relaxes a final bit in a stated interval.
+It does not bound task accuracy or certify how frequently the
+interval is visited by a trained model.
+
+\begin{thebibliography}{3}
+\bibitem{huang}
+L. Huang, R. Huang, Z. Huang and X. Wu.
+\emph{On Coresets for Clustering in Small Dimensional Euclidean spaces}.
+\href{https://proceedings.mlr.press/v202/huang23h/huang23h.pdf}{ICML 2023, Secs.~1.2--1.3}.
+\bibitem{digest}
+N. Shrivastava et al.
+\emph{Medians and Beyond: New Aggregation Techniques for Sensor Networks}.
+\href{https://courses.csail.mit.edu/6.885/spring06/papers/ShrivastavaBAS.pdf}{SenSys 2004, Sec.~3.1}.
+\bibitem{exact}
+\emph{One output bit can expose a hidden normalization histogram}.
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/7f5ebe6c/notes/core/one-output-bit-can-expose-a-hidden-normalization-histogram.tex}{Exact gate and reflection argument}.
+\end{thebibliography}
+\end{document}

@@ -8,6 +8,18 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## When a gate allows a decision margin
+
+[Proof and algorithm](results.md#how-a-decision-margin-prices-one-pass-normalization)
+
+At a fixed positive margin, retaining every activation count is
+no longer required as both length and range grow. A summary can
+merge intervals without knowing the final mean. At small margins
+a single bit still distinguishes independently varied groups of
+activations. Compare actual counter widths with a raw copy or an
+extra pass before using the design. The asymptotic upper bound
+does not establish an eight-bit implementation advantage.
+
 ## One output bit at two thresholds
 
 [Proof](results.md#one-output-bit-can-expose-a-hidden-normalization-histogram)

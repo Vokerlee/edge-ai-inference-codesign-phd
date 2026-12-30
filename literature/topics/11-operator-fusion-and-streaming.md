@@ -1,5 +1,7 @@
 # 11 — Operator fusion and streaming inference
 
+[Dyadic counts](../papers/2004-shrivastava-qdigest.md) and [one-centre costs](../papers/2023-huang-small-dimensional-coresets.md) give controls for online activation summaries. Check which queries remain after the final gate is fused.
+
 [Anderson and Gregg](../papers/2018-anderson-primitive-selection.md)
 optimize primitive choices together with layout conversions. Before
 attributing a gain to a fused path, allow the separate kernels to change
