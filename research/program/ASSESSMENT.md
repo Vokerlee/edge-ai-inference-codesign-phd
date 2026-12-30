@@ -30,9 +30,9 @@ for both favorable and unfavorable revisions.
 
 ## V1
 
-**Answer.** [Joint rounding](history/V1.md#v1-064) can beat scalar labels
-with exact sums. [Column prices](history/V1.md#v1-063) and [row balance](history/V1.md#v1-062)
-exclude alternatives. In a real linear model a
+**Answer.** [Joint range](history/V1.md#v1-065) can fix packet width.
+[Joint rounding](history/V1.md#v1-064) beats [sums](history/V1.md#v1-063).
+[Row balance](history/V1.md#v1-062) excludes alternatives. In a real linear model a
 [uniform fraction of recoverable gain](history/V1.md#v1-061)
 requires the same observation span as exact correction.
 At a matrix issue, [joint support](history/V1.md#v1-060)
@@ -55,7 +55,7 @@ orders, products and release.
 **Missing.** Bound the gain still available in a trained graph
 under a realistic observation and issue budget.
 
-**Reviewed through.** [V1-064](history/V1.md#v1-064).
+**Reviewed through.** [V1-065](history/V1.md#v1-065).
 
 ## V2
 

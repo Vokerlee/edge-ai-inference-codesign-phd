@@ -9,6 +9,10 @@ gives the fixed-total probability control. Compare it with
 separate coefficient and accumulator limits before attributing
 a gain to a variable scale.
 
+[Zonotope volume](../papers/2014-gover-zonotope-volume.md) prices the
+joint range of several linear outputs over a continuous box. A volume
+bound and a finite code must use the same coordinate tolerances.
+
 [Vector sums](../papers/1993-brickell-saks-vector-sums.md),
 [tiling vertices](../papers/2017-galashin-postnikov-purity.md) and
 [lattice points](../papers/2011-dadderio-moci-zonotope.md) give three

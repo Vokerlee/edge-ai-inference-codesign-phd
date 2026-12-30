@@ -9,6 +9,10 @@ are linked by the downstream operation. In a
 [one-byte comparison](applications.md#one-byte-before-a-difference)
 an extra bit can raise the error of a fixed partial computation.
 
+[The joint range](results.md#packet-width-from-the-joint-range-of-linear-readers)
+can certify a minimum against arbitrary decoders. This extends
+the three-detail example to independent linear rows.
+
 [From labels to rows](results.md#when-local-pairs-attain-the-aligned-storage-minimum).
 A two-rank code reaches the whole-row storage lower bound on
 the largest internal WaveDiff grid.

@@ -7,6 +7,28 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Packet width from the joint range of linear readers
+
+[Proof](../notes/core/packet-width-from-the-joint-range-of-linear-readers.pdf) · [TeX](../notes/core/packet-width-from-the-joint-range-of-linear-readers.tex) ·
+[Four outputs](applications.md#identical-triples-different-packets) ·
+[Classical volume identity](../literature/papers/2014-gover-zonotope-volume.md) ·
+[Haar case](#minimum-record-widths-for-a-haar-detail-skip)
+
+Normalize each independent row to unit absolute sum on a full
+real input box. Let V be the volume fraction of the output cube
+occupied by their joint range. With possibly different dyadic
+per-output tolerances, a packet eventually saves exactly the
+ceiling of −log₂ V minus one bits over separate midpoint fields
+when V is below one. At V equal to one, or at least one half,
+the separate fields already minimize bits at every precision.
+
+A finite test compares the enlarged image volume with the next
+strictly larger power of two. When it succeeds, indexing reachable
+midpoint cells is optimal against arbitrary decoding. This proof
+uses the oblique boundary at exact powers of two. It gives no
+efficient indexing guarantee. A singular image or a restricted
+set of input codes needs a different argument.
+
 ## When local pairs attain the aligned storage minimum
 
 [Proof](../notes/core/when-local-pairs-attain-the-aligned-storage-minimum.pdf) · [TeX](../notes/core/when-local-pairs-attain-the-aligned-storage-minimum.tex) ·

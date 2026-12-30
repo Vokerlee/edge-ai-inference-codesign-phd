@@ -8,6 +8,26 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Identical triples, different packets
+
+[Width proof and explicit matrices](results.md#packet-width-from-the-joint-range-of-linear-readers)
+
+Take four linear outputs of twenty independent real inputs.
+The two matrices have identical entry magnitudes and identical
+row Gram matrices. Every three-row restriction agrees up to a
+permutation of the input coordinates. Their four-output ranges
+occupy different fractions of the normalized cube.
+
+| Sign columns before four private inputs | Volume fraction | Minimum bits at eight-bit tolerances |
+|---|---:|---:|
+| Even parity twice | 9,025 / 83,521 | 29 |
+| Every sign pattern once | 12,609 / 83,521 | 30 |
+
+For 70 independent blocks, 70 fields of 29 bits fit in 256 bytes.
+For the second matrix the product volume excludes even arbitrary
+joint packing within those bytes. The field count does not bound
+the time or memory needed to rank the cells.
+
 ## When a generator stack fits
 
 [Alignment proof](results.md#when-local-pairs-attain-the-aligned-storage-minimum) ·

@@ -20,6 +20,15 @@ show how the same device can require independent destinations
 for one graph and a local exchange for another. The reader
 and its deadline determine which alternative is sufficient.
 
+## What survives beyond the Haar example?
+
+[The width test](history/V1.md#v1-065) uses a common real input box,
+the joint range of all requested rows and an error box. Classical
+volume bounds give the leading count. A face obstruction and a
+finite cell construction can fix the last bit. Adding a redundant
+request changes the shape of the error set on the range, so a
+missing independent dimension is not automatically a saved field.
+
 ## From a local code to a storage decision
 
 [WaveDiff](history/V5.md#v5-045) closes a chain of conditional

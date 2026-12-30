@@ -140,6 +140,7 @@ Step 162 prices residual summaries using column distances and the possible round
 Step 163 separates joint rounding from exact recovery by group sums. A selector changes which errors occur together.
 Step 164 derives the exact width of a Haar detail record. The future filter, tie rule and presence of a coarse reader determine which bound applies.
 Step 165 connects label counts to row allocation. A two-rank code achieves the minimum, but strip tiling can remove the need for pairing.
+Step 166 derives a bit threshold from the joint output range. All three-output tests can agree while four responses force another unit.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -393,6 +394,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 163. [Choosing a shared grid before activation rounding](core/choosing-a-shared-grid-before-activation-rounding.pdf) · [TeX](core/choosing-a-shared-grid-before-activation-rounding.tex) | Joint rounding beats intervals with exact group sums on a family of sign matrices. [Packet and decoder](../research/applications.md#paying-for-the-grid-choice). |
 | 164. [Minimum record widths for a Haar detail skip](core/how-many-bits-must-cross-a-haar-detail-skip.pdf) · [TeX](core/how-many-bits-must-cross-a-haar-detail-skip.tex) | A shift hidden from every reader reduces the necessary record. [Generator path and rounding](../research/applications.md#saving-detail-planes-for-a-later-convolution). |
 | 165. [When local pairs attain the aligned storage minimum](core/when-local-pairs-attain-the-aligned-storage-minimum.pdf) · [TeX](core/when-local-pairs-attain-the-aligned-storage-minimum.tex) | Alignment can make a pair optimal or remove its need. [WaveDiff](../research/applications.md#when-a-generator-stack-fits). |
+| 166. [Packet width from the joint range of linear readers](core/packet-width-from-the-joint-range-of-linear-readers.pdf) · [TeX](core/packet-width-from-the-joint-range-of-linear-readers.tex) | A finite threshold and two matrices indistinguishable by any proper subset of rows. [Storage decision](../research/applications.md#identical-triples-different-packets). |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

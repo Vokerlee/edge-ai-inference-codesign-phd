@@ -7,6 +7,13 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+### What can all smaller reader tests miss?
+
+[The joint range](../results.md#packet-width-from-the-joint-range-of-linear-readers)
+determines the eventual saving for independent linear rows.
+[Four requests](../applications.md#identical-triples-different-packets)
+can change the allocation with all smaller ranges held fixed.
+
 ### Does the smaller field actually change storage?
 
 [Live WaveDiff skips](../applications.md#when-a-generator-stack-fits)
