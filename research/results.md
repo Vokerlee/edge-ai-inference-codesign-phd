@@ -7,6 +7,19 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## The number of answers on a broadcast matrix port
+
+[Proof](../notes/core/the-number-of-answers-on-a-broadcast-matrix-port.pdf) · [TeX](../notes/core/the-number-of-answers-on-a-broadcast-matrix-port.tex) ·
+[Independent comparison](#joint-returns-for-independently-scaled-matrix-inputs) · [RGB transfer](applications.md#one-stream-for-the-rgb-columns)
+
+When K integer symbols are broadcast to d columns with fixed weights,
+the maximal number of attainable outputs has an exact leading coefficient
+given by a volume over feasible weight directions. Finite correction
+slots close the gap between a continuous image and an integer alphabet.
+For d = 3 and signed bytes the finite upper bound is (32640K + 3)³/4.
+This couples input traffic and the number of observable results, even
+with arbitrary input recoding and joint decoding.
+
 ## Joint returns for independently scaled matrix inputs
 
 [Proof](../notes/core/joint-returns-for-independently-scaled-matrix-inputs.pdf) · [TeX](../notes/core/joint-returns-for-independently-scaled-matrix-inputs.tex) ·

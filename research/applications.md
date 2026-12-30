@@ -8,6 +8,24 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## One stream for the RGB columns
+
+[Broadcast proof](results.md#the-number-of-answers-on-a-broadcast-matrix-port) ·
+[Original independent test](#the-independent-rgb-test) · [Same counts](https://github.com/Vokerlee/tensor-inference-experiments/blob/824dbc3249fd681231190f24547bdc40478e4ebc/reports/statistics/2026-12-30-rgb-returns/README.md)
+
+Keeping the recorded projection, public peaks and answer count, require
+one shared byte stream and weights fixed for those peaks. Three returned
+integers require at least eight 256-byte feeds. Six returned integers
+fit in five feeds with repacking or six on packet boundaries. The latter
+program uses more column products and transformed weights. This compares
+feeds with available output columns. It does not impose the independent
+test's total product budget on the six-result alternative.
+
+This is a deduction under an extra physical restriction, not a successful
+prediction for independent inputs. There is no latency claim. Even the
+three-result approximation with already measured envelope bounds may
+make the exact contract unnecessary.
+
 ## The independent RGB test
 
 [Frozen test and report](https://github.com/Vokerlee/tensor-inference-experiments/blob/824dbc3249fd681231190f24547bdc40478e4ebc/reports/statistics/2026-12-30-rgb-returns/README.md) ·

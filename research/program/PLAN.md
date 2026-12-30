@@ -6,18 +6,18 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does broadcasting one operand change the number of observable output vectors?
-- **Known.** [The frozen RGB test](../applications.md#the-independent-rgb-test) reached only 56.5% of the bound that allows independent input recoding. It did not establish the exclusion.
-- **Next.** Derive a joint upper bound for fixed public weights with arbitrary shared input recoding. Apply it to the same recorded answer count. Compare independent inputs, spare output columns and an ordinary six-return schedule.
-- **Stop.** Keep the original result intact. No other weights, thresholds, graphs or numerical runs. Reassess the series after the derivation.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the same resident matrix serve every runtime scale pattern without splitting a reduction?
+- **Known.** [The broadcast alternative](../applications.md#one-stream-for-the-rgb-columns) changes its weights with the public peaks. It can lose its appeal when many positions reuse the same weights. Per-input feasibility does not settle a fixed design.
+- **Next.** Derive when a single weight preparation and a live integer recoding preserve all group contributions. Account for the activation path shared across a graph of readers, vector joins and reachable scale patterns. Compare ordinary integer scale folding and an independently adjusted weight panel.
+- **Stop.** Require a general synthesis or separation with a constructive control. Do not extend the RGB example by counting more variants.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Precision and prefix state trade off. | Bound downstream utility. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Shared reception can change the test. | Bound broadcast capacity. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Trained independent test misses. | Price the physical coupling. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Exact control may change weights. | Derive the stationary case. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Shared inputs trade feeds for sums. | Include weight reuse. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Independent test missed. Broadcast separates. | Assess downstream utility. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Four joint returns can replace six. | Check transfer. |
 | [V5 · Application](ASSESSMENT.md#v5) | Graph cuts can price two scales. | Validate full service. |
 

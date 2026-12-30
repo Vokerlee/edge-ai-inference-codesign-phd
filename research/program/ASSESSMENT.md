@@ -61,15 +61,15 @@ under a realistic observation and issue budget.
 ## V2
 
 **Answer.** [One plan](COMPOSITION.md#joint-continuation-condition)
-must fit accuracy, storage and service. A [late peak](history/V2.md#v2-215)
-can force near-raw storage for a numerical guarantee. [Pairs](history/V2.md#v2-214)
+must fit accuracy, storage and service. [Broadcast](history/V2.md#v2-216)
+trades feeds for sums. A [late peak](history/V2.md#v2-215)
+can force near-raw storage. [Pairs](history/V2.md#v2-214)
 change width at equal rank. [Haar](history/V2.md#v2-213) and
 [centering](history/V2.md#v2-212) price a shift.
 [Packet incidence](history/V2.md#v2-211) can certify scalar coding.
-[Pair witnesses](history/V2.md#v2-209)
-can disagree. In the [finite input model](history/V2.md#v2-210)
-the same error inequality prices discarded bits and omitted
-connections. A later difference can reverse a precision decision.
+[Pair witnesses](history/V2.md#v2-209) can disagree. [Finite inputs](history/V2.md#v2-210)
+price discarded bits and omitted connections. A difference can reverse
+a precision decision.
 [Slack](history/V2.md#v2-208) need not remove a width requirement.
 
 **Basis.** [Error under limited storage](../results.md#distortion-under-limited-early-memory),
@@ -85,7 +85,7 @@ and [design](derivations/graph-to-precision-design.md) for scope.
 **Missing.** Determine whether a numerical decision survives a
 trained graph with multiple readers and a physical route.
 
-**Reviewed through.** [V2-215](history/V2.md#v2-215).
+**Reviewed through.** [V2-216](history/V2.md#v2-216).
 
 ## V3
 

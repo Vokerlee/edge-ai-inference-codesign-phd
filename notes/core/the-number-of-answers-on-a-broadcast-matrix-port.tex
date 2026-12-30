@@ -1,0 +1,257 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\vol}{\operatorname{vol}}
+\setlength{\emergencystretch}{2em}
+\title{The number of answers on a broadcast matrix port\\
+\large When fewer returned sums require a longer input stream}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A row-by-row capacity bound failed to exclude three integer results
+on a trained RGB kernel~\cite{test}. It allowed each output to see a
+different input vector. A matrix array often broadcasts each input to
+several output columns. We keep the original answer count and change
+only the response interface. The distinction leads to a quantitative
+exchange between input traffic and the number of returned sums.
+
+\section{The output alphabet of a shared operand}
+
+A producer sends $K$ integers $x_i$ from an interval of $B+1$ consecutive
+integers. Each $x_i$ is used with a vector of integer weights
+$v_i\in\mathcal V\subset\mathbb Z^d$ to form $d$ returned sums
+\[
+  y=\sum_{i=1}^K v_i x_i .
+\]
+The finite set $\mathcal V$ contains the coordinate vectors.
+Weights may depend on the public problem, including the packet
+scales, but are fixed as the unknown activation varies. Permuting
+or partitioning the work is unrestricted subject to this equation.
+Zero weights permit unused lanes. A fixed offset does not change
+the count. The input recoding and joint decoding may be arbitrary.
+No extra input-dependent signal or retained activation reaches the
+decoder except where explicitly priced.
+
+Let $F(K)$ be the largest possible number of distinct returned
+vectors over all legal choices of weights and inputs. Define
+\[
+ A(\mathcal V)=\max_{\lambda_v\ge0,\ \sum_v\lambda_v=1}
+ \vol_d\left(\sum_{v\in\mathcal V}[0,\lambda_v v]\right).
+\]
+Here $[0,w]$ is a line segment and the sum consists of all sums of
+one point from each segment. This convex body is a zonotope.
+The volume is a continuous polynomial in the nonnegative lengths
+by the determinant formula~\cite{gover}, so the maximum exists.
+
+\begin{theorem}
+For fixed $d$, $\mathcal V$ and integer $B\ge1$,
+\[
+ F(K)\le (BK+d)^d A(\mathcal V),\qquad
+ F(K)=(BK)^d A(\mathcal V)+O(K^{d-1}).
+\]
+\end{theorem}
+
+\begin{proof}
+Translate the input alphabet to $0,\ldots,B$. The integer image lies in
+$Z=\sum_i[0,Bv_i]$. Center a closed unit cube at each attainable point.
+Their interiors are disjoint. The enlarged zonotope is, up to translation,
+$Z+\sum_{j=1}^d[0,e_j]$ with total coefficient length $BK+d$, where
+$e_j$ are the coordinate vectors. This proves the upper bound.
+
+For the converse, a continuous image may have missing lattice
+points~\cite{lattice}. Reserve a constant number of input slots to
+correct that problem. Let $W=\max_{v\in\mathcal V}\|v\|_\infty$
+and $m=\lceil(dW+1)/2\rceil$. Reserve $2m$ copies of each $e_j$.
+For the remaining slots round the optimal frequencies to integer
+counts with bounded discrepancies. Their continuous zonotope $Z_0$
+has volume $(BK)^d A(\mathcal V)+O(K^{d-1})$ by the same polynomial.
+
+Consider every integer-centered unit cube meeting $Z_0$. For a point
+in the intersection, take an extreme point of its nonempty set of
+coefficient vectors in $[0,B]^{K-2md}$. At most $d$ coefficients can
+be interior: a linear dependence among more interior columns would
+allow motion in both directions. Rounding those coefficients to nearest
+integers changes each returned coordinate by at most $dW/2$.
+The cube center thus differs from an attainable integer vector by
+an integer vector of norm at most $m$ in the maximum norm.
+The reserved slots can add every correction after the same translation
+by $m\mathbf1$, using just digits zero and one. Distinct cube centers
+remain distinct. Their number is at least $\vol_d(Z_0)$ because
+the cubes cover it.
+\end{proof}
+
+The converse concerns available states with unlimited recoding.
+It need not be a cheap way to produce a requested function.
+The correction slots can be large in a finite machine. Only the finite
+upper bound will be used to exclude a program below.
+
+\section{A dimension-dependent loss}
+
+Suppose now that $|v_{ij}|\le W$. Put
+\[
+ c_d=\frac{\mathbb E|\det H|}{d!},
+\]
+where $H$ has $d^2$ independent uniform signs.
+\begin{theorem}
+The finite count satisfies
+\[
+ F(K)\le c_d(BWK+d)^d,\qquad
+ c_1=1,\quad c_2=\tfrac12,\quad c_3=\tfrac14,\quad
+ c_d\le 1/\sqrt{d!}.
+\]
+For the full symmetric integer weight box $[-W,W]^d$ with $W\ge1$,
+the leading coefficient is attained as $K$ grows.
+\end{theorem}
+
+\begin{proof}
+Use segments of lengths $BW$ along directions $v_i/W$ and $d$ unit
+axis segments for the cubes. All directions lie in the unit maximum-norm
+box. After normalizing lengths to total one, replace each direction
+by a convex combination of sign vectors. Splitting its segment into
+the corresponding weighted segments can only enlarge the body, since
+using the same interpolation parameter on each piece retains every
+point of the original segment.
+
+Average the resulting body over coordinate sign changes by summing
+scaled copies. By the Brunn--Minkowski inequality~\cite{klain}, its
+volume cannot decrease. Every sign direction now has total length
+$2^{-d}$. The volume formula sums absolute determinants over unordered
+$d$-tuples of directions. Repeated directions have determinant zero,
+so this volume equals $\mathbb E|\det H|/d!$. This proves the bound.
+For symmetric integer weights, the sign vertices times $W$ are legal,
+giving $A(\mathcal V)=W^dc_d$ by the same argument.
+
+In two dimensions the two unoriented diagonals each have mass $1/2$
+and absolute determinant two. In three dimensions the four unoriented
+diagonals each have mass $1/4$ and each triple has absolute determinant
+four. Hence $c_3=4\cdot4/4^3$. For the general estimate, expand the
+square of the determinant. Independence and symmetry kill the terms
+from different permutations, so $\mathbb E(\det H)^2=d!$. Apply
+Cauchy--Schwarz.
+\end{proof}
+
+In particular the bound is on the number of possible \emph{joint}
+responses, not just the range of each coordinate. With signed bytes
+we use $B=255$, $W=128$. The resulting symmetric box includes the
+unavailable positive weight 128. This relaxation is valid for exclusion
+but does not assert a sharp leading constant for asymmetric byte weights.
+
+\section{A failed prediction and a distinct physical restriction}
+
+The archived experiment~\cite{test} fixes the trained SDXL decoder's
+three output rows after symmetric four-bit weight rounding. It uses
+one interior input window with 1152 entries in twelve groups of 96.
+For group peak $P$ and digit $k=0,\ldots,11$ the reconstruction is
+$P(2k-11)/12$. The target is the exact vector of three weighted
+sums before the final weight units, bias or display conversion.
+The public peaks are fixed throughout the lower-bound argument.
+
+The modular construction in~\cite{joint} and the recorded independent
+column counts give at least
+\[
+  N=20736^3\cdot7983524418
+   =71\,181\,905\,641\,992\,521\,515\,008
+\]
+different targets. This operator-domain statement does not require
+that the trained network visit every input. The original prediction
+used the independent upper bound $(1+32640\cdot1536)^3$. The
+certified count reached only 56.5 percent of it. That prediction
+failed and remains open under its original independent-input contract.
+
+\paragraph{Exactly three results on a common input.}
+Let one feed transfer at most 256 signed bytes and let $t$ be the
+number of feeds. Suppose all three columns accumulate on the same
+stream with arbitrary fixed byte weights. Each input byte contributes
+at most once to each returned coordinate. Then
+\[
+ N\le\frac{(32640\cdot256t+3)^3}{4}
+\]
+is necessary for any exact program. In fact
+\[
+ (32640\cdot1792+3)^3 < 4N < (32640\cdot2048+3)^3.
+\]
+At least eight feeds are necessary. Sufficiency of eight is open.
+With six feeds, even twice the bound is below $N$, so one extra
+bit selecting a weight table or modifying the decoder cannot suffice.
+The argument also holds for absolute error strictly below $1/12$
+per coordinate since distinct targets differ by a nonzero multiple
+of $1/6$ in some coordinate.
+
+\paragraph{Six results on five feeds.}
+The same report gives an exact ordinary implementation. For each
+public peak take $P=a(144h+l)$ as follows.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$P$ & 20736 & 20735 & 20724 & 20592 & 19008\\
+\midrule
+$a$ & 12 & 13 & 12 & 13 & 12\\
+$h$ & 12 & 11 & 12 & 11 & 11\\
+$l$ & 0 & 11 & $-1$ & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each row of weights $w_i\in[-7,7]$ return the two dot products
+$H,L$ of the common bytes $a_i k_i-64$ with coefficients $h_i w_i$
+and $l_i w_i$. All operands fit signed bytes. The target row is
+\[
+ \frac{2(144H+L)+\sum_i w_i(144h_i+l_i)(128-11a_i)}{12}.
+\]
+The sum in the numerator depends only on the public data.
+Concatenating the 1152 input bytes permits four full feeds and
+one half-full feed with zero padding if lanes may cross packet
+boundaries. Six packet-aligned feeds also suffice. Six accumulators
+must remain available until delivery. Raw sums fit signed 32 bits.
+Use wide arithmetic for recombination.
+
+\paragraph{What a device choice can use.}
+If output slots are free, the producer can send fewer input vectors
+by using more sums. With three returned integers the bound is eight
+feeds. With six there is a construction in five. The proof does not
+settle four or five results. A 128-column unit can fit six columns
+for this isolated window. It does not follow that six columns are
+available for free in a fully occupied mapping. Under a separate
+budget of 4608 \emph{total} products, six length-1152 columns also
+exceed that budget if all positions count. The feed comparison holds
+the width and simultaneous column availability fixed, not the number
+of products or the weight bandwidth.
+
+Switching weights in response to hidden activation data, multiple
+independent input vectors, reusing a byte with several coefficients
+on the same column per feed, or giving the decoder the original inputs
+would change the bound. A multistage program with arithmetic feedback
+also needs a separate analysis. A lower bound on feeds is not a
+latency estimate. In particular five feeds assume available transformed
+weights, a supported byte operation, no stalls and space for partial
+sums. They exclude loading, filling, draining and vector recombination.
+
+The exact contract matters. Rounding the peaks to multiples of 144
+allows three results, with the archived error below 0.011 percent
+of the absolute row envelope. That envelope can greatly exceed the
+actual output. A common peak over each pair of input groups also
+gives three results for a different quantizer. An interface change
+requires a reason to preserve the original answers at the application.
+
+\small
+\begin{thebibliography}{5}
+\bibitem{test} \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/824dbc3249fd681231190f24547bdc40478e4ebc/reports/statistics/2026-12-30-rgb-returns/README.md}{Trained RGB return test}.
+Pinned SDXL projection, prediction, witnesses, controls and failed
+independent exclusion. No new weight selection or measurement here.
+\bibitem{joint} \textit{Joint returns for independently scaled matrix
+inputs}. Core note 172. Modular separation and discrete answer count.
+\bibitem{gover} E.~Gover, \href{https://arxiv.org/abs/1401.4749v2}{Congruence
+and Metrical Invariants of Zonotopes}, Prop.~3.1.
+\bibitem{klain} D.~Klain, \href{https://faculty.uml.edu/dklain/Klain-BMI.pdf}{On the
+Equality Conditions of the Brunn--Minkowski Theorem}, Eq.~(1), 2011.
+\bibitem{lattice} M.~D'Adderio and L.~Moci,
+\href{https://arxiv.org/abs/1102.0135v2}{Ehrhart polynomial and multiplicity
+Tutte polynomial}, 2011. See also the supporting note
+\textit{When scaling attains the independent-set bound} for the distinction
+between a lattice count and attainable code sums.
+\end{thebibliography}
+\end{document}

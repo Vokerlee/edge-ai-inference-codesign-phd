@@ -37,6 +37,9 @@ reduces six sums to four in one family. Three can still fail, even after
 changing the weights. A relaxed output tolerance can reverse that decision.
 [The trained RGB test](history/V3.md#v3-038) leaves a gap for three
 independently recoded results, with a six-result ordinary implementation.
+[Broadcast](history/V2.md#v2-216) tightens the upper bound on the same
+example. The six-result plan trades extra column work for fewer feeds.
+The right choice depends on peak availability, weight reuse and accuracy.
 
 ## When can the decoder avoid a table?
 
