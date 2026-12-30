@@ -6,19 +6,19 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can mixing requests change whether minimum work is representable on an unchanged byte interface?
-- **Known.** [The excess](../results.md#extra-products-under-bounded-matrix-operands) is unavoidable at peak 14. [The width test](../results.md#a-byte-limit-on-arithmetic-minima-across-batched-strips) is weaker for mixed batches. This difference in necessary conditions alone does not establish an advantage.
-- **Next.** Seek a strict comparison at the same precision between separate programs with free inputs and a joint byte construction. Allow channel pooling, count actual inverse range and expose the link requirement. Check the original output contract and a stronger separate control.
-- **Stop.** A constructive separation or failure of the putative advantage requires reassessment of the argument. No new isolated trace without a decision it can reverse.
+- **Focus V4** · [Originality](ASSESSMENT.md#v4). Is the [joint byte comparison](derivations/mixing-strip-requests.md) explained by an existing coding or convolution construction under the same interface?
+- **Known.** [The strip example](../applications.md#two-requests-on-one-byte-interface) gives a strict issue separation even with full input occupancy. Arithmetic over the reals, bounded operands and communication alone give different answers.
+- **Next.** Compare the strongest adjacent approach on its actual assumptions. Test whether separate linear coding of requests, ordinary batching, joint transforms or an existing packed convolution method realizes the same substitution. Preserve any exact overlap.
+- **Stop.** Keep the smallest defensible result and identify the strongest application control. Do not expand the bibliography without changing the comparison or turn an issue count into a timing claim.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Bytes can force linear excess. | Price a feasible alternative. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Real load law, byte counterexample. | Joint byte construction. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Bytes can force linear excess. | Price delivery. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Joint inputs change attainable work. | Price links and time. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Scale fit predicted, quality missed. | Compare final quality. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Two banks change the catalogue. | Check competing realizations. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Joint basis under comparison. | Check coded alternatives. |
 | [V5 · Application](ASSESSMENT.md#v5) | One raster meets the deadline. | Test compiler alternatives. |
 
 ## From a fixed issue count to a device choice

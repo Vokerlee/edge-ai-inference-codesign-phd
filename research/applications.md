@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Two requests on one byte interface
+
+[Byte proof](results.md#when-two-requests-fit-a-byte-program-that-one-cannot) · [Why batching helps](program/derivations/mixing-strip-requests.md)
+
+On two disjoint runs of four outputs of one convolution,
+the shared program uses all 256 activation bytes per issue.
+Its signed 32-bit numerator divides exactly by 24. The balanced
+version needs seven independent transfers per output column.
+At four-bit input peak seven, test the transformed differences
+before narrowing. Identical strips pass and opposite extremizers
+can fail. No input is requantized. Timing, acceptance frequency
+and performance against retiling a dense image remain open.
+
 ## When extra products cannot be amortized
 
 [Proof](results.md#extra-products-under-bounded-matrix-operands) · [Real control](#when-balancing-two-matrix-units-doubles-traffic)

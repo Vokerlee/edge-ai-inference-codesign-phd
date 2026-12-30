@@ -1,0 +1,413 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\spn}{\operatorname{span}}
+\title{When two requests fit a byte program that one cannot\\
+\large A strict matrix-issue advantage from mixing independent strips}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Batching often fills idle product slots. Here all slots at the
+arithmetic minimum would already be occupied on one request.
+A second request changes which integer transforms are possible.
+We give a complete comparison on a bounded input set, followed
+by a runtime admission test that keeps all four-bit input codes.
+
+\section{Decision}
+
+A request is one strip of four consecutive outputs of a valid
+$3\times3$ convolution. It uses three rows of six sites, each with
+$C$ channels. Two requests have independent data and the same
+filter. All inputs are integers. The filter coefficients vary
+independently in $[-7,7]$. A program must work on this whole
+set of filters. The two strips may come from disjoint regions
+of one image.
+
+One ordinary issue adds at most $2C$ products and gives one
+scalar per output channel. The activation features depend only
+on the inputs. Each product uses a linear form of the filter.
+Both operands are signed bytes. A fixed linear inverse combines
+the issue results in the spatial coordinates, without mixing
+output channels. The same program can run on multiple output
+channels. We count issues, allowing the compiler to mix the
+$C$ input channels freely.
+
+\begin{theorem}\label{main}
+On inputs of magnitude at most six, the minimum for two requests
+computed jointly is 18 issues. Any execution by two separate
+programs requires at least 20. Even if an issue can sum products
+from both requests, the minimum 18 requires an activation feature
+that mixes them.
+\end{theorem}
+
+For $C=128$ the interface takes 256 activation bytes per issue.
+With 128 output channels it returns 512 bytes as 32-bit sums.
+The result keeps the interface, the admissible inputs and every
+output value fixed. It does not bound total inference latency.
+
+\newpage
+\section{The obstruction on one request}
+
+For one strip put $d=3C$, indexing a tap row and input channel.
+The space of responses from filters to outputs has dimension
+$6d$. Each input coordinate is visible in the coefficient of a
+unit tap. Thus nine issues are necessary. If nine suffice, their
+$18C$ product tensors must form a basis of the response space.
+This holds by testing unit inputs and unit taps.
+
+\paragraph{Consequences of equality.}
+For a projective point $p=[a:b]$ put
+$u_s(p)=(a^{s-1},a^{s-2}b,\ldots,b^{s-1})$. The rank-one
+argument of~\cite{load} applies to all $3C$ rows. Each basis
+vector expressed in input coordinates is $\lambda_i\otimes u_6(p)$,
+where $\lambda_i\in\RR^d$. Indeed the outer product of its
+spatial direction and each row of tap coefficients must be
+constant along antidiagonals. This forces a geometric ratio,
+including the last-coordinate case at infinity. The direction
+$u_4(p)$ fixes the point for the entire issue.
+At most $d$ independent vectors can use one point. Two issues
+there would require $4C>d$. There are therefore nine distinct
+points with $2C$ slots each.
+
+The features are the dual basis on the whole integer box,
+even if nonlinear preprocessing was allowed. Their coefficients
+are integral by unit tests. Choosing signs separately for each
+feature shows that its coefficient sum in absolute value is at
+most $B=\lfloor127/6\rfloor=21$. The primal basis is rational
+by inversion. Use primitive integer point coordinates and
+absorb any scalar into $\lambda_i$.
+
+\paragraph{A determinant bound.}
+Write each feature as a row $F_i$ of $d$ homogeneous polynomials
+of degree five, its coefficients indexed by spatial powers. Then
+$F_i(p_j)\lambda_j=\delta_{ij}$. Select any $d$ rows that are
+independent at zero $[1:0]$. They exist by invertibility.
+Their determinant is a nonzero integer form of degree $15C$.
+Each omitted slot contributes the factor of its point, with
+multiplicity. In fact at that point the selected rows annihilate
+all omitted amplitudes, which are independent. Changing columns
+to expose these vanishing columns proves divisibility. This
+accounts for the entire degree. The product of primitive factors
+is primitive, so its scalar multiplier is a nonzero integer.
+
+At $(1,\mathrm i)$ each factor contributes the length
+$\sqrt{a^2+b^2}$ and each selected row has Euclidean norm at
+most $B$. Hadamard's inequality gives
+\[
+             B^{3C}\ \ge\ \prod_{\text{omitted }i}
+                       \sqrt{a_i^2+b_i^2}.
+             \tag{1}
+\]
+The same argument permits an independent choice of rows at
+infinity~\cite{width}.
+
+\newpage
+\section{Using both endpoints}
+
+We prove the stronger bound $B\ge23$ for any nine-issue program
+of this form. Suppose $B\le22$. The eight shortest distinct
+points are
+\[
+         0,\quad\infty,\quad \pm1,\quad\pm2,\quad\pm1/2.
+\]
+Every other point has length at least $\sqrt{10}$.
+For a minor at zero, no omitted slot can be at zero.
+The cheapest $15C$ factors, allowing at most $2C$ per point,
+have product
+\[
+          1^{2C}(\sqrt2)^{4C}(\sqrt5)^{8C}(\sqrt{10})^C
+          =(2500\sqrt{10})^C .
+\]
+If one of the seven short points other than zero is absent,
+replace at least $2C$ of these factors by lengths at least
+$\sqrt{10}$ instead of at most $\sqrt5$. That would at least
+double the base, exceeding $22^3$. The minor at infinity
+also forces zero. Thus all eight occur, along with one further
+point $p_*$.
+
+Consider the $12C$ feature rows at the six points
+$\pm1,\pm2,\pm1/2$. Let $r_0,r_\infty$ be their ranks on
+evaluation at the two endpoints. Their span consists of
+independent rows. Killing both endpoint values leaves at least
+$12C-r_0-r_\infty$ dimensions. In the ambient space this leaves
+four coefficients per component, or $12C$ dimensions.
+Evaluation at $p_*$ is still onto $\RR^d$ there, since both
+coordinates of $p_*$ are nonzero. But every one of our rows
+must annihilate all $2C$ amplitudes at $p_*$. Hence
+\[
+                    r_0+r_\infty\ge2C.
+\]
+At either endpoint these ranks are at most $C$, by annihilation
+of its $2C$ amplitudes. Both must equal $C$.
+
+At zero select the $2C$ rows belonging to zero and $C$ of
+the six middle groups' rows independent there. This is a
+basis because the first group pairs invertibly with the
+zero amplitudes and the second kills those amplitudes.
+Now all $2C$ slots at $p_*$ are omitted. Relative to the
+cheapest product at least $C$ factors increase by a ratio
+of at least $\sqrt2$. Thus
+\[
+                 B^{3C}\ge(2500\sqrt{20})^C>22^{3C}.
+\]
+This contradiction excludes nine issues. It uses no assumption
+of a per-channel input quota, common interpolation grid across
+channels or a particular filter transform beyond the stated
+linear contract.
+\newpage
+\section{An integer program for two requests}
+
+Use points $0,\infty,\pm1,\pm2$ on the affine line with
+coordinate $t$. For each of the three rows $c$, let $U_c,V_c$
+be dot products of the input rows of requests U and V with
+the coefficients of $F_p(t)$ in increasing order. These
+are channel vectors. At infinity use the highest coefficient
+of a polynomial in its prescribed degree. Let $a_c(p)$ evaluate
+the quadratic filter row, separately for every channel.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+$p$ & $F_p(t)$ & $F_p(p)$ & Sum of absolute coefficients\\
+\midrule
+$0$ & $(t^2-1)(t^2-4)$ & 4 & 10\\
+$\infty$ & $t(t^2-1)(t^2-4)$ & 1 & 10\\
+$\pm1$ & $t(t\pm1)(t^2-4)$ & $-6$ & 10\\
+$\pm2$ & $t(t\pm2)(t^2-1)$ & 24 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At each point execute three ordinary issues. Denote the channel
+dot product by $\langle\, ,\,\rangle$.
+\begin{align*}
+ A_p &=\langle U_1-V_1,a_1(p)\rangle+\langle U_2,a_2(p)\rangle,\\
+ B_p &=\langle V_2,a_2(p)\rangle+\langle V_3-U_3,a_3(p)\rangle,\\
+ C_p &=\langle V_1,a_1(p)\rangle+\langle U_3,a_3(p)\rangle .
+\end{align*}
+The sums $A_p+C_p$ and $B_p+C_p$ recover the desired three
+row contributions. The result $C_p$ is shared after the matrix,
+while the differences are taken before it.
+
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=0.85cm,box/.style={draw,rounded corners,
+ minimum height=6mm,minimum width=14mm},font=\small]
+\node[box] (a) at (-2,1.3) {$A_p$};
+\node[box] (c) at (0,1.3) {$C_p$};
+\node[box] (b) at (2,1.3) {$B_p$};
+\node[box] (u) at (-1,-0.05) {$A_p+C_p$};
+\node[box] (v) at (1,-0.05) {$B_p+C_p$};
+\draw[->] (a)--(u);
+\draw[->] (c)--(u);
+\draw[->] (b)--(v);
+\draw[->] (c)--(v);
+\node at (-1,-0.78) {U};
+\node at (1,-0.78) {V};
+\end{tikzpicture}
+\end{center}
+
+Write $v_p=(1,p,p^2,p^3)$ for finite $p$, $v_\infty=(0,0,0,1)$.
+Each $F_p$ vanishes at the other five points. Interpolate the
+product of a cubic output test and a quadratic filter to recover
+\[
+ y_U=\frac1{24}\sum_p\frac{24}{F_p(p)}v_p(A_p+C_p),
+ \qquad
+ y_V=\frac1{24}\sum_p\frac{24}{F_p(p)}v_p(B_p+C_p).
+\]
+Every coefficient before division is integral. Both final
+divisions are exact coordinatewise.
+
+\newpage
+\section{Range, optimality and the reader link}
+
+The activation magnitudes are at most $20\cdot6=120$,
+including differences. The transformed filter magnitudes
+are at most $7(1+2+4)=49$. Each scaled inverse coefficient
+has magnitude at most 24. For $C=128$, even the conservative
+bound $18\cdot24\cdot256\cdot120\cdot49$ fits a signed
+32-bit numerator.
+
+Two independent strips require a response basis of dimension
+$36C$, so $18$ issues attain the minimum. If every feature
+at this minimum depended on one request alone, uniqueness
+would make the feature matrix block diagonal up to row
+permutation. Its inverse would be block diagonal too.
+Every product tensor would then have its output direction
+on its own request. Since a whole issue shares one direction,
+it could contain only products from that request. This would
+give two separate nine-issue programs, already excluded.
+Thus mixing inputs is essential. This completes the proof
+of Theorem~\ref{main}.
+
+\paragraph{One balanced distribution.}
+Suppose two readers need the left and right output pairs
+respectively for both strips. Assign nine issues to each.
+The left reader computes the three at zero, all four $A_p$
+at finite nonzero points and $B_1,C_1$. The right reader
+takes the rest. The left contributions to the right span three
+directions, two for U and one for V. The right contributions
+to the left span four. Thus seven scalar transfers per output
+channel suffice by sending the two U components and the one
+V coefficient to the right, and the four local contributions
+to the left. Partial numerators can be sent before division.
+
+\paragraph{Why seven is sharp for this matrix program.}
+For each reader at least six of its nine directions are
+visible on the other side. Up to nonzero scaling they are
+distinct tensors $\gamma\otimes u_2(p)$ with
+$\gamma\in\{(1,0),(0,1),(1,1)\}$. For a fixed amplitude
+at most five points are visible. A subspace of dimension
+two contains at most five such tensors. If it contains two
+with the same amplitude they span the entire subspace,
+and otherwise there are at most three. Each transfer rank
+is therefore at least three.
+
+If both ranks were three, two nonzero bilinear equations,
+one per reader, would cover the grid of three amplitudes
+and four nonendpoint points. A bilinear equation of rank
+two vanishes on at most one point per amplitude. A rank-one
+equation covers at most one row and one column. Two such
+crosses still miss a cell, and a cross and a rank-two
+equation cover at most nine cells. The grid has twelve.
+This proves the claim by independence of the returned
+scalars at minimum work~\cite{load}. It does not impose
+seven transfers on a different program.
+
+\newpage
+\section{Specializing to a trained filter bank}
+
+A compiler can know the filter values. The one-channel rank
+principle of~\cite{rank} allows the preceding comparison under
+a different restriction. Assume each activation feature depends
+on one input channel, with arbitrary mixing of positions and
+requests inside it. The compiler may pool all $2C$ slots
+and allocate unequal counts to the channels. Both spatial
+directions and features may be chosen for the fixed weights.
+The spatial inverse must still act identically across output
+channels. Require the exact convolution values.
+
+\begin{lemma}
+For each input channel suppose the nine vectors of tap
+coefficients across the output channels are independent.
+Under the preceding restrictions the comparison of 18 joint
+issues against at least 20 separate issues still holds for
+this single bank.
+\end{lemma}
+\begin{proof}
+Vary only one input channel and subtract the response at zero.
+Only its own features change. The tap vectors have a left
+inverse. By combining the output channels we can therefore
+synthesize any nine tap coefficients for this input channel.
+The same combining coefficients turn its slot weights into
+linear forms of those nine formal taps. Each slot keeps its
+original spatial direction.
+
+Repeat for each input channel. Because every slot belongs to
+one channel, these separate formal identities assemble into
+one universal response with the original slot allocation and
+directions. The feature values used in the identity are
+differences from their value at zero. At the product minimum
+these differences are linear, by the basis argument. Their
+coefficients are integral. The original signed byte may have
+an offset, but its range length is at most 255. Opposite
+inputs at peak six give a range of twelve times the absolute
+coefficient sum. This still forces a sum at most 21. The
+endpoint obstruction applies. The joint construction already
+uses just one channel per feature and is valid for this bank.
+\end{proof}
+
+All ten archived four-bit decoder banks have the required
+rank in all 128 input channels~\cite{rank}. Thus the
+separation applies to the specified two-strip tasks for those
+actual weights. The inputs here range over a prescribed box.
+The rank evidence supplies neither the occurrence frequency
+of such requests nor a quality result for a quantized decoder.
+
+A fixed-bank program that mixes input channels within a feature
+need not give this formal identity. Likewise, a reader requiring
+only a rounded code may hide differences between exact sums.
+The comparison does not automatically transfer to either case.
+
+\newpage
+\section{Admission without changing four-bit codes}
+
+Let each input use one scale per strip, possibly different
+between U and V. If the weight scale is common within each
+output channel, multiply each recovered integer output by its
+own strip scale and that channel scale. Neither scale enters
+the shared products. A change of scale within a strip can
+invalidate this factorization.
+
+A fixed peak of six is sufficient. There is also a simple
+admission rule for inputs in $[-7,7]$ without rescaling.
+The separate transforms always fit, with magnitude at most
+70. Test, for every point and channel,
+\[
+           \abs{U_1-V_1}\le127,\qquad
+           \abs{V_3-U_3}\le127.
+\]
+Use wider temporary differences during the test. The tests
+at $p=\pm2$ are redundant since the coefficient sum is six.
+If admitted, use the same 18 issues. The bound on a partial
+numerator remains valid with 127 in place of 120. Otherwise
+fall back to an exact separate implementation, for instance
+two short programs per strip from~\cite{width}.
+
+The accepted set contains both complete peak-six boxes, so
+the separation also holds against fixed separate programs
+that know this admission bit and have no further value-dependent
+dispatch. The rule can accept a pair at peak seven, for
+example identical inputs. It can reject too. Choose opposite
+sign patterns in the first rows to maximize the difference
+at point zero. The test sees $140$. A peak-only decision
+would treat these examples alike.
+
+\paragraph{Practical meaning.}
+Two real-arithmetic programs with the same product count
+can have different operand requirements. A batch supplies
+new spatial directions for pairing the three physical rows.
+Here that freedom saves at least two matrix issues over
+every pair of separate programs at the stated contract.
+A 256-byte issue port must still obtain 36 sites per pair,
+and the differences, output reconstruction, storage and
+synchronization must fit the schedule. The issue result
+alone gives no end-to-end speedup. It also does not predict
+how often the full-range test passes.
+
+\paragraph{Limits.}
+A trained filter with a smaller tap span, a different
+output arithmetic, additional data-dependent decisions or
+a program that changes the filter representation nonlinearly
+can evade the lower bound. Pairing disjoint requests is
+different from changing a dense convolution tile. A shared
+neighborhood or an independently optimized dense rectangle
+deserves its own comparison. At higher activation peaks
+even mixed batches can incur a positive excess~\cite{extra}.
+
+\begin{thebibliography}{4}
+\bibitem{rank} Core note 145, \emph{Pricing a shared matrix
+port without channel quotas}. Right inverses and
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/83d752886a2feb618701d6115b5d4f49b3d26776/reports/statistics/2026-12-30-tolerant-rank/tolerant-rank.json}{stored channel rank bounds}.
+\bibitem{load} Core note 190, \emph{The exact exchange budget
+at minimum matrix work}. Rank-one terms, mixed pairs of strips
+and linear message counts.
+\bibitem{width} Core note 191, \emph{A byte limit on arithmetic
+minima across batched strips}. Activation determinant and
+the two-output alternative.
+\bibitem{extra} Core note 192, \emph{Extra products under bounded
+matrix operands}. Stability under redundant products.
+\end{thebibliography}
+\end{document}

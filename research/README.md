@@ -13,6 +13,8 @@ shows how to supply it. [Arbitrary output tests](results.md#the-cost-of-reconstr
 price exchanges with free inputs. The [exact load interval](results.md#the-exact-exchange-budget-at-minimum-matrix-work)
 requires a separate [operand test](results.md#a-byte-limit-on-arithmetic-minima-across-batched-strips),
 including [nonminimal programs](results.md#extra-products-under-bounded-matrix-operands).
+[Two requests](program/derivations/mixing-strip-requests.md) can
+change the required operands without changing the codebook.
 
 [Tiling](results.md#the-exact-tiling-cost-of-two-changing-activation-scales)
 prices a change of activation scale when the receiver adds partial vectors.

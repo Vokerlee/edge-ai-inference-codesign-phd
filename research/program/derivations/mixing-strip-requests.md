@@ -1,0 +1,89 @@
+# Can mixing requests change what fits in a byte?
+
+**Series.** [Representation](../SERIES.md#representation)
+
+**Status.** A strict separation from separate execution at fixed
+numerical precision and port width, with a matching integer construction.
+The cost of serving the program at a sustained rate is open.
+
+**Basis.** [Output tests](../../../notes/core/the-cost-of-reconstructing-only-part-of-a-spatial-response.pdf) ·
+[Load law](../../../notes/core/the-exact-exchange-budget-at-minimum-matrix-work.pdf) ·
+[Operand determinant](../../../notes/core/a-byte-limit-on-arithmetic-minima-across-batched-strips.pdf) ·
+[Excess cost](../../../notes/core/extra-products-under-bounded-matrix-operands.pdf) ·
+[Byte construction](../../../notes/core/when-two-requests-fit-a-byte-program-that-one-cannot.pdf)
+
+**Limit.** Independent patches, same filter, integer input codes,
+exact convolution, linear reconstruction with common directions.
+For trained banks, keep individual activation features within one
+input channel. Changing the code requirement or input graph changes
+the comparison.
+
+## Which alternatives are being compared?
+
+Consider a pair of disjoint 3 by 6 patches of 128-channel activations.
+Each requests a horizontal run of four outputs of the same 3 by 3
+convolution. Each ordinary issue reads 256 activation bytes and returns
+128 signed 32-bit sums. Fix the coded inputs before choosing how to
+execute them. Scales may differ between patches if each scale applies
+to a whole patch and is restored after the inverse.
+
+| Decision | Consequence |
+|---|---|
+| Execute one patch at a time | At least ten issues each on the complete peak-six domain. All nine-issue programs are excluded under the stated contract. |
+| Fill individual slots from different requests without mixing their features | Still cannot reach 18. At equality the dual feature matrix would separate the requests and force the inverse to separate them too. |
+| Take differences between requests before multiplication | Eighteen issues attain the joint minimum. Every product slot is used. |
+| Allow both peaks to reach seven | Admit when the transformed differences fit. A rejection requires an exact alternative. |
+| Require peak 14 on the full integer box | The byte obstruction survives mixing at the real minimum. With bounded linear activations and universal taps even a sublinear excess cannot suffice in the single-channel model. |
+
+The first and third rows compare fixed programs for the same domain.
+A different program per value or a compiler free to dispatch on more
+information is a different competitor. The first row is a lower bound,
+not a measured baseline or a claim that ten is attainable.
+
+## Why this is possible
+
+An ordinary returned scalar has one direction in the final spatial
+outputs. At minimum arithmetic, each direction on one strip forces
+an interpolation point. A full two-product issue per input channel
+requires nine distinct points. Integer activation features dual to
+that basis must separate all the omitted point directions. The
+determinant of selected feature rows prices them even if the
+compiler mixes channels. Using both endpoint ranks forces a
+coefficient sum at least 23. Peak six permits 21.
+
+With a pair of requests six points suffice. At each point two sums
+carry private contributions and one is read by both requests.
+Input differences cancel the unwanted terms exactly. The largest
+activation coefficient sum is 20. The largest transformed weight
+magnitude at tap peak seven is 49. The inverse uses an exact final
+division by 24. This explains the value of the joint basis even
+when a single request has enough work to use the whole input port.
+
+## What carries over to known filters?
+
+The [archived rank evidence](../../results.md#shared-port-without-channel-quotas)
+covers all input channels in ten decoder banks. With features confined
+to one channel, separate right inverses turn the actual output channels
+into a formal tap basis. The compiler can specialize to the trained
+values and reassign slots. The issue separation still holds for the
+specified task. This says nothing about the frequency of independent
+strip requests in those models. A dense rectangle can have a better
+[retiling alternative](spatial-decision.md).
+
+## How to decide whether to deploy it
+
+1. Check what the next reader observes. A tolerance can invalidate an
+   exact lower bound.
+2. Check the original operand range and whether the compiler can
+   change the batch basis. Do not rank programs by the real product
+   count alone.
+3. At signed four-bit input, test the differences before narrowing.
+   Retain the output from each accepted patch at its own scale.
+4. Price delivery. In the explicit balanced construction the two
+   readers need seven independent scalar transfers per output channel.
+   The four transfers at optimal real arithmetic cannot be assumed
+   for that construction.
+5. Require a common schedule for operand gathering, conversion,
+   weight residency, communication and the inverse. If their cost
+   consumes the issue advantage, keep the mathematical distinction
+   and withdraw the latency recommendation.
