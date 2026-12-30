@@ -8,6 +8,33 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## When two weight contexts suffice
+
+[Source assignment](results.md#weight-residency-and-record-lifetime) ·
+[Original mask](#reusing-one-strip-on-half-the-columns)
+
+The two wide panels can both reuse the same 24 input bytes.
+Forcing them to use a single source would require three resident
+panels for bounded loads at fixed record capacity. A second panel
+already reads the same bytes. Use it as the source for one consumer.
+Two resident contexts now suffice. At one context and one record
+the saturated panel plan loses to six ordinary stationary runs.
+
+For 1024 sites, two resident 16 KiB weight contexts and 1536 bytes
+of retained activations cover a 64-tick panel load. The fixed layout
+requires 56 extra byte copies per site to serve 256 single-read banks.
+It uses a write fanout, a 24-byte path to the second half of the unit
+and separate activation and weight reads. With local operands, empty
+contexts and a compulsory initial dense fill, the program takes 4160
+model ticks versus at least 4194 on the common input path. Neither
+number is a device measurement.
+
+A second read on 24 banks ties the issue rate and spends 48 extra
+fresh bytes per site. The common-path comparison also loses its strict
+certificate if the strip incurs 34 further ticks or the control can
+omit the initial fill. No advantage over the second port or on a
+trained workload has been established.
+
 ## Reusing one strip on half the columns
 
 [Group price and excess cost](results.md#joint-support-of-a-matrix-issue) ·
@@ -31,8 +58,8 @@ most seven and integer sums exactly representable in FP32.
 
 The 24 selectors change the destination, not the dot-product length.
 A wider shared store alone cannot provide simultaneous alternatives.
-These figures count issues with freely placed weights. They leave
-bank service and the cost of switching weight panels open.
+These figures count issues with freely placed weights. The
+[banked comparison](#when-two-weight-contexts-suffice) prices panel changes.
 The constructed masks give no claim about trained sparsity.
 
 ## Two panels before pixel shuffle

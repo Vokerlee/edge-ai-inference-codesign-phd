@@ -15,6 +15,10 @@ matrices can agree while the required rates differ. In the
 [matched construction](../applications.md#reusing-one-strip-on-half-the-columns)
 the group that exceeds the width identifies both the values
 to retain and which half of the lanes must see them.
+[The compatible sources](../results.md#weight-residency-and-record-lifetime)
+then fix the number of resident panels needed to avoid repeated
+loads. [Independent reads](../applications.md#when-two-weight-contexts-suffice)
+can replace retention.
 
 ### When must two reductions communicate?
 

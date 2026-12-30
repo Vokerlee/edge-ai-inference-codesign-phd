@@ -8,6 +8,8 @@
 determines when one activation vector serves all lanes of a
 pointwise projection. [Two matched masks](applications.md#reusing-one-strip-on-half-the-columns)
 lead to different hardware decisions despite identical pairwise overlaps.
+[Weight residence](results.md#weight-residency-and-record-lifetime)
+links the lifetime of those inputs to the number of panel loads.
 
 [One activation, several projections](results.md#one-layout-for-several-projections)
 links a late numerical decision to the common bank placement.

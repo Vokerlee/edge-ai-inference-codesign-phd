@@ -180,10 +180,10 @@ beyond fixed types.
 
 ## V5
 
-**Answer.** [Pairs](history/V5.md#v5-042) replace guards.
-[Setup](history/V5.md#v5-030) has cost.
-[Routes](history/V5.md#v5-028) and [reads](history/V5.md#v5-027)
-limit service. [Storage](history/V5.md#v5-025)
+**Answer.** [Sources](history/V5.md#v5-043) set residency.
+[Pairs](history/V5.md#v5-042) replace guards.
+[Setup](history/V5.md#v5-030),
+[routes](history/V5.md#v5-028) and [reads](history/V5.md#v5-027) bind. [Storage](history/V5.md#v5-025)
 and [time](history/V5.md#v5-026) differ.
 
 [Order](history/V5.md#v5-023),
@@ -206,15 +206,15 @@ and [software](ARCHITECTURE.md#tests-that-could-change-the-design).
 
 [Overlap](history/V5.md#v5-031) plus [packing](history/V5.md#v5-032)
 hide [costs](history/V5.md#v5-033).
-[Groups](history/V5.md#v5-034) and [carries](history/V5.md#v5-035) transfer.
+[Groups](history/V5.md#v5-034) and [carries](history/V5.md#v5-035) help.
 [Cold](derivations/spatial-decision.md) separates.
 [Masks](history/V5.md#v5-036) can fail.
 [Tiles](history/V5.md#v5-037) can tie.
 [Scores](history/V5.md#v5-038) may force links.
-[Groups](history/V5.md#v5-039) can help.
+[Groups](history/V5.md#v5-039) help.
 
-[Recycling](history/V5.md#v5-040) fits. [Pooling](history/V5.md#v5-041) has limits.
+[Reuse](history/V5.md#v5-040) fits. [Pools](history/V5.md#v5-041) can fail.
 
 **Missing.** Deployment.
 
-**Reviewed through.** [V5-042](history/V5.md#v5-042).
+**Reviewed through.** [V5-043](history/V5.md#v5-043).

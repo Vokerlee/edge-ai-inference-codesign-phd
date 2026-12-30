@@ -63,6 +63,8 @@ of filters among readers can remove that option at equal spectra.
 can even have identical pairwise overlaps on both sides and require
 different issue rates. [Retaining 24 inputs](research/applications.md#reusing-one-strip-on-half-the-columns)
 closes the gap in a constructed matrix example.
+[A source assignment](research/results.md#weight-residency-and-record-lifetime)
+then determines whether switching panels requires repeated loads.
 
 [On the trained Swin2SR upsampler](research/applications.md#two-panels-before-pixel-shuffle),
 even a free partition serving all readers once needs more

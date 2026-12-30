@@ -1,0 +1,311 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{Weight residency for retained activations\\
+\large A matching condition and a banked matrix schedule}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A short path from one matrix issue to another can supply inputs
+that the ordinary broadcast cannot carry. A program that uses
+this path may switch weights at every issue. We ask when one
+can retain few activations and still avoid a number of weight
+loads proportional to the number of sites. Then we price
+a concrete route, including an alternative that reads the
+missing inputs directly.
+
+\section{Resident panels and compatible sources}
+
+A panel is a fixed matrix of weights with its input placement
+and output assignment. The unit issues one resident panel at a
+time. It holds up to $R$ such panels. Selecting a resident panel
+does not count as loading it. Replacing a panel changes the
+resident set. A residence interval is a consecutive sequence
+of issues using one unchanged set of at most $R$ panels.
+Count each change even when a load overlaps computation.
+
+Each of $m$ independent sites must issue each panel exactly
+once. Partition the panels into sources $P$ and consumers $Q$.
+Issuing a source can leave one record of activation values from
+that site. A consumer requires one such live record. Its allowed
+sources form a fixed neighborhood. Every subset of consumers
+adjacent to a source can reuse the same record without destroying
+it. A source may be left unused. There are no other ordering
+constraints, no inter-site coding and no transfer to a second store.
+At most $D\ge1$ records can survive at once. These assumptions
+describe a fixed mapping with equal panel rates, not every possible
+matrix program.
+
+For $X\subseteq Q$ let $N(X)\subseteq P$ be the union of its
+allowed sources. Assume each consumer has at least one source.
+
+\begin{theorem}\label{match}
+A bounded number of residence intervals, independent of $m$,
+is sufficient whenever
+\[
+             |X|\le (R-1)|N(X)|\qquad (X\subseteq Q).
+\]
+One record slot then suffices. If the condition fails, any
+execution using $L$ residence intervals must satisfy
+\[
+                         D(L-1)\ge m .
+\]
+In particular, for fixed $D$ the condition is necessary even
+for a sublinear number of panel loads.
+\end{theorem}
+\begin{proof}
+Replace each source by $R-1$ copies. Hall's theorem~\cite{hall}
+gives an assignment of all consumers to adjacent sources with
+at most $R-1$ consumers per source. For each source, make that
+source and all its assigned consumers resident. Run this group
+on one site at a time, keeping just that site's record. Release
+the record after its last use. The number of groups is bounded
+by $|P|$.
+
+Conversely, associate each consumer execution with the source
+execution that supplied its record. If one site has no such
+dependency crossing a residence boundary, each source serves
+at most $R-1$ different consumers at that site. This gives
+the required assignment. If it does not exist, every site
+must carry a record across at least one boundary. Each boundary
+can carry at most $D$ distinct sites. Summing proves the claim.
+\end{proof}
+
+For $Q\ne\varnothing$ the minimum resident count for bounded
+loads and fixed $D$ is therefore
+\[
+          R_* = 1+\max_{\varnothing\ne X\subseteq Q}
+                       \left\lceil |X|/|N(X)|\right\rceil .
+\]
+For example, two consumers forced to share one source require
+three resident panels. Giving one of them a second usable source
+reduces the requirement to two. The matching theorem is classical.
+The additional step here is to count sites carried across changes
+of the resident set.
+
+\section{A lower bound that permits spatial coding}
+
+Consider the exact pointwise model of~\cite{strip}. A fixed group
+of readers uses $u$ distinct input channels in total. Suppose
+it occupies $B$ consecutive issues of a saturated program,
+one message per reader per issue. Each issue admits $K$ fresh
+single-channel features. Let $S$ bound the number of single-channel
+scalars already available when the run begins. There is no other
+activation input.
+
+\begin{lemma}\label{run}
+The run needs $S\ge B\max(0,u-K)$, even if features and linear
+decoders span multiple sites.
+\end{lemma}
+\begin{proof}
+For each of the $u$ channels some reader uses it in all $B$
+issues. At saturation the reader's linear reconstruction is
+invertible, so these $B$ message rows are independent on probes
+of that channel. Assume retained values can be copied, selected
+or linearly combined within a channel. The initial scalars and
+the fresh features must span the responses. Summing the required
+dimensions gives $Bu\le S+BK$.
+\end{proof}
+
+With only one resident panel, a run with $u>K$ therefore has
+bounded duration at fixed $S$. With two panels, alternating the
+resident choice can shorten the runs without any additional
+weight loads. Theorem~\ref{match} determines when this suffices
+under its record assumptions.
+
+\section{A concrete port and storage contract}
+
+We use the constructed complementary mask of~\cite{strip}, with
+336 signed byte inputs, 512 readers, signed four-bit weights of
+magnitude at most seven and exact 32-bit outputs. The spatial
+operator is pointwise. No window expansion is required. Write
+the twelve labels as $1,\ldots,6,a,\ldots,f$, with 28 inputs
+per label. For completeness, the following lists the labels
+\emph{omitted} by the readers of each panel. Each of its four
+types has respectively 42, 42, 42 and 2 readers.
+
+\begin{center}
+\begin{tabular}{@{}clrr@{}}
+\toprule
+Panel & Omitted labels by type & Required inputs & Fresh inputs\\
+\midrule
+$G_0$ & $123456,\ 345abc,\ 346abc,\ 134abc$ & 280 & 256\\
+$G_1$ & $356def,\ 456def,\ 134def,\ 256def$ & 252 & 252\\
+$G_2$ & $156abc,\ 235abc,\ 246abc,\ 3456ab$ & 280 & 256\\
+$G_3$ & $12adef,\ 12bdef,\ 12cdef,\ 12cdef$ & 196 & 196\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every panel has 128 lanes of 256 terms each. A record is the first
+24 bytes of label 5 at one site. Both $G_1$ and $G_3$ already
+read the record. In $G_0$ give the first 64 lanes type counts
+$(42,22,0,0)$ and in $G_2$ use $(42,20,0,2)$. Both first halves
+omit label 5. Both remaining halves omit label $c$. Replace
+the first 24 positions of $c$ on the second half by the record
+in these two panels. This uses one fixed substitution on both
+consumers. No lane gains a multiplier.
+
+The source graph has edges from both sources to both consumers.
+Thus $R_*=2$. Use $G_3$ to feed $G_0$, then $G_1$ to feed $G_2$.
+This reads the record twice across the two source issues, with no
+extra operation. Keeping one copy from $G_3$ until both consumers
+finish would impose an unnecessary lifetime.
+
+\section{A bank conflict and its exact copy cost}
+
+Use 256 activation banks, each supplying at most one byte per
+tick. Each bank feeds its own slot. Reads can select one of
+two rows for the current site independently in each bank.
+A fixed wire from 24 banks of label $d$ can write a record.
+The record store feeds 24 selectors at positions of label $c$
+on the second half of the unit.
+
+The following layout is fixed across all four panels. A subscript
+denotes how many bytes of a label are stored. The first 24 and last
+four bytes of label 5 are disjoint.
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Primary row & Banks & Other row bytes & Other row contents\\
+\midrule
+$1,2,5_{\rm last\,4},6,c$ & 116 & 0 & ---\\
+$a,b$ & 56 & 56 & $3,4$\\
+$d$ & 28 & 24 & $5_{\rm first\,24}$\\
+$e,f$ & 56 & 56 & copies of $3,4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+$G_0$ reads the primary row. $G_2$ changes just the $a,b$
+banks to the other row. Both sources omit $d,e,f$, so they can
+read the record and the copies from those banks. $G_3$ also
+omits labels 1 and 2. A two-tick site write can provide the
+primary row followed by 80 other original bytes, with a fixed
+56-byte fanout on the second write. This fanout and the extra
+writes are costs of the layout.
+
+\begin{lemma}
+For the stated four fresh input sets, any fixed uncoded layout
+with one read per bank and no other reuse needs at least 56
+additional byte copies per site.
+\end{lemma}
+\begin{proof}
+Among the 312 bytes outside the record, every two must be read
+together in some issue. The only possible exception after
+considering $G_0$ and $G_2$ is one byte in $3,4$ and one in
+$a,b$. Both are read by $G_1$. Thus two of these 312 bytes
+that are each stored just once cannot occupy the same bank.
+At most 256 of them have a single copy. The layout attains
+the resulting lower bound.
+\end{proof}
+
+This bound is conditional on the four fresh sets. Other groups,
+inter-site transfers, more bank ports or an additional permutation
+stage with temporal buffering change the placement problem.
+
+\section{Charging weight loads}
+
+One active context holds a dense $256\times128$ four-bit panel,
+16 KiB including zeros. An independent 256-byte weight path
+loads a context in $\lambda=64$ ticks. A second context permits
+a load during execution of the first. Assume a resident context can
+be selected at each issue, one issue can start per tick and the
+result store accepts 512 bytes per tick. The clock and pipeline
+latency do not depend on selection in this abstract comparison.
+A different context-switch delay must be charged separately.
+
+Start with operands in local memory, contexts empty. End with
+results written to local memory. Let $m$ be a multiple of $D$.
+Use blocks of $D$ sites with the program
+\[
+        (G_3^D G_0^D)^{m/D}\quad (G_1^D G_2^D)^{m/D},
+\]
+where a power $D$ visits the same block in site order and
+successive repetitions advance the block. The second parenthesis
+restarts at the first site. A source block writes records in order
+and the following consumer block reads them in the same order.
+There are no simultaneous record reads and writes.
+
+Load $G_3$ first, then load $G_0$ during the first $G_3$ run.
+During the final $G_0$ run overwrite $G_3$ with $G_1$. During
+the first $G_1$ run overwrite $G_0$ with $G_2$. With a common
+final drain omitted this takes
+\[
+          T_{\rm strip}=4m+\lambda+3\max(0,\lambda-D).
+\]
+There are only four panel loads. The record capacity is $24D$
+bytes. With one resident context and one record, Lemma~\ref{run}
+instead requires at least $m$ loads for the $G_0$ runs alone
+at saturation. If loading blocks issue, this panel plan costs
+at least $4m+m\lambda$ ticks. An ordinary fallback that splits
+the two wide panels into their 64-lane halves uses six stationary
+runs, or $6m+6\lambda$ ticks with a separately prepared layout.
+For $m=1024$ the single-context saturated plan loses to this
+fallback.
+
+\paragraph{Matched ordinary control.}
+Any program with at most 128 dedicated scalar lanes and 256
+common input slots per tick satisfies the excess bound
+of~\cite{strip}. Narrower common ports and fewer lanes can be
+padded. Even granting free weight switches after the same
+mandatory cold panel load,
+\[
+               T_{\rm common}\ge\lambda+4m+\lceil17m/512\rceil .
+\]
+This covers arbitrary within-channel spatial coding, changes of
+reader groups and splitting a reader's work across multiple
+messages. The first context fill is compulsory only under the
+specified dense panel interface.
+
+At $m=1024$ and $D=64$ the strip program takes 4160 ticks
+and the ordinary lower bound is 4194. Two activation rows
+per site reserve 512 KiB, the four panel images occupy 64 KiB,
+and the two live contexts add 32 KiB. The record store adds
+1536 bytes. These fit inside a 2 MiB operand budget even if
+the contexts are counted there. The outputs fill a separate
+2 MiB result store. Each panel writes a separate region in site
+order. Charging two input staging ticks per site to both schedules
+adds 2048 ticks to each if both use the same site-aligned write
+contract. A packed input producer or different weight placement
+requires a new comparison.
+
+\paragraph{A competing design.}
+Give the 24 relevant $d$ banks a second read at the same time
+as the primary read. Route those bytes directly to the second
+half in place of the selected $c$ positions. This obtains the
+same four-issue rate with no record buffer. It spends 24 more
+fresh bytes on each of two issues per site. It can process the
+four panels in full stationary runs. With two contexts and
+$m\ge\lambda$ it also takes $4m+\lambda$ ticks. Retention
+is therefore one way to avoid extra reads. A cycle advantage
+over independent delivery does not follow.
+
+\paragraph{Decision boundary.}
+The comparison requires the chosen output interface, separate
+weight traffic and no stalls on the result path. At the numerical
+point only 34 ticks separate the strip construction from the
+ordinary lower bound. Extra stalls of that size remove the strict
+certificate. Removing the mandatory cold cost from the ordinary
+control also removes it here. No hardware speed, energy or
+frequency has been measured. The masks are explicit test cases,
+not an assertion about the prevalence of this pattern in trained
+networks.
+
+\begin{thebibliography}{2}
+\bibitem{hall} P.~Hall.
+\href{https://doi.org/10.1112/jlms/s1-10.37.26}{On representatives
+of subsets}. Journal of the London Mathematical Society, 1935.
+\bibitem{strip} \textit{Joint support and a retained activation strip.}
+Core note 153. Exact pointwise criterion, complementary masks
+and excess-message bound. The bank layout and panel programs
+here are analytical constructions.
+\end{thebibliography}
+\end{document}
