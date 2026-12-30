@@ -209,6 +209,7 @@ Step 231 rules out a fixed local program at the paired deadline under any rectan
 Step 232 proves an area-proportional local issue penalty. Its conservative coefficient separates asymptotic possibility from a device recommendation.
 Step 233 packs two Winograd dots in one word through an unchanged second accumulation. A common pairing, parity and weight ranges decide the 32-bit limit.
 Step 234 connects the trained shift to a complete schedule and a port reversal.
+Step 235 derives a shift obstruction from final bytes with a late spatial mask.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -531,6 +532,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 232. [A linear penalty for local convolution fields](core/a-linear-penalty-for-local-convolution-fields.pdf) · [TeX](core/a-linear-penalty-for-local-convolution-fields.tex) | A rank deficit and an accounting of dependencies rule out asymptotically free sharing of returns across all squares. |
 | 233. [Two Winograd sums in one word](core/two-winograd-sums-in-one-word.pdf) · [TeX](core/two-winograd-sums-in-one-word.tex) | Eight issues for four outputs with a 32-bit midpoint code. A 31-bit paired residue interface fails on a legal bank. |
 | 234. [A cold service bound for a shifted column](core/a-cold-service-bound-for-a-shifted-column.pdf) · [TeX](core/a-cold-service-bound-for-a-shifted-column.tex) | A serial shift beats the local linear issue floor on the trained banks. A narrower result port reverses the schedule choice. |
+| 235. [When one mask bit replaces a column shift](core/when-one-mask-bit-replaces-a-column-shift.pdf) · [TeX](core/when-one-mask-bit-replaces-a-column-shift.tex) | Counting future answers excludes eight ordinary issues even with joint decoding in eight columns. One bit before issue restores a plain program. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

@@ -321,6 +321,7 @@
 | 2017 | [Analytical Guarantees on Numerical Precision of Deep Neural Networks](../papers/2017-sakr-analytical-precision.md) | [13](../topics/13-end-to-end-quality.md) |
 | 2017 | [Closed Problems in Approximate Computing](../papers/2017-sampson-approximate-research.md) | [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2017 | [Why Pay More When You Can Pay Less: A Joint Learning Framework for Active Feature Acquisition and Classification](../papers/2017-shim-active-feature-acquisition.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
+| 2017 | [Sparsity Invariant CNNs](../papers/2017-uhrig-validity.md) | [03](../topics/03-im2col-and-convolution-mapping.md) |
 | 2017 | [Low-Complexity Decoding for Symmetric, Neighboring and Consecutive Side-information Index Coding Problems](../papers/2017-vaddi-decoding.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2017 | [ApproxQA: A Unified Quality Assurance Framework for Approximate Computing](../papers/2017-wang-approxqa.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2017 | [Instruction Driven Cross-Layer CNN Accelerator with Winograd Transformation on FPGA](../papers/2017-yu-instruction-winograd.md) | [12](../topics/12-adaptive-execution-control.md) |
