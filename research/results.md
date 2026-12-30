@@ -7,6 +7,20 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When two requests fit a byte program that one cannot
+
+[Proof](../notes/core/when-two-requests-fit-a-byte-program-that-one-cannot.pdf) · [TeX](../notes/core/when-two-requests-fit-a-byte-program-that-one-cannot.tex) ·
+[Decision](program/derivations/mixing-strip-requests.md) · [Application](applications.md#two-requests-on-one-byte-interface)
+
+A single four-output strip would need coefficient sum at least
+23 to reach nine issues, even with pooled channel slots. A pair
+uses six common points and differences of coefficient sum 20.
+At activation peak six and tap peak seven this achieves 18 joint
+issues against at least 20 for separate programs. The result
+also holds on the ten [rank-certified banks](#shared-port-without-channel-quotas)
+for exact response and channel-local features. The two-strip
+program requires mixing even before the matrix.
+
 ## Extra products under bounded matrix operands
 
 [Proof](../notes/core/extra-products-under-bounded-matrix-operands.pdf) · [TeX](../notes/core/extra-products-under-bounded-matrix-operands.tex) ·

@@ -167,6 +167,7 @@ Step 189 prices any subspace of spatial outputs, including what remains after co
 Step 190 gives the exact load interval at jointly minimum communication and arithmetic on adjacent strips.
 Step 191 uses a determinant of activation features to reject arithmetic minima even across mixed batches.
 Step 192 proves an excess proportional to batch size even when nonminimal programs may cancel errors.
+Step 193 proves an advantage from mixing requests at fixed byte width and gives an admission rule.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -447,6 +448,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 190. [The exact exchange budget at minimum matrix work](core/the-exact-exchange-budget-at-minimum-matrix-work.pdf) · [TeX](core/the-exact-exchange-budget-at-minimum-matrix-work.tex) | Balancing two units can double traffic on one request. A batch can recover both minima by assigning endpoint work. |
 | 191. [A byte limit on arithmetic minima across batched strips](core/a-byte-limit-on-arithmetic-minima-across-batched-strips.pdf) · [TeX](core/a-byte-limit-on-arithmetic-minima-across-batched-strips.tex) | Integer activation width excludes some real exchange optima. A six-issue two-output program fits both byte operands. |
 | 192. [Extra products under bounded matrix operands](core/extra-products-under-bounded-matrix-operands.pdf) · [TeX](core/extra-products-under-bounded-matrix-operands.tex) | The dimension of violations of shift identities controls the excess work needed with byte operands on strips. |
+| 193. [When two requests fit a byte program that one cannot](core/when-two-requests-fit-a-byte-program-that-one-cannot.pdf) · [TeX](core/when-two-requests-fit-a-byte-program-that-one-cannot.tex) | At peak six, mixing requests attains 18 issues against at least 20 for separate execution. No precision change is required. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

@@ -36,7 +36,10 @@ at the product minimum for peak 14 but permits a six-issue
 integer construction on two outputs.
 [Shift identities](history/V1.md#v1-074) bound what extra
 products can repair. At peak 14 even mixed batches incur
-an excess proportional to the request count.
+an excess proportional to the request count. At peak six,
+[the joint basis](derivations/mixing-strip-requests.md) attains
+the minimum while separate execution cannot. The distinction
+arises before the matrix, even with a fully occupied port.
 
 [One path for two readers](history/V5.md#v5-050) closes the gap
 between a prescribed delay and a constructive cell schedule. A

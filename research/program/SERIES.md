@@ -55,8 +55,8 @@ can fail exact service even with unlimited batching.
 
 **Status.** consolidated
 
-**Conclusion.** [Balance](history/V2.md#v2-222) costs exchange. [Error](history/V2.md#v2-221) limits [reuse](history/V2.md#v2-220).
-[Readers](history/V2.md#v2-219), [weights](history/V2.md#v2-218) and [bytes](history/V1.md#v1-073) price [work](history/V1.md#v1-074).
+**Conclusion.** [Mixing](history/V2.md#v2-223) saves [work](history/V2.md#v2-222). [Error](history/V2.md#v2-221) limits [reuse](history/V2.md#v2-220).
+[Readers](history/V2.md#v2-219), [weights](history/V2.md#v2-218) and [bytes](history/V1.md#v1-073) price [products](history/V1.md#v1-074).
 A [late peak](history/V2.md#v2-215) can retain nearly every bit.
 [Pairs](history/V2.md#v2-214), [details](history/V2.md#v2-213),
 [centering](history/V2.md#v2-212) and [packets](history/V2.md#v2-211)
@@ -79,8 +79,7 @@ can change the decision.
 See [reader constraints](derivations/reader-aware-representation.md) and
 the [equal-payload control](derivations/affine-baseline-equivalence.md).
 
-**Defense impact.** Connects quantization and finite arithmetic to V2.
-[SANA gates](history/V3.md#v3-010) preserve a fixed choice per block.
+**Defense impact.** [SANA gates](history/V3.md#v3-010) preserve a fixed choice per block.
 [Visibility](history/V4.md#v4-025), [selection](history/V5.md#v5-019)
 and [FP4 access](history/V4.md#v4-026) price scale information.
 [Four paths](history/V3.md#v3-018) test joint precision.
@@ -88,9 +87,8 @@ and [FP4 access](history/V4.md#v4-026) price scale information.
 
 **Limit.** Check lattices, support, order and bins. Include origins and metadata in matched payloads.
 
-**Reopen when.** A required step in the central theorem needs one of these
-conditions, or an identified application bottleneck survives the strongest
-static control and has a justified receiver tolerance.
+**Reopen when.** A proof needs these limits, or a cost survives the best
+static control at a justified output tolerance.
 
 ## Service
 
