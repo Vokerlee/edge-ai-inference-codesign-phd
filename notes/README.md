@@ -201,6 +201,7 @@ Step 223 derives how far an activation peak can change a shared code. A read-tim
 Step 224 derives the exact replay error at a matrix output from ordinary and hereditary discrepancy. A fixed row offset can replace a storage bit for a bounded-error contract.
 Step 225 prices the side information for a corrected reduction with mixed scales. One binary alignment choice per input group preserves each zero lane.
 Step 226 derives the exact error at affine joins. A short set of outputs prices the memory needed to preserve direct bounds with limited matrix alignment.
+Step 227 removes the intermediate interface. A moving sensitive interval can make a late mode more costly than every individual graph even under arbitrary fusion.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -515,6 +516,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 224. [Activation replay and matrix discrepancy](core/activation-replay-and-matrix-discrepancy.pdf) · [TeX](core/activation-replay-and-matrix-discrepancy.tex) | With no spare storage bit, independent and joint tie choices have distinct sharp output errors. A row correction can recover the direct error bound. |
 | 225. [Zero-preserving replay at a matrix input](core/zero-preserving-replay-at-a-matrix-input.pdf) · [TeX](core/zero-preserving-replay-at-a-matrix-input.tex) | Identical replayed operands force distinct row corrections. Half-step operands avoid the correction and preserve zero per lane. |
 | 226. [When activation errors meet again](core/when-activation-errors-meet-again.pdf) · [TeX](core/when-activation-errors-meet-again.tex) | The same local bounds can improve or worsen at a join. Positive mixtures force an exact state count at a fixed branch interface. |
+| 227. [The memory cost of moving sensitivity](core/the-memory-cost-of-moving-sensitivity.pdf) · [TeX](core/the-memory-cost-of-moving-sensitivity.tex) | Final error alone prices an unknown activation gate. Equal ranges and slopes can conceal different costs, including after a dense projection. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

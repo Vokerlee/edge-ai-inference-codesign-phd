@@ -1,0 +1,317 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert_\infty}
+\title{The memory cost of moving sensitivity\\
+\large A final-output law for a delayed nonlinear branch}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+A controller sees an activation tile before it learns a parameter
+of the remaining graph. A compiler can fuse the branches, recode
+the activations, compute partial results early, or choose another
+algorithm entirely. Which part of the storage cost survives all
+these freedoms?
+
+We answer for pointwise continuations with a delayed choice~\cite{late}, give an exact
+finite example and test what survives a dense matrix after the
+nonlinearity. The crucial variable is where different continuations
+need resolution. Equal output ranges, identical maximum slopes and
+equal costs in isolation do not fix the shared cost.
+
+\section{Only the final output is prescribed}
+
+Before a cut an encoder sees $n$ values $t_i$ ranging independently
+over $[0,Q]$. After the cut an independent branch supplies one
+mode $m$ in a finite set $T$, common to the entire tile.
+The required output at position $i$ is $F_m(t_i)$, a real vector.
+Require maximum absolute error at most $\epsilon>0$ over all modes,
+positions, components and inputs. There is no requirement on any
+intermediate code or operation. All data-dependent state crossing
+the cut counts, including prior messages and partial products.
+There is no reread. Fixed tables and arbitrary computation on
+either side are allowed. The answer can be real.
+
+Write $M_n(T,\epsilon)$ for the minimum number of record labels.
+A fixed binary store needs $\lceil\log_2 M_n\rceil$ bits.
+Stack all responses into $F(t)=(F_m(t))_{m\in T}$ and set
+\[
+             \rho(s,t)=\norm{F(s)-F(t)} .
+\]
+Two inputs using the same label must be within $2\epsilon$
+in this distance at every position. Conversely any such set
+of pairwise compatible inputs can use one label: return the
+midpoint of each requested component's range. This is the
+usual covering problem for a set in the maximum norm. In
+particular a common late mode suffices for product lower
+bounds. To separate two tiles one position and one mode at
+that position suffice.
+
+\section{The cost of a family of sensitivities}
+
+For continuous monotone components the following finite rule
+also constructs an encoder. Starting at 0, take the longest
+closed interval from the current point on which the endpoint
+distance is at most $2\epsilon$. Continue from its right
+endpoint until $Q$ is reached. Let $K$ be the count. Assign
+shared endpoints consistently.
+\begin{theorem}[Ordered continuations]
+For this family, $M_n(T,\epsilon)=K^n$. Monotonicity can be
+in either direction separately for each component.
+\end{theorem}
+\begin{proof}
+Each greedy interval is compatible by monotonicity. Uniform
+continuity ensures positive minimum progress until the final
+interval. For a lower bound construct $K$ points with all
+pairwise distances strictly greater than $2\epsilon$.
+One rigorous way to avoid endpoint ties is to use the same
+greedy rule at tolerance $\epsilon+\delta$ with $\delta>0$
+small enough to keep $K$ intervals. Such a $\delta$ exists:
+otherwise a sequence of partitions with at most $K-1$
+intervals would have a convergent subsequence of endpoints.
+Its limit covers at tolerance $\epsilon$, impossible since
+the greedy endpoints dominate the successive endpoints of
+any such partition by monotonicity. The $K$ left endpoints
+at the larger tolerance now give the required separation.
+Their Cartesian product proves the bound.
+\end{proof}
+
+\paragraph{What can be read from a graph.}
+Suppose each component is continuous piecewise affine with
+finitely many pieces, as in a fixed graph of affine operators,
+rectifiers and clipping. For monotone components define
+\[
+       V_T=\int_0^Q \max_{m\in T}\norm{F'_m(t)}\,dt .
+\]
+The integrand is the largest absolute path derivative among
+the possible final outputs. If the maximizing component changes
+at most $J$ times, partitioning by integrated length gives
+\[
+  \left\lceil V_T/(2\epsilon)\right\rceil-J
+       \le K\le \max(1,\left\lceil V_T/(2\epsilon)\right\rceil).
+\]
+Indeed each greedy interval split at these changes contributes
+at most $2\epsilon$ per piece. Conversely an interval of
+integrated length at most $2\epsilon$ is compatible. This
+distinguishes an integral of a maximum from the maximum of
+separate integrals. Functional scalar quantization also uses
+derivative sensitivity~\cite{misra}. The criterion here is a
+uniform guarantee for every still possible continuation.
+
+\paragraph{Folds and repeated outputs.}
+There is a useful extension even without monotonicity. For the
+finite piecewise affine case let $V$ be the total maximum-norm
+length of the distinct line segments of the image of $F$, with
+overlaps counted once. Then for fixed $n$,
+\begin{equation}
+             \lim_{\epsilon\downarrow0}2\epsilon
+                      M_n(T,\epsilon)^{1/n}=V .
+ \label{eq:length}
+\end{equation}
+To see this, split the finite segments at intersections and
+overlap endpoints and remove duplicates. Cover each segment
+by pieces of length $2\epsilon$ and take products. This gives
+the upper limit, since the finite endpoint costs disappear.
+For the lower limit, trim arbitrarily small pieces from both
+ends of every segment. The surviving disjoint compact segments
+have positive separation. For sufficiently small $\epsilon$
+pack each with spacing $(2+\eta)\epsilon$ for any $\eta>0$.
+Taking Cartesian products, then letting $\eta$ and the trim
+lengths decrease to zero, gives the reverse bound. A constant
+image is immediate. The monotone case has $V=V_T$ since no
+positive-length segment is retraced. A scalar absolute-value
+fold can traverse its image twice. Integrating the magnitude
+of the derivative then overprices an arbitrary encoder.
+
+\section{An exact low-bit separation with one residual gate}
+
+Take $Q=2^b-1$ with $b\ge3$ and $\epsilon=1/2$. Let $T$
+contain $s\ge1$ distinct odd integers between 1 and $Q-1$.
+For $0<\gamma\le1$ define the scalar continuation
+\[
+  H_m(t)=\min(1,\max(0,t-m+1/2)),\qquad
+  F_m(t)=t+\gamma H_m(t).
+\]
+This is a skip connection plus a shifted clipped linear activation.
+The shift comes from another branch. All modes have range
+$Q+\gamma$ and maximum slope $1+\gamma$.
+The support of the increased slope moves with $m$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=.61cm,every node/.style={font=\small}]
+\draw[->] (0,0) -- (7.5,0) node[right] {$t$};
+\foreach \x in {0,...,7}{\draw (\x,-.09) -- (\x,.09) node[below=4pt]{\x};}
+\foreach \y/\lbl in {1/5,2/3,3/1}{
+ \draw[thin] (0,\y) -- (7,\y);
+ \draw[very thick,blue!60!black] (\lbl-.5,\y) -- (\lbl+.5,\y);
+ \node[anchor=east] at (-.2,\y) {$m=\lbl$};
+}
+\node[anchor=east] at (-.2,4.35) {Any of the three};
+\draw (0,4.35) -- (7,4.35);
+\foreach \x in {1,3,5}{\draw[very thick,blue!60!black] (\x-.5,4.35) -- (\x+.5,4.35);}
+\end{tikzpicture}
+
+{\small Thick segments need finer resolution. Each mode has
+one such interval. A record written before the mode must
+cover their union.}
+\end{center}
+
+\begin{theorem}[Exact late-mode cost]
+Even allowing any joint coding and any fusion,
+\begin{equation}
+          M_n(T,1/2)=\lceil Q+\gamma s\rceil^n .
+ \label{eq:union}
+\end{equation}
+In particular any one known mode fits in $b$ bits per value.
+All modes fit simultaneously at the same width exactly when
+$\gamma s\le1$.
+\end{theorem}
+\begin{proof}
+Put $U(t)=t+\gamma\sum_{m\in T}H_m(t)$. For $a\le b'$ we
+claim that $\rho(a,b')\le1$ exactly when $U(b')-U(a)\le1$.
+The latter always bounds the former. If $b'-a>1$, both tests
+fail by the skip alone. Otherwise at most one ramp can change
+by a positive amount: neighbouring ramp interiors are separated
+by a gap of at least one. The two distances then coincide.
+In the $U$ coordinate, the original compatibility test thus
+becomes ordinary distance at most one on $[0,Q+\gamma s]$.
+Unit intervals give the upper bound. Equally spaced points
+including both endpoints give $\lceil Q+\gamma s\rceil$
+points of spacing strictly greater than one. Take products.
+\end{proof}
+
+\paragraph{Constructing the encoder.}
+Use the index of the unit interval of $U(t)$, assigning the
+terminal endpoint to the last interval. Decode the midpoint
+of that interval clipped to the available range, invert $U$
+and apply the chosen $F_m$. Each $F_m\circ U^{-1}$ is
+one-Lipschitz. The encoder needs the set of possible thresholds,
+not the selected threshold. Ordered breakpoints permit a table.
+The optimum is an information cost. A table, its access time
+and any computation of the mode still have to be implemented.
+
+\paragraph{A direct reference with two activation scales.}
+The tolerance also arises from a concrete reference, independent
+of the label proof. Round the same $t$ directly at steps 1 and
+2, obtaining $X_0=\RNE(t)$ and $X_1=2\RNE(t/2)$.
+Compute $F_m((3X_0+X_1)/4)$. On a fine cell about an even
+integer, both codes equal its centre. No ramp is active in its
+interior. On a fine cell about an odd integer the weighted value
+is the midpoint of the left or right half, with either midpoint
+allowed at the centre. The input error is at most $1/4$ there
+and the slope at most two. The worst output error is exactly
+$1/2$, attained at an even cell edge. This branch computation
+is only a witness. Equation~\eqref{eq:union} does not require
+executing it or retaining either of its codes.
+
+\paragraph{Time of the decision.}
+With $L$ labels per scalar in capacity, so $L^n$ joint labels,
+an early tag based only on the mode can leave at most
+$p=\lfloor(L-Q)/\gamma\rfloor$ possibilities in any tag class.
+For $p\ge1$ exactly $\lceil s/p\rceil$ tag values suffice by
+partitioning the modes. For $p<1$ even a known mode fails.
+For $b=4$, $\gamma=1$, all seven odd interior thresholds and
+$n=64$, the unknown mode needs
+$\lceil64\log_2 22\rceil=286$ bits. Full advance knowledge
+permits 256 bits plus a three-bit tag for the tile. The tag is
+additional traffic only if it was not already available there.
+A lane-wise five-bit store would take 320 bits.
+
+\paragraph{Negative control.}
+If the same increased slope is used in every mode and modes
+differ only by known output translations, $U$ needs just one
+ramp. The same output spans, slopes, number of modes and
+individual costs now fit $b$ bits without an early tag.
+If $\gamma s\le1$ the movement itself need not cause a width
+change. Neither the number of modes nor the amplification of
+a single mode suffices to decide the architecture.
+
+\section{A dense matrix after the vector gate}
+
+Let the required output now be $A F_m(t)$, where $F_m$ acts
+pointwise and $A$ is a fixed matrix. Suppose
+\[
+             \kappa\norm{z}\le \norm{Az}\le\norm{z}
+             \quad\text{for all }z,\qquad 0<\kappa\le1 .
+\]
+The decoder need only give the final product. No gate
+reconstruction or code availability is assumed. The earlier
+upper bound applies by contraction. For a lower bound take
+scalar points separated in $U$ by more than $2/\kappa-1$.
+If their separation in $t$ already exceeds $1/\kappa$ they
+are distinguishable in every mode before the product.
+Otherwise, provided $\kappa\ge1/2$, the interval can meet at
+most two ramp interiors with positive length. For one or zero
+ramps the entire increase occurs in a single mode. For two
+ramps the separation in $t$ exceeds one. A mode contributing
+at least half the extra increase has output separation at
+least half the sum of the $U$ and $t$ separations, hence
+strictly greater than $1/\kappa$.
+
+For two distinct tiles in the Cartesian product of the selected
+points choose the mode given by a differing coordinate. The
+matrix lower gain now gives distance strictly greater than
+one at the output, independently of all other coordinates.
+Thus for $\kappa\ge1/2$ the required number $M_n^A$ satisfies
+\[
+  \left\lceil\frac{Q+\gamma s}{2/\kappa-1}\right\rceil^n
+    \le M_n^A\le\lceil Q+\gamma s\rceil^n .
+\]
+The lower bound one is trivial when only one point is needed.
+
+For a concrete family take
+$A=(15I+P)/16$, where $P$ averages all channels and broadcasts
+the mean. The matrix is dense. It has a cheap implementation
+with a reduction and a residual path. The triangle inequality
+gives $\kappa=7/8$. The seven-mode U4 case needs at least
+$18^{64}$ labels, or 267 bits, so 256 bits still cannot work.
+Each mode separately fits 256 bits. This lower bound survives
+replacing the dense product by the cheaper mean formula.
+For a projection with a large null space the gain assumption
+fails. For instance a constant output needs one state.
+
+\section{What is established}
+
+A late gate can require more information than any individual
+mode even after removing every intermediate interface in a
+graph comparison~\cite{joins}. The location of sensitivity
+decides the difference for the given family. If the mode is
+a known layer constant, moving it earlier saves nothing.
+The useful application must exhibit a genuine causal cut, such
+as an independently computed conditioning value that has yet
+to arrive. If the original tile can be reread or the gate can
+be evaluated before this cut, those alternatives need their
+own prices. The residual family and the dense example are
+analytical controls, not measured deployments.
+
+\begin{thebibliography}{3}
+\bibitem{misra} V. Misra, V. K. Goyal and L. R. Varshney.
+\href{https://arxiv.org/pdf/0811.3617}{Distributed Scalar Quantization for Computing}.
+IEEE Transactions on Information Theory, 2011. See Definition 2
+and Theorem 6 in the author manuscript for functional sensitivity
+and high-resolution mean squared error.
+\bibitem{joins}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/1a6d5fbd/notes/core/when-activation-errors-meet-again.tex}{When activation errors meet again}.
+Why a cost proved at a prescribed intermediate interface
+can disappear under fusion.
+\bibitem{late}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/1a6d5fbd/notes/core/approximating-a-late-activation-rule.tex}{Approximating a late activation rule}.
+A related average-distortion question for ordered integer
+responses and an unknown probe.
+\end{thebibliography}
+\end{document}

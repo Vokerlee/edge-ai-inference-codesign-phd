@@ -30,16 +30,14 @@ for both favorable and unfavorable revisions.
 
 ## V1
 
-**Answer.** [Replay error](history/V1.md#v1-082) depends on discrepancy. [Column entropy](history/V1.md#v1-081) prices late peaks for sign matrices.
+**Answer.** [Moving sensitivity](history/V1.md#v1-083) prices a late gate after fusion. [Balance](history/V1.md#v1-082) prices replay. [Column entropy](history/V1.md#v1-081) prices peaks for sign matrices.
 [Centring](history/V1.md#v1-079) can expose counts through
 [one bit](history/V1.md#v1-080). Both allow adaptive reads.
 For [strips](history/V1.md#v1-076) local
 access costs ten returns against nine with pairing even allowing
 extra products and [rounding](history/V2.md#v2-225) in a fixed program.
-[Eliminating a return](history/V1.md#v1-077) prices shared accumulation
-and gives tight grouping and write requirements on projection grids.
-[A fused sum](history/V1.md#v1-078) can force an injective affine
-record even when late supports permit a much smaller nonlinear code.
+[Shared accumulation](history/V1.md#v1-077) prices return limits.
+[A fused sum](history/V1.md#v1-078) separates affine and nonlinear codes.
 
 **Basis.** [The projection proof](history/V1.md#v1-075) carries
 individual byte obstructions through shared decoding. A
@@ -52,9 +50,9 @@ and [retiling](history/V1.md#v1-055) can reverse a claim based on
 one implementation. See [the controls](history/V1.md) for the other
 information, ordering and width results.
 
-**Missing.** The peak law needs enough levels. The strip proof fixes tiling. A replay bound can shift zero.
+**Missing.** Establish a useful delayed mode in inference. The strip proof fixes tiling.
 
-**Reviewed through.** [V1-082](history/V1.md#v1-082).
+**Reviewed through.** [V1-083](history/V1.md#v1-083).
 
 ## V2
 
