@@ -30,7 +30,8 @@ for both favorable and unfavorable revisions.
 
 ## V1
 
-**Answer.** [Joint range](history/V1.md#v1-065) can fix packet width.
+**Answer.** [Adaptive range](history/V1.md#v1-066) trades prefix state for
+precision at fixed width. [Joint range](history/V1.md#v1-065) can fix width.
 [Joint rounding](history/V1.md#v1-064) beats [sums](history/V1.md#v1-063).
 [Row balance](history/V1.md#v1-062) excludes alternatives. In a real linear model a
 [uniform fraction of recoverable gain](history/V1.md#v1-061)
@@ -55,7 +56,7 @@ orders, products and release.
 **Missing.** Bound the gain still available in a trained graph
 under a realistic observation and issue budget.
 
-**Reviewed through.** [V1-065](history/V1.md#v1-065).
+**Reviewed through.** [V1-066](history/V1.md#v1-066).
 
 ## V2
 

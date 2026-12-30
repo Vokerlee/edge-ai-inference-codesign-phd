@@ -16,6 +16,9 @@ separate source dimension from the cost of redundant requests.
 can certify a minimum against arbitrary decoders. This extends
 the three-detail example to independent linear rows.
 
+[Adaptive range](results.md#adaptive-range-selection-for-a-fixed-activation-packet)
+links packing, worst absolute error and the delay before commitment.
+
 [Filter test](results.md#a-filter-test-for-direct-magnitude-bit-packing).
 The missing magnitude bits can be recovered by decoding positions.
 

@@ -7,6 +7,23 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Adaptive range selection for a fixed activation packet
+
+[Proof](../notes/core/adaptive-range-selection-for-a-fixed-activation-packet.pdf) · [TeX](../notes/core/adaptive-range-selection-for-a-fixed-activation-packet.tex) ·
+[Fixed scale](#a-filter-test-for-direct-magnitude-bit-packing) · [Storage example](applications.md#choosing-a-range-before-writing-the-skip)
+
+For any downward closed set of allowed magnitudes, its minimal exclusions
+give the smallest scale that admits every triple without clipping. A set of
+252 magnitude triples retains the four-bit midpoint result on passing groups
+and matches a twelve-level fallback otherwise. At peak 3/2 the maximum
+error of one twelfth of the peak is minimax even with joint encoding under
+the stated finite scale grid and common odd reconstruction levels.
+
+Preserving this policy has a second price. With the peak known, at 63 of 64
+sites a producer without replay must distinguish enough prefixes to require
+802 bits. The entire group ends up in 720 bits. This second result requires
+the specified decisions and does not follow from the error bound alone.
+
 ## A filter test for direct magnitude bit packing
 
 [Proof](../notes/core/a-filter-test-for-direct-magnitude-bit-packing.pdf) · [TeX](../notes/core/a-filter-test-for-direct-magnitude-bit-packing.tex) ·
