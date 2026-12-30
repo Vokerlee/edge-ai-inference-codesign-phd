@@ -48,9 +48,9 @@ can fail exact service even with unlimited batching.
 **Status.** active
 
 **Conclusion.** At tight [activation error](history/V2.md#v2-225)
-a fixed local strip needs [ten issues](history/V1.md#v1-076)
-against nine with paired inputs. [Scale dispatch](history/V2.md#v2-226)
-can tie on one image. Its guarantee depends on the wait allowed.
+a strip needs [ten](history/V1.md#v1-076) against nine paired.
+[Rectangles](history/V1.md#v1-084) still miss nine.
+[Dispatch](history/V2.md#v2-226) can tie given enough waiting.
 [Overlapping returns](history/V1.md#v1-077) improve on disjoint
 pairs at two scale levels on a grid. Independent central weights
 can eliminate the advantage even at matching steps.

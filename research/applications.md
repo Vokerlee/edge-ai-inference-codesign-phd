@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## A footprint shared by strips and squares
+
+[Retiling proof](results.md#a-convolution-connection-after-rectangular-retiling)
+
+Let a scale decision see up to eighteen spatial vectors. For a
+128-channel valid convolution the sixteen-site square is a legal
+competitor to a four-output strip. It cannot replace access to two
+coded windows at the strict deadline even with all output sums
+decoded together. Raising the absolute error floor to four lets a
+local implementation tie by reusing the overlapping rows. Pricing
+the connection requires a quantitative margin and the delivery
+costs. This comparison alone establishes neither time nor energy.
+
 ## A signed feedback choice for a projected context
 
 [Width test](results.md#signed-feedback-and-the-precision-of-a-retained-record)

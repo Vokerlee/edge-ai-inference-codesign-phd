@@ -7,6 +7,26 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## A convolution connection after rectangular retiling
+
+[Proof](../notes/core/a-convolution-connection-after-rectangular-retiling.pdf) · [TeX](../notes/core/a-convolution-connection-after-rectangular-retiling.tex) ·
+[Fixed strip](#the-exact-cost-of-a-local-convolution-strip)
+
+Four outputs need eighteen input sites on a line and sixteen
+in a square. Under an eighteen-site limit, the compiler may mix
+all legal rectangular shapes. A two-by-two square still needs at
+least nine matrix returns after quotienting by any one output
+direction. A shared decoder could in principle amortize a lost
+direction across the whole image. Bounding the tap forms of slots
+outside each square and the ranks of the remaining directions
+excludes equality for the joint program.
+
+With the earlier dyadic activation tolerance and rounded reader,
+a static rectangular partition and arbitrary global scale selection
+still require **more** than nine local issues per four outputs
+on average below the four-unit floor. Two-window fields suffice
+at nine. The proof does not claim ten for the best joint tiling.
+
 ## Signed feedback and the precision of a retained record
 
 [Proof](../notes/core/signed-feedback-and-retained-precision.pdf) · [TeX](../notes/core/signed-feedback-and-retained-precision.tex) ·

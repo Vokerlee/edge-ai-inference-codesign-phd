@@ -1,0 +1,498 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\spa}{\operatorname{span}}
+\title{A convolution connection after rectangular retiling}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Four horizontal outputs of a $3\times3$ convolution read
+eighteen sites. Four outputs in a square read only sixteen.
+If the memory budget covers both, a lower bound for strips
+alone cannot justify a connection between input windows.
+We let the compiler choose a rectangular partition and decode
+all returned sums together. A local program still misses the
+paired strip deadline, even when it spends extra products.
+The conclusion concerns a strict deadline. The proof does not
+give the same percentage gain for every partition.
+
+\section{What may change}
+
+Consider a dense valid cross-correlation with $C=128$ input
+channels and integer taps in $[-7,7]$. Each output channel uses
+the same spatial program. The output has even height and width
+divisible by four. Let $N$ be its number of spatial positions.
+Partition these positions into nonoverlapping axis-aligned
+rectangles before seeing the input or taps. A tile of $h\times w$
+outputs uses the full $(h+2)\times(w+2)$ rectangle of input sites
+across all channels. Allow at most eighteen sites per such
+window. This bounds the footprint of one scale decision, not
+the total storage in the machine.
+
+\begin{center}
+\begin{tikzpicture}[x=0.46cm,y=0.46cm]
+\foreach \x/\y/\a/\b/\n in {0/0/6/3/18,9/0/4/4/16,16/0/3/6/18}{
+ \begin{scope}[shift={(\x,\y)}]
+ \fill[blue!15] (1,1) rectangle (\a-1,\b-1);
+ \draw[step=0.46cm,gray!70,thin] (0,0) grid (\a,\b);
+ \draw (0,0) rectangle (\a,\b);
+ \draw[thick,blue!60!black] (1,1) rectangle (\a-1,\b-1);
+ \node[below] at (\a/2,-0.1) {\small $\n$ sites};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+The highlighted central positions give the four output centers.
+These are the only four-output shapes under the budget.
+
+Use the accuracy contract of~\cite{window}. Raw integer entries
+lie in $[-48,48]$. For each tile a controller may inspect the
+whole image and choose $g\in\{1,2,4,8\}$. With nearest-even
+rounding and clipping, it must guarantee
+\[
+ q_g(x)=\clip_{[-6,6]}(\RNE(x/g)),\qquad
+ \max_{x\text{ in window}} |x-gq_g(x)|\le\max(\rho P,\tau),
+ \quad P=\max_{x\text{ in window}}|x|,
+\]
+where $1/7\le\rho<2/11$ and $\tau\ge0$. A local activation
+field is an arbitrary signed byte function of one window's
+codes and its scale. A weight field is a linear form of the
+taps. Each issue returns one sum of up to $2C$ products per
+output channel. One fixed real vector distributes that whole
+sum over all $N$ positions. Slots in one issue may belong to
+different tiles. Only the chosen partition and program are fixed,
+including slot sources, field functions and decoding directions.
+The scale choices may depend on the input.
+
+At each position let $y$ be the exact convolution on its tile's
+codes. The reader restores the local scale and adds a late signed
+byte $b$ broadcast over positions. It returns
+$\clip_{[-128,127]}(\RNE((gy+b)/128))$.
+The program must match this byte for all inputs, taps and $b$,
+using its unscaled decoded value in place of $y$.
+The reader alone applies $b$.
+
+\begin{theorem}\label{th:tile}
+If $\tau<4$, every such local program needs strictly more than
+$9N/4$ issues, even with unrestricted real weight forms.
+Allowing an activation field to read two coded windows suffices
+for $9N/4$ issues with byte weights. At $\tau\ge4$ local fields
+already suffice at that count.
+\end{theorem}
+
+The upper bounds are the horizontal strip programs
+of~\cite{window,pair}. They remain legal under the footprint
+constraint. At the looser tolerance the constant step eight
+permits local substitution of the two differences using the
+overlap. We prove the strict part below, first isolating the
+tile responses, then treating the new square obstruction and
+finally allowing mixed issues across tiles.
+
+\section{Isolating a tile inside an arbitrary partition}
+
+Use a unit tap. Since $|gy|\le48$, both $b=\pm64-gy$ are
+legal. Both ties round to zero. Any other decoded real value
+changes at least one result. Thus the response to each unit
+tap is exact on every image. Linearity identifies the full
+map from weights to outputs.
+
+The windows have different sizes but none contains another.
+Indeed, eroding each input rectangle by the same two-site
+extent in each dimension would imply containment of their
+disjoint nonempty output rectangles. The marker proof
+of~\cite{window} therefore still applies. In a target window
+reserve two scalar entries for $22$ and $4$, with all others
+of magnitude at most $22$. Place a $48$ at each outside site.
+For $\tau<4$ the target must choose four and all other windows
+must choose eight. The target codes cover $[-6,6]$. Each
+adjacent pair of nonnegative codes can be isolated by changing
+one raw entry from
+\[
+             2,\ 5,\ 10,\ 13,\ 18,\ 21
+\]
+to its successor, respectively. These changes leave the step-eight
+code fixed. Reflection treats negative values.
+
+Subtracting the two responses cancels all other windows' slots.
+Moving the markers as needed gives every unit input variation.
+Each has a distinct output-tap coefficient, so a tile requires
+the entire response space of dimension $(h+2)(w+2)C$. Its
+directions in the global output space must be supplied by
+the slots reading that tile. A slot supplies one simple tensor
+$d\otimes u$ with spatial direction $d$ and tap form $u$.
+This span condition allows arbitrary cancellation.
+
+For a strip with four outputs we retain also the individual
+byte obstruction of~\cite{window,pair}. In nine issues its
+$18C$ product tensors would form a basis. Coefficients of an
+activation field on the isolated unit differences are then
+fixed integers. If their absolute sum reaches 22, at most
+22 coordinates suffice to witness this. Put the markers
+elsewhere and telescope the changes from one signed extreme
+to the other on those coordinates. A field difference of at
+least $264$ exceeds the byte diameter. Thus every such sum
+is at most 21, whereas the two-endpoint determinant bound
+of~\cite{pair} requires at least 23 for one field. This
+excludes nine issues for a strip on the isolated equations
+even with real weight forms.
+
+\section{Response dimensions for a square}
+
+Use the real polynomial space $\PP_j$ of degree at most $j$ in
+each of $X,Y$ separately. For one channel, output tests are
+$H=\PP_1$ and taps are $W=\PP_2$. With the usual monomial
+bases a $4\times4$ input supplies a functional $x\in\PP_3^*$.
+Its response to output test $f$ and taps $w$ is $x(fw)$,
+since monomial exponents add in cross-correlation. With $C$
+channels use $W^C$ and sum the channel responses. Write $S$
+for the space of these response tensors in
+$H^*\otimes(W^C)^*$. Restricting the output tests to a subspace
+$J\subset H$ gives dimension
+\[
+             C\dim(JW),\qquad JW=\spa\{fw:f\in J,\ w\in W\}.
+\]
+This follows by duality of the polynomial multiplication map.
+Quotienting outputs by one direction means restricting tests
+to its kernel.
+
+\begin{lemma}\label{lem:dimensions}
+The per-channel response dimensions at test dimensions
+$4,3,2,1$ are respectively $16$, $15$ or $16$, $12$ or $14$,
+and $9$. For a three-dimensional test space the smaller
+value occurs precisely when the discarded direction is a
+rank-one $2\times2$ array. A fixed full-output direction
+therefore supports at most $C$ dimensions of $S$.
+\end{lemma}
+\begin{proof}
+The extreme cases follow by monomial coverage and injectivity
+of multiplication by a nonzero polynomial. For changes of basis
+homogenize separately in $X,Y$, so each degree denotes the same
+homogeneous degree in each of two variable pairs. Invertible
+changes of either pair preserve all multiplication dimensions.
+A single discarded nonzero matrix can thus be reduced to the
+constant coefficient functional if rank one, or the difference
+of the $X$ and $Y$ coefficient functionals if rank two. In the
+first case $J=\spa\{X,Y,XY\}$ generates every monomial of
+$\PP_3$ except $1$. In the second,
+$J=\spa\{1,X+Y,XY\}$ generates all monomials. Only $X^3,Y^3$
+need the middle generator in addition to the other two.
+
+For two independent bihomogeneous forms $f,g$ of bidegree
+$(1,1)$, the intersection $fW\cap gW$ consists of the
+multiples of their least common multiple of total bidegree
+$(3,3)$ after including the remaining factor. With no common
+factor this leaves bidegree $(1,1)$ and dimension four.
+A common factor of degree $(1,0)$ or $(0,1)$ leaves dimension
+six. Subtract from $18$ to obtain $14$ or $12$. With $H$
+instead of $W$ the coprime case gives $\dim(fH+gH)=7$.
+\end{proof}
+
+\section{The cost even after losing one output direction}
+
+\begin{lemma}\label{lem:lost}
+After quotienting a square by \emph{any} one output direction,
+eight issues of $2C$ slots cannot span its required response.
+Consequently a full square needs at least ten issues by itself.
+\end{lemma}
+\begin{proof}
+Let $J$ be the remaining three-dimensional test space.
+We treat both normal forms from Lemma~\ref{lem:dimensions}.
+
+\paragraph{Discarded direction of rank two.}
+The response has dimension $16C$. With eight issues every slot
+tensor must belong to it and all slots are independent.
+Write $s=X+Y$ and $p=XY$. Then $J=\spa\{1,s,p\}$. Restrict
+the taps in each channel to polynomials of total degree at most
+two in $s,p$. They lie in $W$. Their products with $J$ are
+all polynomials of total degree at most three in $s,p$, of
+dimension ten. The monomials are independent, for instance by
+their distinct leading powers in $X,Y$ under lexicographic
+order. Killing one further direction of $J^*$ leaves two
+independent linear forms in homogeneous coordinates $1,s,p$.
+Their products with quadratic forms have dimension $6+6-3=9$,
+since the common multiples contain the product of the two
+forms. Thus in the restricted response each direction supports
+at most $C$ dimensions. Eight directions cannot cover $10C$.
+
+\paragraph{Discarded direction of rank one.}
+Now $J=\spa\{X,Y,XY\}$. Call a direction in $J^*$ exceptional
+if killing it leaves dimension $12C$ instead of $14C$. The
+only such lines are the first two coordinate lines. Indeed,
+a two-dimensional subspace of $J$ with a common homogeneous
+factor must equal that factor times the full linear space in
+the other variable. Vanishing at $(0,0)$ forces the factor
+to be $X$ or $Y$. Call the other directions regular.
+
+The required dimension is $15C$, so all eight issues are needed
+and their directions span $J^*$. At least one is regular.
+Quotient by any regular issue. The remaining seven must span
+$14C$, hence all their slots are independent and belong to that
+projected response space. On any one remaining direction the
+dimension is at most $(14-9)C=5C$. Thus no other issue was
+parallel to the killed one and at most two issues can project
+to any one line. Each exceptional line occurs at most twice.
+At least four issues are regular and their directions span
+$J^*$, since otherwise killing one of them would send at least
+three others onto a single line.
+
+Fix a regular issue $j$ with direction $d_j$. Choose two regular
+directions which with $d_j$ form a basis. Quotient in turn by
+each chosen direction. In either quotient the slots of $j$
+belong to the projected response space. Let $f$ span the tests
+annihilating both $d_j$ and the currently killed direction.
+Each tap form of issue $j$ must vanish on $fH$ in every channel.
+Indeed choose a surviving test $g$ with $d_j(g)=1$. For any
+$h\in H$ the response on test $g$ and tap $fh$ equals that
+on test $f$ and tap $gh$, by commutativity. The latter is zero.
+
+The two resulting $f$'s span $J\cap\ker d_j$. They are coprime
+in homogeneous coordinates by regularity. Their products with
+$H$ span seven tap dimensions by Lemma~\ref{lem:dimensions}.
+This leaves exactly $2C$ possible tap dimensions for $j$.
+The slots fill them, by independence after either quotient.
+In particular they contain the same $C$-dimensional space of
+constant-coefficient readings in every regular issue, since
+both $f$'s vanish at the origin. Now kill any regular direction.
+At least three other regular issues remain in a two-dimensional
+output space. Their copies of this common tap space cannot be
+independent, a contradiction.
+
+Finally, in a putative nine-issue program for the full square,
+quotient by any of its nonzero issue directions. At most eight
+issues survive, contradicting the result just proved.
+\end{proof}
+
+\section{Why many squares cannot hide the deficit}
+
+One cannot assign an issue to a single tile merely because
+each slot is local. We first prove the obstruction needed when
+the output spaces of several squares have already been brought
+closer by projections.
+
+\begin{lemma}\label{lem:cluster}
+Let $m\ge1$ squares each retain all four output dimensions
+in a common ambient space $Z$. Write $V_i$ for their images,
+which span $Z$. Assume
+\[
+  4m-\dim Z=m-1,\qquad
+  \dim(V_i\cap V_j)\le1\quad(i\ne j).
+\]
+Each square must span its own embedded response space $S_i$
+using only slots reading that square. Even if issue directions
+are common across squares, $8m+1$ issues do not suffice.
+\end{lemma}
+
+\begin{proof}
+For each square select an independent subset of its slot
+tensors spanning the same space $T_i\supset S_i$. In units
+of $C$ slots write $\dim T_i=(16+u_i)C$. Let $U=\sum_i u_i$.
+Then $u_i\ge0$, $U\le2$, and the total unused capacity after
+selection is $(2-U)C$, counting empty issues if needed.
+
+\paragraph{Slots in directions outside their own output.}
+For square $i$, apply an output functional that vanishes on
+$V_i$ but is nonzero on every issue direction outside it.
+A finite union of proper hyperplanes cannot cover the dual of
+the quotient. Since this operation kills $S_i$, the tap forms
+of all these exterior slots span a space $B_i$ of dimension
+at most $u_i C$.
+
+For any tap-form space $B$ we claim
+\begin{equation}\label{eq:expansion}
+ \dim\big(S_i\cap(V_i\otimes B)\big)\le\tfrac{16}{9}\dim B .
+\end{equation}
+Indeed, restrict the taps to the annihilator $B^\perp\subset W^C$.
+The resulting rank is $\dim(HB^\perp)$. Choose an echelon basis
+of $B^\perp$ ordered by channel and then lexicographic monomial
+order. Its leading positions are distinct in the channel copies
+of the $3\times3$ exponent grid. Multiplying by $1,X,Y,XY$
+expands these positions by the four shifts in $\{0,1\}^2$.
+Each distinct new position gives an independent product by
+its leading term. In either axis, a nonempty set of $k\le3$
+positions gains at least one position under the union with its
+unit shift, hence expands by at least $4/3$. Applying both axes
+gives rank at least $(16/9)(9C-\dim B)$. Subtracting from
+$16C$ proves~\eqref{eq:expansion}.
+
+All selected exterior tensors for $i$ lie in $Z\otimes B_i$.
+Their span inside $S_i$ costs at most $(16/9)u_iC$ dimensions
+and their image modulo $S_i$ costs at most $u_i C$. Consequently
+there are at most $(25/9)u_iC$ such slots.
+
+\paragraph{The cases $m=1,2$.}
+One square is covered by Lemma~\ref{lem:lost}. With two squares
+the images meet on one line. If any issue direction lies outside
+both spaces, quotient by it. Both images remain injective and
+only sixteen issues remain, so all slots would be necessary and
+belong to their respective response spaces. Every direction
+supporting a single square then carries at most $C$ slots from it.
+Each issue must consequently be shared. But the new intersection
+has dimension only two, insufficient to span either output.
+Otherwise quotienting by the other square leaves each square
+with one direction lost. Each needs at least nine surviving
+issues by Lemma~\ref{lem:lost}. These two sets are disjoint,
+which requires eighteen issues.
+
+\paragraph{Three or more squares.}
+Let $r_i$ be the dimension spanned by the intersections of $V_i$
+with the other squares. Then
+\[
+                 \sum_i r_i\le 2(m-1).
+\]
+Indeed each shared vector gives a two-component relation in
+the kernel of $\bigoplus_i V_i\to Z$. Take a basis of their
+span from those relations. Each basis member contributes to at
+most two component dimensions. There are at least three indices
+with $r_i\le2$. This follows from the sum for $m\ge5$, and
+from pairwise intersections of dimension at most one for $m=3$.
+For $m=4$, two indices of dimension three would each meet all
+other squares, violating the sum bound.
+
+For such an index $i$ let $k_i$ count issues whose direction
+belongs to $V_i$ and to no other $V_j$, excluding zero.
+Project $V_i$ onto two dimensions killing all its shared lines,
+and extend this projection to $Z$. The required rank is at
+least $12C$ by Lemma~\ref{lem:dimensions}. Exterior slots can
+supply at most $2u_i C$ dimensions after this projection since
+their tap forms lie in $B_i$. Each of the $k_i$ issues supplies
+at most $(1+u_i)C$ selected slots of $i$, by the single-direction
+bound in $S_i$ and the excess dimension of $T_i$. Hence
+\[
+                 k_i(1+u_i)+2u_i\ge12 .
+\]
+In each of these issues at least $(1-u_i)_+ C$ slots must be
+unused or exterior for another square. The exclusive issues for
+different indices are disjoint. For any three qualifying indices
+$I$, counting these slots gives
+\[
+ \sum_{i\in I}\frac{(12-2u_i)(1-u_i)_+}{1+u_i}
+ \le 2-U+\tfrac{25}{9}U\le\tfrac{50}{9}.
+\]
+Yet the summand as a function of $u\in[0,2]$ is convex and
+nonincreasing. It equals $2u-16+28/(1+u)$ up to one and zero
+thereafter. The mean of the three arguments is at most $2/3$,
+so Jensen's inequality gives a lower bound of $32/5>50/9$.
+This contradiction proves the lemma.
+\end{proof}
+
+\section{Returning to the partition}
+
+\begin{proof}[Proof of Theorem~\ref{th:tile}, lower bound]
+Use the projection argument of~\cite{sum} with an integer
+baseline $b_i$ obtained by rounding the slot dimension down
+in units of $2C$. Set $a_i=1$ for a four-output tile and zero
+otherwise. These are all the options up to rotation.
+\[
+\begin{array}{lrrrrr}
+\toprule
+\text{Shape}&1\times1&1\times2&1\times3&1\times4&2\times2\\
+\text{Input sites}&9&12&15&18&16\\
+ b_i&4&6&7&9&8\\
+ b_i+a_i&4&6&7&10&9\\
+\bottomrule
+\end{array}
+\]
+We recall why $M\ge\sum_i(b_i+a_i)$ for $M$ issues and check
+the equality case. Let $Z$ be the current output space spanned
+by the current tile images $V_i$. Initially the images form a
+direct sum. While projecting, keep each remaining image injective.
+For the remaining tiles and issues set
+\[
+  E=M-\sum_i b_i,\qquad
+  R=\sum_i\dim V_i-\dim Z,\qquad
+  \Phi=E+R-\sum_i a_i.
+\]
+We always have $E\ge0$ by the slot dimensions. The following
+elimination never increases $\Phi$.
+
+\begin{enumerate}
+\item Begin with singleton groups. Merge any groups whose spans
+intersect nontrivially until all group spans are pairwise disjoint
+except at zero. Each group's internal relation dimension is at
+least its size minus one. Later projections preserve each retained
+group injectively.
+\item Delete a zero issue direction if present. If a direction
+lies outside every group span, quotient by it and delete that
+issue. The decrease of one in $E$ pays for at most one more
+relation. Return to the merge step.
+\item Otherwise each direction belongs to one group. If a group
+$G$ has more than $\sum_{i\in G} b_i$ such issues, quotient by
+its entire span. Delete the group, those issues and its slots
+in the remaining issues. The decrease of $E$ is at least one.
+The decrease of $R$ is the internal relation dimension of $G$,
+at least $|G|-1$. This pays for all $a_i$ removed. Return to
+the merge step.
+\end{enumerate}
+
+At termination $E=0$. Every remaining tile must attain its
+slot dimension exactly, which must be divisible by $2C$.
+Each slot tensor therefore lies in its own response space.
+For a remaining strip, directions on issues shared with another
+tile must span at least two dimensions. Otherwise all of its
+shared slots lie on a single line and are a multiple of $2C$ in
+number after subtracting its full private issues. Repacking the
+collinear slots and absorbing scalars in the real weight forms
+would give a nine-issue strip, already excluded. For a square
+all issues must be shared, since at most $C$ of its independent
+slots fit one direction. Shared directions must span its entire
+four-dimensional output. The two-component relation count used
+in Lemma~\ref{lem:cluster} now gives $R\ge\sum_i a_i$, strictly
+if any square remains. Thus the original $\Phi$ was nonnegative.
+
+The table gives strictly more than $9/4$ per output except
+for squares. To attain $9N/4$ all tiles would have to be squares,
+all elimination steps would have to preserve $\Phi$, and the
+terminal problem would have to be empty. Consider the last
+nonempty group removed. It must contain all remaining squares.
+If there are $m$ of them, equality forces exactly $8m+1$ issues
+and $m-1$ internal relations. Its binary merge history also
+implies that any two individual images meet in dimension at
+most one. At their first common merge the two group spans met
+in exactly one dimension, since every merge had to be tight.
+Subsequent projections were injective on the whole group.
+Lemma~\ref{lem:cluster} rules out this final group.
+\end{proof}
+
+\paragraph{Architecture consequence.}
+The strict-side connection is a way to make two coded windows
+available to one field before multiplication. Ordinary vector
+instructions with that reach are sufficient. Merely changing
+the rectangle within the stated footprint or routing whole sums
+after multiplication does not achieve the same deadline. For
+example, four outputs in a square admit a smaller raw window
+but the matrix port cannot give two independent spatial
+directions to its two halves. There is no claim of a fixed
+fractional gap after retiling, or of faster elapsed time. The
+proof does not cover input-dependent partitions, a larger
+window, nonrectangular tiles, extra independent returns or
+arbitrary trained filters known to the compiler.
+
+\begin{thebibliography}{3}
+\bibitem{window} Core note 199.
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/f65ad6b4/notes/core/when-activation-accuracy-forces-a-connection-before-multiplication.tex}{When activation accuracy forces a connection before multiplication}.
+Forced scales, isolated byte probes and the two upper bounds.
+\bibitem{pair} Core note 193.
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/43e8f145/notes/core/when-two-requests-fit-a-byte-program-that-one-cannot.tex}{When two requests fit a byte program that one cannot}.
+The strip determinant and paired construction.
+\bibitem{sum} Core note 196.
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/26766921/notes/core/when-output-sharing-cannot-replace-input-mixing.tex}{When output sharing cannot replace input mixing}.
+Projection and repacking for the first issue penalty.
+\end{thebibliography}
+\end{document}
