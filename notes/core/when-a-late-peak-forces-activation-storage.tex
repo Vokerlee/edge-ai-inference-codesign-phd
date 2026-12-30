@@ -1,0 +1,228 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{When a late peak forces activation storage\\
+\large A converse for every encoder in a fixed reconstruction family}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A low-bit activation packet can be much smaller than the information
+that must survive while it is produced. Requiring a particular pair of
+decisions can cause this effect even with a known peak~\cite{adaptive}.
+Here the producer may change every decision. The only numerical
+requirement is a bound on the error. We give a finite source bound,
+then determine how the storage changes with extra error allowance.
+
+\section{What the device promises}
+
+A group of $g$ triples arrives once in order. The peak $M>0$ is the
+largest absolute scalar in the entire group and may first occur at
+the end. The inputs below range over a cube. This includes independent
+Haar detail triples of magnitude at most two in the normalization
+of~\cite{detail}. Rescaling all inputs and outputs together preserves
+the problem.
+
+The receiver gets one common positive scale $S$. At each site its
+reconstruction is a triple of signed odd multiples of $S/16$, with
+multipliers in $\{\pm1,\pm3,\ldots,\pm15\}$. Each position allows a
+fixed list of at most 2048 signed index triples, independent of $S$
+and the other positions. The lists may differ. The encoder may choose
+any allowed reconstruction and any real $S$, including choices that
+clip the peak. With relative slack $d\ge0$, require for every scalar
+$t$ and its reconstruction $\widehat t$ that
+\begin{equation}
+ |t-\widehat t|\le (1+d)M/12. \label{eq:error}
+\end{equation}
+The case $d=0$ is attainable. Use $S=4M/3$ and the six smallest
+magnitudes per sign, giving $12^3=1728$ triples.
+
+At a cut count all information about the prefix available to finish
+the computation, including earlier writes to other memories.
+An external replay is excluded. If two prefixes share a state, every
+common suffix must admit a common answer. This is the only restriction
+on computation in the lower bounds.
+
+\section{Four triples fix the scale}
+
+Use units of $M/12$ for both the input and reconstruction. Put
+$r=3S/(4M)$, so the positive levels are $r,3r,\ldots,15r$ and the
+allowed error is $1+d$. The suffix will include the triple $(12,0,0)$
+in these units. Its peak and zero require
+\[
+ (11-d)/15\le r\le1+d.
+\]
+
+\begin{lemma}
+For $0\le d\le1/32$, four final triples can force
+$1-d/11\le r\le1+d$ regardless of the prefix of peak at most $M$.
+In particular $d=0$ forces $S=4M/3$. The inputs can be chosen
+independently of the encoder, given the four lists and $M$.
+\end{lemma}
+
+\begin{proof}
+At each of the three positions before the anchor, at least one triple
+of signed odd multipliers of magnitude at most 13 is missing, since
+$14^3>2048$. Use the missing triple for that position. For a missing
+component with sign $\sigma$ and magnitude $2j+1$, choose the signed
+input $\sigma v_j$ from the corresponding row of the table.
+Each row prevents one range of $r$.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Excluded interval & $v_0$ & $v_j$ for $1\le j\le5$ & $v_6$\\
+\midrule
+$[(11-d)/15,4/5]$ & 1 & $8j/5+3/10$ & $99/10$\\
+$[4/5,7/8]$ & 1 & $7j/4+1/4$ & $43/4$\\
+$[7/8,1-d/11)$ & 1 & $2j+d$ & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+On each row the opposite sign is impossible since $v_j+r>1+d$.
+For $j=0$ the next magnitude is too large since $3r>2+d$.
+For $1\le j\le6$ both adjacent magnitudes are too far away:
+\[
+ (2j-1)r+1+d<v_j<(2j+3)r-1-d .
+\]
+For the first two rows, the smallest margins on the right occur at
+$j=6$ and are $1/10-2d$ and $1/4-d$, respectively.
+The left margins are at least $1/10-d$ and $1/8-d$.
+On the last row the strict upper endpoint for $r$ gives the left
+inequality, including $j=6$. The right inequality has margin at
+least $1/8-d$ at $j=6$ and at least $3/8-2d$ for smaller positive $j$.
+Thus only the missing signed triple could satisfy the requirement,
+which rules out that interval.
+\end{proof}
+
+\paragraph{Integer inputs.}
+At $d=0$ and integer $M\ge240$ the same conclusion holds on the integer
+grid. Convert the tabulated magnitudes back by multiplying by $M/12$.
+Round the first two rows to nearest and the last upwards, retaining
+the signs. The changes in normalized units are at most $6/M$ and
+less than $12/M$, respectively. These fit the margins above, and
+rounding upwards on the last row preserves the strict left inequality.
+
+\paragraph{Two triples for monotone lists.}
+When all signs are available and magnitude indices are closed under
+componentwise decrease, one extra triple besides the anchor suffices
+at $d=0$. Choose a missing magnitude triple $b$ with $0\le b_i\le6$.
+Such a triple exists since $7^3>2048/8$. Use inputs $2b_i$ in
+normalized units. For $r<1$, any index below a positive $b_i$ misses
+the tolerance. No allowed triple dominates $b$. Upward rounding after
+rescaling works for integer inputs as above.
+
+\section{Finite precision before a narrow record}
+
+\begin{theorem}
+Take integer inputs in $[-32767,32767]$, $g=64$ and $d=0$.
+After 60 triples at least 2701 bits must survive. With sign-symmetric
+downward closed lists, after 62 triples at least 2791 bits must survive.
+\end{theorem}
+
+\begin{proof}
+Use either cut and put $T=21845$. Each prefix scalar independently
+takes either sign and a magnitude in
+\[
+ \{3641,\ldots,5461\}\ \cup\
+ \{7282,\ldots,21844\}\ \cup\ \{21845\}.
+\]
+There are $1821+14563+1=16385$ magnitudes. Two prefixes differing in
+sign at some position are distinguishable by a forcing suffix since
+the smallest reconstruction magnitude then equals the tolerance.
+For different magnitudes $t<t'$ and the same sign, use a common forcing
+suffix of peak $M$ chosen from the table.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Smaller magnitude $t$ & $M$ & Boundary number $j$\\
+\midrule
+$3641,\ldots,5461$ & $6t+1$ & 1\\
+$7282,\ldots,10922$ & $3t+1$ & 2\\
+$10923,\ldots,16383$ & $2t+1$ & 3\\
+$16384,\ldots,21844$ & $\lfloor 3t/2\rfloor+1$ & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every case $T\le M\le32767$ and $t<jM/6<t+1\le t'$.
+With forced scale $4M/3$ the permitted intervals around adjacent
+reconstructions touch only at these boundaries. No reconstruction
+can serve both magnitudes. The suffix may depend on the pair of
+prefixes, but is identical for the two members of that pair.
+For $n$ prefix triples the number of states is therefore at least
+$32770^{3n}>2^{45n}$.
+\end{proof}
+
+The 60 triples occupy 2880 bits as signed 16-bit words. Even with
+unlimited arithmetic the lower bound retains over 93 percent of
+that size. The final 64 records need just 704 payload bits and the
+fallback scale can be specified by transmitting the 15-bit integer
+peak. An earlier peak supplied by the graph allows immediate
+12-level encoding. A second read from upstream storage is another
+way to escape the one-pass premise.
+
+\section{What extra error buys}
+
+\begin{theorem}
+For real inputs, even with an exact running peak supplied separately,
+zero slack requires infinitely many prefix states. At positive slack
+$0<d\le1/32$, the required number of bits for $n$ triples with at
+least four sites remaining is bounded below by
+\[
+ (3n-1)\log_2\bigl(1+\lfloor 1/(6d)\rfloor\bigr).
+\]
+There exists a fixed list and a streaming encoder using at most
+$3n(\lceil\log_2(6/d)\rceil+2)$ prefix bits in addition to the peak.
+\end{theorem}
+
+\begin{proof}
+Start the prefix with a fixed scalar $1/3$. Independently vary each
+remaining scalar on $[1/6,1/3]$, so that even the running peak history
+is fixed. For two distinct values $t<t'$ use the four-triple suffix
+of peak $M=3(t+t')\in[1,2]$, padding with zeros if necessary.
+In units of $M/12$, the values are $2-h$ and $2+h$ with
+$h=6(t'-t)/M$. If $h>2d$, the smaller value cannot use a positive
+multiplier of 3 or more since $3r-(1+d)\ge2-14d/11$.
+The larger cannot use multiplier 1 since $r+1+d\le2+2d$.
+Negative levels are excluded. Consequently at $d=0$ all distinct
+values are distinguishable. At positive $d$ take points spaced by $d$
+starting at $1/6$. Then $h\ge3d$, giving the stated packing.
+
+For the upper bound put $s=\lceil\log_2(6/d)\rceil$.
+At running peak $P>0$ use step
+$\Delta=2^{\lfloor\log_2 P\rfloor-s}$. Keep the sign and
+$\lfloor |t|/\Delta\rfloor$ of each scalar, using $s+2$ bits.
+An all-zero prefix is implicit. Each increase of the step is a
+power-of-two factor. Right shifts thus preserve the exact floors
+at the new step, without accumulating rounding errors. At the end
+use the signed cell midpoint clipped to $[-M,M]$. Its error is at
+most $\Delta/2\le dM/12$. Rounding that approximation to one of the
+twelve levels at scale $4M/3$ adds at most $M/12$.
+\end{proof}
+
+\paragraph{Interpretation.}
+The leading dependence on slack is one $\log_2(1/d)$ per variable
+scalar. For example $d=1/32$ permits ten stored bits per scalar plus
+the peak. Updating old fields may cost shifts, ports and time.
+The proof prices information rather than a particular implementation.
+With finite inputs the raw representation caps the necessary width.
+
+The converse uses fixed, separately decoded lists and a common odd grid.
+Reallocating scale bits, adding a zero level, coding several sites
+together or measuring the error only after a downstream computation
+requires a new comparison. The lower bound does not establish that
+every packet of the same total length is equally expensive.
+
+\small
+\begin{thebibliography}{2}
+\bibitem{adaptive} \textit{Adaptive range selection for a fixed activation
+packet}. Core note 169. Known-peak decisions and finite-scale minimax bound.
+\bibitem{detail} \textit{Minimum record widths for a Haar detail skip}.
+Core note 164. Attainable source triples.
+\end{thebibliography}
+\end{document}

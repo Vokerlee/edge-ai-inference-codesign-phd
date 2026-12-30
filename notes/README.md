@@ -144,6 +144,7 @@ Step 166 derives a bit threshold from the joint output range. All three-output t
 Step 167 compares equally ranked requests. A common shift is irrelevant to all softmax ratios, yet asking for every pair can cost extra bits.
 Step 168 gives a compiler test and direct bit fields for removing the large inverse table. The tie rule is part of the proof.
 Step 169 derives the error and temporary state of an adaptive eleven-bit record.
+Step 170 derives the one-pass storage price of an error requirement with a late peak.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -401,6 +402,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 167. [Relative score precision at equal linear rank](core/relative-score-precision-at-equal-linear-rank.pdf) · [TeX](core/relative-score-precision-at-equal-linear-rank.tex) | All softmax odds versus one reference. [Exact widths](../research/applications.md#when-relative-comparisons-cost-more). |
 | 168. [A filter test for direct magnitude bit packing](core/a-filter-test-for-direct-magnitude-bit-packing.pdf) · [TeX](core/a-filter-test-for-direct-magnitude-bit-packing.tex) | Filter weights determine when two flags cannot coexist. [Decoder options](../research/applications.md#eliminating-the-detail-inverse-table). |
 | 169. [Adaptive range selection for a fixed activation packet](core/adaptive-range-selection-for-a-fixed-activation-packet.pdf) · [TeX](core/adaptive-range-selection-for-a-fixed-activation-packet.tex) | A scale test for decreasing sets of indices, a minimax bound with a finite header and an exact count of undecided prefixes. |
+| 170. [When a late peak forces activation storage](core/when-a-late-peak-forces-activation-storage.pdf) · [TeX](core/when-a-late-peak-forces-activation-storage.tex) | Four suffix triples constrain any fixed 11-bit list decoder on a common odd grid. The number of bits depends logarithmically on error slack. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

@@ -7,6 +7,22 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When a late peak forces activation storage
+
+[Proof](../notes/core/when-a-late-peak-forces-activation-storage.pdf) · [TeX](../notes/core/when-a-late-peak-forces-activation-storage.tex) ·
+[Known peak](#adaptive-range-selection-for-a-fixed-activation-packet) ·
+[One-pass comparison](applications.md#late-peak-or-replay)
+
+Allow the encoder to choose all labels, including clipping. Each independently
+decoded triple has at most 2048 allowed signed odd triples scaled together.
+Three missing labels and one anchor force the same scale under an absolute
+error bound of one twelfth of the group peak. This makes any difference
+across a moving threshold relevant. It costs over fifteen bits per prefix
+scalar on a signed 16-bit grid. For real values, relaxing the bound by a
+relative fraction d gives matching leading log₂(1/d) terms per free scalar.
+A running power-of-two truncation attains the upper bound. Changing the
+reconstruction family can remove the obstruction.
+
 ## Adaptive range selection for a fixed activation packet
 
 [Proof](../notes/core/adaptive-range-selection-for-a-fixed-activation-packet.pdf) · [TeX](../notes/core/adaptive-range-selection-for-a-fixed-activation-packet.tex) ·

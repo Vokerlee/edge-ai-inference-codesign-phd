@@ -49,10 +49,10 @@ can fail exact service even with unlimited batching.
 
 **Status.** consolidated
 
-**Conclusion.** [Extra pairs](history/V2.md#v2-214) can cost bits.
-[Details](history/V2.md#v2-213) hide a shift.
-[Centering](history/V2.md#v2-212) prices a sum.
-[Packets](history/V2.md#v2-211) can make scalar coding optimal.
+**Conclusion.** A [late peak](history/V2.md#v2-215) can force near-raw storage.
+[Pairs](history/V2.md#v2-214), [details](history/V2.md#v2-213),
+[centering](history/V2.md#v2-212) and [packets](history/V2.md#v2-211)
+price joint observations.
 [Omissions](history/V2.md#v2-210) change bit value.
 [Attention](history/V3.md#v3-034) changes route choice.
 [Reader alignment](history/V2.md#v2-203) can force rank.
@@ -72,10 +72,8 @@ can fail exact service even with unlimited batching.
 [BF16 frame evidence](history/V2.md#v2-146),
 [continuation bits](history/V2.md#v2-149) and
 [bounded drift](history/V2.md#v2-151).
-The [reader-aware synthesis](derivations/reader-aware-representation.md)
-connects normalization components, affine correction state and materialization.
-The [affine baseline](derivations/affine-baseline-equivalence.md)
-reproduces the same payload and direct-origin execution.
+See [reader constraints](derivations/reader-aware-representation.md) and
+the [equal-payload control](derivations/affine-baseline-equivalence.md).
 
 **Defense impact.** Connects quantization and finite arithmetic to V2.
 [SANA gates](history/V3.md#v3-010) preserve a fixed choice per block.

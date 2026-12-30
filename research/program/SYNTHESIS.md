@@ -27,7 +27,9 @@ separates three costs. The fallback meets a sharp worst error within a given
 reconstruction family. A group can keep ordinary four-bit labels at the same
 record length when a joint test passes. An undecided producer must retain
 both outcomes, even if it already knows the peak. A fixed fallback avoids
-that obligation. This leaves the cost of the error requirement itself open.
+that obligation. If the peak arrives late, [the error bound alone](history/V2.md#v2-215)
+can force near-raw storage for independently decoded triples on a common
+odd grid. A small allowance permits coarser streaming records.
 
 ## When can the decoder avoid a table?
 
