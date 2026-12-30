@@ -7,6 +7,25 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When a finite filter panel forces the operand code
+
+[Proof](../notes/core/when-a-finite-filter-panel-forces-the-operand-code.pdf) · [TeX](../notes/core/when-a-finite-filter-panel-forces-the-operand-code.tex) ·
+[Trained panel](applications.md#what-a-shared-program-on-nine-trained-banks-must-keep) · [Prior rank record](https://github.com/Vokerlee/tensor-inference-experiments/blob/110bc537f7f997c5c034bc04ec9f4b8eb6e844ce/reports/statistics/2026-12-30-grouped-banks/README.md)
+
+Let each weight slot use an arbitrary four-bit vector across the
+available filters. At a tight issue budget the surviving fields
+must give bases of specified response spaces. With full rank, a
+central field that mixes two thirteen-valued independent inputs
+needs at least 25 values. A field that isolates the correction
+needs even more. A common program cannot stay at four bits.
+
+To force the exact [width and peak count](results.md#the-activation-width-needed-to-benefit-from-shared-returns)
+it suffices that the only nonzero four-bit vectors in the row
+span be signed original rows. Unit filters and an orthogonal
+sign panel give a certificate with fewer than three times the
+number of coefficients. The square identity fails this second
+test. No uniqueness is claimed for surplus fields.
+
 ## The activation width needed to benefit from shared returns
 
 [Proof](../notes/core/the-activation-width-needed-to-benefit-from-shared-returns.pdf) · [TeX](../notes/core/the-activation-width-needed-to-benefit-from-shared-returns.tex) ·

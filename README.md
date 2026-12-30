@@ -22,6 +22,8 @@ the users of each activation determine which pairing links are necessary.
 [One running sum](research/results.md#when-one-accumulator-beats-every-disjoint-pairing)
 improves the guarantee only at an intermediate tolerance and
 [requires selective widening](research/results.md#the-activation-width-needed-to-benefit-from-shared-returns).
+[A finite panel](research/results.md#when-a-finite-filter-panel-forces-the-operand-code)
+can force that choice even with arbitrary weight encoding.
 A different [raster decision](research/program/derivations/spatial-decision.md)
 asks whether to split returned sums. [A masked projection](research/applications.md#a-masked-addition-before-a-projection)
 shows why equal multiplication counts can require different returns.

@@ -52,7 +52,7 @@ one implementation. See [the controls](history/V1.md) for the other
 information, ordering and width results.
 
 **Missing.** The strip proof fixes tiling. The [grid width](history/V2.md#v2-228)
-uses independent weights and linear coding.
+has a [finite-panel extension](history/V4.md#v4-042) at saturation.
 
 **Reviewed through.** [V1-077](history/V1.md#v1-077).
 
@@ -123,6 +123,8 @@ issue cost while both scalar rank and unrestricted block count stay
 fixed. [Short-Dot](history/V4.md#v4-040) gives the underlying static
 code. The additional question is when the code fits and which
 restrictions prevent a compiler from avoiding it.
+[Finite panels](history/V4.md#v4-042) force some activation widening
+without linear weight coding. A second span test fixes exact widths.
 
 **Basis.** [Closest comparisons](../../literature/README.md#closest-comparisons)
 and [the affine control](derivations/affine-baseline-equivalence.md)
@@ -136,11 +138,10 @@ minimum. [Extra products](history/V1.md#v1-054) can recover a tie.
 [mask-dependent panels](history/V4.md#v4-039) change the control.
 The [history](history/V4.md) retains the prior reductions and limits.
 
-**Missing.** Determine how much of the penalty survives alternative
-coding or input-dependent dispatch. The distinction from two measures
-does not exclude all earlier constrained factorizations.
+**Missing.** With spare capacity the basis argument fails.
+Nor does the comparison exclude all constrained factorizations.
 
-**Reviewed through.** [V4-041](history/V4.md#v4-041).
+**Reviewed through.** [V4-042](history/V4.md#v4-042).
 
 ## V5
 

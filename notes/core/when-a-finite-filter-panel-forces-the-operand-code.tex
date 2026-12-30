@@ -1,0 +1,278 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{When a finite filter panel forces the operand code}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+A lower bound based on linear weight preprocessing can fail if a
+compiler knows the weights. We allow an arbitrary signed four-bit
+weight in each slot for each output column, chosen jointly for an
+entire finite list of filters. The activation functions, issue
+assignment and decoder gains are common across that list at fixed
+scale labels. We distinguish what follows from rank alone from what
+requires a restriction on the integer vectors in a measured span.
+
+\section{Two tests on a matrix of filters}
+
+Let $F$ have $N$ rows and $P$ columns. A column is one filter, and
+$F_i\in\mathbb Z^P$ lists the values of its $i$th coefficient across
+the panel. All entries are in $[-7,7]$. A product of an activation
+field with a coded weight now contributes a scalar times an
+arbitrary vector in $\{-8,\ldots,7\}^P$. No linear mapping from
+the original weights to that vector is assumed.
+
+Use the following two tests.
+\begin{enumerate}
+\item The rows of $F$ are linearly independent over the reals.
+\item In their real span, the only nonzero vectors in
+$\{-8,\ldots,7\}^P$ are the rows up to sign.
+\end{enumerate}
+If $d$ fields have to generate $d$ independent response vectors,
+their weight vectors form a basis of the response span. If the
+responses are a subset of rows and both tests pass, every weight
+vector is exactly one of those rows up to sign. This argument uses
+equality of dimensions. It gives no such conclusion for fields
+with spare capacity.
+
+\paragraph{A panel with fewer than $3N$ filters.}
+Let $p$ be the smallest power of two at least $N$. Start with
+$H_1=(1)$ and recursively form
+\[
+ H_{2r}=\begin{pmatrix}H_r&H_r\\H_r&-H_r\end{pmatrix}.
+\]
+Block multiplication gives $H_p H_p^\top=pI$. Take the first
+$N$ rows $D$ and put $F=[\,I_N\mid 7D\,]$. A weight vector
+$a^\top F$ in the four-bit box forces $a$ integral by the first
+$N$ columns. The remaining columns give
+\[
+ 49p\|a\|_2^2=\|7a^\top D\|_2^2\le64p.
+\]
+Only zero and signed unit vectors survive. A program valid for
+all filters must pass this fixed panel, though its weight code
+outside the tested columns need not be linear. The construction
+uses ordinary orthogonal signs. The requirement for the result
+is that capacity be exhausted in the observed response space.
+
+\paragraph{Why the tests differ.}
+$F=I_N$ passes the first test alone. In two positions the same
+linear output can use weights $F_1+F_2,F_2$ with fields $x_1$ and
+$x_2-x_1$. Thus a full-rank panel may still admit a different basis
+if the activation fields have room for a difference. Indeed if
+$P=N>1$ and rank is full, the row span is the entire space and
+the second test must fail.
+
+\section{An application with arbitrary weight coding}
+
+Here are the assumptions of the width decision~\cite{width}, stated
+explicitly because the program class changes. Use an odd
+$m=2h+1$ between 5 and 21 and $C\ge3$ channels, with $N=mC$.
+The same $m$-position filter panel projects every row and column of
+an $m\times m$ grid of input vectors in position order.
+An issue returns the sum of at most $2C$ products per filter.
+Each activation field reads the coded input of one recipient.
+A return can reach a single request or a row and a column with
+fixed nonzero gains. For $2\le b\le h$ allow links from row $i$
+to the next $2b-1$ columns cyclically, excluding the diagonal.
+There is no bound on the number of uses of a link.
+
+Raw entries are quarter multiples of magnitude at most 48.
+For each request, divide by its step $g\in\{1,2,4,8\}$, round to
+nearest with ties to even and clip to $[-6,6]$. Each reconstruction
+error must be at most $\max(\rho M,\tau)$, with $M$ the request
+peak, $1/7\le\rho<2/11$ and $2\le\tau<4$. The controller can see
+the input. The resulting steps alone select the program.
+For the dot product $y$ of the codes and a filter column, require
+the signed byte
+\[
+       \clip_{[-128,127]}\bigl(\RNE((gy+\beta)/128)\bigr)
+\]
+for every late signed-byte bias $\beta$. A plan can depend on the
+entire fixed filter panel, but uses the same activation fields and
+routing gains across its columns.
+
+\begin{theorem}\label{th:result}
+Suppose the first test passes and the program guarantees
+$m(m+1)-b$ issues or fewer.
+At least $C$ activation slot uses on some input must each admit
+at least 25 values. In particular four-bit fields cannot attain
+the target, even with arbitrary four-bit weight codes.
+If the second test passes too, that input requires at least
+$(2b-1)C$ fields of at least five bits and $C$ further fields of
+at least $w=\lceil\log_2(24b+1)\rceil$ bits.
+The minimum simultaneous number of $w$-bit fields with free
+placement remains $\lceil 2C/(m-2b+1)\rceil$.
+\end{theorem}
+
+\subsection*{Exact responses from a rounded reader}
+
+Force one high row $t$ and all columns to step 8 by placing a
+marker 48 on every site of that row. On all other sites place
+markers 22 and 4 in distinct channels. Those rows must use step
+4 since the first marker excludes finer steps and the second
+excludes step 8. Free test coordinates range up to 48 on the
+high row and 22 elsewhere. The marker locations may move between
+probe families, with steps and program unchanged.
+
+Use one free coordinate per site, and optionally a second on one
+site of the high row. The largest possible sum of absolute scaled
+codes per site is $48+48$, with at most 48 extra in one site.
+On low sites the two markers and one free coordinate contribute
+at most $24+4+24$ on the low side and $24+0+24$ on the high side.
+Hence
+\[
+ |gy|\le 7(96m+48)\le14448.
+\]
+For every integer $gy$ in this interval, the 256 successive choices
+of bias include two consecutive rounding boundaries, spaced by 128.
+One rounds down to the even integer, the other up. Neither is
+saturated. Agreement with both forces exact equality before rounding.
+The resulting equations therefore hold for the full filter panel,
+including dense columns. The central row provides independent
+thirteen-valued codes. On unequal links, consecutive code changes
+can be isolated on either side since rounding boundaries at steps
+4 and 8 never coincide.
+
+\subsection*{Why no dimension is left for a hidden code}
+
+Consider changes of the response over the panel. On a link between
+unequal steps, slots reading one end must cancel at the other end
+on isolated changes. No third request affected by that change can
+also send to the other end since it lies on the same axis as that
+end. The changes span at most half the number of such slots at
+their own end. Indeed if the $s$ slot weights have rank $r$, the
+two maps from scalar differences to responses both have rank $r$
+by nonzero gains. The second map must vanish, leaving dimension
+at most $\min(r,s-r)$. Isolated changes chain through the tested
+codes with other coordinates fixed. Thus this discount also holds
+for differences on the test families. Charge each such slot to
+the request that it reads.
+
+The only equal links form a star at $t$. Write $J$ for columns
+receiving an equal-link return and $a=|J|$. A request outside the
+star needs $(m+1)C$ reserved slots. With $s\le h$ singletons it
+needs at least $mC-2Cs$ additional dimensions, at two slots per
+dimension by the discount. With more singletons the count follows
+directly.
+
+Subtract from the high row response the response of each active
+column $j\in J$ times $\alpha_j$, the ratio of row to column
+gain in one selected mixed issue on that link. This removes one
+issue per active column. In the remaining response, a private
+column change at any position except $t$ is multiplied by
+$-\alpha_j\ne0$. Thus the remaining fields reading that column
+must span the $(m-1)C$ filter rows at positions other than $t$.
+For positions outside $J$ the high row alone must supply
+$(m-a)C$ dimensions. These counts apply to disjoint sets of slots
+even if their weight spans intersect. Including the removed issues,
+\[
+ 2C I \ \ge\ (2m-1)(m+1)C+(m-a)C ,
+\]
+where $I$ counts issues. To reach the target one needs $a=2b-1$
+and equality throughout. Unequal links cannot supply any charged
+dimension inside the active star at equality because of the discount.
+
+Write $H$ for the rows at positions other than $t$ and $D$
+for the rows at positions outside $J$. Each active column's
+surviving weight vectors are a basis of $\operatorname{span}H$.
+The surviving central weight vectors are a basis of
+$\operatorname{span}D$. These assertions hold for every choice
+of removed issues.
+
+\subsection*{Rank alone already forces wide fields}
+
+On changes in the central positions outside $J$, the surviving
+central field differences are an invertible linear transform $A$
+of the code differences there. Indeed the target response gives
+the coordinates in the basis $D$, and the central fields give
+them in another basis, with fixed nonzero gains absorbed into
+that basis. No active column sees these changes.
+
+At least $C$ rows of $A$ involve position $t$, by invertibility.
+If such a row contains two nonzero entries, varying those two
+coordinates independently gives at least $13+13-1=25$ distinct
+field values. For finite subsets of the real line the sum has at
+least the sum of their sizes minus one elements, as a strictly
+increasing path through their sorted lists shows.
+
+Otherwise the row selects only one coordinate at $t$ up to scale.
+For arbitrary changes the coefficients of the central response
+at $t$ are still known, since none of the surviving column
+weights in $\operatorname{span}H$ can affect them. In channel $c$
+this coefficient varies as
+\[
+             x_{t,c}-\sum_{j\in J}\alpha_j x_{j,c},
+\]
+where $x_{j,c}$ is the central code at position $j$ in that channel.
+The field must therefore take at least $24b+1$ values by the same
+sum argument. This proves the first assertion. Marker positions
+can be chosen separately for each test since the program is fixed.
+
+\subsection*{The additional conclusion under the second test}
+
+Both bases are now signed coordinate bases. The central $C$ fields
+at $t$ each require at least $24b+1$ values. For $j\in J$, position
+$j$ is absent from $D$. Its response in channel $c$ is supplied by
+a single surviving field at column $j$ and varies as
+$x_{j,c}-\alpha_j v_{j,c}$, where $v_{j,c}$ is that column's
+private code at row $j$. Their independent alphabets of thirteen
+and seven values force at least nineteen. This proves the total
+field counts without restrictions on the removed weight codes.
+
+If a column participates in two or more mixed issues, all its mixed
+issues can survive some elimination choice. They consequently
+use signed coordinate weights. Each channel at $t$ must appear on
+a mixed issue there since no column singleton contains that position.
+Exactly one such slot survives over the whole star per channel,
+regardless of which issue is removed. Thus each of that column's
+mixed issues must contain the same positive number of such slots
+per channel. Both issues must carry all $C$ wide fields.
+Otherwise every active column uses a single mixed issue and the
+central $C$ fields must fit in $(m-2b+1)/2$ central singletons.
+This proves the peak bound. The original signed-coordinate
+construction~\cite{width} attains both bounds.
+
+\section{What the trained filter check establishes}
+
+The archived rank certificate~\cite{banks} covers ten coded
+$3\times3$ banks with 128 input and output channels. Flatten the
+nine positions in the same order in every bank. With $m=9$ and
+$C=128$, the $N=1152$ coefficient rows have full rank across any
+nine of those banks, giving $P=1152$ columns.
+The first test passes and the second must fail because $P=N$.
+Consequently any fixed input program serving such a panel at the
+target needs at least 128 activation fields with at least 25 values.
+The precise $w$-bit count does not follow from these ranks.
+
+This is a deduction for a new use of existing filters, not an
+observation of this graph in the original models. It requires a
+common program across the panel. For a single 128-column bank,
+the full 1152-row test is impossible. A separate program per
+bank, a different reader or spare product capacity can change the
+conclusion. In particular this argument does not extend the
+all-links four-bit impossibility in~\cite{width} to arbitrary
+weight codes outside saturation.
+
+\begin{thebibliography}{2}
+\bibitem{width}
+\emph{The activation width needed to benefit from shared matrix returns}.
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/676c1c8d/notes/core/the-activation-width-needed-to-benefit-from-shared-returns.tex}{Construction and linear-weight control}.
+\bibitem{banks}
+\emph{Grouped access to one trained bank or a common program across banks}.
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/110bc537f7f997c5c034bc04ec9f4b8eb6e844ce/reports/statistics/2026-12-30-grouped-banks/README.md}{Archived report, ranks and checker}.
+\end{thebibliography}
+\end{document}

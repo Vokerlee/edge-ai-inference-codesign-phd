@@ -135,6 +135,8 @@ operand. A compiler can sometimes [retile](history/V1.md#v1-055)
 or [recompute](history/V1.md#v1-054) to remove that requirement.
 [Pairing guarantees](history/V2.md#v2-227) require both the source
 incidence and the permissions to group requests.
+[Finite panels](history/V4.md#v4-042) can force a field width even
+if the compiler can choose arbitrary weight codes.
 
 **Basis.** [Graph conditions](../../notes/supporting/graphs-preserving-resource-requirements.tex)
 and [device comparison](METHODS.md#when-one-graph-can-represent-another-in-a-device-comparison)
