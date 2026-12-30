@@ -196,6 +196,7 @@ Step 218 prices packed replay and gives an equal-capacity comparison.
 Step 219 derives one-pass memory from the multiplicities of signed matrix columns.
 Step 220 prices early scale information before and after the reduction producing it.
 Step 221 derives the exact placement cost of overlapping quantization requests under two storage organizations.
+Step 222 separates minimum activation storage from the positions each reader must access.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -505,6 +506,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 219. [Column multiplicities and one-pass activation quantization](core/column-multiplicities-and-one-pass-activation-quantization.pdf) · [TeX](core/column-multiplicities-and-one-pass-activation-quantization.tex) | With enough attainable peaks, column-label entropy gives the leading state cost for a sign matrix, even with adaptive addresses and binary outputs. |
 | 220. [How much of an activation scale must arrive early?](core/how-much-of-an-activation-scale-must-arrive-early.pdf) · [TeX](core/how-much-of-an-activation-scale-must-arrive-early.tex) | Count remaining code responses for each tag. Two exponent bits can suffice after a maximum reduction although every input link still needs the full exponent. |
 | 221. [How storage pooling changes the placement of matrix work](core/how-storage-pooling-changes-the-placement-of-matrix-work.pdf) · [TeX](core/how-storage-pooling-changes-the-placement-of-matrix-work.tex) | A cut minimizes reusable dyadic fields. With fixed base storage, the extension problem is a cut at two levels and NP-hard on general three-level graphs. |
+| 222. [Storage and selective reads of a shared activation](core/storage-and-selective-reads-of-a-shared-activation.pdf) · [TeX](core/storage-and-selective-reads-of-a-shared-activation.tex) | Two undominated scalar layouts determine the cost of fixed bit-plane reads. A separate path bound survives joint packing for two complete outputs. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a shared dyadic record use minimum storage and minimum reads for each matrix request at the same time?
-- **Known.** [Early tags](history/V2.md#v2-232) can shorten one request. [Pooling](history/V2.md#v2-233) prices storage across many. Its cost tokens are not physical bit assignments.
-- **Next.** Allow arbitrary scalar encoders and fixed independently gated bit planes. Compare minimum probes for direct and coarser consumers with a constructive layout and the earlier five-bit record.
-- **Stop.** A realizable choice under a priced port, or withdrawal if an ordinary encoding reaches the same bound. No claim about traffic under a wide unconditional read.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Does the selective activation record help in a full decoder once neighboring windows share one read?
+- **Known.** [Joint placement](history/V2.md#v2-233) needs scale sets. [Selective reads](history/V5.md#v5-057) admit two layouts. Neither establishes the actual mix of requests or numerical value.
+- **Next.** Use two pretrained decoders and existing image lists. Compare scales at a common four-bit width, check the decoded output, and price the layouts with horizontal reuse and metadata. Hold out inputs for the layout decision.
+- **Stop.** Retain the winning design only at matched arithmetic and explicit port cost. Preserve any loss against the ordinary record. Then reassess the full argument.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Column labels price a late peak. | Restricted alphabets. |
-| [V2 · Unity](ASSESSMENT.md#v2) | The storage pool changes placement. | Physical reads. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | A late peak exceeds the byte budget. | Peak delivery. |
+| [V2 · Unity](ASSESSMENT.md#v2) | The storage pool changes placement. | Shared reads. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | A late peak exceeds the byte budget. | Decoder use. |
 | [V4 · Originality](ASSESSMENT.md#v4) | One-bit margin retains the exponent. | Read access. |
-| [V5 · Application](ASSESSMENT.md#v5) | Overlapping scales share fields. | Gated reads. |
+| [V5 · Application](ASSESSMENT.md#v5) | Two scalar layouts suffice. | Physical service. |
 
 ## From a fixed issue count to a device choice
 

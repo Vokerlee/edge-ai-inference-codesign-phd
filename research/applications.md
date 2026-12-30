@@ -8,6 +8,18 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Choosing a read layout for overlapping scales
+
+[Proof and limits](results.md#storage-and-selective-reads-of-a-shared-activation) · [Earlier fine record](../notes/core/memory-across-unfinished-convolution-windows.pdf)
+
+For signed four-bit requests the two minimum-store layouts have
+read widths (4,5,5,5) and (5,4,3,2) by increasing shift. The first
+wins when the number of unshifted requests exceeds the sum of shift
+distances. The unsigned version adds a fourth shift. The rule prices
+independent fixed bit planes and a known request per read. Sharing
+one read across multiple requests or returning every bit regardless
+of shift changes the comparison.
+
 ## One stencil and two memory organizations
 
 [Placement argument](results.md#how-storage-pooling-changes-the-placement-of-matrix-work) · [Earlier window record](../notes/core/memory-across-unfinished-convolution-windows.pdf)
