@@ -66,20 +66,19 @@ price [width](history/V2.md#v2-228).
 [Pooling](history/V2.md#v2-233), [alignment](history/V2.md#v2-234),
 [joins](history/V2.md#v2-235), [reuse](history/V2.md#v2-236) and [feedback](history/V2.md#v2-237) price bits.
 [Pairs](history/V2.md#v2-238), [routing](history/V2.md#v2-239) and [scores](history/V2.md#v2-240) price reads.
-[Order](history/V2.md#v2-241), [grid](history/V2.md#v2-242), [hint](history/V2.md#v2-243) and [plane](history/V2.md#v2-244) set bits.
+[Order](history/V2.md#v2-241), [grid](history/V2.md#v2-242), [hint](history/V2.md#v2-243), [plane](history/V2.md#v2-244) and [ports](history/V2.md#v2-245) interact.
 
 **Basis.** [Information loss](../results.md#distortion-under-limited-early-memory),
 [scale timing](../results.md#scale-choice-across-a-stream-boundary),
 [rank](../results.md#arithmetic-recovery) and
-[collective error](../results.md#collective-error) constrain the same
-plan. [Storage and traffic](../results.md#storage-and-traffic-in-one-program)
-can be tight together. [Order](../results.md#precision-and-issue-order)
+[collective error](../results.md#collective-error) interact. [Storage and traffic](../results.md#storage-and-traffic-in-one-program)
+can be tight. [Order](../results.md#precision-and-issue-order)
 and [deadlines](../results.md#one-output-deadline) can prevent it.
 [Series](SERIES.md#representation) · [History](history/V2.md) · [Design](derivations/graph-to-precision-design.md).
 
-**Missing.** Port limits?
+**Missing.** Banking?
 
-**Reviewed through.** [V2-244](history/V2.md#v2-244).
+**Reviewed through.** [V2-245](history/V2.md#v2-245).
 
 ## V3
 

@@ -225,6 +225,7 @@ Step 247 derives the exact early width for eliminating matrix directions in a ce
 Step 248 derives one streaming encoder that attains the interval memory bounds simultaneously.
 Step 249 derives the storage price of moving a spatial inverse and checks the layer calendar.
 Step 250 derives the least traffic at fixed state and rate and constructs two lower-traffic inverses.
+Step 251 proves when a private access limit makes product order matter.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -563,6 +564,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 248. [When every interval bound can be met by one matrix stream](core/when-every-interval-bound-can-be-met-by-one-matrix-stream.pdf) · [TeX](core/when-every-interval-bound-can-be-met-by-one-matrix-stream.tex) | Retain directions that merge with the near future. A two-register schedule moves part of a paired Winograd inverse across the return port. |
 | 249. [Where to finish a spatial inverse at a given port width](core/where-to-finish-a-spatial-inverse-at-a-given-port-width.pdf) · [TeX](core/where-to-finish-a-spatial-inverse-at-a-given-port-width.tex) | At one word per return, private state falls from four to two words when the receiver can finish the transform. Both programs preserve every output byte. |
 | 250. [A joint minimum for return traffic and retained sums](core/a-joint-minimum-for-return-traffic-and-retained-sums.pdf) · [TeX](core/a-joint-minimum-for-return-traffic-and-retained-sums.tex) | Difference constraints synthesize the calendar. The paired inverse needs seven, five or four transmitted words at unit rate with two, three or four retained words on the independent interface. |
+| 251. [Why a register port can change the order of a matrix inverse](core/why-a-register-port-can-change-the-order-of-a-matrix-inverse.pdf) · [TeX](core/why-a-register-port-can-change-the-order-of-a-matrix-inverse.tex) | A five-event obstruction survives nonlinear coding and one spare code. Reordering restores five transmissions with two accesses. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

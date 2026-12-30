@@ -8,6 +8,17 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## One fewer word without a wider update
+
+[Port converse](results.md#why-a-register-port-can-change-the-order-of-a-matrix-inverse)
+
+For free paired contributions in the square inverse, walking clockwise
+takes six words at a private width of two and capacity of three.
+Change the panel order to align two untouched directions and five
+suffice, the same count as with full access. The decoder only adds and
+subtracts. This is a fixed single-lane contract. Realizing all three
+register pairs with two physical banks is a separate question.
+
 ## One idle panel without an extra register
 
 [Registers](results.md#a-joint-minimum-for-return-traffic-and-retained-sums) · [Tested alternatives](applications.md#one-return-word-per-column)
