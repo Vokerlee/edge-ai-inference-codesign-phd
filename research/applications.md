@@ -8,6 +8,17 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## When shared data remove or require memory
+
+[Common activation theorem](results.md#the-exact-return-cost-of-a-shared-activation)
+
+Two branches see (a,b) and (c,b) with one transmission each.
+Returning (a+c,b) needs one retained digit even though the
+private interval tests and output dimension fit without it.
+Returning (a,b)+(c,−b) needs none, despite the apparent two-digit
+first arrival. Both gaps scale with vector width. The shared input
+must actually be readable by both branches.
+
 ## Trading private accesses for result traffic
 
 [Placement law](results.md#when-a-bank-assignment-needs-the-next-update) ·

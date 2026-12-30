@@ -29,7 +29,7 @@ can beat [sums](history/V1.md#v1-063). [Sums](history/V3.md#v3-037) and [widths]
 [matrix bounds](../results.md#matrix-memory),
 [packet bound](history/V2.md#v2-006),
 [late receiver](history/V2.md#v2-099) and
-[intervals](history/V1.md#v1-090), [traffic](history/V1.md#v1-091), [reserve](history/V2.md#v2-158).
+[intervals](history/V1.md#v1-090), [traffic](history/V1.md#v1-091), [reuse](history/V1.md#v1-092), [reserve](history/V2.md#v2-158).
 
 **Defense impact.** [Bytes](history/V3.md#v3-042) retain peak costs. [Banks](history/V3.md#v3-040), [scales](history/V3.md#v3-039), [inputs](history/V1.md#v1-037) and [parity](history/V3.md#v3-013) constrain control.
 [LTX](history/V3.md#v3-014) needs no guard.
@@ -38,8 +38,7 @@ can beat [sums](history/V1.md#v1-063). [Sums](history/V3.md#v3-037) and [widths]
 [limited replay](history/V1.md#v1-040).
 
 **Limit.** State spaces may be large.
-[Block rates](derivations/cooperative-return-comparison.md)
-can fail exact service even with unlimited batching.
+[Block rates](derivations/cooperative-return-comparison.md) can miss exact service.
 
 **Reopen when.** Observations, input support or reconstruction cost change.
 

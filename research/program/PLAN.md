@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). What is necessary when the matrix products share their inputs?
-- **Known.** [The bank replay](history/V5.md#v5-063) pays for placement. [Interval synthesis](history/V1.md#v1-090) proves sufficiency on real products, but its converse permits independent arrivals.
-- **Next.** Replace independence with a common linear source. Derive which freedoms a compiler has in lifting the desired output to partial sums, and find a sharp test of whether dependence changes the hardware decision.
-- **Stop.** A construction and a matching converse in a defined class, or a counterexample to the proposed reduction. No more parameter sweeps of the bank schedule.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can data-dependent replay after a matrix branch remove a register that every fixed replay needs?
+- **Known.** [The two-visit law](history/V1.md#v1-092) prices each fixed linear observation. The common part might itself require an expensive read.
+- **Next.** Permit restricted memory packets with addresses chosen from the retained state and previous replies. Compare the joint decision with a compiler given the same allowed packets and worst-case service.
+- **Stop.** A sharp adaptive separation or a fixed-access equivalence with a precise input domain.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Joint schedule. | Dependence. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Order and placement. | Shared sources. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Shared activation. | Wider overlaps. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Two visits. | Adaptive replay. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Packet bounds close on 10366 routes. | Reachability. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
 | [V5 · Application](ASSESSMENT.md#v5) | Two banks fit. | Input dependence. |

@@ -37,9 +37,10 @@ under the independent contract. Three words need five. At [two private accesses]
 five is impossible clockwise and attainable after reordering.
 [A writeback permutation](history/V5.md#v5-063) fits two banks
 per parity. It reduces reserved storage by 160 KiB but increases
-total movement at equal access prices. The remaining theoretical
-gap is which resources the actual shared source can avoid.
-A [common source](history/V1.md#v1-087) can lower observation cost.
+total movement at equal access prices. A [common source](history/V1.md#v1-087)
+can lower observation cost. For [two linear visits](history/V1.md#v1-092),
+private variations plus the shared output class give the exact
+state limit. This requires actual access to the common part.
 Allowing [different stored symbols](history/V2.md#v2-242) can make a
 new producer unnecessary.
 
