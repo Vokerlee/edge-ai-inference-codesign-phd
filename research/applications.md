@@ -8,6 +8,23 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Seven configurations and six matrices
+
+[Family proof](results.md#how-many-weight-configurations-serve-changing-activation-groups) ·
+[Measured mask sets](applications.md#four-moving-groups-in-a-value-projection)
+
+For four groups of 112 inputs and a 256-byte port, any joint library
+covering every binary mask in two chunks needs seven configurations.
+Each configuration is a pair of matrices. Two independently addressable
+banks need six matrices in total. The three relative patterns in each
+half attain this minimum with a fixed grouping.
+
+Retrospectively the two trained mask sets need four and seven joint
+configurations respectively if every code allowed by each mask must
+be handled. This prices alternatives before execution. Generating
+coefficients during loading, sharing parts of a matrix and changing
+the activation grid require different comparisons.
+
 ## One integer word or another resident panel
 
 [Derivation and service model](results.md#a-scale-change-inside-an-integer-accumulator) ·

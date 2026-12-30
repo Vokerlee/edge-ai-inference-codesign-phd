@@ -120,7 +120,8 @@ and credible service under actual mixtures.
 
 ## V4
 
-**Answer.** [Shared decoding](history/V4.md#v4-038) can need four of six sums.
+**Answer.** [Mask compatibility](history/V4.md#v4-039) prices panels.
+[Shared decoding](history/V4.md#v4-038) can save sums.
 [Matched filters](history/V4.md#v4-028) defeat
 structural tests. [Private operands](history/V4.md#v4-029), [FP4](../results.md#scale-storage-and-access)
 and [scales](../results.md#late-activation-scale) constrain access.
@@ -133,7 +134,7 @@ and [scales](../results.md#late-activation-scale) constrain access.
 
 [Split stores](../results.md#separate-store-prices) defeat additive prices.
 [Resident selection](../results.md#weight-residency-as-an-alternative)
-changes cuts at fixed accuracy.
+changes cuts.
 
 [Operand width](../results.md#exact-filtering-at-a-fixed-operand-width)
 prices narrow products. [Correction sharing](history/V4.md#v4-030)
@@ -145,16 +146,16 @@ spans to tree rates.
 [Read counts](history/V4.md#v4-032) also depend on signed range.
 [Padding](history/V4.md#v4-033) changes filter choice.
 [Variable sums](history/V4.md#v4-034) price lanes and accumulation
-beyond fixed types.
+jointly.
 [Division](history/V4.md#v4-035) prices a return.
 [Trained rank](history/V4.md#v4-036) excludes minimal grids.
 
 [Extra products](history/V1.md#v1-054) can tie.
 [Cooperation](history/V4.md#v4-037) separates error criteria.
 
-**Missing.** Transfer the joint bound to trained weights.
+**Missing.** Price program service.
 
-**Reviewed through.** [V4-038](history/V4.md#v4-038).
+**Reviewed through.** [V4-039](history/V4.md#v4-039).
 
 ## V5
 

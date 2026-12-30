@@ -144,7 +144,8 @@ need timely ports and live sums elsewhere.
 
 **Status.** consolidated
 
-**Conclusion.** [Responses](history/V2.md#v2-162) constrain
+**Conclusion.** [Scale masks](history/V4.md#v4-039) price panels.
+[Responses](history/V2.md#v2-162) constrain
 [routes](history/V2.md#v2-189), [products](history/V4.md#v4-029),
 [outputs](history/V2.md#v2-193) and [widths](history/V4.md#v4-031).
 [Order](history/V3.md#v3-021) uses [readers](history/V3.md#v3-022),
@@ -174,8 +175,7 @@ aids [mixing](history/V2.md#v2-200) yet loses on
 [late scale](history/V4.md#v4-021),
 [controls](history/V2.md),
 [design](derivations/graph-to-precision-design.md),
-[cost](../../notes/core/price-of-generality.tex),
-[scope](derivations/price-of-generality.md),
+[cost](derivations/price-of-generality.md),
 [graphs](../../notes/supporting/graphs-preserving-resource-requirements.tex),
 [scope](history/V2.md#v2-002),
 [test](METHODS.md#certifying-choices-for-the-family) and
