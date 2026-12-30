@@ -1,0 +1,196 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{State bounds from one shared activation map}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+A low-precision activation already stored for a different use
+can help finish an exact result elsewhere in a graph. To test
+whether such a path saves memory, count distinct outputs on
+\emph{one} input map. Multiplying independent window counts can
+even exceed the total number of inputs. Here we give a converse
+that survives overlap, a constructive test and two reasons to
+reject the path.
+
+\section{An ordered lower bound}
+Let $x=(x_j)_{j\in J}$ range over a product of finite alphabets.
+A sender observes $x$, sends at most $c$ bits and keeps at most
+$m$ bits. Later it can read $z=R(x)$ and send a second message.
+A receiver must reconstruct the entire vector of outputs $F(x)$.
+All lengths are fixed, timing carries no data and there is no
+free copy of $x$. A no-replay program uses constant $R$.
+Computation and decoding need not be linear. The lower bound
+even permits free receiver access to $z$ and unlimited late
+transmission. For $D$ the prescribed early message count $2^c$,
+\[
+   D\,2^m\ \ge\ \max_z \abs{\{F(x):R(x)=z\}}.                 \tag{1}
+\]
+Indeed, at a fixed replay, equal first messages and retained
+states must give equal answers. The argument does not require
+an independent late summand or a saturated link~\cite{alignment}.
+
+\paragraph{Counting a fiber without enumeration.}
+Select a Cartesian subset of one replay fiber. Write the
+$i$th output as a function $f_i$ of inputs in $A_i\subseteq J$.
+Choose any order of outputs and let
+$B_i=A_i\setminus\bigcup_{h<i} A_h$. For each assignment to the
+old entries $A_i\setminus B_i$ let $f_i$ range over the fresh
+ones in $B_i$. Let $n_i$ be a lower bound on the number of
+distinct resulting values, uniform in the old assignment.
+
+\begin{theorem}\label{fresh}
+In (1) the right-hand side is at least $\prod_i n_i$.
+Independent input groups may each use their own order, even
+if the code mixes all groups.
+\end{theorem}
+\begin{proof}
+Begin with an empty assignment. At step $i$ extend each partial
+assignment in $n_i$ ways using one representative per distinct
+current answer. The fresh entries cannot affect earlier answers.
+Every extension has a completion by the Cartesian hypothesis.
+Different leaves are separated by the output of their first
+different choice. With disjoint groups the construction can be
+concatenated before applying (1) once to the whole vector.
+\end{proof}
+
+For a convolution with exact integer outputs, previously assigned
+taps add a constant. If each fresh digit is in $[0,2^b-1]$,
+$n_i$ counts distinct sums of the fresh taps. To verify the count,
+start a bit set with only bit zero. For each fresh coefficient
+$a$ and each $h=0,\ldots,b-1$, take the union with its shift by
+$2^h|a|$. Negative taps differ from positive ones by a reflection
+of the digit and a constant offset. The final population counts
+the sums. This depends on the weights and visits, not on treating
+the outputs as independent. For a clipped or rounded result the
+old constant may change $n_i$ and cannot simply be dropped.
+
+\paragraph{Two other lower bounds.}
+If the second visit reads at most $r$ bits of replies, pad any
+shorter transcript. The addresses must be determined by the
+state and earlier answers, with no free timing channel. A first
+message, state and replies suffice to simulate both visits.
+Consequently
+\[
+ c+m+r\ge\log_2|F(X)|,\qquad X=\prod_{j\in J}X_j .
+\]
+Here $X_j$ is the input alphabet at position $j$. Reducing
+capacity need not reduce reads. If a joint store of $b_{\rm all}$
+bits must also recover $z$ without consulting the early message,
+then
+\[
+  2^{b_{\rm all}}\ \ge\
+  \sum_z\left\lceil |\{F(x):R(x)=z\}|/2^c\right\rceil.        \tag{2}
+\]
+Different replay values have disjoint possible joint states.
+Within each value (1) applies to that state's available labels.
+In particular, when every coarse map induces a translate of the
+same residual image, joint encoding cannot hide the cost of the
+coarse map in the additional-state lower bound.
+
+\section{A positive and a negative decision at the same width}
+Write a byte image as $x=16z+r$, componentwise, with both digits
+in $0,\ldots,15$. Use a depthwise correlation $W$ with nine
+signed taps per channel, each of magnitude at most seven.
+Each output is a signed 16-bit integer without overflow.
+Allow four early and twelve late bits per output. The cut is
+across a whole map. If both visits can instead occur on one
+tile before advancing, this is a different lifetime.
+
+For a channel let $A$ be the sum of absolute taps and $L$ the
+sum of the negative taps. Compute
+\[
+        Wr-15L=16h+p,\qquad 0\le p<16.
+\]
+Send $p$ and keep $h$. Its range fits
+$\lceil\log_2(1+\lfloor15A/16\rfloor)\rceil$ bits.
+The late visit sends $Wz+h$ in twelve signed bits, so the
+receiver reconstructs $16(Wz+h)+p+15L$. Apply the same offset
+at padded sites. Both $|Wz|\le945$ and $0\le h\le59$ hold.
+Without replay, apply the construction directly to $Wx-255L$,
+keeping its quotient by 16 for the late message. It fits twelve
+bits even with unsigned coding. These are feasible programs,
+not assertions of minimum state.
+
+\paragraph{Predicting a reversal.}
+With one input site per output and equal channel counts, the
+raw $r$ fits in the first message. Let the receiver form $Wr$
+and the later sender form $Wz$. This uses zero additional
+sender state if $z$ is already present. The receiver needs
+the weights and compute service. In a stride-two reduction
+of even height and width the same raw route exceeds early
+capacity by a factor of four. This alone does not exclude
+better coding. Theorem~\ref{fresh} can exclude it.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Input side & Channels & Replay lower & Carry upper & No-replay lower\\
+ & & bits & bits & bits\\
+\midrule
+112 & 96  & 1230487 & 1605632 & 2467357\\
+56  & 144 & 467889  & 630784 & 931899\\
+28  & 192 & 159854  & 229376 & 314902\\
+14  & 576 & 119633  & 157696 & 235845\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are the four stride-two reductions in the trained
+MobileNetV2 test~\cite{test}. The bound fixes the high digits
+for replay and allows all bytes without replay. Choose the best
+of four raster orientations per channel. Round the logarithm
+down per channel before subtracting the early capacity.
+Upper bounds include rounding every output row to 256 bytes.
+One set of taps is used at every site in a channel.
+
+In the first reduction a 256 KiB auxiliary store fits the
+196 KiB carry program but is impossible without replay.
+Even the carry program must obtain information from elsewhere:
+any program at its state budget must read at least
+$2467357-1605632=861725$ reply bits. The entire high plane
+takes 588 KiB. If stored solely for this purpose, the split
+uses 784 KiB, compared with 350 KiB for the compact completed
+product. All four decisions reverse when the dedicated copy
+is charged. More generally, replacing a private replay store
+by an equal amount of ordinary retained state always permits
+simulating that store if local access and computation are free.
+
+\paragraph{Extent of the check.}
+For all thirteen stride-one controls the zero-state raw route
+works. Across all seventeen operators, $2\,301\,824$ signed
+outputs from a pinned image match direct integer correlation.
+The input to each operator comes independently from the original
+floating network. The lower bounds are on arbitrary byte maps at
+that operator, not on images attainable through its predecessors.
+
+The split requires two four-bit correlations instead of one
+eight-bit correlation and a route to the existing high plane.
+It need not be faster. The trained network validates coefficient
+and shape choices. Its standard graph is not evidence that an
+independent consumer already pays for the plane or that this
+particular whole-map deadline is imposed.
+
+\begin{thebibliography}{2}
+\bibitem{alignment}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/7f983291/notes/core/the-state-price-of-a-truncated-activation-across-a-matrix-join.tex}{The state price of a truncated activation across a matrix join}.
+Independent rows and a fully varying late contribution.
+\bibitem{test}
+\href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/4d85ecde59321246e1299576905f43da68da2602/reports/statistics/2026-12-31-spatial-carry/README.md}{When an existing coarse activation saves space at a reduction}.
+Predictions, trained checkpoint, input, checker, exact field
+counts, padding and controls. The ordered lower bound and
+joint-store extension are derived here.
+\end{thebibliography}
+\end{document}

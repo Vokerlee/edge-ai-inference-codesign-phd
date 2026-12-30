@@ -230,6 +230,7 @@ Step 252 derives the exact advance information required for balanced in-place ba
 Step 253 prices a common input including answers outside the private sum.
 Step 254 gives two tests for replacing adaptive replay with a single legal packet list.
 Step 255 derives the exact extra state for an aligned addition with a truncated replay.
+Step 256 uses fresh sites to price an entire spatial map under two replay ownership choices.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -573,6 +574,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 253. [The exact return cost of a shared activation](core/the-exact-return-cost-of-a-shared-activation.pdf) · [TeX](core/the-exact-return-cost-of-a-shared-activation.tex) | Every two linear observations reduce to common and private coordinates. Counting private variations can miss a necessary register. Treating arrivals as independent can waste one. |
 | 254. [When adaptive replay cannot save a register](core/when-adaptive-replay-cannot-save-a-register.pdf) · [TeX](core/when-adaptive-replay-cannot-save-a-register.tex) | On full prime-power additive inputs a compiler can match adaptive replay at the same worst-case state and link budgets. A gate breaks the guarantee. |
 | 255. [The state price of a truncated activation across a matrix join](core/the-state-price-of-a-truncated-activation-across-a-matrix-join.pdf) · [TeX](core/the-state-price-of-a-truncated-activation-across-a-matrix-join.tex) | At full use of the two links, carry sets must admit simultaneous translations. A family of odd two-tap rows needs three states per channel even under joint coding. |
+| 256. [State bounds from one shared activation map](core/state-bounds-from-one-shared-activation-map.pdf) · [TeX](core/state-bounds-from-one-shared-activation-map.tex) | A fresh-site product lower bound survives shared inputs. Reusing an existing high plane helps four downsampling operators but charging a new copy reverses every decision. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

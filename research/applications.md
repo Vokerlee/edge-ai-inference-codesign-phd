@@ -8,6 +8,20 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Who owns the high activation plane
+
+[Map bound](results.md#state-bounds-from-one-shared-activation-map) ·
+[Trained replay](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/4d85ecde59321246e1299576905f43da68da2602/reports/statistics/2026-12-31-spatial-carry/README.md)
+
+With four early and twelve late bits per exact integer output, the first
+MobileNetV2 reduction fits 196 KiB beyond an existing high plane, versus
+over 301 KiB necessary without replay. Buying the high plane just for
+this path costs 784 KiB including carries, against 350 KiB for a completed
+product. All four reductions reverse. In thirteen stride-one controls
+the raw low plane can go directly to a receiver with a dot unit.
+All 2,301,824 integer results agree. This checks an operator interface,
+not a network speedup or a requirement to keep that plane.
+
 ## When two carry values need three states
 
 [Carry alignment](results.md#the-state-price-of-a-truncated-activation-across-a-matrix-join)

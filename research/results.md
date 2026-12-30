@@ -7,6 +7,18 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## State bounds from one shared activation map
+
+[Proof](../notes/core/state-bounds-from-one-shared-activation-map.pdf) · [TeX](../notes/core/state-bounds-from-one-shared-activation-map.tex) ·
+[Trained check](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/4d85ecde59321246e1299576905f43da68da2602/reports/statistics/2026-12-31-spatial-carry/README.md)
+
+Visit the outputs and branch on distinct contributions from inputs not
+yet assigned. All branches correspond to complete maps and all leaves
+differ on an actual output. This supplies a joint state bound for
+overlapping windows, including with a high plane fixed. A joint store
+that must also recover that plane must allocate distinct labels to
+different plane values. No fully varying late addition is required.
+
 ## The state price of a truncated activation across a matrix join
 
 [Proof](../notes/core/the-state-price-of-a-truncated-activation-across-a-matrix-join.pdf) · [TeX](../notes/core/the-state-price-of-a-truncated-activation-across-a-matrix-join.tex) ·
