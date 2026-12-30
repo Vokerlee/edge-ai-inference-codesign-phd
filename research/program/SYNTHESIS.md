@@ -48,6 +48,9 @@ Joint configurations and matrices in independent banks can grow at
 different exponential rates. [Service](history/V5.md#v5-049) depends
 on unfinished answers as well. With one slot a trail recovers a tie.
 With many slots an internal scale boundary can save panel visits.
+[Independent tile visits](history/V1.md#v1-069) can preserve a gap
+through the common input path. With separate inputs the same evidence
+no longer establishes a saving.
 
 ## When does adapting the range help?
 

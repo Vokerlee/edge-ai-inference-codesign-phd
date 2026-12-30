@@ -1,0 +1,189 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\mask}{\mathcal M}
+\title{When output tiles can share a scale obstruction\\
+\large Local column independence and the cost of independent slice selection}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A rank test on an entire matrix can fail on every output tile.
+For instance 128 rows cannot carry 448 independent columns.
+A matrix program may also interleave output tiles instead of
+finishing a visit to a whole matrix~\cite{visits}. We derive a
+sufficient local condition and a bound that allows arbitrary visit
+order. It can be checked using integer inequalities on measured
+weight matrices.
+
+\section{How many dependent trees could matter?}
+
+Use the integer scale model of~\cite{masks}. There are $n=2hb$
+input codes in $2h$ groups of size $b$. A public binary mask
+multiplies each group by one or two before applying an integer
+weight matrix $W$ with entries in $[-7,7]$. Each original code
+can take all values from $-127$ to 127 while the others are held
+fixed for that variation. Two ordinary chunks have $C=hb+s$
+positions each and one scalar gain per partial vector. The
+coefficients are stationary signed bytes. Each position may use
+an arbitrary unary byte map and change source with the mask.
+Outputs must be exact. Put $D=2C-n=2s$.
+
+\begin{theorem}
+Assume every set of at most $k$ columns of the chosen row slice
+is independent, for some $k\ge2$. If
+\[
+             \left\lfloor\frac{2D}{k-1}\right\rfloor < b-3s ,
+\]
+the common balanced partition criterion and the exact joint
+configuration count of~\cite{masks} still hold on this slice.
+\end{theorem}
+\begin{proof}
+For two masks form the graph on two copies of the input coordinates.
+Each occupied slot is an edge between its sources in the two modes
+or a singly attached position. The $T$ tree components without
+single attachments each save one position relative to their vertex
+count. Hence $T\ge2n-2C=n-D$. Each such tree has at least two
+vertices since no column vanishes. The total excess of their
+sizes over two each is at most $2n-2T\le2D$.
+
+A tree whose distinct column labels are dependent has at least
+$k+1$ vertices. It consumes at least $k-1$ of that excess.
+There are therefore at most $\lfloor 2D/(k-1)\rfloor$ exceptional
+trees. The remaining trees use only independent labels internally.
+
+Take a threshold on the change in group exponent. If the two
+nonempty classes are unbalanced, the larger has at least $hb+b$
+coordinates. By the edge cancellation argument in~\cite{masks},
+each nonexceptional tree contains a paired coordinate and any
+such tree entirely from one class needs a compatible slot.
+When one chunk is assigned to each class, count trees using the
+smaller class plus the positions available to the larger. There
+are at most $hb-b+C=n-b+s$ nonexceptional trees. Assigning both
+chunks to one class gives at most $n-b$ such trees. Thus even
+including the exceptional trees gives fewer than
+$n-b+s+(b-3s)=n-D$ trees, a contradiction.
+
+Every nonconstant difference between masks consequently has two
+values with equal multiplicity. Relative to one anchor mask, two
+distinct unordered partitions would give four nonempty intersections
+and a pairwise difference with at least three values. A common
+partition is therefore necessary. The direct construction of
+two matrices for that partition requires no rank condition. This
+recovers the same compatible families and hence the same cover.
+\end{proof}
+
+\section{A check requiring no subset enumeration}
+
+Let $W_I$ be the selected rows. Seek an integer matrix $H$ such
+that $G=H W_I$ is square of order $n$. For each row $i$ let
+$\sigma_i$ sum the largest $k-1$ absolute off-diagonal entries.
+A sufficient certificate is
+\[
+                        G_{ii}>\sigma_i \quad\text{for all }i.
+\]
+Indeed if $W_I z=0$ for a nonzero vector supported on at most
+$k$ coordinates, choose $i$ with largest $|z_i|$. The diagonal
+term in $(Gz)_i$ would have magnitude greater than the sum of
+the other magnitudes. This is impossible. A floating routine may
+suggest $H$. Verification uses only integer arithmetic. Failure
+to find $H$ does not exhibit a dependent set.
+
+\section{Lifting the check to a tiled schedule}
+
+Consider two disjoint coefficient banks. For each output tile $i$
+let $p_i,q_i\ge1$ count the distinct prepared matrices selected
+from its first and second banks. Each matrix is charged to its
+tile. A tile may be visited in any order, with further repeated
+loads. Write $r_i=p_i+q_i$. For a certified set of tiles $I$ let
+$J$ be the required number of joint configurations on those rows.
+When each mask uses the same byte inputs and gains across $I$,
+the chosen pieces concatenate to two matrices. Their tuple of
+indices must cover the masks. Thus
+\[
+               J\ \le\ \prod_{i\in I}p_i q_i
+                  \ \le\ \prod_{i\in I}\left\lfloor r_i^2/4\right\rfloor .
+\]
+Minimizing $\sum_i r_i$ under these inequalities yields a lower
+bound on visits, without a requirement to load complete output
+vectors together. The minimizing numbers may not correspond to
+a realizable assignment. With unrelated byte programs by tile,
+only singleton certificates can be used in this argument.
+
+\newpage
+\section{Reusing trained weights}
+
+Apply the criterion to the two 448 by 448 integer value projections
+in the fixed record~\cite{record}. There are four groups of 112,
+$C=256$, $s=32$, $D=64$. For $k=10$ the exceptional allowance
+is $\lfloor128/9\rfloor=14$, below $112-96=16$. The full matrices
+are invertible. Their observed mask families require respectively
+four and seven joint configurations under the full code-domain
+assumption~\cite{masks}.
+
+Take consecutive output tiles 0, 1, 2 and 3 of lengths 128,
+128, 128 and 64. The frozen check~\cite{test} covered all single
+tiles, pairs and triples. The table lists every successful integer
+witness. Margins are scaled by the chosen multipliers. Only their
+strict positivity matters.
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+Block & Selected tiles & Rows & Minimum $G_{ii}-\sigma_i$\\
+\midrule
+0 & 012 & 384 & 15461\\
+1 & 012 & 384 & 593\\
+1 & 013 & 320 & 6366\\
+1 & 023 & 320 & 6817\\
+1 & 123 & 320 & 679\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The prediction for all triples failed on the first block. The
+stronger prediction for the 128-row tiles failed throughout.
+The minimum numbers satisfying the visit inequalities are
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Constraints used & Block 0 & Block 1\\
+\midrule
+Full matrix alone, shared inputs & 10 & 11\\
+All certified sets, shared inputs & 10 & 12\\
+Individual tiles, unrelated inputs & 8 & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, the second block needs a product of at least seven
+on each triple. Every tile needs at least two visits. With three
+extra visits or fewer some triple receives at most two extras,
+giving a product at most four. One extra visit per tile suffices
+for the inequalities. In the first block the single triple does
+not increase the full-matrix bound. A count of eight in the last
+row merely states that this test no longer separates the ordinary
+program from the two fixed split panels on four output tiles.
+These bounds do not count a change of coefficients generated within
+a visit, shared bank addresses, unused lanes or the quality cost of
+relaxing the requested codes.
+
+\small
+\begin{thebibliography}{4}
+\bibitem{masks} Core note 179, \textit{How many weight configurations
+serve changing activation groups?} Common partitions and mask cover.
+\bibitem{visits} Core note 180, \textit{From scale configurations to panel visits}.
+\bibitem{record} \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/b5512a830e0de49cf26a0a035566a7cb23fcf38f/reports/statistics/2026-12-30-scale-tiling/README.md}{Scale masks and rank witnesses},
+30 December 2026.
+\bibitem{test} \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/8c9ae51ac28ab6e125322d38dadafe712497f646/reports/statistics/2026-12-30-tile-bounds/README.md}{Output tile check, including the integer
+multipliers and failed tests}, 30 December 2026.
+\end{thebibliography}
+\end{document}

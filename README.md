@@ -19,7 +19,8 @@ selects channels to coarsen or omit. [Accumulator or panels](research/applicatio
 compares a boundary change with more resident weights.
 [Mask compatibility](research/results.md#how-many-weight-configurations-serve-changing-activation-groups)
 sets the minimum number of prepared choices. [Panel visits](research/results.md#from-scale-configurations-to-panel-visits)
-depend on how many answers can wait for completion.
+depend on how many answers can wait and which [output tiles](research/results.md#when-output-tiles-can-share-a-scale-obstruction)
+share prepared inputs.
 
 [The stationary test](research/results.md#stationary-matrix-weights-under-live-activation-scales)
 uses dependencies between columns to decide whether changing activation

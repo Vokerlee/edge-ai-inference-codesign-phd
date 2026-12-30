@@ -22,7 +22,8 @@ compete with a reversible scale change inside one accumulator.
 [The catalogue bound](../results.md#how-many-weight-configurations-serve-changing-activation-groups)
 prices both joint and independently selected alternatives.
 [The visit law](../results.md#from-scale-configurations-to-panel-visits)
-relates the number of prepared choices to live storage and reprogramming.
+relates choices to live storage and reprogramming. [A local rank test](../results.md#when-output-tiles-can-share-a-scale-obstruction)
+allows arbitrary tile order when input preparation is shared.
 
 [The stationary argument](../results.md#stationary-matrix-weights-under-live-activation-scales)
 links the family of scales, common activation paths, result count and
