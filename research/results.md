@@ -156,6 +156,29 @@ issues per tile. The dispersed case needs at most four ordinary
 issues per tile. These are counts in the shared-direction model.
 No latency, trained accuracy or unrestricted routing follows.
 
+## Equal activation panels
+
+[Proof](../notes/core/two-destinations-on-the-same-activation-panel.pdf) · [TeX](../notes/core/two-destinations-on-the-same-activation-panel.tex) ·
+[Split construction](#staged-line-programs) · [Service](applications.md#retiled-spatial-service)
+
+Would an ordinary sum suffice if given exactly the same activation
+preparation as the split program? Give it any two of the 52 forms
+per input channel, arbitrary repetitions, omissions, tap coefficients
+and linear recombination across N independent blocks. Require only
+the final affine response. Even that relaxation needs at least
+ceil(163N/6) issues against 26N for two destinations. One block
+requires at least 28 ordinary issues. This comparison permits
+cross-group mixtures excluded by the [input test](#input-variations-after-fusion).
+
+First count scalar products by independently varying groups of
+inputs. The resulting 49N slots alone do not separate the designs.
+Next charge a shared direction when a product must reach an output
+space incompatible with its partner. A connected component argument
+accounts for repetitions and charges at least another 16N/3 slots.
+The proof also gives the transfer conditions for a trained bank.
+Changing the forms, sharing raw pixels, using a purely modular
+identity or allowing final error requires a separate argument.
+
 ## Input variations after fusion
 
 [Proof](../notes/core/pricing-independent-input-variations-at-a-shared-output.pdf) · [TeX](../notes/core/pricing-independent-input-variations-at-a-shared-output.tex) ·

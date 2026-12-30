@@ -1,0 +1,373 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\setlength{\emergencystretch}{2em}
+\title{Two destinations on the same activation panel\\
+\large A lower bound with arbitrary pairing, repetition and cancellation}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A compiler can change the preparation of activations as well
+as the way a matrix engine combines products. To isolate the
+second choice, supply both engines with the \emph{same} menu
+of 52 linear forms per input channel and block. The ordinary
+engine can choose any two entries per issue. They need not
+belong to one transform or even to one block. The only coupling
+is that their sum goes to one spatial direction. We show that
+this coupling alone can cost issues.
+
+\begin{theorem}\label{main}
+On $N$ independent $6\times6$ inputs giving $4\times4$ outputs
+by exact valid $3\times3$ correlation, the panel defined below
+admits $26N$ split issues. Every ordinary program in the model
+below requires at least $\lceil163N/6\rceil$ issues.
+In particular one block needs at least 28 ordinary issues.
+\end{theorem}
+
+\section{Program class and transfer to a trained bank}
+
+Use one input channel first. Collect the outputs of the $N$
+blocks in $Y=\R^{16N}$. A slot reads any one prepared scalar
+$f(x)$ of any block and multiplies it by an arbitrary linear
+form $\ell(w)$ of the nine common taps. A split issue can
+send two slots along separate vectors in $Y$. An ordinary
+issue contributes
+\[
+ u\big(f(x)\ell(w)+f'(x)\ell'(w)\big),\qquad u\in Y .
+\]
+An empty slot is allowed. All choices are static. Linear
+reconstruction may mix every position and block. The inputs
+to the slots may be repeated or omitted, but no new activation
+forms can be generated. Only the sum of all contributions
+must be correct. In particular no transform intermediate
+is specified as an observable result.
+
+For $C$ channels an issue has two slots per channel with
+the same spatial direction in the ordinary case. A split
+issue has two separately directed channel dots. A sufficient
+transfer condition is that one input channel has rank nine
+in the bank of taps across output channels, and each issue's
+spatial direction is common to those output channels up to
+scale. Restrict to that input channel. A fixed right inverse
+synthesizes arbitrary taps from the outputs and turns the two
+scalar coefficients per issue into linear tap forms~\cite{private}.
+The argument uses a real affine identity after removing any
+fixed bias and skip. For the tied integer residual, the
+reachable rounding test of~\cite{tied} gives such an identity
+from exact final codes under its full-box hypotheses.
+A nonlinear or purely modular alternative that has no such
+linear representation is outside the lower bound.
+
+\section{The panel and its independent input groups}
+
+For a six-entry line $x$ define
+\[
+ \begin{array}{lll}
+ E=x_0-x_4,&F=x_5-x_1,&a=x_1-x_3,\\
+ P=x_1+x_2+x_3+x_4,&M=x_1-x_2+x_3-x_4,&b=x_2-x_4 .
+ \end{array}
+\]
+These six forms are a basis: $P,M$ determine the two pair
+sums and $a,b$ the differences. The end entries then follow.
+The long transform reads $E,F,P,M,a,b,a+b$.
+For the output directions let $e_i$ denote unit vectors
+indexed from zero and set
+\[
+ p=(1,1,1,1),\quad m=(-1,1,-1,1),\quad
+ r=(0,1,0,-1),\quad s=(-1,0,1,0),\quad K=\Span(r,s).
+\]
+The following line identity follows by expansion. Each row
+describes the output of the indicated independent input part
+with all other basis coordinates zero, for line taps $w$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Part & Output contribution\\
+\midrule
+$E,F$ & $Ew_0 e_0+Fw_2 e_3$\\
+$P,M$ & $P(w_0+w_1+w_2)p/4+M(w_0-w_1+w_2)m/4$\\
+$a,b$ & $\big((aA+bB)r+(bA-aB)s\big)/2$, $A=w_0-w_2$, $B=w_1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For fixed nonzero $(a,b)$ the last line spans $K$ as taps
+vary, since its determinant in $(A,B)$ is $-(a^2+b^2)$
+before scaling. Its three scalar products use the inputs
+$a,b,a+b$, with tap forms $A,B,A-B$.
+
+The short alternative consists of two adjacent length-four
+strips. Its eight readings, in order, are
+\[
+ x_0-x_2,\ \ x_2+x_1,\ \ x_2-x_1,\ \ x_3-x_1,\ \
+ x_2-x_4,\ \ x_4+x_3,\ \ x_4-x_3,\ \ x_5-x_3 .
+\]
+The first and last are its ends. The second and sixth are
+called the plus pair, the third and seventh the minus pair.
+The fourth and fifth are $-a,b$.
+
+Apply the long transform vertically. Horizontally apply the
+long one to $E,F,a,b$ and the short one to $P,M,a+b$.
+Each vertical coordinate is now a horizontal line. This gives
+$4\cdot7+3\cdot8=52$ available slots. Assigning each once
+with the two-axis line product formulas of~\cite{lines} gives
+the split construction. The same source gives its byte
+bounds and its two 16-bit return implementation.
+
+\paragraph{Independent groups.}
+Use vertical $\otimes$ horizontal order. Put $D=\Span(e_0,e_3)$.
+Within one block the following table partitions the 36 independent
+input coordinates. Every prepared scalar belongs to one group.
+The last column counts required slots before charging their
+shared spatial directions.
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Group & Spatial response space & Groups & Slots per group\\
+\midrule
+Single coordinates of $E,F$ & individual lines in $D\otimes\R^4$ & 8 & 1\\
+Differences of $E,F$ & $e_i\otimes K$, $i=0,3$ & 2 & 3\\
+Entire $P,M$ lines & $p\otimes\R^4$ or $m\otimes\R^4$ & 2 & 8\\
+Joint $a,b$ lines & $K\otimes\R^4$ & 1 & 19\\
+\bottomrule
+\end{tabular}
+\end{center}
+A single coordinate here is one of the four horizontal
+$E,F,P,M$ coordinates in either vertical end line. Its only
+available reading is itself. Its eight target directions
+are the independent vectors $e_i\otimes v$, where $i=0,3$
+and $v=e_0,e_3,p,m$. Refer to these groups as singletons.
+Their span over all blocks is $U$.
+
+\section{Lower bounds before pairing}
+
+A fixed input excites only some available readings.
+The directions of all slots using those readings must
+span every resulting output as $w$ varies. We use this
+necessary condition repeatedly. The claims in this section
+even allow a separate direction for each slot.
+
+\paragraph{Differences of the two ends.}
+In either horizontal difference plane any two of $a,b,a+b$
+can be excited with the third zero. Each such pair must
+cover a two-dimensional response. Summing the three pair
+inequalities counts each slot twice and requires three slots.
+
+\paragraph{Short lines.}
+For either vertical $P$ or $M$, inputs at sites 0 and 5
+separately require the two end readings. Excite sites 0 and 2
+equally with all other sites zero. Only readings 2, 3 and 5
+in one-based order are active. The response is proportional to
+$(w_0+w_2,w_1,w_0,0)$ and has rank three.
+Excite sites 3 and 5 equally. Only readings 4, 6 and 7 are
+active and the response $(0,w_2,w_1,w_0+w_2)$ also has rank
+three. The supports are disjoint, requiring eight slots.
+
+\begin{lemma}
+The two vertical difference lines require at least 19 slots.
+\end{lemma}
+\begin{proof}
+Call the two independent horizontal lines $u,v$. The panel
+contains their long readings and the short readings of $u+v$.
+For each horizontal coordinate $E,F,P,M$ separately, take
+$u,v$ to be scalar multiples of that one basis input.
+For the short transform this excites respectively the first
+end, last end, plus pair or minus pair. Count the two members
+of a pair together. There are three sets of slots for this
+coordinate: the long reading of $u$, that of $v$, and the
+corresponding short set. One can activate any two sets with
+the third zero. Each time the response spans $K$ times the
+specified horizontal direction. Thus each pair needs two
+slots and the three sets together need at least three. In
+case of equality there is one slot per set. Its direction
+lies in that response plane because every active pair spans
+it exactly.
+
+Next take $v=-u$ with only horizontal differences active.
+Choose any two of the three long difference readings,
+setting the third to zero. The response spans $K\otimes K$:
+each axis gives the invertible two-dimensional response
+above, and separable filters span all nine taps. Each of
+the three pairs therefore needs four slots across the two
+long lines. Summing requires six slots. In case of equality
+all three pairs attain four and every such slot has direction
+in $K\otimes K$.
+
+These disjoint tests require $4\cdot3+6=18$ slots.
+Suppose 18 suffice. Both equalities hold. There is no slot
+for the short readings $-a,b$. Each short end, plus pair and
+minus pair has one slot. For a pure horizontal $P$ input
+on $u$ with $v=0$, the long $P$ slot and the short plus
+slot have independent directions in $K\otimes p$. With
+horizontal taps $(1,0,0)$ their two coefficients span the
+two degrees of freedom as the vertical taps vary. In particular
+the short plus coefficient is nonzero for some vertical filter.
+For a pure horizontal $F$ input and these same horizontal taps,
+the output is zero. Independence of its two active directions
+forces the short last-end coefficient to vanish for every
+vertical filter.
+
+Now put $v=0$ and choose $u$ with horizontal $a=1$ and the
+other five coordinates zero. The long difference slots can
+only reach $K\otimes K$. The short first end $E-b$ vanishes,
+and the last end $F+a$ has zero coefficient for these taps.
+Whichever plus reading was chosen, it is $1/2$ or $-1/2$.
+Its nonzero contribution in $K\otimes p$ cannot be cancelled
+by the minus direction in $K\otimes m$ or the long differences,
+since $p,m,r,s$ form a basis. The true answer lies in
+$K\otimes K$. This contradiction excludes 18 slots.
+\end{proof}
+
+\section{The extra cost of a common direction}
+
+So far the total is $(8+6+16+19)N=49N$ slots. Spare slots
+cannot be treated as free choices of direction. We make
+this constraint explicit.
+
+\begin{lemma}\label{spill}
+Let a group require at least $r_0$ slots with arbitrary
+directions, and let its true response lie in a space $Z$.
+If $k$ slots serve the group, the span of their directions
+modulo $Z$ has dimension at most $k-r_0$.
+\end{lemma}
+\begin{proof}
+Restrict to the group's input. The $k$ scalar bilinear
+products span a function space of dimension at least $r_0$.
+Otherwise a subset forming a basis would suffice by changing
+directions. Project the output formula modulo $Z$. Each row
+of the projected direction matrix gives a linear relation
+among these functions, leaving rank at most $k-r_0$.
+\end{proof}
+
+\paragraph{Singleton components.}
+Draw a vertex for each singleton. Connect two whenever one
+ordinary issue takes both its slots from those vertices.
+Self-pairs and repeated edges are allowed. A component with
+$v$ vertices, $h$ internal issues and $e$ other incident
+issues uses $2h+e$ singleton slots. Since its $v$ independent
+target directions must be spanned, $h+e\ge v$.
+Its excess over $v$ slots is
+\[
+                \delta=2h+e-v\ge h\ge v-1.
+\]
+For $v\ge3$ this pays at least $2v/3$ extra slots. Two
+cases need help from the partner outside the component:
+\begin{itemize}
+\item $v=1,\ \delta=0$. One external issue must carry the
+      singleton direction. Charge its other slot $2/3$.
+\item $v=2,\ \delta=1$. Then $h=e=1$. The two issue
+      directions span exactly the two target lines together.
+      The external direction is a nonzero combination of
+      these lines. Charge its other slot $1/3$.
+\end{itemize}
+All other components already pay $2v/3$ or more.
+The charged directions in $U$ have disjoint support in
+the singleton basis since the components are disjoint.
+They are independent. An empty partner slot pays its charge
+directly. It remains to show that charges to any other
+group fit its excess above the preceding lower bounds.
+
+\paragraph{Partners on the short and joint lines.}
+Their response spaces have zero intersection with $U$:
+the vertical factors $p$, $m$ and $K$ each have zero
+intersection with $D$. This remains true across blocks.
+Lemma~\ref{spill} charges a full excess slot for each such
+independent direction.
+
+\paragraph{Partners in an end difference plane.}
+Here $Z=e_i\otimes K$ in a single block. Charged directions
+with support outside the four singletons in this same end
+and block cost a full dimension each modulo $Z$, independently
+of the local charges, by disjoint support. Among purely local
+charges write $d$ for the number costing $2/3$ and $b$ for
+those costing $1/3$. A direction charged $1/3$ can be supported
+on just one of its two vertices. If its support is a singleton,
+count it instead at the higher price. Thus we may assume
+$d+2b\le4$.
+
+In the quotient by $K$, use the images of $e_0,e_3$ as a basis.
+The four images in order are $(1,0)$, $(0,1)$, $(2,2)$ and $(-2,2)$.
+Every two are independent. A nonzero combination supported
+on at most two of the four therefore survives. With $d=0$
+or $1$ the projected rank is at least one whenever a charge
+is present, sufficient for $(2d+b)/3$. With $d=2$ or $3$
+it is at least two, also sufficient.
+
+If $d=4$, four slots in the difference group already have
+the four prescribed singleton directions. Five or fewer
+slots in the group cannot suffice. In fact, among the
+three pairs of difference readings there is a pair using
+at most three slots, by averaging. If it uses $m'$ slots,
+at least $m'-1$ have prescribed directions. The response
+must span the two-dimensional $Z$. For $m'<2$ this fails
+immediately. For $m'=2$ at least one direction survives
+modulo $Z$, and for $m'=3$ at least two independent ones
+survive. In neither case can the span contain $Z$.
+Thus at least six slots are required, giving three excess
+slots against the base of three. This covers $8/3$.
+
+\paragraph{Removing outside directions first.}
+For this end group, apply a linear projection fixing the
+four local target lines and killing the $s'$ independent
+charged directions with outside support. Such a projection
+exists because their outside coordinates have disjoint,
+nonempty supports. It fixes $Z$. Delete the resulting zero
+slots for this restricted group only. The argument for the
+local charges now applies to at most $k-s'$ slots, so
+$k-3\ge s'+(2d+b)/3$ in all cases. This deletion is a proof
+of a lower bound on the incident slots, not a rescheduling
+of their partners.
+
+\paragraph{Conclusion.}
+Every singleton vertex thus forces an additional $2/3$
+slot on average, with no charge paid twice. Counting empty
+slots as part of the issue capacity gives
+\[
+          2I\ \ge\ 49N+\frac{16N}{3}
+                 =\frac{163N}{3}.
+\]
+This proves Theorem~\ref{main}. At $N=12288$ the bound is
+333824 ordinary issues even with costless input delivery.
+The cold split schedule of~\cite{service} finishes in
+330006 modeled ticks under its stated ports and clock.
+The numerical gap applies only at equal tick duration and
+under the indicated output contract.
+
+\section{What the comparison buys}
+
+To reuse the proof, decompose the prepared forms into groups
+on independently excitable inputs. Find sparse probes forcing
+a minimum number of scalar products in each group. Identify
+directions fixed by singly served inputs. Project them modulo
+each possible partner's response space to price incompatible
+pairing. This last step can raise the bound even after every
+pair has been made routable. It depends on the panel.
+
+A compiler that can synthesize new combinations before the
+multipliers has a different menu. The result does not exclude
+the 32-issue alternative~\cite{ordinary}, a different panel,
+joint nonlinear decoding or a map chosen from actual input
+values. It establishes a price of a shared destination on one
+fixed representation, not a device speed estimate.
+
+\begin{thebibliography}{5}
+\bibitem{private} \textit{Pricing independent input variations at a
+shared output.} Core note 142. Probe transfer and mixed directions.
+\bibitem{tied} \textit{When final rounded codes force the entire
+affine map.} Core note 131. Identification from clipped residual codes.
+\bibitem{lines} \textit{Choosing the second convolution transform
+after the first.} Core note 140. The two line transforms.
+\bibitem{service} \textit{Recycling two banks between tile and panel
+orders.} Core note 141. Ports, capacity and timing.
+\bibitem{ordinary} \textit{A single-return construction for dense
+spatial blocks.} Core note 133. An alternative activation menu.
+\end{thebibliography}
+\end{document}

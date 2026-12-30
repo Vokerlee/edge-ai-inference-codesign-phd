@@ -30,11 +30,12 @@ for both favorable and unfavorable revisions.
 
 ## V1
 
-**Answer.** [Isolation](history/V1.md#v1-053) separates returns.
+**Answer.** [Isolation](history/V1.md#v1-053) and
+[fixed forms](history/V1.md#v1-056) price returns.
 [Dense](history/V1.md#v1-054) ties change under
-[staged retiling](history/V1.md#v1-055).
+[retiling](history/V1.md#v1-055).
 [A sum](history/V1.md#v1-052) beats one observation.
-[Unresolved maxima](history/V1.md#v1-051) fix a packet alphabet.
+[Maxima](history/V1.md#v1-051) fix an alphabet.
 [Releases](history/V1.md#v1-050) price a second return.
 [Joint coding](history/V1.md#v1-049) prices side memory.
 
@@ -57,9 +58,9 @@ admit a packing test.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Fusion and routing.
+**Missing.** Free transforms.
 
-**Reviewed through.** [V1-055](history/V1.md#v1-055).
+**Reviewed through.** [V1-056](history/V1.md#v1-056).
 
 ## V2
 

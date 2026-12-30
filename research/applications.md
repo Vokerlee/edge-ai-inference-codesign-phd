@@ -31,6 +31,12 @@ ordinary bound is 276480. This is a symbolic replay with
 a designed integer residual and reused operand ranges.
 It establishes no hardware speedup or population of real requests.
 
+For a different control, fix [the same activation panel](results.md#equal-activation-panels)
+on both sides and allow joint linear reconstruction across independent
+blocks. The ordinary lower bound becomes 333824 issues, leaving 3818
+ticks if clocks are equal. Neither ordinary class contains the other.
+These two margins cannot be added.
+
 ## Tolerance at the residual output
 
 [Rank test](results.md#tolerant-filter-rank) ·

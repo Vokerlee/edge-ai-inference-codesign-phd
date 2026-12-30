@@ -145,23 +145,23 @@ need timely ports and live sums elsewhere.
 [routes](history/V2.md#v2-189), [products](history/V4.md#v4-029),
 [outputs](history/V2.md#v2-193) and [widths](history/V4.md#v4-031).
 [Placement](history/V3.md#v3-021) depends on [readers](history/V3.md#v3-022),
-[aggregation](history/V5.md#v5-027), [fusion](history/V2.md#v2-194)
+[sums](history/V5.md#v5-027), [fusion](history/V2.md#v2-194)
 and [timing](history/V1.md#v1-047).
 [Early work](derivations/early-matrix-work.md) trades
 [repair](history/V2.md#v2-195) for [service](history/V5.md#v5-029).
 [Early filtering](history/V2.md#v2-198) can lose after
 [padding](history/V4.md#v4-033) or [caching](history/V3.md#v3-027).
 [Releases](history/V1.md#v1-050) and [scale](history/V5.md#v5-034)
-price grouped rows. [Replay](history/V3.md#v3-028) challenges
+price rows. [Replay](history/V3.md#v3-028) challenges
 [fusion](history/V2.md#v2-199). A [sum](history/V1.md#v1-052)
 can improve [mixing](history/V2.md#v2-200) yet lose on
 [finite words](history/V3.md#v3-029).
 
-[Isolated tiles](derivations/spatial-decision.md) separate even with
+[Isolation](derivations/spatial-decision.md) separate even with
 [slack](history/V3.md#v3-031) for stationary filters.
-[Dense blocks](history/V1.md#v1-054) can tie.
-[Retiled stages](history/V1.md#v1-055)
-separate on independent blocks.
+[Dense tiles](history/V1.md#v1-054) can tie.
+[Retiling](history/V1.md#v1-055) and
+[equal panels](history/V1.md#v1-056) separate independent blocks.
 
 **Basis.** [Coupled errors](history/V2.md#v2-171),
 [service](history/V2.md#v2-184),
@@ -171,7 +171,7 @@ separate on independent blocks.
 [design](derivations/graph-to-precision-design.md),
 [cost](../../notes/core/price-of-generality.tex),
 [scope](derivations/price-of-generality.md),
-[representatives](../../notes/supporting/graphs-preserving-resource-requirements.tex),
+[graphs](../../notes/supporting/graphs-preserving-resource-requirements.tex),
 [quantifiers](history/V2.md#v2-002),
 [certificate](METHODS.md#certifying-choices-for-the-family) and
 [causality](METHODS.md#when-one-graph-can-represent-another-in-a-device-comparison).

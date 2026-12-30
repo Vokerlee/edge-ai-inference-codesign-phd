@@ -50,7 +50,10 @@ on one block. The [cold schedule](research/applications.md#retiled-spatial-servi
 fits both stores after bank reuse and needs a wider final sink.
 [A final-output test](research/results.md#input-variations-after-fusion) allows
 branch cancellation and limits the claim by input routing.
-Unrestricted fusion remains open.
+With [the same prepared inputs](research/results.md#equal-activation-panels)
+both programs may mix freely across independent blocks. One
+ordinary output requires at least 28 issues for one block.
+Changing the input representation remains a separate option.
 For isolated tiles [changing the array shape](research/results.md#array-shape-and-input-reuse)
 can fail even with a cache. Two independent blocks then match the paired control.
 
