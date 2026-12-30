@@ -6,6 +6,8 @@
 
 [Tiling](results.md#the-exact-tiling-cost-of-two-changing-activation-scales)
 prices a change of activation scale when the receiver adds partial vectors.
+[Four groups](applications.md#four-moving-groups-in-a-value-projection)
+separate execution of given codes from final logit error.
 [Stationary weights](results.md#stationary-matrix-weights-under-live-activation-scales)
 turn compatibility across inputs into a rank and cycle test. The
 [vector alternative](applications.md#one-signed-addition-per-shared-coordinate)

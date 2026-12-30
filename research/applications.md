@@ -8,6 +8,38 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Four moving groups in a value projection
+
+[Report and frozen predictions](https://github.com/Vokerlee/tensor-inference-experiments/blob/b5512a830e0de49cf26a0a035566a7cb23fcf38f/reports/statistics/2026-12-30-scale-tiling/README.md) ·
+[Tiling law](results.md#the-exact-tiling-cost-of-two-changing-activation-scales)
+
+The two trained TinyViT value matrices have 448 independent columns.
+A token chooses between two steps separated by a factor of two for
+each of four 112-channel groups. Each of 16 windows contains a pair
+of masks differing on one group. Absorb the unchanged factors into the
+columns. The lower bound excludes two ordinary 256-byte chunks for a
+stationary program serving the full domain of those masks. It does not
+exclude a lookup specialized to the observed inputs.
+
+Three ordinary chunks suffice for all masks. Let a, b, c, d be the
+four gains in {1, 2}. The first two chunks scale by a/2 and b/2 and
+double their own weight columns. The third uses c unchanged. For
+each fourth-group code q, place u and v in the first two chunks with
+weight multipliers 1 and 3. Require a u + 3 b v = 2 d q. All 4,080
+scalar cases passed using signed bytes. This uses 560 positions and
+can widen the four-bit weights. Two chunks with a shift inside each
+use 448 positions. The counts correspond to 12 and 8 matrix issues at
+128 output lanes, before charging the new scale path.
+
+Independent ordinary steps per pair of quarters change the answer.
+At fixed integer weights the shifted grouping increases squared logit
+error by 46.6% in the first block and decreases it by 20.6% in the
+second against the best pairing. Against original floating logits the
+best ordinary pairing wins in both. The cross term with the weight
+error explains the second reversal. Reject a general quality argument
+for the split here. The inputs have no task labels and the counts
+are not execution times.
+
 ## When two reduction chunks stop fitting
 
 [Tiling law](results.md#the-exact-tiling-cost-of-two-changing-activation-scales)

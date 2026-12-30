@@ -6,18 +6,18 @@
 
 ## Current decision
 
-- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Does the exact tiling obstruction occur on trained projections and does removing it help the consumer?
-- **Known.** [Two chunks](../applications.md#when-two-reduction-chunks-stop-fitting) can fail at intermediate group sizes despite arbitrary input placement. [Output support](../results.md#the-price-of-mixing-stationary-matrix-results) depends on decoder access. A structural gap alone cannot justify a device.
-- **Next.** On the two retained TinyViT value matrices, check rank, observed shift patterns and downstream error against independent per-chunk scales with free static pairing. Freeze the prediction before checking. Count matrix input capacity separately from issue time.
-- **Stop.** A missing pair limits the application to a domain guarantee. Reject an accuracy argument if the ordinary control ties or wins. Keep the general theorem either way.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). What is the least precision that software must surrender to avoid another reduction chunk?
+- **Known.** [Trained scale grouping](../applications.md#four-moving-groups-in-a-value-projection) confirms an exact capacity gap. The stronger quality prediction failed. A second scale path must compete with a program that can relax selected codes.
+- **Next.** Derive a joint price for coarsening, dropping channels and extending input capacity. Demand a constructive upper bound and a matching converse against free reassignment. Connect the choice to the downstream reader.
+- **Stop.** A surrogate loss is not final quality. If the certificate only covers one type of relaxation, state the strongest counterexample outside it.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Two-scale tiling is exact. | Establish practical reach. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Routing and scale count interact. | Check consumer impact. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | The RGB prediction missed. | Test scale routing. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Two-scale tiling transfers. | Price the loss. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Recovery depends on routing. | Include relaxed codes. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Scale fit predicted, quality missed. | Compare final quality. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Four joint returns can replace six. | Check transfer. |
 | [V5 · Application](ASSESSMENT.md#v5) | Graph cuts can price two scales. | Validate full service. |
 

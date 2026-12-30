@@ -26,8 +26,8 @@ can fail to reduce traffic.
 all pairs fitting. The [routing law](../results.md#routing-and-retention)
 prices binary queries.
 [Early observations](../results.md#score-observations) cost work.
-[Limited reads](history/V1.md#v1-032) can require more state than
-the source. See [earlier information bounds](history/V1.md).
+[Limited reads](history/V1.md#v1-032) can exceed source size.
+[Earlier bounds](history/V1.md).
 
 **Basis.** [Partial reads and joint error](../results.md#collective-error),
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex),
@@ -36,7 +36,8 @@ the source. See [earlier information bounds](history/V1.md).
 [late receiver](history/V2.md#v2-099) and
 [causal reserve](history/V2.md#v2-158).
 
-**Defense impact.** [Shared inputs](history/V1.md#v1-037) give
+**Defense impact.** [Scale grouping](history/V3.md#v3-039) needs a fixed
+reference. [Shared inputs](history/V1.md#v1-037) give
 an exact price of early control. [Parity](history/V3.md#v3-013) filters fixed columns.
 [LTX](history/V3.md#v3-014) needs no guard.
 [TinyViT](history/V3.md#v3-032) uses two sums. The

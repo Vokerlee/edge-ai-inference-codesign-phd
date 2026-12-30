@@ -12,6 +12,9 @@ derivation collections remain reference material, not required startup reading.
 [The tiling condition](../results.md#the-exact-tiling-cost-of-two-changing-activation-scales)
 connects the code range and group sizes to the number of partial vectors.
 It holds even if the program can reassign every input slot.
+[The trained test](../applications.md#four-moving-groups-in-a-value-projection)
+confirms the predicted obstruction. Independent paired scales still win
+against the floating reference on both blocks.
 
 [The stationary argument](../results.md#stationary-matrix-weights-under-live-activation-scales)
 links the family of scales, common activation paths, result count and
