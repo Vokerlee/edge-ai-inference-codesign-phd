@@ -7,6 +7,18 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Sharing raw sites across locally quantized windows
+
+[Proof](../notes/core/sharing-raw-sites-across-locally-quantized-windows.pdf) · [TeX](../notes/core/sharing-raw-sites-across-locally-quantized-windows.tex) ·
+[Application](applications.md#one-raster-through-the-last-scale) · [Decision](program/derivations/spatial-decision.md#what-survives-on-one-image)
+
+Local scales can separate the logical uses of one site. Forward raw
+values before rounding. For two readers with extra reads on the first
+tile of each row, sum the extras only if their start phases coincide.
+Otherwise charge the larger one. This source test assumes no other
+prefetch. The construction also prices local conversion, delayed skip,
+banking and scale delivery for a proposed residual operation.
+
 ## When accuracy forces a loss of window reuse
 
 [Proof](../notes/core/when-accuracy-forces-a-loss-of-window-reuse.pdf) · [TeX](../notes/core/when-accuracy-forces-a-loss-of-window-reuse.tex) ·

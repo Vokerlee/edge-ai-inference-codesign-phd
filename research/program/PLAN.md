@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a continuous residual block meet the output deadline when it must choose the local scales and recover the same skip codes?
-- **Known.** [Minimax selection](../results.md#when-accuracy-forces-a-loss-of-window-reuse) can force the [final-code obligation](../applications.md#when-clipping-preserves-the-overlap-bound). The earlier schedule starts with separately stored, already coded patches. It does not answer this question.
-- **Next.** Price aligned reads of one image, the ring and bank accesses, selector timing, code generation, skip reassembly and output storage. Compare implicit im2col, ordinary transformed programs and the two-result path at the same numerical contract.
-- **Stop.** A modeled deadline can support a restricted design recommendation. Record any new port or cost and preserve the unrestricted fused alternative. Do not equate worst-case correctness with typical model quality.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Does the separation depend on prescribing the activation panel?
+- **Known.** [One raster](../applications.md#one-raster-through-the-last-scale) closes the service argument at 330033 ticks. The ordinary bound of 331776 uses 52 fixed readings. With unrestricted linear forms the current bound is insufficient.
+- **Next.** Give the ordinary compiler free spatial input forms, including combinations across tiles. Characterize which sets of common output directions can span the tap response with two forms per input channel per issue. Seek a lower bound or an ordinary construction, retaining the rank and output tests.
+- **Stop.** Identify the obstruction that survives this relaxation or state exactly where it fails. Distinguish representability over the reals from executable byte programs. No further trace on the same panel can address the gap.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Exact codes can expose overlap. | Allow different input programs. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Activation error can force lost reuse. | Close the service argument. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Error separates arithmetic from reads. | Test other input bases. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Scale fit predicted, quality missed. | Compare final quality. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Two banks change the catalogue. | Check competing realizations. |
-| [V5 · Application](ASSESSMENT.md#v5) | Two arms meet the handoff. | Include scales and raw image. |
+| [V5 · Application](ASSESSMENT.md#v5) | One raster meets the deadline. | Test compiler alternatives. |
 
 ## From a fixed issue count to a device choice
 

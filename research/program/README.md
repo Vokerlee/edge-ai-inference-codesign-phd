@@ -22,6 +22,8 @@ extend the result to clipped residual codes on seven banks.
 forces the hard scale map even under joint selection. The
 [product threshold](../applications.md#when-a-common-scale-is-too-coarse)
 uses the earlier [filtering model](../../notes/core/window-dependent-quantization-and-minimal-filtering.pdf).
+[The raster construction](derivations/spatial-decision.md#what-survives-on-one-image)
+separates input reuse from code reuse and includes the last tag.
 
 ### What can replace a second weight preparation?
 

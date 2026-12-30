@@ -157,7 +157,7 @@ jointly.
 
 ## V5
 
-**Answer.** [Inward paths](history/V5.md#v5-050) fit.
+**Answer.** [One image](history/V5.md#v5-051) feeds [two arms](history/V5.md#v5-050).
 [Visits](history/V5.md#v5-049) depend on storage.
 [One word](history/V5.md#v5-048) can rescale.
 [Cuts](history/V5.md#v5-047) price rows.
@@ -189,6 +189,6 @@ can hide [costs](history/V5.md#v5-033).
 [Scores](history/V5.md#v5-038) may force links.
 [History](history/V5.md).
 
-**Missing.** Test overlap and downstream quality.
+**Missing.** Free input forms and model quality.
 
-**Reviewed through.** [V5-050](history/V5.md#v5-050).
+**Reviewed through.** [V5-051](history/V5.md#v5-051).

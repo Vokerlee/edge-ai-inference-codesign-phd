@@ -20,12 +20,9 @@ has been measured.
 
 ## The claim to defend
 
-For one integer graph the final acceptance condition alone
-can force a linear matrix operator. Its window geometry then
-bounds the time of an entire class of ordinary linear programs.
-A paired interface can meet a deadline below that bound, subject
-to explicit request, arithmetic and service conditions. The
-condition can be tested before committing to that design.
+The observable codes can force an affine map. Its window
+geometry then constrains ordinary programs. Check arithmetic,
+demand and delivery before requiring another return.
 
 ## One decision from graph to machine
 
@@ -120,20 +117,10 @@ cannot yield a lower bound greater than
 
     k + ceil(min(36, 9(16−k))/2) ≤ 30.
 
-For k ≤ 12 the expression is k+18. Above 12 the lost column
-capacity outweighs every additional erased direction. With
-B independent blocks the same ceiling is 30B by replacing
-36 and 16 by 36B and 16B. Even granting the best projected
-dimension, this route cannot prove a strict separation from
-32B paired issues.
-
-The ceiling concerns this proof step. Dependent directions
-may erase more than k issues. Several projections may impose
-incompatible constraints on one program, as in the
-[single-patch proof](../../../notes/core/how-many-independent-returns-does-a-convolution-need.pdf).
-Either effect, a bound on legal operands, or a constructive
-ordinary program can change the decision. A search over
-single projections without an additional constraint cannot.
+Replacing 36 and 16 by 36B and 16B gives a ceiling of 30B
+for B blocks, below the original target of 32B. Extra erasures,
+operand bounds or [simultaneous constraints](../../../notes/core/how-many-independent-returns-does-a-convolution-need.pdf)
+can change this ceiling.
 
 ## A constructive answer for full blocks
 
@@ -161,15 +148,9 @@ Two odd-residue fields give 26 issues per block. An ordinary
 staged program needs at least 30. The former 32-issue
 program is a valid member of that competing class.
 
-The distinction matters in a compiler that lowers one axis
-at a time into independent real or complex line results.
-No intermediate store is required for the lower bound.
-Arbitrary fusion across those results is a stronger baseline.
-The general lower bound there is 23, so the 26-issue program
-alone cannot justify adding a hardware capability. Even the
-staged claim weakens if successive requests share inputs.
-Price the transforms, weights, buffers and reconstruction
-before using the counts for a deployment decision.
+The staged bound requires distinct real or complex line results
+even without an intermediate store. With free fusion the lower
+bound drops to 23 for one block. Shared inputs can also weaken it.
 
 [The corresponding schedule](../../applications.md#retiled-spatial-service)
 fails on the previous final sink. With five front and five back
@@ -208,17 +189,36 @@ The last two relaxations have separate proofs. Eight banks admit
 the split byte inputs. The smallest certified margin here is 1770
 ticks. No measured chip speed follows.
 
+## What survives on one image?
+
+The relevant quantity is the number of distinguishable uses of a
+site. Physical storage and arithmetic can give different answers.
+
+1. [Peak-relative reconstruction](../../results.md#when-accuracy-forces-a-loss-of-window-reuse)
+   can force a map with different steps at every incident patch.
+   [Integer probes](../../results.md#how-local-quantization-changes-spatial-reuse)
+   recover the affine dimension lost by treating a shared site as one code.
+2. [Final rounding](../../results.md#identifying-overlapping-patches-through-final-residual-codes)
+   preserves this test on seven stored banks in the proposed graph.
+   With the same 52 input forms the pooled ordinary lower bound and
+   the word bound with quotas therefore hold on one continuous input.
+3. [Two inward paths](../../results.md#choosing-the-matrix-cut-from-the-readers)
+   implement the required matrix handoff. [Raw forwarding](../../applications.md#one-raster-through-the-last-scale)
+   reuses physical sites before either scale is applied to the copy.
+   The 26-issue rate survives. Completion including tags costs
+   330033 ticks, leaving 1743 against the pooled issue lower bound.
+
+The extra return is sufficient here. Its necessity under a compiler
+that can change the input forms does not follow. A narrow deadline
+margin also makes the clock and the converter material to adoption.
+
 ## Decision
 
-Retain the separation for isolated requests. Withdraw a strict
-issue-count rationale for the four-tile paired schedule on any
-union of admitted full blocks. This is stronger than failure of
-a sufficient mask test. An explicit ordinary program ties the
-reference even with unchanged final codes. For the retiled program,
-retain a strict comparison on independent blocks with either
-staged evaluation or the same prepared inputs. Within the latter
-class the real proof tolerates flexible channel packing. Keep
-the quota for the binary result. A compiler changing the input
-representation and fusing the computation may escape both classes.
+Retain the isolated comparison and withdraw it for unions of
+full blocks at the old price of 32. For 26, keep the staged
+comparison on independent blocks and the fixed-panel comparison
+above. Keep channel quotas for the word result. Free fusion
+with new activation forms may escape both classes.
+
 The deployment question now turns on demand for the representation
 and on simultaneous constraints from other readers.

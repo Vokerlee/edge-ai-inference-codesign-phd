@@ -40,6 +40,9 @@ even for a selector with full input access. In the small-window
 filter model the first possible product saving has a sharp error
 threshold. In the matrix model the conclusion still depends on
 allowed input forms. A uniform absolute bound can reverse it.
+[Raw sharing](history/V5.md#v5-051) still reduces memory traffic
+even when separate rounding is compulsory. Staggering row starts
+makes the two readers fit one port on the proposed block.
 
 ## When does weight reuse constrain the activation path?
 
