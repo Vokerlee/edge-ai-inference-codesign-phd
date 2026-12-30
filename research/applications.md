@@ -8,6 +8,17 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Why an area bound can still be insufficient
+
+[Linear penalty](results.md#a-linear-penalty-for-local-convolution-fields)
+
+Even decoding the entire image together cannot spread just one
+extra issue over arbitrarily many tiles. For 1024 by 1024 outputs
+the mixed lower bound still guarantees only four extra issues
+over the paired program. Do not select hardware from this
+coefficient. Consider a different interface that changes how
+many independent partial sums can traverse a return word.
+
 ## A footprint shared by strips and squares
 
 [Retiling proof](results.md#a-convolution-connection-after-rectangular-retiling)

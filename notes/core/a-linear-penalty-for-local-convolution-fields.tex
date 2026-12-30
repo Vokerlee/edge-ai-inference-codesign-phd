@@ -1,0 +1,385 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+
+\newcommand{\spa}{\operatorname{span}}
+\newcommand{\PP}{\mathcal P}
+\title{A linear penalty for local convolution fields\\
+\large Why a single spare return cannot serve an entire image}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A strict deadline can distinguish two devices even if they differ
+by just one issue per image. That would be a weak reason to change
+a matrix interface. We show that the extra work in the rectangular
+tiling problem of~\cite{tile} grows at least linearly with image
+area. The explicit constant is conservative. It rules out a
+vanishing penalty but is much too small to justify a speedup
+claim. The argument allows arbitrary real output routing and
+the use of many more scalar multiplications than a minimal
+convolution algorithm.
+
+\section{Problem and result}
+
+A request is a $2\times2$ square of outputs for a dense
+$3\times3$ cross-correlation with $C$ input channels.
+It reads a $4\times4$ input tile. Work over the reals.
+The image of the input under the map to linear responses
+from taps to outputs is a space $S$ of dimension $16C$.
+One matrix issue supplies up to $2C$ products and has one
+common output direction $d$. A slot contributes a tensor
+$d\otimes u$ where $u$ is a tap form. The slot reads just
+one request. Its input function may be nonlinear.
+For each request, the tensors belonging to it must span
+a space containing its own response space. This necessary
+condition alone will suffice. Slots from different requests
+may share an issue, including for cancellation.
+
+\begin{theorem}\label{th:main}
+For $m$ squares in independent output spaces, the number $M$
+of issues satisfies
+\[
+                        M\ge (9+1/2920)m .
+\]
+The bound is uniform in $C$. The term beyond nine cannot
+be amortized to zero even by decoding all issue results jointly.
+\end{theorem}
+
+We first quantify how much of a single response nine issues
+must miss. We next show that making the output spaces overlap
+has an unavoidable cost even when their relations are global.
+Together these bounds control the rate.
+
+\section{Square geometry and a rank deficit}
+
+Use $\PP_j$ for polynomials of degree at most $j$ in each of two
+variables. The output tests are $H=\PP_1$ and the single-channel
+taps are $W=\PP_2$. The square response has the form
+$\sum_c x_c(fw_c)$ on test $f\in H$ and taps $w\in W^C$,
+with independent $x_c\in\PP_3^*$. Recall three facts proved by
+polynomial multiplication in~\cite{tile}.
+\begin{itemize}
+\item In a subspace of $r=0,1,2,3,4$ output dimensions at most
+$a(r)C$ response dimensions are supported, where
+$a=(0,1,4,7,16)$. Indeed restricting tests to its annihilator
+leaves rank at least $(16-a(r))C$.
+\item Two independent output directions form a \emph{good pair}
+if killing them leaves rank $14C$. Otherwise it leaves $12C$
+and they lie on one ruling of the rank-one matrices. Here a
+ruling is the two-dimensional space of matrices with a common
+left or a common right factor. To see the classification, the
+two remaining tests have a common factor exactly when they
+form that factor times the full linear space in the other
+variable. Their annihilator then has the same fixed-factor
+description in dual coordinates.
+\item For any space $B$ of tap forms, the part of $S$ using
+only $B$ has dimension at most $(16/9)\dim B$. This is the
+leading-monomial expansion bound for the shifts of a
+$3\times3$ grid.
+\end{itemize}
+
+\begin{lemma}\label{lem:deficit}
+Let $L$ be spanned by at most nine issues using at most $2C$
+tap forms per direction in the four-dimensional output space.
+Then $16C-\dim(S\cap L)\ge C/4$.
+\end{lemma}
+\begin{proof}
+Pad to nine issues with zero slots if necessary. Suppose a
+space of dimension $b<C/4$ supplements $L$ to cover $S$.
+The directions must span all four outputs, since losing one
+test costs $9C$ dimensions. Killing any good pair leaves seven
+issues plus that supplement to cover $14C$. No third issue
+can vanish in this projection. Each surviving issue therefore
+has tap dimension at least $2C-b$, and its tensors lie in
+the projected response space up to codimension at most $b$.
+Indeed all seven and the supplement span at most $14C+b$.
+
+There must be three pairwise good directions. Otherwise a
+rank-two direction, good with every independent direction,
+would leave only mutually bad directions besides its own line.
+These span at most a ruling or a single line, insufficient for
+four dimensions. If all directions have rank one, regard each
+as an edge between its left and right factor lines. With no
+matching of size three the edges are covered by at most two
+vertices. For completeness, from unmatched left vertices of
+a maximum matching follow unmatched edges to the right and
+matched edges back. Unreached left and reached right vertices
+cover all edges, one vertex per matched edge since no augmenting
+path exists. Thus two rulings cover the directions. They must be
+disjoint except at zero to span four dimensions. Killing either
+leaves $12C$ to cover, requiring at least six issues on the
+other, impossible on both sides.
+
+A pairwise good triple is independent by the no-third-issue
+observation. Choose a fourth direction $d$ completing a basis.
+Kill each pair of the triple in turn. The test $f$ annihilating
+the killed pair and $d$ is unique up to scale. In that projection,
+a tensor of the fourth issue belonging to the projected response
+has a tap form vanishing on $(fH)^C$. Indeed take a surviving
+test $g$ with $d(g)=1$. Commuting $g(fh)=f(gh)$ for $h\in H$
+proves this separately on every channel.
+
+These three tests span $\ker d$. After all three restrictions
+at least $2C-4b$ dimensions of the fourth issue's tap space
+remain. Yet $(\ker d)H$ has dimension at least eight in $W$.
+In the two normal forms of~\cite{tile}, $\ker d$ is spanned
+by $X,Y,XY$ or by $1,X+Y,XY$. Multiplication by $H$ covers
+all but the constant monomial in the first case and all nine
+in the second. At most $C$ tap dimensions remain, contrary to
+$2C-4b>C$.
+\end{proof}
+
+\section{How many internal directions are needed}
+
+Now let the squares be embedded injectively in subspaces
+$V_i$ of a common output space $Z=\sum_i V_i$. Denote their
+response spaces by $S_i$. Select for each square an independent
+subset of its slot tensors spanning its original tensor span
+$T_i$. Write $\dim T_i=(16+u_i)C$. The excess $u_i\ge0$
+obeys
+\[
+               \sum_i u_i\le 2(M-8m).
+\]
+Call a direction internal to $i$ if it belongs to $V_i$ and is
+nonzero. Let $p_i$ count distinct internal lines among all issues,
+regardless of which squares their slots read.
+
+Let $t_i C$ be the dimension lost from $T_i$ on intersecting
+it with $V_i\otimes(W^C)^*$, and $v_i=u_i-t_i\ge0$.
+Contract with a generic output functional vanishing on $V_i$
+and nonzero on all exterior directions. The tap forms of the
+exterior slots for $i$ therefore span a space of dimension at
+most $t_i C$. In reconstructing $S_i$ from internal and exterior
+slots, the internal slots alone must span at least
+$(16-16t_i/9)C$ dimensions. Indeed modulo that exterior tap
+space the response loses at most $(16/9)t_i C$ dimensions.
+Within any $r$ internal output dimensions the selected internal
+slots number at most $(a(r)+v_i)C$, by intersection with $S_i$.
+The bound for a good pair improves to $(2+v_i)C$.
+
+\begin{lemma}\label{lem:lines}
+For each square $p_i+3u_i\ge10$. If $u_i\le2$ then $p_i\ge9$,
+and if $u_i\le1$ then $p_i\ge10$.
+\end{lemma}
+\begin{proof}
+Drop the index. The preceding counts give
+$16\le p(1+v)+16t/9\le p+\max(p,16/9)u$.
+For $p\ge2$ this gives $p+3u\ge p+48/p-3>10$.
+Smaller $p$ satisfy the conclusion directly.
+
+Any eight distinct internal lines together carry at most
+$(8+4v)C$ selected slots. If five or more lie on a ruling,
+the ruling carries at most $(4+v)C$, and the other three
+at most $3(1+v)C$. Otherwise match two copies of the eight
+lines using only good pairs. To check the matching condition,
+suppose a set $A$ has fewer neighbors than its size and put
+$B$ equal to the complement of its neighbors. Then
+$|A|+|B|>8$, with no good pair across $A,B$. If two distinct
+lines belong to both, every line in the union lies on their
+common ruling, giving total size at most eight counting both
+sets. If just one belongs to both, the union is all eight and
+all must lie on the two rulings through that line. These contain
+at most seven distinct listed lines. A rank-two line cannot
+belong to both unless both sets are singletons. This proves
+the matching condition by the same alternating-path argument
+as above. Summing the eight good-pair bounds counts every
+line twice.
+
+For $p\le8$ pad by unused lines. Then
+$16\le 8+4v+16t/9$. If $u\le2$, equality requires $t=0$ and
+$v=2$. All selected tensors would then be internal and number
+$18C$, exceeding the $16C$ bound on eight lines. For $p=9$
+add one more line to obtain $16\le9+5v+16t/9$, impossible
+at $u\le1$.
+\end{proof}
+
+\section{Charging relations among outputs}
+
+Let $R=4m-\dim Z$, the dimension of relations among the
+embedded output spaces. For now suppose every nonzero issue
+direction belongs to at least one $V_i$. Delete empty and zero
+directions. Group the squares by repeatedly merging groups with
+intersecting spans until distinct group spans meet only at zero.
+This does not require the group spans to be in direct sum.
+Every issue belongs to exactly one group by direction.
+
+For one group of $g$ squares put
+\[
+ r=4g-\dim\sum_{i\text{ in group}}V_i=g-1+\Delta,\qquad
+ k=8g+s,\qquad U=\sum_{i\text{ in group}}u_i ,
+\]
+where $k$ counts the group's issues. Each merge adds at least
+one relation, so $\Delta\ge0$. The slot counts $U$ include
+products in \emph{other} groups' issues too.
+
+\begin{lemma}\label{lem:charge}
+If $s>0$ and $U\le2s$, then $s+(19/20)r\ge g$.
+\end{lemma}
+\begin{proof}
+First suppose $\Delta=0$. Each merge identifies just one
+dimension. Thus at most one distinct issue line can be counted
+on both sides of a merge. Hence $\sum p_i\le k+g-1=9g+s-1$.
+Lemma~\ref{lem:lines} gives $10g\le9g+s-1+6s$, or $g+1\le7s$.
+For $s\ge2$ this implies the claim. For $s=1$ the claim holds
+if $g=1$. Otherwise $U\le2$ implies every $p_i\ge9$ and at least
+one $p_i\ge10$, contradicting $\sum p_i\le9g$.
+
+Suppose $\Delta\ge1$. Let $r_i$ count the dimensions spanned
+inside $V_i$ by its intersections with other individual images.
+We need the bound
+\begin{equation}\label{eq:local}
+              \sum_i(r_i-1)_+\le r+\Delta-1
+              \quad\text{if some $r_i>1$.}
+\end{equation}
+To see this, for any nonempty subset $A$ of the group its
+internal relation dimension is at most $|A|-1+\Delta$.
+This follows inductively down the merge tree. A split occupied
+on both sides adds at most the dimension of that merge's
+intersection, and each excess above one is charged at most once.
+Represent each shared vector by a two-component relation.
+Choose a basis of their span from those relations. For the set
+$A$ of indices with $r_i>1$, at most $r$ basis members contribute
+one component in $A$, and at most $|A|-1+\Delta$ can contribute
+a second, since they are supported entirely in $A$. Subtract
+$|A|$ to get~\eqref{eq:local}. If $A$ is empty the same
+inequality is immediate in this case.
+
+Let $k_i$ count issues internal only to $i$. They are disjoint.
+Put $d_i=15-5(r_i-1)_+\le16-a(r_i)$. Internal slots on shared
+directions contribute at most $(a(r_i)+v_i)C$ dimensions.
+The remaining internal slots contribute at most $k_i(1+v_i)C$.
+The exterior tap bound now gives
+\[
+ d_i\le k_i+(k_i+1)v_i+16t_i/9,\qquad
+ k_i\ge d_i-17u_i .
+\]
+For the last inequality it suffices to consider $k_i<d_i\le15$.
+Summing and using~\eqref{eq:local} gives
+\[
+  8g+s\ge \sum_i k_i\ge 10g-10(\Delta-1)-34s .
+\]
+Thus $2g\le35s+10(\Delta-1)$, implying
+$g\le20s+19(\Delta-1)$ as required.
+\end{proof}
+
+\begin{lemma}\label{lem:relation}
+If every issue direction belongs to some individual image,
+then $M-9m+R\ge R/20$.
+\end{lemma}
+\begin{proof}
+Induct on $m$ starting with the empty family. Since
+$\sum U\le2\sum s$ over groups, if any group has positive $s$,
+some positive group has $U\le2s$. Quotient by that group's
+span. All other images stay injective, since their group spans
+meet the removed span only at zero. Delete the $k$ issues
+in that span and the removed squares' slots elsewhere.
+The other squares retain their required responses under
+projection. The remaining issues still have directions in
+individual images. The relation dimension decreases by exactly
+$r$. The decrease of $M-9m+(19/20)R$ is
+$s-g+(19/20)r\ge0$ by Lemma~\ref{lem:charge}.
+
+Otherwise $M=8m$ by dimension. All slots are needed and lie
+in their own response spaces. A single square can contribute
+at most $C$ slots per direction, so all issues must be shared.
+Their directions span every individual image in the sense that
+each square's incident directions span that image. Hence
+$\sum_i r_i=4m$. Each member of a basis chosen from pair
+relations contributes to at most two of these dimensions,
+giving $R\ge2m$. This proves the claimed inequality also in
+the saturated case.
+\end{proof}
+
+\section{Why few relations cannot provide enough assistance}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+We first prove $M-9m+R\ge m/2920$ under the individual-image
+hypothesis of Lemma~\ref{lem:relation}. If it failed, choose a
+counterexample with fewest squares. For every group
+\[
+                       k-9g+r<g/2920 ,
+\]
+since otherwise quotienting by the group as above would leave
+a smaller counterexample. In particular $k\le9g$ for all groups.
+
+Choose a set $A$ of squares containing all nonsingleton groups
+and enough singleton groups that the remaining images are in
+direct sum. This is possible with $|A|\le2R$. Indeed, let $r_*$
+be the sum of the internal relation dimensions of nonsingleton
+groups. These contain at most $2r_*$ squares, and the space
+of relations supported on the singleton groups has dimension
+at most $R-r_*$. Removing one participating square reduces that
+dimension by at least one. Continue to dimension zero.
+
+For every square outside $A$, project onto its four coordinates
+in the remaining direct sum, extending this projection arbitrarily
+to $Z$. Its own group supplies at most nine issues. All other
+groups outside $A$ project to zero. By Lemma~\ref{lem:deficit}
+at least $C/4$ slots reading this square must therefore come
+from issues assigned to $A$. Each such slot can serve only one
+square. Counting them gives
+\[
+  (m-2R)C/4 \le (m-|A|)C/4\le 2C\cdot9|A|\le36CR .
+\]
+Thus $m\le146R$. Lemma~\ref{lem:relation} gives the claimed
+$m/2920$ margin, a contradiction.
+
+Finally start with independent outputs and arbitrary issue
+directions. Whenever a nonzero direction lies outside every
+individual image, quotient by it and remove its issue.
+Every image stays injective, $M$ decreases by one and $R$
+increases by one. Deleting any zero directions can only lower
+$M-9m+R$. We end in the case just proved, starting with $R=0$.
+\end{proof}
+
+\section{What this means for an image}
+
+Under the strict activation contract of~\cite{tile}, local
+fields on overlapping raw windows give the separate span
+requirements used here. Take $N$ outputs in rectangles with
+at most eighteen input sites each. Write $T$ for the number
+of outputs outside two-by-two squares. The shape table and
+the first-penalty argument of~\cite{tile} imply
+$M-9N/4\ge T/12$, since even the least costly remaining shape
+pays that much per output. Dropping every other request and
+keeping the squares gives a second bound from
+Theorem~\ref{th:main}. Together,
+\[
+ M-\tfrac94 N\ \ge\
+ \max\left\{\tfrac{T}{12},\,
+       \frac{N-T}{4\cdot2920}-\tfrac94T\right\}
+ \ \ge\ \frac{N}{327052}.
+\]
+The final fraction follows at equality of the two affine terms.
+Two-window fields still suffice at $9N/4$ under the cited
+contract. The gap is extensive even with arbitrary global
+decoding, not just for isolated groups of a bounded size.
+
+For perspective, at $1024^2$ outputs the last bound forces
+only four extra issues after rounding up. A storage, latency
+or energy decision needs a much tighter comparison at a
+specified port. The result isolates a structural obstruction
+to amortization. It neither predicts the best finite schedule
+nor charges alignment, transforms or communication.
+
+\begin{thebibliography}{1}
+\bibitem{tile}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/5b4603e0/notes/core/a-convolution-connection-after-rectangular-retiling.tex}{A convolution connection after rectangular retiling}.
+Square geometry, marker inputs, issue accounting for mixed
+rectangles and the paired upper bound.
+\end{thebibliography}
+\end{document}

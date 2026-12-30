@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the local penalty per square vanish on large images?
-- **Known.** [Rectangular tiling](history/V1.md#v1-084) excludes equality at the paired deadline. An extra issue per image need not pay for a connection.
-- **Next.** Seek an extensive lower bound or an amortizing construction for joint decoding. Count the cost of making a missing direction available through other tiles.
-- **Stop.** A size-independent margin, an approaching sequence or a precise obstruction to the proof. Separate any physically restricted decoder from the unrestricted question.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a square expose both halves of a matrix issue through one 32-bit word?
+- **Known.** [Rectangular loss](history/V1.md#v1-085) grows with area, but does not justify a hardware change on its own. [Earlier residue packing](../../notes/core/two-spatial-residues-through-one-ordinary-adder.tex) required tags for a different transform.
+- **Next.** Try a local two-by-two transform with a recoding between the halves. Charge the worst input and tap ranges, state inside the second half and decoding operations. Check which step breaks the real-linear lower bound.
+- **Stop.** A legal full-range schedule or a width obstruction. Return to the architectural choice before any timing work.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Rectangles still miss nine. | Margin per tile. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Rectangular loss is extensive. | Interface change. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Signed feedback prices bits. | A common tile budget. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Static wins final drift in stereo. | State to task. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
-| [V5 · Application](ASSESSMENT.md#v5) | Alignment replaces correction tags. | Joint outputs. |
+| [V5 · Application](ASSESSMENT.md#v5) | One sum can limit work. | Two sums per word. |
 
 ## From a fixed issue count to a device choice
 

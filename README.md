@@ -9,7 +9,7 @@ to record an answer.
 
 ### What survives a change of compiler plan?
 
-[Retiling a convolution](research/results.md#a-convolution-connection-after-rectangular-retiling) can reduce its input footprint without saving enough matrix returns.
+[Retiling a convolution](research/results.md#a-convolution-connection-after-rectangular-retiling) can reduce input space but still cost [extra returns per site](research/results.md#a-linear-penalty-for-local-convolution-fields).
 
 [Branch errors](research/results.md#when-activation-errors-meet-again) can reinforce or cancel. [Moving sensitivity](research/results.md#the-memory-cost-of-moving-sensitivity) prices delayed outputs. [Stereo updates](research/applications.md#retained-context-for-a-stereo-update) separate [reuse](research/applications.md#retention-across-repeated-updates) and [feedback](research/results.md#signed-feedback-and-the-precision-of-a-retained-record).
 

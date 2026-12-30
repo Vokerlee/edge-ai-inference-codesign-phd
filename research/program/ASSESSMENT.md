@@ -34,8 +34,8 @@ for both favorable and unfavorable revisions.
 [Centring](history/V1.md#v1-079) can expose counts through
 [one bit](history/V1.md#v1-080). Both allow adaptive reads.
 At a [rounded reader](history/V2.md#v2-225), [strips](history/V1.md#v1-076)
-cost ten versus nine paired. [Rectangular retiling](history/V1.md#v1-084)
-still misses nine within eighteen sites.
+cost ten versus nine paired. [Rectangles](history/V1.md#v1-084)
+lose [linearly](history/V1.md#v1-085) within eighteen sites.
 [Shared accumulation](history/V1.md#v1-077) prices return limits.
 [A fused sum](history/V1.md#v1-078) separates affine and nonlinear codes.
 
@@ -50,9 +50,9 @@ and [retiling](history/V1.md#v1-055) can reverse a claim based on
 one implementation. See [the controls](history/V1.md) for the other
 information, ordering and width results.
 
-**Missing.** Does the rectangular gap persist per output at scale?
+**Missing.** The extensive gap is small. Can a word carry two sums?
 
-**Reviewed through.** [V1-084](history/V1.md#v1-084).
+**Reviewed through.** [V1-085](history/V1.md#v1-085).
 
 ## V2
 
