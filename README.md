@@ -9,7 +9,14 @@ to record an answer.
 
 ### What survives a change of compiler plan?
 
-[Retiling a convolution](research/results.md#a-convolution-connection-after-rectangular-retiling) can reduce input space but still cost [extra returns](research/results.md#a-linear-penalty-for-local-convolution-fields). [Encoding at the midpoint](research/results.md#two-winograd-sums-in-one-word) helps with [wide enough writes](research/applications.md#when-a-narrower-return-reverses-the-schedule-choice). [Early control](research/results.md#when-one-mask-bit-replaces-a-column-shift) can remove the need. [Late pairs](research/results.md#which-addresses-can-replace-activation-storage) and [routed regions](research/results.md#when-routed-attention-needs-split-addresses) link banks to [observable bits](research/results.md#when-parity-cannot-hide-an-activation-bit). Check [service](research/results.md#a-port-decision-under-a-read-deadline), [order](research/results.md#which-consumer-orders-need-coded-storage), [word demand](research/results.md#when-an-activation-packet-can-stay-unread), [shared sources](research/results.md#when-one-rounded-branch-can-replace-another) and [recoding](research/results.md#when-reusing-a-rounded-pair-changes-the-answer).
+Compare programs that serve the same future consumers. A
+[late mask](research/results.md#an-exact-packet-count-for-late-masked-products)
+can price a whole activation packet even with arbitrary coding.
+[Shared sources](research/results.md#when-one-rounded-branch-can-replace-another)
+and [compiler recoding](research/results.md#when-reusing-a-rounded-pair-changes-the-answer)
+change the alternatives. For a convolution test both
+[retiling](research/results.md#a-linear-penalty-for-local-convolution-fields)
+and [complete service](research/results.md#a-cold-service-bound-for-a-shifted-column).
 
 [Branch errors](research/results.md#when-activation-errors-meet-again) can reinforce or cancel. [Moving sensitivity](research/results.md#the-memory-cost-of-moving-sensitivity) prices delayed outputs. [Stereo updates](research/applications.md#retained-context-for-a-stereo-update) separate [reuse](research/applications.md#retention-across-repeated-updates) and [feedback](research/results.md#signed-feedback-and-the-precision-of-a-retained-record).
 

@@ -9,7 +9,13 @@ derivation collections remain reference material, not required startup reading.
 
 ### What freedom does the compiler have?
 
-[Smaller rectangles](history/V1.md#v1-084) save input space but leave a [penalty per output](history/V1.md#v1-085). [A prefix code](history/V5.md#v5-059) reduces to [one shift](history/V3.md#v3-045) with a [port condition](history/V5.md#v5-060). [Early control](history/V1.md#v1-086) can replace a shift. [Pairs](history/V2.md#v2-238) select banks. [Routing](history/V2.md#v2-239), [scores](history/V2.md#v2-240), [deadlines](history/V5.md#v5-061), [orders](history/V2.md#v2-241), [trained rows](history/V3.md#v3-046), [common inputs](history/V1.md#v1-087) and [grid parity](history/V2.md#v2-242) price reads.
+[Retiling](history/V1.md#v1-085) can leave a penalty.
+[One shift](history/V3.md#v3-045) helps only with
+[sufficient write service](history/V5.md#v5-060).
+For storage, begin with [what a consumer needs](history/V3.md#v3-046).
+Then test [common inputs](history/V1.md#v1-087),
+[replacement encoders](history/V2.md#v2-242) and the
+[best possible packet count](history/V1.md#v1-088).
 
 [Affine joins](history/V2.md#v2-235) permit an escape by fusion. [Moving sensitivity](history/V1.md#v1-083) survives that freedom in one family. [Stereo](history/V4.md#v4-045) separates [reuse](history/V2.md#v2-236), [feedback](history/V2.md#v2-237) and [drift](history/V3.md#v3-044).
 

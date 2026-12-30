@@ -12,7 +12,21 @@ Each section links a general claim to a proof or a specific comparison.
 Stop at the first level that answers the question. Follow a link to
 challenge a premise, recover a number or test a change of scope.
 
-[Retiling](history/V1.md#v1-084) can leave a [linear penalty](history/V1.md#v1-085). [Midpoint coding](history/V5.md#v5-059) can need only [one shift](history/V3.md#v3-045). [Delivery](history/V5.md#v5-060) can reverse its gain. [One bit](history/V1.md#v1-086) can replace the shift. [Split addresses](history/V2.md#v2-238) can make parity useful for [odd lengths](history/V2.md#v2-239) even with [fine scores](history/V2.md#v2-240). [Mean service](history/V5.md#v5-061) can nearly tie. [Order](history/V2.md#v2-241) can force coding. [Trained rows](history/V3.md#v3-046) expose low bits. [Common inputs](history/V1.md#v1-087) can hide them. [Grid parity](history/V2.md#v2-242) affects reuse. [Affine joins](history/V2.md#v2-235) can reverse a comparison. [Moving sensitivity](history/V1.md#v1-083) survives fusion. A [stereo update](history/V4.md#v4-045) needs a joint test. [Reuse](history/V2.md#v2-236), [feedback](history/V2.md#v2-237) and [task error](history/V3.md#v3-044) require distinct controls.
+**A controllable comparison.** Freeze the future answers and the
+time at which their identity is known. A [mask bit](history/V1.md#v1-086)
+can remove a data-path requirement. If no such control is available,
+even [arbitrary joint coding](history/V1.md#v1-088) has a packet floor.
+A [common source](history/V1.md#v1-087) can lower observation cost.
+Allowing [different stored symbols](history/V2.md#v2-242) can make a
+new producer unnecessary.
+
+**Limits of transfer.** [Retiling](history/V1.md#v1-085) and
+[mean service](history/V5.md#v5-061) can change a comparison.
+[Successive deadlines](history/V2.md#v2-241) can force coding.
+[Trained scores](history/V3.md#v3-046) can expose low bits but the
+reduction in word reads depends on reuse. [Recurrent drift](history/V3.md#v3-044)
+needs an end-of-graph check.
+
 A late peak makes [column identities](history/V1.md#v1-081) visible
 at the sign of a product. Their entropy sets a memory law even with
 adaptive reads. [Ten trained banks](history/V3.md#v3-042) exclude

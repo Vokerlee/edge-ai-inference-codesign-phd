@@ -8,6 +8,7 @@
 | 1935 | [On Representatives of Subsets](../papers/1935-hall-representatives.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
 | 1942 | [A theorem on independence relations](../papers/1942-rado-independent-transversal.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 1949 | [On a Theorem of Weyl Concerning Eigenvalues of Linear Transformations I](../papers/1949-fan-eigenvalue-maximum.md) | [12](../topics/12-adaptive-execution-control.md) · [13](../topics/13-end-to-end-quality.md) |
+| 1950 | [Error Detecting and Error Correcting Codes](../papers/1950-hamming-codes.md) | [04](../topics/04-dynamic-activation-quantization.md) |
 | 1953 | [Equivalent Comparisons of Experiments](../papers/1953-blackwell-comparison-experiments.md) | [Related](../related.md) |
 | 1957 | [Imbedding Conditions for Hermitian and Normal Matrices](../papers/1957-fan-pall-hermitian-compression.md) | [09](../topics/09-adaptive-low-rank-computation.md) |
 | 1959 | [Finite Automata and Their Decision Problems](../papers/1959-rabin-scott-automata.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
@@ -344,6 +345,7 @@
 | 2018 | [Power and Energy-efficiency Roofline Model for GPUs](../papers/2018-ghane-energy-roofline.md) | [01](../topics/01-inference-energy.md) |
 | 2018 | [Integrated quantile functions: properties and applications](../papers/2018-gushchin-quantiles.md) | [04](../topics/04-dynamic-activation-quantization.md) |
 | 2018 | [UCNN: Exploiting Computational Reuse in Deep Neural Networks via Weight Repetition](../papers/2018-hegde-ucnn.md) | [02](../topics/02-matrix-multiplier-architectures.md) · [07](../topics/07-quantization-and-structured-sparsity.md) · [10](../topics/10-fast-matrix-multiplication.md) · [15](../topics/15-accelerator-memory-and-execution.md) |
+| 2018 | [On subsets of the hypercube with prescribed Hamming distances](../papers/2018-huang-hypercube-distance.md) | [04](../topics/04-dynamic-activation-quantization.md) |
 | 2018 | [Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference](../papers/2018-jacob-integer-quantization.md) | [05](../topics/05-outliers-and-selective-precision.md) |
 | 2018 | [Apparatus for Calculating and Retaining a Bound on Error during Floating Point Operations and Methods Thereof](../papers/2018-jorgensen-error-bound-format.md) | [08](../topics/08-accumulation-and-block-scaling.md) · [12](../topics/12-adaptive-execution-control.md) |
 | 2018 | [Adaptive Tiling: Applying Fixed-size Systolic Arrays To Sparse Convolutional Neural Networks](../papers/2018-kung-adaptive-tiling.md) | [02](../topics/02-matrix-multiplier-architectures.md) · [07](../topics/07-quantization-and-structured-sparsity.md) · [15](../topics/15-accelerator-memory-and-execution.md) |

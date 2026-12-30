@@ -8,6 +8,23 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## One fewer packet before a late mask
+
+[Packet proof](results.md#an-exact-packet-count-for-late-masked-products)
+
+For 128 positions by 128 channels, every future mask selects
+16 positions and permits error two in each sum. The exact
+minimum for four-bit entries is 31 packets of 256 bytes.
+All affine binary encoders need 32. Four groups of 31 low
+bits, four remaining bits and a shared correction count
+attain the lower bound. The same record serves any number of
+these masks.
+
+One unhidden slot of additional encoding or decoding already
+removes the isolated service advantage. An exact sibling can
+require the whole original tile. An early mask enables direct
+gather. Neither follows from the late-mask contract.
+
 ## Why an optimal pair layout need not justify a pair unit
 
 [Quantized graph law](results.md#when-reusing-a-rounded-pair-changes-the-answer)
