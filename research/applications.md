@@ -8,6 +8,18 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## One return word per column
+
+[Port theorem](results.md#where-to-finish-a-spatial-inverse-at-a-given-port-width) · [Complete comparison](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/076486b1c9c87125280dd73530173281ab83a0de/reports/statistics/2026-12-31-interval-return/README.md) · [Prior return](applications.md#two-registers-before-a-spatial-return)
+
+On the same coded SD1.5 layer, partial and full inverses before a
+256-byte return take 134851 and 134981 model ticks. Both reproduce
+all 8388608 output bytes. The two private states are 64 and 128 KiB.
+The corresponding result writes are 32 and 16 MiB. The smaller
+private state therefore needs more total result memory. In both
+schedules a single shared scratch access instead of two per tick
+raises the dense update floor to 262144 ticks.
+
 ## Two registers before a spatial return
 
 [Theorem and program](results.md#when-every-interval-bound-can-be-met-by-one-matrix-stream) · [Full-word service](results.md#a-cold-service-bound-for-a-shifted-column)

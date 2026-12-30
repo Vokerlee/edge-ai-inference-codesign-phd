@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can the interval construction keep the shifted square path ahead of the strip on a 256-byte local return?
-- **Known.** [Full-word service](history/V5.md#v5-060) already loses at 384 bytes. The [interval program](history/V1.md#v1-090) predicts a schedule with two retained words per lane before the link. Independence is needed for its lower bound only.
-- **Next.** Freeze a pipeline and test the original ten bank bounds, exact final output, panel order, live state, shared-port alternative, and first failing schedule. Compare reordering with retaining the full product fields and a full inverse before storage.
-- **Stop.** One end-to-end layer replay or a specific failed premise. Withdraw the benefit if the producer cannot keep up.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can one derive the minimum transferred data as well as the peak storage and link width?
+- **Known.** [Intervals](history/V1.md#v1-090) give the minimum retained state. [The inverse](history/V5.md#v5-062) needs less private memory but writes twice as many words as the pixel path.
+- **Next.** Synthesize the departure calendar itself. Require a lower bound against all legal codes and orders where possible. Give a concrete program or prove that less traffic requires changing another resource.
+- **Stop.** A constructive trade or a specific failed premise. Reassess the whole argument before a further replay.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Interval law. | Dependence. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Interval law. | Joint cost. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Sign order sets packets. | Causal cost. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Packet bounds close on 10366 routes. | Reachability. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
-| [V5 · Application](ASSESSMENT.md#v5) | Two registers suffice. | Actual service. |
+| [V5 · Application](ASSESSMENT.md#v5) | Two schedules fit. | Minimum writes. |
 
 ## From a fixed issue count to a device choice
 

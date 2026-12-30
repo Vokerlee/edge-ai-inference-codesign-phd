@@ -28,6 +28,10 @@ Send what cannot merge soon and keep what can. This rule produces a
 different order of paired products at a [narrow return](history/V5.md#v5-060).
 For the actual dependent products it still gives a program. Only the
 independent interface has the matching memory bound.
+The [complete replay](history/V5.md#v5-062) preserves the bytes on a
+256-byte return. Either move the full inverse or spend half as
+much private memory and write twice as many words. The two schedules
+do not establish the minimum traffic at a fixed state limit.
 A [common source](history/V1.md#v1-087) can lower observation cost.
 Allowing [different stored symbols](history/V2.md#v2-242) can make a
 new producer unnecessary.

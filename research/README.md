@@ -8,8 +8,9 @@ Start with a change that could reverse a hardware decision.
 
 - **Arithmetic.** Compare [retiling](results.md#a-linear-penalty-for-local-convolution-fields),
   [trained shifts](applications.md#a-single-shift-for-trained-winograd-returns),
-  [the write path](results.md#a-cold-service-bound-for-a-shifted-column)
-  and [the partial inverse](applications.md#two-registers-before-a-spatial-return).
+  [the write path](results.md#a-cold-service-bound-for-a-shifted-column),
+  [the partial inverse](applications.md#two-registers-before-a-spatial-return)
+  and [the narrower replay](applications.md#one-return-word-per-column).
 - **Storage.** Check [shared sources](applications.md#a-transform-can-save-reads-without-improving-fidelity),
   [simpler codes](applications.md#why-an-optimal-pair-layout-need-not-justify-a-pair-unit)
   and [a whole-packet bound](applications.md#one-fewer-packet-before-a-late-mask).
