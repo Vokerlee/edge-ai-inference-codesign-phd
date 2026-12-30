@@ -7,6 +7,23 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## A scale change inside an integer accumulator
+
+[Proof](../notes/core/a-scale-change-inside-an-integer-accumulator.pdf) · [TeX](../notes/core/a-scale-change-inside-an-integer-accumulator.tex) ·
+[Physical alternatives](applications.md#one-integer-word-or-another-resident-panel) ·
+[Relaxing the codes](results.md#the-price-of-relaxing-a-tiled-projection)
+
+For an integer prefix and suffix with independent interval ranges,
+partition the prefixes by remainder and auxiliary tag. Each nonempty
+piece needs its own suffix interval. This gives an exact state test for
+an ordinary modular adder. Counting all answers can miss a tag.
+
+For a power of two, store the remainder above the shifted quotient.
+Sign correction after the suffix recovers it. A doubled suffix needs
+only a bit permutation and exclusive OR at the two boundaries when
+the signed total fits. The inner multiplications and additions are
+unchanged. This is a proposed integer datapath, without a clock estimate.
+
 ## The price of relaxing a tiled projection
 
 [Proof](../notes/core/the-price-of-relaxing-a-tiled-projection.pdf) · [TeX](../notes/core/the-price-of-relaxing-a-tiled-projection.tex) ·

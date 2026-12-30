@@ -152,6 +152,7 @@ Step 174 derives a stationary width test, a rounded resource exchange and a tigh
 Step 175 bounds how many returns must influence an output. A change to input ordering can remove dense recovery.
 Step 176 derives the exact extra input capacity of two changing scales after arbitrary tiling and unary byte recoding.
 Step 177 derives the least price of coarsening or omitting selected inputs to avoid another matrix chunk, including the reference weights.
+Step 178 recovers a scale change within one integer word and tests the device proposal against multiple resident panels.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -417,6 +418,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 175. [The price of mixing stationary matrix results](core/the-price-of-mixing-stationary-matrix-results.pdf) · [TeX](core/the-price-of-mixing-stationary-matrix-results.tex) | Joint decoder support across two scales, the cost of fixed slots and an exact exchange of the two input streams. |
 | 176. [The exact tiling cost of two changing activation scales](core/the-exact-tiling-cost-of-two-changing-activation-scales.pdf) · [TeX](core/the-exact-tiling-cost-of-two-changing-activation-scales.tex) | A component argument prices unrestricted placement, including nonlinear copies. Intermediate group sizes can force another reduction chunk. |
 | 177. [The price of relaxing a tiled projection](core/the-price-of-relaxing-a-tiled-projection.pdf) · [TeX](core/the-price-of-relaxing-a-tiled-projection.tex) | Choose which activations to coarsen or omit after optimizing placement. A different weight reference can eliminate the benefit of a split. |
+| 178. [A scale change inside an integer accumulator](core/a-scale-change-inside-an-integer-accumulator.pdf) · [TeX](core/a-scale-change-inside-an-integer-accumulator.tex) | Exact capacity with modular suffix additions, a one-bit encoding, and the competing cost of panel variants. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

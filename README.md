@@ -15,7 +15,8 @@ The comparison already allows channel reordering and duplication.
 [Trained weights](research/applications.md#four-moving-groups-in-a-value-projection)
 confirm the capacity prediction. They also show why this is insufficient
 to justify a hardware change. [The relaxed optimum](research/results.md#the-price-of-relaxing-a-tiled-projection)
-selects channels to coarsen or omit before pricing an extra scale boundary.
+selects channels to coarsen or omit. [Accumulator or panels](research/applications.md#one-integer-word-or-another-resident-panel)
+compares a boundary change with more resident weights.
 
 [The stationary test](research/results.md#stationary-matrix-weights-under-live-activation-scales)
 uses dependencies between columns to decide whether changing activation
