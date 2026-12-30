@@ -329,6 +329,7 @@
 | 2018 | [Sound Mixed-Precision Optimization with Rewriting](../papers/2018-darulova-sound-mixed-precision-rewriting.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2018 | [Bit-Tactical: Exploiting Ineffectual Computations in Convolutional Neural Networks: Which, Why, and How](../papers/2018-delmas-bit-tactical.md) | [07](../topics/07-quantization-and-structured-sparsity.md) |
 | 2018 | [DPRed: Making Typical Activation and Weight Values Matter In Deep Learning Computing](../papers/2018-delmas-dpred.md) | [04](../topics/04-dynamic-activation-quantization.md) |
+| 2018 | [On uniqueness and computation of the decomposition of a tensor into multilinear rank-(1,L_r,L_r) terms](../papers/2018-domanov-multilinear-decomposition.md) | [10](../topics/10-fast-matrix-multiplication.md) |
 | 2018 | [Efficient Approximation for Restricted Biclique Cover Problems](../papers/2018-epasto-restricted-biclique.md) | [10](../topics/10-fast-matrix-multiplication.md) |
 | 2018 | [Enabling Scientific Computing on Memristive Accelerators](../papers/2018-feinberg-memristive-scientific.md) | [02](../topics/02-matrix-multiplier-architectures.md) · [04](../topics/04-dynamic-activation-quantization.md) · [08](../topics/08-accumulation-and-block-scaling.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2018 | [Power and Energy-efficiency Roofline Model for GPUs](../papers/2018-ghane-energy-roofline.md) | [01](../topics/01-inference-energy.md) |
@@ -366,6 +367,7 @@
 | 2019 | [Error Analysis and Improving the Accuracy of Winograd Convolution for Deep Neural Networks](../papers/2019-barabasz-winograd-error.md) | [10](../topics/10-fast-matrix-multiplication.md) |
 | 2019 | [A Note on Reverse Pinsker Inequalities](../papers/2019-binette-reverse-pinsker.md) | [13](../topics/13-end-to-end-quality.md) |
 | 2019 | [Optimal common resource in majorization-based resource theories](../papers/2019-bosyk-majorization-common-resource.md) | [12](../topics/12-adaptive-execution-control.md) |
+| 2019 | [On Strassen's rank additivity for small three-way tensors](../papers/2019-buczynski-rank-additivity.md) | [10](../topics/10-fast-matrix-multiplication.md) |
 | 2019 | [GCNet: Non-local Networks Meet Squeeze-Excitation Networks and Beyond](../papers/2019-cao-global-context.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
 | 2019 | [Eyeriss v2: A Flexible Accelerator for Emerging Deep Neural Networks on Mobile Devices](../papers/2019-chen-eyeriss-v2.md) | [02](../topics/02-matrix-multiplier-architectures.md) |
 | 2019 | [On the Convergence of the Inexact Running Krasnosel’skiĭ-Mann Method](../papers/2019-dallanese-inexact-running-km.md) | [12](../topics/12-adaptive-execution-control.md) · [13](../topics/13-end-to-end-quality.md) |

@@ -174,6 +174,7 @@ Step 196 proves an additive issue penalty for any number of independent requests
 Step 197 identifies nonlinear contributions of overlapping windows from scalar quantizer cuts and a final rounded byte.
 Step 198 replaces hypothetical unit filters by a grouped or shared input program on known banks and exposes a loophole without either restriction.
 Step 199 shows exactly when every scale policy needs cross-window access for the nine-issue target and when vertical pairing removes it.
+Step 200 gives two projections with the same tensor rank and block count but different byte issue costs.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -461,6 +462,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 197. [When overlapping quantized windows act as independent requests](core/when-overlapping-quantized-windows-act-as-independent-requests.pdf) · [TeX](core/when-overlapping-quantized-windows-act-as-independent-requests.tex) | A cut hidden at some scale for every adjacent fine pair isolates arbitrary local functions. Two signed ties then transfer the issue bound to dense convolution. |
 | 198. [How many trained filters can replace universal tap tests](core/how-many-trained-filters-can-replace-universal-tap-tests.pdf) · [TeX](core/how-many-trained-filters-can-replace-universal-tap-tests.tex) | Sparse probes suffice to recover formal taps. Fourteen-channel groups on one bank or one input program across nine banks attain the dimension limit. |
 | 199. [When activation accuracy forces a connection before multiplication](core/when-activation-accuracy-forces-a-connection-before-multiplication.pdf) · [TeX](core/when-activation-accuracy-forces-a-connection-before-multiplication.tex) | At relative tolerance from one seventh up to but excluding two elevenths, a four-unit absolute floor changes whether local fields can meet nine issues per strip. |
+| 200. [When a channel mask costs one matrix issue](core/when-a-channel-mask-costs-one-matrix-issue.pdf) · [TeX](core/when-a-channel-mask-costs-one-matrix-issue.tex) | At full occupancy a byte field can carry only a signed input coordinate above a range threshold. The column lines decide whether all products fit. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
