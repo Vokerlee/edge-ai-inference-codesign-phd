@@ -10,7 +10,7 @@ condition is necessary but does not itself give priority or authorize work.
 
 **Status.** consolidated
 
-**Conclusion.** [Rounded pairs](history/V1.md#v1-087) price reads. [Gates](history/V1.md#v1-083) price storage. [Masks](history/V1.md#v1-086) price shifts. [Classes](history/V1.md#v1-081) price peaks and [balance](history/V1.md#v1-082) prices replay.
+**Conclusion.** [Pairs](history/V1.md#v1-087), [gates](history/V1.md#v1-083) and [masks](history/V1.md#v1-086) price [storage](history/V1.md#v1-088). [Classes](history/V1.md#v1-081) price peaks and [balance](history/V1.md#v1-082) prices replay.
 [A mean](history/V1.md#v1-079) can expose counts through [one bit](history/V1.md#v1-080)
 unless a [margin](history/V4.md#v4-044) limits them.
 [Rectification](history/V1.md#v1-078) separates affine and general codes.

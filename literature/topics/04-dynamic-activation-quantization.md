@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+[Hamming](../papers/1950-hamming-codes.md) supplies a short code for a binary plane. [Huang, Klurman and Pohoata](../papers/2018-huang-hypercube-distance.md) give the converse tool for records with bounded within-class distances. Neither decides how the consumer converts bit differences into output error.
+
 [Sanyal](../papers/2019-sanyal-fourier.md) recalls the fixed parity probe characterization for exact Boolean answers. For a quantized activation specify the tolerated output error and whether observations can adapt to its bits.
 
 For one retained bias, [convex order](../papers/2018-gushchin-quantiles.md) can control repeated external updates. [Incremental stability](../papers/2020-bonassi-gru.md) addresses changes in the future inputs via feedback.

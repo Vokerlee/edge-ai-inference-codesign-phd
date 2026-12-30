@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). What is the unavoidable delivery cost if the compiler may redesign the record for a family of late matrix rows?
-- **Known.** [Pair reuse](history/V2.md#v2-242) helps on particular grids but simple recoding can eliminate the need for extra pair computations. [Affine binary sketches](history/V2.md#v2-240) cannot beat raw selection at fixed inputs.
-- **Next.** Remove the pair restriction on a complete binary activation plane. Find a lower bound for arbitrary encoders with all subset rows. Seek a short realizable program, price any correction field and check whether it can remove a whole packet.
-- **Stop.** A bound and a construction with an honest control or a reason to reject the idea. Return to the full design question before any new measurements.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). When should a design deliver control earlier instead of changing arithmetic or representation?
+- **Known.** [A single control bit](history/V1.md#v1-086) can let ordinary columns match shifted columns. [Free coding](history/V1.md#v1-088) saves exactly one packet on a late mask. Extra work can consume that saving.
+- **Next.** Price a bounded early hint for several late consumers. Determine when a simple raw layout beats the best record without a hint. Include the price of getting the hint, the shared source, the full early route and the alternative of waiting.
+- **Stop.** A threshold giving both a design and a rejection condition. Avoid another score replay or a one-tile speed claim.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Zero paths price signed pairs. | Free coding. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Simple recoding can tie cliques. | Beyond pairs. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Joint codes hit a packet floor. | Control. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Control can replace a shift. | Packet frontier. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Packet bounds close on 10366 routes. | Reachability. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
 | [V5 · Application](ASSESSMENT.md#v5) | Order can force a carry. | Score timing. |

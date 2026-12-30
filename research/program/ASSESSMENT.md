@@ -30,7 +30,7 @@ for both favorable and unfavorable revisions.
 
 ## V1
 
-**Answer.** [Rounded pairs](history/V1.md#v1-087) price reads. [Moving gates](history/V1.md#v1-083) survive fusion. [Balance](history/V1.md#v1-082) prices replay. [Column entropy](history/V1.md#v1-081) prices peaks for sign matrices.
+**Answer.** [Late masks](history/V1.md#v1-088) price packets. [Pairs](history/V1.md#v1-087) price reads. [Gates](history/V1.md#v1-083) survive fusion. [Balance](history/V1.md#v1-082) prices replay. [Column entropy](history/V1.md#v1-081) prices peaks for sign matrices.
 [Centring](history/V1.md#v1-079) can expose counts through
 [one bit](history/V1.md#v1-080). Both allow adaptive reads.
 At a [rounded reader](history/V2.md#v2-225), [strips](history/V1.md#v1-076)
@@ -48,12 +48,11 @@ and [finite codes](../results.md#finite-activation-codes) specify
 which differences the reader retains. [One schedule](../results.md#one-schedule-for-every-storage-cut)
 must meet the cuts together. [Recomputation](history/V1.md#v1-054)
 and [retiling](history/V1.md#v1-055) can reverse a claim based on
-one implementation. See [the controls](history/V1.md) for the other
-information, ordering and width results.
+one implementation. [Controls](history/V1.md).
 
-**Missing.** Which nonlinear codes beat raw bits?
+**Missing.** Can early control beat arbitrary coding?
 
-**Reviewed through.** [V1-087](history/V1.md#v1-087).
+**Reviewed through.** [V1-088](history/V1.md#v1-088).
 
 ## V2
 
@@ -79,7 +78,7 @@ can be tight together. [Order](../results.md#precision-and-issue-order)
 and [deadlines](../results.md#one-output-deadline) can prevent it.
 [Series](SERIES.md#representation) · [History](history/V2.md) · [Design](derivations/graph-to-precision-design.md).
 
-**Missing.** What can a free encoder do?
+**Missing.** Can a hint replace a code?
 
 **Reviewed through.** [V2-242](history/V2.md#v2-242).
 

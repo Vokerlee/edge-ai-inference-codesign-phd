@@ -7,6 +7,21 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## An exact packet count for late masked products
+
+[Proof](../notes/core/an-exact-packet-count-for-late-masked-products.pdf) · [TeX](../notes/core/an-exact-packet-count-for-late-masked-products.tex) ·
+[Diameter bound](../literature/papers/2018-huang-hypercube-distance.md) ·
+[Single-error code](../literature/papers/1950-hamming-codes.md)
+
+A common record must answer all masks of a specified size.
+The two directions of disagreement bound the sum of absolute
+integer differences. A Gray path gives a binary diameter bound
+for each channel, including when a record mixes all channels.
+A nearest Hamming code on each low-plane group plus one
+direction count attains the optimal number of 256-byte packets
+at the worked geometry. For binary inputs the coding rate
+matches the converse to a logarithmic term.
+
 ## When reusing a rounded pair changes the answer
 
 [Proof](../notes/core/when-reusing-a-rounded-pair-changes-the-answer.pdf) · [TeX](../notes/core/when-reusing-a-rounded-pair-changes-the-answer.tex) ·

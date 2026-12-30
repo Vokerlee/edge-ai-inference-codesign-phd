@@ -1,0 +1,285 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\vol}{\operatorname{Vol}}
+\title{An exact packet count for late masked products\\
+\large A nonlinear activation code and a converse for arbitrary records}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Consider an activation tile feeding a matrix product. A later
+branch chooses which positions to include. Storing only the
+high bits ignores that errors from different positions may all
+have the same sign. The program below controls that sign
+imbalance once per channel. A counting argument shows when
+even an unrestricted joint encoder cannot remove another packet.
+
+\section{An unknown row at the time of storage}
+
+Let $X$ have $n$ positions and $C$ channels. Its entries are
+independent $B$-bit integer codes in a consecutive range,
+for instance $[-8,7]$ when $B=4$. A fixed-length record
+is produced before the receiver knows a binary row $m$
+with exactly $k$ ones. Every such row is possible. The
+receiver has this record and the row, no other data about
+$X$. It must return each entry of $m^\top X$ within an
+absolute error $E$. The same record may serve multiple
+rows, even when all channels use the same mask.
+
+All $P$-bit packets of the record count, including tags,
+padding and any numeric correction. The setting is a
+memory boundary or a link crossed before selection. It
+does not price fetching a few original values after $m$
+is known. The latter is a different architecture.
+
+Our worked point is
+\[
+        n=C=128,\quad k=16,\quad E=2,\quad P=2048 .
+\]
+An average of 16 codes then has error at most $1/8$ of
+an activation step. This is a declared local contract.
+It is not a recognition or generation metric.
+
+\section{A lower bound that permits mixing all channels}
+
+Let $E$ be a nonnegative integer and $2E<k\le n/2$.
+Write $V(N,r)=\sum_{j=0}^r\binom{N}{j}$ and
+$\ell=\min\{B,\lceil\log_2(4E+1)\rceil\}$.
+
+\begin{theorem}\label{t:bound}
+For $4E<n\ell$, the record needs at least
+\[
+             C\bigl(nB-\log_2 V(n\ell,2E)\bigr)
+\]
+bits, even with arbitrary encoding, decoding and additional
+arithmetic. At $E=0$ the whole tile is necessary.
+\end{theorem}
+\begin{proof}
+Suppose two tiles have the same record. In any one channel
+let $\delta$ be their entrywise difference. Every sum of
+$k$ selected differences must have magnitude at most $2E$.
+There are fewer than $k$ positive entries, since otherwise
+a mask could select $k$ of them. Likewise for negative
+entries. The $k$ largest thus include every positive entry
+and enough zeros to exclude negatives. The sum of positives
+is at most $2E$ and the same holds for absolute negatives.
+In particular $\sum_i|\delta_i|\le4E$. At $E=0$ this
+already proves injectivity.
+
+Project one record class onto the channel. The span of
+each integer coordinate in this projection is at most $4E$.
+Subtract its minimum and encode by a reflected Gray path
+of length $2^\ell$. Such a list starts at one bit with
+$0,1$. Prefix the old list by zero, then its reversal by
+one, to extend it. Consecutive values differ in one bit.
+Thus Hamming distance in the concatenated strings never
+exceeds the original sum of absolute differences.
+This injective map is only for counting. It can depend on
+the class and is not required hardware.
+
+By the even case of Kleitman's diameter theorem~\cite{diam},
+each projection has at most $V(n\ell,2E)$ members.
+The tile class is contained in the product of its projections,
+so it has at most $V(n\ell,2E)^C$ members. This last step
+does not assume independent per-channel encoding. Dividing
+the number $2^{nBC}$ of tiles by this bound proves the claim.
+\end{proof}
+
+A complementary bound applies when the record is affine
+over the binary bits of an ordinary unsigned or two's
+complement representation. At least $C(nB-2E)$ bits are
+necessary. Otherwise the binary kernel has dimension
+greater than $2EC$. Choose independent pivot coordinates
+of this kernel. One channel has more than $2E$ of them.
+Take a kernel vector equal to one on all those pivots.
+Orient every changed bit in that channel to increase
+the represented integer when the vector is added by XOR.
+For a sign bit this means going from one to zero.
+Independence of the source bits permits these choices.
+The largest $k$ differences then sum to more than $2E$,
+a contradiction. This is the monotone-bit argument
+of~\cite{affine} applied to a shared mask family.
+
+\section{A constructive record}
+
+Subtract the known minimum of the code range first. Its
+contribution to each sum is restored separately. Write each
+shifted entry as $2z_i+x_i$ with $x_i\in\{0,1\}$.
+Transmit $z_i$ exactly. We first specify a general rule
+for compressing $x$ in one channel. Suppose a chosen
+binary center $c$ differs from $x$ in at most $2E$
+positions. In addition to its index, transmit
+\[
+             p=\#\{i:x_i=1,\ c_i=0\}.
+\]
+The restricted correction $m^\top(x-c)$ lies between
+$-(2E-p)$ and $p$. Hence a valid answer is
+\begin{equation}\label{eq:offset}
+               m^\top(2z+c)+p-E.
+\end{equation}
+The same scalar correction works for every mask. Add
+it once after the dot product. If the desired code is
+restricted to the original range of sums, clipping the
+estimate to that range preserves the guarantee.
+
+For $n=128$ and $E=2$ split the low plane into four groups
+of 31 bits and four unaltered tail bits. For each group
+use the classical single-error Hamming code~\cite{ham}
+as a lossy quantizer:
+\begin{enumerate}
+\item Index the 31 positions by their nonzero five-bit
+binary labels. XOR the labels at the one bits.
+\item If the result is nonzero, flip the indicated bit.
+Otherwise change nothing. The new group has zero XOR
+and differs at most once from the original.
+\item Store the 26 positions other than $1,2,4,8,16$.
+Those five positions have unit labels, so the XOR of
+the recorded labels recovers their values.
+\end{enumerate}
+Count positive changes in $x-c$ at the encoder. Since
+$p\in\{0,\ldots,4\}$, three bits suffice. Thus the
+low-plane record has
+\[
+                    4\cdot26+4+3=111\text{ bits}.
+\]
+The nearest-codeword map contains a data-dependent flip.
+It is not an affine binary map. No searches over masks
+are needed.
+
+\paragraph{Why the correction has a price.}
+For this particular choice of centers, even an arbitrary
+decoder needs five possible refinements of some low-plane
+index. In every group take as center the string with ones
+at $16,\ldots,31$. These labels XOR to zero. Construct five
+inputs indexed by $j=0,\ldots,4$. In the first $j$ groups
+flip a zero to one, and in the remaining groups a one to
+zero. Within each group use distinct flip positions across
+the five inputs. All five map back to the same centers.
+Comparing input $j$ with input $i<j$ gives $j+4-i>4$
+positive differences. A 16-position mask can include all
+of them and fill up with zeros. The two inputs require
+different records. This proves the five-label bound with
+the centers held fixed. It does not impose a separate
+three-bit field on an unrestricted encoder.
+
+\section{Exact packets at a matrix boundary}
+
+For the worked point $n\ell\le512$, and
+\[
+ V(512,4)=1+512+\binom{512}{2}+\binom{512}{3}
+                 +\binom{512}{4}<2^{32}.
+\]
+Thus every program needs strictly more than $128(128B-32)$
+bits. Conversely reserve 112 bits for the low-plane record
+including one padding bit. Lay out 16 bits from each of
+the 128 channels in each packet. Seven packets suffice for
+the low plane. Each higher plane costs eight. This gives
+the exact minimum $8B-1$ packets. The affine lower bound
+exceeds the capacity of $8B-1$ packets. Sending all original
+bits is optimal in that restricted class.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Bits per value & Raw or affine minimum & General minimum & Saved bytes\\
+\midrule
+1 & 8 & 7 & 256\\
+2 & 16 & 15 & 256\\
+4 & 32 & 31 & 256\\
+8 & 64 & 63 & 256\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[x=1.35cm,y=0.8cm]
+\foreach \x in {0,...,7}{
+ \draw[fill=black!12] (\x,1.3) rectangle ++(.92,.66);
+}
+\foreach \x in {0,...,6}{
+ \draw[fill=black!25] (\x,.3) rectangle ++(.92,.66);
+}
+\draw[dashed] (7,.3) rectangle ++(.92,.66);
+\node at (7.46,.63) {free};
+\node[anchor=east] at (-.12,1.63) {raw};
+\node[anchor=east] at (-.12,.63) {coded};
+\node at (4,-.17) {One low plane, 256 bytes per rectangle};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{Port and arithmetic control.}
+This saves one service slot on an exposed port transmitting
+one packet per slot. The dense multiply still needs the same
+activation shape. The producer computes five parity trees per
+group, selects at most one flip and accumulates the signs.
+The receiver regenerates the five check bits per group and
+adds one correction per output channel and row. With a
+channel-parallel layout, the four groups can be packed in
+104 bits followed by the tail, the count and padding. No
+full original copy crosses the link. If either endpoint
+adds even one unhidden whole slot, the isolated tile no
+longer finishes earlier. If masks are available beforehand,
+direct gather can move only the chosen rows. If the source
+already has to cross the same boundary for an exact sibling,
+there is no reason to send this record in addition.
+
+\section{Beyond a single tile}
+
+For binary inputs the converse also determines the leading
+bit count. Set $r=2E$, $2r<n$, and keep $2E<k\le n/2$.
+There exists a cover of the cube by at most
+\[
+            \left\lceil \frac{2^n}{V(n,r)}(n\ln2+1)\right\rceil
+\]
+radius-$r$ balls. Draw that many independent uniform
+centers. Each string is missed with probability at most
+$\exp(-n\ln2-1)$, so the expected number missed is below
+one. Send a center and the correction in~\eqref{eq:offset}.
+The minimum per channel is therefore
+\[
+                 n-\log_2 V(n,2E)+O(\log n).
+\]
+The existence bound may require a large codebook. The
+31-position implementation above instead uses fixed XOR
+networks.
+
+The same correction applies to any row of nonnegative
+weights bounded by one, since its error still lies in
+$[-(2E-p),p]$. For rows with both signs bounded by one
+in magnitude, omitting the correction gives error at most
+$2E$, which can be twice as large. These extensions do
+not assert that a particular set of trained filters needs
+the same record. The converse requires the stated richness
+of possible future rows, while the construction remains
+valid for any subfamily.
+
+\begin{thebibliography}{3}
+\bibitem{diam}
+H. Huang, O. Klurman and C. Pohoata.
+\href{https://arxiv.org/pdf/1812.05989v1}{On subsets of the hypercube with prescribed Hamming distances}.
+Theorem 1.1, the even diameter bound of Kleitman.
+\bibitem{ham}
+R. W. Hamming.
+\href{https://doi.org/10.1002/j.1538-7305.1950.tb00463.x}{Error Detecting and Error Correcting Codes}.
+Bell System Technical Journal, 1950. Single-error code and check positions.
+\bibitem{affine}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/5a1da45d/notes/core/when-parity-cannot-hide-an-activation-bit.tex}{When parity cannot hide an activation bit}.
+Kernel witnesses for monotone output coordinates.
+\end{thebibliography}
+\end{document}
