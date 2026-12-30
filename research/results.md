@@ -7,6 +7,33 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## One-pass activation threshold
+
+[Proof](../notes/core/how-much-activation-mass-fits-one-matrix-return.pdf) · [TeX](../notes/core/how-much-activation-mass-fits-one-matrix-return.tex) ·
+[Independent projection test](applications.md#independent-fields-on-tinyvit)
+
+At compile time sort the absolute weights of each column in each
+bank. Fill them in descending order with activation magnitude up
+to the code peak, stopping when the signed return would overflow.
+The largest safe sum of absolute inputs, minimized over a panel,
+is a threshold. Test each half of the activation once and reuse
+both sums for every reader. Decompose a failed input into two
+base-16 digits to retain exact W4/A8 dots.
+
+For downward-closed tests of the two sums this rule is tight for
+ordinary signed returns. After removing a common weight factor,
+if the positive magnitudes include every level up to the maximum,
+no independent encoders can raise the threshold. For a W4 half
+with a unit magnitude and signed A8 inputs, missing levels leave
+at most five units of improvement with 16-bit return fields.
+The decoder has no side information beyond the choice of pass count.
+
+Over the full signed box a static 16-bit field fits exactly when
+the gcd-normalized sum of absolute W4 weights is at most 258.
+This yields a test excluding some columns even with a separate
+optimal balanced input permutation per column. Joint decoding of
+several columns is a different interface.
+
 ## One layout for several projections
 
 [Proof](../notes/core/when-several-projections-cannot-share-one-activation-layout.pdf) · [TeX](../notes/core/when-several-projections-cannot-share-one-activation-layout.tex) ·

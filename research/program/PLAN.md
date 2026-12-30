@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Does a trained multi-reader projection need a change of return interface, and can a statistic of the activation remove it?
-- **Known.** [The graph construction](../results.md#one-layout-for-several-projections) separates early information, movement and communication. Its coefficients were chosen for that purpose. The fitted spatial deadline has little margin.
-- **Next.** Select an independent bank with several real readers. Derive a test on its actual support, then freeze competing predictions and a static alternative before opening results. Keep model timing separate from arithmetic feasibility.
-- **Stop.** A principal design choice must change or a proposed transfer must be rejected. Do not tune a new receiver to produce conflicts.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a static decoder shared by a few adjacent columns remove the need to inspect activations on the [trained projections](../applications.md#independent-fields-on-tinyvit)?
+- **Known.** Two sums suffice on the trace. The full adder ties the count. The [pair construction](../results.md#one-layout-for-several-projections) for special weights cannot be assumed on trained ones.
+- **Next.** Derive a compiler decision between a local static codec and the guarded path. Use the same signed input box, 512-byte return, integer weights and consumer. Charge the information needed to decode.
+- **Stop.** A static one-pass construction withdraws the issue-count case for dynamic control on that interface. A failed construction alone cannot establish that control is necessary.
 
 ## Questions for the defense
 
@@ -17,9 +17,9 @@
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Shared placement can fail jointly. | Price other representations. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Final codes can pin words. | Handle nonlinear alternatives. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Slack test passes on reused weights. | Test an independent reader family. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | TinyViT preserves the quantized logits. | Establish service cost. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
-| [V5 · Application](ASSESSMENT.md#v5) | A full port still has a limit. | Establish application demand. |
+| [V5 · Application](ASSESSMENT.md#v5) | A full port still has a limit. | Price decoder sharing. |
 
 ## From a fixed issue count to a device choice
 
