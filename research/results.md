@@ -7,6 +7,24 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## The price of mixing stationary matrix results
+
+[Proof](../notes/core/the-price-of-mixing-stationary-matrix-results.pdf) · [TeX](../notes/core/the-price-of-mixing-stationary-matrix-results.tex) ·
+[Input alternative](applications.md#exchange-the-streams-before-the-product)
+
+Full rank permits one resident matrix with affine recovery.
+For an invertible target the two decoder columns of each returned
+sum must be images of a common vector. Their minimum combined support
+bounds even a factored decoder. Extra slots, additional source
+connections, weight changes and more sums weaken the bound by a
+dimension argument on the common subspace.
+
+For a signed-byte sum and difference graph the sharp maximum over
+modes is at least 4,224 dependencies for 128 outputs and 128 fixed
+input slots. A balanced pair of decoders attains that minimum.
+The bound counts dependencies before rounding, without counting
+shared expressions as separate operations.
+
 ## Stationary matrix weights under live activation scales
 
 [Proof](../notes/core/stationary-matrix-weights-under-live-activation-scales.pdf) · [TeX](../notes/core/stationary-matrix-weights-under-live-activation-scales.tex) ·

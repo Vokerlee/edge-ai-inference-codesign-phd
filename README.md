@@ -14,7 +14,9 @@ uses dependencies between columns to decide whether changing activation
 scales forces more returned sums. For a two-panel family, 64 additional
 input connections substitute for 64 copies or 64 results. A signed
 [vector update](research/applications.md#one-signed-addition-per-shared-coordinate)
-removes the need for a hardware change when that vector service is available.
+can remove the need for a hardware change. At sufficient width,
+[exchanging input groups](research/applications.md#exchange-the-streams-before-the-product)
+can replace dense recovery.
 
 ### What must pass between two matrix halves?
 

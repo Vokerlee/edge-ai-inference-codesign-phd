@@ -8,6 +8,21 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Exchange the streams before the product
+
+[Support bound](results.md#the-price-of-mixing-stationary-matrix-results)
+
+Two 64-channel streams feed an addition and a projection of their
+difference. With one sum per answer, stationary byte coefficients and
+128 input slots, changing the relative scale by eight forces every
+slot to change stream. Exchanging the halves, doubling one stream and
+negating the lower answers suffices. Fixing the assignments instead
+requires exactly 64 additional input slots. Both alternatives fit a
+256-byte input if the corresponding weight columns are available.
+
+Check addressing and a direct vector path before costing new hardware.
+The fixed-slot decoder bound assumes neither can supply a second source.
+
 ## One signed addition per shared coordinate
 
 [Derivation](results.md#stationary-matrix-weights-under-live-activation-scales) ·

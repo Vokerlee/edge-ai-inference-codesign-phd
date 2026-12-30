@@ -1,0 +1,237 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\nz}{\operatorname{nnz}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{The price of mixing stationary matrix results\\
+\large A support bound and an exact alternative by input routing}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A rank test can count how many integer sums must reach a vector unit
+when the same weight matrix serves different activation scales~\cite{rank}.
+Even when the count fits, an unrestricted decoder can contain another
+dense linear map. We ask how many of the returned sums must affect each
+answer. A pair of scale choices suffices to separate three options:
+output mixing, routing the inputs and extending the weight panel.
+
+\section{What the receiver is allowed to see}
+The desired output for a public mode $t\in\{0,1\}$ is $y_t=W D_t q$.
+Here $W$ is a real invertible $n\times n$ matrix, $D_t$ is a positive
+diagonal scale matrix, and the $n$ codes $q_j$ vary independently
+over the integers $-63,\ldots,63$ in either mode. A larger block can
+set the scales outside the coordinates varied in this test. The answer
+must be exact before rounding. We give the decoder real affine
+arithmetic and count the dependencies of its linear part.
+
+First, the program presents one signed byte $f_{jt}(q_j)$ per input
+in the same position in both modes. Each byte lies in $[-128,127]$.
+An integer matrix $V$ returns $n$ sums without overflow.
+Only these sums and the mode reach the decoder:
+\[
+       P_t V f_t(q)+b_t = W D_t q .
+\]
+Each $P_t$ and $V$ has full rank since the targets span $n$ independent
+differences. Varying one input by one shows that all its successive
+byte increments are the same nonzero integer $\alpha_{jt}$.
+The span of 126 steps fits in 255, hence $\alpha_{jt}\in\{-2,-1,1,2\}$.
+Offsets disappear in differences. With $M_t=\diag(\alpha_{jt})$,
+\[
+ P_t V = W D_t M_t^{-1},\qquad
+ P_1P_0^{-1}=W\diag(\rho)W^{-1},\qquad
+ \rho_j=\frac{(D_1)_{jj}\alpha_{j0}}{(D_0)_{jj}\alpha_{j1}} .
+\]
+Thus a single returned sum contributes two linked columns to the
+decoders. Write $|v|_0$ for the number of nonzero entries of $v$ and
+define the following quantity over all allowed slopes and real $z$:
+\[
+   d_*=\min_{\rho,\ z\ne0}
+       \bigl(|Wz|_0+|W\diag(\rho)z|_0\bigr).
+\]
+For every physical return, its decoder columns have this form for a
+common $z\ne0$. Therefore $\nz(P_0)+\nz(P_1)\ge n d_*$.
+Counting nonzero coefficients measures which returns can influence
+an answer. It does not count operations in a factored implementation.
+
+\newpage
+\section{A sharp separation with byte weights}
+
+Take $n=2m$, write $q=(a,b)$ for two streams of length $m$, and put
+\[
+  W=\begin{bmatrix} I&I\\ U&-U\end{bmatrix},
+  \qquad D_0=\diag(2I,I),\qquad D_1=\diag(I,4I).
+\]
+The graph adds the scaled streams and projects their difference by an
+invertible matrix $U$. The two groups of ratios satisfy
+$|\rho_{A,i}|\le1$ and $|\rho_{B,i}|\ge2$. Let
+$d(U)=\min_{c\ne0}(|c|_0+|Uc|_0)$.
+
+\begin{lemma}
+For this graph $d_*\ge d(U)+1$.
+\end{lemma}
+\begin{proof}
+For $z=(x,y)\ne0$ the two images are
+\[
+ \binom{x+y}{U(x-y)},\qquad
+ \binom{\rho_A x+\rho_B y}{U(\rho_A x-\rho_B y)},
+\]
+where the ratio vectors act entrywise.
+If $c=x-y\ne0$, every nonzero coordinate of $c$ forces at least
+one nonzero entry across the two upper halves, since the ratios
+differ there. With $Uc$ this already gives $d(U)$. A nonzero
+second lower half adds at least one. If it vanishes, invertibility
+gives $\rho_A x=\rho_B y$. Then on the support of $c$ both upper
+entries are nonzero since the ratios cannot be opposites either.
+Finally if $x=y\ne0$, both upper halves have the support of $x$.
+The input to the second lower projection has that support too.
+This gives at least $d(U)+|x|_0$.
+\end{proof}
+
+\paragraph{Explicit construction.}
+For $m=64$ take the integers $x_i=0,\ldots,63$ and
+$y_j=64,\ldots,126$ and one additional column of ones.
+For the 63 finite columns choose $U_{ij}$ as the representative
+in $[-63,63]$ of $(x_i-y_j)^{-1}$ modulo the prime 127.
+Every square minor is nonzero. Indeed, work first modulo 127.
+A combination of $k$ columns vanishing on $k$ rows gives a rational
+function of $x$. Multiplying by the product of the selected finite
+denominators yields a polynomial of degree at most $k-1$, also if
+the constant column is present. It has $k$ distinct roots, hence
+is zero. Evaluation at the selected $y_j$ forces all finite
+coefficients to vanish, then the constant vanishes. The integer
+minors are consequently nonzero over the reals as well.
+
+If $c$ has $s$ nonzeros, $Uc$ cannot vanish in $s$ rows. A unit
+vector attains the resulting bound $d(U)=m+1$. Thus
+\[
+ \max_t\nz(P_t)\ge m(m+2)=4224.
+\]
+At least one mode averages 33 dependencies per output. At least one
+output needs depth six or more after the sums arrive if every
+arithmetic node has fan-in at most two, even with shared expressions.
+
+\newpage
+\section{Three implementations and their limits}
+
+\paragraph{Exact support minimum.}
+The stationary byte matrix and the inputs
+\[
+ V=\begin{bmatrix}2I&I\\U&-2U\end{bmatrix},\qquad
+ f_0(q)=(a,b),\qquad f_1(q)=(a,2b)
+\]
+return two vectors $p,r$ per mode. In mode zero,
+$p=2a+b$ and $r=U(a-2b)$. In mode one, $p=2a+2b$ and
+$r=U(a-4b)$. Substitute in the two decoders:
+\[
+  y_0=\binom{p}{(3Up+4r)/5},\qquad
+  y_1=\binom{(4p-3U^{-1}r)/5}{r}.
+\]
+All entries of $U$ and $U^{-1}$ are nonzero by the minor property.
+Each decoder has exactly $m^2+2m$ nonzeros. This construction
+certifies tightness in the affine model. Accurate evaluation of the
+inverse can be expensive.
+
+\paragraph{One mode-controlled exchange.}
+Let $W=[W_A\ W_B]$ split by stream. Keep $V=[2W_A\ W_B]$ fixed.
+Mode zero uses $(a,b)$ unchanged. Mode one feeds $(2b,a)$ to obtain
+$(4b+a,U(4b-a))$. Negate the lower half. Each answer reads one
+sum, and all matrix coefficients and input values fit signed bytes.
+
+With exactly $n$ slots and sums, if the program can permute inputs
+and each output reads just one sum, every slot must change stream.
+Indeed each decoder is a scaled permutation by full rank. The
+$m$ hardware rows with support two must feed the upper answers in
+both modes, since every lower row is dense. These pairs partition
+the slots. If any pair kept its orientation, its ratio of absolute
+coefficients would have to change from 2 to $1/4$. The relative
+byte slopes can change by at most a factor four. Hence every pair
+must reverse orientation, even if it serves a different index.
+The exchange may already be available through addressing.
+
+\paragraph{Fixed assignments with extra slots.}
+Keep $n$ sums, one sum per output, unary byte inputs and a stationary
+panel. At least $m$ additional slots are necessary. Otherwise some
+pair $(a_i,b_i)$ has just one slot each. All other inputs may be
+fixed. Each physical row reading either of these singleton slots
+must serve an answer involving both in both modes. Within every
+such answer the two absolute coefficients of $W$ agree. The same
+impossible ratio change follows. The bound is attained by
+\[
+ V=[W_A\ W_B\ 2W_B],\qquad
+ f_0=(2a,b,0),\qquad f_1=(a,0,2b).
+\]
+Thus a 256-byte port with 128 returns can use 192 input bytes and
+64 extra weight columns instead of exchanging the two input
+groups. If those columns are already occupied, that option is lost.
+
+\newpage
+\section{A bound with partial changes to the program}
+
+For general invertible $W$ consider $h\ge n$ sums per mode,
+$n+D$ fixed input slots and matrices $V^t$ with
+$\rank(V^1-V^0)\le R$. A slot can now compute an arbitrary
+mode-dependent byte from a fixed set of input coordinates. Let
+$S$ count additional incidences beyond the first in each nonempty
+set. Count the union of incidences over both modes. This convention
+charges for a routing change. Ignore constant slots in the
+incidence count. Put
+\[
+                     e=h-n+D+S+R .
+\]
+
+\begin{theorem}
+If $e<h$, then any set of $e+1$ return indices accounts for at least
+$d_*$ nonzeros across the two decoders. In particular
+\[
+   \nz(P_0)+\nz(P_1)\ \ge\ \frac{h\,d_*}{e+1}.
+\]
+If each output can depend on at most $k$ returned sums, necessarily
+$2nk(e+1)\ge h d_*$.
+\end{theorem}
+\begin{proof}
+Every input must appear, so at most $D+S$ inputs occur more than
+once. Two inputs appearing once cannot share a slot. With all
+other inputs fixed, a byte would have to distinguish $127^2$
+pairs since the target is injective. Fix all repeated inputs to zero.
+The remaining set $J$ therefore has at least $n-D-S$ inputs, each
+with its own slot. Write $V_J^t$ for the matrix of those slot
+columns ordered by input. Differences again imply
+$P_t V_J^t=(W D_t M_t^{-1})_{:J}$, with unused slopes set arbitrarily
+in the permitted set. Both restricted matrices have full column rank.
+
+In the space of returns form the subspace
+\[
+  L=V_J^0\ker(V_J^1-V_J^0),\qquad
+  \dim L\ge |J|-R\ge h-e .
+\]
+Each $v\in L$ other than zero has a common representation
+$v=V_J^0 u=V_J^1 u$. Hence $P_0v$ and $P_1v$ are the two images
+in the definition of $d_*$, using $z=D_0 M_0^{-1}\bar u$ where
+$\bar u$ pads $u$ with zeros. Every coordinate subspace of
+dimension $e+1$ meets $L$ nontrivially. Its decoder columns must
+cover both images. Averaging the resulting count over all such
+sets gives the inequality.
+\end{proof}
+
+The general bound need not be tight for $e>0$. Direct access to
+the input, computing the sum branch separately, nonlinear decoding,
+a restricted input set or tolerance after rounding require a fresh
+comparison. This is a designed graph family, with no inference
+speed or quality measurement.
+
+\small
+\begin{thebibliography}{1}
+\bibitem{rank} Core note 174, \textit{Stationary matrix weights under
+live activation scales}. Rank criterion and changing inputs.
+\end{thebibliography}
+\end{document}

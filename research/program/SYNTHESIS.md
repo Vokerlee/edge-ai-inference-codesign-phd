@@ -28,7 +28,9 @@ recoding and an affine decoder fit. On two connected panels a second
 input at the vector stage can replace a copied activation, a returned
 sum or a direction of weight change. Counting effective configurations
 also exposes where independent block selection can avoid storing full
-replicas. A dense affine decoder could still hide another matrix product.
+replicas. [Two decoder images](history/V2.md#v2-217) bound the output
+dependencies that rank leaves unpriced. Input routing can eliminate
+the need for a dense recovery map when the graph permits the exchange.
 
 ## When does adapting the range help?
 
