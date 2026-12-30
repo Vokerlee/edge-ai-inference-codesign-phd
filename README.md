@@ -58,6 +58,12 @@ many input regions are independent.
 [Steering individual output lanes](research/applications.md#steering-or-splitting)
 can replace a second reduction for some filters. A permutation
 of filters among readers can remove that option at equal spectra.
+
+[Pointwise layers](research/results.md#joint-support-of-a-matrix-issue)
+can even have identical pairwise overlaps on both sides and require
+different issue rates. [Retaining 24 inputs](research/applications.md#reusing-one-strip-on-half-the-columns)
+closes the gap in a constructed matrix example.
+
 [On the trained Swin2SR upsampler](research/applications.md#two-panels-before-pixel-shuffle),
 even a free partition serving all readers once needs more
 input slots than two ordinary issues provide.

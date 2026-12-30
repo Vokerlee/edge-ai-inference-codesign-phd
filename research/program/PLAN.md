@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can two operators with the same pairwise overlaps on both sides need different issue rates?
-- **Known.** [Pair witnesses](../results.md#common-lane-assignments) can disagree. This alone gives no execution gap. End the trained subpixel test at its recorded limit.
-- **Next.** Derive a width criterion for pointwise groups. Compare actual routes at matched overlaps and charge any extra issues, including arbitrary linear spatial coding.
-- **Stop.** A separating construction with a scalable cost or an explicit obstruction to the claim. Return to the architectural decision before extending the comparison.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a retained input survive the cost of changing weight panels?
+- **Known.** [A group price](../results.md#joint-support-of-a-matrix-issue) gives a proportional excess for a common broadcast. [One strip](../applications.md#reusing-one-strip-on-half-the-columns) restores saturation with 24 retained bytes for a single site.
+- **Next.** Derive the trade between panel lifetime, stored activations and read service. Compare the same matrix budget with retiled ordinary service and independent delivery. Distinguish array issues from a complete schedule.
+- **Stop.** A priced feasible region or a competing schedule that withdraws the retention argument. Do not equate constructed masks with evidence of a deployed gain.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | The broadcast can bind. | Price rate changes. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Pair overlaps can miss an issue gap. | Transfer to trained operators. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Pair witnesses can disagree. | Preserve one common schedule. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Swin2SR excludes complete pairs. | Full rate with irregular service is open. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
-| [V5 · Application](ASSESSMENT.md#v5) | Static pairs tie the guard. | Price routing and service. |
+| [V5 · Application](ASSESSMENT.md#v5) | Retained inputs restore issue rate. | Charge lifetime and service. |
 
 ## From a fixed issue count to a device choice
 

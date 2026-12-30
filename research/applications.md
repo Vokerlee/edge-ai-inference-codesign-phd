@@ -8,6 +8,33 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Reusing one strip on half the columns
+
+[Group price and excess cost](results.md#joint-support-of-a-matrix-issue) ·
+[Limits of pair tests](results.md#common-lane-assignments)
+
+Two analytical 336-input, 512-output pointwise masks have identical
+pair intersections between readers and between inputs. Each reader
+uses 168 inputs. With 128 output lanes and 256 shared input slots,
+one mask serves m sites in 4m issues with raw activations. The
+complement needs at least 4m + ceil(17m/512), even with free
+spatial coding within each channel and unrestricted lane assignments.
+
+At the four-issue target the complement needs 280 distinct inputs
+in some issue. In the constructed order, retain 24 signed bytes
+from the first issue. In the next two, 24 positions that the second
+half need not read from the fresh input can carry the retained bytes
+to that half. The first half keeps the original positions. The last
+issue fits directly. The strip size is minimal in this interface.
+The construction uses signed byte inputs, weights of magnitude at
+most seven and integer sums exactly representable in FP32.
+
+The 24 selectors change the destination, not the dot-product length.
+A wider shared store alone cannot provide simultaneous alternatives.
+These figures count issues with freely placed weights. They leave
+bank service and the cost of switching weight panels open.
+The constructed masks give no claim about trained sparsity.
+
 ## Two panels before pixel shuffle
 
 [Source](../literature/papers/2022-conde-swin2sr.md) ·
