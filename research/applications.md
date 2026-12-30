@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Why an optimal pair layout need not justify a pair unit
+
+[Quantized graph law](results.md#when-reusing-a-rounded-pair-changes-the-answer)
+
+On twelve ternary sites a matching gives radius six. Twelve
+edges in four triangles give four. If the observations are
+already available from a sibling, use the graph. To create a
+new record solely for this purpose, each group of k sites can
+instead retain k − 2 independent ternary codes and one sign.
+That program reaches the same bound on every subset with
+less work than producing the complete group. This rejects
+a dedicated generator under the stated freedom.
+
 ## A transform can save reads without improving fidelity
 
 [Integer source theorem](results.md#when-one-rounded-branch-can-replace-another)

@@ -1,0 +1,281 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+
+\newcommand{\AF}{\alpha_{\mathrm f}}
+\newcommand{\Z}{\mathbb Z}
+\title{When reusing a rounded pair changes the answer\\
+\large An exact graph design rule and a cheaper storage alternative}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A sibling branch may already have produced rounded sums of
+overlapping activations. Does the receiver benefit from the
+overlap or would disjoint pairs suffice? We give the error
+as a function of the measurement graph, the activation grid
+and the number of transfers. We then allow the compiler to
+change what the earlier branch stores. The distinction
+changes the design recommendation.
+
+\section{Common source and late matrix rows}
+
+Let $x_i$ be independent integer residuals in $[-a,a]$,
+where $a\ge1$ is an integer. A source may represent the
+unknown part of an activation after a common coarse estimate
+has been subtracted. Of $n$ coordinates, $r$ may be read
+exactly. Write $m=n-r$. In addition the receiver may see
+$p$ ternary results, each of the form
+\[
+ q_{ij}=\RNE((x_i+x_j)/(2a))\in\{-1,0,1\}.
+\]
+Thus $q_{ij}=0$ at both ties $x_i+x_j=\pm a$. A simple
+graph on the unread sites specifies available pairs.
+Pairs incident to an exact site cannot improve the worst
+case: along the zero path each such site is zero, leaving
+every other single value possible.
+
+After the reads, any binary row $w$ may request $w^\top x$.
+This includes the all-ones sum, masked pooling and a bank
+of different channel subsets. Measure maximum absolute
+error. If the receiver instead adds an unrestricted late
+integer bias and rounds after division by $d$, a numerator
+radius $R$ below gives the test $R\le ed$ at integer code
+tolerance $e$, by the phase argument in~\cite{pair}.
+Here the raw sum has to be recoverable only to the
+specified accuracy. All encoders, observations and scales
+are as stated. Costs of producing the summaries are separate.
+
+\section{A parity law for any fixed graph}
+
+For a graph $G$ on the $m$ unread sites let $\alpha(G)$
+be the maximum size of a set containing no edge. Its
+fractional version $\AF(G)$ maximizes $\sum_i z_i$ under
+\[
+           0\le z_i\le1,\qquad z_i+z_j\le1\quad(ij\in G).
+\]
+Put $\rho=a\bmod2$. The exact worst-case radius is
+\begin{equation}\label{eq:grid}
+         R(G,a)=(a-\rho)\AF(G)+\rho\,\alpha(G).
+\end{equation}
+For a single known nonnegative integer row, the same
+identity holds with both maxima weighted by that row.
+
+\begin{proof}
+The zero-cell theorem~\cite{pair} reduces the radius to
+the largest sum on $|x_i+x_j|\le a$. Setting negative
+coordinates to zero preserves these constraints. Thus
+the all-ones row is worst among binary rows. For a fixed
+weighted row the same reduction applies to its objective.
+
+The fractional optimum can be attained with coordinates
+in $\{0,1/2,1\}$. Indeed take a common threshold $t$
+uniform in $(0,1/2)$ and replace $z_i$ by zero below $t$,
+by one above $1-t$ and by $1/2$ otherwise. Feasibility is
+preserved, and each coordinate has expectation $z_i$.
+An optimal half-integral choice therefore exists.
+
+For even $a$, scaling this choice by $a$ attains the
+continuous bound on the integer grid. For odd $a=2b+1$,
+subtract one from every coordinate exceeding $b$.
+These vertices form an independent set. The remainder
+lies between zero and $2b$ and all pair sums are at most
+$2b$. This proves the upper bound. Conversely add an
+optimal independent set indicator to $2b$ times a
+half-integral optimum. Every pair and singleton bound
+is respected. This also handles $b=0$.
+\end{proof}
+
+Continuous relaxation alone misses the second term.
+For a clique of size $k\ge2$ the two graph numbers are
+$k/2$ and one. For a bipartite graph they agree by
+matching and vertex cover duality. In the unweighted
+case, the fractional sum is at most the matching size
+plus the unmatched count, exactly the independence
+number for a bipartite graph~\cite{konig}.
+
+\section{The best layout with a pair budget}
+
+The compiler may choose any $p$ or fewer edges. Let
+$T(m,s)$ be the sum of $\binom{k}{2}$ over $s$ disjoint
+cliques on $m$ sites whose sizes differ by at most one.
+Writing $m=qs+t$, $0\le t<s$, gives
+\[
+             T(m,s)=s\,q(q-1)/2+tq.
+\]
+Write $h=\lfloor m/2\rfloor$. For $m\le1$ the radius is
+$am$. Otherwise the following choices are optimal.
+\begin{itemize}
+\item For $p\le h$ take $p$ disjoint edges and the
+remaining singletons. The radius is $a(m-p)$.
+\item For odd $m$ and $p=h+1$, keep $h$ disjoint edges
+and one singleton. The radius is still $a(h+1)$.
+\item In all remaining cases let $s$ be the smallest
+positive integer with $T(m,s)\le p$. Use the $s$
+balanced cliques. The radius is
+\[
+                   (a-\rho)m/2+\rho s.
+\]
+\end{itemize}
+In the third case $s\le h$. For even $a$, any such
+choice with $s\le h$ suffices, so further edges are
+unnecessary.
+
+\begin{proof}
+Deleting one endpoint per edge leaves at least $m-p$
+independent sites. This proves the first case. In the
+second case, an isolated vertex gives $\AF\ge(m+1)/2$
+by setting it to one and all others to one half.
+If no vertex is isolated, the degree sum is at most
+$m+1$. The graph consists of a three-vertex path and
+disjoint edges, with an independent set of size $h+1$.
+For the isolated case one also has $\alpha\ge h+1$:
+$h$ balanced groups require $h+2$ edges as shown below.
+
+The classical complement of Tur\'an's theorem gives the
+minimum edge count at $\alpha\le s$~\cite{turan}. Here is
+a short derivation. In a random vertex ordering choose
+each vertex earlier than all its neighbors. These choices
+form an independent set of expected size $\sum_i 1/(d_i+1)$,
+where $d_i$ is the degree. For integer $d\ge0$,
+\[
+       \frac1{d+1}\ge\frac{2q-d}{q(q+1)}
+\]
+because $(d-q)(d-q+1)\ge0$. If $\alpha\le s$, summing
+gives at least $qm-sq(q+1)/2=T(m,s)$ edges. Balanced
+cliques attain this count. In the third case every graph
+has $\AF\ge m/2$ and $\alpha\ge s$. Balanced cliques of
+sizes at least two attain both, proving the result.
+The zero path of an adaptive policy is itself subject to
+these edge and raw budgets. Therefore no adaptive
+worst-case improvement is possible.
+\end{proof}
+
+\section{Decoding without a search over activations}
+
+Read the exact sites as usual. Within each clique discard
+vertices outside the requested subset. For an empty subset
+return zero. For one vertex estimate zero at radius $a$.
+For $k\ge2$ remaining vertices, the following decoders
+attain the clique bound, which is nondecreasing with $k$.
+
+For even $a$, sum the approximations $2a q_{ij}$ over
+all pairs and divide by $k-1$. Each edge contributes
+error at most $a$, hence the radius is $ka/2$.
+Disjoint pairs suffice for even $k$.
+
+For $a=2b+1$, mark the endpoints of every nonzero
+edge with its sign. The mark is consistent because both
+endpoints must have that sign. Estimate a marked value
+by its sign times $b+1$, and an unmarked one by zero.
+Each marked error is at most $b$ in magnitude.
+If $u\ge2$ vertices are unmarked their mutual observations
+are zero. Their sum has magnitude at most $bu+1$ by
+\eqref{eq:grid}. For $u=0$ the bound is immediate.
+
+Suppose just one vertex is unmarked. Bound the positive
+error, true sum minus estimate. If a negative edge was
+observed, its two endpoints have combined error at most
+zero because their sum is at most $-2b-2$. Thus the total
+is at most $a+(k-3)b\le bk+1$. Otherwise a positive edge
+has an endpoint at least $b+1$. Its edge to the unmarked
+site has code zero, so that site is at most $b$. Negating
+the input bounds the other error direction. This completes
+the construction. An integer answer may use nearest
+rounding when the radius is integral.
+
+The order of decoding matters. This proof allows recomputing
+the marks on the selected subclique. At $a=1$ the original
+marks also suffice for every subset. At most one unmarked
+positive and one unmarked negative exist per clique.
+
+\paragraph{Why linear arithmetic alone can fail.}
+Take a complete graph on $2h$ ternary residuals with $h\ge2$
+and the full sum. Every affine decoder of the edge codes has
+worst error at least
+\[
+                        \frac{2h^2}{5h-3}.
+\]
+Average the decoder over permutations and over sign reversal
+with output negation. This cannot increase worst error and
+gives $\gamma\sum q_{ij}$. With $j$ positive ones and the
+rest zero the error is $|j-\gamma\binom{j}{2}|$. Eliminating
+$\gamma$ between $j=h$ and $j=2h$ gives the bound.
+Marking has error one. The separation is for the same
+ternary measurements. It is not a bound for arbitrary
+programmable encoders.
+
+\section{Decision after costing the alternative}
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Sites & Pair budget & $a=1$ & $a=2$ & $a=3$ \\
+\midrule
+12 & 0 & 12 & 24 & 36\\
+12 & 6 & 6 & 12 & 18\\
+12 & 12 & 4 & 12 & 16\\
+12 & 18 & 3 & 12 & 15\\
+12 & 66 & 1 & 12 & 13\\
+\bottomrule
+\end{tabular}
+\end{center}
+Entries are optimal numerator radii with no exact reads.
+At 12 pairs use four triangles. The additional six pair
+results over a matching help on the odd grids only.
+
+If the stored symbols can be redesigned, even this gain
+does not justify producing a dense graph solely for
+compression. Consider a group of $k\ge2$ and let $b$
+be $\lfloor a/2\rfloor$. For $k-2$ sites store independent
+ternary codes with radius $b$. Three intervals of length
+at most $2b+1$ integer points suffice since
+$2a+1\le3(2b+1)$. For the final two store one bit, the
+sign of their sum, assigning zero to either sign.
+Estimate a requested pair sum by $\pm a$ and an isolated
+member by zero. Every subset then has error at most
+\[
+                       (k-2)b+a,
+\]
+exactly the clique bound. This uses $k-1$ symbols or
+$2k-3$ bits in fixed two-bit ternary fields and a sign,
+versus $\binom{k}{2}$ ternary edge results. The alternative
+has a single pair addition per group. It need not supply the
+original branch with its separate edge answers.
+
+Thus an existing branch can be a useful source of
+information while a new pair generator is a poor way to
+supply it. For application, first test which observations
+are already available at the deadline. Then compare a
+change in the stored representation against the reads,
+fan-out and decoding it replaces.
+
+\begin{thebibliography}{3}
+\bibitem{pair}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/84125f5b/notes/core/when-one-rounded-branch-can-replace-another.tex}{When one rounded branch can replace another}.
+Integer difference decomposition, bias and adaptive lower bound.
+\bibitem{konig}
+D. K\H{o}nig.
+\href{https://arxiv.org/abs/2009.03780}{Graphs and Matrices}.
+1931, translated 2020. Matching and vertex cover.
+\bibitem{turan}
+T. Kelly and L. Postle.
+\href{https://arxiv.org/pdf/2407.17363v1}{Improving the Caro--Wei bound and applications to Tur\'an stability}.
+2024, Introduction. Classical Tur\'an and Caro--Wei bounds.
+Equation~\eqref{eq:grid}, its application to observations and the
+decoders above follow from the stated integer model.
+\end{thebibliography}
+\end{document}

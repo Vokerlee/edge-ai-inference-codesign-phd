@@ -7,6 +7,21 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When reusing a rounded pair changes the answer
+
+[Proof](../notes/core/when-reusing-a-rounded-pair-changes-the-answer.pdf) · [TeX](../notes/core/when-reusing-a-rounded-pair-changes-the-answer.tex) ·
+[Prior signed pairs](#when-one-rounded-branch-can-replace-another) ·
+[Classical edge budget](../literature/papers/2024-kelly-independent-sets.md)
+
+At integer source radius a, let r be its parity. For rounded
+pair observations the exact masked-sum radius is (a − r)
+times fractional independence plus r times independence.
+The proof decomposes a feasible integer solution at its middle
+level. This yields an optimal graph for every pair budget and
+a concrete decoder. Even grids stop gaining after a fractional
+matching covers the sites. Ternary inputs can benefit from
+overlap and from nonlinear marking on the same observations.
+
 ## When one rounded branch can replace another
 
 [Proof](../notes/core/when-one-rounded-branch-can-replace-another.pdf) · [TeX](../notes/core/when-one-rounded-branch-can-replace-another.tex) ·

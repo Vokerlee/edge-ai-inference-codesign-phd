@@ -52,13 +52,13 @@ a strip needs [ten](history/V1.md#v1-076) against nine paired.
 [Rectangles](history/V1.md#v1-084) lose [linearly](history/V1.md#v1-085).
 [Dispatch](history/V2.md#v2-226) can tie.
 [Overlap](history/V1.md#v1-077) helps on a two-scale grid.
-Independent centres or [four-bit fields](history/V2.md#v2-228) can erase the gain.
+[Four-bit fields](history/V2.md#v2-228) can erase it.
 [Fused sums](history/V2.md#v2-229) can expose a second moment.
 The [centred image](history/V2.md#v2-230) prices fusion and
 [partial replay](history/V2.md#v2-231) trades retained bits for reads.
 [Scale tags](history/V2.md#v2-232) can shorten a broadcast.
 [Pooling](history/V2.md#v2-233), [scales](history/V3.md#v3-043) and [reach](history/V2.md#v2-234) affect [shared errors](history/V2.md#v2-235).
-[Pairs](history/V2.md#v2-238), [regions](history/V2.md#v2-239) and [fine scores](history/V2.md#v2-240) price reads. [Order](history/V2.md#v2-241) prices coding. [Trained scores](history/V3.md#v3-046) price low words.
+[Pairs](history/V2.md#v2-238), [regions](history/V2.md#v2-239), [scores](history/V2.md#v2-240), [order](history/V2.md#v2-241) and [trained rows](history/V3.md#v3-046) price reads. [Grid parity](history/V2.md#v2-242) prices reuse.
 
 **Basis.** The [complete decision](derivations/mixing-strip-requests.md)
 links [weight access](history/V3.md#v3-040),

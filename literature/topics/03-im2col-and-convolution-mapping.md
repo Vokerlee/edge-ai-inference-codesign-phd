@@ -65,6 +65,8 @@ overlapping neighborhoods and for which way a path may move.
 
 [Convolution spectra](../papers/2019-sedghi-convolution-singular-values.md): Spatial operator structure differs from a reshaped kernel; the reviewed exact Fourier result uses wraparound boundaries.
 
+[Bounds on independent sets](../papers/2024-kelly-independent-sets.md) constrain the number of pair summaries when adjacent windows reuse the same sites. Whether independence controls recovery depends on the observation rules and source grid.
+
 [Bipartite matching and covers](../papers/1931-konig-graphs-matrices.md): Derive actual source-pair geometry before applying a matching certificate to reusable convolution cells.
 
 [Local histogram algebra](../papers/2022-sporring-local-histogram-algebra.md): Existing overlap partitioning is a strong baseline for source-view statistics; hardware deadlines and native numerical claims remain separate.

@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does extra arithmetic on the same sources replace reads beyond what disjoint pairs achieve?
-- **Known.** [Common-source recovery](history/V1.md#v1-087) prices exact reads against rounded sums on bipartite graphs. It leaves open what shared operands and nonlinear decoding buy on other graphs.
-- **Next.** At a fixed budget of raw and rounded inputs derive the best possible error from the graph and quantization grid. Give an attaining circuit or program and compare with ordinary storage, simpler arithmetic and production cost.
-- **Stop.** A design rule with an explicit reversal or a reason to reject the branch. Do not infer a device advantage from free summaries.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). What is the unavoidable delivery cost if the compiler may redesign the record for a family of late matrix rows?
+- **Known.** [Pair reuse](history/V2.md#v2-242) helps on particular grids but simple recoding can eliminate the need for extra pair computations. [Affine binary sketches](history/V2.md#v2-240) cannot beat raw selection at fixed inputs.
+- **Next.** Remove the pair restriction on a complete binary activation plane. Find a lower bound for arbitrary encoders with all subset rows. Seek a short realizable program, price any correction field and check whether it can remove a whole packet.
+- **Stop.** A bound and a construction with an honest control or a reason to reject the idea. Return to the full design question before any new measurements.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | One zero path suffices for pairs. | Beyond matching. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Pair observations can replace reads. | Decoder cost. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Zero paths price signed pairs. | Free coding. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Simple recoding can tie cliques. | Beyond pairs. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Packet bounds close on 10366 routes. | Reachability. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
 | [V5 · Application](ASSESSMENT.md#v5) | Order can force a carry. | Score timing. |
