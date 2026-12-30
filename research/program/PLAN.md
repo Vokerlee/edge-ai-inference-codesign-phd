@@ -6,18 +6,18 @@
 
 ## Current decision
 
-- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Does the selective activation record help in a full decoder once neighboring windows share one read?
-- **Known.** [Joint placement](history/V2.md#v2-233) needs scale sets. [Selective reads](history/V5.md#v5-057) admit two layouts. Neither establishes the actual mix of requests or numerical value.
-- **Next.** Use two pretrained decoders and existing image lists. Compare scales at a common four-bit width, check the decoded output, and price the layouts with horizontal reuse and metadata. Hold out inputs for the layout decision.
-- **Stop.** Retain the winning design only at matched arithmetic and explicit port cost. Preserve any loss against the ordinary record. Then reassess the full argument.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). When does sharing the same activation code across consumers force a loss of resolution outside its window?
+- **Known.** [Placement](history/V2.md#v2-233) and [line reads](history/V5.md#v5-057) price a specified scale. [Decoder evidence](history/V3.md#v3-043) favours site scales, but the dot product must align them.
+- **Next.** Derive the finest feasible exponents from the consumer graph and the available integer width. Compare finite lookahead to allowing one record to answer different requests.
+- **Stop.** A sharp feasibility boundary or a counterexample under a fixed receiver contract. No more layout sweeps.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Column labels price a late peak. | Restricted alphabets. |
-| [V2 · Unity](ASSESSMENT.md#v2) | The storage pool changes placement. | Shared reads. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | A late peak exceeds the byte budget. | Decoder use. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Shared reads barely need two layouts. | Shared scale decisions. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Site scales improve model fidelity. | Alignment cost. |
 | [V4 · Originality](ASSESSMENT.md#v4) | One-bit margin retains the exponent. | Read access. |
 | [V5 · Application](ASSESSMENT.md#v5) | Two scalar layouts suffice. | Physical service. |
 

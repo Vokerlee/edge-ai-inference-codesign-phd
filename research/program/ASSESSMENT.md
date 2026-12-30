@@ -89,8 +89,7 @@ A complete design has to charge simultaneous uses and their control.
 
 ## V3
 
-**Answer.** All [360 last pairs](history/V3.md#v3-042) exclude one
-input byte for late peak quantization on ten trained filter banks.
+**Answer.** [Site scales](history/V3.md#v3-043) minimize FP32 drift among tested U4 rules. [Ten banks](history/V3.md#v3-042) exclude a byte before the peak.
 [Centre pairs](history/V3.md#v3-041) beat isolated grids.
 [Fixed banks](history/V3.md#v3-040) pass both rank tests.
 [Scale tiling](history/V3.md#v3-039) misses quality.
@@ -114,10 +113,9 @@ needs no guard in its control. [Paired service](history/V3.md#v3-030)
 meets a steady interval. The [history](history/V3.md) preserves
 earlier controls, ties and counterexamples.
 
-**Missing.** Price advance information and establish a choice
-at measured quality.
+**Missing.** Price mixed scales against measured fidelity.
 
-**Reviewed through.** [V3-042](history/V3.md#v3-042).
+**Reviewed through.** [V3-043](history/V3.md#v3-043).
 
 ## V4
 

@@ -8,6 +8,23 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## U4 scales on shared decoder lines
+
+[Two pretrained decoders](https://github.com/Vokerlee/tensor-inference-experiments/blob/f0efa825d42cea6cae938b487cd5fc908df0aa04/reports/statistics/2026-12-30-activation-plane-service/README.md) expose the cost of deciding which scale the matrix actually needs.
+For the twenty rectified convolution inputs the [two layouts](results.md#storage-and-selective-reads-of-a-shared-activation)
+both recover direct window rounding, even after three adjacent windows
+share a read. Choosing one layout per layer instead of using the native
+code with a flag throughout saves 0.20% and 0.24% of line bits including
+writes and metadata. Keep the simpler hardware pending a physical price.
+
+On all ten held-out inputs per checkpoint, direct U4 window rounding
+is closer to the FP32 reconstruction than first rounding at each site.
+Across images the mean squared differences fall by 26% and 23%.
+Retaining each site's own scale without another rounding is closer
+still in every case. Source image errors can reverse. The site variant
+adds unlike steps inside one matrix sum. The experiment prices no such
+alignment and measures neither throughput nor energy.
+
 ## Choosing a read layout for overlapping scales
 
 [Proof and limits](results.md#storage-and-selective-reads-of-a-shared-activation) · [Earlier fine record](../notes/core/memory-across-unfinished-convolution-windows.pdf)
