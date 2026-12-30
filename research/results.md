@@ -10,7 +10,7 @@ proofs for scrutiny. They do not certify publication priority.
 ## Unknown threshold radius
 
 [Rule and proof](../notes/core/the-price-of-an-unknown-comparison-threshold.pdf) · [TeX](../notes/core/the-price-of-an-unknown-comparison-threshold.tex) ·
-[Two-way control](#exchange-before-a-quantized-return)
+[Two-way control](#exchange-before-a-quantized-return) · [Coding comparison](program/derivations/cooperative-return-comparison.md)
 
 Let two partials independently span the integers from −M to M.
 Each encoder returns a word with W possible values. The shared
