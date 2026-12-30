@@ -7,6 +7,19 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## How early addresses change the price of a matrix reduction
+
+[Proof](../notes/core/how-early-addresses-change-the-price-of-a-matrix-reduction.pdf) · [TeX](../notes/core/how-early-addresses-change-the-price-of-a-matrix-reduction.tex) ·
+[Application](applications.md#one-choice-per-window) · [Earlier feedback](results.md#how-early-mask-information-replaces-value-coding)
+
+Fix a hint and keep independent position indicators on its route set.
+Their values distinguish every route. Restricting unselected positions
+to a common default per window recovers a full product count even
+on a nonrectangular set. For the sum, only the normalized windows
+and total minimum survive. Balancing the counts minimizes both
+requirements and is attainable for equal whole buckets. An unknown
+late projection can restore the full gather cost.
+
 ## How early mask information replaces value coding
 
 [Proof](../notes/core/how-early-mask-information-replaces-value-coding.pdf) · [TeX](../notes/core/how-early-mask-information-replaces-value-coding.tex) ·

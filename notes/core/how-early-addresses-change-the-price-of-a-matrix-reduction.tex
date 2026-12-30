@@ -1,0 +1,205 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{How early addresses change the price of a matrix reduction}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+A vector block selects one activation from each of several windows.
+The matrix block has two possible contracts. It may need each selected
+operand for a later filter, or just their sum for a shared projection.
+The same input shape, route and precision need different storage under
+these contracts. We calculate the difference even if the encoder can use
+an arbitrary joint code and the control path can group addresses in any way.
+
+\section{What has to cross the boundary}
+Let $k,s,C$ be positive integers and $Q\ge2$ an integer.
+Window $i\in\{1,\ldots,k\}$ contains $s$ vectors $X_{ij}$ with $C$ channels
+from $\{0,\ldots,Q-1\}$. Every assignment is legal. The receiver knows a
+route $u\in\{1,\ldots,s\}^k$ and sends one of $H$ indices $h(u)$ to the
+producer, where $1\le H\le s^k$. This early message cannot depend on $X$.
+The producer returns a single fixed-size record $e(X,h(u))$.
+The receiver uses this record and the full route, with no side copy of $X$.
+There are two exact tasks:
+\[
+ G(X,u)=(X_{1u_1},\ldots,X_{ku_k}),\qquad S(X,u)=\sum_{i=1}^k X_{iu_i}.
+\]
+All sums are wide enough to avoid overflow. A constant offset per window
+also permits signed codes. Every pair $(X,u)$ must work. A record for a
+hint must therefore answer all routes with that hint on the same input.
+Conversely an index of this entire response function suffices.
+We charge the largest alphabet over hints. An alphabet of size $R$ costs
+$\lceil\log_2 R\rceil$ bits, or $\lceil(\log_2 R)/P\rceil$ packets of $P$
+bits when the stream can be packed jointly.
+
+\begin{theorem}
+Put $a=sH^{-1/k}$, $D(t)=Q^t-(Q-1)^t$ and
+\[
+ N(t_1,\ldots,t_k)=\left(\prod_i D(t_i)\right)
+             \left(1+\sum_i \frac{(Q-1)^{t_i}}{D(t_i)}\right).
+\]
+The least possible alphabet sizes for $G$ and $S$ satisfy
+\[
+ R_G\ge Q^{Cka},\qquad
+ R_S\ge N(a,\ldots,a)^C
+      =\left[D(a)^{k-1}\{D(a)+k(Q-1)^a\}\right]^C.
+\]
+Both bounds are attained when $a$ is an integer dividing $s$.
+For $s=2$ and $H=2^h$ with integral $h$, the exact sizes are instead
+$Q^{C(2k-h)}$ and $N(1,\ldots,1,2,\ldots,2)^C$ with $h$ ones.
+\end{theorem}
+
+\section{Why grouping addresses across windows cannot do better}
+\paragraph{Extract independent choices.}
+Fix a largest hint class $F$, so $|F|\ge s^k/H$. On its rows form
+the indicator columns $b_{ij}(u)={\bf1}\{u_i=j\}$. Start a column
+basis with the constant one, which belongs to their span. Complete the
+basis with these indicators over the reals. Write $d_i$ for the number
+selected from window $i$ and $t_i=d_i+1$. At least one alternative is
+unselected in every window since its columns sum to one.
+The selected indicator values determine every original column and hence
+the route. They give at most $t_i$ different states in window $i$,
+including all zeros. Thus
+\[
+ 1\le t_i\le s,\qquad \prod_i t_i\ge |F|\ge a^k .
+\]
+Each window uses at least $t_i$ distinct positions on $F$, or its selected
+columns would be dependent with the constant. The gather response
+determines each such vector, so it requires $Q^{C\sum_i t_i}$ records
+or more. The arithmetic--geometric mean inequality gives the first bound.
+
+\paragraph{Restrict the source, not the routes.}
+In each window give all unselected positions a common arbitrary vector
+$x_{i0}$. Keep one free vector $x_{ij}$ at each selected position.
+The sum function on $F$ has the form
+\[
+  \sum_i x_{i0}+\sum_{(i,j)\ {\rm selected}} b_{ij}(u)(x_{ij}-x_{i0}).
+\]
+Independence of the basis recovers all coefficients. Consequently these
+restricted inputs give just as many distinct responses as the full
+Cartesian product of $t_i$ choices in each window. No rectangular
+subset of $F$ needs to exist.
+
+\paragraph{Count the sums.}
+For one channel, subtract each window minimum from all $t_i$ entries.
+There are $D(t_i)$ resulting patterns $z_i$, precisely the tuples with
+minimum zero. Differences from a default determine the pattern
+and vice versa. Given the pattern, the possible minima form an interval
+of $L_i(z_i)=Q-\max z_i$ consecutive integers starting at zero.
+Their sum has $1+\sum_i(L_i-1)$ possible values. The sum of the defaults
+is this sum shifted by known pattern entries. Summing the count over
+all pattern tuples and using $\sum_{z_i}L_i(z_i)=Q^{t_i}$ yields
+$N(t_1,\ldots,t_k)$. Channels are independently assignable. This gives
+the power $C$ even for encoders mixing channels.
+
+\paragraph{Balance the choice counts.}
+Let $g(t)=(Q-1)^t/D(t)$, $t=e^x\ge1$ and $y=t\ln(Q/(Q-1))>0$.
+Both $\ln D(e^x)$ and $g(e^x)$ are convex. Indeed their respective second
+derivatives in $x$ are
+\[
+ t\ln Q+\frac{y}{e^y-1}-\frac{y^2e^y}{(e^y-1)^2},
+ \qquad
+ \frac{ye^y\{(y-1)e^y+y+1\}}{(e^y-1)^3}.
+\]
+In the first expression the term subtracted is at most one by
+$2\sinh(y/2)\ge y$, whereas $t\ln Q\ge y$ and $y/(1-e^{-y})>1$.
+In the second the bracket vanishes at zero and has derivative $ye^y+1$.
+Jensen's inequality on the logs of the $t_i$ lowers both factors
+of $N$ by replacing every $t_i$ with their geometric mean.
+Although $g$ decreases, $N$ increases in each coordinate: holding the
+others fixed, divide by $\prod_{j\ne i} D(t_j)$ to obtain
+$Q^{t_i}+D(t_i)\sum_{j\ne i}g(t_j)$. The geometric mean is at least $a$.
+
+\paragraph{Attain the bounds.}
+Partition each window into $s/a$ groups of $a$ alternatives and send the
+tuple of group numbers. Return the group contents for $G$ or enumerate
+the patterns and the total minimum for $S$. For binary windows at least
+$k-h$ of the $t_i$ must equal two. Monotonicity then gives the sharper
+claim, attained by revealing the choices of any $h$ whole windows.
+This completes the proof.
+
+\section{Which matrix computation lies after the selection?}
+An injective projection on attainable sums leaves the sum price
+unchanged. If the receiver can choose a filter after the record is fixed
+and the family includes every single-window projection, the record must
+serve the gather. These conclusions concern the required answers, even
+when no intermediate vectors are explicitly materialized.
+
+For a fixed scalar weight $w_i\ne0$ per window and exact arithmetic, the
+sum lower bound still holds. The basis recovers the weighted differences,
+hence all patterns. The sums of weighted shifts have at least
+$1+\sum_i(L_i-1)$ values: start with each term at its least value and
+increase one term at a time through its ordered list. Equal absolute
+weights attain this count, with a reflection of the digits for negative
+weights. In contrast $w_i=Q^{i-1}$ gives the gather price by positional
+decoding, at the expense of a wider output. The two scalar filters have
+equal real rank. Rounding after the filter could erase the distinction.
+
+\section{A finite implementation and a competing schedule}
+Consider $k=16$, $s=8$, $C=128$, $Q=16$ and a 256-byte link.
+Write $h=\log_2 H$. The following numbers follow from the theorem,
+rounding once across channels. The last column charges a separate
+two-bit return per slot before any payload, with zero exposed computation.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$h$ (bits)&$a$& Gather packets& Sum bits& Sum packets& Serial sum slots\\
+\midrule
+0&8&32&63\,445&31&31\\
+16&4&16&29\,135&15&23\\
+32&2&8&11\,026&6&22\\
+48&1&4&1\,013&1&25\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $h=32$ the producer knows one pair in each window. Send the sum of
+the first members in eight bits per channel and sixteen signed
+five-bit differences (second minus first). The receiver adds the selected
+differences. This costs $88$ bits per channel and still fits six packets.
+Only $1{,}536$ bytes of packet storage are needed, versus $2{,}048$ for
+every exact gather code with the same early information.
+
+At $h=16$ a normalized quadruple has $14{,}911$ possibilities.
+Index by the first zero, with radix 15 for preceding nonzero digits
+and radix 16 afterwards. Use disjoint consecutive ranges for the four
+cases. Sixteen 14-bit indices and an eight-bit total fit fifteen packets.
+At $h=0$ separate pattern fields plus the total cost $504$ bits per
+channel and still take 32 packets. The 31-packet existence proof may
+require a more expensive code.
+
+The six-packet path reads 32 nibbles per channel, equivalent to eight
+source packets even with perfect banking. It requires sixteen subtractions
+and fifteen additions per channel before transfer, then up to sixteen
+adds after it. Gathering uses only fifteen final additions. With two
+bits per return slot the simpler full-address alternative is just three
+serial slots behind the six-packet path. A shared source bottleneck,
+exposed arithmetic, or overlap between links can change this comparison.
+The table is not a minimum completion time across interactive schedules.
+If the selector depends on the source, if windows overlap, or if some
+routes are illegal, the independent-input lower bound needs a new proof.
+
+\begin{thebibliography}{2}
+\bibitem{feedback}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/e53b11cf/notes/core/how-early-mask-information-replaces-value-coding.tex}{How early mask information replaces value coding}.
+Prior single-message model for unrestricted support masks with a bounded
+error and binary affine encoders. The present proof uses independent local
+addresses and exact outputs to cover unrestricted encoders.
+\bibitem{memory}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/38b2a931/notes/core/an-exact-packet-count-for-late-masked-products.tex}{An exact packet count for late masked products}.
+The distinction between retaining operands and retaining responses.
+The basis extraction, counting argument and schedules above are derived
+here. The numerical configuration is an analytical example.
+\end{thebibliography}
+\end{document}

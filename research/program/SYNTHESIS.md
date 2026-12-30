@@ -17,6 +17,7 @@ time at which their identity is known. A [mask bit](history/V1.md#v1-086)
 can remove a data-path requirement. If no such control is available,
 even [arbitrary joint coding](history/V1.md#v1-088) has a packet floor.
 [Two control bits](history/V2.md#v2-243) beat it for one masked row.
+[Local selection](history/V1.md#v1-089) has an exact price for both contracts.
 A [common source](history/V1.md#v1-087) can lower observation cost.
 Allowing [different stored symbols](history/V2.md#v2-242) can make a
 new producer unnecessary.
