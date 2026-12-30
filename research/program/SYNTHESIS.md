@@ -36,8 +36,9 @@ This sequence gives compiler alternatives under explicit contracts.
 The slack and routing relaxations were derived separately. Neither
 proves an advantage in device time. [The trained test](../applications.md#two-panels-before-pixel-shuffle)
 rules out any complete pair of ordinary issues at the available
-width. It leaves irregular per-reader service open because the
-additive test prices channels independently.
+width. Irregular service is open. [Pairwise tests](../results.md#common-lane-assignments)
+can miss the common assignment even with exact local answers.
+The trained comparison also uses a looser rank price.
 
 ## Does exact width still matter at a nonlinear reader?
 

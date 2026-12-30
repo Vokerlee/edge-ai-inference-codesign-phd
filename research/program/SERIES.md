@@ -61,6 +61,7 @@ input support or cost of local reconstruction. More selectors alone cannot settl
 [Input groups](history/V2.md#v2-206) survive fusion.
 [Word tests](history/V2.md#v2-207) cover overflow.
 [Clipping](history/V2.md#v2-208) can preserve width.
+[Pairs](history/V2.md#v2-209) can fail.
 [Order](history/V2.md#v2-177) can protect a group.
 [Joins](history/V3.md#v3-016) can erase reader distinctions.
 [Release](history/V2.md#v2-178) prices row order.

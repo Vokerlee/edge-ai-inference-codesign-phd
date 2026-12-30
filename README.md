@@ -61,6 +61,7 @@ of filters among readers can remove that option at equal spectra.
 [On the trained Swin2SR upsampler](research/applications.md#two-panels-before-pixel-shuffle),
 even a free partition serving all readers once needs more
 input slots than two ordinary issues provide.
+[Pair tests](research/results.md#common-lane-assignments) leave irregular schedules open.
 
 [Two independent returns](research/results.md#spatial-directions-per-issue)
 separate matrix issue counts on small patches. Dense windows

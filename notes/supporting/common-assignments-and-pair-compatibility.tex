@@ -1,0 +1,167 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\setlength{\emergencystretch}{2em}
+\title{Common assignments and pair compatibility\\
+\large A limit of local tests for shared matrix inputs}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A matrix unit supplies the same input features to all its output
+lanes. A compiler can change the assignment of lanes to output
+channels at every issue. Can a collection of local tests establish
+how many input channels can simultaneously use little or no
+bandwidth? We first give a class for which even exact tests on
+small subsets lose this information. We then derive a computable
+one-sided bound and identify what it misses on trained filters.
+
+\section{The cost of sharing one assignment}
+
+An issue carries $O$ scalar messages. Reader $j$ is an output
+channel and receives $d_j$ messages, where $d_j$ are nonnegative
+integers with $\sum_j d_j=O$. Every scalar belongs to one reader.
+Each input feature uses one input channel. Responses of those
+features on unit probes, after subtracting their response at zero,
+have rank $r_c$ in input channel $c$. The number of input slots
+in the issue is at least $\sum_c r_c$. The program is fixed
+before observing the input. Each reader reconstructs its output
+by a fixed linear map.
+
+At saturation each reader needs $m$ independent outputs and
+receives exactly $m$ messages across the schedule. Its reconstruction
+is invertible. Thus for a pointwise filter with a nonzero coefficient
+from $c$ to $j$, the $d_j$ rows seen on channel $c$ must be independent,
+so $r_c\ge d_j$. The same argument applies to valid spatial convolution
+because multiplication by a nonzero filter is injective~\cite{filters}.
+
+\begin{proposition}
+For every $1\le p<C$ there is a pointwise linear bank on $C$ input
+channels for which any $p$ channels can be simultaneously idle in
+an issue of a saturated schedule. Yet every such issue needs at
+least $C-p$ active channels. This lower bound is attainable throughout.
+\end{proposition}
+\begin{proof}
+For each $p$-subset $S$ of the input channels create $O$ distinct
+readers with support exactly the complement of $S$. Use any nonzero
+coefficients there. Give each reader its own output requirement,
+with no reuse of returns between readers. Serving even one reader
+requires all $C-p$ channels in its support. Conversely, for each
+site and each $S$, broadcast that site's $C-p$ required scalars
+and serve all $O$ readers associated with $S$. The result is a
+saturated schedule. Every $S$ has an issue witnessing its inactivity.
+No issue witnesses the union of two distinct sets of size $p$.
+\end{proof}
+
+With $p=2$, every pair is compatible while only two channels can
+be idle together. This concerns the projection onto compatible
+subsets. It does not preclude stronger tests retaining the
+assignment or the original supports.
+
+\section{An upper bound on the number of low ranks}
+
+For a valid $3\times3$ integer convolution on independent $6\times6$
+blocks, use the rational probe model of~\cite{filters}. For each
+nonzero channel-reader filter remove the coefficient gcd, reduce
+modulo two and homogenize in each spatial variable to bidegree
+$(2,2)$. For every distinct irreducible factor $F$ let $n_{cF}$
+count readers using it on $c$. Define
+\[
+ a_{cj}=\sum_{F\text{ in filter }(c,j)}\frac{\deg F}{n_{cF}},
+ \qquad D_c=\sum_j a_{cj},
+\]
+with total degrees and an empty sum for a zero filter.
+A common binary rank-$r_c$ space contains at least $2^{d_j}-1$
+nonzero multiples for each active reader. Each vector's first
+nonzero block has total degree ten, so the sum of weights over
+readers dividing that vector is at most ten~\cite{filters}.
+It follows that
+\[
+ A_c=\sum_j a_{cj}d_j
+ \le \sum_j a_{cj}(2^{d_j}-1)
+ \le 10(2^{r_c}-1),\qquad A_c\le 4O.
+\]
+
+Suppose the width is at most $U$. If $n_j$ channels are active
+for reader $j$, then $d_j\le\lfloor U/n_j\rfloor$. For a set $S$
+of channels with ranks at most $t$, additionally impose $d_j\le t$
+whenever any member is active for $j$. Under these caps minimize
+\[
+ \sum_j\left(\sum_{c\in S}a_{cj}\right)(2^{d_j}-1)
+ \quad\text{subject to}\quad \sum_j d_j=O.
+\]
+Each reader's successive marginal costs double. Taking the $O$
+least expensive increments, breaking ties in prefix order, is
+optimal. Too few increments or a minimum above $10|S|(2^t-1)$
+rules out the simultaneous rank bounds.
+
+Retain the possible singletons as vertices and the possible pairs
+as edges. All channels of rank at most $t$ in one issue form a
+clique. Any proper coloring with $b_t$ colors therefore gives an
+upper bound $b_t$ on their number. The proposition explains why
+even a minimum coloring of an exact pair graph might give a loose
+bound.
+
+\section{A failed prediction with an integer witness}
+
+For the archived Swin2SR upsampling layer~\cite{data}, fix
+$C=64$, $O=128$, 256 readers and $U=320$. These are exact
+integer outputs on the stated input box before pixel shuffle.
+Each valid position requires two issues at saturation. The
+\href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/dc1d607e63db86bf113c4a82c488d444f540bc2f/data/joint-broadcast-20261230/README.md}{precommitted test}
+rounds $a_{cj}$ down to thousandths for rejecting vertices or edges.
+This only relaxes the test. The linear demand below uses exact weights.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$t$ & Vertices & Edges & Colors $b_t$ & Correction $\gamma_t$\\
+\midrule
+0 & 6 & 0 & 1 & 171\\
+1 & 26 & 20 & 4 & 161\\
+2 & 52 & 586 & 25 & 141\\
+3 & 64 & 1736 & 51 & 101\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The line through the rank-capacity points $(4,150)$ and $(6,512)$
+covers $\min\{512,10(2^r-1)\}$ for all integer $r\ge4$.
+At ranks three through zero its deficits are $101,242,403,574$.
+Taking successive differences gives the table's corrections,
+so that
+\[
+ A_c\le150+181(r_c-4)+\sum_{t=0}^3\gamma_t\,{\bf1}_{r_c\le t}.
+\]
+Each reader receives $m$ messages in $2m$ issues. Summing and
+dividing by $m$ at width $K\le U$ gives
+\[
+ 27053=\sum_c D_c
+ \le 2\left(64\cdot150+181(K-256)+
+ \underbrace{\sum_{t=0}^3\gamma_t b_t}_{9491}\right).
+\]
+Thus $K\ge226$, also true for $K>U$. Earlier channel-specific
+prices already imply $K\ge228$ after rounding. Keep the stronger
+bound. Neither excludes $K=256$ for unrestricted schedules.
+The complete-pair result still requires at least 536 slots over
+two issues if every reader receives exactly one message in the pair.
+
+The rank-three graph retains 1736 of 2016 pairs. Witnesses may
+differ across edges. The common linear envelope also discards
+channel-specific prices. This comparison therefore cannot isolate
+the cost of either relaxation on the trained layer. In particular,
+a failed exclusion supplies no feasible schedule.
+
+\begin{thebibliography}{2}
+\bibitem{filters} \textit{Counting filter factors before pixel shuffle.}
+Core note 152. Rational feature lattices, binary divisibility and
+the independent prices.
+\bibitem{data}
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/ba4153b8cea1079e444dc962a27374604ab08c64/reports/statistics/2026-12-30-joint-broadcast/README.md}{\textit{Sharing an output assignment across input channels.}}
+Frozen W4 operator, rank graphs, integer certificate and replay.
+\end{thebibliography}
+\end{document}

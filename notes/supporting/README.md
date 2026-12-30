@@ -66,6 +66,7 @@ Choose one question. Each row gives the condition under which that derivation is
 
 | Note | When to use it | Basis |
 |---|---|---|
+| [Common assignments and pair compatibility](common-assignments-and-pair-compatibility.pdf) · [TeX](common-assignments-and-pair-compatibility.tex) | Determine whether feasible subsets of readers certify a common allocation. The test can fail at every fixed subset size. | Proof · trained countercheck |
 | [Memory split and weight programs](memory-split-and-weight-programs.pdf) · [TeX](memory-split-and-weight-programs.tex) | Equal totals hide different completion costs. |
 | [When does a gate change the precision choice?](when-a-gate-changes-the-precision-choice.pdf) · [TeX](when-a-gate-changes-the-precision-choice.tex) | Reduce a positive gate family to finite coverage and test whether a static choice suffices. | Proof · SANA gate replay · negative receiver result |
 | [When staged reads match a direct operand route](when-staged-reads-match-a-direct-route.pdf) · [TeX](when-staged-reads-match-a-direct-route.tex) | Test whether bank-aware copies can reproduce a direct calendar with two earlier reads. | Proof · line ownership replay · late-release counterexample |

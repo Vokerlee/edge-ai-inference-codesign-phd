@@ -6,18 +6,18 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can a common allocation remove the gap between complete pairs and irregular service?
-- **Known.** [The trained filter test](../applications.md#two-panels-before-pixel-shuffle) excludes all complete partitions. On arbitrary schedules it omitted a graph constraint. Every input channel serves the same vector of output multiplicities.
-- **Next.** Derive a joint limit on channels allowed to have small rank in one issue. Use only the archived coefficients and the same exact operator contract. Keep the failed prediction visible.
-- **Stop.** A certified exclusion or a precise failure to improve the decision ends this branch. No retuning the layer, code alphabet or bit width.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can two operators with the same pairwise overlaps on both sides need different issue rates?
+- **Known.** [Pair witnesses](../results.md#common-lane-assignments) can disagree. This alone gives no execution gap. End the trained subpixel test at its recorded limit.
+- **Next.** Derive a width criterion for pointwise groups. Compare actual routes at matched overlaps and charge any extra issues, including arbitrary linear spatial coding.
+- **Stop.** A separating construction with a scalable cost or an explicit obstruction to the claim. Return to the architectural decision before extending the comparison.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | The broadcast can bind. | Price rate changes. |
-| [V2 · Unity](ASSESSMENT.md#v2) | One-code slack can change width. | Combine slack and routing. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Swin2SR excludes complete pairs. | Price irregular schedules. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Pair witnesses can disagree. | Preserve one common schedule. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Swin2SR excludes complete pairs. | Full rate with irregular service is open. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
 | [V5 · Application](ASSESSMENT.md#v5) | Static pairs tie the guard. | Price routing and service. |
 
