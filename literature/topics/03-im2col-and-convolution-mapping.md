@@ -5,6 +5,11 @@
 projection where the reduction width exceeds a tile and the
 producer may use the same matrix engine.
 
+[Swin2SR](../papers/2022-conde-swin2sr.md) provides a dense
+convolution whose output channels become spatial phases. The
+permutation preserves the intermediate entries. The following
+image convolution can change which entries must remain exact.
+
 ## How much information must cross an unfinished window?
 
 [Online convolution](../papers/2025-andersson-online-convolution.md) starts from

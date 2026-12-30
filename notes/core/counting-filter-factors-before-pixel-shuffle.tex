@@ -1,0 +1,237 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{2em}
+\title{Counting filter factors before pixel shuffle\\
+\large A broadcast certificate for trained convolution weights}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A low-resolution output channel can become a spatial phase of
+a higher-resolution feature. When producing those channels,
+a compiler may assign different positions to each physical lane.
+The question is whether a single activation vector can still
+serve all lanes. Counting leading coefficients~\cite{route}
+works for selected spatial patterns. We derive a different test
+from the actual filters and apply it before a pixel shuffle.
+The scope is an integer convolution interface, not final image
+quality.
+
+\section{Message allocation at saturation}
+
+Consider valid $3\times3$ convolution on $N\ge1$ independent
+$6\times6$ input blocks. Put $m=16N$. Each of $J$ readers
+(output channels) needs the $m$ exact integer sums before
+bias and scale. The full signed input box contains zero and
+all unit probes. Every reader has at least one nonzero filter.
+The target provides $Jm$ scalar returns, exactly the number
+of requested entries.
+
+An ordinary issue broadcasts $K$ scalar features to $O$ physical
+lanes. A feature uses only one input channel but may use every
+block. Its values on the probes are rational. Each lane returns
+one weighted sum assigned to one reader with a fixed, arbitrary
+linear spatial reconstruction over the reals. The program can
+change every assignment between issues but fixes them before
+seeing the input. No return is shared between readers.
+
+The shifts of a nonzero filter are independent on valid positions.
+Consequently each reader needs at least $m$ scalars, hence exactly
+$m$ at saturation. Its reconstruction is invertible. If it receives
+$d_j$ scalar messages in one issue, their corresponding dual
+spatial rows are independent, with $\sum_j d_j=O$. Applied to
+one input channel, these rows give $d_j$ independent products
+of its filter and spatial polynomials whenever that filter is
+nonzero. Multiplication is injective, and adding position and
+tap indices gives the product identity~\cite{route}.
+
+\section{A finite count for a rational feature space}
+
+Fix one issue and one input channel. Let $U$ be the rational
+span of its broadcast features on the unit probes after subtracting
+the value at zero. Its dimension $r$ costs at least $r$ slots.
+A vector is a tuple of pixel coefficient arrays on the $N$ blocks.
+Write each array as a polynomial of degree at most five in each
+of two variables. For every reader with a nonzero filter, divide
+the nine integer coefficients by their positive common divisor
+and call the primitive polynomial $w_j$. Let $V_j$ consist of
+tuples of products of $w_j$ with polynomials of degree at most
+three in each variable.
+
+\begin{lemma}
+There is a common binary space of dimension $r$ containing at
+least $2^{d_j}-1$ nonzero vectors divisible blockwise by the
+reduction of $w_j$ modulo two, for every active reader $j$.
+\end{lemma}
+\begin{proof}
+Over the reals the intersection of the feature and product
+spaces has dimension at least $d_j$ by the isolated messages.
+Both spaces have rational bases, so the intersection has the
+same dimension over $\Q$. For any rational subspace $V$ of
+dimension $k$ in $\Q^n$, the lattice $V\cap\Z^n$ has rank $k$
+by clearing denominators. Its reduction has dimension $k$
+over $\F_2$, since a vector of even entries can be halved
+within the lattice. Apply this to $U$ and each $U\cap V_j$.
+All the reduced intersections lie inside the same reduced $U$.
+
+An integer product of a primitive filter and a rational polynomial
+has integral quotient. Otherwise clear the smallest denominator
+and reduce modulo a prime dividing it. Both factors remain
+nonzero but their product vanishes, impossible over a field.
+Hence reduction preserves divisibility. A binary subspace of
+dimension at least $d_j$ has the asserted number of nonzero
+vectors.
+\end{proof}
+
+Homogenize each variable separately to keep degrees $(2,2)$
+for filters, $(3,3)$ for multipliers and $(5,5)$ for products.
+For example a term $x^a y^b$ in a filter becomes
+$x_1^a x_0^{2-a}y_1^b y_0^{2-b}$. This accounts for leading
+coefficients that vanish after reduction. For each distinct
+irreducible factor $F$ of a reduced filter, let $\delta_F$
+be its total degree, and $n_F$ the number of readers whose
+filter contains it. Give reader $j$ weight
+\[
+           a_j=\sum_{F\mid w_j\bmod 2} \delta_F/n_F
+\]
+using each distinct factor once. Ignore a zero filter, for
+which we set $a_j=0$. In particular $0\le a_j\le4$.
+Let $M$ bound the number of active readers whose reduced
+filters can all divide the same nonzero polynomial of
+bidegree $(5,5)$.
+
+\begin{theorem}\label{capacity}
+Write $h=\sum_{j:w_j\ne0}d_j$ and $A=\sum_j a_jd_j$.
+A necessary condition on one input channel is
+\[
+ h\le\min\{O,M(2^r-1)\},\qquad
+ A\le\min\{4h,10(2^r-1)\}.
+\]
+\end{theorem}
+\begin{proof}
+For each nonzero binary vector take its first nonzero block.
+At most $M$ readers divide that block. Their combined weight
+is at most ten, since each factor can be charged at most its
+total degree, and the block has total degree ten. Sum over
+the $2^r-1$ nonzero vectors. Each active reader is counted at
+least $2^{d_j}-1\ge d_j$ times. The other two bounds follow
+from the lane count and the weight per reader.
+\end{proof}
+
+\paragraph{Computing $M$.}
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/f8cd61b36217a8f58bc28526f4a09e9c44af4c3f/scripts/broadcast_width.py}{checker}
+factors all 511 nonzero binary patterns. It enumerates the counts
+of mixed factors of bidegrees $(1,1),(1,2),(2,1),(2,2)$ that
+fit in $(5,5)$. For filters with univariate factors alone,
+enumerating all pairs of univariate products in the remaining
+degrees bounds the reader count. For other filters, assign each
+to one mandatory mixed factor. In each type sum the largest
+reader counts up to the number of available factors, ignoring
+the identities of any additional required factors. Include
+only filters whose univariate degrees and mixed factor count
+fit. Higher-degree factors of the block that cannot divide a
+filter may be dropped and the slack filled by univariate
+factors. Taking a maximum gives a safe upper bound.
+
+\section{Three levels of scheduling freedom}
+
+Sum the required ranks over input channels to obtain a lower
+bound on broadcast slots. For a fixed panel of distinct readers,
+recompute the factor frequencies on that panel. Its total
+weight is just the sum of degrees of its distinct factors.
+An even simpler test uses only distinct irreducibles of bidegree
+$(2,2)$. At most two divide one nonzero block. For example,
+45 such factors require $2(2^r-1)\ge45$, hence $r\ge5$.
+
+For $J=2O$, a pair of issues serving every reader exactly
+once can choose any partition. Use global frequencies, so
+the total demand over the pair is fixed. For each input channel
+minimize $r_1+r_2$ subject to its aggregate demands fitting the
+sum of the two capacities of Theorem~\ref{capacity}. This
+relaxation even permits incompatible choices of the partition
+between input channels. If the sum of minima exceeds $2K$,
+no common partition works.
+
+Finally allow arbitrary changes of reader rates, subject only
+to $m$ messages per reader across $2m$ issues. For each input
+channel $c$, choose nonnegative rational prices $p_c,q_c$
+such that $p_ch+q_c A\le r$ at every integer rank and its
+capacity bounds. Write $H_c$ for the number of nonzero filters
+and $D_c$ for the total distinct factor degree of this channel.
+Summing the inequalities over the schedule requires
+\[
+           K\ \ge\ \frac{1}{2}\sum_c(p_cH_c+q_cD_c).
+\]
+This test discards the obligation to use the same $d_j$ in
+every input channel. A failed exclusion need not correspond
+to an implementable allocation.
+
+\section{A trained subpixel convolution}
+
+Use the classical Swin2SR $\times2$ checkpoint~\cite{model}.
+The \href{https://github.com/huggingface/transformers/blob/v4.57.1/src/transformers/models/swin2sr/modeling_swin2sr.py}{implementation}
+produces 256 channels from 64 immediately before pixel shuffle.
+Each group of four gives the spatial phases of a feature.
+The permutation preserves all entries. A later convolution
+may discard distinctions. The exact contract stops at the
+integer sums for the subpixel layer.
+
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/f8cd61b36217a8f58bc28526f4a09e9c44af4c3f/data/swin2sr-broadcast-20261230/README.md}{frozen test}
+requires a separate decision for each scheduling freedom.
+Divide each output filter bank by its maximum absolute value
+over all 576 entries divided by seven. Round to nearest even.
+Use input codes from $-7$ to seven and a port of $K=256$
+bytes for $O=128$ lanes. The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/cd479b514d678a46d31c603522c08e4113e35456/reports/statistics/2026-12-30-swin2sr-broadcast/README.md}{record}
+preserves all codes, hashes and channel certificates.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Control & Necessary slots from test & Available\\
+\midrule
+Native first issue & 326 & 256\\
+Native second issue & 323 & 256\\
+Any complete pair, total & 536 & 512\\
+Arbitrary schedule, mean & $227 < \text{bound} < 228$ & 256\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Of 16384 input-reader filters, 594 vanish. The simpler bidegree
+test alone requires 315 and 310 slots in the two native panels.
+The complete pair result survives regrouping the readers.
+The third prediction of exclusion is unsupported by these prices.
+
+\paragraph{Feasible split comparison.}
+Two independent reductions of 128 products can serve two
+directions of the 32-direction filtering construction~\cite{width}
+in one issue. This takes $16N$ issues for each half of the 256
+readers, or $2m$ total. The largest direct magnitude is 5719.
+Two 16-bit residues modulo 65535 per lane therefore suffice
+for the exact inverse, on a 512-byte return. No latency gain
+is inferred. The comparison omits weight loading, inverse work
+and service costs. The obstruction is at the saturated budget.
+It does not establish how many extra issues an ordinary program
+would need. Quantization quality on images is a separate question.
+
+\begin{thebibliography}{3}
+\bibitem{route} \textit{Independent column routes and shared activation
+slots.} Core note 151. Dual spatial rows and reader reassignment.
+\bibitem{width} \textit{When one matrix return per position is possible.}
+Core note 149. Byte-port construction and modular inverse.
+\bibitem{model} M. V. Conde, U.-J. Choi, M. Burchi and R. Timofte.
+\href{https://arxiv.org/abs/2209.11345}{\textit{Swin2SR: SwinV2
+Transformer for Compressed Image Super-Resolution and Restoration.}}
+2022. \href{https://huggingface.co/caidas/swin2SR-classical-sr-x2-64/tree/cee1c923c6a37361c6e5650b65dcf4be821e5d52}{Checkpoint}.
+\end{thebibliography}
+\end{document}

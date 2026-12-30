@@ -34,9 +34,10 @@ with the same spectrum in every input channel.
 
 This sequence gives compiler alternatives under explicit contracts.
 The slack and routing relaxations were derived separately. Neither
-proves an advantage in device time. The outstanding question is
-whether the shared broadcast forces the choice on an actual trained
-layer after grouping its readers.
+proves an advantage in device time. [The trained test](../applications.md#two-panels-before-pixel-shuffle)
+rules out any complete pair of ordinary issues at the available
+width. It leaves irregular per-reader service open because the
+additive test prices channels independently.
 
 ## Does exact width still matter at a nonlinear reader?
 

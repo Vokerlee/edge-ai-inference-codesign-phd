@@ -106,12 +106,12 @@ price [memory](history/V2.md#v2-197).
 
 ## V3
 
-**Answer.** [TinyViT](history/V3.md#v3-032) ties a merged sum.
+**Answer.** [Swin2SR](history/V3.md#v3-033) excludes pairs.
+[TinyViT](history/V3.md#v3-032) ties a merged sum.
 [Paired service](history/V3.md#v3-030) meets a steady interval.
-[Expansion](history/V3.md#v3-022) absorbs an
-update at two prices. [Context](history/V3.md#v3-021)
-separates placements. A [decoder](history/V3.md#v3-020) predicted
-a memory exclusion after skip and ReLU. [Geometry](history/V3.md#v3-019)
+[Expansion](history/V3.md#v3-022) hides an update. [Context](history/V3.md#v3-021)
+separates placements. A [decoder](history/V3.md#v3-020) excludes
+a store after skip and ReLU. [Geometry](history/V3.md#v3-019)
 was known. [Slack](history/V3.md#v3-031) still forces tap rank.
 
 **Basis.** [Four paths](../applications.md#activation-transfer)
@@ -137,7 +137,7 @@ can lose.
 
 **Missing.** Device advantage.
 
-**Reviewed through.** [V3-032](history/V3.md#v3-032).
+**Reviewed through.** [V3-033](history/V3.md#v3-033).
 
 ## V4
 

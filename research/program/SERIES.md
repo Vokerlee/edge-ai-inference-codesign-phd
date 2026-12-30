@@ -149,7 +149,7 @@ need timely ports and live sums elsewhere.
 and [timing](history/V1.md#v1-047).
 [Timing](derivations/early-matrix-work.md) trades
 [repair](history/V2.md#v2-195) for [service](history/V5.md#v5-029).
-[Filtering](history/V2.md#v2-198) can lose to
+[Filters](history/V2.md#v2-198) can lose to
 [padding](history/V4.md#v4-033) or [caching](history/V3.md#v3-027).
 [Releases](history/V1.md#v1-050) and [scale](history/V5.md#v5-034)
 price rows. [Replay](history/V3.md#v3-028) challenges
@@ -163,6 +163,7 @@ aids [mixing](history/V2.md#v2-200) yet loses on
 [Retiling](history/V1.md#v1-055) and
 [equal panels](history/V1.md#v1-056) separate. [Pooling](history/V5.md#v5-041) can too.
 [Routes](history/V1.md#v1-059) change [width](history/V1.md#v1-058).
+[Swin2SR](history/V3.md#v3-033) excludes pairs.
 
 **Basis.** [Coupled errors](history/V2.md#v2-171),
 [service](history/V2.md#v2-184),
@@ -179,9 +180,9 @@ aids [mixing](history/V2.md#v2-200) yet loses on
 
 **Defense impact.** [Masks](history/V5.md#v5-036) can fail.
 [Tiles](history/V5.md#v5-037) tie. [Late scores](history/V5.md#v5-038)
-may need links. [Pooling](history/V5.md#v5-039) or
-[pairs](history/V5.md#v5-042) can help.
+may need links. [Groups](history/V5.md#v5-039) and
+[pairs](history/V5.md#v5-042) help.
 
-**Limit.** Data guided design.
+**Limit.** Post hoc.
 
-**Reopen when.** A reader or [order](derivations/producer-order-decision.md) changes cost.
+**Reopen when.** [Order](derivations/producer-order-decision.md) changes.

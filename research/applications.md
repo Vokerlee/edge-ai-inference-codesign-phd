@@ -8,6 +8,34 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Two panels before pixel shuffle
+
+[Source](../literature/papers/2022-conde-swin2sr.md) ·
+[Proof](results.md#filter-incidence-at-saturation) ·
+[Prediction](https://github.com/Vokerlee/tensor-inference-experiments/blob/f8cd61b36217a8f58bc28526f4a09e9c44af4c3f/data/swin2sr-broadcast-20261230/README.md) ·
+[Report](https://github.com/Vokerlee/tensor-inference-experiments/blob/cd479b514d678a46d31c603522c08e4113e35456/reports/statistics/2026-12-30-swin2sr-broadcast/README.md) ·
+[Certificate](https://github.com/Vokerlee/tensor-inference-experiments/blob/cd479b514d678a46d31c603522c08e4113e35456/reports/statistics/2026-12-30-swin2sr-broadcast/swin2sr-broadcast.json)
+
+In Swin2SR ×2 the 64→256 convolution produces the four spatial
+phases of 64 features. Round the trained weights to signed
+four-bit codes per reader. Require exact sums on valid windows
+for any signed inputs of magnitude at most seven. Allow arbitrary
+rational features within each input channel, 128 physical lanes
+and independent linear spatial bases for the readers.
+
+| Frozen control | Certificate | Decision |
+|---|---:|---|
+| Two native panels | At least 326 and 323 slots | Both exceed 256. |
+| Any pair serving each reader once | At least 536 slots in total | Exceeds 512. |
+| Arbitrary reader rates | Bound between 227 and 228 slots per issue | Inconclusive. |
+
+The [split construction](#free-preparation-at-64-channels) needs
+two issues per site. The peak direct magnitude is 5719, so the
+residue return fits. This is a transfer to trained coefficients,
+not an assertion that the reference model uses W4/A4 or needs
+exact phases after its final convolution. No device gain or
+image-quality conclusion follows.
+
 ## Steering or splitting
 
 [Broadcast criterion and constructions](results.md#independent-column-routes) ·
