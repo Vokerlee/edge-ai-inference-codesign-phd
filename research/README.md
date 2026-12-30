@@ -45,6 +45,7 @@ then need different amounts of shared activation data.
 [Filter factors](results.md#filter-incidence-at-saturation)
 exclude all complete two-issue partitions on a
 [trained subpixel convolution](applications.md#two-panels-before-pixel-shuffle).
+[Pair compatibility](results.md#common-lane-assignments) can miss the cost of serving all lanes together.
 [Receiver alignment](results.md#tolerant-filter-rank) can decide
 which spatial directions survive a final tolerance even when
 the spectra of the individual channels agree. A [forest of input sites](results.md#position-dependent-affine-programs)

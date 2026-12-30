@@ -66,19 +66,19 @@ and [groups](SERIES.md#information).
 
 ## V2
 
-**Answer.** [Slack](history/V2.md#v2-208) can preserve width.
-Readers identify [words](history/V2.md#v2-207).
-[A plan](../results.md#storage-and-traffic-in-one-program)
-is tight.
+**Answer.** [Pairs](history/V2.md#v2-209) can fail.
+[Slack](history/V2.md#v2-208) can preserve width.
+Reads fix [words](history/V2.md#v2-207).
+[Plan](../results.md#storage-and-traffic-in-one-program) is tight.
 
-[Interactions](history/V2.md#v2-193) price outputs.
+[Outputs](history/V2.md#v2-193) interact.
 [Fusion](history/V2.md#v2-194) keeps directions.
 [Windows](history/V2.md#v2-190), [replay](history/V2.md#v2-192)
 and [histograms](history/V2.md#v2-191) price order.
 
 [Repair](history/V2.md#v2-195) and [issues](history/V2.md#v2-196)
 price [memory](history/V2.md#v2-197).
-[Overlap](history/V2.md#v2-198) limits early work. [Fusion](history/V2.md#v2-199) can bind.
+[Overlap](history/V2.md#v2-198) and [fusion](history/V2.md#v2-199) can bind.
 [Mixing](history/V2.md#v2-200) and [sums](history/V2.md#v2-201) set widths.
 
 **Basis.** [Error](../results.md#distortion-under-limited-early-memory),
@@ -94,7 +94,7 @@ price [memory](history/V2.md#v2-197).
 [design](derivations/graph-to-precision-design.md) and
 [condition](COMPOSITION.md#joint-continuation-condition).
 
-[Ties](history/V2.md#v2-202) can bind.
+[Ties](history/V2.md#v2-202) matter.
 [Slack](history/V2.md#v2-203) can force rank.
 [Paths](history/V2.md#v2-204) vary by row.
 [Delay](history/V2.md#v2-205) costs bits.
@@ -102,7 +102,7 @@ price [memory](history/V2.md#v2-197).
 
 **Missing.** Routing.
 
-**Reviewed through.** [V2-208](history/V2.md#v2-208).
+**Reviewed through.** [V2-209](history/V2.md#v2-209).
 
 ## V3
 

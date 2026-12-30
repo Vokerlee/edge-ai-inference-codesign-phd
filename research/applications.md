@@ -36,6 +36,13 @@ not an assertion that the reference model uses W4/A4 or needs
 exact phases after its final convolution. No device gain or
 image-quality conclusion follows.
 
+[Requiring low ranks together](results.md#common-lane-assignments)
+did not settle the last row. At rank three, 1736 of 2016 pairs
+remain possible under a necessary test. Its uniform price and
+coloring give a lower bound of 226 slots. Retain the earlier 228
+after rounding. The [replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/ba4153b8cea1079e444dc962a27374604ab08c64/reports/statistics/2026-12-30-joint-broadcast/README.md)
+uses the same codes. No schedule at 256 has been established.
+
 ## Steering or splitting
 
 [Broadcast criterion and constructions](results.md#independent-column-routes) ·

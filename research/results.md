@@ -7,6 +7,25 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Common lane assignments
+
+[Proof](../notes/supporting/common-assignments-and-pair-compatibility.pdf) · [TeX](../notes/supporting/common-assignments-and-pair-compatibility.tex) ·
+[Trained comparison](applications.md#two-panels-before-pixel-shuffle)
+
+An issue uses one output assignment across all input channels.
+A test for two channels can retain a pair if **some** assignment
+allows both to have low rank. The channels actually at low rank
+form a clique. A coloring bounds their number, but every edge
+can have a different witness.
+
+This limitation persists for any fixed subset size p. For every
+set of p input channels make a full group of output lanes whose
+pointwise filters read exactly its complement. Every such set
+can be idle together. No issue at saturation can leave more
+than p inputs idle, since one reader already needs all the others.
+The missing information is which readers can share an issue.
+A bound retaining only the list of compatible subsets loses it.
+
 ## Filter incidence at saturation
 
 [Proof](../notes/core/counting-filter-factors-before-pixel-shuffle.pdf) · [TeX](../notes/core/counting-filter-factors-before-pixel-shuffle.tex) ·
