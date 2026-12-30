@@ -159,6 +159,8 @@ can improve [mixing](history/V2.md#v2-200) yet lose on
 [Isolated tiles](derivations/spatial-decision.md) separate even with
 [slack](history/V3.md#v3-031) for stationary filters.
 [Dense blocks](history/V1.md#v1-054) can tie.
+[Retiled stages](history/V1.md#v1-055)
+separate on independent blocks.
 
 **Basis.** [Coupled errors](history/V2.md#v2-171),
 [service](history/V2.md#v2-184),
@@ -175,9 +177,9 @@ can improve [mixing](history/V2.md#v2-200) yet lose on
 
 **Defense impact.** [Masks](history/V5.md#v5-036) limit deployment.
 [Two blocks](history/V5.md#v5-037) can tie. [Late readers](history/V5.md#v5-038)
-can force exchange with fixed fields. [Pooling](history/V5.md#v5-039)
-or an input permutation can replace that link.
+can force exchange. [Pooling](history/V5.md#v5-039)
+or placement can replace it.
 
-**Limit.** Conservative schedules overprice resources. Archives guided design.
+**Limit.** Schedules may overprice. Archives guided design.
 
-**Reopen when.** A receiver or [service order](derivations/producer-order-decision.md) changes the software alternative.
+**Reopen when.** A receiver or [service order](derivations/producer-order-decision.md) changes the baseline.

@@ -1,0 +1,332 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\setlength{\emergencystretch}{2em}
+\title{Choosing the second convolution transform after the first\\
+\large A dense spatial separation for staged line programs}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+Consider valid cross-correlation with three taps on each axis.
+One matrix issue can return either one sum of $2C$ products or
+two independent sums of $C$ products. Four adjacent $2\times2$
+output tiles take 32 split issues. A single-return program can
+match that count by processing the $4\times4$ output as one
+block~\cite{ordinary}. We give both engines the larger block.
+The compiler can choose a different second transform for each
+result of the first. The resulting split program takes 26 issues.
+We show which restriction on ordinary programs makes this a
+strict separation and where the comparison remains open.
+
+\section{What must the intermediate program compute?}
+
+An input patch has $C$ channels, $H+2$ rows and $W+2$ columns.
+For a filter with $3\times3$ taps per channel, the required
+output is the $H\times W$ sum of the channel correlations.
+An issue returns scalars per output channel. Each scalar can
+contribute along one fixed spatial direction, with arbitrary
+linear reconstruction. We count the issues for one block.
+Input transforms, storage and reconstruction are priced separately.
+
+A staged program first factors the vertical line correlation
+into real or complex products, called modes. In mode $j$ the
+vertical activation and filter maps are real-linear and onto
+$\mathbb K_j$, either $\R$ or $\mathbb C$. Write
+$q_j=\dim_{\R}\mathbb K_j\in\{1,2\}$. Apply these maps down
+each input and filter column in each channel. The horizontal
+stage must supply all $W$ entries of
+\begin{equation}\label{line}
+  h_i=\sum_{c=1}^C\sum_{b=0}^2 x_{c,i+b}g_{c,b},
+  \qquad 0\le i<W,
+\end{equation}
+in that mode, where $x$ and $g$ are its transformed inputs and
+taps. A final vertical inverse recombines the modes. The
+intermediate values can be consumed immediately. The restriction
+is mathematical: each mode has its own correct line result,
+and each ordinary return serves one mode. No materialized
+array is required. A complex mode admits arbitrary mixing
+of its real and imaginary parts.
+
+For the lower bound the program is an exact identity over
+the reals for all filters. Each ordinary return is a sum
+of at most $2C$ products of an input feature and a linear
+filter form. Directions are fixed independently of the data
+and the filter. Integer linear identities on spanning operand
+sets extend to this model. A trained specialization is
+discussed below.
+
+\section{A lower bound that survives choice of line algorithm}
+
+\begin{theorem}
+An ordinary staged program with either real or complex modes
+needs at least $(H+2)(W+1)$ issues with the vertical axis
+first. For a square of side four the bound is 30 in either
+order.
+\end{theorem}
+\begin{proof}
+The vertical activation maps together must be injective.
+A nonzero line in their common kernel has some nonzero entry.
+Choosing a tap that copies that entry to a valid output gives
+a contradiction. Hence $\sum_j q_j\ge H+2$.
+
+In one mode of dimension $q$, the real output dimension is
+$qW$. Its directions must span this space, since the first
+tap alone can copy any line. Select $qW-1$ independent directions
+and a nonzero real functional on the output annihilating them.
+As a bilinear form on the activation line and the three taps
+of each channel, the resulting scalar has rank $3qC$.
+
+Indeed, take the earliest position where the functional has
+a nonzero component $\lambda:\mathbb K_j\to\R$.
+For any nonzero tap vector in a channel, take its earliest
+nonzero tap. In the coefficient of the input at the sum of
+these two indices, the only nonzero contribution is
+$\lambda(xg)$ for that tap $g$. It cannot vanish for all $x$
+because multiplication by $g$ is invertible. This proves
+injectivity on the tap space, and the channels are independent.
+Surjectivity of the vertical maps preserves this rank.
+
+Each surviving ordinary return supplies at most $2C$ independent
+filter forms. Thus the mode needs at least
+\[
+  qW-1+\left\lceil 3q/2\right\rceil=q(W+1)
+\]
+returns. Summing proves the claim.
+\end{proof}
+
+This bound still applies if each correctly produced mode can
+use a common scalar return, provided we count its use once
+in every mode it reaches. A 26-issue ordinary program of this
+kind must therefore provide at least four additional uses
+across modes. A program that never forms the specified modes
+need not satisfy this accounting.
+
+\section{Batching and a horizontal strip with missing outputs}
+
+The single-block count cannot simply be multiplied by the batch
+size. Permit arbitrary joint horizontal line algorithms within
+each mode. Use the same vertical modes on a four-row output
+strip. Let $J$ be the requested horizontal positions. Multiple
+independent strips are allowed, keeping their coordinates
+distinct. Let $n$ count the positions in $J$ and let $r$ count
+the connected components of their three-sample windows under
+overlap. Two windows belong together when they share an input,
+directly or through other windows.
+
+\begin{theorem}
+The staged ordinary count is at least $6n+3r$. In particular,
+for $B$ disjoint groups of four consecutive output positions,
+the bound strictly exceeds $26B$ whenever $3r>2B$.
+For independent six-sample input lines it is at least $27B$.
+\end{theorem}
+\begin{proof}
+Write $P$ for the number of input positions in the windows and
+$k$ for the number of requested positions having an immediately
+following requested position on the same line. Then
+$P+k=2n+r$. Indeed the first window on each strip contributes
+three sites. A step of length one adds one site and one pair.
+A step of two adds two sites. A longer step adds three sites
+and starts a new component.
+
+Fix a mode of real dimension $q$. As its inputs vary, the space
+of real matrices mapping the transformed taps to the line
+outputs has dimension $qCP$. Every input is observable by
+choosing a real unit tap. Such lines are independently attainable
+at distinct input positions by surjectivity of the vertical map.
+
+Use the projection argument of~\cite{projection} on these
+intermediate outputs. Choose $qk$ return directions independent
+on the selected $k$ positions, possible since the directions span.
+Project out their span $U$. A matrix killed by this projection
+has all its columns in $U$, where the selected coordinates
+determine a vector. For each channel the column of the first
+real unit tap is fixed by its $qk$ selected coordinates. The
+next tap column is determined because on the selected positions
+it copies the preceding column one site to the right. Repeat
+for the third tap. For a complex mode the imaginary tap columns
+are fixed rotations of the real ones. Thus at most $qCk$
+dimensions were lost.
+
+If $I_j$ returns reach this mode, the remaining directions can
+supply at most $2C(I_j-qk)$ dimensions. Rearrangement gives
+$I_j\ge q(P+k)/2$. Summing and using $\sum_j q_j\ge6$ gives
+the stated bound.
+\end{proof}
+
+For $B$ consecutive four-column blocks on one strip, $r=1$
+and only $24B+3$ follows from this argument. For $B\ge2$ it
+does not separate the 26-issue mapping from all staged alternatives.
+If the chosen vertical factorization has $\sum_j q_j\ge7$,
+the same proof gives at least $28B+7/2$ even on that continuous
+strip. Consequently a staged competitor tying $26B$ there must
+use exactly six real dimensions in its vertical modes.
+Changing the first axis or sharing vertical work among overlapping
+strips requires checking the assumptions again.
+
+\section{Two line transforms with different operand ranges}
+
+For $H=W=4$, let $x_0,\dots,x_5$ denote one line of activations
+and $w_0,w_1,w_2$ its filter taps. A real line product below is
+the product of one activation form and one weight form. Its
+direction specifies where to add it. Define the size of a form
+as the sum of the absolute values of its coefficients.
+For independent signed inputs of peak $D$, the exact worst
+magnitude of an activation form of size $a$ is $aD$.
+
+\paragraph{Transform S: two adjacent short tiles.}
+For either length-four strip, renumber its entries from zero.
+Compute the two outputs as
+\[
+ \begin{aligned}
+ t_\pm&=(x_2\pm x_1)(w_0\pm w_1+w_2),\\
+ y_0&=(x_0-x_2)w_0+(t_++t_-)/2,\\
+ y_1&=(x_3-x_1)w_2+(t_+-t_-)/2 .
+ \end{aligned}
+\]
+Apply this to strips starting at 0 and 2. The eight activation
+forms all have size two. Every weight form has size at most three.
+
+\paragraph{Transform P: periodic interior and two ends.}
+Let $e_j$ be unit output vectors in zero-based order. Define
+\[
+ \begin{array}{ll}
+ p=(1,1,1,1),&m=(-1,1,-1,1),\\
+ r=(0,1,0,-1),&s=(-1,0,1,0),\\
+ a=x_1-x_3,\quad b=x_2-x_4,&A=w_0-w_2,\quad B=w_1.
+ \end{array}
+\]
+Use the following seven products:
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Activation & Weight & Direction & Activation size\\
+\midrule
+$x_0-x_4$ & $w_0$ & $e_0$ & 2\\
+$x_5-x_1$ & $w_2$ & $e_3$ & 2\\
+$x_1+x_2+x_3+x_4$ & $w_0+w_1+w_2$ & $p/4$ & 4\\
+$x_1-x_2+x_3-x_4$ & $w_0-w_1+w_2$ & $m/4$ & 4\\
+$a$ & $A$ & $(r-s)/2$ & 2\\
+$b$ & $B$ & $(r+s)/2$ & 2\\
+$a+b$ & $A-B$ & $s/2$ & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last three rows sum to
+$((aA+bB)r+(bA-aB)s)/2$, by expansion. This recovers the
+difference terms of the periodic identity~\cite{ordinary}.
+The sum and alternating sum give the pair averages. The first
+two products repair the wrap at either end. Every weight form
+again has size at most three.
+
+\section{Selecting the second transform}
+
+Suppose the input peak is $D$ and the weight peak is $G\le14$.
+All multiplier operands must be integers in $[-127,127]$.
+For vertical forms of sizes $a$ and $b$, a horizontal algorithm
+with maximum sizes $\alpha$ and $\beta$ fits if
+\[
+              a\alpha D\le127,\qquad b\beta G\le127.
+\]
+The coefficient sizes multiply for outer products. In this
+menu $b\beta\le9$. Choose the shorter legal horizontal
+algorithm separately for each vertical row. For any finite
+menu of independent modes with free pairing, sum these local
+minima, take the minimum over first transforms and round up
+after division by two. This follows by independence of the
+remaining choices. A joint limit on packed weight storage or
+transform service would require a coupled optimization.
+
+\begin{center}
+\begin{tabular}{llllr}
+\toprule
+Integer $D$ & Vertical & Horizontal choices & Channel dots & Issues\\
+\midrule
+$1$--$7$ & P & P throughout & $7\cdot7=49$ & 25\\
+$8$--$15$ & P & P on size 2, S on size 4 & $4\cdot7+3\cdot8=52$ & 26\\
+$16$--$31$ & S & S throughout & $8\cdot8=64$ & 32\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every channel dot sums $C$ products for a spatial direction.
+Two such dots share an issue. The table minimizes their number
+within the S/P menu. In the middle range, S first would need
+$8\cdot7=56$ dots. P on both axes would require a size-16
+activation form. At $D=16$ even a size-eight form can reach
+128. Giving every row the same second transform misses the
+52-dot choice. This comparison does not price all possible
+integer factorizations.
+
+\section{The return field and the scope of the comparison}
+
+At $C=128$ the two byte dots consume 256 activation bytes.
+A full dot fits a signed 32-bit accumulator since
+$128\cdot127^2<2^{31}$. Two such accumulators per column would
+exceed a 512-byte return for 128 columns. Instead suppose each
+direct spatial result is bounded in magnitude by 32767.
+Return both dots modulo 65535, one 16-bit field each. All
+direction denominators are powers of two, invertible modulo
+this odd number. The same sums and inverses therefore recover
+the exact spatial residue. The interval $[-32767,32767]$
+contains exactly one representative per residue. Recover the
+signed value before applying bias, skip addition or rounding.
+Odd residue arithmetic is an existing alternative~\cite{residue}.
+Here it supplies a width condition for the selected program.
+The modular implementation evaluates a real identity.
+The lower bound does not cover every modular algorithm.
+
+For a trained filter bank with a common spatial program,
+the lower bound transfers under two extra conditions.
+First, each mode still supplies its exact intermediate line,
+with a common direction per issue across output channels and
+no more than two activation features per input channel in
+an ordinary issue. Second, in some input channel the nine
+tap columns across outputs have rank nine. Restrict to that
+channel. Linear combinations across outputs synthesize any
+nine taps by a right inverse. The same two input features
+per issue suffice for the synthesized response, so the
+one-channel rank argument applies to each mode. This argument
+requires fixed separable maps and linear channel contributions.
+It does not derive intermediate exactness from the final codes.
+
+The archived residual contracts~\cite{inputs,codes} use weight
+peak seven and choose $D$ so that $D$ times the maximum absolute
+row sum is at most 32767. Three of the five SDXL ranges and all
+five SD~1.5 ranges admit the 26-issue split schedule.
+The two remaining ranges have $D=16$. These are deductions
+from fixed ranges, not additional model measurements.
+
+\paragraph{Decision.}
+For one complete block in the middle range, 26 split issues
+suffice while any ordinary staged program needs at least 30.
+The 32-issue ordinary control~\cite{ordinary} uses four real
+vertical modes and one complex mode. It is an upper bound.
+For a fully fused ordinary program, the independent projection
+bound~\cite{projection} gives only
+$\lceil(36+9)/2\rceil=23$ issues. It leaves 23 through 26
+open as possible ordinary counts that would beat or tie the
+constructed schedule. Retain the staged conclusion only.
+The count excludes the costs of gathering, transforming,
+storing and restoring the data, and says nothing about a
+measured latency gain.
+
+\begin{thebibliography}{5}
+\bibitem{projection} \textit{How many independent returns does a
+convolution need?} Core note 128. Projected dimension bound.
+\bibitem{ordinary} \textit{A single-return construction for dense
+spatial blocks.} Core note 133. Periodic line and ordinary control.
+\bibitem{residue} Z.-G. Liu and M. Mattina.
+\href{https://arxiv.org/abs/2007.12216v1}{\textit{Efficient Residue
+Number System Based Winograd Convolution.}} ECCV 2020.
+Use of odd moduli in integer filtering.
+\bibitem{inputs} \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/77044b5aa124f591b42347ff1c3a8ca899882440/scripts/verify_dense_operands.py}{Dense operand study, function coded\_layers}.
+Quantizer and peak rule for the two filter cohorts.
+\bibitem{codes} \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/c032ebb01a19acc28de388640c260bbecb0e532b/reports/statistics/2026-12-27-tied-receiver/tied-receiver.json}{Tied receiver record, development and transfer}.
+Per-layer input peaks for the constructed residual graph.
+\end{thebibliography}
+\end{document}
