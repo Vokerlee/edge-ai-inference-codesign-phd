@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Is the [26-issue count](../results.md#staged-line-programs) due to two destinations or the prepared activation forms?
-- **Known.** [Input variations](../results.md#input-variations-after-fusion) remove intermediate targets under limited mixing. The proposed front end can mix. Charging the competitor for that freedom would bias the comparison.
-- **Next.** Give an ordinary issue any two entries of the same prepared panel, with repetition, arbitrary weight coefficients and spatial directions. Seek a dual counting certificate or a matching program. Include a way to test another panel.
-- **Stop.** Separate fixed-panel conclusions from alternative transforms and unconstrained recomputation. Reassess the hardware argument before expanding the search.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can a residue program evade the [matched panel comparison](../results.md#equal-activation-panels) by wrapping before the last code?
+- **Known.** The split path uses residue arithmetic to evaluate a real identity. [Boundary tests](../results.md#when-final-codes-identify-a-row) identify real affine maps. A competing implementation can be affine only modulo its word.
+- **Next.** Derive when reachable final codes identify a modular row and when a lower bound can pass to its prime factors. Look for an alias that defeats either implication.
+- **Stop.** State a test for a fixed device and the failure case. Reassess the need for an additional interface against changing the activation representation.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Retiling separates staged programs. | Match the prepared panel. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Input groups survive fusion. | Price shared reads under slack. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Equal panels separate returns. | Price changes of representation. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Input groups survive fusion. | Handle modular arithmetic. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Slack test passes on reused weights. | Test service independently. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
 | [V5 · Application](ASSESSMENT.md#v5) | Retiled service fits with port changes. | Check application need. |

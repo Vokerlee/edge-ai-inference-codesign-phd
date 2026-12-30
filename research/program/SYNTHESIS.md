@@ -36,10 +36,16 @@ before reaching the observer.
 [An input-side alternative](../results.md#input-variations-after-fusion)
 allows cancellation. Probe the independent variations each issue can
 see and count work charged to more than one group. This brings the
-27N bound back under an input routing condition. The strongest
-remaining objection is that the split proposal itself can mix
-several vertical forms. An ordinary engine should receive the
-same prepared inputs when pricing a second destination.
+27N bound back under an input routing condition.
+
+[Holding preparation fixed](../results.md#equal-activation-panels)
+removes that asymmetry. Track which independent variations can
+reach compatible output directions on the same issue. Arbitrary
+pairing, cancellation and mixing between independent blocks
+still cost at least ceil(163N/6) ordinary issues on this panel.
+The two-output construction takes 26N. This isolates an interface
+effect at fixed preparation. A different panel, modular-only
+programs and shared pixels remain separate questions.
 
 ## Which costs can share a budget?
 

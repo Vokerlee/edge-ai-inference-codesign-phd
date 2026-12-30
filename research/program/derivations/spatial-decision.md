@@ -191,12 +191,27 @@ issue, a tie with the cold schedule already needs at least 3319
 mixed issues. These can be cheap when the routing is available.
 The continuous-strip scalar bound does not resolve that case.
 
+## Giving both paths the same prepared operands
+
+[Equal panels](../../results.md#equal-activation-panels) allow
+either path to pair any two readings across independent blocks.
+Counting products alone gives only 49N slots against the available
+52N. Requiring both slots to contribute in one spatial direction
+forces at least 16N/3 additional slots including wasted capacity.
+At 12288 blocks this is 333824 ordinary issues even with free
+routing and storage. The [cold path](../../applications.md#retiled-spatial-service)
+fits below this floor if both clocks are equal. It evaluates a
+real identity through residues. A purely modular competitor need
+not have such an identity.
+
 ## Decision
 
 Retain the separation for isolated requests. Withdraw a strict
 issue-count rationale for the four-tile paired schedule on any
 union of admitted full blocks. This is stronger than failure of
 a sufficient mask test. An explicit ordinary program ties the
-reference even with unchanged final codes. It does not settle
-the best paired schedule for that larger block or the relative
-cost of the transforms, delivery, storage and clock period.
+reference even with unchanged final codes. For the retiled program,
+retain a strict comparison on independent blocks with either
+staged evaluation or the same prepared inputs. Both conditions
+can fail for a compiler changing the input representation and
+fusing the computation.
