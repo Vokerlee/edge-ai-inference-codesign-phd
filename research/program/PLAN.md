@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a strong whole-word placement erase most of the apparent service gain across requests?
-- **Known.** [The route](history/V2.md#v2-239) and [the fine receiver](history/V2.md#v2-240) force a 24 versus 32 tick worst case. This says little about a sequence or a known distribution.
-- **Next.** Compare against any whole-word record and layout chosen for a request family. Derive a distributional or reuse control that decides whether the change is useful for throughput or only for a deadline.
-- **Stop.** A design rule and a control that can remove the expected advantage. Do not equate value service with complete inference.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does whole-word software placement still dominate a coded record if one part is due earlier?
+- **Known.** [The placement theorem](history/V5.md#v5-061) uses a common deadline. [Split addresses](history/V2.md#v2-238) can make coding useful at fixed bandwidth. Neither prices the release of a shared read port.
+- **Next.** Let one matrix input group be due while the shared port is still available and the remainder after it is reassigned. Establish when raw placement suffices and whether the graph of possible suffixes forces coding or a finer access unit.
+- **Stop.** A reusable decision rule with a counterexample and an alternative compiler program. Avoid another isolated timing run.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Bank coloring prices a pair. | Fused reads. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Fine scores can preserve the gap. | Reuse. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Fine scores can preserve the gap. | Earlier deadlines. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | One shift works at six. | Range versus cost. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
-| [V5 · Application](ASSESSMENT.md#v5) | Split reads save worst-case ticks. | Throughput. |
+| [V5 · Application](ASSESSMENT.md#v5) | Small mean gap despite a deadline. | Port release. |
 
 ## From a fixed issue count to a device choice
 

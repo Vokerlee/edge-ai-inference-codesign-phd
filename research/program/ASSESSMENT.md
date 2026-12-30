@@ -147,14 +147,12 @@ The [history](history/V4.md) retains the prior reductions and limits.
 save a third of the local weight bytes and beat
 [two specified programs](history/V2.md#v2-226). Rigid records
 need exactly 214 secondary words without forwarding.
-[Shared dilations](history/V5.md#v5-055) give a second decision.
-With resident input and flexible scatter, two live product slots
-reach a saving requiring storage proportional to area in raster order.
-[Byte links](history/V5.md#v5-056) let one exact gate trade live
-state for reads within the packed input capacity.
+[Shared dilations](history/V5.md#v5-055) can trade raster storage
+for two live slots. [Byte links](history/V5.md#v5-056) price replay.
 [Masks](history/V5.md#v5-057) and [alignment](history/V5.md#v5-058) price replay.
 [Pair coding](history/V5.md#v5-059) by [one trained shift](history/V3.md#v3-045)
 beats a linear issue floor. [Port width](history/V5.md#v5-060) can reverse the choice.
+[Read deadlines](history/V5.md#v5-061) and average service differ.
 
 **Basis.** The [two arms](history/V5.md#v5-050), [local exact program](history/V1.md#v1-076),
 [paired transform](history/V5.md#v5-052) and [dense path](history/V5.md#v5-053)
@@ -164,6 +162,6 @@ connect the compiler decision to delivery through the sink.
 change the comparator. See [Service](SERIES.md#service) and
 [history](history/V5.md) for prior controls.
 
-**Missing.** Can earlier inversion avoid the wide store?
+**Missing.** Does a second consumption phase change placement?
 
-**Reviewed through.** [V5-060](history/V5.md#v5-060).
+**Reviewed through.** [V5-061](history/V5.md#v5-061).
