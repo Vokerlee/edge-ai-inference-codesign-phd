@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the minimum-work exchange law actually be used at byte activation width?
-- **Known.** [The continuous image](../applications.md#one-raster-through-the-last-scale) closes one fixed-panel service path. [Free forms](../results.md#the-cost-of-reconstructing-only-part-of-a-spatial-response) give a necessary route test. [Exact strip exchange](../results.md#the-exact-exchange-budget-at-minimum-matrix-work) is attainable over the reals but may require large input coefficients.
-- **Next.** Derive a width test on the activation features themselves, allowing arbitrary interpolation points, row combinations and batches. Check which real minima survive finite operands before attaching any hardware recommendation.
-- **Stop.** Preserve any failed construction. Do not treat failure at the minimum product count as failure of programs with extra products. A new measurement needs an independently motivated decision.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Does the operand obstruction disappear if the compiler can spend a few extra products?
+- **Known.** [The determinant test](../results.md#a-byte-limit-on-arithmetic-minima-across-batched-strips) prices inputs only at minimum arithmetic. [The load law](../results.md#the-exact-exchange-budget-at-minimum-matrix-work) also depends on equality. In a long stream even one extra issue for the entire batch could invalidate both arguments.
+- **Next.** Seek an excess cost that grows with the number of requests. Use the actual finite menu of weight forms or construct an escape. Allow mixing across strips and nonminimal transforms.
+- **Stop.** A stable lower bound or an explicit escape changes the scope of the comparison. Distinguish universal tap sets from known weights. Do not infer a wall-time advantage from products.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Output tests price routing. | Price finite activations. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Exact load and exchange law for strips. | Test byte feasibility. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Byte width rejects real minima. | Allow extra products. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Real load law, byte counterexample. | Price other arithmetic. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Scale fit predicted, quality missed. | Compare final quality. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Two banks change the catalogue. | Check competing realizations. |
 | [V5 · Application](ASSESSMENT.md#v5) | One raster meets the deadline. | Test compiler alternatives. |

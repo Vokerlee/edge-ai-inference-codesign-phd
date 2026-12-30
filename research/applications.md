@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Which strip costs survive byte operands
+
+[Width proof and six-issue table](results.md#a-byte-limit-on-arithmetic-minima-across-batched-strips) · [Real control](#when-balancing-two-matrix-units-doubles-traffic)
+
+With signed activation peak 14, a byte allows coefficient sum nine.
+The real minimum of nine issues per four outputs fails even for
+mixed batches. Two consecutive outputs still fit in six issues
+instead of ten separate dense issues. The specified interpolation
+uses peak 126 on activations and 98 on transformed weights for tap
+peak seven. The exact inverse divides once by 24. Across 128 channels
+its numerator fits a signed 32-bit accumulator. This compares issue
+counts and gives no timing advantage without the transforms and links.
+
 ## When balancing two matrix units doubles traffic
 
 [Proof and construction](results.md#the-exact-exchange-budget-at-minimum-matrix-work) · [Transfer bound](#when-two-spatial-readers-share-results)

@@ -56,7 +56,7 @@ can fail exact service even with unlimited batching.
 **Status.** consolidated
 
 **Conclusion.** [Balance](history/V2.md#v2-222) costs exchange. [Error](history/V2.md#v2-221) limits [reuse](history/V2.md#v2-220).
-[Readers](history/V2.md#v2-219) and [weights](history/V2.md#v2-218) price state.
+[Readers](history/V2.md#v2-219), [weights](history/V2.md#v2-218) and [bytes](history/V1.md#v1-073) constrain execution.
 A [late peak](history/V2.md#v2-215) can retain nearly every bit.
 [Pairs](history/V2.md#v2-214), [details](history/V2.md#v2-213),
 [centering](history/V2.md#v2-212) and [packets](history/V2.md#v2-211)

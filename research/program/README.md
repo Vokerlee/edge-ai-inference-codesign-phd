@@ -9,25 +9,15 @@ derivation collections remain reference material, not required startup reading.
 
 ### Can a different route eliminate the serial tag?
 
-[Two inward reductions](../results.md#choosing-the-matrix-cut-from-the-readers)
-meet before the 32-bit port. The reader chooses a weighted sum or
-two spatial residues. [The timing check](../applications.md#two-inward-reductions-on-one-return-port)
-ties this choice to actual row and column motion, two contexts and
-the bank schedule. [One continuous image](../applications.md#one-continuous-image-with-four-local-scales)
-can retain the entire affine obligation. [The selector test](../results.md#how-local-quantization-changes-spatial-reuse)
-distinguishes logical reuse from shared physical addresses.
-[Integer controls](../results.md#identifying-overlapping-patches-through-final-residual-codes)
-extend the result to clipped residual codes on seven banks.
-[An error guarantee](../results.md#when-accuracy-forces-a-loss-of-window-reuse)
-forces the hard scale map even under joint selection. The
-[product threshold](../applications.md#when-a-common-scale-is-too-coarse)
-uses the earlier [filtering model](../../notes/core/window-dependent-quantization-and-minimal-filtering.pdf).
-[The raster construction](derivations/spatial-decision.md#what-survives-on-one-image)
-separates input reuse from code reuse and includes the last tag.
-[Allowing new input forms](../applications.md#when-two-spatial-readers-share-results)
-yields a required rank of exchange between output groups.
-[For strips](../results.md#the-exact-exchange-budget-at-minimum-matrix-work)
-the least exchange at minimum work is attainable at specific loads.
+[The cut rule](../results.md#choosing-the-matrix-cut-from-the-readers)
+and [physical handoff](../applications.md#two-inward-reductions-on-one-return-port)
+replace serial side state with two inward paths. The
+[raster decision](derivations/spatial-decision.md#what-survives-on-one-image)
+connects the numerical guarantee through final delivery. With
+[free input forms](../applications.md#when-two-spatial-readers-share-results)
+the inverse must support enough exchange. The [strip law](../results.md#the-exact-exchange-budget-at-minimum-matrix-work)
+finds the loads attaining both minima. [Testing byte width](../applications.md#which-strip-costs-survive-byte-operands)
+can reject that plan before pricing the link.
 
 ### What can replace a second weight preparation?
 

@@ -31,6 +31,9 @@ after freeing the activation transform. For adjacent strips the
 at minimum work. A faster local split can require a wider link.
 The three conclusions have different assumptions. A real strip
 construction cannot certify byte feasibility or a full rectangle.
+[The determinant test](history/V1.md#v1-073) excludes four outputs
+at the product minimum for peak 14 but permits a six-issue
+integer construction on two outputs.
 
 [One path for two readers](history/V5.md#v5-050) closes the gap
 between a prescribed delay and a constructive cell schedule. A

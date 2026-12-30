@@ -9,22 +9,14 @@ to record an answer.
 
 ### How can the graph determine the matrix path?
 
-[Choose a cut from the readers](research/results.md#choosing-the-matrix-cut-from-the-readers)
-and check [its actual delivery](research/applications.md#two-inward-reductions-on-one-return-port).
-Two inward reductions serve changing scales and separate spatial
-results. A serial width limit no longer applies after moving the
-meeting point. [Local quantization](research/results.md#how-local-quantization-changes-spatial-reuse)
-can preserve the full affine obligation even on a continuous image.
-[Exact clipped outputs](research/applications.md#when-clipping-preserves-the-overlap-bound)
-still imply it for seven filter banks in the designed residual.
-[An accuracy threshold](research/results.md#when-accuracy-forces-a-loss-of-window-reuse)
-shows when changing the selector cannot avoid this obligation.
-[Raw reuse and separate rounding](research/applications.md#one-raster-through-the-last-scale)
-then deliver the final residual on one raster.
-[Free input forms](research/applications.md#when-two-spatial-readers-share-results)
-move the question to how readers can share results.
-[The strip example](research/applications.md#when-balancing-two-matrix-units-doubles-traffic)
-shows why balanced execution can double exchange.
+[A worked decision](research/program/derivations/spatial-decision.md)
+connects local activation scales, exact residual outputs and the
+[delivery of one raster](research/applications.md#one-raster-through-the-last-scale).
+Freeing the compiler to change inputs shifts the burden to
+[output exchange](research/applications.md#when-two-spatial-readers-share-results).
+A [load law](research/applications.md#when-balancing-two-matrix-units-doubles-traffic)
+and a [byte limit](research/applications.md#which-strip-costs-survive-byte-operands)
+separate minimum arithmetic from a feasible implementation.
 
 ### When does a change of activation scale cost another matrix issue?
 

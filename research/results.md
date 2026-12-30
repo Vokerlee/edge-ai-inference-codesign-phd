@@ -7,6 +7,20 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## A byte limit on arithmetic minima across batched strips
+
+[Proof](../notes/core/a-byte-limit-on-arithmetic-minima-across-batched-strips.pdf) · [TeX](../notes/core/a-byte-limit-on-arithmetic-minima-across-batched-strips.tex) ·
+[Application](applications.md#which-strip-costs-survive-byte-operands)
+
+At the product minimum every slot belongs to a rational evaluation
+point. Form a square polynomial matrix from selected dual activation
+rows. Its determinant must retain the linear factors of every
+omitted slot even when the features mix strips. Evaluating at the
+imaginary unit prices their integer coefficient sums. For four
+outputs a sum of at least 20 is necessary on one strip and at least
+11 on any batch. The equality case at ten would force three slots
+to pair within each strip. At six or more outputs the bound is 50.
+
 ## The exact exchange budget at minimum matrix work
 
 [Proof](../notes/core/the-exact-exchange-budget-at-minimum-matrix-work.pdf) · [TeX](../notes/core/the-exact-exchange-budget-at-minimum-matrix-work.tex) ·
