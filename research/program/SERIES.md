@@ -96,12 +96,13 @@ static control and has a justified receiver tolerance.
 
 **Status.** consolidated
 
-**Conclusion.** [One plan](history/V1.md#v1-042) minimizes slots at equal alphabets. [Two cuts](history/V5.md#v5-014)
+**Conclusion.** [Mixing](history/V5.md#v5-044) save writes.
+[Plan](history/V1.md#v1-042) prices slots. [Two cuts](history/V5.md#v5-014)
 price handover, [five](history/V2.md#v2-180) wiring.
 [Overlap](history/V5.md#v5-012) can erase or
 [preserve a gain](history/V2.md#v2-186).
 [Placement](history/V3.md#v3-012) governs [completion](history/V1.md#v1-031).
-[SANA](../results.md#recomputable-data) allows sign recovery.
+[SANA](../results.md#recomputable-data) recovers signs.
 [Reuse](history/V5.md#v5-021) can replace a codec.
 [Early A4](history/V5.md#v5-022) saves bytes but
 [row splitting](history/V1.md#v1-041) may suffice.
@@ -109,12 +110,12 @@ price handover, [five](history/V2.md#v2-180) wiring.
 [Replay](history/V5.md#v5-020) can favor older state.
 
 **Basis.** [Late recoding](history/V2.md#v2-147),
-[capacity limit](history/V2.md#v2-152),
-[critical cut](history/V2.md#v2-153),
-[shared windows](history/V2.md#v2-154),
-[labeled returns](history/V2.md#v2-155),
+[capacity](history/V2.md#v2-152),
+[cut](history/V2.md#v2-153),
+[windows](history/V2.md#v2-154),
+[returns](history/V2.md#v2-155),
 [mixed widths](history/V2.md#v2-157),
-[policy](history/V2.md#v2-158) and [signal price](history/V1.md#v1-036).
+[policy](history/V2.md#v2-158) and [signal](history/V1.md#v1-036).
 
 **Defense impact.** [Codes](history/V5.md#v5-015), [width](history/V4.md#v4-024) and [return](history/V5.md#v5-016) constrain
 [layouts](history/V2.md#v2-181) and [queues](history/V5.md#v5-017).

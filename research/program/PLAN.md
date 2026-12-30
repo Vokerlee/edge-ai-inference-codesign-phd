@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a score-dependent correction fit within the matrix work it displaces on the original device?
-- **Known.** [One vector per window](../applications.md#one-correction-across-queries) removes most squared error. One dense product on each aggregate still needs the scores, sources, weights and a way to deliver head-specific inputs.
-- **Next.** Derive a schedule and a resource crossover for a family of window sizes. Admit retiled dense execution and a conventional realization of the correction. Count formation and delivery of the means as well as products.
-- **Stop.** Withdraw any speed claim that disappears after this accounting. Separate equality of numerical outputs from similarity of observed disagreement counts.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can one derive what to retain before a late graph choice under an absolute error budget, including the cost of sharing a decision across lanes?
+- **Known.** [Uniform relative gain](../results.md#the-price-of-repairing-a-shared-error) can require every direction. [Computing after the choice](../applications.md#window-length-and-correction-service) can consume the saving.
+- **Next.** Compare an early representation common to all channels with different early decisions for independent channel groups. Derive when a lower bound from mixing late readers is implementable under group constraints.
+- **Stop.** Keep a general result only if grouping changes a resource or accuracy decision. Separate operator error, statistical assumptions and deterministic guarantees. No new model sweep.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Uniform repair can require the full span. | Price late information. |
-| [V2 · Unity](ASSESSMENT.md#v2) | A single error test prices bits and routing. | Price the repair. |
+| [V2 · Unity](ASSESSMENT.md#v2) | A single error test prices bits and routing. | Price shared early decisions. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | A shared correction helps selectively. | Bound remaining quality loss. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
-| [V5 · Application](ASSESSMENT.md#v5) | Sources set residency. Extra reads can tie. | Transfer to a real graph. |
+| [V5 · Application](ASSESSMENT.md#v5) | Retiling can erase a correction gain. | Bound live service. |
 
 ## From a fixed issue count to a device choice
 

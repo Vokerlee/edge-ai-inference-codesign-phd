@@ -8,6 +8,33 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Window length and correction service
+
+[Issue and write bounds](results.md#the-matrix-cost-of-a-late-attention-correction) ·
+[Measured error and reference](#one-correction-across-queries)
+
+Take the 448-channel value product on 256 byte inputs and 128
+output lanes. Using seven overlapping input panels instead of
+independently rounding both dimensions cuts the direct dense
+reference from eight to seven issues per token. This is optimal
+when every output requires all terms and returns cannot be packed.
+Four issues with a routed two-of-four path leave three per token.
+
+For 32 to 64 tokens the weighted input means take 98 issues with
+channel vectors on the right. Applying the full weights takes
+another 25 for a rounded byte or 74 for three numerator digits.
+Ignoring additional service the first strict wins start at 42
+and 58 tokens respectively. These thresholds price different outputs.
+
+At 49 tokens the wide route already loses, 368 against 343.
+The rounded route leaves at most 24 issue intervals of difference.
+On an exclusive 512-byte write port, changing 14 right vectors
+once needs 100 issues plus 15 load intervals. The remaining
+difference is seven. Reloading an extra packed sparse weight copy
+per window would cost at least 135 intervals on that port. This
+rules out the cold serial configuration even before score conversion
+and side reductions. These are service assumptions, not device times.
+
 ## One correction across queries
 
 [Observation criterion](results.md#the-price-of-repairing-a-shared-error) ·

@@ -16,6 +16,8 @@ choice. [Attention](../applications.md#one-correction-across-queries)
 gives an example where a single correction can require the original
 tokens if their weights arrive late. [Two interventions](history/V3.md#v3-035)
 recover most of the squared error. Only one reduces decision changes.
+[The cost of forming the means](history/V5.md#v5-044) can reverse
+the conclusion drawn from the value product alone.
 
 ### When do precision and data routing interact?
 

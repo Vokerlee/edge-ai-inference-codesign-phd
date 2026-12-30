@@ -14,6 +14,9 @@ distinguishes how much error can be removed from how much information
 must be retained. [An attention construction](applications.md#one-correction-across-queries)
 moves the exact product after token aggregation. In two trained blocks
 it reduces output error more than centering the activations first.
+[Combining orientations](results.md#the-matrix-cost-of-a-late-attention-correction)
+reduces writes at full lane use. [The window threshold](applications.md#window-length-and-correction-service)
+also depends on how the dense control is tiled.
 
 [Independent attention mixtures](results.md#value-delivery-through-attention)
 give an exact comparison on a larger domain. [Two TinyViT blocks](applications.md#value-delivery-in-the-final-attention-stage)
