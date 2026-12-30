@@ -7,6 +7,19 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When accuracy forces a loss of window reuse
+
+[Proof](../notes/core/when-accuracy-forces-a-loss-of-window-reuse.pdf) · [TeX](../notes/core/when-accuracy-forces-a-loss-of-window-reuse.tex) ·
+[Two uses of the threshold](applications.md#when-a-common-scale-is-too-coarse) · [Fixed-map filtering](../notes/core/window-dependent-quantization-and-minimal-filtering.pdf)
+
+For a symmetric integer code peak D and largest ratio R of consecutive
+allowed dyadic scales, the least worst error divided by local peak is
+R/(2D+R), with endpoints one and the largest required step. The selector
+compares peaks with thresholds and may clip. Private coordinates force
+different scales throughout a family of shared-site probes for any
+admissible policy. This changes a count conditional on a prescribed
+map into a minimum over scale policies.
+
 ## Identifying overlapping patches through final residual codes
 
 [Proof](../notes/core/identifying-overlapping-patches-through-final-residual-codes.pdf) · [TeX](../notes/core/identifying-overlapping-patches-through-final-residual-codes.tex) ·

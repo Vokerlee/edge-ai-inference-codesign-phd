@@ -17,6 +17,8 @@ meeting point. [Local quantization](research/results.md#how-local-quantization-c
 can preserve the full affine obligation even on a continuous image.
 [Exact clipped outputs](research/applications.md#when-clipping-preserves-the-overlap-bound)
 still imply it for seven filter banks in the designed residual.
+[An accuracy threshold](research/results.md#when-accuracy-forces-a-loss-of-window-reuse)
+shows when changing the selector cannot avoid this obligation.
 
 ### When does a change of activation scale cost another matrix issue?
 

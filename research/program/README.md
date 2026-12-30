@@ -18,6 +18,10 @@ can retain the entire affine obligation. [The selector test](../results.md#how-l
 distinguishes logical reuse from shared physical addresses.
 [Integer controls](../results.md#identifying-overlapping-patches-through-final-residual-codes)
 extend the result to clipped residual codes on seven banks.
+[An error guarantee](../results.md#when-accuracy-forces-a-loss-of-window-reuse)
+forces the hard scale map even under joint selection. The
+[product threshold](../applications.md#when-a-common-scale-is-too-coarse)
+uses the earlier [filtering model](../../notes/core/window-dependent-quantization-and-minimal-filtering.pdf).
 
 ### What can replace a second weight preparation?
 

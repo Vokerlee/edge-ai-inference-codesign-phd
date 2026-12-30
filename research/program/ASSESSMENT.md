@@ -61,16 +61,16 @@ under a realistic observation and issue budget.
 ## V2
 
 **Answer.** [One plan](COMPOSITION.md#joint-continuation-condition)
-must fit error, storage and service. [Overlap](history/V2.md#v2-220) can lose reuse.
+must fit error, storage and service. [Accuracy](history/V2.md#v2-221) can prevent
+[reuse](history/V2.md#v2-220).
 [Readers](history/V2.md#v2-219), [relaxation](history/V2.md#v2-218)
 and [routing](history/V2.md#v2-217) set recovery cost. [Broadcast](history/V2.md#v2-216)
 trades feeds for sums. [Late peaks](history/V2.md#v2-215) can force storage. [Pairs](history/V2.md#v2-214)
 change width at equal rank. [Haar](history/V2.md#v2-213) and
 [centering](history/V2.md#v2-212) price a shift.
 [Packets](history/V2.md#v2-211) certify scalar coding.
-[Pair witnesses](history/V2.md#v2-209) can disagree. [Finite inputs](history/V2.md#v2-210)
-price discarded bits and connections.
-[Slack](history/V2.md#v2-208) need not remove a width requirement.
+[Pairs](history/V2.md#v2-209) can fail. [Codes](history/V2.md#v2-210)
+and [slack](history/V2.md#v2-208) constrain width.
 
 **Basis.** [Error under limited storage](../results.md#distortion-under-limited-early-memory),
 [scale timing](../results.md#scale-choice-across-a-stream-boundary),
@@ -82,9 +82,9 @@ and [deadlines](../results.md#one-output-deadline) can prevent it.
 See [Representation](SERIES.md#representation), [history](history/V2.md)
 and [design](derivations/graph-to-precision-design.md) for scope.
 
-**Missing.** Connect rounding, reuse and service.
+**Missing.** Price source and skip delivery.
 
-**Reviewed through.** [V2-220](history/V2.md#v2-220).
+**Reviewed through.** [V2-221](history/V2.md#v2-221).
 
 ## V3
 
