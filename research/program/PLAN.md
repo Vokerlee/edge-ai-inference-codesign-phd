@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). What is the minimum shared correction for a family of token mixtures?
-- **Known.** [Two trained blocks](../applications.md#value-delivery-in-the-final-attention-stage) reverse the local decision, yet actual outputs can suffer large errors. Preserving the mean of a value tensor is a known control.
-- **Next.** Derive which error component can be repaired before the dense product using aggregated inputs. Compare uniform centering with actual score weights, and price access to the latter. Keep a strong static fallback.
-- **Stop.** A necessary and sufficient condition, a counterexample or a reduction to an existing centering scheme. No parameter sweep on the failed operator.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Is the error removable by one shared correction large enough to matter, and does it require the actual scores?
+- **Known.** [The projection identity](../results.md#the-price-of-repairing-a-shared-error) sets the ceiling. [Two attention blocks](../applications.md#value-delivery-in-the-final-attention-stage) lost actual output quality despite optimization of the peak criterion.
+- **Next.** On the same frozen inputs compare the score-weighted correction with static restoration, direct activation centering and the original dense and routed controls. Check the unchanged score path and downstream logits.
+- **Stop.** Retain an adverse or mixed result. No extra network, format search or fitting on the probes.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Pair overlaps can miss an issue gap. | Transfer to trained operators. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Uniform repair can require the full span. | Measure the recoverable component. |
 | [V2 · Unity](ASSESSMENT.md#v2) | A single error test prices bits and routing. | Price the repair. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | The attention decision changes. | Protect observed outputs. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
