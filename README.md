@@ -12,6 +12,9 @@ to record an answer.
 [The two-scale tiling law](research/results.md#the-exact-tiling-cost-of-two-changing-activation-scales)
 shows why intermediate group sizes can exhaust a fixed input width.
 The comparison already allows channel reordering and duplication.
+[Trained weights](research/applications.md#four-moving-groups-in-a-value-projection)
+confirm the capacity prediction. They also show why this is insufficient
+to justify a hardware change.
 
 [The stationary test](research/results.md#stationary-matrix-weights-under-live-activation-scales)
 uses dependencies between columns to decide whether changing activation

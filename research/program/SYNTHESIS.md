@@ -34,6 +34,10 @@ the need for a dense recovery map when the graph permits the exchange.
 With scalar recovery per partial vector, [an exact tiling law](history/V1.md#v1-068)
 permits arbitrary routing and still charges for the smallest overflow.
 Increasing the affected group can first require and then release a chunk.
+[Trained projections](history/V3.md#v3-039) meet the obstruction in all
+16 sampled windows. In one block the ranking by activation error reverses
+after attention, then reverses again under the floating reference.
+Hold the receiver and the reference fixed when comparing alternatives.
 
 ## When does adapting the range help?
 
