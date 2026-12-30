@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## When packing keys with values removes the gain
+
+[Proof](results.md#when-routed-attention-needs-split-addresses) · [Source boundary](../literature/papers/2023-zhu-biformer.md)
+
+On the 49-region, top-16 operator geometry, four-bit values alone
+occupy three 256-byte words per region. At 18816 fast bytes a split
+address and three parity banks achieve 24 service ticks against a
+whole-word minimum of 32. Feeding both keys and values together at
+four bits gives six words per region and removes this advantage.
+A value-only read staged after routing and a shared gather are
+different boundaries. The test does not assert trained reachability,
+a particular accuracy or a whole-layer speedup.
+
 ## A pair graph selects the memory interface
 
 [Port criterion](results.md#which-addresses-can-replace-activation-storage)

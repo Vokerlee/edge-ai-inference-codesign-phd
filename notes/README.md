@@ -211,6 +211,7 @@ Step 233 packs two Winograd dots in one word through an unchanged second accumul
 Step 234 connects the trained shift to a complete schedule and a port reversal.
 Step 235 derives a shift obstruction from final bytes with a late spatial mask.
 Step 236 derives the exact fast bank assignment from a late request graph.
+Step 237 derives the effect of region length and query timing on value service.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -535,6 +536,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 234. [A cold service bound for a shifted column](core/a-cold-service-bound-for-a-shifted-column.pdf) · [TeX](core/a-cold-service-bound-for-a-shifted-column.tex) | A serial shift beats the local linear issue floor on the trained banks. A narrower result port reverses the schedule choice. |
 | 235. [When one mask bit replaces a column shift](core/when-one-mask-bit-replaces-a-column-shift.pdf) · [TeX](core/when-one-mask-bit-replaces-a-column-shift.tex) | Counting future answers excludes eight ordinary issues even with joint decoding in eight columns. One bit before issue restores a plain program. |
 | 236. [Which addresses can replace activation storage](core/which-addresses-can-replace-activation-storage.pdf) · [TeX](core/which-addresses-can-replace-activation-storage.tex) | A late pair reduces to a bank assignment, even for nonlinear retained codes. Split reads, parity and sufficient fast banks can be jointly necessary. |
+| 237. [When routed attention needs split addresses](core/when-routed-attention-needs-split-addresses.pdf) · [TeX](core/when-routed-attention-needs-split-addresses.tex) | At equal storage an odd three-word value region can cost 24 versus 32 service ticks. Joint placement or later score information changes the comparison. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[BiFormer](../papers/2023-zhu-biformer.md) shares a regional selection across heads. Compare scheduling the value reads at that decision with waiting for the individual attention scores.
+
 [Adjacent independent rows](../papers/2016-vaddi-adjacent-rows.md)
 already give balanced coverage for ideal interpolation.
 [Explicit decoding](../papers/2017-vaddi-decoding.md) and

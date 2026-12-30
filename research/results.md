@@ -7,6 +7,23 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When routed attention needs split addresses
+
+[Proof](../notes/core/when-routed-attention-needs-split-addresses.pdf) · [TeX](../notes/core/when-routed-attention-needs-split-addresses.tex) ·
+[BiFormer operator](../literature/papers/2023-zhu-biformer.md)
+
+For any even number of requested regions, half the bandwidth
+per store and a complete request family, a smallest determining
+set bounds how much arbitrary retention can replace whole-word
+replay. A parity placement with split addresses attains half
+the total size for odd region lengths of at least three words
+with three fast banks. Even lengths need no such change.
+The proof gives exact service times at equal capacity, a lower
+bound against full-word repacking and a finite key construction
+exposing every selected value through a rounded attention output.
+That construction requires a read decision based on coarse routing.
+A program waiting for fine scores can defeat the witness.
+
 ## Which addresses can replace activation storage
 
 [Proof](../notes/core/which-addresses-can-replace-activation-storage.pdf) · [TeX](../notes/core/which-addresses-can-replace-activation-storage.tex) ·

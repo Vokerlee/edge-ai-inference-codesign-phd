@@ -1,0 +1,376 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+
+\newcommand{\HH}{\mathcal H}
+\title{When routed attention needs split addresses\\
+\large A width decision from the graph, precision and consumer}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A request can gather several regions of a tensor for a matrix
+operation. Reading two half words at independent addresses has
+the same nominal bandwidth as reading a whole word. We derive
+the exact difference in local capacity when the second store
+can supply half the requested bytes. The gain disappears for
+even region lengths. At odd lengths it can require both a
+computed record and more than two fast banks. We then derive
+a case where the rounded result of attention itself forces
+the gather cost, and show how a later addressing decision
+can defeat the same test.
+
+\section{A storage problem with a fixed service quota}
+
+There are $n$ regions of $L\ge1$ words each. A word consists
+of two arbitrary $p$-bit halves. All combinations of all words
+are legal. A backing store keeps the original words. A fast
+store is prepared before a request for any $k$ distinct regions,
+where $2\le k<n$ and $k$ is even. Each fast cell holds $p$ bits,
+with no restriction on the encoder. Read addresses are functions
+of the request and static data, fixed before service.
+There is no other information about the input. All requested
+words must be recoverable.
+
+Each tick the backing store serves a word, either with the
+same address for both halves or with independent addresses
+in two half banks. In parallel the fast store serves two
+half cells, in different single-read banks from a total of
+$s\ge2$ banks. Count occupied cells with flexible bank depths.
+At the target $T=kL/2$ ticks there is no slack. This is a
+gather service interval. It excludes first placement, subsequent
+matrix time, port latency and any reordering after the reads.
+
+\begin{theorem}\label{th:cost}
+At the target, coupled backing addresses require exactly
+\[
+             F_{\rm whole}=nL+(n-k)\mathbf1_{L\text{ odd}}
+\]
+fast half cells. With independent backing addresses the
+minimum is
+\[
+ F_s=
+ \begin{cases}
+     \max(n,2n-sk/2),& L=1,\\
+     nL+(n-k),&L\ge3\text{ odd},\ s=2,\\
+     nL,&\text{otherwise}.
+ \end{cases}
+\]
+If only fixed subsets of the original bits may be retained,
+split addressing still costs $F_{\rm whole}$ cells.
+With arbitrary encoding and exactly $nL$ fast cells, odd
+$L\ge3$ and $s\ge3$, the optimal service times in ticks are
+\[
+        T_{\rm whole}=k\lfloor L/2\rfloor+\min(k,\lceil n/2\rceil),
+        \qquad T_{\rm split}= kL/2.
+\]
+\end{theorem}
+
+\section{An exact replay bound beyond the tight deadline}
+
+With $R$ whole backing reads allowed, $0\le R\le kL$, write
+$R=kd+u$ with $0\le u<k$. Even with unlimited access to the
+entire fast record its size in whole words must be at least
+\[
+                           n(L-d)-u .                  \tag{1}
+\]
+Indeed, fix the record. Among the original word positions
+choose a smallest set $D$ whose values together with the record
+determine the whole input within this record class.
+For any $k$ regions, their positions in $D$ number at most
+$R$. Otherwise replace these positions by the at most $R$
+reads for that request, which recover everything removed.
+This contradicts minimality. The read addresses may even
+depend on the fixed record in this argument, but not on
+contents returned during those reads.
+
+The largest $k$ counts by region sum to at most $R$. The
+$k$th largest is at most $d$, so $|D|\le nd+u$.
+Each class thus contains at most $2^{2p(nd+u)}$ inputs.
+Counting the full input gives (1). Leaving $d$ words per
+region and one additional word in $u$ regions for replay
+attains the bound with free fast access.
+
+At $R=kL/2$, (1) gives $F_{\rm whole}$. The layout fits
+the fast port as well. If a request needs fewer than $R$
+backing words, move enough available whole words to the
+backing read schedule to reach $R$, using the original copy.
+Put the two halves of each retained word in distinct fast
+banks.
+At odd $L$ put $h=\lfloor L/2\rfloor$. With $nL$ half
+cells, (1) requires $u\ge\lceil n/2\rceil$ at $d=h$,
+or advancing to $d=h+1$. Leave $h$ words per region plus
+one extra in $\lceil n/2\rceil$ regions for replay. This
+attains the stated $T_{\rm whole}$. The fast port has
+time for the remaining words since $2T_{\rm whole}\ge kL$.
+
+With fixed raw retention and split backing, apply the
+largest-$k$ argument separately to each half bank.
+Every half with any missing bit must be read when its
+region is requested. There are only $kL/2$ reads per bank.
+The number of halves retained in full across the two
+banks is therefore at least $F_{\rm whole}$.
+
+\section{Why two fast banks can still lose}
+
+At the tight deadline every request needs $2kL$ half cells'
+worth of information and receives exactly that amount.
+Thus its transcript is a bijection of the requested data.
+Every used fast cell is nonconstant and can depend only
+on the intersection of the requests using it. Assign it
+to one region on which it depends. In any requested set
+the total assigned count is at least $kL$. Averaging over
+all requests gives $F_s\ge nL$. With just two fast banks,
+each must deliver $kL/2$ cells. The smallest $k$ counts by
+region in each bank sum to at least $kL/2$. For odd $L=2h+1$,
+the $k$th smallest must be at least $h+1$, so each bank
+holds at least $nh+n-k/2$ cells. This is the coupled price.
+
+For $L=1$, if fewer than $k$ regions have count below two,
+the same ordering gives at least $k+2(n-k)=2n-k$ cells
+overall. Otherwise none of the counts can be zero and
+each singleton bank can occur at most $k/2$ times among
+the count-one regions. Indeed any $k$ such regions force
+all their assigned cells to be read. Thus at most $sk/2$
+regions have count one. This proves the remaining lower
+bound.
+
+\paragraph{Constructing the reads.}
+Even $L$ needs only whole words. For $L=1$, put
+$\min(n,sk/2)$ parity cells in the fast banks, one per
+chosen region and at most $k/2$ per bank. Each stores the
+XOR of its two backing halves, as in~\cite{pair}.
+Keep every remaining region in full in fast banks one
+and two. For a request, read the parity of every chosen
+singleton and one half of each chosen full region. Banks
+one and two have enough aggregate slots for those full
+regions. Their read counts each stay at most $k/2$.
+For the full regions request the complementary halves
+from backing. For the singletons choose either half to
+balance backing counts to exactly $k/2$ per bank.
+To schedule the fast reads, sort the $k$ cells by bank
+and pair each entry in the first half of the list with
+the entry $k/2$ later. No pair can share a bank.
+This construction permits reply buffering.
+
+For odd $L\ge3$, place $L$ parities per region over
+three fast banks. Distribute them as evenly as possible.
+No bank holds more than $\lceil L/3\rceil\le\lfloor L/2\rfloor$
+per region. Hence the $kL$ chosen parities can be paired
+across banks by the same sorting rule. For each pair
+fetch one first half and one second half from backing.
+The original words are recovered by two XORs per tick.
+The parity pairs do not need to be consecutive in region
+order. This proves Theorem~\ref{th:cost}.
+
+\paragraph{The countermeasure of repacking the original store.}
+At the minimum $nL$ fast cells, let the backing instead
+contain any precomputed whole-word functions of the input.
+Addresses remain fixed by the request. Each fast cell is used
+only by sets containing its support. A cell used at all can
+serve at most $\binom{n-1}{k-1}$ sets. The total required
+incidences $kL\binom nk$ attain this bound with equality
+on every cell. Since $k<n$, each cell therefore has a
+single-region support and is always read for that region.
+All $k$-subset sums of the fast counts equal $kL$, so every
+region contributes precisely $L$ fast halves.
+
+For odd $L$, every region $i$ in a request needs an accessed
+backing row involving both $i$ and another requested region.
+Otherwise that region would be transmitted in exactly $L$
+fast halves and some number of whole words private to it.
+The total must equal $2L$ halves by transcript saturation
+and independence. This is impossible by parity.
+
+Here is a size test even for nonlinear repacking. For every
+mixed backing row $e$ write $D_e$ for its set of essential
+regions, of size $d_e\ge2$. For a fixed $i$, every set of
+$k-1$ other regions must contain $D_e\setminus\{i\}$ for
+some $e$ containing $i$. Select the other regions independently
+with probability $t$. From each contained such set remove
+one selected member, skipping sets already broken. At most
+$k-2$ regions can remain. Taking expectations and summing
+over $i$ gives
+\[
+  \sum_e d_e t^{d_e-1}\ge n\big(t(n-1)-(k-2)\big).
+\]
+At $t=2/3$ each term on the left is at most $4/3$.
+Thus the number of mixed rows alone must be at least
+\[
+                 n\left(\frac{n-1}{2}-\frac{3(k-2)}4\right).
+                                                        \tag{2}
+\]
+A nonpositive right side is uninformative. This test
+excludes some full-row layouts even if they can replace
+all original words. It is not a tight count in general.
+
+\section{A region choice before a matrix operation}
+
+BiFormer~\cite{biformer} routes queries using regional
+averages, gathers keys and values and performs attention on
+the selected tokens. Take the third stage of the published
+NCHW implementation~\cite{implementation}, with an input of
+$224\times224$. The feature map has $14\times14$ sites,
+384 channels and twelve heads. There are $n=49$ regions
+of four sites, and the router chooses $k=16$ regions for
+one query region. All heads share this selection.
+
+We study the operator with explicit query, key and value
+tensors at its boundary. The primary contract reads values
+after the keys are available. Backing words are 256 bytes
+and each fast cell is 128 bytes. Value codes have four bits
+and fixed scale. These are design choices, not a reported
+execution mode of the network. A region has
+$4\cdot384\cdot4/8=768$ value bytes, so $L=3$.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Service unit & $L$ & Target ticks &
+\multicolumn{2}{c}{Minimum fast bytes at target}\\
+\cmidrule(lr){4-5}
+ & & & coupled & split, three banks\\
+\midrule
+Four-bit values only & 3 & 24 & 23040 & 18816\\
+Eight-bit values only & 6 & 48 & 37632 & 37632\\
+Four-bit keys and values & 6 & 48 & 37632 & 37632\\
+Eight-bit keys, four-bit values & 9 & 72 & 60672 & 56448\\
+\bottomrule
+\end{tabular}
+\end{center}
+The joint rows price an explicit gather of arbitrary regions
+given an independent index list. They do not assume independence
+between actual routing and the keys used to choose it.
+Only the first row is justified below at the rounded attention
+output. If four-bit keys and values have a common lifetime
+and port, a compiler can balance the two fields without
+a split read. Conversely even the last row's 441 original
+words fall below the 662 mixed rows required by (2) to
+attain the split capacity with recoded whole addresses.
+
+At 18816 fast bytes with four-bit values alone the coupled
+minimum is 32 ticks versus 24 split, a reduction of one
+quarter. The coupled schedule can keep one word per region
+and fetch two. The split schedule has three banks of 49
+parities each. Pair selected regions in routing order.
+For regions $i,j$ and words numbered $1,2,3$, use
+\[
+\begin{array}{c|ccc}
+ &\text{fast parities}&\text{backing first}&\text{backing second}\\\hline
+ 1 & i1,\ i2 & i1 & i2\\
+ 2 & i3,\ j1 & i3 & j1\\
+ 3 & j2,\ j3 & j2 & j3
+\end{array}
+\]
+The word number is the bank number. Both reconstructed
+words leave in original region order with two parallel
+128-byte XORs. The receiver must accept 512 bytes per
+tick or provide staging. A narrower sink can erase the
+service difference.
+
+\section{Can a fused reader discard the gathered data?}
+
+We now require only the rounded head output before local
+positional encoding or the output projection. In each head
+the operation is row-wise
+\[
+                  Y=\RNE\big(\operatorname{softmax}
+                  (QK^\top/\sqrt{384})V\big).
+\]
+Here $K,V$ include only the selected tokens. Assume exact
+score and softmax arithmetic before rounding. Let the value
+codes vary independently in $[-8,7]$. The early value record
+is built before the query, with fixed keys. The read schedule
+may depend on region averages and routing, but not on
+individual query rows. The final decoder can use every query
+row. The following construction forces the same bounds even
+though no intermediate tensor is requested.
+
+\paragraph{One key tensor for all routes.}
+Choose 98 different complementary pairs from the 128 pairs
+of signs in $\{-1,1\}^8$. Give the four tokens of each
+region two such pairs, in adjacent order, with no reuse
+between regions. In the first eight coordinates of each
+head put seven times the token's sign vector. Across the
+remaining coordinates of the twelve heads reserve 49 distinct
+axes, one per region. Put a one on the token's own region
+axis and zero elsewhere. Keys fit signed four bits.
+The sign coordinates average to zero.
+
+For a desired set $S$ of sixteen regions put its indicator
+on the 49 query axes on all four rows. For any requested
+token with sign vector $v$, fill the first eight coordinates
+of each head with $12v$ on two rows and $-12v$ on the other
+two. These values fit signed bytes. The mean query depends
+only on $S$. The regional inner products are one on $S$ and
+zero elsewhere, so exactly $S$ is selected, regardless of
+the target token. The key tensor stays unchanged.
+
+\paragraph{Recovery through rounding.}
+In every head the first two rows prefer the target by at
+least $(2\cdot12\cdot7-1)/\sqrt{384}$ over each competitor.
+A different token differs in at least one sign. The single
+region indicator can cost at most one in the unscaled
+difference. With 63 competing tokens, each weighted output
+differs from the target code by at most
+\[
+                  15\cdot63\exp(-167/\sqrt{384})<0.20 .
+\]
+Thus rounding recovers the target exactly. The other two
+rows recover its paired complement by the same argument.
+For fixed $S$ all these queries see the same value reads.
+The resulting transcript must therefore determine every
+value of every selected token. This proves necessity for
+the first row of the table, including the full-row replay
+bound and the repacking test. Gathering the codes is sufficient.
+
+\paragraph{A stronger compiler can invalidate this witness.}
+If fine query scores are available before address selection,
+this very family needs just the two winning token vectors.
+They occupy 384 consecutive bytes starting at offset 0 or
+384 of a 768-byte region. Either pair fits two aligned
+256-byte reads. A sufficient guard is that the sum of
+exponentials of the losing scores relative to the winner
+is below $1/30$ on each row. This bounds the absolute
+error by less than half a code. The guard holds on the
+constructed inputs. It need not hold on an arbitrary query.
+This counterprogram defeats the witness for a different
+calendar. It does not give a two-read worst case for the
+full operator.
+
+The distinction is between scheduling value reads during
+the score computation and waiting for the scores. It is
+not an assertion that trained projections realize the test
+tensors. A whole-block comparison must price key service,
+score readiness, value placement, reuse between query
+regions, scale metadata and the final matrix sink. The
+24 and 32 ticks concern the specified service phase only.
+
+\begin{thebibliography}{3}
+\bibitem{pair}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/346d09bc/notes/core/which-addresses-can-replace-activation-storage.tex}{Which addresses can replace activation storage?}
+Arbitrary pair graphs and two store interfaces.
+\bibitem{biformer}
+L. Zhu, X. Wang, Z. Ke, W. Zhang and R. Lau.
+\href{https://openaccess.thecvf.com/content/CVPR2023/papers/Zhu_BiFormer_Vision_Transformer_With_Bi-Level_Routing_Attention_CVPR_2023_paper.pdf}{BiFormer: Vision transformer with bi-level routing attention}.
+CVPR, 2023. Regional choice, gather and attention.
+\bibitem{implementation}
+BiFormer source, revision \texttt{1697bbbe}.
+\href{https://github.com/rayleizhu/BiFormer/blob/1697bbbeafb8680524898f1dcaac10defd0604be/models/biformer_stl_nchw.py#L217-L229}{Model settings},
+\href{https://github.com/rayleizhu/BiFormer/blob/1697bbbeafb8680524898f1dcaac10defd0604be/ops/bra_nchw.py#L61-L92}{common routing}
+and \href{https://github.com/rayleizhu/BiFormer/blob/1697bbbeafb8680524898f1dcaac10defd0604be/ops/torch/rrsda.py#L90-L112}{gather and matrix products}.
+\end{thebibliography}
+\end{document}
