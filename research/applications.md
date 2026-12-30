@@ -8,6 +8,21 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Choosing the width of individual matrix slots
+
+[Width theorem](results.md#the-activation-width-needed-to-benefit-from-shared-returns)
+
+For seven positions, four-bit weight fields and two available
+scales, reducing 56 issues to 54 on the 21-link cyclic topology
+requires ceil(C/2) six-bit activation lanes. For 53 on the 35-link
+topology the peak is C seven-bit lanes. The latter plan can use
+five bits on 5C fields and seven on C more out of 106C reserved
+slots. Duplicate an activation with opposite sign instead of
+storing a five-bit weight difference.
+
+This is free placement within a matrix issue. The lane count
+cannot by itself justify a clock, port or energy claim.
+
 ## Pricing a running accumulator on seven-position projections
 
 [Elimination and routing proof](results.md#when-one-accumulator-beats-every-disjoint-pairing)

@@ -29,7 +29,7 @@ allow a design test beyond strips. Equal permitted links can give
 [different guarantees](applications.md#a-path-with-two-different-pairing-guarantees).
 [A shared accumulator](results.md#when-one-accumulator-beats-every-disjoint-pairing)
 changes the design only if its [additional writes](applications.md#pricing-a-running-accumulator-on-seven-position-projections)
-are sufficiently cheap.
+are sufficiently cheap and [the operands fit](results.md#the-activation-width-needed-to-benefit-from-shared-returns).
 
 [Tiling](results.md#the-exact-tiling-cost-of-two-changing-activation-scales)
 prices a change of activation scale when the receiver adds partial vectors.

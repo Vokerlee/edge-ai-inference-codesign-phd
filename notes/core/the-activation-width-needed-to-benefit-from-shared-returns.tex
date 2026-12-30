@@ -1,0 +1,361 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{The activation width needed to benefit\\from shared matrix returns}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+A low-bit stored tensor and a low-bit matrix operand impose different
+constraints. Two projections of an image patch can share a matrix
+return by applying a correction to their inputs. This note gives a
+case where even unrestricted choice of row--column links cannot
+compensate for four-bit operand fields. On a sparse graph it also
+identifies exactly how many fields must be wider. All counts include
+the final correction.
+
+\section{Model and statements}
+
+An odd $m=2h+1$ between 5 and 21 specifies an $m\times m$ grid
+of $C$-vectors, $C\ge3$. Project every row from left to right and
+every column from top to bottom. Both axes use the same matrices
+$W_1,\ldots,W_m$ of $C$ rows and $O\ge1$ columns, with independently
+variable integer entries in $[-7,7]$.
+
+A controller sees the input and selects one step $g\in\{1,2,4,8\}$
+per request. Each entry $x\in[-48,48]\cap\frac14\mathbb Z$ is encoded
+as $q_g(x)=\clip_{[-6,6]}(\RNE(x/g))$. Here $\RNE$ rounds to nearest
+with ties to even. For the request peak $P=\max |x|$ require
+\[
+ |x-gq_g(x)|\le \max(\rho P,\tau),\qquad
+ 1/7\le\rho<2/11,\qquad 2\le\tau<4.
+\]
+Let $X_k$ be the row vector of codes at position $k$ of a request.
+It must deliver
+\[
+ y=\sum_{k=1}^m X_k W_k,\qquad
+ Y=\clip_{[-128,127]}\bigl(\RNE((gy+\beta)/128)\bigr),
+\]
+where only $Y$ is observed, for any signed-byte bias $\beta$ supplied
+after the matrix program, shared across requests in each output column.
+
+\paragraph{One issue.}
+The matrix unit sums at most $2C$ products per output column.
+Each slot uses an activation field computed by any function of one
+recipient's coded input. Its weight is a linear form of the filter
+column that must always be a signed four-bit integer.
+A return is added to a single request or to a row and a column
+with fixed nonzero real coefficients. Any overlapping use of available
+links is permitted. The step vector alone selects the whole program,
+including field widths and coefficients. Arithmetic after the returns
+is linear up to the stated scale and byte reader. No request can use
+the activations of a nonrecipient to form a field.
+
+\paragraph{Two elementary observations.}
+Unit filters give $|gy|\le48$. Biases $64-gy$ and $-64-gy$ both
+give zero, and their two rounding intervals force the exact response
+to each unit filter. Also, a four-bit weight form has integer
+coefficients by the unit tests. Choosing signs throughout the
+independent weight box gives positive peak seven times its coefficient
+one-norm. Hence every nonzero slot names exactly one original weight
+coordinate up to sign. This restriction is on the form, not on how
+activation fields are computed.
+
+\begin{theorem}\label{th:strict}
+With at most sixteen possible values per activation field, the best
+worst-case issue count is $m(m+1)$ even with every link.
+\end{theorem}
+
+\begin{theorem}\label{th:fields}
+Fix $2\le b\le h$ and enable links from row $i$ to columns
+$i+1,\ldots,i+2b-1$ cyclically. To guarantee $b$ fewer issues than
+$m(m+1)$, a worst-case plan must use at least
+\[
+ (2b-1)C\text{ fields of at least five bits, plus }
+ C\text{ further fields of at least }
+ w_b=\lceil\log_2(24b+1)\rceil\text{ bits}.
+\]
+These bounds are attained simultaneously, with no change to the
+four-bit weights or the $2C$ products per issue. Width is counted
+per slot use and per input vector, shared across output columns.
+\end{theorem}
+
+The graph uses the minimum number of links for that saving even
+with signed-byte fields~\cite{star}. The second theorem fixes this
+graph. It does not assert the same widths for a denser graph.
+
+\section{Inputs with fixed steps and independently testable codes}
+
+Use two labels, low for step 4 and high for step 8.
+Every high row must meet a high column and conversely.
+For a test channel $c$, put two markers in two other channels of
+each cell. On high--high cells use $(48,0)$ and vary the test
+entry in $[-48,48]$. Everywhere else use $(22,4)$ and vary it
+in $[-22,22]$, always on the quarter grid. Other entries are zero.
+Every high request contains 48 and therefore requires step 8.
+A low request has peak 22, so a finer step misses the peak and
+step 8 loses the marker 4 beyond tolerance. Thus the entire
+program remains fixed, including across choices of $c$.
+
+On equal-step intersections the common test code ranges over
+$-6,\ldots,6$. On an unequal intersection the low request sees
+$-6,\ldots,6$ and the high one $-3,\ldots,3$. Each can be
+varied through consecutive values in tests that keep the other
+one fixed for that change. Indeed rounding boundaries for step 4
+are odd multiples of 2 and for step 8 odd multiples of 4.
+They never coincide. Adjacent quarter-grid values at each
+transition isolate the change. The fixed code of the other endpoint
+may differ between tests.
+
+\paragraph{Accounting for unequal links.}
+Fix one endpoint $v$, one weight coordinate and one unequal link
+$vw$. Consider only slots on this link reading $v$. When an entry of
+$v$ changes, no other row parallel to $v$ changes, or no other column
+if $v$ is a column. For a change at the intersection with $w$ use
+the isolated transitions above. For all other cells $w$ is already
+fixed. Thus no other contributor at $w$ can cancel the response from
+$v$. The slots under consideration have constant total at $w$ on
+the whole test domain, by chaining the single-coordinate changes.
+This holds with the other tested coordinates at any fixed values.
+
+Consequently, in response differences we can charge these slots
+solely to their source endpoint, using their original count.
+One slot by itself gives no varying contribution there. Two slots
+with four-bit fields can give at most sixteen values there, since
+a fixed nonzero linear combination of the two is constant at $w$.
+These conclusions apply to any number of repeated returns and
+require no linearity of the activation functions.
+
+\section{Slot counts after eliminating mixed returns}
+
+The two patterns below leave disjoint stars and isolated vertices
+on equal links. At a centre, position $j$ is shared with leaf $j$
+at the leaf's position $t$, common to the star.
+A leaf is active if it receives at least one two-destination return
+on its equal link. An inactive leaf or isolated request needs
+at least $(m+1)C$ charged slots. Indeed if it has $s\le h$ singleton
+issues, at least $(m-2s)C$ coordinates are absent from them and
+need at least two unequal-link slots each. Counting the $2Cs$
+reserved singleton slots gives at least $(m+1)C$. For $s\ge h+1$
+the singleton capacity alone suffices. We count unused slots of
+every issue as reserved, and can charge any padding on unequal
+links to either endpoint.
+
+For each active leaf choose one mixed return and let $\alpha_j\ne0$
+be its central coefficient divided by its leaf coefficient.
+Consider the response
+\[
+ Z=y_{\rm centre}-\sum_{j\ {\rm active}}\alpha_j y_j .
+\]
+This eliminates a whole issue of $2C$ slots per active leaf. Charge
+these to the leaf. The remaining fields reading that leaf must
+still supply every private coordinate at positions $k\ne t$,
+since the centre and other leaves do not see those changes in the
+response tests. This uses at least $(m-1)C$ further slots, one per
+weight coordinate. Thus each leaf, active or otherwise, has been
+charged at least $(m+1)C$ slots before accounting for the shared
+entries of the centre.
+
+For any position $j$ without an active leaf the centre needs $C$
+additional slots naming $W_j$. This uses the isolated changes
+on unequal intersections, and the fact that inactive leaves
+make no contribution to $Z$.
+
+\paragraph{An active off-diagonal position.}
+For $j\ne t$ fix channel $c$ and the weight coordinate at position
+$j$ in that channel. Vary the shared code $x_j$ and the corresponding
+private leaf code $v_j$ at position $j$, holding the other codes of
+the star fixed. The required variation in $Z$ is that of
+\[
+                         x_j-\alpha_j v_j .
+\]
+It can come only from fields reading the centre or this leaf.
+The first code has thirteen values and the second at least seven.
+The sum of two finite subsets of the real line has cardinality
+at least the sum of their sizes minus one. To see this, increase
+first one summand through its sorted set, then the other.
+As $\alpha_j\ne0$, at least nineteen distinct responses are needed.
+This proves a restriction even with arbitrary real decoder gains.
+
+\subsection*{Proof of Theorem~\ref{th:strict}}
+
+Choose one high row and one low column at the same index $t$.
+All other rows are low and all other columns high. The equal links
+are subsets of two disjoint stars, centred at that row and that
+column. Every active position is off the diagonal.
+
+At each active position the nineteen responses need another slot
+per channel beyond the one charged for the private coordinate.
+The two slots cannot both be on one unequal link reading the
+same endpoint, by the sixteen-value bound. Nor can a single
+unequal slot help, since its response is constant. Thus equality
+in this two-slot bound uses no unequal slots for these coordinates.
+Together with the inactive positions, each centre now costs
+at least $mC$ slots beyond the leaf charges. If $I$ denotes the
+total number of issues, this yields
+\[
+  2CI\ \ge\ (2m-2)(m+1)C+2mC=2C\bigl(m(m+1)-1\bigr).
+\]
+
+Equality is impossible. In that case neither centre nor any
+active leaf could be charged an unequal slot. At a position
+with only one charged slot it could supply no variation, and the
+two-slot case was excluded above. Unused slots cannot fill
+any of these requirements. Each centre and its $a$ active
+leaves would therefore occupy whole singleton and equal-link
+issues with exactly $[m+a(m+1)]C$ slots. This is an odd multiple
+of $C$, whereas a whole issue reserves $2C$. Thus at least
+$m(m+1)$ issues are necessary. Independent execution packs
+two positions per issue and attains this bound.
+
+\subsection*{Necessity in Theorem~\ref{th:fields}}
+
+Force one high row at index $t$ and all columns high.
+Other rows are low. Only $2b-1$ equal links are enabled, all
+at the high row and off the diagonal. If $a$ leaves participate,
+the slot bound even with unrestricted fields is
+\[
+  2CI\ \ge\ (2m-1)(m+1)C+(m-a)C .
+\]
+To save $b$ issues requires $a=2b-1$ and equality throughout.
+Thus at each active position the one remaining leaf slot for
+each corresponding channel must supply all nineteen responses.
+It needs at least five bits. There are $(2b-1)C$ such slots.
+
+Position $t$ is absent from the active leaves' private coordinates.
+For each channel its sole remaining central slot must supply
+\[
+                x_t-\sum_{j\ {\rm active}}\alpha_j x_j .
+\]
+All $2b$ codes on that row range independently over thirteen values.
+The same sorted-set argument gives at least $24b+1$ responses,
+requiring $w_b$ bits on each of $C$ further slots.
+
+\section{An implementation reaching both counts}
+
+Use step 4 up to peak 28 and step 8 above it. At step 4 rounding
+costs at most two and any clipping error is at most $P/7$.
+At step 8 rounding costs at most four, covered by $P/7$ after
+the switch. The largest step on the two axes agrees because
+both see the global peak somewhere.
+
+Put $k=2b-1$. If there are $b$ disjoint equal edges, use those pairs.
+Otherwise fewer than $b$ vertices cover all equal edges by the
+bipartite matching theorem~\cite{konig}. The cyclic graph remains
+connected after deleting such a cover. Consecutive surviving rows
+are separated by at most one plus the number of deleted rows.
+Their $k$ consecutive neighbours therefore have at least $b-1$
+common surviving columns, and each column has a surviving neighbour.
+Labels on the two remaining sides are opposite.
+
+Thus one side has $r$ high vertices and the other has $s$ low ones
+with $r+s<b$ and $r\ge1$. Pair the $s$ low exceptions with distinct
+low neighbours, possible since $k-r\ge s$. Choose one high vertex
+on the first side and $2(b-s)-1$ high neighbours on the other,
+possible since $k-s\ge2(b-s)-1$. This gives one star plus pairs.
+Here high denotes the higher level present. If all requests agree,
+the first cyclic diagonal already gives a perfect matching.
+
+\paragraph{Compile a group.}
+For a star of $d=2f-1$ leaves, including a pair when $f=1$, let
+$t$ denote the index of the centre and $x_j$ its vector of codes
+at position $j$. For each matched leaf $j$ return
+\[
+                 x_j W_t+(-x_j) W_j
+\]
+using both halves of an issue. Add it at the leaf and subtract it
+at the centre. This uses four-bit weights and four-bit fields.
+At the leaf omit position $t$ and change its private vector $v_j$
+to $v_j+x_j$ at position $j$. The remaining $m-1$ positions fit
+in $h$ issues with $C$ five-bit fields. At the centre omit the
+$d$ matched positions and replace $x_t$ by
+$x_t+\sum_{j\ {\rm matched}}x_j$. The diagonal is absent, so
+position $t$ is still available. These $C$ entries have magnitude
+at most $12f$, hence fit in $\lceil\log_2(24f+1)\rceil$ signed bits.
+The $m-d$ remaining positions take $(m-d)/2$ issues.
+This saves $f$ issues. Summing over the groups saves $b$, with
+at most $2bC$ widened fields. Only one group can require more
+than five bits on its central correction.
+
+\section{How many physical fields must be wide at once?}
+
+Suppose any product can be assigned to any slot, including its
+weight address. A wide slot can also serve a narrower field.
+A peak count can now be distinguished from the total number of uses.
+
+\begin{theorem}
+Under the hypotheses of Theorem~\ref{th:fields} the minimum number
+of slots capable of at least $w_b$ bits on \emph{one issue} is
+\[
+             L_b=\left\lceil \frac{2C}{m-2b+1}\right\rceil .
+\]
+Equipping just those $L_b$ slots with $w_b$ bits and leaving every
+other activation slot at four bits suffices, assuming free placement.
+\end{theorem}
+\begin{proof}
+Use the high-row input from the necessity proof, and restrict to the
+centre and the active leaves. All slot inequalities there are tight.
+A single charged unequal-link slot cannot vary, so every remaining
+required coordinate is supplied by a singleton or an equal link.
+After eliminating one mixed issue per leaf, for every channel
+there is exactly one surviving slot for $W_t$, owned by the centre.
+It must have at least $w_b$ bits. This holds \emph{for every choice}
+of eliminated issues. There is no leaf-only slot for $W_t$.
+
+If a leaf receives two or more mixed issues, its response requires
+each $W_t$ coordinate on some mixed issue at that leaf. Changing
+the issue eliminated there leaves the number of surviving slots
+for this coordinate fixed at one. Thus all its mixed issues contain
+the same positive number of slots for that coordinate. There can
+only be two such issues with one slot each. Either issue can
+survive, so both need all $C$ wide fields at once.
+
+Otherwise every active leaf receives just one mixed issue. After
+their elimination only singletons supply the central correction.
+There are $(m-2b+1)/2$ centre issues since all counts are tight.
+Distributing the $C$ fields among them proves the lower bound.
+
+In the construction, spread each leaf's $C$ five-bit fields across
+its $h$ local issues, filling all other slots with ordinary products.
+Each central correction has $C$ fields and at least
+$(m-2b+1)/2$ local issues available. Spread its channels in the
+same way. Each required weight travels with its channel. The mixed
+issues themselves require only four bits. This meets the peak
+bound and the total bounds together.
+\end{proof}
+
+\paragraph{Example and scope.}
+For $m=7,b=3$ the target is 53 issues instead of 56.
+The worst plan needs $5C$ five-bit fields and $C$ seven-bit fields
+among $106C$ reserved product slots. This is a count of field uses.
+Here all $C$ seven-bit fields are needed at once. For a saving
+of two instead, $\lceil C/2\rceil$ six-bit lanes suffice and are
+necessary under free placement. The argument does not
+price reformatting, accumulation or transmission. It assumes
+linearity of weight forms over a complete filter box, local
+activation fields and routing fixed by step labels. A known filter,
+nonlinear weight coding or more than two recipients changes the test.
+
+\begin{thebibliography}{2}
+\bibitem{star}
+\emph{When one accumulator beats every disjoint pairing}.
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/474d0479/notes/core/when-one-accumulator-beats-every-disjoint-pairing.tex}{Companion proof of the link bound}.
+\bibitem{konig}
+D. K\H{o}nig. \emph{Graphs and matrices}, 1931.
+\href{https://arxiv.org/abs/2009.03780}{English translation by
+G. Sz\'arnyas}, 2020.
+\end{thebibliography}
+\end{document}

@@ -6,19 +6,19 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can the return advantage survive when every matrix field must stay at the original four bits?
-- **Known.** [The optimal shared accumulator](history/V1.md#v1-077) uses sums and differences of narrow operands. Its lower bound relaxes field width.
-- **Next.** Retain the reader and raw scales. Test whether a different program avoids widening. Include overlapping destinations and quantify how many wider fields are actually necessary if it cannot.
-- **Stop.** A width separation, an equal-cost construction or a precise obstruction to the proof. Then reassess the full decision from accuracy to delivery.
+- **Focus V4** · [Originality](ASSESSMENT.md#v4). Is the selective-width requirement a consequence of linear encoding imposed on weights?
+- **Known.** [The grouped decision](history/V2.md#v2-227), [overlapping returns](history/V1.md#v1-077) and [width bound](history/V2.md#v2-228) connect local accuracy to a lane count. They do not exclude an arbitrary four-bit weight code.
+- **Next.** Identify when the observable responses themselves force weight functions to coincide with linear coordinates. Test the strongest routing target, distinguishing exact capacity from slack.
+- **Stop.** A representation-independent certificate or a counterprogram. Keep known filters, real quality and timed delivery separate.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | One star attains the grid guarantee. | Narrow fields. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Steps and weight sharing matter. | Width of corrections. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | One star attains the grid guarantee. | General coding. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Steps can force wider lanes. | Timed delivery. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Grouped rank predictions hold. | Check numerical quality. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Two ranks miss byte grouping. | Wider codes. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Two ranks miss byte grouping. | Nonlinear weight codes. |
 | [V5 · Application](ASSESSMENT.md#v5) | Prefix hits price banks. | Transfer to other graphs. |
 
 ## From a fixed issue count to a device choice

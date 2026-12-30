@@ -25,7 +25,8 @@ On [graphs of projections](history/V2.md#v2-227) a change in permitted
 error can change the necessary pairing links from a tree to every edge.
 [Overlapping returns](history/V1.md#v1-077) improve the worst case at
 two levels. A single running accumulator suffices even against arbitrary
-overlapping row and column groups.
+overlapping row and column groups. [Operand width](history/V2.md#v2-228)
+can remove the entire advantage even at fixed weight precision.
 [A projection without convolution](../results.md#when-a-channel-mask-costs-one-matrix-issue)
 isolates the role of bounded input fields at equal ordinary and block ranks.
 
