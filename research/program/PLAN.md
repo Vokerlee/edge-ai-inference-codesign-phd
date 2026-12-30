@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). What can an accelerator recover from grouped statistics of the discarded activation bits across all rows?
-- **Known.** [One exact sum](../results.md#the-price-of-rounding-a-centered-activation) helps only some row directions. A separate optimum for each row can demand incompatible groups.
-- **Next.** Derive a common limitation for all permutation-invariant residual statistics and a certificate against any partition into too few groups. Compare with supplying exact sums and price the retained information.
-- **Stop.** Require a restriction or construction that holds across partitions. Do not equate exact sums with arbitrary side messages.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can a side field of residual sums pay for reducing every activation by one bit?
+- **Known.** [Column prices](../results.md#what-group-statistics-can-recover-after-activation-quantization) can exclude every fixed partition at once. A one-bit reduction on 256 channels leaves room for at most 55 exact groups in the stated format.
+- **Next.** On the six frozen QKV matrices test a predeclared sufficient exclusion with integer witnesses. Check whether each witness holds when all reader rows must share the same partition.
+- **Stop.** A failed certificate is inconclusive. Record it without changing the model or the tolerance. Reassess the general claim after this test.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Balancing rows can rule out bit savings. | Test trained weights. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Column distances can rule out group summaries. | Check trained matrices. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Centering changes optimal recovery. | Price the shared statistic. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Row prices exclude a payload change. | Test a different information source. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |

@@ -10,7 +10,8 @@ condition is necessary but does not itself give priority or authorize work.
 
 **Status.** consolidated
 
-**Conclusion.** [Balance](history/V1.md#v1-062) [excludes a payload gain](history/V3.md#v3-036).
+**Conclusion.** [Groups](history/V1.md#v1-063) can overflow.
+[Balance](history/V1.md#v1-062) [excludes a payload gain](history/V3.md#v3-036).
 [Repair](history/V1.md#v1-061) can need all sources.
 [Score access](history/V3.md#v3-035) beats uniform means in two blocks.
 [Products](history/V1.md#v1-049) and [lanes](history/V2.md#v2-197) price side memory.
@@ -25,10 +26,8 @@ also prices arbitrary binary route queries and exact finite codes.
 [Codes](../results.md#finite-activation-codes),
 [fusion](history/V1.md#v1-038) and [window labels](history/V1.md#v1-039)
 price reader distinctions.
-The [tie plane](../results.md#shared-matrix-producer) sets the error
-floor for a hidden sign. [Limited reads](history/V1.md#v1-032) can
-force more state than the source. Overlap and final tolerance set
-the required distinctions.
+[Hidden signs](../results.md#shared-matrix-producer) set error floors.
+[Limited reads](history/V1.md#v1-032) can force more state than the source.
 
 **Basis.** [Partial reads and joint error](../results.md#collective-error),
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex),
@@ -97,8 +96,8 @@ static control and has a justified receiver tolerance.
 
 **Status.** consolidated
 
-**Conclusion.** [Mixing](history/V5.md#v5-044) save writes.
-[Plan](history/V1.md#v1-042) prices slots. [Two cuts](history/V5.md#v5-014)
+**Conclusion.** [Mixed orientations](history/V5.md#v5-044) save writes.
+[Slots](history/V1.md#v1-042) have a price. [Two cuts](history/V5.md#v5-014)
 price handover, [five](history/V2.md#v2-180) wiring.
 [Overlap](history/V5.md#v5-012) can erase or
 [preserve a gain](history/V2.md#v2-186).
@@ -126,8 +125,8 @@ price handover, [five](history/V2.md#v2-180) wiring.
 
 [LTX](history/V3.md#v3-008) benefits from retention.
 [One slot](history/V1.md#v1-033) prices panels.
-[Store split](history/V4.md#v4-022) and [resident returns](history/V4.md#v4-023)
-are substitutes.
+[Store split](history/V4.md#v4-022) and [returns](history/V4.md#v4-023)
+can substitute.
 [Roles](history/V1.md#v1-034) depend on load cost.
 [Two instants](history/V1.md#v1-035) price both transfer directions.
 [Shared inputs](history/V2.md#v2-176) may double peak storage.

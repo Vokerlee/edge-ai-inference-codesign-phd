@@ -20,6 +20,15 @@ show how the same device can require independent destinations
 for one graph and a local exchange for another. The reader
 and its deadline determine which alternative is sufficient.
 
+## When can statistics replace bits?
+
+[Grouped residuals](history/V1.md#v1-063) illustrate why storage
+and numerical guarantees must use the same grouping. A sum can
+match the best possible error from an entire histogram. If many
+columns must be distinguished individually, no sufficiently small
+family of groups can reach the target. An exact-sum record may then
+exceed the bits it was meant to replace.
+
 ## What information about the graph sets the required width?
 
 First identify which input channels can mix before the matrix

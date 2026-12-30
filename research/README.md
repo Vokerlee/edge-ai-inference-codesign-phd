@@ -9,6 +9,10 @@ are linked by the downstream operation. In a
 [one-byte comparison](applications.md#one-byte-before-a-difference)
 an extra bit can raise the error of a fixed partial computation.
 
+[Residual summaries](results.md#what-group-statistics-can-recover-after-activation-quantization)
+lose channel identity. Column distances test whether that loss can be
+tolerated across all rows.
+
 [A vector operation before the matrix](results.md#the-price-of-rounding-a-centered-activation)
 changes the feasible errors. [Two matched matrices](applications.md#one-sum-before-the-matrix)
 distinguish the effect of knowing one rounded sum.
