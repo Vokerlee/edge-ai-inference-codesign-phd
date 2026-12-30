@@ -7,6 +7,23 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Zero-preserving replay at a matrix input
+
+[Proof](../notes/core/zero-preserving-replay-at-a-matrix-input.pdf) · [TeX](../notes/core/zero-preserving-replay-at-a-matrix-input.tex) ·
+[Nine-group calculation](applications.md#one-binary-choice-per-group)
+
+After discarded residues, an all-ones operand vector forces a unique
+correction vector for each scale tuple under upward ties. Distinct
+vectors count the necessary and sufficient side messages. Parity
+rank can force every shift to be distinguished even under preassigned
+local tie directions. A zero group can suppress its contribution.
+
+Moving the cut before alignment permits one binary group decision,
+preserves every zero lane and needs no row correction. An exact label
+count separates capacity from ease of decoding. All options meet the
+same worst row bound on a product domain. Direct code equality and
+a downstream error guarantee are separate requirements.
+
 ## Activation replay and matrix discrepancy
 
 [Proof](../notes/core/activation-replay-and-matrix-discrepancy.pdf) · [TeX](../notes/core/activation-replay-and-matrix-discrepancy.tex) ·
