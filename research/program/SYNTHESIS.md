@@ -55,6 +55,9 @@ different adjacent values. Two ties distinguish the final codes.
 [Known filters](history/V3.md#v3-040) preserve the bound under grouped
 access or a shared repertoire. Unrestricted preprocessing at fixed
 weights can move the entire convolution ahead of the issue port.
+[Free scale selection](history/V2.md#v2-225) cannot erase the
+penalty below the stated four-unit floor. At that boundary vertical
+neighbors give a local construction.
 
 [One path for two readers](history/V5.md#v5-050) closes the gap
 between a prescribed delay and a constructive cell schedule. A

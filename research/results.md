@@ -7,6 +7,22 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When activation accuracy forces a connection before multiplication
+
+[Proof](../notes/core/when-activation-accuracy-forces-a-connection-before-multiplication.pdf) · [TeX](../notes/core/when-activation-accuracy-forces-a-connection-before-multiplication.tex) ·
+[Window test](#when-overlapping-quantized-windows-act-as-independent-requests) · [Trained groups](#how-many-trained-filters-can-replace-universal-tap-tests) · [Direct sum](#when-output-sharing-cannot-replace-input-mixing)
+
+Let the error for each reconstructed input be at most the larger of
+a relative fraction of the window peak and an absolute floor. For
+relative fractions in [1/7, 2/11), an absolute floor below four
+forces a cross-window field to reach nine issues per strip under
+the stated byte program. Entries 22 and 4 inside one window and
+48 outside it force complementary scales for every admissible
+controller. Independent probes and the two-tie reader then give
+at least ten local issues. At four, a single scale and vertical
+pairing attain nine locally. This is a threshold for the specified
+activation contract, without any task quality assumption.
+
 ## How many trained filters can replace universal tap tests
 
 [Proof](../notes/core/how-many-trained-filters-can-replace-universal-tap-tests.pdf) · [TeX](../notes/core/how-many-trained-filters-can-replace-universal-tap-tests.tex) ·

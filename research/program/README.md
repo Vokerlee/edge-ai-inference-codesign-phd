@@ -7,29 +7,20 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
-### Can a different route eliminate the serial tag?
+### Can an accuracy target determine which units need to communicate?
 
-[The cut rule](../results.md#choosing-the-matrix-cut-from-the-readers)
-and [physical handoff](../applications.md#two-inward-reductions-on-one-return-port)
-replace serial side state with two inward paths. The
-[raster decision](derivations/spatial-decision.md#what-survives-on-one-image)
-connects the numerical guarantee through final delivery. With
-[free input forms](../applications.md#when-two-spatial-readers-share-results)
-the inverse must support enough exchange. The [strip law](../results.md#the-exact-exchange-budget-at-minimum-matrix-work)
-finds the loads attaining both minima. [Testing byte width](../applications.md#which-strip-costs-survive-byte-operands)
-can reject that plan before pricing the link. A [shift test](../results.md#extra-products-under-bounded-matrix-operands)
-can still force excess products when the batch grows.
-[Mixing requests](derivations/mixing-strip-requests.md) gives the
-converse example at a different activation range. The
-[static code](../../literature/papers/2017-dutta-short-dot.md) is known.
-[Signed admission](../results.md#when-three-short-products-fit-the-resident-weights)
-is exact for a common point with resident filter rows. A
-[cold schedule](../applications.md#serving-two-strips-through-the-sink)
-beats [arbitrary joint linear decoding](../results.md#when-output-sharing-cannot-replace-input-mixing)
-of unmixed requests when the sink accepts exact packed results.
-[Local scale choices](history/V2.md#v2-224) can preserve the issue
-penalty with [one image and a rounded output](../applications.md#dynamic-scales-on-a-dense-conditioned-image).
-[Known weights](history/V3.md#v3-040) suffice under two input access rules.
+The [strip decision](derivations/mixing-strip-requests.md) starts
+with a [numerical contract](history/V2.md#v2-225). A compiler can
+choose the scales. Below a threshold it still needs cross-window
+activation access to meet the issue target. [Output sharing](history/V1.md#v1-075)
+cannot replace that access. The [trained controls](history/V3.md#v3-040)
+and [complete schedule](history/V5.md#v5-053) delimit the application.
+The converse uses ordinary vector transformations and vertical pairing.
+
+For the complementary decision after multiplication follow the
+[cut rule](../results.md#choosing-the-matrix-cut-from-the-readers),
+[physical handoff](../applications.md#two-inward-reductions-on-one-return-port)
+and [raster](derivations/spatial-decision.md#what-survives-on-one-image).
 
 ### What can replace a second weight preparation?
 

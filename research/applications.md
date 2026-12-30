@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Trading activation error for access to a second window
+
+[Threshold](results.md#when-activation-accuracy-forces-a-connection-before-multiplication) · [Decision](program/derivations/mixing-strip-requests.md) · [Timing under the strict policy](#dynamic-scales-on-a-dense-conditioned-image)
+
+At an absolute floor of four intensity units in the raw code,
+use step eight everywhere. Adjacent vertical strips then see the
+same two middle rows. Both activation differences can be formed
+within single windows. A value of four can become zero. Below
+the boundary a scale controller with the whole image still cannot
+meet the nine-issue target with local fields alone. The ability
+to combine two input windows may already exist in software.
+The theorem identifies access, without requiring a new unit.
+
 ## Specializing the program to trained weights
 
 [Argument](results.md#how-many-trained-filters-can-replace-universal-tap-tests) ·
