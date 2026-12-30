@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can a residue program evade the [matched panel comparison](../results.md#equal-activation-panels) by wrapping before the last code?
-- **Known.** The split path uses residue arithmetic to evaluate a real identity. [Boundary tests](../results.md#when-final-codes-identify-a-row) identify real affine maps. A competing implementation can be affine only modulo its word.
-- **Next.** Derive when reachable final codes identify a modular row and when a lower bound can pass to its prime factors. Look for an alias that defeats either implication.
-- **Stop.** State a test for a fixed device and the failure case. Reassess the need for an additional interface against changing the activation representation.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a compiler pool the product slots across channels and remove the [panel separation](../results.md#equal-activation-panels)?
+- **Known.** [Word arithmetic](../results.md#wrapped-words-and-final-codes) passes the code test. The proof still gives each input channel two slots. A physical port constrains their total.
+- **Next.** Allow any allocation of 2C byte readings per issue across C channels, keeping one common output direction. Derive a capacity bound or a counterprogram. Identify the required coverage of the tap bank.
+- **Stop.** Compare against accepting the per-channel theorem as the limit. Reassess the practical case before any further refinement of the fixed panel.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Equal panels separate returns. | Price changes of representation. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Input groups survive fusion. | Handle modular arithmetic. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Final codes can pin words. | Handle nonlinear alternatives. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Slack test passes on reused weights. | Test service independently. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
-| [V5 · Application](ASSESSMENT.md#v5) | Retiled service fits with port changes. | Check application need. |
+| [V5 · Application](ASSESSMENT.md#v5) | Retiled service fits with port changes. | Relax channel allocation. |
 
 ## From a fixed issue count to a device choice
 

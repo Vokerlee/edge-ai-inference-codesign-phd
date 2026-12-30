@@ -43,6 +43,8 @@ a wider sink and reuse of the addresses released by each read.
 removes intermediate accuracy assumptions under an explicit routing test.
 [Equal activation panels](../results.md#equal-activation-panels) allow
 arbitrary pairings and still separate the two interfaces.
+[A word-level proof](../results.md#wrapped-words-and-final-codes)
+allows deliberate wraparound before final rounding.
 
 ### Which numerical target deserves an interface?
 

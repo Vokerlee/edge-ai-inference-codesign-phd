@@ -1,0 +1,440 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\val}{\nu}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\diag}{\operatorname{diag}}
+\setlength{\emergencystretch}{2em}
+\title{From final codes to matrix issues with wraparound\\
+\large A test for a rounded residual and a lower bound over machine words}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A compiler may exploit overflow even when the desired result fits
+in one word. A lower bound over the reals can then exclude a legal
+competitor. We give two tests. The first takes a few reachable values
+around a rounding boundary and identifies a row modulo the machine
+word. The second keeps track of how many low bits survive when
+isolating independent products. On one fixed convolution panel these
+tests give the same issue bound for a residue modulo 65535 and for
+ordinary binary wraparound, including 32-bit arithmetic.
+
+\section{Identifying a row through its last rounding operation}
+
+Let $s=2t$ be a positive even integer. On integer inputs from a
+finite set $X\subset\Z^d$, the reference numerator is
+$f(x)=v^\top x+b$ with integer coefficients. The receiver reports
+\[
+       Q(y)=\min\{U,\max\{0,\RNE(y/s)\}\},\qquad U\ge3 ,
+\]
+where rounding is to nearest with ties to even. A competitor supplies
+integers $y(x)$ satisfying $y(x)\equiv w^\top x+b'\pmod M$ with
+fixed integer coefficients. Only $Q$ is observed. In particular
+a signed residue can be decoded and a fixed skip added before $Q$.
+
+\begin{theorem}\label{pin}
+Suppose $Q(y)=Q(f)$ on $X$. Choose $x_*,e$ with $f(x_*)=3t$,
+$v^\top e=s$, and a basis $h_i$ of the \emph{integer} kernel of
+$v^\top$. Assume $x_*,x_*\pm e,x_*\pm h_i\in X$,
+\[
+   M>4t,\qquad y(x_*-e)>7t-M .
+\]
+Then $w^\top x+b'\equiv f(x)\pmod M$ on the whole integer lattice
+if $v$ is primitive and either of the following holds:
+\begin{enumerate}
+\item $\gcd(M,s)=1$,
+\item $M/\gcd(M,s)\ge s$ and $x_*+z\in X$ for some $v^\top z=1$.
+\end{enumerate}
+Here primitive means that the entries of $v$ have greatest common
+divisor one. Kernel bases generate by integer combinations.
+\end{theorem}
+
+\begin{proof}
+The three reference numerators $t,3t,5t$ give codes $0,2,2$.
+Write $y_-,y_*,y_+$ for the competing values in this order.
+We have $y_-\le t$ and $y_*,y_+\in[3t,5t]$. The integer
+$y_-+y_+-2y_*$ lies strictly above $-M$, is nonpositive
+and vanishes modulo $M$. Equality forces all three boundary
+values. Each pair along $h_i$ now has sum $6t$ modulo $M$
+with both values in $[3t,5t]$. Its excess above $6t$ is at
+most $4t<M$, so both equal $3t$.
+
+Put $\delta=w-v$. It vanishes on the kernel modulo $M$.
+Choose $v^\top z=1$, possible by primitivity. Subtracting
+$(v^\top x)z$ from $x$ gives a kernel vector. Consequently
+$\delta^\top x\equiv k v^\top x$ with $k=\delta^\top z\bmod M$.
+The step $e$ implies $ks\equiv0$. Thus $k$ is a multiple of
+$M/\gcd(M,s)$. In the second case the sample with numerator $3t+1$
+has code 2, so $k$ has a representative in $[-1,s-1]$.
+Only zero is possible in either case. The middle sample fixes
+the constant term.
+\end{proof}
+
+\paragraph{Why the integer step matters.}
+Let $s=64$, $M=1024$, $f(u,v)=96+64u+v$ and
+$y$ be the signed residue of $f+16v$. Test the origin,
+$\pm(1,0)$, $\pm(1,-64)$ and $(0,1)$ only. The first five
+numerators agree after decoding. On the last sample, 97 and 113
+both give code 2. All sample conditions hold except the stride
+test $M/\gcd(M,s)\ge s$. This is an alias on the specified samples,
+not a claim about a full box.
+
+\paragraph{A tied residual.}
+Take the full integer box of radius $D$, $s=256$, $U=127$,
+$v=g+s e_j$, $|b|\le128$, and $|g_i|\le7$. The skip uses the
+same input coordinate $j$. For $d_0=\lfloor D/2\rfloor$ require
+\[
+ d_0\,\#\{i\ne j:|g_i|=1\}\ge7,\qquad
+ d_0\sum_{i\ne j}|g_i|\ge263.
+\]
+Use the construction of~\cite{tie}. The off-skip coordinates of
+radius $d_0$ cover every integer between $-263$ and $263$ by taking
+nonunit weights without overshoot and finishing with the units.
+Set $(x_*)_j=e_j^\top e=1$, adding off-skip contributions
+$128-g_j-b$ and $-g_j$, respectively. Start one kernel vector with a unit step on $j$ and cancel
+its coefficient using off-skip coordinates of radius $d_0$.
+For each other nonunit coefficient use only unit indices to
+cancel the effect of its unit step.
+Exchange the remaining unit coordinates against one unit pivot.
+Deleting the pivot leaves a triangular matrix up to ordering with
+unit diagonal, so the kernel basis is integral. A signed unit step
+at the pivot gives $z$. All the required samples fit.
+
+For a signed residue of the competing convolution followed by the
+fixed skip and bias, $y_-\ge-\lfloor M/2\rfloor-128$ since the skip
+coordinate there is zero. Both $M=65535$ and $M=2^m$ for $m\ge16$
+pass Theorem~\ref{pin}. This step permits arbitrary affine changes
+modulo $M$, including mixing independent patches.
+
+\section{How many products can share a direction?}
+
+Use $N$ independent $6\times6$ input patches, valid $3\times3$
+correlation and $4\times4$ outputs. The ordinary program
+of~\cite{panel} has two slots per input channel in each issue.
+A slot reads one of the prepared scalars of that channel from
+any block. Repetition and omission are allowed. Each output
+channel receives one sum of the weighted scalars. One fixed
+spatial direction per issue distributes the sum across all blocks.
+The direction is shared across output channels up to gains.
+All weights, gains and directions may be arbitrary residues.
+There is no other input path except the specified skip.
+No intermediate result is required to agree with the reference.
+
+\begin{theorem}\label{price}
+Use the 52 forms defined below. Suppose the final codes identify
+the affine map modulo $M$. For one input channel let $\Delta$
+be the determinant of nine filter rows on the nine taps. If
+either condition holds,
+\begin{enumerate}
+\item an odd prime dividing $M$ does not divide $\Delta$,
+\item $2^{16}$ divides $M$ and $16$ does not divide $\Delta$,
+\end{enumerate}
+then an ordinary program needs at least $\lceil163N/6\rceil$
+issues. The bound also holds when only the coefficients modulo
+the indicated divisor have been identified.
+\end{theorem}
+
+The integer affinity of the outputs after decoding is unnecessary.
+All that is required before the fixed receiver is the congruence
+in Theorem~\ref{pin}. The proof below extends the real counting
+argument of~\cite{panel}. Reducing it directly modulo two would
+identify positive and negative directions.
+
+\paragraph{Word arithmetic.}
+In the first case work modulo an odd prime $p$, in the second
+modulo $2^{16}$. Write $R=\Z/p^m\Z$ with $m=1$ or $16$, respectively.
+By applying the adjugate of the selected tap matrix to the nine
+outputs and restricting inputs to the selected channel, we can
+probe arbitrary taps multiplied by $\Delta$. The input readings
+do not change, since each issue has one common direction.
+Double the resulting identity and write
+\[
+   c=2\Delta,\qquad a_0=\val_p(c),\qquad H=m-a_0.
+\]
+Here $\val_p$ counts powers of $p$ in a nonzero integer.
+For the odd prime $a_0=0$ and $H=1$. In the binary case
+$a_0\le4$ and $H\ge12$. We call a vector primitive at $p$
+if at least one entry is a unit.
+
+\begin{lemma}\label{slots}
+A product of matrices equal to $b I_d$ modulo $p^l$, with
+$\val_p(b)=a<l$, has inner dimension at least $d$.
+In case of equality, a row or column annihilated by either
+square factor on the appropriate side vanishes modulo $p^{l-a}$.
+\end{lemma}
+\begin{proof}
+A narrower factorization has an exact primitive integer left
+null vector for a lift of the first factor, impossible on the
+right side. For the square case write $AB=b I_d$. A kernel
+vector of $B$ vanishes modulo $p^{l-a}$ immediately. If a
+left null row of $B$ has an entry of valuation $r<l-a$,
+divide by $p^r$ and work modulo $p^{l-r}$. The resulting
+row is primitive and extends to an invertible matrix by using
+its unit entry as pivot. The corresponding change of basis
+makes one row of $B$ zero, giving a narrower factorization
+while $b$ is still nonzero. Transpose for the other factor.
+\end{proof}
+
+\section{Proof of Theorem~\ref{price}}
+
+\paragraph{Panel and probes.}
+For a line $x=(x_0,\dots,x_5)$ use
+\[
+ \begin{array}{lll}
+ E=x_0-x_4,&F=x_5-x_1,&a=x_1-x_3,\\
+ P=x_1+x_2+x_3+x_4,&M_-=x_1-x_2+x_3-x_4,&b=x_2-x_4.
+ \end{array}
+\]
+The long readings are these six and $a+b$. The short readings are
+\[
+ x_0-x_2,\ x_2+x_1,\ x_2-x_1,\ x_3-x_1,\
+ x_2-x_4,\ x_4+x_3,\ x_4-x_3,\ x_5-x_3 .
+\]
+First apply the long readings vertically. Apply the long readings
+horizontally to $E,F,a,b$ and the short ones to $P,M_-,a+b$.
+Write $e_i$ for unit vectors indexed from zero and set
+\[
+  p_+=(1,1,1,1),\quad p_-=(-1,1,-1,1),\quad
+  r=(0,1,0,-1),\quad q=(-1,0,1,0).
+\]
+Use the following integer lines as probes, which need not form
+a basis modulo two. Each excites just the named coordinate among
+the six. For line taps $w=(w_0,w_1,w_2)$ let $A=w_0-w_2$, $B=w_1$.
+Direct correlation gives the last column.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Coordinate & Input line & Response\\
+\midrule
+$E,F$ & $e_0,e_5$ & $w_0e_0,\ w_2e_3$\\
+$P$ & $(1,1,1,1,1,1)$ & $(w_0+w_1+w_2)p_+$\\
+$M_-$ & $(-1,1,-1,1,-1,1)$ & $(w_0-w_1+w_2)p_-$\\
+$a$ & $(0,1,0,-1,0,1)$ & $Ar-Bq$\\
+$b$ & $(-1,0,1,0,-1,0)$ & $Br+Aq$\\
+\bottomrule
+\end{tabular}
+\end{center}
+On the two difference probes and their subtraction, the two
+middle output coordinates span both axes up to a factor of two:
+the respective determinants in $(A,B)$ have absolute values
+$1,1,2$. On two axes the corresponding loss is at most a factor
+of four, by applying the two adjugates separately. Such a loss
+means that we can produce the indicated multiple of the identity
+by integer combinations, sufficient for Lemma~\ref{slots}.
+Products of probes and separable taps suffice throughout.
+
+\paragraph{Isolating tightly constrained issues.}
+In either vertical end $E,F$ call each horizontal $E,F,P,M_-$
+a singleton. There are eight per block. The four response
+directions of one end are the columns of $T=(e_0,e_3,p_+,p_-)$.
+The matrix $2T^{-1}$ is integral. Draw a vertex for each singleton
+and connect two when they occupy one issue. For a component of
+$v$ vertices let $i$ count internal issues and $j$ the others
+touching it. Use the original response scaled by $\Delta$ and
+apply $2T^{-1}$ on each end. The $v$ singleton probes, with a
+suitable unit tap each, require $c I_v$ on their coordinates
+and zero on every other coordinate. By Lemma~\ref{slots},
+$i+j\ge v$, and the excess $2i+j-v$ is at least $i\ge v-1$.
+
+To reach an excess of $2v/3$ we need outside payment only
+for $v=1,i=0,j=1$ or $v=2,i=1,j=1$. Charge the partner of the
+unique external issue $2/3$ or $1/3$, respectively. An empty
+partner pays directly. In either case write the transformed
+directions on these vertices as the columns of a square matrix
+$D$ and the slot responses as $B$, so $DB=c I_v$.
+A direction row outside the component annihilates $B$ and
+therefore vanishes modulo $p^H$. Here the transformation on
+interior vertical rows is twice the identity. Multiplying back
+by $T$ on the ends shows that \emph{twice} each charged spatial
+direction is a combination of just its component's singleton
+vectors modulo $p^H$.
+
+For all remaining groups use the doubled identity with target
+$c$ times the response, reduced modulo $p^H$. The charged directions
+can now be taken to have primitive coefficients on disjoint
+supports of size at most two in the singleton list. Indeed a
+column of $D$ cannot vanish modulo $p^H$ by Lemma~\ref{slots}
+since $H>a_0$. Absorb its common power of $p$ into the coefficient
+of the partner slot. We may relax the pairing constraints in
+each remaining group separately.
+
+\paragraph{Short vertical modes.}
+For the groups with vertical $P,M_-$ or vertical differences,
+keep just the two middle vertical rows. All charged partners
+vanish. For either $P$ or $M_-$ the horizontal short readings
+must still supply eight slots. The unit inputs at sites 0 and 5
+separate the two end readings. The sum of units at 0 and 2
+activates only readings 2, 3 and 5, in one-based order, with
+response $(w_0+w_2,w_1,w_0,0)$. The sum at 3 and 5 activates
+only 4, 6 and 7 with response $(0,w_2,w_1,w_0+w_2)$.
+Each has a unit three-row minor. The four disjoint tests
+therefore require $1+1+3+3$ slots in addition to the charged ones.
+
+\paragraph{The joint vertical differences.}
+Use the two vertical difference probes with horizontal lines
+$u,v$. The long readings see $2u,2v$ and the short ones
+$2(u+v)$. For each of the first four horizontal probes
+$E,F,P,M_-$ there are three sets of slots. These are one
+long reading on each of $u,v$ and the corresponding short
+set on their sum. The latter is respectively the first end,
+last end, plus pair (2 and 6) or minus pair (3 and 7).
+Using only $u$, only $v$, or $u=-v$ activates each pair of
+sets in turn and requires dimension two up to the factor $2c$.
+Hence each triple costs at least three. On $u=-v$ use the
+three horizontal difference tests. Each activates one pair
+of the three long difference readings on both lines.
+Each pair needs four slots up to the factor $4c$.
+Summing gives six slots. This proves a base of 18.
+
+Suppose 18 suffice. Each triple then has one slot per set,
+every difference pair has four and no short reading 4 or 5
+is used. The four directions of each difference pair have
+horizontal sum zero modulo $p^{H-\val_p(4c)}$. Indeed their
+horizontal targets lie in the span of $r,q$. Restriction to
+the middle coordinates and tap combinations gives a square
+factorization of $4c I_4$. The horizontal sum of the directions
+annihilates the second factor. Apply Lemma~\ref{slots}.
+For the minus pair on $u$ alone the same argument gives zero
+horizontal sum modulo $p^{H-a_0}$ using $c I_2$.
+
+Now fix horizontal taps $(1,0,0)$ and vary the two independent
+vertical tap values on the first vertical difference probe.
+On pure horizontal $F$ with $v=0$ the target is zero. Its
+two directions give a square factorization of $c I_2$ when
+using horizontal taps $(0,0,1)$ and selecting the last output.
+Consequently the two scalar contributions for $(1,0,0)$
+vanish modulo $p^{H-a_0}$, in particular the short last-end term.
+On pure $P$ with $v=0$, horizontal summation gives $4c I_2$
+up to signs. The short plus slot has a nonzero summed contribution
+modulo $p^{1+\val_p(4c)}$, since otherwise a single slot would
+supply this matrix.
+
+Finally choose the horizontal $a$ probe on $u$ alone. The short
+first end vanishes. The last end reads twice its value on
+$F$. Whichever plus reading was chosen has half its previous
+magnitude, up to sign. Thus its summed contribution cannot
+vanish modulo $p^{1+\val_p(2c)}$: doubling recovers the
+previous one up to sign. The long differences, short minus
+and last end vanish at that precision, since
+\[
+           H-\val_p(4c)\ \ge\ 1+\val_p(2c).
+\]
+In the binary case the left side is at least six and the
+right side at most six. For an odd prime both are one.
+The true horizontal sum is zero, a contradiction. At least
+19 uncharged slots are necessary.
+
+\paragraph{Difference readings in one vertical end.}
+Keep the whole output until outside charges are removed.
+The local response plane $Z$ is the span of $r,q$ in this end.
+For a charged partner with a unit coefficient outside the
+four local singleton coordinates, use that outside coordinate
+of $2T^{-1}$ divided by the unit as a functional. It evaluates
+to two on that direction and zero on all other charged
+directions and on $Z$. Twice the projection to the local end,
+minus the sum of these functionals times their respective
+local direction parts, kills all such partners. It leaves the
+target scaled by $2c$. Each removed slot pays its full charge.
+
+Among the remaining charges, keep the local components.
+Count $d$ with one local vertex and $b$ with two. Each has
+a unit coefficient locally before the common doubling.
+Hence $d+2b\le4$ and the remaining bill is at most $(2d+b)/3$.
+The map $L(y)=(y_0+y_2,y_1+y_3)$ kills $Z$. It maps the four
+columns of $T$ to
+\[
+              (1,0),\quad(0,1),\quad(2,2),\quad(-2,2).
+\]
+Every pair determinant has magnitude $1,2$ or $8$.
+To kill one prescribed direction $z$ with primitive coefficients
+on at most two columns, select a coordinate $\ell$ of $L$
+with $\val_p(\ell z)\le\val_p(8)$, using the adjugate of
+the corresponding pair. The map $(\ell z)I-z\ell$ does the
+job and scales $Z$ by $\ell z$. To kill two distinct single
+columns, assemble them into $B$ and use
+$\det(LB)I-B\operatorname{adj}(LB)L$. These maps also kill
+any multiples of the selected directions.
+
+After either operation all three pairs of difference readings
+must still have two slots each by Lemma~\ref{slots}. Even the
+largest loss has valuation at most $a_0+\val_p(2\cdot8\cdot2)$,
+strictly less than $H$. This includes the outside projection
+and the factor two in a difference test. Therefore three slots
+are needed besides those killed. When $d\le1$ killing one
+charged slot suffices if any charge is present. For $d=2,3$
+killing two single columns pays the bill. If $d=4$, assume
+at most five slots remain before the local projection.
+Some pair of difference readings uses at most three slots.
+All but at most one have prescribed distinct singleton
+directions. Kill up to two such directions on this pair,
+leaving at most one slot for a two-dimensional response.
+This contradiction gives at least six slots, paying the
+remaining $8/3$ above the base of three.
+
+\paragraph{Total.}
+The singleton components and their partners now pay at least
+$2/3$ extra per singleton. All charges are disjoint. With $I$
+issues, counting empty slots gives
+\[
+      2I\ \ge\ \big(8+2\cdot3+2\cdot8+19+8\cdot2/3\big)N
+        =163N/3 .
+\]
+This completes the proof of Theorem~\ref{price}.
+
+\section{Decision on a fixed family of filters}
+
+The archived \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/77044b5aa124f591b42347ff1c3a8ca899882440/reports/statistics/2026-12-27-dense-operands/dense-operands.json}{tap certificates}
+record the first nonzero minor across output channels at input
+channel zero. The relevant
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/77044b5aa124f591b42347ff1c3a8ca899882440/scripts/dense_operand_certificate.py}{certificate field}
+is \texttt{input\_rank}. The separate primitive-filter test
+uses the opposite orientation. Rows below are ordered by
+residual unit and convolution in the fourth decoder up block.
+Each entry shows the determinant $\Delta$ and the input peak $D$.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Bank & 0.2 & 1.1 & 1.2 & 2.1 & 2.2\\
+\midrule
+SDXL & $12,13$ & $-24,15$ & $2,16$ & $2,16$ & $28,14$\\
+SD 1.5 & $-24,11$ & $334,15$ & $-204,14$ & $-3128,15$ & $302,14$\\
+\bottomrule
+\end{tabular}
+\end{center}
+None is divisible by 257, a factor of 65535. None is divisible
+by 16. The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/c032ebb01a19acc28de388640c260bbecb0e532b/reports/statistics/2026-12-27-tied-receiver/README.md}{row conditions}
+hold on all ten banks. The proposed graph attaches the same
+integer receiver to these coefficients. The original decoders
+need not implement this graph.
+
+For eight banks the prepared readings also meet the split
+program's byte limits~\cite{lines}. Thus its 26 issues per block
+with two 16-bit return fields beat the ordinary issue count
+even if the latter exploits affine wraparound in a 32-bit word.
+For $D=16$ the construction fails the byte test. The lower
+bound alone gives no preference there.
+
+The count compares static programs with identical prepared
+forms, exact final codes on the box and independent patches.
+An input-dependent choice, a new form, a nonlinear operation
+inside the reconstruction, or a change of modulus between
+steps that destroys the output congruence requires a different
+argument. The proof does not estimate a clock ratio or a
+distribution of activation values.
+
+\begin{thebibliography}{3}
+\bibitem{tie} \textit{When final rounded codes force the entire
+affine map.} Core note 131. Real affine witnesses for a tied skip.
+\bibitem{panel} \textit{Two destinations on the same activation
+panel.} Core note 143. The component count over the reals.
+\bibitem{lines} \textit{Choosing the second convolution transform
+after the first.} Core note 140. Mixed transform and word bounds.
+\end{thebibliography}
+\end{document}
