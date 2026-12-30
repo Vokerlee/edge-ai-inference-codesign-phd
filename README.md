@@ -55,6 +55,9 @@ has an exact width threshold even when the compiler chooses its
 own input transforms. A [64-channel construction](research/applications.md#free-preparation-at-64-channels)
 separates the interfaces. The guaranteed margin depends on how
 many input regions are independent.
+[Steering individual output lanes](research/applications.md#steering-or-splitting)
+can replace a second reduction for some filters. A permutation
+of filters among readers can remove that option at equal spectra.
 
 [Two independent returns](research/results.md#spatial-directions-per-issue)
 separate matrix issue counts on small patches. Dense windows

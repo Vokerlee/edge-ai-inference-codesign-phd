@@ -162,7 +162,7 @@ aids [mixing](history/V2.md#v2-200) yet loses on
 [Dense tiles](history/V1.md#v1-054) can tie.
 [Retiling](history/V1.md#v1-055) and
 [equal panels](history/V1.md#v1-056) separate. [Pooling](history/V5.md#v5-041) can too.
-[Tap ranks](history/V1.md#v1-058) fix width.
+[Routes](history/V1.md#v1-059) change [width](history/V1.md#v1-058).
 
 **Basis.** [Coupled errors](history/V2.md#v2-171),
 [service](history/V2.md#v2-184),
@@ -177,11 +177,11 @@ aids [mixing](history/V2.md#v2-200) yet loses on
 [certificate](METHODS.md#certifying-choices-for-the-family) and
 [causality](METHODS.md#when-one-graph-can-represent-another-in-a-device-comparison).
 
-**Defense impact.** [Masks](history/V5.md#v5-036) limit deployment.
+**Defense impact.** [Masks](history/V5.md#v5-036) can fail.
 [Tiles](history/V5.md#v5-037) tie. [Late scores](history/V5.md#v5-038)
 may need links. [Pooling](history/V5.md#v5-039) or
 [pairs](history/V5.md#v5-042) can help.
 
-**Limit.** Data guided design. Costs may vary.
+**Limit.** Data guided design.
 
 **Reopen when.** A reader or [order](derivations/producer-order-decision.md) changes cost.

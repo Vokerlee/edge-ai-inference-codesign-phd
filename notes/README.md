@@ -125,6 +125,7 @@ Step 147 derives a safe activation threshold before a dot product and tests inde
 Step 148 derives the static packet alternative when outputs can share field capacity.
 Step 149 derives the exact width for one return per position and prices independent convolution regions without fixing the activation transform.
 Step 150 tests this deadline at the final clipped reader, with position-dependent replacements across any number of independent blocks.
+Step 151 separates steering the output lanes from splitting the reduction. Identical channel spectra can require different interfaces.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -363,6 +364,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 148. [When column packets replace activation tests](core/when-column-packets-replace-activation-tests.pdf) · [TeX](core/when-column-packets-replace-activation-tests.tex) | A matching decides if a common output order works on both banks. A prefix recurrence prices fixed order. The stronger static control removes the count advantage on TinyViT. |
 | 149. [When one matrix return per position is possible](core/when-one-return-per-position-is-possible.pdf) · [TeX](core/when-one-return-per-position-is-possible.tex) | A basis test becomes a sum of tap ranks for convolution. Triangular probes charge independent regions. A family of directions passes all spatial projection tests at a different width. |
 | 150. [When one code changes the matrix width decision](core/when-one-code-changes-the-matrix-width-decision.pdf) · [TeX](core/when-one-code-changes-the-matrix-width-decision.tex) | A bound on slope and residual error survives arbitrary spatial bases and batch sizes. Two banks with identical exact ranks and ranges admit different interface decisions at one code of slack. |
+| 151. [Independent column routes and shared activation slots](core/independent-column-routes-and-shared-activation-slots.pdf) · [TeX](core/independent-column-routes-and-shared-activation-slots.tex) | A bound on coincident first coefficients prices independent output bases sharing one input. An address-only program reaches the optimum in the aligned single-tap case. Dense filters can also separate the choices. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

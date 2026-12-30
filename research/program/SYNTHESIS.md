@@ -20,6 +20,24 @@ show how the same device can require independent destinations
 for one graph and a local exchange for another. The reader
 and its deadline determine which alternative is sufficient.
 
+## What information about the graph sets the required width?
+
+First identify which input channels can mix before the matrix
+issue. [At a shared destination](../results.md#one-return-per-position),
+a sum of ranks determines the one-return threshold. Then ask which
+preactivations may change. [One code of slack](../results.md#width-at-the-clipped-reader)
+can alter that threshold. Finally allow [independent destinations](../results.md#independent-column-routes).
+The same activation features must still serve all output lanes.
+[Reader assignment](../applications.md#steering-or-splitting)
+can determine whether steering replaces a split reduction, even
+with the same spectrum in every input channel.
+
+This sequence gives compiler alternatives under explicit contracts.
+The slack and routing relaxations were derived separately. Neither
+proves an advantage in device time. The outstanding question is
+whether the shared broadcast forces the choice on an actual trained
+layer after grouping its readers.
+
 ## Does exact width still matter at a nonlinear reader?
 
 [One code of error](../applications.md#one-code-two-width-decisions)

@@ -8,6 +8,32 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Steering or splitting
+
+[Broadcast criterion and constructions](results.md#independent-column-routes) ·
+[Earlier common direction](#free-preparation-at-64-channels)
+
+Keep 64 input channels, 128 readers and a deadline of 16 issues
+per 4×4 block. Require exact sums. Allow independent spatial
+reconstruction in every reader and free reassignment of lanes.
+Permute nine filters among readers in each input channel while
+keeping that channel's entire singular spectrum. The required
+ordinary width can cross the available 256 slots.
+
+| Constructed tap family | Minimum width with common route | Independent routes, aligned | Independent routes, dispersed |
+|---|---:|---:|---:|
+| Single tap | 576 | 192 exactly | At least 304 |
+| All nine taps nonzero | 576 | At most 256 | At least 304 |
+
+In the sparse aligned case split each four-site residue class
+into two pairs and send a singleton with each. Each column
+uses the correct site in one issue and the singleton in the
+other. A tile buffer of 8192 bytes and independent addresses
+suffice for the scatter of 32-bit outputs. The dense construction
+requires inverse arithmetic as well. Split reductions meet the
+issue count in all four cases. The counts omit service and clock
+effects and do not assume any of these patterns is trained.
+
 ## One code, two width decisions
 
 [Stability test and both constructions](results.md#width-at-the-clipped-reader) ·
