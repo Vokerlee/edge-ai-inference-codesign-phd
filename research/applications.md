@@ -8,6 +8,18 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## High-field placement and a replay budget
+
+[Placement proof](results.md#how-partial-replay-replaces-state-at-a-normalized-gate)
+
+A write path can choose its page from the coarse code. Once the
+mean is known, counts and sums suffice on every page to one side.
+Read the crossing pages and count the finest codes directly.
+The construction charges up to one raw write per value and reserves
+up to three times the raw vector. An immutable input requires a
+separate placement or a separately priced index. The bit bound alone
+does not determine whether this beats a second pass.
+
 ## When a gate allows a decision margin
 
 [Proof and algorithm](results.md#how-a-decision-margin-prices-one-pass-normalization)

@@ -1,0 +1,249 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\pos}[1]{[#1]_+}
+\title{How partial replay replaces state\\at a normalized gate}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+A matrix producer can deliver a vector once, keep it for a second
+pass, or allow a small number of later reads. We derive a tradeoff
+for the third case. A placement by high bits attains the dependence
+on replay count up to logarithmic factors. A lower bound holds
+even if all high bits are given to the decoder and it chooses
+each low-bit read after seeing the earlier replies. The distinction
+between a retained copy and free extra information in its addresses
+is essential.
+
+\section{A service contract}
+
+Let $N=8m$. The input $x$ has $N$ codes in $\{0,\ldots,K\}$,
+$K\ge 24$, arriving once in an arbitrary fixed order. A fixed
+row has $4m$ signs of each kind. Define
+\[
+ \mu=\frac1N\sum_i x_i,\quad
+ D=\sum_i |x_i-\mu|,\qquad P=\sum_i \sigma_i x_i .
+\]
+The only output is the bit for $2P>D+1$, a positive rounded
+projection after normalization~\cite{gate}. The denominator and
+the normalized entries need never be delivered separately.
+
+The processor has $S$ bits of working state, including all
+data-dependent directory and control information carried between
+events. A separate raw store permits at most one write per arrival
+and at most $R$ subsequent reads of individual codes in total.
+A write can store the arriving code verbatim. Whether and where
+it is written may depend on the position and on the high fields
+$\lfloor x_i/4\rfloor$ seen so far, but not on the bottom two bits.
+This includes an ordinary fixed array. It also permits grouping
+values by a coarse range. No copy of an accumulated statistic may
+be written to the raw store. Reads can be adaptive. The result is
+deterministic with no other input access.
+
+\begin{theorem}\label{t}
+Put $h=\lceil\log_2(\lfloor K/4\rfloor+1)\rceil$ and
+$F=\min\{K,N/(R+1)\}$. For growing $F$,
+\[
+                 \Omega(F)\ \le\ S_{\min}\
+                     \le O\big((1+F)h\log_2(NK+1)\big).
+\]
+The upper bound uses at most $N$ writes and a reservation of
+at most $3N$ raw codes. For $R\ge N$ a plain second pass needs
+only $O(\log(NK+1))$ local bits.
+\end{theorem}
+
+We use the prefix state as a message~\cite{stream}.
+The lower bound concerns the number of replayed scalar codes.
+A physical word returning a whole panel can reveal more information
+per read. The upper bound accounts for extra storage and volume,
+not service time or bank conflicts.
+
+\section{An explicit placement}
+
+For $h\le R<N$ choose page capacity $c=\lfloor R/h\rfloor$.
+Use a binary interval tree of height $h$ on the padded high
+alphabet. A leaf denotes up to four full codes. Every instantiated
+internal node has a page of $c$ raw entries, a count, a sum, a
+base address and routing information. Every instantiated leaf
+stores just its four counts. Start at the root.
+
+\begin{enumerate}
+\item Add each original arrival to its signed projection and total
+sum. Traverse only full pages according to the incoming high field.
+At the first nonfull page append the raw code and update its
+count and sum. If a leaf is reached, count the code there.
+Allocate pages on demand in a fixed order of first use.
+\item At the end compute the mean. Every nonempty page whose
+possible codes are on one side of the mean has exact contribution
+$|s-n\mu|$, where $s,n$ are its own sum and count. A leaf gives
+its contribution directly. A page straddling the mean needs
+at most $c$ reads. Only one interval per level can straddle,
+so the total is at most $hc\le R$.
+\end{enumerate}
+
+Routing and appending depend only on high bits and positions.
+At most $\lfloor N/c\rfloor$ full internal pages have children.
+There are therefore at most $1+2\lfloor N/c\rfloor$ instantiated
+nodes and at most $c+2N$ reserved raw cells. Node addresses,
+counters, child pointers and sums fit in $O(\log(NK+1))$ bits
+per node. The same order suffices for traversal and the exact
+integer decision. One can scan all instantiated nodes after the
+mean is known. Such a scan is local work even if very few pages
+are read. For $R<h$ use a raw local copy instead. At any budget
+one can switch to $K+1$ local counters with no replay.
+These alternatives prove the claimed upper bound.
+
+\begin{center}
+\begin{tikzpicture}[x=1.22cm,y=-1.05cm,>=stealth,
+ every node/.style={font=\small},box/.style={draw,rounded corners,minimum width=17mm}]
+\node[box,very thick] (a) at (0,0) {$0$--$31$};
+\node[box,very thick] (b) at (-2,1) {$0$--$15$};
+\node[box] (c) at (2,1) {$16$--$31$};
+\node[box] (d) at (-3,2) {$0$--$7$};
+\node[box,very thick] (e) at (-1,2) {$8$--$15$};
+\node[box] (f) at (-2,3) {$8$--$11$};
+\node[box] (g) at (0,3) {$12$--$15$};
+\foreach \p/\q in {a/b,a/c,b/d,b/e,e/f,e/g}
+ \draw[->] (\p)--(\q);
+\node[align=left] at (2.65,2.4) {mean $10.5$\\at most three pages\\four counts per leaf};
+\end{tikzpicture}
+
+\parbox{.86\linewidth}{The bold pages may require raw replay.
+Each stores its own arrivals, separate from the descendant
+records. The leaf containing the mean already has exact counts.}
+\end{center}
+
+\section{How to make a read reveal at most one trial}
+
+Give the decoder every high field and all placement information
+derived solely from these fields and the fixed order. It may
+even read the bottom two bits of any past input by original
+index. This only strengthens it. We construct a family whose
+prefix has identical high fields in every instance.
+
+Let
+\[
+ d=\lfloor K/3\rfloor,\quad L=8\max(1,R),\quad b=L/2,\qquad
+ r=\min\left(\left\lfloor\frac{d-1}{4}\right\rfloor,
+             \left\lfloor\frac{m-1}{2L}\right\rfloor\right).
+\]
+Assume $r\ge1$. Choose $r$ distinct integers $t_j$ in
+$[d+1,2d-1]$ congruent to one modulo four. Thus $t_j-1,t_j,t_j+1$
+share their high field. Take the first $2rL+1$ arrivals. Pair
+positions of equal sign, leaving one position whose value is $d$.
+Use $L$ pairs per group $j$. For each pair store either
+$(t_j,t_j)$ or $(t_j-1,t_j+1)$, according to one trial bit.
+A hidden label $y_j\in\{0,1\}$ specifies that precisely $b+y_j$
+trial bits in this group are one.
+
+Every prefix has the same ordinary and signed sums.
+A raw probe reveals at most one trial bit. To select a label $j$,
+choose the remaining input as follows, without knowing any trial
+or label. Let $G_0(t)$ be the sum of absolute deviations about
+$t$ for the prefix with all pairs at their centres. At $t=t_j$
+the actual prefix cost is $G_0(t)+2(b+y_j)$, since the other
+groups are on one side. Reflect the all-centre prefix about $t$
+on unused positions of the same signs. Fill all other entries
+with $t$. All reflected codes are in range. The mean is $t$ and
+the signed sum vanishes.
+
+On unused opposite-sign pairs replace $(t,t)$ by $(t+v,t-v)$,
+in positive then negative order, with $0\le v\le d$ and
+\[
+                         \sum v=U=G_0(t)+b+1 .
+\]
+At least $2m$ such pairs are available since the prefix length
+is at most $m$. Their capacity $2md$ suffices as $G_0(t)\le md$
+and $b+1\le m$. We obtain
+\[
+        P=2U,\qquad D=2G_0(t)+2(b+y_j)+2U,\qquad
+        2P-D-1=1-2y_j .
+\]
+The observable bit therefore recovers label $j$ with no tie.
+
+\section{Why adaptive replay cannot recover all labels cheaply}
+
+Draw the $r$ labels independently and uniformly. Within each
+group, distribute its prescribed number of ones uniformly over
+the $L$ positions, independently across groups. At the prefix
+cut the working state has at most $2^S$ possibilities.
+
+Fix one candidate state, independently of this random input.
+From that state simulate the suffix for every possible $j$,
+resetting to the same candidate state each time. The simulations
+ask at most $rR$ trial probes in total and predict all labels.
+For inconsistent states truncate any invalid simulation and guess.
+The suffix and the layout reveal no trial information except
+through the probes. On any input for which the candidate is
+the true state, all labels must be correct.
+
+Condition on a probe transcript for this fixed candidate.
+It fixes values of individual trials. The adaptively chosen
+addresses add no restrictions beyond those replies, since the
+candidate and the procedure were fixed. The posterior still
+factors across groups. If a group has $q$ distinct probes
+of which $a$ are ones, then the likelihood ratio between labels
+one and zero for the observed pattern is
+\[
+  \frac{\binom{L-q}{b+1-a}}{\binom{L}{b+1}}
+    \frac{\binom{L}{b}}{\binom{L-q}{b-a}}
+     =\frac{b-q+a}{b+1-a}\frac{b+1}{b}.
+\]
+For $q\le L/4=b/2$ this ratio lies between $1/2$ and $2$.
+Thus the better guess still has conditional probability at most
+$2/3$. At least half the groups have that few probes, because
+$L/4\ge2R$. With $R=0$ every group does.
+The probability of all guesses being correct for a fixed state
+is at most $(2/3)^{r/2}$. The union over states must succeed
+on every input. Hence
+\[
+             S\ \ge\ \frac{r}{2}\log_2(3/2).
+\]
+Since $r$ grows proportionally to $F$ when $F$ grows, this proves
+the lower bound. The distribution is used only to count possible
+inputs to a deterministic exact processor. No distributional
+accuracy assumption has been made.
+
+\section{What the comparison permits}
+
+If the raw copy can be placed as it arrives, high-bit routing
+and one partially replayed path suffice. A second full pass needs
+no such routing. If values are already in an immutable raster,
+the lower bound still applies but the page construction requires
+an additional placement or a separately priced index. Conversely
+a writer permitted to hide arbitrary low-bit statistics in
+addresses or metadata violates the lower-bound assumptions.
+
+The bounds distinguish retained information from traffic.
+They do not justify adding a tree to a processor at a particular
+width. For small alphabets a histogram can beat the directory,
+and a linear scan can be faster than a smaller number of scattered
+reads. The next comparison must charge actual page descriptors,
+empty slots, placement traffic and the cost of resolving the page
+path.
+
+\begin{thebibliography}{2}
+\bibitem{gate}
+\emph{One output bit can expose a hidden normalization histogram}.
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/7f5ebe6c/notes/core/one-output-bit-can-expose-a-hidden-normalization-histogram.tex}{Balanced projection and reflection construction}.
+\bibitem{stream}
+T. Roughgarden. \emph{Communication Complexity (for Algorithm Designers)}.
+\href{https://theory.stanford.edu/~tim/w15/l/l2.pdf}{Lecture 2, 2015}.
+The state as a message and the indexing problem motivate the
+prefix cut. The trial-probe argument above accounts for replay.
+\end{thebibliography}
+\end{document}

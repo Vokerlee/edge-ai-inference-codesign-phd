@@ -7,6 +7,20 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## How partial replay replaces state at a normalized gate
+
+[Proof](../notes/core/how-partial-replay-replaces-state-at-a-normalized-gate.pdf) · [TeX](../notes/core/how-partial-replay-replaces-state-at-a-normalized-gate.tex) ·
+[Placement decision](applications.md#high-field-placement-and-a-replay-budget)
+
+For the exact binary gate with N codes from zero to K and R
+additional raw probes, the retained bits scale up to logarithms
+as the smaller of K and N/(R+1), in the growing regime. A page
+per active interval stores arrivals until it fills. One path can
+straddle the final mean. The lower bound encodes independent
+trial counts with identical high fields and allows adaptive reads
+of the hidden digits. Raw placement cannot carry a free low-bit
+statistic. The work state includes all directory information.
+
 ## How a decision margin prices one-pass normalization
 
 [Proof](../notes/core/how-a-decision-margin-prices-one-pass-normalization.pdf) · [TeX](../notes/core/how-a-decision-margin-prices-one-pass-normalization.tex) ·

@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). How many retained bits can a budget of extra activation reads actually replace?
-- **Known.** [One bit](history/V1.md#v1-080) can force histogram-order state without rereads. [Tolerance](history/V4.md#v4-044) permits a smaller summary, but a second pass also computes the exact result. These endpoints do not price partial replay.
-- **Next.** Derive an exact-output tradeoff for a stream of quantized matrix results. Specify what a read can reveal, how values are stored and what placement or tags cost. Compare against adaptive rereads of the original data.
-- **Stop.** A lower bound and a realizable layout in the same model, or a counterexample to a universal exchange rate. Reject a benefit requiring an unpaid index.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a priced range placement improve on an ordinary second pass under a real word width and local storage cap?
+- **Known.** [The exact gate](history/V1.md#v1-080) requires live information. [Partial replay](history/V2.md#v2-231) can help, but reserves storage. [Bit packing](history/V4.md#v4-043) has already defeated an arithmetic argument.
+- **Next.** Size a stream handler from the proof. Charge packed fields, addresses, updates, unused cells, tail reads and the competing histogram. Let the simpler controls retune their grouping.
+- **Stop.** A realizable choice under a stated budget or a withdrawal if tighter packing or a better ordinary mapping matches it.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | A binary gate can expose counts. | Partial replay. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Centred image prices both paths. | Revisit cost. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | A binary gate can expose counts. | Actual inputs. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Replay trades local bits for reads. | Word costs. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Whole-layer grouping reverses a choice. | Measured quality. |
 | [V4 · Originality](ASSESSMENT.md#v4) | One-bit margin retains the exponent. | Read access. |
-| [V5 · Application](ASSESSMENT.md#v5) | Order prices return storage. | Input and output constraints. |
+| [V5 · Application](ASSESSMENT.md#v5) | Order prices return storage. | Replay implementation. |
 
 ## From a fixed issue count to a device choice
 

@@ -59,9 +59,8 @@ pairs at two scale levels on a grid. Independent central weights
 can eliminate the advantage even at matching steps.
 [Four-bit fields](history/V2.md#v2-228) can remove every saving.
 [Fused sums](history/V2.md#v2-229) can expose a second moment.
-For [normalization and projection](history/V2.md#v2-230) the
-centred image size determines whether a histogram changes the
-storage order even if all statistics are hidden.
+The [centred image](history/V2.md#v2-230) prices fusion and
+[partial replay](history/V2.md#v2-231) trades retained bits for reads.
 
 **Basis.** The [complete decision](derivations/mixing-strip-requests.md)
 links [weight access](history/V3.md#v3-040),

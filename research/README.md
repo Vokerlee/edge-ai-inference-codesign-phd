@@ -9,7 +9,8 @@ that determines [one-pass storage](applications.md#the-price-of-replacing-a-squa
 [Projection size](applications.md#one-scalar-or-a-broad-normalized-projection)
 and [the output threshold](applications.md#one-output-bit-at-two-thresholds)
 can preserve or mask the cost. [A margin](applications.md#when-a-gate-allows-a-decision-margin)
-permits online compression.
+permits online compression. [A replay budget](results.md#how-partial-replay-replaces-state-at-a-normalized-gate)
+can trade exact state for traffic.
 [One output after rectification](results.md#when-a-sum-of-rectifiers-requires-every-matrix-response)
 can require [every early code](applications.md#encoding-before-or-after-the-return-store).
 [A fixed projection](results.md#which-matrix-panels-can-be-compressed-before-a-rectified-sum)
