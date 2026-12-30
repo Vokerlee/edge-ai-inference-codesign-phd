@@ -57,8 +57,8 @@ a strip needs [ten](history/V1.md#v1-076) against nine paired.
 The [centred image](history/V2.md#v2-230) prices fusion and
 [partial replay](history/V2.md#v2-231) trades retained bits for reads.
 [Scale tags](history/V2.md#v2-232) can shorten a broadcast.
-[Pooling](history/V2.md#v2-233), [scales](history/V3.md#v3-043) and [reach](history/V2.md#v2-234) affect [shared errors](history/V2.md#v2-235).
-[Pairs](history/V2.md#v2-238), [regions](history/V2.md#v2-239), [scores](history/V2.md#v2-240), [order](history/V2.md#v2-241) and [trained rows](history/V3.md#v3-046) price reads. [Grid parity](history/V2.md#v2-242) prices reuse.
+[Pooling](history/V2.md#v2-233), [scales](history/V3.md#v3-043), [reach](history/V2.md#v2-234) and [joins](history/V2.md#v2-235) interact.
+[Pairs](history/V2.md#v2-238), [regions](history/V2.md#v2-239), [scores](history/V2.md#v2-240), [order](history/V2.md#v2-241) and [trained rows](history/V3.md#v3-046) price reads. [Grid](history/V2.md#v2-242) and [control](history/V2.md#v2-243) affect reuse.
 
 **Basis.** The [complete decision](derivations/mixing-strip-requests.md)
 links [weight access](history/V3.md#v3-040),

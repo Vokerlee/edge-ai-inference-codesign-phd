@@ -8,6 +8,23 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## A two-bit return before the last eight packets
+
+[Control threshold](results.md#how-early-mask-information-replaces-value-coding)
+
+Send three high planes first. A router can use four local
+fourth scores to identify one quarter with at most four
+selected entries. Skip its low plane. Two bits arriving by
+slot 24 permit 30 packets, below the unrestricted 31 without
+feedback. A one-slot delay ties that floor. With two arbitrary
+masks, the same control and affine records need all 32.
+
+Waiting is a serious alternative. A producer with the full
+mask by slot 26 and retained values can send four selected
+packets by slot 30. Computing the sum there can do better.
+The timing comparison excludes hidden storage and arithmetic
+advantages on either side.
+
 ## One fewer packet before a late mask
 
 [Packet proof](results.md#an-exact-packet-count-for-late-masked-products)

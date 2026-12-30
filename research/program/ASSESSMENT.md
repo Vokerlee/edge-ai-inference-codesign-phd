@@ -50,7 +50,7 @@ must meet the cuts together. [Recomputation](history/V1.md#v1-054)
 and [retiling](history/V1.md#v1-055) can reverse a claim based on
 one implementation. [Controls](history/V1.md).
 
-**Missing.** Can early control beat arbitrary coding?
+**Missing.** Can a structured route save more with exact answers?
 
 **Reviewed through.** [V1-088](history/V1.md#v1-088).
 
@@ -67,7 +67,7 @@ price [width](history/V2.md#v2-228).
 [Pooling](history/V2.md#v2-233), [alignment](history/V2.md#v2-234),
 [joins](history/V2.md#v2-235), [reuse](history/V2.md#v2-236) and [feedback](history/V2.md#v2-237) price bits.
 [Pairs](history/V2.md#v2-238), [routing](history/V2.md#v2-239) and [scores](history/V2.md#v2-240) price reads.
-[Orders](history/V2.md#v2-241) and [grids](history/V2.md#v2-242) constrain coding.
+[Order](history/V2.md#v2-241), [grid](history/V2.md#v2-242) and [control](history/V2.md#v2-243) price coding.
 
 **Basis.** [Information loss](../results.md#distortion-under-limited-early-memory),
 [scale timing](../results.md#scale-choice-across-a-stream-boundary),
@@ -78,9 +78,9 @@ can be tight together. [Order](../results.md#precision-and-issue-order)
 and [deadlines](../results.md#one-output-deadline) can prevent it.
 [Series](SERIES.md#representation) · [History](history/V2.md) · [Design](derivations/graph-to-precision-design.md).
 
-**Missing.** Can a hint replace a code?
+**Missing.** What if masks factor?
 
-**Reviewed through.** [V2-242](history/V2.md#v2-242).
+**Reviewed through.** [V2-243](history/V2.md#v2-243).
 
 ## V3
 

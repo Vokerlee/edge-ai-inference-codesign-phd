@@ -1,0 +1,275 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+
+\title{How early mask information replaces value coding\\
+\large A control threshold for a shared activation tile}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+An optimal code for unknown matrix rows can lose to a simple
+layout chosen using two bits from the row selector. We derive
+the control threshold, produce these bits before merging a
+top-$k$ list, and give the cases in which the choice should
+instead be left to ordinary software.
+
+\section{Control and data cross in opposite directions}
+
+An activation producer holds $n$ positions with $C$ channels
+of independent $B$-bit integer codes, unsigned or in two's
+complement. The receiver needs $q$ sums per channel. Each
+sum uses a binary mask of size $k$ shared by all channels.
+Every tuple of masks is possible. The sums have allowed
+absolute error $E$, a nonnegative integer. Put $t=2E<k$.
+
+The receiver can send one of $H$ indices depending only
+on the masks. Each index selects a fixed-length record
+of the tile. The producer receives no other information
+about the masks. The receiver knows the index when it
+decodes. Some data can precede the index if common to
+all layouts. A prefix cannot be used to tailor the feedback
+to activation values. The general cost is the largest
+record across indices. We first allow affine binary records
+and arbitrary decoding, then give a comparison against
+unrestricted coding without feedback.
+
+\section{A finite design problem for all affine records}
+
+For each index $j$ choose integers $0\le b_{ji}\le B$,
+one per position. The following test must hold:
+\begin{equation}\label{eq:cover}
+ \text{for every }(S_1,\ldots,S_q)
+ \text{ there exists }j
+ \text{ with }\quad
+ \sum_{i\in S_u}(2^{b_{ji}}-1)\le t\quad
+ \text{for every }u .
+\end{equation}
+Let $D_H$ be the maximum of $\min_j\sum_i b_{ji}$ over
+all such tables.
+
+\begin{theorem}
+The minimum worst-case number of affine record bits is
+$C(nB-D_H)$. In particular no XOR across channels is
+required for optimality within this class.
+\end{theorem}
+
+\begin{proof}
+For sufficiency omit the $b_{ji}$ lowest bits at each
+position in every channel. For a signed value use the
+known sign-bit complement that maps it to the unsigned
+order, restoring its constant offset later. Each sum has
+an uncertainty interval of length at most $t$. Output its
+integer midpoint, rounded either way.
+
+For necessity let the maximum length be $L$. For each
+index take independent pivot bits of the kernel~\cite{kernel} of its
+binary linear part. At least $nBC-L$ pivots exist. Choose
+a channel containing at least
+$\lceil(nBC-L)/C\rceil$ of them. Set $b_{ji}$ to their
+multiplicity at each position of that channel. The channel
+may be different for different indices.
+
+Some kernel vector is one on all those pivots. Orient
+every changed bit of the selected channel to increase
+its value upon XOR with this vector. At each position
+the increase is at least $2^{b_{ji}}-1$ because these
+are distinct binary weights. The two full tiles have
+identical records. Thus no tuple assigned to this index
+can violate any of the inequalities in~\eqref{eq:cover}.
+The chosen table proves $D_H\ge nB-\lfloor L/C\rfloor$,
+as required.
+\end{proof}
+
+\section{How many choices are needed?}
+
+Write $f=\lfloor k/(t+1)\rfloor$. For $H\le qf$,
+$D_H=t$. A single layout can always omit $t$ low bits
+at distinct positions. To improve it, every layout would
+have to omit more than $t$ bits per channel. For each,
+at most $t+1$ positions suffice to make its uncertainty
+exceed $t$. Assign up to $f$ such sets to each of the
+$q$ masks. The union fits in $k$ positions and can be
+padded to size $k$. The resulting tuple defeats all
+layouts at once.
+
+Conversely, let $H_0=qf+1$. If $H\ge H_0$, take $H_0$
+disjoint groups of $\lfloor n/H_0\rfloor$ positions.
+Each layout removes the low bit of its group. One mask
+can exclude at most $f$ groups by intersecting them
+in at least $t+1$ sites. Hence some layout works for
+the entire tuple. If $n\ge H_0(t+1)$ this proves the
+exact threshold for improving on $t$ omitted bits.
+
+For a score-based top-$k$ selector a useful implementation
+avoids knowing all selected addresses. Break ties by
+position. In each group report the $(t+1)$st highest score
+with its tie key. For each query reject the $f$ largest
+of these group representatives. Every other group
+is safe: its representative has rank at least
+$(f+1)(t+1)>k$. A group surviving the union of rejections
+works for every query. It requires local order statistics,
+not the full merged list. Costs of producing these statistics
+and getting the index back must be included in a schedule.
+
+\section{An exact four-layout result}
+
+Set $n=C=128$, $k=16$, $E=2$, $B=4$. For one query and
+four possible indices, $D_4=36$.
+
+For the construction, take three disjoint groups of 36
+positions where one bit is omitted and a fourth group of
+18 other positions where two bits are omitted. Each
+layout changes just one group. If every large group has
+five selected positions or more, the fourth has at most
+one, of weight three in~\eqref{eq:cover}. Otherwise some
+large group is safe. The least among the three fifth
+scores and the remaining second score is outside the top
+16, giving an index in the same manner.
+
+For the converse suppose all four layouts omit at least
+37 bits. To contradict~\eqref{eq:cover}, it suffices to
+cover a weight of at least five in every layout by at most
+16 positions in their union.
+\begin{itemize}
+\item A site with at least three omitted bits defeats
+one layout alone. The three others each take at most five
+sites. Two layouts with a double omission can each be
+defeated with at most three sites, leaving room for the
+other two.
+\item It remains to consider at most one layout with
+double omissions. If it has at most one double, the
+four supports have total size at least 147. Some pair
+of supports intersects in at least four sites. Indeed the
+sum of all six intersection sizes is at least $147-128$,
+by counting excess memberships. Four common sites and
+at most one more per layout defeat this pair, leaving
+ten positions for the other two.
+\item Suppose the exceptional layout has at least two
+doubles. They defeat it on their own. If any two of the
+three simple supports overlap, one shared position
+saves the necessary slot. Otherwise those supports cover
+at least 111 sites. Outside their union at most 34 bits
+can be omitted. Inside it, if one double is present,
+use it and another double and share one position with
+a simple layout. Otherwise there are at least three
+single omissions in the union. Choose two of them for
+their respective simple layouts and add one double.
+The simple layouts take 15 sites in total, the extra
+double takes at most one, and the exceptional weight
+is at least five.
+\end{itemize}
+In every case pad the union to 16. This proves the
+upper bound. With 256-byte transfers 36 omitted bits
+per channel leave 30 packets. Another four omissions per
+channel would not save a packet. Using just 32 omitted
+bits therefore also attains the best packet count.
+
+\section{A timing choice for a matrix input}
+
+For a single mask, four equal quarters of 32 suffice.
+The least fourth-highest score selects a safe quarter:
+four positions in each other quarter and four in that
+quarter precede its fifth. Send three high planes before
+the decision. Omit the low bits from the chosen quarter
+and append the three other low quarters. Each omitted
+low bit is simply unknown in $[0,1]$. If $j\le4$ such
+positions enter the sum, add $\lfloor j/2\rfloor$ to
+the lower sum. The error is at most two.
+
+\begin{center}
+\begin{tikzpicture}[x=.38cm,y=.75cm]
+\draw[fill=black!10] (0,0) rectangle (24,1);
+\node at (12,.5) {24 common packets};
+\foreach \x/\l in {24/A,26/B,28/D}{
+  \draw[fill=black!25] (\x,0) rectangle ++(2,1);
+  \node at (\x+1,.5) {\l};
+}
+\draw[->,thick] (24,2.1)--(24,1.08);
+\node[anchor=east] at (23.7,1.86) {omit C};
+\node at (12,-.55) {high planes of all positions};
+\node at (27,-.55) {six low packets};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tabular}{lrll}
+\toprule
+Control & Queries & Record class & Forward packets\\
+\midrule
+None & any & affine & 32 optimal\\
+None & any & unrestricted & 31 optimal~\cite{record}\\
+One bit & 1 & affine & 32 optimal\\
+Two bits & 1 & affine & 30 optimal\\
+Two bits & 2 & affine & 32 optimal\\
+Three bits & 2 & affine & 31 achievable\\
+Full mask & 1 & direct gather & 4 achievable\\
+\bottomrule
+\end{tabular}
+\end{center}
+For two queries $H_0=7$ and seven groups of 18 save
+a packet. The same 31 packets are already possible without
+feedback through a nonlinear code. The single-query
+comparison proves that two control bits can beat
+\emph{every} no-feedback record, including ones with
+unlimited decoder arithmetic. It does not show that two
+bits are necessary for arbitrary nonlinear codes with
+feedback. The one-bit lower bound is for affine records.
+
+\paragraph{When to wait.}
+Measure time in forward packet slots. Let $s$ be the
+first slot boundary at which the two-bit choice reaches
+the producer, including selection and propagation.
+With suitable channel-parallel packing and no additional
+exposed cost, the equal-quarter plan finishes transfer
+at $\max\{24,s\}+6$. At $s\le24$ it saves one slot
+relative to the nonlinear packet floor. At $s=25$ it
+ties that floor. A separate blocking control transfer
+can spend the entire advantage. The two bits are a
+reverse message. A stored tag may be necessary if the
+consumer does not retain its decision.
+
+A full arbitrary mask can be indexed in
+$\lceil\log_2\binom{128}{16}\rceil=67$ bits. If the
+producer gets the mask by slot 26, retaining the inputs
+and gathering 16 positions in four slot-sized transfers
+can tie or improve the 30-slot plan. If it can also compute
+the sum, a single output packet suffices for 128 four-bit
+sums of 16 terms, subject to reduction time. A producer
+unable to retain the activations cannot take those options
+without paying for their recovery. If selection blocks
+the receiver itself, earlier data arrival may leave the
+end-to-end time unchanged.
+
+The effect is thus conditional on a narrow early control
+path, the number of readers, an exposed transfer interval
+and the ability to stream or retain the chosen planes.
+An index that depends on the activations themselves, or
+an interactive exchange using the common prefix, changes
+the lower-bound model. A smaller family of masks might
+also admit a simpler fixed layout.
+
+\begin{thebibliography}{2}
+\bibitem{record}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/38b2a931/notes/core/an-exact-packet-count-for-late-masked-products.tex}{An exact packet count for late masked products}.
+Unrestricted no-feedback minimum, numeric contract and
+nonlinear low-plane code.
+\bibitem{kernel}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/5a1da45d/notes/core/when-parity-cannot-hide-an-activation-bit.tex}{When parity cannot hide an activation bit}.
+The kernel pivot technique extended here to multiple
+feedback indices and simultaneous masks.
+\end{thebibliography}
+\end{document}
