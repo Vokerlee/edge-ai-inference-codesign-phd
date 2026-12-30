@@ -7,6 +7,14 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+### When do precision and data routing interact?
+
+[Price the missing terms after the reader](../results.md#precision-and-routing-at-a-vector-receiver).
+With fixed input bins the downstream error can be computed without
+enumerating all activation vectors. [One byte](../applications.md#one-byte-before-a-difference)
+shows why the legal weight gains and the location of the encoder
+belong in the hardware comparison.
+
 ### Which inputs should a group of lanes share?
 
 [The exact group price](../results.md#joint-support-of-a-matrix-issue)

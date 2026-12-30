@@ -4,6 +4,11 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Precision and delivery](results.md#precision-and-routing-at-a-vector-receiver)
+are linked by the downstream operation. In a
+[one-byte comparison](applications.md#one-byte-before-a-difference)
+an extra bit can raise the error of a fixed partial computation.
+
 [Joint support](results.md#joint-support-of-a-matrix-issue)
 determines when one activation vector serves all lanes of a
 pointwise projection. [Two matched masks](applications.md#reusing-one-strip-on-half-the-columns)

@@ -7,6 +7,38 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Precision and routing at a vector receiver
+
+[Proof](../notes/core/precision-and-routing-at-a-vector-receiver.pdf) · [TeX](../notes/core/precision-and-routing-at-a-vector-receiver.tex) ·
+[One-byte comparison](applications.md#one-byte-before-a-difference)
+
+A matrix W feeds linear readers A. The implementation uses
+a matrix Z with only the permitted connections. Independent
+uniform input grids are centered at zero with radii R. Sending
+fixed prefixes leaves bin radii r. Decode the bin midpoints.
+The exact vector of coordinatewise worst absolute errors is
+
+```
+|A W| r + |A (W − Z)| (R − r)
+```
+
+where absolute values act on entries. The discarded low parts
+and the bin midpoints can choose their extreme signs independently.
+Even arbitrary additive code tables cannot beat the feasible
+region of real gains on those connections. On the two extreme
+bins each table is affine and its constant cannot improve the
+worst error on a symmetric box. Real gain feasibility thus reduces
+to a linear program. A restricted weight alphabet needs its own
+attainability check.
+
+Refining a code decreases its first charge but increases its
+second. The sign of the change at each reader is determined by
+the difference of the two absolute coefficients. With exact
+individual rows the criterion recovers the single-site support
+requirement. With cancellation a fixed partial computation can
+lose accuracy as precision increases. An optional extra bit
+never forces this loss.
+
 ## Weight residency and record lifetime
 
 [Proof](../notes/core/weight-residency-for-retained-activations.pdf) · [TeX](../notes/core/weight-residency-for-retained-activations.tex) ·

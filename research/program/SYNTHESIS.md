@@ -40,6 +40,17 @@ width. Irregular service is open. [Pairwise tests](../results.md#common-lane-ass
 can miss the common assignment even with exact local answers.
 The trained comparison also uses a looser rank price.
 
+## Can fewer bits replace a wider path?
+
+A [finite error test](../results.md#precision-and-routing-at-a-vector-receiver)
+connects the zero-error support constraint to a downstream budget.
+Omitting a term changes which refinements help. For a fixed route,
+compare the full reader coefficient with the omitted part before
+increasing precision. [A gain change or an earlier sum](../applications.md#one-byte-before-a-difference)
+can reverse that decision. The result requires fixed bin labels
+and a product input domain. It says nothing about data-dependent
+metadata shared among activations.
+
 ## Which graph information is lost by counting pairs?
 
 The [pointwise criterion](../results.md#joint-support-of-a-matrix-issue)

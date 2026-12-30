@@ -59,6 +59,12 @@ many input regions are independent.
 can replace a second reduction for some filters. A permutation
 of filters among readers can remove that option at equal spectra.
 
+[A vector reader](research/results.md#precision-and-routing-at-a-vector-receiver)
+can reverse a local precision decision. If part of a cancelling
+sum is omitted, refining the rest can increase the worst final error.
+[A one-byte comparison](research/applications.md#one-byte-before-a-difference)
+identifies when changing weights or moving a sum changes the choice.
+
 [Pointwise layers](research/results.md#joint-support-of-a-matrix-issue)
 can even have identical pairwise overlaps on both sides and require
 different issue rates. [Retaining 24 inputs](research/applications.md#reusing-one-strip-on-half-the-columns)

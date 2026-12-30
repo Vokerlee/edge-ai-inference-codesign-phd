@@ -1,0 +1,251 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\setlength{\emergencystretch}{2em}
+\title{Precision and routing at a vector receiver\\
+\large A finite minimax criterion for shared activation codes}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A byte of input may carry one intact activation or two shorter
+codes. The second choice needs a way to send different fields to
+different multipliers. Both choices can remove terms from a matrix
+product. If a later vector operation compares two rows, these
+omissions can matter more than the precision of the surviving
+terms. We derive a joint criterion at the output of that operation.
+
+\section{An exact test for a fixed routing mask}
+
+The desired output is $y=AWx$. The matrix $W\in\mathbb R^{n\times C}$
+acts on $C$ inputs. The fixed matrix $A\in\mathbb R^{q\times n}$
+describes downstream linear readers, for instance a difference
+and one or more individual rows. Each input $x_i$ ranges over
+$2^{p_i}$ equally spaced values centered at zero with spacing
+$2s_i>0$. All combinations are allowed. Known offsets can be
+handled separately as biases.
+
+Send the $b_i$ most significant bits of the ordered index of
+$x_i$, with $0\le b_i\le p_i$. Let $u_i$ be the midpoint of the
+corresponding bin and $v_i=x_i-u_i$. Put
+\[
+ R_i=s_i(2^{p_i}-1),\qquad
+ r_i=s_i(2^{p_i-b_i}-1),\qquad h_i=R_i-r_i .
+\]
+Then $|u_i|\le h_i$, $|v_i|\le r_i$ and every combination of
+endpoint signs for $u_i$ and $v_i$ is possible. Sending zero
+bits gives $u_i=0$. There is no assumption on a probability law.
+
+Let $H_{ki}$ indicate whether matrix row $k$ can read code $i$.
+The hardware constraints specify which $(b,H)$ are legal.
+For a bus of $B$ bits and at most $K$ selected terms per row,
+one may require $\sum_i b_i\le B$ and $\sum_i H_{ki}\le K$.
+A common input vector additionally limits the union of selected
+indices to $K$. With routed fields, row subsets may differ.
+The route and widths are fixed before the input arrives. If
+metadata varies by site, its cost must be added.
+
+\begin{theorem}\label{risk}
+For any real matrix $Z$ supported on $H$, the implemented output
+$AZu$ has exact worst absolute error at reader $j$ equal to
+\[
+ E_j(b,Z)=\sum_{i=1}^{C}
+    \left(r_i |(AW)_{ji}|+h_i |(A(W-Z))_{ji}|\right).
+ \tag{1}
+\]
+Moreover, suppose each accessible code can contribute any
+scalar function of itself to each permitted row. These
+contributions are added before applying $A$. For given
+tolerances $\varepsilon_j$, such an additive decoder exists
+if and only if a real $Z$ supported on $H$ satisfies
+$E_j(b,Z)\le\varepsilon_j$ for every $j$.
+\end{theorem}
+
+\begin{proof}
+The output error is $AWv+A(W-Z)u$. Choose the signs of the
+endpoints independently to maximize any specified component.
+This attains the triangle bound. A different input may give
+the worst case for another reader, which is sufficient for
+simultaneous guarantees on the whole box.
+
+For necessity write the vector of pre-reader contributions of
+code $i$ as $f_i(u_i)\in\mathbb R^n$, zero outside column $i$
+of $H$. Restrict to the extreme bins $u_i=\pm h_i$. On those
+two points every $f_i$ is affine with slope
+\[
+             Z_{:i}=\frac{f_i(h_i)-f_i(-h_i)}{2h_i}
+             \quad (h_i>0).
+\]
+Use zero slope for a single bin. The intercepts and any fixed
+bias combine into one constant vector. On this restricted box
+each signed extreme error of the linear part also occurs with
+the opposite sign, so no constant can reduce its worst absolute
+value. Equation (1) is therefore necessary for these slopes.
+Linear decoding attains it on the entire box.
+\end{proof}
+
+For fixed codes and routes, testing all real gains is a linear
+feasibility problem. Introduce variables bounding both signs of
+each entry of $A(W-Z)$ in (1). When existing weights must be
+kept, set $Z=W\odot H$, where $\odot$ is entrywise multiplication.
+When only a discrete set of coefficients is legal, (1) still
+prices each choice, but the linear relaxation alone need not
+be attainable on that device.
+
+\begin{corollary}\label{sign}
+With fixed $Z$, refining activation $i$ so its residual radius
+decreases by $\delta>0$ changes the error at reader $j$ by
+\[
+    \delta\left(|(A(W-Z))_{ji}|-|(AW)_{ji}|\right).
+ \tag{2}
+\]
+\end{corollary}
+This follows by substitution. For retained weights and $A=I$,
+the difference is nonpositive. If downstream rows cancel,
+the omitted part can exceed the full response in magnitude.
+More precise execution of the surviving part then increases
+the error at that reader. A larger \emph{optional} bit budget
+cannot worsen the optimum, since the coarser choice remains
+available.
+
+\paragraph{Recovering an input width decision.}
+With zero tolerances, every nonzero column of $AW$ requires
+full precision. On these columns one must also have $AZ=AW$.
+When $A=I$, all original nonzero terms must be routed, recovering
+the union of supports for a single direct issue~\cite{groups}.
+When $A$ has a null space, alternative matrix rows can meet the
+same exact response. This recovery concerns one site and a
+direct issue. Spatial coding over many sites has its own criterion.
+
+\paragraph{Nonlinear scope.}
+A coordinatewise activation with Lipschitz constant $L_j$ gives
+the upper bound $L_jE_j$. Equality is not automatic. For a pair
+of rectified outputs $t\mapsto(\max(t,0),\max(-t,0))$, however,
+the sum of the two absolute errors equals the original absolute
+error for any pair of scalars. Thus the same test is exact for
+that nonlinear representation with the stated pair norm.
+A rectifier that erases the entire reachable interval can instead
+remove the requirement.
+
+\section{One byte, two output lanes and a difference}
+
+Consider two eight-bit inputs $x,y$ on the odd integers from
+$-255$ to $255$. These are centered eight-bit indices in doubled
+units. The desired intermediate rows and final readers are
+\[
+             z_1=3x+2y,\qquad z_2=2x+3y,\qquad
+             (z_1,z_2,\rho(z_1-z_2)).
+\]
+Here $\rho\ge0$ specifies the relative scale of the difference.
+Minimize the largest worst absolute error of the three readers.
+Each of two lanes uses at most one scalar term. The eight-bit
+bus can either broadcast one index to both lanes, or supply two
+independently selected fields using at most eight bits in total.
+All choices use the same reference function. There are no changes
+of route after seeing an input.
+
+\paragraph{A common index.}
+Omitting either input costs at least $3R$ on one row, where
+$R=255$. Sending all eight bits of $x$ and returning $(3x,2x)$
+attains $3R$ for $0\le\rho\le3$. Reading the opposite input
+on either lane instead of the corresponding diagonal input also
+misses a coefficient of three. Hence to beat $3R$ both lanes
+must select their respective diagonal inputs.
+
+\paragraph{Unchanged retained weights.}
+Let $r_x,r_y$ denote the radii of the two bins. For the diagonal
+route (1) gives
+\[
+        E=\max\{2R+3r_x,\ 2R+3r_y,\
+                              \rho(4R-r_x-r_y)\}.
+ \tag{3}
+\]
+As both fields gain bits the first two bounds fall while the
+last rises. At $\rho=4/5$, widths of two bits each give
+$r_x=r_y=63$ and $E=715.2$. Any field of at most one bit gives
+a row error of at least $2R+3\cdot127=891$. With both fields
+at least two bits, increasing either makes the third term strictly
+larger. Thus two bits each are optimal under these weights.
+Using all four bits per field gives $E=792$, worse than the
+common-index value of 765. For the same three routes with
+$\rho=0$, four bits per field attain $E=555$, the optimum
+since at least one field has at most four bits.
+
+\paragraph{Allowing real coefficient changes.}
+A stronger control lets the decoder choose its gains. For the
+diagonal route write them as $g_x,g_y$. If the maximum error
+is at most $E$, (1) on the first two readers gives
+\[
+             g_i h_i\ge5R-E,\qquad i\in\{x,y\}.
+\]
+The third reader then requires
+\[
+ E\ \ge\ \rho\left(r_x+r_y+\sum_{i=x,y}|1-g_i|h_i\right)
+ \ \ge\ \rho\left(8R+2(r_x+r_y)-2E\right).
+\]
+Since $r_i=2^{8-b_i}-1$, the sum of radii is minimized at
+$b_x=b_y=4$ under the bit budget. At $\rho=4/5$ the resulting
+lower bound $8400/13$ is attained with
+$g_x=g_y=545/208$ and four bits each, by substitution in (1).
+Theorem~\ref{risk} excludes any better additive lookup tables.
+This real coefficient is outside the unchanged integer weight menu.
+
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Delivery & Coefficients and field widths & Worst error at $\rho=4/5$\\
+\midrule
+Common index & Retained, 8 & 765\\
+Separate fields & Retained, 4 and 4 & 792\\
+Separate fields & Retained, 2 and 2 & 715.2\\
+Separate fields & Real refit, 4 and 4 & $8400/13$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{What can invalidate this decision?}
+
+If the producer can mix channels before the bus, round $(x+y)/2$
+to a nearest odd index $v$. This uses eight bits with at most
+one unit of rounding error. Supply $(5v,5v)$ to the vector
+operation. Each row then has error at most $R+5$, while
+the difference has worst error $2\rho R$. For $\rho=4/5$ the
+maximum is exactly 408. This program needs both original
+inputs before the cut and an extra averaging operation. The
+common-index lower bound does not apply to it. It also erases
+the difference entirely, so its error grows with $\rho$.
+
+The example separates hardware permissions. The absolute errors
+are large relative to the signals. It provides no accuracy target
+for a deployed network. To apply the test, fix the graph cut,
+input box, allowed packing, coefficient set and downstream
+tolerances first. Compare the legal plans with the same reader.
+If a candidate needs additional source reads, a gain outside the
+supported format or nonlinear postprocessing, price those separately.
+Data-dependent scales or code widths that reveal information about
+other inputs violate the independent fixed-bin premise.
+
+\paragraph{Basis.}
+Functional scalar quantization already allocates precision for a
+computation after communication~\cite{functional}. Here the criterion
+is finite, uses worst-case absolute errors and includes a mask on
+which rows may read each code. The exact support price in~\cite{groups}
+motivates the zero-error comparison. All numerical examples above
+are analytical.
+
+\begin{thebibliography}{2}
+\bibitem{functional}
+V.~Misra, V.~K.~Goyal and L.~R.~Varshney.
+\href{https://arxiv.org/abs/0811.3617}{Distributed Scalar Quantization
+for Computing: High-Resolution Analysis and Extensions}.
+IEEE Transactions on Information Theory, 2011.
+\bibitem{groups}
+\textit{Joint support and a retained activation strip.}
+Core note 153. Exact common inputs and separate routing.
+\end{thebibliography}
+\end{document}

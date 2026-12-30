@@ -54,7 +54,7 @@ input support or cost of local reconstruction. More selectors alone cannot settl
 
 **Status.** consolidated
 
-**Conclusion.** Later readers can expose discarded bits or break cancellation.
+**Conclusion.** [Omissions](history/V2.md#v2-210) can reverse the value of an extra bit.
 [Reader alignment](history/V2.md#v2-203) can force rank.
 [Input paths](history/V2.md#v2-204) price varying errors.
 [Late thresholds](history/V2.md#v2-205) can cost more together.
@@ -65,8 +65,7 @@ input support or cost of local reconstruction. More selectors alone cannot settl
 [Order](history/V2.md#v2-177) can protect a group.
 [Joins](history/V3.md#v3-016) can erase reader distinctions.
 [Release](history/V2.md#v2-178) prices row order.
-[One global event](history/V2.md#v2-179) connects the legal crossing
-values to a compiler, replay cost and the budget for bank changes.
+[One event](history/V2.md#v2-179) prices replay and bank changes.
 
 **Basis.** [Precision fallback](../../notes/core/precision-fallback-on-graphs.tex),
 [joint observation](history/V2.md#v2-135),
@@ -86,7 +85,7 @@ and [FP4 access](history/V4.md#v4-026) price scale information.
 [Four paths](history/V3.md#v3-018) test joint precision.
 [A scale bit](history/V2.md#v2-187) can require earlier state.
 
-**Limit.** Some proofs fix lattices, suffix support or arithmetic order. Admission, task quality and cost require evidence. Payload gains rely on matched affine coding. Origin state and metadata cost capacity.
+**Limit.** Some proofs fix lattices, downstream support or arithmetic order. The finite code test fixes bins. Payload gains require matched coding. Origins and metadata cost capacity.
 
 **Reopen when.** A required step in the central theorem needs one of these
 conditions, or an identified application bottleneck survives the strongest

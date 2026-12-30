@@ -66,43 +66,29 @@ and [groups](SERIES.md#information).
 
 ## V2
 
-**Answer.** [Pairs](history/V2.md#v2-209) can fail.
-[Slack](history/V2.md#v2-208) can preserve width.
-Reads fix [words](history/V2.md#v2-207).
-[Plan](../results.md#storage-and-traffic-in-one-program) is tight.
+**Answer.** A design must admit [one plan](COMPOSITION.md#joint-continuation-condition)
+for the receiver, storage and service. [Pair witnesses](history/V2.md#v2-209)
+can disagree. In the [finite input model](history/V2.md#v2-210)
+the same error inequality prices discarded bits and omitted
+connections. A later difference can reverse a precision decision.
+[Slack](history/V2.md#v2-208) need not remove a width requirement.
 
-[Outputs](history/V2.md#v2-193) interact.
-[Fusion](history/V2.md#v2-194) keeps directions.
-[Windows](history/V2.md#v2-190), [replay](history/V2.md#v2-192)
-and [histograms](history/V2.md#v2-191) price order.
+**Basis.** [Error under limited storage](../results.md#distortion-under-limited-early-memory),
+[scale timing](../results.md#scale-choice-across-a-stream-boundary),
+[rank](../results.md#arithmetic-recovery) and
+[collective error](../results.md#collective-error) constrain the same
+plan. [Storage and traffic](../results.md#storage-and-traffic-in-one-program)
+can be tight together. [Order](../results.md#precision-and-issue-order)
+and [deadlines](../results.md#one-output-deadline) can prevent it.
+[Representation](SERIES.md#representation) groups the tests on
+ties, paths, fusion, feedback and word arithmetic. See the
+[history](history/V2.md) and [design derivation](derivations/graph-to-precision-design.md)
+for their scope.
 
-[Repair](history/V2.md#v2-195) and [issues](history/V2.md#v2-196)
-price [memory](history/V2.md#v2-197).
-[Overlap](history/V2.md#v2-198) and [fusion](history/V2.md#v2-199) can bind.
-[Mixing](history/V2.md#v2-200) and [sums](history/V2.md#v2-201) set widths.
+**Missing.** Determine whether a numerical decision survives a
+trained graph with multiple readers and a physical route.
 
-**Basis.** [Error](../results.md#distortion-under-limited-early-memory),
-[scale choice](../results.md#scale-choice-across-a-stream-boundary),
-[overlap](../results.md#opening-shared-projections),
-[rank](../results.md#arithmetic-recovery),
-[order](../results.md#precision-and-issue-order),
-[tests](SERIES.md#representation),
-[error test](../results.md#collective-error),
-[deadline](../results.md#one-output-deadline),
-[interactions](history/V2.md),
-[family](../../notes/core/price-of-generality.tex),
-[design](derivations/graph-to-precision-design.md) and
-[condition](COMPOSITION.md#joint-continuation-condition).
-
-[Ties](history/V2.md#v2-202) matter.
-[Slack](history/V2.md#v2-203) can force rank.
-[Paths](history/V2.md#v2-204) vary by row.
-[Delay](history/V2.md#v2-205) costs bits.
-[Groups](history/V2.md#v2-206) price fusion.
-
-**Missing.** Routing.
-
-**Reviewed through.** [V2-209](history/V2.md#v2-209).
+**Reviewed through.** [V2-210](history/V2.md#v2-210).
 
 ## V3
 
