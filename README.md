@@ -67,7 +67,7 @@ identifies when changing weights or moving a sum changes the choice.
 
 [Grouped residuals](research/results.md#what-group-statistics-can-recover-after-activation-quantization)
 need only one sum per group for optimal worst error if their channel
-labels are unavailable.
+labels are unavailable. [All six tested projections](research/applications.md#pricing-the-six-qkv-records) exceed the budget for those exact sums.
 
 [Centering before a matrix](research/results.md#the-price-of-rounding-a-centered-activation)
 does not force the sum of rounded inputs to vanish. An exact minimax

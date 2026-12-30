@@ -88,15 +88,12 @@ trained graph with multiple readers and a physical route.
 
 ## V3
 
-**Answer.** [Six projections](history/V3.md#v3-036) exclude the predicted
-payload saving at fixed row maxima. A [change of input route](history/V3.md#v3-034)
-holds at two trained attention readers under independent mixtures.
-A [shared shift](history/V3.md#v3-035) cuts seven disagreements to one
-in one block but leaves two unchanged in the other. On [Swin2SR](history/V3.md#v3-033)
-the complete-pair obstruction survives regrouping but irregular rates
-remain open. [Earlier TinyViT returns](history/V3.md#v3-032)
-tie a static alternative. [Slack](history/V3.md#v3-031) need not
-remove a rank obstruction.
+**Answer.** On six matrices [independent widths](history/V3.md#v3-036) save no transfer.
+[Exact sums](history/V3.md#v3-037) overflow in all six, five by prediction.
+[Attention routes](history/V3.md#v3-034) can reverse. A [shift](history/V3.md#v3-035)
+helps one block. [Swin2SR](history/V3.md#v3-033) resists regrouping
+for complete pairs. [TinyViT](history/V3.md#v3-032) can tie a static plan.
+[Slack](history/V3.md#v3-031) need not remove a rank obstruction.
 
 **Basis.** The [SDXL suffix](../applications.md#trained-terminal-test)
 excludes 3 MiB without replay for BF16 on its operator domain.
@@ -115,7 +112,7 @@ earlier controls, ties and counterexamples.
 **Missing.** A useful device decision with measured quality
 and credible service under actual mixtures.
 
-**Reviewed through.** [V3-036](history/V3.md#v3-036).
+**Reviewed through.** [V3-037](history/V3.md#v3-037).
 
 ## V4
 

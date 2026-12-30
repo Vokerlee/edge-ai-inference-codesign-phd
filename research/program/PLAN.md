@@ -6,18 +6,18 @@
 
 ## Current decision
 
-- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can a side field of residual sums pay for reducing every activation by one bit?
-- **Known.** [Column prices](../results.md#what-group-statistics-can-recover-after-activation-quantization) can exclude every fixed partition at once. A one-bit reduction on 256 channels leaves room for at most 55 exact groups in the stated format.
-- **Next.** On the six frozen QKV matrices test a predeclared sufficient exclusion with integer witnesses. Check whether each witness holds when all reader rows must share the same partition.
-- **Stop.** A failed certificate is inconclusive. Record it without changing the model or the tolerance. Reassess the general claim after this test.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can a shared choice before rounding avoid the storage cost of repairing errors afterwards?
+- **Known.** [Independent widths](../applications.md#six-trained-projections) and [exact group sums](../applications.md#pricing-the-six-qkv-records) both fail within their distinct interfaces. Neither constrains an encoder that jointly chooses the errors.
+- **Next.** Derive a finite grouped code with a cheap selector. Compare at the same row bounds against both earlier families on a common domain. Include selector bits, endpoint cases and a failure class.
+- **Stop.** Require a strict separation with a constructive inverse or withdraw it. A bit reduction alone says nothing about matrix time.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Column distances can rule out group summaries. | Check trained matrices. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Centering changes optimal recovery. | Price the shared statistic. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Row prices exclude a payload change. | Test a different information source. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Grouped repairs can overflow. | Can joint rounding avoid this? |
+| [V2 · Unity](ASSESSMENT.md#v2) | Rounding leaves the total unknown. | Separate choice from repair. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | All six exact-sum records overflow. | Test a constructive prediction. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
 | [V5 · Application](ASSESSMENT.md#v5) | Retiling can erase a correction gain. | Bound live service. |
 

@@ -12,6 +12,7 @@ derivation collections remain reference material, not required startup reading.
 [Grouped summaries](../results.md#what-group-statistics-can-recover-after-activation-quantization)
 allow an optimal response using only sums. [Column separation](../applications.md#can-group-sums-replace-one-activation-bit)
 can force more of these sums than the packet can hold.
+[The trained test](history/V3.md#v3-037) excludes that record on all six matrices.
 
 ### Does a vector operation change the matrix decision?
 

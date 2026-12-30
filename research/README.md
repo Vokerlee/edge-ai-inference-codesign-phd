@@ -10,8 +10,7 @@ are linked by the downstream operation. In a
 an extra bit can raise the error of a fixed partial computation.
 
 [Residual summaries](results.md#what-group-statistics-can-recover-after-activation-quantization)
-lose channel identity. Column distances test whether that loss can be
-tolerated across all rows.
+lose channel identity. Column distances bound the number of channels that must remain distinct. [Six projections](applications.md#pricing-the-six-qkv-records) require more side bits than the shorter prefixes save.
 
 [A vector operation before the matrix](results.md#the-price-of-rounding-a-centered-activation)
 changes the feasible errors. [Two matched matrices](applications.md#one-sum-before-the-matrix)

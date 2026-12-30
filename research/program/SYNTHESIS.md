@@ -28,6 +28,10 @@ match the best possible error from an entire histogram. If many
 columns must be distinguished individually, no sufficiently small
 family of groups can reach the target. An exact-sum record may then
 exceed the bits it was meant to replace.
+[Six trained matrices](history/V3.md#v3-037) illustrate the difference
+between centering before quantization and knowing the sum after it.
+A summary sent after rounding must distinguish the possible totals.
+Choosing a grid before rounding would change the errors themselves.
 
 ## What information about the graph sets the required width?
 
