@@ -7,6 +7,20 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When three short products fit the resident weights
+
+[Proof](../notes/core/when-three-short-products-fit-the-resident-weights.pdf) · [TeX](../notes/core/when-three-short-products-fit-the-resident-weights.tex) ·
+[Prior code](../literature/papers/2017-dutta-short-dot.md) · [Decision](program/derivations/mixing-strip-requests.md)
+
+Short-Dot supplies the static construction. With one ordinary sum
+per issue, unchanged weight rows and universally integral features,
+slot saturation forces every coordinate to use one pair of directions.
+Their inverses force two classes to admit a common sum or difference
+polarity. This condition is also sufficient. On a signed byte port
+the extra negative code permits one endpoint orientation per class.
+The converse excludes parity-specific shortcuts, digit extraction
+and extra relations among weight rows.
+
 ## When two requests fit a byte program that one cannot
 
 [Proof](../notes/core/when-two-requests-fit-a-byte-program-that-one-cannot.pdf) · [TeX](../notes/core/when-two-requests-fit-a-byte-program-that-one-cannot.tex) ·

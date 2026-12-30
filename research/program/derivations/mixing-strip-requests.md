@@ -70,6 +70,19 @@ specified task. This says nothing about the frequency of independent
 strip requests in those models. A dense rectangle can have a better
 [retiling alternative](spatial-decision.md).
 
+## What should the controller compute?
+
+[Short-Dot](../../../literature/papers/2017-dutta-short-dot.md)
+already gives the static upper bound after interpolation. There is
+an [exact converse](../../results.md#when-three-short-products-fit-the-resident-weights)
+if the same weight rows must serve two arbitrary integer requests
+at one point. Test each vertical row for a common sum or difference
+polarity across channels. On a symmetric port it takes two flags
+per row. On a full signed port also check which sign fits at 128.
+Two passing rows with the same polarity are necessary and sufficient.
+[Repeat a panel](../../applications.md#changing-the-decoder-while-keeping-the-weights)
+when this fails. Recoding the weights changes the problem.
+
 ## How to decide whether to deploy it
 
 1. Check what the next reader observes. A tolerance can invalidate an

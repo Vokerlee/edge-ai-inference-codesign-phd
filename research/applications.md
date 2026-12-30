@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Changing the decoder while keeping the weights
+
+[Exact test](results.md#when-three-short-products-fit-the-resident-weights) · [Two strips](#two-requests-on-one-byte-interface)
+
+At each interpolation point group the indices by the two panels
+holding the weight row. Test sums and differences in wider arithmetic.
+If two groups admit one polarity, the third takes pure terms.
+Otherwise repeat one panel for four issues. The six-point scheme
+therefore costs exactly 18 plus the number of failed points within
+this pointwise class. Two points always pass at activation peak seven.
+Spatially reassigning weight rows may save issues when the violations
+are few but dispersed. This requires a separate data movement budget.
+
 ## Two requests on one byte interface
 
 [Byte proof](results.md#when-two-requests-fit-a-byte-program-that-one-cannot) · [Why batching helps](program/derivations/mixing-strip-requests.md)

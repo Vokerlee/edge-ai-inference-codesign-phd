@@ -20,7 +20,8 @@ separate minimum arithmetic from a feasible implementation.
 [Extra products](research/applications.md#when-extra-products-cannot-be-amortized)
 can remain necessary even at large batch size. At another range
 [mixing requests](research/program/derivations/mixing-strip-requests.md)
-can attain a minimum impossible on one request.
+can attain a minimum impossible on one request. A [signed test](research/results.md#when-three-short-products-fit-the-resident-weights)
+decides when the same weight rows suffice.
 
 ### When does a change of activation scale cost another matrix issue?
 

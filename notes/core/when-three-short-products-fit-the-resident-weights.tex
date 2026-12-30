@@ -1,0 +1,259 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\title{When three short products fit the resident weights\\
+\large An exact activation test for two requests and a signed input port}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Two requests use the same weight rows. Each needs a sum of $3C$
+products, while a matrix issue accepts only $2C$. Three issues
+can suffice by sharing one result. A difference of activations
+can then overflow even if the original activation vectors fit.
+We determine when \emph{any} three-issue identity with the original
+weight rows can avoid this problem. The test can be applied without
+changing the weight panels.
+
+\section{What can be changed at dispatch}
+
+Let $A,C$ be positive integers. The desired pair of rows is
+\[
+  Y=XW,\qquad
+  X=\begin{bmatrix}u\\v\end{bmatrix}\in\Z^{2\times3C},
+  \qquad W\in\R^{3C\times O}.
+\]
+There are $O\ge1$ output channels. Write $x_j=(u_j,v_j)^T$ for
+column $j$ of $X$. Each entry of $X$ has magnitude at most $A$.
+The activation port accepts the integers
+\[
+     I=[-A-\eta,A]\cap\Z,\qquad \eta\in\{0,1\}.
+\]
+For $A=127$ this covers symmetric codes and the full signed byte
+port. Only encoded features can use the extra negative endpoint.
+
+Issue $i$ holds a panel $P_i$ of at most $2C$ distinct rows of $W$.
+Its result is the row $s_i=\sum_{j\in P_i} z_{ij}(X) W_{j,:}$.
+Each feature is integer. Decoding uses one real column $d_i\in\R^2$
+per issue, so $Y=\sum_i d_i s_i$. We require this identity for
+every $X$ in the input box and every $W$ before checking the port.
+Independently variable weights containing the zero and unit tests
+suffice. A known matrix of full row rank also suffices.
+
+The controller may inspect $X$ and select any such identity whose
+features fit $I$ on that input. Each candidate must be valid in
+wide arithmetic throughout the box. This excludes, for example,
+half-sums that are integral only for equal parities. The decoder
+has no direct access to extra partial products. The result is exact.
+It cannot use digit extraction or a branch that guesses an output.
+
+\paragraph{Resident panels.}
+Each index occurs in two panels, with $C$ indices for each pair.
+Denote these classes by $G_{12},G_{13},G_{23}$. The controller can
+change activation routing, signs and decoding. The order and
+contents of all three weight panels stay fixed. Below we prove
+that any feasible three-issue identity forces this incidence
+pattern, even if panel choice is free.
+
+\section{A complete test}
+
+For polarity $\sigma\in\{1,-1\}$ write $r_j=u_j-\sigma v_j$.
+Call a class $G$ admissible for $\sigma$ when one sign
+$\epsilon\in\{1,-1\}$ satisfies
+\[
+                \epsilon r_j\in I\quad(j\in G).
+\]
+The sign must be common within a class. A difference or a sum
+may be tested in a wider temporary before narrowing.
+\begin{theorem}\label{test}
+Three resident issues suffice if and only if two distinct classes
+are admissible for the same polarity. The signs in those classes
+can differ. If the test fails, exactly four issues are necessary
+and sufficient, allowing a repeated panel and zero input lanes.
+\end{theorem}
+
+\begin{proof}
+\emph{Construction.} Rename the issues so that $G_{13}$ and
+$G_{23}$ pass. Start with the decoding directions
+$e_1,e_2,e_1+\sigma e_2$, where $e_1,e_2$ are the standard
+basis of $\R^2$. The three rows of coefficients are
+\[
+\begin{array}{c|ccc}
+ &G_{12}&G_{13}&G_{23}\\ \hline
+1 & u & u-\sigma v & \text{absent}\\
+2 & v & \text{absent} & v-\sigma u\\
+3 & \text{absent} & \sigma v & u
+\end{array}
+\]
+on the indicated indices. In each column the weighted sum of
+directions is $(u_j,v_j)^T$. Since $v-\sigma u=-\sigma r$,
+we can negate row 1 or row 2 independently with its direction
+to make the corresponding residual fit. The pure terms still fit.
+For four issues use $P_1$ twice to obtain both sums on $P_1$,
+then $P_2$ for the remaining $u$ entries and $P_3$ for the
+remaining $v$ entries. Only $G_{23}$ is missing from $P_1$.
+
+\emph{Capacity.} Compare coefficients of weight row $j$.
+The directions of its occurrences must span $\R^2$ since the
+identity is valid at both unit inputs. Each index requires at
+least two slots. Three issues provide exactly $6C$ slots, so
+every index occurs twice and all panels are full. The three
+panel sizes force all pair classes to have size $C$. All pairs
+of directions are independent. In class $G_{ik}$ the only
+possible coefficients are
+\[
+        \begin{bmatrix}z_{ij}\\z_{kj}\end{bmatrix}
+        =[\,d_i\ \ d_k\,]^{-1}x_j .
+\]
+Both inverse columns are integral by testing the two unit
+inputs. This also rules out extra freedom from arbitrary
+nonlinear feature generation within such an identity.
+
+\emph{Signs.} A row $(a,b)$ of a pair inverse with $ab\ne0$
+forces that entire class to pass one polarity. Choose $\sigma$
+so that $a$ and $-\sigma b$ have the same sign. If $\abs{r_j}>A$,
+the terms $u_j$ and $-\sigma v_j$ have the same strict sign.
+Hence $a u_j+b v_j$ has the sign of $a r_j$ and magnitude at
+least $\abs{r_j}$, because both coefficients are nonzero integers.
+If the feature fits, so does $\operatorname{sign}(a) r_j$.
+At $\abs{r_j}\le A$ either sign fits.
+
+If each inverse has a mixed row, two classes must pass the same
+polarity. Otherwise one inverse is a scaled permutation, so
+two directions are the coordinate axes up to scale and order.
+The third direction $(a,b)^T$ has $ab\ne0$. Both pairs involving
+it have an inverse row proportional to $(b,-a)$, since that
+row must annihilate the third direction. Both mixed rows force
+the same polarity. This proves necessity in every case.
+\end{proof}
+
+\section{What repacking can buy}
+
+For $\eta=0$ let $B_\sigma=\{j:\abs{u_j-\sigma v_j}>A\}$.
+With resident panels, success means that for some polarity all
+violations lie in a single class. If the weight rows may instead be
+assigned to arbitrary panel pairs, the criterion becomes
+\[
+                 \min_{\sigma=\pm1}|B_\sigma|\le C .
+\]
+Indeed, put the violations in the class using pure coordinates
+and fill its unused slots arbitrarily.
+
+For $\eta=1$ fix a polarity and count $b$ entries with
+$\abs{r_j}>A+1$, and $t_+,t_-$ entries with $r_j=A+1,-A-1$,
+respectively. A resident class must avoid the first kind and
+cannot contain both endpoint signs to pass. With free reassignment
+the exact test for this polarity is
+\[
+ b+\min\{t_+,t_-,(t_+-C)_++(t_--C)_+\}\le C,
+ \qquad x_+=\max(x,0).
+\]
+To see this, orient the two residual classes alike or oppositely.
+With equal orientations the pure class must take all excluded
+endpoints of one sign. Otherwise each residual class can hold
+up to $C$ endpoints of its own sign. In both cases the remaining
+ordinary entries fill the vacancies. Success for either polarity
+suffices.
+
+\paragraph{Separations at $A=127$.}
+These examples use groups of coordinates, independent of channel
+names.
+\begin{itemize}
+\item Let all first-class entries be $(70,-70)$ and all others
+$(70,70)$. A fixed difference on the first class overflows.
+Changing the pure class to the first one succeeds on the same
+weights.
+\item With $C=2$, put $(70,70),(70,-70)$ in each of two classes
+and zeros in the third. Either polarity fails on two resident
+classes. Repacking succeeds since the two violations for one
+polarity fit in a single class. If all three classes contain
+those same two entries, even repacking fails.
+\item With $(64,-64)$, a difference of $128$ can be sent as
+$-128$ on a full signed port. Adding $(-64,64)$ in that same
+class defeats both orientations for this polarity.
+\end{itemize}
+
+\section{Application and scope}
+
+For two strips of four convolution outputs, the six interpolation
+points of~\cite{pair} each require a product of the above form.
+The three classes are the three vertical tap rows across $C$
+channels. Original weights refer here to the already transformed
+filter rows at that point. With activation codes in $[-7,7]$,
+each entry of $X$ has magnitude at most 70. At the two points
+$\pm2$ this falls to 42, so both polarities always pass.
+The $70$ examples above occur at zero by choosing signs in
+$4x_0-5x_2+x_4$ independently for each request and tap row.
+
+For separate identities at each point, let $f$ count points
+where the resident test fails. Exactly $18+f$ issues suffice and
+are necessary in this class, with $0\le f\le4$. The pointwise
+lower bound requires a valid identity for arbitrary input rows
+at each point. It also follows by testing the signed strip box
+there, since each point transform has a unit coefficient up
+to sign and different vertical tap rows are independent.
+A controller with one common decoder for all points must test
+the union of the samples in each class with the same polarity
+and class signs. This follows by applying the proof to the
+entire collection with a single triple of directions.
+
+In symmetric arithmetic the resident decision needs two overflow
+flags per class, accumulated across its indices. On a full signed
+port the two orientations can be tested explicitly. These counts
+do not include temporary storage, reordering, sign changes or
+fetching a repeated panel. They do not measure throughput. A fixed
+peak of six is sufficient for all 18 issues. At that peak the
+separate-program lower bound of 20 in~\cite{pair} permits changing
+the spatial basis. The $18+f$ law here has narrower scope. It
+does not exclude mixing across points, recoding weight rows,
+clipped outputs or programs that exploit additional algebraic
+relations of a specific bank.
+
+\paragraph{Relation to coding.}
+The static construction is a specialization of
+Short-Dot~\cite{sd}. Take two rows, three workers, all three
+returns and $3C$ columns. In block order $13,12,23$ append a row
+$z=(-v_{13},0,-u_{23})$ and apply the coding matrix
+\[
+       B=\begin{bmatrix}1&0&1\\0&1&1\\0&0&1\end{bmatrix}.
+\]
+It is invertible and its last column has no zero, as required
+by the relaxed condition for this case. Each coded row has a
+prescribed zero block. Subtract the third from the other two
+to recover the inputs. This is the displayed program at $\sigma=1$
+up to the sign of the third row. The additional result here is
+the converse over all integer identities with resident rows,
+including the asymmetric endpoint and the exact price of a failed
+test. Coding full segments for delayed workers~\cite{conv} has a
+different objective. A single fixed nonzero combination of two
+dense rows can still need $3C$ coefficients. Packed fields and
+output splitting~\cite{hi} change the decoding interface.
+
+\begin{thebibliography}{4}
+\bibitem{pair} Core note 193, \emph{When two requests fit a byte
+program that one cannot}. Strip transforms and the separate-program
+bound.
+\bibitem{sd} S. Dutta, V. Cadambe and P. Grover.
+\href{https://arxiv.org/abs/1704.05181}{Short-Dot}, 2017.
+Lemmas 1 and 2, Remark 1 and Algorithm 1.
+\bibitem{conv} S. Dutta, V. Cadambe and P. Grover.
+\href{https://arxiv.org/abs/1705.03875}{Coded convolution for
+parallel and distributed computing within a deadline}, 2017,
+Section V.
+\bibitem{hi} Y. Chen et al.
+\href{https://arxiv.org/abs/2208.00763}{HiKonv}, 2024 revision.
+Signed packing and output splitting.
+\end{thebibliography}
+\end{document}

@@ -14,7 +14,9 @@ price exchanges with free inputs. The [exact load interval](results.md#the-exact
 requires a separate [operand test](results.md#a-byte-limit-on-arithmetic-minima-across-batched-strips),
 including [nonminimal programs](results.md#extra-products-under-bounded-matrix-operands).
 [Two requests](program/derivations/mixing-strip-requests.md) can
-change the required operands without changing the codebook.
+change the required operands without changing the codebook. A
+[resident test](applications.md#changing-the-decoder-while-keeping-the-weights)
+decides between three and four issues per point.
 
 [Tiling](results.md#the-exact-tiling-cost-of-two-changing-activation-scales)
 prices a change of activation scale when the receiver adds partial vectors.
