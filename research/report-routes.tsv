@@ -1,4 +1,4 @@
-# 2132a3c7caf28e83819ffea6aeda3c103c91432e
+# 261407d63efca340a5503d18f6e680e3e9dbb0be
 reports/2026-11-23-decoder-feedback.md	precision/case-formats-1.md
 reports/2026-11-23-paired-precision.md	precision/case-scaling-1.md
 reports/2026-11-23-spatial-feedback.md	precision/case-rounding-1.md
@@ -184,6 +184,7 @@ reports/statistics/2026-12-27-sd15-grouped	schedule/application-sd15.md
 reports/statistics/2026-12-27-side-record	schedule/foundation-all.md
 reports/statistics/2026-12-27-tied-receiver	convolution/application-shared-filters.md
 reports/statistics/2026-12-27-winograd-carry	convolution/application-all.md
+reports/statistics/2026-12-30-activation-plane-service	convolution/application-delivery.md
 reports/statistics/2026-12-30-column-packets	attention/application-all.md
 reports/statistics/2026-12-30-conditioned-image	convolution/application-delivery.md
 reports/statistics/2026-12-30-dilation-return-store	convolution/application-shared-filters.md
@@ -192,11 +193,15 @@ reports/statistics/2026-12-30-grouped-banks	convolution/application-shared-filte
 reports/statistics/2026-12-30-inward-reductions	convolution/application-delivery.md
 reports/statistics/2026-12-30-joint-broadcast	convolution/application-broadcast.md
 reports/statistics/2026-12-30-local-strip	convolution/foundation-all.md
+reports/statistics/2026-12-30-query-repair	attention/application-all.md
 reports/statistics/2026-12-30-range-replay	memory/application-context.md
+reports/statistics/2026-12-30-recurrent-stereo	precision/application-formats.md
 reports/statistics/2026-12-30-rgb-returns	matrix/foundation-all.md
 reports/statistics/2026-12-30-scale-tiling	attention/application-all.md
 reports/statistics/2026-12-30-shared-dilation	convolution/application-shared-filters.md
 reports/statistics/2026-12-30-shared-image	convolution/application-delivery.md
+reports/statistics/2026-12-30-square-return	convolution/application-shared-filters.md
+reports/statistics/2026-12-30-square-service	convolution/application-shared-filters.md
 reports/statistics/2026-12-30-staged-service	convolution/application-delivery.md
 reports/statistics/2026-12-30-strip-service	convolution/application-delivery.md
 reports/statistics/2026-12-30-swin2sr-broadcast	convolution/application-all.md
@@ -206,3 +211,4 @@ reports/statistics/2026-12-30-tolerant-rank	convolution/application-shared-filte
 reports/statistics/2026-12-30-value-delivery	attention/application-all.md
 reports/statistics/2026-12-30-wavediff-storage	memory/application-wavediff.md
 reports/statistics/2026-12-30-weight-arrivals	convolution/application-all.md
+reports/statistics/2026-12-31-routed-value	attention/application-all.md

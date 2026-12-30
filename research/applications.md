@@ -8,6 +8,25 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Value words after routing
+
+[Packet bounds](results.md#when-an-activation-packet-can-stay-unread) ·
+[Trained scores](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/261407d63efca340a5503d18f6e680e3e9dbb0be/reports/statistics/2026-12-31-routed-value/README.md)
+
+On the 384-pixel Birder BiFormer-S all 165888 low words have a
+witness against their omission for exact results on independent
+value inputs. At one code of tolerance, the bounds agree on the
+optimum for 10366 of 10368 routes. A reverse scan saves 27.82%
+of word reads against both words everywhere, or 21.55% against
+the best fixed subset of ranks per block. With complete reuse
+the first saving falls to 7.51%. Full values fit in 72 KiB.
+
+Full network replay does not rank the methods consistently by
+logit drift. All four FP32 probes have the same top class.
+The score and value projections share a source. The operator
+witness does not establish that an image can supply both.
+Existing early gathering also precludes claiming a time saving.
+
 ## A shared port changes from activations to weights
 
 [Order test](results.md#which-consumer-orders-need-coded-storage)

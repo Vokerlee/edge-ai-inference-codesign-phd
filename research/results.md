@@ -7,6 +7,21 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When an activation packet can stay unread
+
+[Proof](../notes/core/when-an-activation-packet-can-stay-unread.pdf) · [TeX](../notes/core/when-an-activation-packet-can-stay-unread.tex) ·
+[Trained replay](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/261407d63efca340a5503d18f6e680e3e9dbb0be/reports/statistics/2026-12-31-routed-value/README.md)
+
+A packet carries the low pair of bits of 1024 values. For a
+nonnegative normalized row, omitting packets of total mass at
+most two thirds permits a unit error in the rounded average.
+A subset sum places the same lower completion close to a tie for
+every mask. This bounds what any selector can omit. Independent
+channels can realize simultaneous challenges even for a decoder
+that inspects values first. One rounding with the appropriate tie
+parity suffices for the interval guarantee. The note also gives
+a test for signed rows with bias and clipping.
+
 ## Which consumer orders need coded storage
 
 [Proof](../notes/core/which-consumer-orders-need-coded-storage.pdf) · [TeX](../notes/core/which-consumer-orders-need-coded-storage.tex) ·

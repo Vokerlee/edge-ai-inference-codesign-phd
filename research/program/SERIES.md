@@ -58,7 +58,7 @@ The [centred image](history/V2.md#v2-230) prices fusion and
 [partial replay](history/V2.md#v2-231) trades retained bits for reads.
 [Scale tags](history/V2.md#v2-232) can shorten a broadcast.
 [Pooling](history/V2.md#v2-233), [scales](history/V3.md#v3-043) and [reach](history/V2.md#v2-234) affect [shared errors](history/V2.md#v2-235).
-[Pairs](history/V2.md#v2-238), [regions](history/V2.md#v2-239) and [fine scores](history/V2.md#v2-240) price reads. [Order](history/V2.md#v2-241) can force coding.
+[Pairs](history/V2.md#v2-238), [regions](history/V2.md#v2-239) and [fine scores](history/V2.md#v2-240) price reads. [Order](history/V2.md#v2-241) prices coding. [Trained scores](history/V3.md#v3-046) price low words.
 
 **Basis.** The [complete decision](derivations/mixing-strip-requests.md)
 links [weight access](history/V3.md#v3-040),
@@ -78,7 +78,7 @@ only after fixing their observable quantities and access constraints.
 
 **Limit.** Activation fidelity does not specify output quality on
 a trained network. The paired schedule uses a particular reader.
-Earlier controls and reversals remain in the [history](history/V2.md).
+[History](history/V2.md) includes reversals.
 
 **Reopen when.** New coding freedom, readers or physical placement change a width requirement.
 

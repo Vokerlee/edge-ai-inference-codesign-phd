@@ -6,18 +6,18 @@
 
 ## Current decision
 
-- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Do trained fine scores force the value reads priced by the theory?
-- **Known.** [Possible scores](history/V2.md#v2-240) can expose every bit. [Placement](history/V5.md#v5-061) can remove most of the average benefit. [Order](history/V2.md#v2-241) constrains reuse.
-- **Next.** Predict which complete transfers remain necessary for one independent trained attention geometry. Separate exact answers, a declared tolerance and the effect on final outputs. Compare a fixed placement before pricing data-dependent selection.
-- **Stop.** One transfer test with controls, then return to the common architectural question even on failure. No latency claim from counted reads.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). When can an already available branch of the graph replace storage for another branch?
+- **Known.** [Value witnesses](history/V3.md#v3-046) close the packet count for most routes but require independent inputs. [Port deadlines](history/V2.md#v2-241) price full words. Neither assumption is automatic when the same activation produces both operands.
+- **Next.** Retain the common source constraint. Bound what a second projection still needs after the first has been delivered. Identify which part additional multiplication can avoid and which part needs information even with unlimited arithmetic. Test the conclusion against an ordinary compiler schedule.
+- **Stop.** A resource law or a specific obstruction for a reusable graph class. No new attention trace until it alters the design decision.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Bank coloring prices a pair. | Fused reads. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Tight prefixes constrain codes. | Partial words. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Dense scores can expose every bit. | Trained scores. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | One channel per witness suffices. | Shared source. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Tight prefixes constrain codes. | Sibling reuse. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Packet bounds close on 10366 routes. | Reachability. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
 | [V5 · Application](ASSESSMENT.md#v5) | Order can force a carry. | Score timing. |
 

@@ -1,0 +1,323 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+
+\title{When an activation packet can stay unread\\
+\large Two bounds from the same rounded matrix response}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Consider the product of an attention matrix with its values.
+Several rows of the matrix can share one physical read. A
+value with a small coefficient can change a rounded answer
+if other values put it near a rounding boundary. Yet a
+whole set of values can lose its lower bits together if
+their combined mass is small enough. We derive a test that
+prices complete packets against both effects.
+
+\section{Decision before the value read}
+
+Fix one channel. In row $j$ the nonnegative integer weights
+$p_{ji}$ have positive sum $W_j$. The answer required from
+the value codes $v_i$ is
+\[
+             y_j(v)=\RNE\left(\frac{\sum_i p_{ji}v_i}{W_j}\right),
+\]
+where $\RNE$ rounds to nearest with even ties. Values vary
+independently over $\{A,\ldots,A+2^b-1\}$, with even $A$.
+The signed case uses $A=-2^{b-1}$ for $b\ge2$.
+All heads and query rows using the same packets must meet
+the bound. A witness for one row suffices for failure.
+
+Partition indices into regions. Each region has one packet
+of high bits and one packet of the $r$ low bits of every
+value, where $0<r<b$. Put $c=2^r$. The address selector
+knows the scores. It chooses the set $U$ of regions whose
+low packets will be skipped \emph{before} seeing any
+value bits. There is no auxiliary value-dependent summary.
+For each skipped value the visible prefix specifies the
+interval $[a_i,a_i+c-1]$, with $a_i-A$ a multiple of $c$.
+For other values set $a_i=v_i$. Write
+\[
+ M_j(U)=\sum_{i\text{ in }U}p_{ji},\qquad
+ D_j(U)=(c-1)M_j(U).
+\]
+Here $D_j$ is a numerator width. The decoder must return
+an integer within $e$ codes of $y_j$ on every completion,
+where $e$ is a nonnegative integer.
+
+\section{A certificate and a simultaneous converse}
+
+For a single row omit $j$ from the notation. Compute
+\[
+ S=\max\left\{\sum_{i\in I}p_i:
+                  I\subseteq\{1,\ldots,n\},\
+                  2c\sum_{i\in I}p_i\le W\right\},
+       \qquad g=W-2cS .
+\]
+Here $n$ counts the values in the row. This calculation
+uses no proposed mask. A bit vector of reachable sums
+starts with bit zero. For each coefficient $p_i$ take its
+union with a copy shifted by $p_i$ and discard positions
+above $\lfloor W/(2c)\rfloor$. The last set position is $S$.
+
+\begin{theorem}
+Any successful choice must satisfy the outer test below.
+Any choice satisfying the inner test has a decoder.
+Both tests apply to every row with the same mask.
+\[
+ \begin{array}{ll}
+ \text{inner:}& 2D_j(U)\le4eW_j,\\
+ \text{outer:}& 2D_j(U)\le4eW_j+g_j .
+ \end{array}
+\]
+If $g_j=0$ for every row, these inequalities characterize
+all feasible masks exactly.
+\end{theorem}
+
+\begin{proof}
+For fixed visible bits the two extreme rounded answers
+are obtained by taking all the lower endpoints and all
+the upper endpoints, by monotonicity. There exists an
+integer within $e$ of both exactly when their difference
+is at most $2e$. The inner test is sufficient because
+rounding commutes with translation by the even integer
+$2e$. Round the midpoint of the two integer answers.
+
+For the outer test take a maximizing subset $I$ in the
+definition of $S$. Use the visible word corresponding to
+$v_i=A+c$ on $I$ and $A$ elsewhere. Both levels begin a
+full bin since $2c\le2^b$. This is a lower completion
+for every possible mask. Its unrounded answer is
+$A+1/2-g/(2W)$. The rounded answer is $A$, including at
+the even tie. Increasing every hidden suffix to $c-1$
+adds $D/W$ while preserving all visible bits. If the
+outer test fails the second unrounded answer exceeds
+$A+2e+1/2$. Thus the rounded diameter exceeds $2e$.
+\end{proof}
+
+\paragraph{A lower bound even for a value-dependent reader.}
+A selector allowed to see the high packets and to choose
+further low packets in sequence could take different paths
+on different witnesses. Suppose the channels sharing each
+mask are independent copies with the same coefficients.
+Give each row its own challenge channel. Place its lower
+completion there simultaneously with those for every other
+row. Run the selector once. If its final unread set violates
+an outer test, change just the unread bits of that challenge
+channel to ones. The path is unchanged by induction on reads,
+yet no common answer works. Therefore at least one path must
+meet all outer tests. If the best inner and outer read counts
+agree, no deterministic adaptation to values can improve
+the worst-case count over the best score-only choice.
+
+Fewer channels suffice when rows can share a challenge.
+Join two rows if they prescribe conflicting lower values at
+a common index of positive weight. A proper coloring assigns
+one independent channel to each color. This sufficient
+channel count can overestimate the true requirement.
+Different heads already have disjoint channels. Across
+many queries reusing the same values the assignments can
+conflict, so a sum of per-route worst cases is not automatic.
+
+The inner test can be strict. Take one skipped site and
+one retained site of weights 67 and 33. Use $b=4$, $c=4$,
+$A=-8$ and $e=1$. Then $D=201>200$. At normalized weights
+$(2/3,1/3)$ all answers before rounding are multiples of
+$1/3$, at distance at least $1/6$ from a rounding tie.
+Moving to $(67/100,33/100)$ changes each by at most
+$15/300$. Thus the rounded answers are unchanged.
+The endpoint diameter remains two for every visible prefix.
+The gap is real even on a two-site input.
+
+\section{Predicting when the tests agree}
+
+Suppose the weights at most $d$ together sum to at least
+$W/(2c)$. Add such weights until that target is reached
+or crossed. Just before overshooting, the shortfall is
+less than $d$. Thus $g<2cd$ for $d>0$. Consequently the
+two limits on the fraction $M/W$ differ by less than
+\[
+                        \frac{cd}{(c-1)W}.
+\]
+It is enough to have a diffuse \emph{tail}, even if some
+of the other coefficients are large. If no attainable
+region sum falls between the limits, the two tests still
+describe exactly the same masks. At $e=0$, a single row
+with $2(c-1)M>g$ forces the low packet. At $e=1$ and
+$c=4$, a simultaneous mass of at most two thirds in every
+row permits all the corresponding low packets to be
+omitted.
+
+\begin{center}
+\begin{tikzpicture}[x=0.76cm,y=0.7cm]
+\foreach \x in {0,...,15}{
+ \draw[fill=black!18] (\x,1.3) rectangle ++(.86,.64);
+ \draw[fill=black!18] (\x,.4) rectangle ++(.86,.64);
+}
+\foreach \x in {6,...,15}{
+ \draw[dashed,fill=white] (\x,.4) rectangle ++(.86,.64);
+}
+\node[anchor=east] at (-.1,1.62) {high};
+\node[anchor=east] at (-.1,.72) {low};
+\node at (7.9,-.15) {Sixteen equal regions, ten omitted low packets};
+\end{tikzpicture}
+\end{center}
+For 64 equal weights arranged in 16 groups of four,
+$g=0$. Ten is optimal. A point mass in one region permits
+15 omissions, but 16 rows concentrated on distinct regions
+force all packets. A policy for one scalar row therefore
+need not transfer to a group sharing a physical read.
+
+\section{One normalization for the whole interval}
+
+There is also a decoder with one final rounding. Let $L$
+be the dot product on the lower endpoints and put
+$x=(2L+D)/(2W)$. For any $D\le2eW$ use
+\[
+                    \widehat y=\RNE(x-e)+e .
+\]
+Then $\widehat y-e=\RNE(x-e)$ and
+$\widehat y+e=\RNE(x+e)$. Monotonicity puts every answer
+between them. This is midpoint rounding with ties to the
+parity of $e$. Ordinary even rounding at the midpoint can
+fail: with $e=1$, the interval $[1/2,5/2]$ has rounded
+endpoints 0 and 2, but its midpoint rounds to 2.
+
+This rule can replace two endpoint normalizations when
+only the guarantee matters. The row mass counter supplies
+$D$ for all channels, and one scaled offset is added to the
+accumulated product. The two decoders can give different
+outputs on a narrow interval, so task results for one must
+not be attributed to the other.
+
+\section{A common bound for signed matrix rows}
+
+The phase argument also works for an integer matrix row
+with bias $a$, signed coefficients $w_i$, divisor $d>0$
+and monotone clipping to an integer interval after rounding.
+Reverse each input with negative coefficient by setting
+$z_i=A+2^b-1-v_i$. For a nonnegative coefficient use
+$z_i=v_i-A$. This gives a numerator $a'+\sum_i|w_i|z_i$,
+where $a'$ is the original numerator evaluated at $z=0$.
+Every permitted hidden suffix still starts at a multiple of
+its bin size in the new coordinates. Indices of a repeated
+input must first be combined into one coefficient.
+
+Let $F(t)$ be the clipped rounded result at integer numerator
+$t$. Suppose each input $i$ may hide any of several suffix
+lengths up to $r_i$. For one proposed mask, denote the
+actual length by $s_i\le r_i$ and put
+\[
+  D=\sum_i |w_i|(2^{s_i}-1),\qquad
+  \mathcal{T}=\left\{a'+\sum_i |w_i|z_i:
+   0\le z_i<2^b,\ z_i\equiv0\pmod{2^{r_i}}\right\}.
+\]
+Define $B$ as the smallest nonnegative integer $h$ such
+that $F(t+h)-F(t)>2e$ at some $t\in\mathcal{T}$, with
+$B=\infty$ when no such $h$ exists. The following bounds
+do not require testing a different activation set per mask:
+\[
+       D\le2ed\quad\text{is sufficient},\qquad
+       D<B\quad\text{is necessary}.
+\]
+Indeed clipping cannot increase diameter. Every anchor in
+$\mathcal{T}$ begins a valid bin for every permitted
+length, so increasing its hidden bits realizes $t+D$.
+If $B=2ed+1$, one linear inequality decides the row for
+the entire family. In a convolution the test can include
+shared spatial inputs and repeated reads, but cannot treat
+dependent transform coefficients as independent activations.
+A full search for $B$ may be expensive. Any one witness
+gives a weaker valid outer bound. The subset argument above
+uses just two prefix levels.
+
+For a fixed mapping with a choice of packets and schedules,
+minimizing a cost over the outer tests gives a lower bound.
+Minimizing over the inner tests gives a feasible cost if
+the decoder and its timing are included. For an exact
+reduction with an inner and outer tie, the two costs agree.
+Counting reads alone measures one part of this comparison.
+
+\section{Trained scores with shared packets}
+
+The transfer test uses the 384-pixel Birder implementation
+of BiFormer-S~\cite{bi,birder,report}. In the third stage
+four query tokens choose 16 regions jointly across eight
+heads. A region has four tokens and 256 channels. At four
+bits per value, a high pair and a low pair each occupy a
+256-byte word. Original fine probabilities are rounded
+after multiplication by 32768 and normalized by their
+integer sum. This is a declared operator variant.
+
+On four images and 18 blocks, the full four-bit trajectory
+gives 10,368 routes. Every one of the 165,888 selected low
+packets passes the necessity test at zero error. Each
+head has 32 channels for four challenge rows. Thus the
+worst-case per-route lower bound applies even to raw
+readers that branch on values, under the independent
+input contract. This is a statement about possible
+values at observed scores. The measured values need
+not themselves be the worst case.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Choice at $e=1$ on the same scores & Total omitted low words\\
+\midrule
+Best fixed subset of route ranks per block & 26,496\\
+Scan from last route rank to first & 92,294\\
+Best inner choice per route & 103,282\\
+Upper bound summed over routes & 103,284\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The fixed comparator is allowed the full trace. The scan
+accepts a drop if every row stays within the inner bound.
+Exhausting all $2^{16}$ masks closes the best count on
+10,366 routes. With no reuse the scan saves 27.82\% of
+the original 331,776 words. If every selected region
+can be retained throughout its block, it saves only
+7.51\% of 18,502 words. The entire four-bit value grid
+is 72 KiB. Gathering both keys and values before the
+scores are ready also prevents a late omission from
+saving that initial read.
+
+The network replay uses the rounded endpoint midpoint,
+recomputing routes on its own outputs. All 10,616,832
+local integers satisfy the unit bound. The fixed three-bit
+control changes more codes in aggregate but has smaller
+final logit drift against four bits on two of four images.
+All original probes have the same top class. Neither task
+accuracy nor hardware speed is established. The result
+supports a read decision only where the corresponding
+transfer is exposed and scores are available in time.
+
+\begin{thebibliography}{3}
+\bibitem{bi}
+L. Zhu et al.
+\href{https://openaccess.thecvf.com/content/CVPR2023/papers/Zhu_BiFormer_Vision_Transformer_With_Bi-Level_Routing_Attention_CVPR_2023_paper.pdf}{BiFormer: Vision Transformer with Bi-Level Routing Attention}.
+CVPR, 2023. Regional routing and fine attention.
+\bibitem{birder}
+\href{https://github.com/birder-project/birder/blob/937b06e7c4eebab85f9f7ec199ec4774f7581050/birder/net/biformer.py}{Birder regional routing implementation}
+and \href{https://huggingface.co/birder-project/biformer_s_il-all/tree/b4faf9f5b532daa05c32dec3a2e57695859769fe}{frozen model}. The particular geometry and shared route.
+\bibitem{report}
+\href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/261407d63efca340a5503d18f6e680e3e9dbb0be/reports/statistics/2026-12-31-routed-value/README.md}{Routed value word report}.
+Frozen inputs, code, exhaustive controls and replay results.
+\end{thebibliography}
+\end{document}

@@ -23,3 +23,15 @@ sixteen regions out of 49. The value-only service phase, discrete
 codes, port widths, independent inputs and alternative address choices
 belong to the test. The source does not establish a trained four-bit
 deployment or separate physical storage of the two gathered fields.
+
+## Separate implementation used for the packet test
+
+The [Birder code](https://github.com/birder-project/birder/blob/937b06e7c4eebab85f9f7ec199ec4774f7581050/birder/net/biformer.py)
+and [frozen model](https://huggingface.co/birder-project/biformer_s_il-all/tree/b4faf9f5b532daa05c32dec3a2e57695859769fe)
+give a 384-pixel classifier with 18 third-stage blocks.
+The region side is two tokens at that stage. Eight heads
+share the same 16 route ranks. The local positional branch
+still reads values independently of the gathered product.
+The [packet test](../../notes/core/when-an-activation-packet-can-stay-unread.tex)
+changes the latter path. Its rounding, storage and tolerance
+belong to the test.
