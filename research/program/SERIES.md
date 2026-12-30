@@ -62,7 +62,7 @@ can eliminate the advantage even at matching steps.
 The [centred image](history/V2.md#v2-230) prices fusion and
 [partial replay](history/V2.md#v2-231) trades retained bits for reads.
 [Scale tags](history/V2.md#v2-232) can shorten a broadcast.
-[Pooling](history/V2.md#v2-233) can reverse placement. [Site scales](history/V3.md#v3-043) reduce FP32 drift in both decoders.
+[Pooling](history/V2.md#v2-233) affects placement. [Site scales](history/V3.md#v3-043) motivate a [reach bound](history/V2.md#v2-234).
 
 **Basis.** The [complete decision](derivations/mixing-strip-requests.md)
 links [weight access](history/V3.md#v3-040),

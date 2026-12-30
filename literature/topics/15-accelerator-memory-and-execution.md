@@ -2,6 +2,8 @@
 
 [Common and private messages](../papers/1974-gray-wyner-network.md) describe intersecting read masks. [Joint-type graphs](../papers/2021-yu-joint-types.md) relate their rate constraints to induced densities. Specify the response support before applying either comparison.
 
+The [Pasch–Hausdorff envelope](../papers/2020-gutev-lipschitz.md) propagates local lower bounds through a graph of admissible differences. This separates the effects of alignment width and missing exponent observations.
+
 For two independently held operands, [product statistics](../papers/2018-woodruff-distributed-product-statistics.md)
 and [separate quantizers](../papers/2024-ordentlich-optimal-matrix-quantization.md)
 specify different outputs and receivers. If the owner of the left operand
