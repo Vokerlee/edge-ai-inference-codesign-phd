@@ -28,7 +28,7 @@ is exact for a common point with resident filter rows. A
 beats [arbitrary joint linear decoding](../results.md#when-output-sharing-cannot-replace-input-mixing)
 of unmixed requests when the sink accepts exact packed results.
 [Local scale choices](history/V2.md#v2-224) can preserve the issue
-penalty with one image and a rounded output.
+penalty with [one image and a rounded output](../applications.md#dynamic-scales-on-a-dense-conditioned-image).
 
 ### What can replace a second weight preparation?
 

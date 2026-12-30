@@ -20,7 +20,7 @@ decides between three and four issues per point. [Exact packing](applications.md
 retains the gain through the last write, even against a
 [single decoder for the whole batch](results.md#when-output-sharing-cannot-replace-input-mixing).
 [Scalar cuts](results.md#when-overlapping-quantized-windows-act-as-independent-requests)
-transfer the issue penalty to a dense graph with a clipped receiver.
+transfer the issue penalty to a [dense graph with a clipped receiver](applications.md#dynamic-scales-on-a-dense-conditioned-image).
 
 [Tiling](results.md#the-exact-tiling-cost-of-two-changing-activation-scales)
 prices a change of activation scale when the receiver adds partial vectors.

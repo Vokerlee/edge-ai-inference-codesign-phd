@@ -8,6 +8,32 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Dynamic scales on a dense conditioned image
+
+[Quantizer criterion](results.md#when-overlapping-quantized-windows-act-as-independent-requests) ·
+[Direct sum](results.md#when-output-sharing-cannot-replace-input-mixing) ·
+[Port model](#serving-two-strips-through-the-sink) ·
+[Changed stages and trace](https://github.com/Vokerlee/tensor-inference-experiments/blob/754ed5097c857606b67fb6e1651cacab01a03404/reports/statistics/2026-12-30-conditioned-image/README.md)
+
+One 258 by 258 image supplies a 256 by 256 output of 128 channels.
+The designed graph chooses a step per strip and restores it before
+adding a late signed byte and rounding. Each pair takes 18 ticks
+including repeated reads. The converter begins 36 ticks after the
+first read and supplies two sites per tick after two pipeline
+stages. The signed reader adds two more stages and emits eight
+records in place of seventeen. With the original cold setup this
+gives 18N + 7,418 ticks. At 8,192 pairs, 154,874 is below the
+163,840 issues required by any fixed program with fields local
+to one coded window and its scale across all inputs and filters.
+The two 2 MiB stores use 2,039,808 and 1,853,952 bytes. The
+64 MiB common store uses 17,498,752 bytes.
+
+A 128-value converter serializing the same stream needs 294,912
+ticks. This does not exclude forwarding or a different layout.
+The trace is synthetic. The application demonstrates an architectural
+decision under exact final code agreement. It does not show trained
+quality, frequency, a need for a new chip or a measured speedup.
+
 ## A dense image and one late conditioning byte
 
 [Proof](results.md#when-overlapping-quantized-windows-act-as-independent-requests) · [Earlier residual](results.md#identifying-overlapping-patches-through-final-residual-codes)

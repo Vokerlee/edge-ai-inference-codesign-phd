@@ -81,7 +81,7 @@ and [deadlines](../results.md#one-output-deadline) can prevent it.
 See [Representation](SERIES.md#representation), [history](history/V2.md)
 and [design](derivations/graph-to-precision-design.md) for scope.
 
-**Missing.** Serve the dense graph.
+**Missing.** Compilers with more information.
 
 **Reviewed through.** [V2-224](history/V2.md#v2-224).
 
@@ -157,8 +157,8 @@ jointly.
 
 ## V5
 
-**Answer.** [Pairs](history/V5.md#v5-052) save ticks.
-[Images](history/V5.md#v5-051) use [arms](history/V5.md#v5-050).
+**Answer.** [Dense](history/V5.md#v5-053) and [strip](history/V5.md#v5-052)
+[paths](history/V5.md#v5-051) use [arms](history/V5.md#v5-050).
 [Visits](history/V5.md#v5-049), [scales](history/V5.md#v5-048)
 and [cuts](history/V5.md#v5-047) interact.
 [WaveDiff](history/V5.md#v5-045) uses fewest rows
@@ -189,6 +189,6 @@ can hide [costs](history/V5.md#v5-033).
 [Scores](history/V5.md#v5-038) may force links.
 [History](history/V5.md).
 
-**Missing.** Sharing, demand and quality.
+**Missing.** Fixed filters and quality.
 
-**Reviewed through.** [V5-052](history/V5.md#v5-052).
+**Reviewed through.** [V5-053](history/V5.md#v5-053).
