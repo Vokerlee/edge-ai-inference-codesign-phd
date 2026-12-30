@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can the trained single-shift design improve the complete service path?
-- **Known.** [One shift](history/V3.md#v3-045) suffices at six. [Input pairing](history/V5.md#v5-054) sets a comparison that already charges delivery.
-- **Next.** Derive a complete square schedule at the same activation tolerance and resource budget. Include scale selection, input reads, weight service, midpoint, inverse, port widths and final storage. Challenge it with a strong competing program.
-- **Stop.** A realizable schedule and a bottleneck that can reverse the decision, or an infeasible resource. Keep comparisons at different activation scales distinct from identical outputs.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Does the midpoint survive unrestricted nonlinear decoding of ordinary sums?
+- **Known.** [The cold schedule](history/V5.md#v5-060) separates one linear decoder class. [Pair coding](history/V5.md#v5-059) asks for recoverable transformed dots.
+- **Next.** Count distinguishable transformed states of a column for a complete tile. Allow a nonlinear joint decoder across issues. Distinguish storing the coordinates from computing only the spatial answer.
+- **Stop.** A justified ordinary issue or bit floor, or a construction invalidating the comparison. Return to the application decision and review the series before another trial.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Rectangular loss is extensive. | Interface change. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Retiling costs area. | Nonlinear decoding. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Signed feedback prices bits. | A common tile budget. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | One shift works at six. | Range versus cost. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
-| [V5 · Application](ASSESSMENT.md#v5) | Two sums fit 32 bits. | Complete service. |
+| [V5 · Application](ASSESSMENT.md#v5) | The trained shift wins at 512 bytes. | Earlier inverse. |
 
 ## From a fixed issue count to a device choice
 
