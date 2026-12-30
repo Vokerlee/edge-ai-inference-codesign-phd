@@ -10,8 +10,10 @@ condition is necessary but does not itself give priority or authorize work.
 
 **Status.** consolidated
 
-**Conclusion.** [A mean computed by the graph](history/V1.md#v1-079)
-can expose counts through [one bit](history/V1.md#v1-080).
+**Conclusion.** [Column multiplicity](history/V1.md#v1-081) sets the
+leading one-pass cost for sign matrices under a late peak.
+[A computed mean](history/V1.md#v1-079) can expose counts through
+[one bit](history/V1.md#v1-080).
 [A decision margin](history/V4.md#v4-044) caps this need up to logarithms.
 [A rectified sum](history/V1.md#v1-078) separates affine and general coding.
 [General pair codes](history/V4.md#v4-043) can tie raw bit assembly.

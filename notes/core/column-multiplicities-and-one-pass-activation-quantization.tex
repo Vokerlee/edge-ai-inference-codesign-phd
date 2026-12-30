@@ -1,0 +1,334 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ind}[1]{\mathbf1\{#1\}}
+\title{Column multiplicities and one-pass activation quantization\\
+\large How a late peak changes the memory of a matrix contraction}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+Suppose a matrix has eleven rows and 1024 columns. Its input
+will be quantized to four bits and the consumer asks for just
+eleven sign decisions. Does a byte per input suffice to compute
+them in one pass? For two balanced sign matrices with the same
+rank and row sizes the answers differ. More generally, when the
+peak can still vary over a sufficiently rich set, the leading
+memory term is the entropy of column identities up to sign,
+multiplied by the number of inputs. This is a property of the
+fixed weights. No probability model of the activations is needed.
+
+\section{Operator and model}
+
+Let $x=(x_1,\ldots,x_n)$ have entries in a finite symmetric
+alphabet $\mathcal X$ containing zero. Its largest magnitude
+$M=\max_i|x_i|$ sets the scale before a matrix product. For an
+integer $Q\ge1$ put
+\[
+ q_M(t)=\RNE(Qt/M),\qquad
+ b_r=\ind{\sum_{i=1}^n W_{ri}q_M(x_i)>0},\quad 1\le r\le h.
+\]
+At $M=0$ set every code to zero. Rounding is to the nearest
+integer with ties to even, on the exact ratio. This generalizes
+the absolute-maximum rule in~\cite{absmax}. A positive common
+rescaling after the product does not change $b_r$. It suffices
+to expose these bits, even when the actual consumer sees more.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small}]
+\node (in) at (0,0) {input $x$};
+\node[draw,rounded corners] (max) at (2.65,.72) {peak $M$};
+\node[draw,rounded corners] (data) at (2.65,-.66) {retained state};
+\node[draw,rounded corners] (quant) at (5.7,0) {round};
+\node[draw,rounded corners] (mat) at (8,0) {matrix $W$};
+\node[draw,rounded corners] (sign) at (10.45,0) {signs};
+\draw[->] (in.east) -- (max.west);
+\draw[->] (in.east) -- (data.west);
+\draw[->] (max.east) -- (quant.west);
+\draw[->] (data.east) -- (quant.west);
+\draw[->] (quant) -- (mat);
+\draw[->] (mat) -- (sign);
+\end{tikzpicture}
+\end{center}
+The diagram shows the dependence. A program may instead fuse
+all three operations or accumulate any partial answers early.
+It chooses an unseen coordinate at each read, possibly from
+earlier values, and may stop early. There is no reread, external
+store, free trace or other message. The weights and the read
+count are known. Denote the minimum peak number of retained bits
+for exact deterministic answers on all inputs by $B$. State
+includes data-dependent address control. Transitions and final
+decoding have unrestricted computational cost.
+
+\paragraph{Peak tests.}
+Suppose $\mathcal X$ contains $d$ positive magnitudes
+$a_1<\cdots<a_d$ and positive peak choices $M_1,\ldots,M_d$,
+all at least $a_d$, with
+\begin{equation}\label{piv}
+ q_{M_j}(a_i)=0\quad(i<j),\qquad q_{M_j}(a_j)=1 .
+\end{equation}
+For instance take $Q=7$, $a_i=1+(i-1)/d$ and $M_i=14a_i-7/d$.
+The resulting alphabet with negatives and zero has $4d+1$
+symbols. Each test can be selected by an actual remaining input.
+
+\section{A memory law for a family of matrices}
+
+First let $W\in\{-1,1\}^{h\times n}$. Group its columns by
+equality up to an overall sign. Let $m_g$ be the size of class
+$g$, $p_g=m_g/n$ and
+\[
+ \HH(W)=\sum_g p_g\log_2(1/p_g).
+\]
+This entropy just counts the diversity of the column labels.
+Repeated columns permit aggregation. A different label can
+matter even when it adds no real rank.
+
+\begin{theorem}\label{law}
+Fix $Q$. Suppose $h$ grows at most polynomially in $n$,
+$d\ge n$, $\abs{\mathcal X}=O(n)$ and~\eqref{piv} holds. Then
+\[
+ B=n\HH(W)+O(n),\qquad B=\Theta\big(n(1+\HH(W))\big).
+\]
+The bounds hold even with adaptive choice of the read order.
+\end{theorem}
+
+\paragraph{Upper bound.}
+Choose a representative column $v_g$ for each class. Write the
+$i$th column as $s_i v_g$, $s_i\in\{-1,1\}$. In fixed order
+keep a histogram of $s_i x_i$ in each class. Odd rounding and
+invariance of magnitudes make these records sufficient to recover
+the peak and all row sums. With $L=\abs{\mathcal X}$ the number
+of states at any fixed depth is bounded by
+\[
+ \prod_g \binom{m_g+L-1}{m_g}
+ \le\prod_g\left(\frac{e(m_g+L-1)}{m_g}\right)^{m_g}.
+\]
+Indeed the number of acquired entries per class is known.
+Taking logarithms proves the upper bound. This is a coding
+bound and need not give a cheap update circuit.
+
+\section{Why even the sign decisions can reveal the labels}
+
+Use $(d)_k=d(d-1)\cdots(d-k+1)$. A finite form makes the
+constraints on the remaining inputs explicit.
+
+\begin{lemma}\label{finite}
+Let $1\le k\le\min(d,n-1)$ and choose an integer $u>0$ with
+\[
+ 2h\exp(-u^2/(2k))\le\tfrac12,\qquad
+ n-k\ \ge\ u+3+\lfloor Q/2\rfloor .
+\]
+Then
+\[
+ B\ge\max\left\{k-1,\ k-1+\log_2(d)_k-\sum_g\log_2(m_g!)\right\}.
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Construct many histories.}
+Choose any ordered list of $k$ distinct magnitudes from the
+$d$ levels. Answer the successive requests in that order of
+magnitudes, each with a fresh independent fair sign. For the
+counting argument only, extend any halted decision tree by
+reading the remaining entries in a fixed order. We will see
+that the selected histories could not have halted.
+
+For a fixed row the products of the fresh signs and the weights
+at the requested positions are again independent fair signs.
+At each request the chosen weight is fixed before the new sign
+arrives. Sorting these products by decreasing assigned magnitude
+is a fixed permutation for this list. Thus the partial sums in
+that order form a simple random walk. With probability at least
+one half every partial sum of every row has magnitude at most $u$.
+
+To see the last estimate, for a walk $S_t$ and $\lambda>0$,
+the nonnegative process $\exp(\lambda S_t-\lambda^2t/2)$
+has conditional expected next value at most its present value,
+since $\cosh\lambda\le e^{\lambda^2/2}$. Stop it at the first
+crossing of $u$ or at $k$. Iterated conditioning bounds its
+expectation by one, so the crossing probability is at most
+$\exp(-\lambda u+\lambda^2k/2)$. Take $\lambda=u/k$ and
+sum over both signs and the $h$ rows.
+
+For a history satisfying the partial sum bound, every peak test
+gives a prefix contribution in $[-Qu,Qu]$ in each row. Indeed
+the nonnegative codes in decreasing magnitude order decrease
+from at most $Q$ to zero if we append a zero. The weighted sum
+is the sum of the partial sums multiplied by successive code
+drops. Their total weight is at most $Q$.
+
+\emph{Make a chosen row observable.}
+Select a peak $M_j$ and reserve one unseen coordinate. Use
+another unseen coordinate with value $M_j$. Its row contribution
+has magnitude $Q$. Any integer of magnitude at most $Q(u+1)$
+can be supplied by at most $u+1$ entries coding to $\pm Q$
+and $\lfloor Q/2\rfloor$ entries coding to $\pm1$. Round to
+the nearest multiple of $Q$ first. The values $\pm M_j$ and
+$\pm a_j$ suffice, with signs chosen for the selected row.
+Fill the rest with zeros. Thus the row sum can be made exactly
+zero with the reserved coordinate zero. Changing that coordinate
+alone can add one and change the visible answer.
+
+Every unseen entry is therefore essential. Halting on or before
+such a prefix would give an error on one completion. Moreover
+two equal states at depth $k$ must have read the same set of
+addresses~\cite{gate}. If an address unseen only in the first
+history existed, some continuation would have to query it.
+Up to the first query forbidden on the second history all
+replies can be given identically. That query would violate
+the one-read condition on the second history.
+
+\emph{Recover the labels from possible answers.}
+For each level record either absence or the signed column
+$\operatorname{sign}(x_i)W_{\cdot i}$ of its unique occurrence.
+If two such records differ, choose the largest differing level
+$j$. Higher levels have identical signed columns. Lower levels
+vanish by~\eqref{piv}. A row with distinct integer contributions
+therefore exists at peak $M_j$. If the read sets agree, use one
+common suffix to shift the smaller contribution to zero. The
+other yields a positive sum. Equal states cannot support this
+difference. This argument uses a different legal continuation
+for each distinction. No program is asked to output a list
+of counterfactual results.
+
+\emph{Count.}
+There are at least $(d)_k2^{k-1}$ good histories. In one state
+the read set is fixed. Assigning the occupied levels to its
+positions within each column class leaves at most $\prod_g m_g!$
+possibilities. Once positions are assigned, signs are determined,
+and the program fixes the query order. This proves the second
+bound. For the first bound fix a single magnitude list. In one
+row the sequence of effective signs has at least $2^{k-1}$
+choices satisfying its own walk bound. The same completion
+argument in that row distinguishes all these choices.
+\end{proof}
+
+\paragraph{Conclusion of Theorem~\ref{law}.}
+Take $u=\lceil\sqrt{2n\ln(4h)}\rceil$ and
+$k=n-u-3-\lfloor Q/2\rfloor$ for sufficiently large $n$.
+Then $\log_2(d)_k\ge\log_2(n!)-(n-k)\log_2 n
+\ge n\log_2 n-O(n)$, using $n!\ge(n/e)^n$.
+Subtracting at most $\sum_g m_g\log_2 m_g$ gives
+$n\HH(W)-O(n)$. The separate $k-1$ bound gives linear
+growth even when all labels agree. Together with the upper
+bound these prove both assertions.
+
+\section{A finite decision for binary16 operands}
+
+Take $n=1024$, $h=11$, $Q=7$ and all finite binary16 inputs,
+identifying the two zeros. A positive normal number in
+$[2^e,2^{e+1})$ has spacing $2^{e-10}$ there. Use the $1536$
+levels
+\[
+ a=2^e(1+j/512),\qquad e=0,1,2,\qquad 0\le j<512
+\]
+in increasing order. For each choose the greatest binary16
+number strictly below $14a$ as its test peak. This number is at
+least $(1-2^{-10})14a$, exceeds the largest level, and is at
+least fourteen times the preceding level when one exists.
+The smaller values thus round to zero even at a tie. The
+selected level rounds to one. This verifies~\eqref{piv}.
+
+\paragraph{Two balanced matrices.}
+Index the first matrix by all ten-sign strings $z$ and use columns
+\[
+       \left(\prod_{\ell=1}^{10} z_\ell\right)
+                    (1,z_1,\ldots,z_{10})^\top.
+\]
+Every row is balanced since it is a nonempty product of
+independent sign coordinates on the full cube. The rows are
+orthogonal and no two columns agree up to sign. In the second
+matrix use 502 opposite pairs of the all-ones vector and ten
+opposite pairs obtained by flipping just one of entries 2
+through 11. Its rows are balanced too. Differences with the
+all-ones column give the last ten coordinate directions, so
+both matrices have rank eleven.
+
+For the first matrix $k=896$, $u=122$ give
+$2h e^{-u^2/(2k)}<1/2$ and $128=122+3+3$.
+Among the $896$ factors in $(1536)_{896}$, 512 exceed $2^{10}$
+and the other 384 exceed $2^9$. Hence
+\[
+ B\ \ge\ 895+\log_2(1536)_{896}
+ >895+512\cdot10+384\cdot9=9471.
+\]
+For the second, store the twenty exceptional entries verbatim
+and a sign-adjusted histogram of the rest. There are fewer than
+$63\cdot1024$ symbols plus 1024 positions in total
+($L=2\cdot31\cdot1024-1$). The bit budget is at most
+\[
+ 20\cdot16+
+ \left\lceil\log_2\binom{1024+L-1}{1024}\right\rceil
+ \le 320+7680=8000
+\]
+because $63e<2^{7.5}$. A byte per position thus separates
+these two exact tasks. The upper bound allows enumerative
+coding, with no cycle guarantee. If the peak is known before
+the first read, both matrices need only eleven signed 14-bit
+accumulators in addition to the peak. Removing the late
+dependency changes the decision even for the first matrix.
+
+\section{A test for fixed low-bit weights}
+
+For a prescribed prefix of $k$ columns of an integer matrix,
+take a set $R$ of nonzero prefix rows. Let $v_r$ be the sum of
+squared prefix weights in row $r$. Choose integers $u_r$ with
+\[
+           \sum_{r\in R}2\exp(-u_r^2/(2v_r))\le\tfrac12 .
+\]
+Require that for every peak test and each selected row separately,
+the remaining coordinates can set that peak and supply every
+integer contribution in $[-Qu_r,Qu_r]$. Project each prefix
+column onto $R$, require it to be nonzero, and let $c_g$ be the
+multiplicities up to sign on these rows. Then
+\[
+ B\ge k-1+\log_2(d)_k-\sum_g\log_2(c_g!).
+\]
+Here $B$ refers to programs with this prefix. In the proof of
+Lemma~\ref{finite} the sorted walk now has fixed steps with
+magnitudes $\abs{W_{ri}}$. Replace $t$ in the exponential by
+the sum of squared steps so far. The suffix shifts the smaller
+row sum to zero. Read sets are fixed, so the reserved-coordinate
+argument is unnecessary. For an integer decision boundary
+between $b$ and $b+1$, shift the required interval by $b$.
+
+The distinct-level construction avoids requiring every subset
+sum of columns to be distinct. For repeated levels the same
+test instead sees a sum of signed columns. Collisions can then
+occur even for different individual columns, as in finite
+detection problems~\cite{detect}. The matching upper bound
+requires no such injectivity. With few reachable peaks the lower
+bound can weaken considerably. The result concerns exact decisions
+on the operator domain. A restriction to trained activation
+traces, a margin, additional reads or intermediate floating-point
+rounding needs its own test.
+
+\begin{thebibliography}{3}
+\bibitem{absmax}
+T. Dettmers et al.
+\href{https://arxiv.org/pdf/2208.07339v2}{LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale},
+NeurIPS 2022, Sec.~2.1. The source describes the usual eight-bit
+rule. The sign receiver and the state problem are specified here.
+\bibitem{gate}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/7f5ebe6c/notes/core/one-output-bit-can-expose-a-hidden-normalization-histogram.tex}{One output bit can expose a hidden normalization histogram}.
+The essential-address argument for one-pass programs.
+\bibitem{detect}
+B. Lindstr\"om. \href{https://real.mtak.hu/189070/1/cut_MATKUTINT_1964_1_-_2_pp195_-_207.pdf}{On a combinatory detection problem I},
+1964, pp.~195--196. Binary detection through fixed linear measurements.
+\end{thebibliography}
+\end{document}

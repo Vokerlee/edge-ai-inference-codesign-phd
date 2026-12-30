@@ -7,6 +7,21 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Column multiplicities and one-pass activation quantization
+
+[Proof](../notes/core/column-multiplicities-and-one-pass-activation-quantization.pdf) · [TeX](../notes/core/column-multiplicities-and-one-pass-activation-quantization.tex) ·
+[Finite comparison](applications.md#one-byte-before-four-bit-quantization) · [Adaptive reads](#one-output-bit-can-expose-a-hidden-normalization-histogram)
+
+Let H be the entropy of column identities up to sign under a uniform
+choice of input position. For a sign matrix of width n and polynomial
+height with at least n ordered peak tests and an O(n) alphabet, exact
+one-pass state is nH + O(n) bits and at least linear in n. Class
+histograms attain the upper bound. Distinct test magnitudes label
+columns. The remaining entries can shift one row across zero,
+revealing the label even if the program chooses later addresses.
+This gives a sufficient test for integer weights in a fixed order
+when the suffix reaches the required shifts.
+
 ## A bounded replay store for a normalized decision
 
 [Proof](../notes/core/a-bounded-replay-store-for-a-normalized-decision.pdf) · [TeX](../notes/core/a-bounded-replay-store-for-a-normalized-decision.tex) ·
