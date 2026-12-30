@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## A single bias changes a paired port budget
+
+[Proof and construction](results.md#which-matrix-panels-can-be-compressed-before-a-rectified-sum)
+
+In each group of two three-bit inputs a projection gives a value,
+its reflection and a weighted sum. At a shared late ReLU threshold,
+changing the reflection bias from seven to eight breaks an
+endpoint exchange. Repeating the groups on 64 scalar inputs
+changes the optimum from 32 to 43 paired returns with identical
+signed weights. Each row may mix only two inputs with integer
+coefficients of magnitude at most seven. A bit packer or a different
+cut is outside the lower bound.
+
 ## Encoding before or after the return store
 
 [Proof and construction](results.md#when-a-sum-of-rectifiers-requires-every-matrix-response)

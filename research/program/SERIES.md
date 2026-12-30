@@ -60,7 +60,9 @@ archived image. Its worst case depends on how long data can wait.
 pairs at two scale levels on a grid. Independent central weights
 can eliminate the advantage even at matching steps.
 [Four-bit fields](history/V2.md#v2-228) can remove every saving.
-Both total wider uses and simultaneous lanes admit tight bounds.
+[Fused sums](history/V2.md#v2-229) can instead expose a second
+moment. It rules out interior collisions unless they lie in the
+matrix kernel. Boundary collisions can turn on a bias.
 
 **Basis.** The [complete decision](derivations/mixing-strip-requests.md)
 links [weight access](history/V3.md#v3-040),

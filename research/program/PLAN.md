@@ -6,19 +6,19 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a fused vector reader still set a matrix return budget when its inputs come from the same projection?
-- **Known.** [Rectified sums](history/V1.md#v1-078) determine the record for independent responses. [Trained panels](history/V4.md#v4-042) make rank testable, but full rank alone need not give a full discrete cube.
-- **Next.** Move the cut to the input of a fixed integer matrix. Seek a condition in terms of its weights and the port that prices a record before the late vector operations.
-- **Stop.** A tight bound on a nontrivial matrix family and a counterexample to its extension, or a decisive reason that the independent argument cannot transfer.
+- **Focus V4** · [Originality](ASSESSMENT.md#v4). Is the difference between two panels a property of the graph or of forbidding ordinary bit packing?
+- **Known.** [The fused consumer](history/V1.md#v1-078) permits a nonlinear record. [A one-code bias change](history/V2.md#v2-229) still moves the optimum for bounded affine returns from 32 to 43.
+- **Next.** Give the same two-input port arbitrary fixed functions per return with a common word width. Compare against exact bit packing and the finite-alphabet detection criterion.
+- **Stop.** A sharp price or a stronger control that removes the proposed need. Then reassess which restriction can matter for real inference.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Affine coding can require all branches. | Correlated responses. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Steps can force wider lanes. | Fused matrix panels. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Affine coding can require all branches. | Reachable thresholds. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Graph moments price sparse returns. | Nonlinear encoding. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Whole-layer grouping reverses a choice. | Measured quality. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Some weight codes are forced. | Spare capacity. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Some weight codes are forced. | Bit packing. |
 | [V5 · Application](ASSESSMENT.md#v5) | Order prices return storage. | Input and output constraints. |
 
 ## From a fixed issue count to a device choice

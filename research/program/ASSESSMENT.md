@@ -61,16 +61,14 @@ can correlate the responses used in the rectifier proof.
 ## V2
 
 **Answer.** [One plan](COMPOSITION.md#joint-continuation-condition)
-links a numerical requirement, what a window can distinguish, the
-products that fit and the delivery schedule. At fixed local access
-[activation error](history/V2.md#v2-225) can force
-[ten issues](history/V1.md#v1-076) against nine. A
-[scale dispatcher](history/V2.md#v2-226) can recover part or all
-of this difference without exchanging activation values. Its exact
-worst case depends on both permitted error and waiting distance.
-[Source incidence](history/V2.md#v2-227) and error determine
-grouping links. [Repeated updates](history/V1.md#v1-077) need
-[selectively wider fields](history/V2.md#v2-228) to pay off.
+connects numerical accuracy to operands, returns and timing.
+[Error](history/V2.md#v2-225) can force [ten local issues](history/V1.md#v1-076)
+against nine with paired access. [Scale dispatch](history/V2.md#v2-226)
+can recover the difference if data wait. [Shared inputs](history/V2.md#v2-227)
+condition the links. [Repeated updates](history/V1.md#v1-077)
+can need [wider fields](history/V2.md#v2-228).
+For [a fused sum](history/V2.md#v2-229) a second moment ties
+observable outputs to legal port codes through the matrix kernel.
 
 **Basis.** [Information loss](../results.md#distortion-under-limited-early-memory),
 [scale timing](../results.md#scale-choice-across-a-stream-boundary),
@@ -83,10 +81,10 @@ See [Representation](SERIES.md#representation), [history](history/V2.md)
 and [design](derivations/graph-to-precision-design.md) for additional
 controls, including rounding, routing, late peaks and code support.
 
-**Missing.** Compare against recoding. The [strip schedule](history/V5.md#v5-054)
+**Missing.** Test nonlinear port coding. The [strip schedule](history/V5.md#v5-054)
 has no counterpart yet for the grid.
 
-**Reviewed through.** [V2-228](history/V2.md#v2-228).
+**Reviewed through.** [V2-229](history/V2.md#v2-229).
 
 ## V3
 

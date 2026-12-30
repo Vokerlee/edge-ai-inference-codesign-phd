@@ -7,6 +7,22 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Which matrix panels can be compressed before a rectified sum?
+
+[Proof](../notes/core/which-matrix-panels-can-be-compressed-before-a-rectified-sum.pdf) · [TeX](../notes/core/which-matrix-panels-can-be-compressed-before-a-rectified-sum.tex) ·
+[Equal weights](applications.md#a-single-bias-changes-a-paired-port-budget)
+
+The inputs now precede a fixed matrix. The final sum as a function
+of its late threshold reveals the second moment. This excludes
+every non-null collision with slack in all coordinates. For a
+two-input linear port every saved return corresponds to a tree with
+an admissible integer displacement. Disjoint trees compose exactly.
+At full column rank, a chain attains the optimum except for possible
+shorter trees when the activation span is a power of the coefficient
+limit. Only the columns of the inverse Gram matrix can supply those
+exceptional directions. For ordinary unsigned and symmetric signed
+bit ranges the exceptional pairs reduce to disjoint stars.
+
 ## When a sum of rectifiers requires every matrix response
 
 [Proof](../notes/core/when-a-sum-of-rectifiers-requires-every-matrix-response.pdf) · [TeX](../notes/core/when-a-sum-of-rectifiers-requires-every-matrix-response.tex) ·
