@@ -9,6 +9,9 @@ can contain several correct answers. For uniform error,
 and [polar volume](../papers/2013-bianchi-kelly-polar-volume.md)
 bound the inputs still possible. [Subspace covers](../papers/1997-szarek-metric-entropy.md)
 price a description of the relevant directions.
+[Equality in the volume bound](../papers/2011-klain-brunn-minkowski-equality.md)
+can force the packet cells to be translates. A finite tiling test
+then determines whether the volume lower bound can be met.
 
 [Peak memory scheduling](../papers/2023-jin-peak-memory-scheduling.md): Weighted allocation and last-release events already model the lifetime of shared outputs. The memory consequences of a lowering depend on its allocation units and reader graph.
 

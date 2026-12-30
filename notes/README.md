@@ -141,6 +141,7 @@ Step 163 separates joint rounding from exact recovery by group sums. A selector 
 Step 164 derives the exact width of a Haar detail record. The future filter, tie rule and presence of a coarse reader determine which bound applies.
 Step 165 connects label counts to row allocation. A two-rank code achieves the minimum, but strip tiling can remove the need for pairing.
 Step 166 derives a bit threshold from the joint output range. All three-output tests can agree while four responses force another unit.
+Step 167 compares equally ranked requests. A common shift is irrelevant to all softmax ratios, yet asking for every pair can cost extra bits.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -395,6 +396,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 164. [Minimum record widths for a Haar detail skip](core/how-many-bits-must-cross-a-haar-detail-skip.pdf) · [TeX](core/how-many-bits-must-cross-a-haar-detail-skip.tex) | A shift hidden from every reader reduces the necessary record. [Generator path and rounding](../research/applications.md#saving-detail-planes-for-a-later-convolution). |
 | 165. [When local pairs attain the aligned storage minimum](core/when-local-pairs-attain-the-aligned-storage-minimum.pdf) · [TeX](core/when-local-pairs-attain-the-aligned-storage-minimum.tex) | Alignment can make a pair optimal or remove its need. [WaveDiff](../research/applications.md#when-a-generator-stack-fits). |
 | 166. [Packet width from the joint range of linear readers](core/packet-width-from-the-joint-range-of-linear-readers.pdf) · [TeX](core/packet-width-from-the-joint-range-of-linear-readers.tex) | A finite threshold and two matrices indistinguishable by any proper subset of rows. [Storage decision](../research/applications.md#identical-triples-different-packets). |
+| 167. [Relative score precision at equal linear rank](core/relative-score-precision-at-equal-linear-rank.pdf) · [TeX](core/relative-score-precision-at-equal-linear-rank.tex) | All softmax odds versus one reference. [Exact widths](../research/applications.md#when-relative-comparisons-cost-more). |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

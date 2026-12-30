@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can a dependent set of nonlinear requests force more bits than its independent linear coordinates suggest?
-- **Known.** [The volume threshold](../results.md#packet-width-from-the-joint-range-of-linear-readers) assumes full row rank. Relative scores before a softmax have a hidden shift but the reader can require many pairwise comparisons at once.
-- **Next.** Under an explicit log-odds tolerance compare all pair differences with a subset at the same rank. Allow arbitrary decoders in the lower bound. Seek a bounded integer rounding construction.
-- **Stop.** Require a strict distinction and a feasible code, or withdraw the claim that redundant comparisons cost a bit. No timing claims from the field count.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can the downstream range law give a cheap physical code without a large inverse table?
+- **Known.** [The Haar reservation](../applications.md#when-a-generator-stack-fits) is sensitive to decoder storage. A general volume argument establishes width without a cheap inverse.
+- **Next.** Derive a criterion for jointly impossible high magnitude bits from the linear reader. Construct direct packing for four-bit details and their pairs, and bound what changes under other filters and ties.
+- **Stop.** Require a bit-level inverse and an architecture decision that changes. Otherwise leave the table cost in place. Return to the main claim before extending this series.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Joint volume can fix width. | Bound efficient indexing. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Independent readers have a width test. | Price dependent comparisons. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Dependent requests can change width. | Relate the cost to a practical decoder. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | All six exact-sum records overflow. | Test a constructive prediction. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
-| [V5 · Application](ASSESSMENT.md#v5) | A pair code meets the row minimum. | Establish service at a real deadline. |
+| [V5 · Application](ASSESSMENT.md#v5) | A pair code meets the row minimum. | Can the table be removed? |
 
 ## From a fixed issue count to a device choice
 

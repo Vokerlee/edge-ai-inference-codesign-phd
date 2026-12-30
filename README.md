@@ -65,6 +65,9 @@ sum is omitted, refining the rest can increase the worst final error.
 [A one-byte comparison](research/applications.md#one-byte-before-a-difference)
 identifies when changing weights or moving a sum changes the choice.
 
+[Dependent comparisons](research/results.md#relative-score-precision-at-equal-linear-rank)
+can require more bits at the same rank and tolerance.
+
 [Linear readers](research/results.md#packet-width-from-the-joint-range-of-linear-readers)
 have a finite width test from their joint range. Even matching
 every proper subset of outputs can miss a whole storage unit.

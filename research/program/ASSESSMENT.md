@@ -60,8 +60,9 @@ under a realistic observation and issue budget.
 ## V2
 
 **Answer.** [One plan](COMPOSITION.md#joint-continuation-condition)
-must fit accuracy, storage and service. [Haar readers](history/V2.md#v2-213)
-set record width. [Centering](history/V2.md#v2-212) prices a sum.
+must fit accuracy, storage and service. [Pairs](history/V2.md#v2-214)
+change width at equal rank. [Haar](history/V2.md#v2-213) and
+[centering](history/V2.md#v2-212) price a shift.
 [Packet incidence](history/V2.md#v2-211) can certify scalar coding.
 [Pair witnesses](history/V2.md#v2-209)
 can disagree. In the [finite input model](history/V2.md#v2-210)
@@ -84,7 +85,7 @@ for their scope.
 **Missing.** Determine whether a numerical decision survives a
 trained graph with multiple readers and a physical route.
 
-**Reviewed through.** [V2-213](history/V2.md#v2-213).
+**Reviewed through.** [V2-214](history/V2.md#v2-214).
 
 ## V3
 

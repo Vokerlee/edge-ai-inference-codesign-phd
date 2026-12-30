@@ -9,6 +9,9 @@ are linked by the downstream operation. In a
 [one-byte comparison](applications.md#one-byte-before-a-difference)
 an extra bit can raise the error of a fixed partial computation.
 
+[Relative scores](results.md#relative-score-precision-at-equal-linear-rank)
+separate source dimension from the cost of redundant requests.
+
 [The joint range](results.md#packet-width-from-the-joint-range-of-linear-readers)
 can certify a minimum against arbitrary decoders. This extends
 the three-detail example to independent linear rows.
