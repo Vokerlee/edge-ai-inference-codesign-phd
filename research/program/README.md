@@ -17,7 +17,7 @@ Then test [common inputs](history/V1.md#v1-087),
 [replacement encoders](history/V2.md#v2-242) and the
 [best packet count](history/V1.md#v1-088) at a given
 [control deadline](history/V2.md#v2-243). [Local windows](history/V1.md#v1-089)
-separate transmitting the operands from transmitting their sum.
+and [bit planes](history/V2.md#v2-244) differ because a signed table reuses entries.
 
 [Affine joins](history/V2.md#v2-235) permit an escape by fusion. [Moving sensitivity](history/V1.md#v1-083) survives that freedom in one family. [Stereo](history/V4.md#v4-045) separates [reuse](history/V2.md#v2-236), [feedback](history/V2.md#v2-237) and [drift](history/V3.md#v3-044).
 

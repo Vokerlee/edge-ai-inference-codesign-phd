@@ -1,0 +1,245 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{How many early bits remove a matrix direction?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+If a matrix is stored on one side of a link and the input to the
+multiplication is produced on the other, can early activation bits
+reduce transmission of the matrix? A whole sign plane can be less
+useful than half as many bits delivered in another order.
+We give a converse for arbitrary codes, a matching construction for
+one and two bits per coefficient, and a finite packet threshold.
+The direction count below is a linear dimension. Packet costs are
+derived separately.
+
+\section{Interface and outputs}
+
+A producer holds $X\in\{0,\ldots,Q-1\}^{C\times n}$, $Q\ge2$,
+and a consumer holds $a\in A^n$. All pairs are permitted.
+The consumer sends an index $f(a)$ of at most $h$ bits, then receives
+one fixed-size record $e(X,f(a))$ and must recover $Xa$ exactly.
+Arithmetic here is integral with enough range. Codes may be nonlinear
+and share information across all rows. There is no other observation of
+$X$ at the consumer. This is a data interface for arbitrary loaded panels,
+not a lower bound for a single matrix hardwired at both ends.
+A known shift of the matrix digits adds an input-dependent correction
+the consumer can compute.
+
+For each nonempty class $F=f^{-1}(j)$ form a matrix $A_F$ with
+the vectors $a^\top$ as rows. Its rank $r_F$ is over the reals.
+The consumer must be able to obtain every one of these products from
+the same record for $X$ by varying $a$ within $F$.
+The number of necessary records for the class is exactly
+\[
+ R(F)=\big|\{A_F x:x\in\{0,\ldots,Q-1\}^n\}\big|^C .
+\]
+Distinct responses cannot share a record. Indexing the response
+attains the count. We minimize the worst case over nonempty classes.
+
+\paragraph{The order of the bits.}
+If $F=\prod_i A_i$ is a product of nonempty sets, put
+$V=\{i:|A_i|\ge2\}$ and $K=\{1,\ldots,n\}\setminus V$.
+Denote by $c_i$ the unique coefficient at $i\in K$. Then
+\[
+ R(F)^{1/C}=Q^{|V|}
+ \left|\left\{\sum_{i\in K}c_i x_i:0\le x_i<Q,\ x_i\in\mathbb Z\right\}\right|.
+\]
+Two requests differing in just one coordinate recover that column of $X$
+by subtraction and division. Subtracting the variable contributions
+recovers the remaining sum. These quantities also suffice.
+In particular, a sign plane that leaves two independent magnitudes per
+coordinate saves \emph{no} bits, even with arbitrary coding.
+
+\section{Optimal early control}
+
+Use $A=A_b=\{-(2^b-1),-(2^b-3),\ldots,2^b-1\}$, the $2^b$ odd
+levels of a centered uniform code. Here $b\ge1$ and $1\le d<n$.
+Removing $d$ directions means that $\max_F r_F\le n-d$.
+
+\begin{theorem}
+For $b=1$ the minimum early width is $d$ bits. For $b=2$ it is
+$2d+1$ bits. For $b\ge2$ it lies in $[bd+1,bd+b-1]$.
+For $b=2$ and $d\le n-2$ the same width $2d+1$ is necessary and sufficient if
+each row $a=s+2t$, $s,t\in\{-1,1\}^n$, instead requires the
+two products $Xs$ and $Xt$ separately. For this task the class
+rank is the dimension spanned by all its requested sign rows.
+\end{theorem}
+
+\begin{proof}
+A rank-$r$ class projects injectively onto $r$ pivot coordinates,
+so it has at most $2^{br}$ members. Counting the input vectors gives
+$h\ge bd$. For one bit, give the producer the signs of coordinates
+$2,\ldots,d+1$ relative to the first. These $d$ relations leave
+exactly $n-d$ directions.
+
+For $b\ge2$, equality $h=bd$ would require every class to have rank
+$r=n-d$ and use the entire pivot alphabet $A_b^r$. Each nonpivot
+coordinate is a linear form in these pivots. Changing one pivot by two
+shows its coefficient is an integer. Choosing all extreme pivot signs
+to maximize the form bounds its coefficient $\ell_1$ norm by one.
+Zero is not a level, so the coordinate is a signed copy of a pivot.
+Every such class contains $2^r$ vectors all of whose magnitudes are one.
+Across the classes this requires $2^{bd+r}>2^n$ distinct unit-magnitude
+vectors, which is impossible.
+
+For the upper bound send the first $d+1$ levels up to a common sign.
+Orient the first coordinate positively, costing $b(d+1)-1$ bits.
+The producer returns their single weighted sum per row and the remaining
+$n-d-1$ columns. The consumer restores the sign. This meets the bound
+at $b=2$ for the final product.
+
+For two separate products the converse follows from their linear
+combination. To attain it, partition the first $d+2$ positions by the
+relative sign $s_i t_i$. There are at most two groups. If there is only
+one, split it deterministically into two nonempty groups. Send the
+unordered partition and the $s_i$ signs relative to one reference
+per group. The number of messages is
+$(2^{d+1}-1)2^d\le 2^{2d+1}$. Each sign row uses the same relative
+signs inside each group. Return the two oriented sums and the other
+columns. The common response space has dimension at most $n-d$.
+This construction requires $d\le n-2$. If $d=n-1$ and two
+independent sign rows are permitted, their rank alone prevents the
+task for any width.
+\end{proof}
+
+\section{From rank to finite storage}
+
+\begin{lemma}
+For a matrix $A_F$ of rank $r\ge1$ with no zero columns,
+\[
+ R(F)^{1/C}\ge Q^{r-1}\big[1+(n-r+1)(Q-1)\big].
+\]
+The same bound holds for the stacked sign rows of the two-output task.
+\end{lemma}
+\begin{proof}
+Begin with $r$ independent columns. Their digit sums give $Q^r$
+distinct points. When adding a nonzero column $v$, partition the
+existing points into affine lines parallel to $v$. There are at least
+$Q^{r-1}$ such lines since projection along $v$ leaves $r-1$ independent
+projected basis columns. On each line a furthest point in direction
+$v$ generates at least $Q-1$ new points by taking positive multiples
+through $(Q-1)v$. Summing these gains proves the claim.
+\end{proof}
+
+The lower bound increases with $r$. For signs and $0\le h<n$ the exact
+minimum worst-case record alphabet is therefore
+\[
+  \left(Q^{n-h-1}\big[1+(h+1)(Q-1)\big]\right)^C .
+\]
+The relative-sign construction attains the count: reflect a digit $x$
+as $Q-1-x$ for a negative coefficient, then sum the nonnegative digits.
+The receiver knows the offset and orientation.
+For two-bit levels, $h=2d+1$ and $1\le d<n$, the minimum alphabet
+to the power $1/C$ lies between
+\[
+ Q^{n-d-1}[1+(d+1)(Q-1)]\quad\text{and}\quad
+ Q^{n-d-1}[1+3(d+1)(Q-1)] .
+\]
+The upper bound uses the same reflection with weights of magnitude one
+or three. The interval costs less than $\log_2 3$ bits per output
+before rounding. These are counts of possible answers, not counts of
+arithmetic instructions.
+
+\section{A one-bit packet threshold}
+
+Take $n=C=128$, $Q=16$ and a 256-byte forward packet. One packet
+provides 16 bits per output when shared equally. For a two-bit input,
+60 early bits cannot eliminate 30 directions. Some class has
+$r\ge99$ and hence needs, per output, at least
+\[
+   98\cdot4+\log_2(1+30\cdot15)>400\ \text{bits}.
+\]
+Thus even joint coding needs at least 26 packets. Sending 30 full
+coefficients and returning their reflected sum in eleven bits alongside
+98 raw columns fits 26. With 61 bits, send 31 levels up to sign, leaving
+$97\cdot4+11=399$ bits per output, or 25 packets. The preceding
+lower bound at rank 98 exceeds 384 bits per output, so 25 is exact.
+
+For two separate sign outputs, 60 bits can specify the same first 30
+coefficients and both sums fit in nine bits each, giving 410 bits per
+output. With 61 bits use the partition of 32 positions. The two
+reflected sums of groups of sizes $p$ and $32-p$ have at most
+\[
+  (1+15p)(1+15(32-p))\le 241^2<2^{16}
+\]
+states. A mixed-radix pair fits sixteen bits. The other 96 columns
+bring the total to 400 bits, again exactly 25 packets.
+This equality of packet thresholds does not imply equality of the two
+computations.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Early information for the combined product & Bits sent & Forward packets\\
+\midrule
+None & 0 & 32\\
+All signs alone & 128 & 32\\
+First 30 full levels & 60 & 26\\
+First 31 up to sign & 61 & 25\\
+First 64 full levels & 128 & 17\\
+All levels up to sign & 255 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+For 64 full levels the other 64 columns still require 256 bits per
+output, and the known part takes a nonconstant sum. Twelve more bits
+suffice. With all relative levels the largest reflected sum is
+$128\cdot3\cdot15=5{,}760$, which fits thirteen bits.
+
+\paragraph{Architectural decision.}
+If the consumer already obtains successive complete codes, forwarding a
+prefix can use a narrow return link. Sending 62 bits for 31 whole levels
+reaches the same 25 packets with simpler control. If only a sign plane is
+ready, the prefix may require waiting for a later quantization stage.
+The 61-bit schedule reads the entire 32-packet panel at the producer,
+evaluates 31 terms per output there and leaves 97 at the consumer.
+Magnitude three can use a shift and add. Grouping by relative signs
+for separate outputs also needs grouping logic and decoding.
+No payload reduction can accelerate a path already limited by a
+single 256-byte source port delivering that panel in 32 slots.
+
+For illustration, a serialized reverse link of sixteen bits per slot
+followed by the forward stream charges 29 slots for 61 bits, 25 for
+128 prefix bits, and 17 for full relative control. These counts omit
+source service and arithmetic. Where full control is early and
+source computation is cheap, it dominates this partial execution.
+If many queries reuse the matrix, sending it once to a resident
+consumer can be cheaper still. A fixed compiled matrix, a shared
+scale restricting the late choices, or a rounded consumer changes
+the set of distinguishable answers.
+
+\paragraph{Relation to lookup tables.}
+T-MAC~\cite{tmac} exploits sign symmetry to cut table length in half.
+Here the same symmetry is a possible control encoding. A table of
+sums built from one panel has tied entries, so the independent-window
+count in~\cite{windows} cannot be applied to those entries. We count the
+size of a record that must permit exact answers under limited early
+control, allowing any alternative to a table. Neither the timing nor
+the layout of T-MAC is assumed in the packet example.
+
+\begin{thebibliography}{2}
+\bibitem{tmac} J. Wei et al.
+\href{https://arxiv.org/html/2407.00088v1}{T-MAC: CPU Renaissance via Table Lookup for Low-Bit LLM Deployment on Edge},
+2024, Sec.~3.3, mirror consolidation.
+\bibitem{windows}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/7139e944/notes/core/how-early-addresses-change-the-price-of-a-matrix-reduction.tex}{How early addresses change the price of a matrix reduction}.
+Single early message and counting by future responses.
+The width proofs and packet examples are derived here.
+\end{thebibliography}
+\end{document}

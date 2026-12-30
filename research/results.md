@@ -7,6 +7,20 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## How many early bits remove a matrix direction
+
+[Proof](../notes/core/how-many-early-bits-remove-a-matrix-direction.pdf) · [TeX](../notes/core/how-many-early-bits-remove-a-matrix-direction.tex) ·
+[Packet decision](applications.md#sixty-one-bits-before-a-matrix-product) · [Window comparison](results.md#how-early-addresses-change-the-price-of-a-matrix-reduction) · [Mirror baseline](../literature/papers/2024-wei-t-mac.md)
+
+Classify input rows by the early message. Every coordinate still free
+to change independently identifies its matrix column. With four
+centered odd levels, a class of maximum size at a given rank would
+have only signed copies of its pivots. Such classes cannot partition
+the alphabet at the counting bound because they contain too many
+unit-magnitude rows. An extra bit suffices by sending a prefix up
+to common sign. Two separate sign outputs admit a different grouping
+at the same width, up to the unavoidable rank of the pair.
+
 ## How early addresses change the price of a matrix reduction
 
 [Proof](../notes/core/how-early-addresses-change-the-price-of-a-matrix-reduction.pdf) · [TeX](../notes/core/how-early-addresses-change-the-price-of-a-matrix-reduction.tex) ·
