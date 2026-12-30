@@ -7,6 +7,15 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+### Can a different route eliminate the serial tag?
+
+[Two inward reductions](../results.md#choosing-the-matrix-cut-from-the-readers)
+meet before the 32-bit port. The reader chooses a weighted sum or
+two spatial residues. [The timing check](../applications.md#two-inward-reductions-on-one-return-port)
+ties this choice to actual row and column motion, two contexts and
+the bank schedule. A continuous source can still invalidate the
+independent-block comparison.
+
 ### What can replace a second weight preparation?
 
 [The tiling condition](../results.md#the-exact-tiling-cost-of-two-changing-activation-scales)

@@ -20,6 +20,18 @@ show how the same device can require independent destinations
 for one graph and a local exchange for another. The reader
 and its deadline determine which alternative is sufficient.
 
+## What changes when the meeting point moves?
+
+[One path for two readers](history/V5.md#v5-050) closes the gap
+between a prescribed delay and a constructive cell schedule. A
+serial width obstruction identifies information that has to
+survive. Its price depends on where it travels. Exposing both
+sums at the center replaces the side state by two incoming paths.
+The family of dot lengths and the deadline select the cut. For
+the staged workload the unchanged result order preserves the
+earlier storage and delivery proof. This changes neither the
+need to test shared inputs nor the numerical reference for scales.
+
 ## When does weight reuse constrain the activation path?
 
 [One resident matrix](history/V1.md#v1-067) must support a family of

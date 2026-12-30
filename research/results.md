@@ -7,6 +7,19 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Choosing the matrix cut from the readers
+
+[Proof](../notes/core/choosing-the-matrix-cut-from-the-readers.pdf) · [TeX](../notes/core/choosing-the-matrix-cut-from-the-readers.tex) ·
+[Cell replay](applications.md#two-inward-reductions-on-one-return-port)
+
+For a fixed two-arm partition, the largest long and short dot
+lengths in the family constrain opposite ends of the interval of
+feasible cuts. Delay adds a second upper bound. Its smallest feasible
+long arm minimizes both latency and row delays. An interval can be empty
+even if each graph fits alone. Two weight contexts suffice at a sweep
+length equal to the column count with matched skew and a dedicated
+load stream.
+
 ## When recoding cannot replace the last bit
 
 [Proof](../notes/core/when-recoding-cannot-replace-the-last-bit.pdf) · [TeX](../notes/core/when-recoding-cannot-replace-the-last-bit.tex) ·

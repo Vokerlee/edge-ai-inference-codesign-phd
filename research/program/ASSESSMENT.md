@@ -159,12 +159,13 @@ jointly.
 
 ## V5
 
-**Answer.** [Visits](history/V5.md#v5-049) depend on storage.
-[One word](history/V5.md#v5-048) can absorb a scale change.
-[Cuts](history/V5.md#v5-047) price extra row results.
-[WaveDiff](history/V5.md#v5-045) can use optimal rows
+**Answer.** [Inward paths](history/V5.md#v5-050) fit.
+[Visits](history/V5.md#v5-049) depend on storage.
+[One word](history/V5.md#v5-048) can rescale.
+[Cuts](history/V5.md#v5-047) price rows.
+[WaveDiff](history/V5.md#v5-045) uses fewest rows
 with [direct fields](history/V5.md#v5-046).
-[Retiling](history/V5.md#v5-044) defeats a wide correction.
+[Retiling](history/V5.md#v5-044) avoids wide correction.
 [Sources](history/V5.md#v5-043) set residency.
 [Pairs](history/V5.md#v5-042) replace guards.
 [Placement](derivations/activation-record-placement.md) and
@@ -188,8 +189,8 @@ can hide [costs](history/V5.md#v5-033).
 [Cold](derivations/spatial-decision.md) separates.
 [Tiles](history/V5.md#v5-037) can tie.
 [Scores](history/V5.md#v5-038) may force links.
-[History](history/V5.md) covers earlier work.
+[History](history/V5.md).
 
-**Missing.** Validate service and downstream quality.
+**Missing.** Test overlap and downstream quality.
 
-**Reviewed through.** [V5-049](history/V5.md#v5-049).
+**Reviewed through.** [V5-050](history/V5.md#v5-050).

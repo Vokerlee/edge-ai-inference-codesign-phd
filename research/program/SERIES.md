@@ -99,7 +99,8 @@ static control and has a justified receiver tolerance.
 
 **Status.** consolidated
 
-**Conclusion.** [Visits](history/V5.md#v5-049) price a [shift](history/V5.md#v5-048).
+**Conclusion.** [Inward paths](history/V5.md#v5-050) meet the deadline.
+[Visits](history/V5.md#v5-049) price a [shift](history/V5.md#v5-048).
 [Cuts](history/V5.md#v5-047) can cost rows. [Fields](history/V5.md#v5-046)
 replace a table. [Strips](history/V5.md#v5-045) share units.
 [Placement](history/V3.md#v3-012),
