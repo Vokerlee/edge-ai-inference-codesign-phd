@@ -12,7 +12,7 @@ to record an answer.
 Compare programs that serve the same future consumers. A
 [late mask](research/results.md#an-exact-packet-count-for-late-masked-products)
 can price a whole activation packet even with arbitrary coding.
-[Early control](research/results.md#how-early-mask-information-replaces-value-coding) changes that floor.
+[Early control](research/results.md#how-early-mask-information-replaces-value-coding) changes that floor by an [exact amount for windows](research/results.md#how-early-addresses-change-the-price-of-a-matrix-reduction).
 [Shared sources](research/results.md#when-one-rounded-branch-can-replace-another)
 and [compiler recoding](research/results.md#when-reusing-a-rounded-pair-changes-the-answer)
 change the alternatives. For a convolution test both

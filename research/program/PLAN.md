@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). What is the exact trade between control, arithmetic and stored activations when the graph supplies one choice per local window?
-- **Known.** [General masks](history/V1.md#v1-088) allow only a small packet reduction here. [Early hints](history/V2.md#v2-243) can beat that bound, but the control must itself come from the graph.
-- **Next.** For independent window choices, compare passing selected activations and delivering just the pooled matrix result. Permit arbitrary joint encoders, count finite alphabets and derive an actual implementation including the reverse message.
-- **Stop.** One matching law or obstruction for both graph boundaries. No assumption of an exposed transfer interval without a schedule.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can a bit-plane matrix product use fewer resources than a table of independently stored window entries?
+- **Known.** [Exact window law](history/V1.md#v1-089) requires freely assignable positions. [Early masks](history/V2.md#v2-243) can beat fixed coding. [T-MAC](../../literature/papers/2024-wei-t-mac.md) shares signed sums between entries.
+- **Next.** Price arbitrary early control for a live sign vector acting on resident integer columns. Compare table symmetry, streaming raw operands, a partial sum and full feedback. Account for weight reuse and source bandwidth.
+- **Stop.** A sharp result or explicit failure of the independent-window premise. Then reassess which architecture decision matters.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Mask codes reach the floor. | Exact pool. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Two bits save a packet. | Window structure. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Exact local selection. | Shared entries. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Early control gives a rate. | Tied inputs. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Packet bounds close on 10366 routes. | Reachability. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
 | [V5 · Application](ASSESSMENT.md#v5) | Order can force a carry. | Score timing. |

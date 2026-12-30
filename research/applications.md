@@ -8,6 +8,18 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## One choice per window
+
+[Proof](results.md#how-early-addresses-change-the-price-of-a-matrix-reduction) · [Arbitrary masks](applications.md#a-two-bit-return-before-the-last-eight-packets)
+
+One of eight positions in each of sixteen windows supplies a vector
+of 128 four-bit codes. With 32 early address bits, all operands need
+eight 256-byte packets. Their exact sum needs six even with a simple
+base and differences. The producer still reads eight packets in the
+best banking case and does extra arithmetic. Returning all 48 bits
+and computing the sum there takes just one payload packet.
+Control timing and source service decide the choice.
+
 ## A two-bit return before the last eight packets
 
 [Control threshold](results.md#how-early-mask-information-replaces-value-coding)

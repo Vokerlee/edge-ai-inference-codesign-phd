@@ -220,6 +220,7 @@ Step 242 derives when a rounded sibling projection can replace an activation rea
 Step 243 derives the effect of the activation grid on the best pair graph and its decoder.
 Step 244 matches a packet lower bound for arbitrary encoders with a nonlinear code for a late masked product.
 Step 245 prices early control before one activation record serves several masked products.
+Step 246 prices early local addresses for a gather and a matrix sum.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -553,6 +554,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 243. [When reusing a rounded pair changes the answer](core/when-reusing-a-rounded-pair-changes-the-answer.pdf) · [TeX](core/when-reusing-a-rounded-pair-changes-the-answer.tex) | Integer and fractional independence give the error. A cheaper program can replace a new pair generator. |
 | 244. [An exact packet count for late masked products](core/an-exact-packet-count-for-late-masked-products.pdf) · [TeX](core/an-exact-packet-count-for-late-masked-products.tex) | At 128 by 128, masked integer sums with error two take one packet less than raw storage. No joint record saves a second packet. |
 | 245. [How early mask information replaces value coding](core/how-early-mask-information-replaces-value-coding.pdf) · [TeX](core/how-early-mask-information-replaces-value-coding.tex) | A covering test is exact for all affine choices. Two control bits beat any record without feedback for one request but lose that advantage for two. |
+| 246. [How early addresses change the price of a matrix reduction](core/how-early-addresses-change-the-price-of-a-matrix-reduction.pdf) · [TeX](core/how-early-addresses-change-the-price-of-a-matrix-reduction.tex) | Arbitrary address partitions and unrestricted records give a sharp control versus storage law at balanced widths. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

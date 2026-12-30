@@ -30,7 +30,7 @@ for both favorable and unfavorable revisions.
 
 ## V1
 
-**Answer.** [Late masks](history/V1.md#v1-088) price packets. [Pairs](history/V1.md#v1-087) price reads. [Gates](history/V1.md#v1-083) survive fusion. [Balance](history/V1.md#v1-082) prices replay. [Column entropy](history/V1.md#v1-081) prices peaks for sign matrices.
+**Answer.** [Windows](history/V1.md#v1-089) and [masks](history/V1.md#v1-088) price packets. [Pairs](history/V1.md#v1-087) price reads. [Gates](history/V1.md#v1-083) survive fusion. [Balance](history/V1.md#v1-082) prices replay. [Column entropy](history/V1.md#v1-081) prices peaks for sign matrices.
 [Centring](history/V1.md#v1-079) can expose counts through
 [one bit](history/V1.md#v1-080). Both allow adaptive reads.
 At a [rounded reader](history/V2.md#v2-225), [strips](history/V1.md#v1-076)
@@ -50,9 +50,9 @@ must meet the cuts together. [Recomputation](history/V1.md#v1-054)
 and [retiling](history/V1.md#v1-055) can reverse a claim based on
 one implementation. [Controls](history/V1.md).
 
-**Missing.** Can a structured route save more with exact answers?
+**Missing.** What survives shared inputs?
 
-**Reviewed through.** [V1-088](history/V1.md#v1-088).
+**Reviewed through.** [V1-089](history/V1.md#v1-089).
 
 ## V2
 
@@ -78,7 +78,7 @@ can be tight together. [Order](../results.md#precision-and-issue-order)
 and [deadlines](../results.md#one-output-deadline) can prevent it.
 [Series](SERIES.md#representation) · [History](history/V2.md) · [Design](derivations/graph-to-precision-design.md).
 
-**Missing.** What if masks factor?
+**Missing.** Tied entries?
 
 **Reviewed through.** [V2-243](history/V2.md#v2-243).
 
