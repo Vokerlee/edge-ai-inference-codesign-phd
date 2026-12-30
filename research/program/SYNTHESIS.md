@@ -40,6 +40,9 @@ an excess proportional to the request count. At peak six,
 [the joint basis](derivations/mixing-strip-requests.md) attains
 the minimum while separate execution cannot. The distinction
 arises before the matrix, even with a fully occupied port.
+[Short-Dot](../../literature/papers/2017-dutta-short-dot.md) recovers
+the fixed construction. The [converse](history/V4.md#v4-040) shows
+when changing only signs and routing suffices on any given input.
 
 [One path for two readers](history/V5.md#v5-050) closes the gap
 between a prescribed delay and a constructive cell schedule. A

@@ -116,11 +116,12 @@ and credible service under actual mixtures.
 
 ## V4
 
-**Answer.** [Mask compatibility](history/V4.md#v4-039) prices panels.
-[Shared decoding](history/V4.md#v4-038) can save sums.
-[Matched filters](history/V4.md#v4-028) defeat
-structural tests. [Private operands](history/V4.md#v4-029), [FP4](../results.md#scale-storage-and-access)
-and [scales](../results.md#late-activation-scale) constrain access.
+**Answer.** Short-Dot gives the code. [Signs](history/V4.md#v4-040)
+decide fit. [Masks](history/V4.md#v4-039) price panels.
+[Sharing](history/V4.md#v4-038) saves sums.
+[Filters](history/V4.md#v4-028), [inputs](history/V4.md#v4-029),
+[FP4](../results.md#scale-storage-and-access) and
+[scales](../results.md#late-activation-scale) matter.
 
 **Basis.** [Score proof](../results.md#score-observations),
 [static caching](../../literature/papers/2016-wang-sequential-coding.md),
@@ -151,7 +152,7 @@ jointly.
 
 **Missing.** Price program service.
 
-**Reviewed through.** [V4-039](history/V4.md#v4-039).
+**Reviewed through.** [V4-040](history/V4.md#v4-040).
 
 ## V5
 

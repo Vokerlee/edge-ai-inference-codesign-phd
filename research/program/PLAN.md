@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V4** · [Originality](ASSESSMENT.md#v4). Is the [joint byte comparison](derivations/mixing-strip-requests.md) explained by an existing coding or convolution construction under the same interface?
-- **Known.** [The strip example](../applications.md#two-requests-on-one-byte-interface) gives a strict issue separation even with full input occupancy. Arithmetic over the reals, bounded operands and communication alone give different answers.
-- **Next.** Compare the strongest adjacent approach on its actual assumptions. Test whether separate linear coding of requests, ordinary batching, joint transforms or an existing packed convolution method realizes the same substitution. Preserve any exact overlap.
-- **Stop.** Keep the smallest defensible result and identify the strongest application control. Do not expand the bibliography without changing the comparison or turn an issue count into a timing claim.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can the [joint strip program](derivations/mixing-strip-requests.md) finish before every separate program under an explicit service contract?
+- **Known.** At peak six two independent strips need 18 issues jointly against at least 20 separately. [Signed admission](../applications.md#changing-the-decoder-while-keeping-the-weights) handles larger inputs. These are counts, without prices for the transformations.
+- **Next.** Price a cold sequence with the full raw input, resident weights, ordinary returns, exact inverse and final writes. Derive which port or storage conditions remove the advantage. Require a realizable schedule or withdraw the timing claim.
+- **Stop.** Compare like requests and outputs. A model deadline cannot establish device latency, prevalence or model quality. Do not extend a bound for distinct requests to arbitrary dense tilings.
 
 ## Questions for the defense
 
@@ -18,8 +18,8 @@
 | [V1 · Contribution](ASSESSMENT.md#v1) | Bytes can force linear excess. | Price delivery. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Joint inputs change attainable work. | Price links and time. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Scale fit predicted, quality missed. | Compare final quality. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Joint basis under comparison. | Check coded alternatives. |
-| [V5 · Application](ASSESSMENT.md#v5) | One raster meets the deadline. | Test compiler alternatives. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Known code, exact signed test. | Price the implementation. |
+| [V5 · Application](ASSESSMENT.md#v5) | One raster meets the deadline. | Price the strip program. |
 
 ## From a fixed issue count to a device choice
 

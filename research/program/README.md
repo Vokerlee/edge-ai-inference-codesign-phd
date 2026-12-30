@@ -20,7 +20,10 @@ finds the loads attaining both minima. [Testing byte width](../applications.md#w
 can reject that plan before pricing the link. A [shift test](../results.md#extra-products-under-bounded-matrix-operands)
 can still force excess products when the batch grows.
 [Mixing requests](derivations/mixing-strip-requests.md) gives the
-converse example at a different activation range.
+converse example at a different activation range. The
+[static code](../../literature/papers/2017-dutta-short-dot.md) is known.
+[Signed admission](../results.md#when-three-short-products-fit-the-resident-weights)
+is exact for a common point with resident filter rows.
 
 ### What can replace a second weight preparation?
 
