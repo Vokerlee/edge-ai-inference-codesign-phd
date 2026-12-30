@@ -65,6 +65,10 @@ sum is omitted, refining the rest can increase the worst final error.
 [A one-byte comparison](research/applications.md#one-byte-before-a-difference)
 identifies when changing weights or moving a sum changes the choice.
 
+[Independent rows](research/applications.md#when-a-generator-stack-fits)
+can make pairing worthwhile. Four-row strips remove that requirement
+if boundary units can be shared and the inverse table is elsewhere.
+
 [Haar detail records](research/results.md#minimum-record-widths-for-a-haar-detail-skip)
 have an exact local width. Three four-bit fields can fit in eleven
 bits with the same decoded labels. A coarse reader changes the bound.

@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a smaller detail field change a storage decision at the actual live depth of an image generator?
-- **Known.** [Exact local widths](../applications.md#saving-detail-planes-for-a-later-convolution) preserve quantized labels. A 2 MiB limit is relevant only if its location and competing uses are named.
-- **Next.** Derive live records from pinned graph sources. Compare ordinary fields, joint records and a strong packed alternative. Charge scales, indexing and access granularity. Test whether the decision survives another legal schedule.
-- **Stop.** Require a capacity threshold and a control that can remove it. Distinguish a dedicated reservation from shared memory, and payload from service. Then reassess the argument.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the reader geometry predict a fixed field width beyond the Haar example?
+- **Known.** [WaveDiff](../applications.md#when-a-generator-stack-fits) links a specific reachable set to storage. The alignment rule is general. The local width proof still uses a special shape.
+- **Next.** For arbitrary full-row-rank linear readers on a box, derive a finite precision law and a constructive encoder. Seek two readers with the same dimensions, ranges and row correlations but different exact bit budgets.
+- **Stop.** State a quantitative boundary for exactness and separate classical volume and covering results from the new comparison. If spectra suffice, withdraw the claimed distinction. No further layout sweep.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Joint rounding can beat exact sums. | Price decoding. |
-| [V2 · Unity](ASSESSMENT.md#v2) | A hidden shift sets local width. | Test storage under live use. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Joint encoding can win. | Derive the general width law. |
+| [V2 · Unity](ASSESSMENT.md#v2) | A hidden shift sets local width. | Extend to other reader geometries. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | All six exact-sum records overflow. | Test a constructive prediction. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
-| [V5 · Application](ASSESSMENT.md#v5) | An exact skip field is available. | Bound the live stack. |
+| [V5 · Application](ASSESSMENT.md#v5) | A pair code meets the row minimum. | Establish service at a real deadline. |
 
 ## From a fixed issue count to a device choice
 

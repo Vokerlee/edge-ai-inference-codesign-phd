@@ -155,7 +155,8 @@ beyond fixed types.
 
 ## V5
 
-**Answer.** [Retiling](history/V5.md#v5-044) defeats a wide correction.
+**Answer.** [WaveDiff](history/V5.md#v5-045) has a row-optimal pair code.
+[Retiling](history/V5.md#v5-044) defeats a wide correction.
 [Sources](history/V5.md#v5-043) set residency.
 [Pairs](history/V5.md#v5-042) replace guards.
 [Setup](history/V5.md#v5-030),
@@ -189,4 +190,4 @@ can hide [costs](history/V5.md#v5-033).
 
 **Missing.** Deployment.
 
-**Reviewed through.** [V5-044](history/V5.md#v5-044).
+**Reviewed through.** [V5-045](history/V5.md#v5-045).

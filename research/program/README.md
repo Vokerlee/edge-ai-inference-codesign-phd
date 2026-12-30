@@ -7,6 +7,12 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+### Does the smaller field actually change storage?
+
+[Live WaveDiff skips](../applications.md#when-a-generator-stack-fits)
+connect reachable labels to independent row access. Pairing is optimal
+under one layout, and optional when strips can share boundary units.
+
 ### Which part of an activation does the next convolution read?
 
 [Haar details](../results.md#minimum-record-widths-for-a-haar-detail-skip)
