@@ -152,6 +152,9 @@ weight transform unit and saves a third of the local weight bytes.
 It crosses the worst-case deadline for [two specified programs](history/V2.md#v2-226).
 For rigid records, 214 words in a second bank are sufficient
 and necessary at the same startup convention without forwarding.
+[Shared dilations](history/V5.md#v5-055) give a second decision.
+With resident input and flexible scatter, two live product slots
+reach a saving requiring storage proportional to area in raster order.
 
 **Basis.** The [two arms](history/V5.md#v5-050), [local exact program](history/V1.md#v1-076),
 [paired transform](history/V5.md#v5-052) and [dense path](history/V5.md#v5-053)
@@ -161,8 +164,7 @@ connect the compiler decision to delivery through the sink.
 change the comparator. See [Service](SERIES.md#service) and
 [history](history/V5.md) for prior controls.
 
-**Missing.** Determine whether the graph creates the decision outside
-this geometry. Neither a speedup over arbitrary adaptive kernels
-nor the deployment quality of these codes is established.
+**Missing.** Can a consumer remove the live intermediate? No device
+speedup or deployment quality follows from these schedules.
 
-**Reviewed through.** [V5-054](history/V5.md#v5-054).
+**Reviewed through.** [V5-055](history/V5.md#v5-055).

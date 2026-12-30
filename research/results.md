@@ -7,6 +7,22 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Pricing recomputation and live returns in a shared convolution
+
+[Proof](../notes/core/pricing-recomputation-and-live-returns-in-a-shared-convolution.pdf) · [TeX](../notes/core/pricing-recomputation-and-live-returns-in-a-shared-convolution.tex) ·
+[Independent replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/81bdfea807186750bf91f8cc3d43b57b95488645/reports/statistics/2026-12-30-dilation-return-store/README.md)
+
+With common input-site scales and two product vectors per issue,
+a shared tap saves one issue for two odd requests. At side 12d,
+local matching, path visits and two live returns give four exposed
+choices per residue class. The pairs and intersite transfers are
+(64, 0), (92, 28), (98, 46) and (100, 56). Local triangle prices
+and a congestion argument rule out a better net benefit at any
+nonnegative transfer price. Full pairing in raster order needs
+exactly 12d² + d live return vectors. This compares one-visit
+plans with explicit product retention. Compression, fusing the
+consumer or changing the input access contract requires a new bound.
+
 ## When a whole layer beats the projection grid
 
 [Proof](../notes/core/when-a-whole-layer-beats-the-projection-grid.pdf) · [TeX](../notes/core/when-a-whole-layer-beats-the-projection-grid.tex) ·

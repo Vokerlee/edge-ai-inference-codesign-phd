@@ -8,6 +8,22 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Trading return storage for a new site order
+
+[Proof](results.md#pricing-recomputation-and-live-returns-in-a-shared-convolution) ·
+[Trace and checker](https://github.com/Vokerlee/tensor-inference-experiments/blob/81bdfea807186750bf91f8cc3d43b57b95488645/reports/statistics/2026-12-30-dilation-return-store/README.md)
+
+With three dilations 6, 12 and 18, a 72 by 72 map and resident input,
+a raster sweep needs 438 return slots for the full saving of 3,600
+issues. Two suffice with a free order. Retaining only one slot
+sacrifices 72 savings but cuts intersite transfers from 2,016 to
+1,656. Above a transfer price of one fifth of an issue, the latter
+beats full pairing even with space to spare. All programs use
+the same activation code per input site, unlike the window scales
+in the [placement control](#finite-map-controls-for-a-shared-dilation-filter).
+The replay checks exact integer outputs, not elapsed time or overall
+memory with streaming input.
+
 ## Finite map controls for a shared dilation filter
 
 [Placement theorem](results.md#when-a-whole-layer-beats-the-projection-grid) · [Predictions, integer outputs and correction](https://github.com/Vokerlee/tensor-inference-experiments/blob/07a9eb1bfe3f8780d43961a2a5617daf5592a050/reports/statistics/2026-12-30-shared-dilation/README.md)

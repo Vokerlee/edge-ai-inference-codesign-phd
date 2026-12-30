@@ -31,6 +31,8 @@ then determine what weight storage can meet the revised deadline.
 [nonlinear weight codes](history/V4.md#v4-042). But the device
 choice must survive [whole-layer regrouping](history/V3.md#v3-041).
 For a shared dilation filter the isolated geometry loses that test.
+Then [visit order](history/V5.md#v5-055) trades storage for access to
+resident inputs. Transfer price determines when to repeat a product.
 
 ## What changes when the meeting point moves?
 
