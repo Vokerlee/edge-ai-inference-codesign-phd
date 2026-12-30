@@ -106,11 +106,10 @@ and [spatial](derivations/spatial-decision.md) decisions give
 alternative cuts. The [history](history/V5.md) retains the layer,
 fusion, correction, receiver and queue controls.
 
-**Defense impact.** Test software placement, precomputation and
-data reuse first. A full preload misses the tighter bound even
-after raw retention. The width of the independently addressable
-unit then changes the design choice. A modeled deadline can
-exclude a placement without establishing a device speedup.
+**Defense impact.** Compare precomputation, placement and reuse.
+An [all-route deadline](history/V5.md#v5-061) can favor a split
+address even when a fixed layout ties it on a restricted family.
+A modeled deadline is not a device speedup.
 
 **Limit.** Deterministic ports and specified record families. An actual
 kernel can use another sweep, placement or receiver. The numerical

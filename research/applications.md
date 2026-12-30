@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## A deadline advantage can be small on average
+
+[Simultaneous bound](results.md#a-port-decision-under-a-read-deadline)
+
+At 18816 fast bytes, serving 16 of 49 three-word regions costs
+32 versus 24 ticks in the unrestricted worst case. For any fixed
+distribution some static placement needs less than 24.916 ticks
+on average. For any list of 49 sets known before placement a
+different guarantee is 27 ticks at worst. On cyclic intervals
+an extra 128 bytes suffices to attain 24 with whole addresses.
+These comparisons price the read interval. They do not include
+the cost of learning a list or updating the placement.
+
 ## Fine scores do not always save value reads
 
 [Read test](results.md#when-parity-cannot-hide-an-activation-bit) · [Service](applications.md#when-packing-keys-with-values-removes-the-gain)

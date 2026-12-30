@@ -1,0 +1,258 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+
+\newcommand{\Pcal}{\mathcal P}
+\title{A port decision under a read deadline\\
+\large A simultaneous software bound for a family of requests}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A split address can bring a worst-case gather from 32 to
+24 service ticks at the same storage and bandwidth~\cite{route}.
+It is tempting to carry that difference into a throughput
+estimate. We derive the optimal competing class for a
+whole-word backing store. Even the least favorable request
+distribution allows an average gap of less than one tick
+with a suitable static placement. A small change in local
+capacity can remove a strict deadline gap on a regular family.
+The conclusions concern the service phase of a matrix input.
+
+\section{One placement works for all deadlines at once}
+
+A backing store contains $N$ independent words of $b$ bits.
+Every tuple is allowed. A fast record of $M$ bits is formed
+before the request. A request specifies a set $S$ of words
+to recover. It may also include public controls fixed
+independently of the data. A tick delivers one original
+backing word and at most $b$ fast bits. Either delivery may
+be omitted. Backing addresses are chosen before their
+contents are seen, possibly using the fast record. No
+additional information about the input is available.
+Measure the worst time $T_S$ over inputs for each request.
+Exclude the cost of initial placement and future updates.
+The fast interface can serve one aligned copy per tick.
+The record can be arbitrary, including nonlinear.
+
+\begin{theorem}\label{th:placement}
+For every such program there is a \emph{single} set $U$
+of at most $\lfloor M/b\rfloor$ original words whose
+unaltered copies in fast memory give times
+\[
+ t_S(U)=\max\left(\left\lceil |S|/2\right\rceil,\ |S\setminus U|\right)
+            \ \le T_S \qquad\text{for all requests }S.       \tag{1}
+\]
+Thus minimizing any coordinatewise nondecreasing function
+of the time vector, or meeting any combination of deadlines,
+reduces exactly to a selection of whole words.
+\end{theorem}
+
+\begin{proof}
+Fix a largest class of inputs with the same fast record.
+It contains at least $2^{bN-M}$ elements. Choose a smallest
+set $D$ of word coordinates determining the entire input
+on this class. Hence $|D|\ge N-\lfloor M/b\rfloor$.
+For any $S$ the backing positions read on the class determine
+the requested values together with the common record.
+They must number at least $|D\cap S|$. Otherwise replacing
+$D\cap S$ in $D$ by those positions would give a smaller
+determining set. The choice of $D$ was independent of $S$.
+
+The total bandwidth also requires $T_S\ge\lceil |S|/2\rceil$
+by counting the possible answers over the full input set.
+This counts fixed read slots with no extra timing, address
+or length channel. Set $U=D^{\mathrm c}$. Read missing words
+from backing and serve retained ones locally, moving extra
+retained reads to backing until both streams fit $t_S(U)$.
+The original backing copy makes this balancing legal.
+\end{proof}
+
+For deadlines $d_S\ge\lceil|S|/2\rceil$, the exact test
+is therefore the feasibility of
+\[
+ \sum_i z_i\le \lfloor M/b\rfloor,\quad
+ \sum_{i\in S} z_i\ge |S|-d_S,\quad z_i\in\{0,1\}.
+\]
+This test is for a chosen request family. Applying a lower
+bound for all subsets to a particular trace would change
+the question. For pairs with deadline one the inequalities
+are precisely the vertex cover conditions in~\cite{pair}.
+
+\section{Average service and the strongest distributional control}
+
+There are $n$ regions of $L$ words each and requests consist
+of all the words in any $k$ distinct regions. Let
+$\lfloor M/b\rfloor=nd+h$ with $0\le h<n$. For a uniform
+request an optimal placement stores $d$ words in each region
+and one extra in $h$ regions. Indeed, suppose two retained
+counts differ by at least two. Transfer one from the higher
+to the lower. Requests containing both or neither do not
+change. The others pair by exchanging the two regions.
+The sum of their times cannot increase by convexity of
+$\max(\lceil kL/2\rceil,kL-x)$ in the retained count $x$.
+Iterate until all counts differ by at most one.
+
+Put $T_0=\lceil kL/2\rceil$ and let $X$ count the selected
+regions with an extra copy. Then
+\[
+ \Pr(X=x)=\frac{\binom hx\binom{n-h}{k-x}}{\binom nk},\qquad
+ \Delta=\mathbb E[(\lfloor kL/2\rfloor-kd-X)_+] .           \tag{2}
+\]
+The optimum uniform mean is $T_0+\Delta$. It is also
+the maximum over all distributions of the minimum mean
+when placement is allowed to use the distribution.
+To prove the upper bound, choose the $h$ extra regions
+uniformly at random once, independently of the requests.
+Each fixed request now has the law in (2). Averaging over
+any distribution gives the same expectation, so some
+fixed placement is at least as good. The uniform request
+distribution proves equality. This is not a deterministic
+deadline guarantee against a request chosen after seeing
+the placement.
+
+With independent uniform requests, allowing free record
+updates between requests does not improve the expectation
+for schedules whose lengths and addresses depend only on
+public requests and history. After any fixed history the
+whole surviving state is another function of the same
+input words. Apply (1) conditionally. This argument includes
+any buffered lines in $M$ and excludes overlap of service
+intervals. A history revealing future routes is different.
+
+\section{A routed attention control}
+
+Use $n=49$, $k=16$ and $L=3$ with 256-byte backing words,
+as in the four-bit value layout of~\cite{route}. With
+18816 fast bytes we have $d=1,h=24$. A split interface
+with three fast banks delivers the theoretical minimum
+$T_0=24$ for every request. With whole addresses the
+worst-case optimum over all possible sets is 32. The
+balanced placement has
+\[
+ t_S=24+(8-X)_+,\qquad
+ \mathbb E(8-X)=8/49,\qquad
+ \operatorname{Var}(X)=16\frac{24\cdot25}{49^2}\frac{33}{48}.
+\]
+The mean and variance follow by summing indicators of
+the draws without replacement. Since
+$\mathbb E Y_+=(\mathbb E Y+\mathbb E|Y|)/2$, Cauchy--Schwarz
+gives
+\[
+ \Delta\le\tfrac12\left(\frac8{49}
+   +\sqrt{\operatorname{Var}(X)+(8/49)^2}\right)<0.916 .
+\]
+Thus any fixed distribution admits a whole-word placement
+within 0.916 ticks of the new port in mean service time.
+A single extra nonoverlapped tick per request would already
+eliminate the mean advantage. This does not deny the value
+of a firm 24-tick deadline.
+
+\paragraph{A finite list.}
+Suppose all 49 request sets in one layer are known before
+placement. For the random balanced placement, a union bound
+gives
+\[
+ \Pr(\text{some request takes more than 27 ticks})
+ \le 49\sum_{x=0}^4
+      \frac{\binom{24}x\binom{25}{16-x}}{\binom{49}{16}}<1 .
+\]
+For example, the numerator sum before multiplying by 49
+is below $67.2\cdot10^9$ and the denominator exceeds
+$3348\cdot10^9$. One placement therefore keeps the
+entire list at 27 ticks or less, even with repeated or
+correlated requests. It can be found by deciding each
+region in turn, choosing a branch that does not increase
+the conditional expected number of violations. The same
+counting formula on the undecided regions supplies that
+expectation. The final count is an integer below one.
+The placement for this objective need not minimize the mean.
+If routes depend on the input, obtaining the list in time
+and moving the chosen copies are additional costs.
+
+\section{An exact memory reversal for cyclic windows}
+
+Let the requests be all 49 cyclic intervals of length 16,
+one per starting region. Every region occurs sixteen times.
+A 24-tick deadline therefore requires at least
+$\lceil49\cdot24/16\rceil=74$ retained whole words by (1).
+The original budget holds only 73. Choose the 24 odd
+indices among $0,\ldots,48$ for the extra copies.
+Each interval contains seven or eight odd indices.
+The possible deficit is one, and summing the deficits
+gives $49\cdot8-16\cdot24=8$. Thus eight requests take
+25 ticks and all others 24. No placement can do better
+in either maximum or mean, since the total deficit is
+a lower bound on the sum of positive deficits.
+
+Now add 128 bytes, bringing the fast budget to exactly
+74 words. Put the 25 extra copies at the even indices.
+Every interval has at least eight of them and can be
+served in 24 ticks. More generally on any regular family
+of even $k$ out of $n$ equal regions the same double
+count requires at least $\lceil nL/2\rceil$ copies to
+reach $kL/2$ ticks. Alternating the extra copies on a
+cycle attains this for cyclic intervals and odd $L$.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Criterion at 18816 fast bytes & Whole, ticks & Split, ticks\\
+\midrule
+Worst over all 16-subsets & 32 & 24\\
+Worst optimized mean over distributions & $<24.916$ & 24\\
+Worst on any preannounced list of 49 & $\le27$ & 24\\
+Worst on the cyclic family & 25 & 24\\
+Mean on the cyclic family & $24+8/49$ & 24\\
+\bottomrule
+\end{tabular}
+\end{center}
+At 18944 fast bytes both interfaces meet the cyclic deadline
+of 24 ticks. This last result is conditional on the
+restricted family, not a measured property of regional
+attention.
+
+\section{What the comparison licenses}
+
+For the operator constructions of~\cite{route,scores},
+the specified classes of programs must recover the
+requested values for a suitable family of queries. Those
+are the cases where the lower bounds apply to a fused
+output. The placement upper bounds always apply to
+an explicit gather, including for correlated tensors.
+They charge reads from the two stores, not primary
+quantization, write energy, score calculation, reorder
+or the time of a full attention block.
+
+Test the actual requirement before changing a port.
+A worst-case deadline, a known static support and a mean
+under a request distribution give different design decisions.
+An extra half word can justify a simpler design on one
+support. A programmable accelerator promising the same
+deadline for every possible route has a different obligation.
+
+\begin{thebibliography}{3}
+\bibitem{route}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/74101de6/notes/core/when-routed-attention-needs-split-addresses.tex}{When routed attention needs split addresses}.
+Determining sets, region geometry and the split implementation.
+\bibitem{pair}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/346d09bc/notes/core/which-addresses-can-replace-activation-storage.tex}{Which addresses can replace activation storage?}
+Arbitrary pair restrictions and fast bank constraints.
+\bibitem{scores}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/58d64796/notes/core/when-parity-cannot-hide-an-activation-bit.tex}{When parity cannot hide an activation bit}.
+The numerical distinction through a rounded attention output.
+\end{thebibliography}
+\end{document}

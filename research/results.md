@@ -7,6 +7,20 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## A port decision under a read deadline
+
+[Proof](../notes/core/a-port-decision-under-a-read-deadline.pdf) · [TeX](../notes/core/a-port-decision-under-a-read-deadline.tex) ·
+[Region model](results.md#when-routed-attention-needs-split-addresses) · [Final reader](results.md#when-parity-cannot-hide-an-activation-bit)
+
+For a fixed fast record and whole-word backing reads, take a
+smallest determining set within a largest record class. Retain
+its complement. This one placement matches or improves every
+request time, assuming independent data and a common deadline
+within each request. It yields an exact integer test for all
+deadlines. A balanced randomized placement gives a sharp
+minimax mean. The split design still wins on an all-route
+deadline, but little in mean service on the selected geometry.
+
 ## When parity cannot hide an activation bit
 
 [Proof](../notes/core/when-parity-cannot-hide-an-activation-bit.pdf) · [TeX](../notes/core/when-parity-cannot-hide-an-activation-bit.tex) ·
