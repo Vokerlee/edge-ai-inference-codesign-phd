@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## One byte before four-bit quantization
+
+[Proof](results.md#column-multiplicities-and-one-pass-activation-quantization) · [Peak rule](../literature/papers/2022-dettmers-llm-int8.md)
+
+Two balanced rank-eleven sign matrices have 1024 columns, identical
+row histograms and the same eleven sign decisions as output format.
+The input is binary16 and the peak sets a four-bit step by exact
+ratio rounding. For one matrix, 8000 bits suffice with unrestricted
+coding. For the other, at least 9472 bits are necessary even with
+adaptive reads. If the peak arrives in advance, eleven 14-bit
+accumulators plus the peak suffice in both cases. This separates
+state budgets without assuming fast histogram coding.
+
 ## One contrast bit per plane
 
 [Argument](results.md#a-bounded-replay-store-for-a-normalized-decision) · [Packed and pooled streams](https://github.com/Vokerlee/tensor-inference-experiments/blob/0cf400920ec55e75de1bec5e93d94ffd2431c9e7/reports/statistics/2026-12-30-range-replay/README.md)

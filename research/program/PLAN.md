@@ -6,18 +6,18 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can an ordinary linear contraction forget its input if activation quantization uses a peak that is still growing?
-- **Known.** [Precision slack](history/V4.md#v4-044), [replay](history/V2.md#v2-231) and [word service](history/V5.md#v5-056) change a special gate. The open issue is relevance to normal matrix execution.
-- **Next.** Compare all attainable peak completions at one matrix output. Look for an exact criterion involving the weight columns, an alternative using early partial sums and a failure of a rank-only prediction.
-- **Stop.** A receiver-dependent bound with a testable consequence for stored weights, or withdrawal if an ordinary linear summary suffices. No new gate variants.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Does one byte of retained state per original input suffice for an exact low-bit convolution when the scale arrives late?
+- **Known.** [Column labels](history/V1.md#v1-081) set a storage law on sign matrices. [Trained filters](history/V3.md#v3-040) are neither sign matrices nor independent random columns.
+- **Next.** Predict whether two unvisited spatial taps can reveal every earlier label through the final byte. Check every tap order on the pinned banks and compare advance peak delivery.
+- **Stop.** A verified lower bound for the stated program class, or a record of which prediction fails. Do not select only successful rows or layers after seeing the result.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | A binary gate can expose counts. | Matrix contraction. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Column labels price a late peak. | Restricted alphabets. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Replay trades local bits for reads. | Unrestricted placement. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Whole-layer grouping reverses a choice. | Measured quality. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Whole-layer grouping reverses a choice. | Trained byte receiver. |
 | [V4 · Originality](ASSESSMENT.md#v4) | One-bit margin retains the exponent. | Read access. |
 | [V5 · Application](ASSESSMENT.md#v5) | Linked pages fit the original log. | Deployed reader. |
 

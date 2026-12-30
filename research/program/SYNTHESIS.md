@@ -12,6 +12,9 @@ Each section links a general claim to a proof or a specific comparison.
 Stop at the first level that answers the question. Follow a link to
 challenge a premise, recover a number or test a change of scope.
 
+A late peak makes [column identities](history/V1.md#v1-081) visible
+at the sign of a product. Their entropy sets a memory law even with
+adaptive reads. Announcing the peak in advance removes the obstruction.
 [A graph-derived threshold](history/V1.md#v1-079) can still reveal
 individual counts in the interval reachable by its remaining inputs.
 [One projected output](history/V2.md#v2-230) suffices to expose them.

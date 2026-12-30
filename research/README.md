@@ -4,6 +4,8 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Column labels](results.md#column-multiplicities-and-one-pass-activation-quantization)
+can separate two [equal-rank layers](applications.md#one-byte-before-four-bit-quantization).
 [The graph can compute the threshold](results.md#the-storage-cost-of-a-centre-computed-by-the-graph)
 that determines [one-pass storage](applications.md#the-price-of-replacing-a-square-root).
 [Projection size](applications.md#one-scalar-or-a-broad-normalized-projection)

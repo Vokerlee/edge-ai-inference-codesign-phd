@@ -30,9 +30,11 @@ for both favorable and unfavorable revisions.
 
 ## V1
 
-**Answer.** At a [centre computed by the graph](history/V1.md#v1-079),
-one-pass memory can reach histogram order through [one bit](history/V1.md#v1-080)
-even with adaptive reads. For [strips](history/V1.md#v1-076) local
+**Answer.** With enough peak tests, [column entropy](history/V1.md#v1-081)
+gives the leading memory cost of one-pass quantization for sign
+matrices. [Centring](history/V1.md#v1-079) can expose counts through
+[one bit](history/V1.md#v1-080). Both allow adaptive reads.
+For [strips](history/V1.md#v1-076) local
 access costs ten returns against nine with pairing even allowing
 extra products and [rounding](history/V2.md#v2-225) in a fixed program.
 [Eliminating a return](history/V1.md#v1-077) prices shared accumulation
@@ -51,10 +53,10 @@ and [retiling](history/V1.md#v1-055) can reverse a claim based on
 one implementation. See [the controls](history/V1.md) for the other
 information, ordering and width results.
 
-**Missing.** The strip proof fixes tiling. The binary decision proof
-allows the separation from the threshold to shrink.
+**Missing.** The peak law assumes enough distinguishable levels.
+The strip proof fixes tiling. Exact decisions need no fixed margin.
 
-**Reviewed through.** [V1-080](history/V1.md#v1-080).
+**Reviewed through.** [V1-081](history/V1.md#v1-081).
 
 ## V2
 

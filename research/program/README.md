@@ -9,6 +9,9 @@ derivation collections remain reference material, not required startup reading.
 
 ### Does a final sum remove the individual branches?
 
+[Repeated columns](history/V1.md#v1-081) can reduce the state needed
+for a late quantization step even when the real rank does not change.
+
 [Attainable means](history/V1.md#v1-079) separate one-pass costs
 for centred statistics. The [fused law](history/V2.md#v2-230) relates
 them to the number of centred products even with the statistic hidden.
