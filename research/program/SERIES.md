@@ -58,7 +58,7 @@ The [centred image](history/V2.md#v2-230) prices fusion and
 [partial replay](history/V2.md#v2-231) trades retained bits for reads.
 [Scale tags](history/V2.md#v2-232) can shorten a broadcast.
 [Pooling](history/V2.md#v2-233), [scales](history/V3.md#v3-043) and [reach](history/V2.md#v2-234) affect [shared errors](history/V2.md#v2-235).
-[Pair graphs](history/V2.md#v2-238) price split reads and coding.
+[Pairs](history/V2.md#v2-238) price coding. [Routing](history/V2.md#v2-239) prices region length.
 
 **Basis.** The [complete decision](derivations/mixing-strip-requests.md)
 links [weight access](history/V3.md#v3-040),

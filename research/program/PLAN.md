@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does the pair decision extend to routed sets of activation packets?
-- **Known.** [Pair graphs](history/V2.md#v2-238) separate two independently useful capabilities from their combination. A route can choose several regions before attention.
-- **Next.** Derive a sharp capacity and bank count for a fixed quota from each store. Test the assumption of a complete request family and the strongest software placement. Use the actual operator boundary to decide what requires measurement.
-- **Stop.** A criterion beyond pairs with a matching program and explicit alternatives, or an obstruction that prevents transfer. No inference speed claim from capacity alone.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a service bound survive if the compiler sees all attention scores before selecting addresses?
+- **Known.** [The region proof](history/V2.md#v2-239) uses a common read schedule for queries sharing a mean. Waiting for the individual rows defeats its concentrated witness.
+- **Next.** Decide whether distributed scores and integer rounding can force the same reads for a single fixed query, including practical code classes. Compare with a legitimate compressed statistic. State exactly where the reduction fails.
+- **Stop.** A sufficient condition with a constructive test or a counterprogram. Then reassess the series, including simultaneous key placement, before any transfer run.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Bank coloring prices a pair. | Receiver. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Split reads and XOR can need each other. | Routed sets. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Bank coloring prices a pair. | Fused reads. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Odd region length changes service. | Score-aware reads. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | One shift works at six. | Range versus cost. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
 | [V5 · Application](ASSESSMENT.md#v5) | The trained shift wins at 512 bytes. | Earlier inverse. |

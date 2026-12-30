@@ -68,7 +68,7 @@ can need [wider fields](history/V2.md#v2-228).
 [Replay](history/V2.md#v2-231) and [scale tags](history/V2.md#v2-232) reduce it.
 [Pooling](history/V2.md#v2-233), [alignment](history/V2.md#v2-234),
 [joins](history/V2.md#v2-235), [reuse](history/V2.md#v2-236) and [feedback](history/V2.md#v2-237) price bits.
-[Late pairs](history/V2.md#v2-238) turn the same cut into an exact bank assignment.
+[Pairs](history/V2.md#v2-238) price banks. [Routes](history/V2.md#v2-239) price word alignment.
 
 **Basis.** [Information loss](../results.md#distortion-under-limited-early-memory),
 [scale timing](../results.md#scale-choice-across-a-stream-boundary),
@@ -80,9 +80,9 @@ and [deadlines](../results.md#one-output-deadline) can prevent it.
 [Representation](SERIES.md#representation), [history](history/V2.md)
 and [design](derivations/graph-to-precision-design.md) give controls.
 
-**Missing.** What changes for larger routed sets?
+**Missing.** Do fine scores remove the read bound?
 
-**Reviewed through.** [V2-238](history/V2.md#v2-238).
+**Reviewed through.** [V2-239](history/V2.md#v2-239).
 
 ## V3
 
