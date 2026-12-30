@@ -8,6 +8,24 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## When two reduction chunks stop fitting
+
+[Tiling law](results.md#the-exact-tiling-cost-of-two-changing-activation-scales)
+
+For 448 full-rank inputs in two 256-byte chunks, consider a change of
+one group by a factor of two at signed eight-bit radius 127. Two
+chunks fail precisely when the smaller group has 65 to 127 members.
+Rare changes permit copies and balanced groups permit separation.
+At a split of 336 and 112, widening each chunk to 262, allowing
+a scale boundary inside a chunk or adding a third chunk all restore
+feasibility. A smaller code radius can also remove the obstruction
+by absorbing a power of two, at a possible quality cost.
+
+These are predictions for an exact arithmetic model. Test the group
+patterns and downstream error before choosing a device change.
+An ordinary per-chunk quantizer may beat a more finely grouped
+shift-only design on quality even when it cannot reproduce its codes.
+
 ## Exchange the streams before the product
 
 [Support bound](results.md#the-price-of-mixing-stationary-matrix-results)

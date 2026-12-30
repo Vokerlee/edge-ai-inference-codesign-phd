@@ -31,6 +31,9 @@ also exposes where independent block selection can avoid storing full
 replicas. [Two decoder images](history/V2.md#v2-217) bound the output
 dependencies that rank leaves unpriced. Input routing can eliminate
 the need for a dense recovery map when the graph permits the exchange.
+With scalar recovery per partial vector, [an exact tiling law](history/V1.md#v1-068)
+permits arbitrary routing and still charges for the smallest overflow.
+Increasing the affected group can first require and then release a chunk.
 
 ## When does adapting the range help?
 

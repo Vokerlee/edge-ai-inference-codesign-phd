@@ -30,8 +30,8 @@ for both favorable and unfavorable revisions.
 
 ## V1
 
-**Answer.** [A stationary panel](history/V1.md#v1-067) trades vector work,
-copies, sums and weight changes. [Adaptive range](history/V1.md#v1-066)
+**Answer.** [Two scales](history/V1.md#v1-068) give an exact tiling law.
+[Stationarity](history/V1.md#v1-067) trades copies, sums and weight changes. [Adaptive range](history/V1.md#v1-066)
 prices state. [Joint range](history/V1.md#v1-065) can fix width.
 [Joint rounding](history/V1.md#v1-064) beats [sums](history/V1.md#v1-063).
 [Row balance](history/V1.md#v1-062) and [uniform gain](history/V1.md#v1-061)
@@ -56,7 +56,7 @@ orders, products and release.
 **Missing.** Bound the gain still available in a trained graph
 under a realistic observation and issue budget.
 
-**Reviewed through.** [V1-067](history/V1.md#v1-067).
+**Reviewed through.** [V1-068](history/V1.md#v1-068).
 
 ## V2
 

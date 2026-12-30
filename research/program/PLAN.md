@@ -6,18 +6,18 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can two ordinary reduction chunks serve a projection with changing group scales even when the program can retile and permute the inputs?
-- **Known.** [The exchange](../applications.md#exchange-the-streams-before-the-product) defeats a fixed-slot lower bound. Restrict recovery to a common scale per returned vector and addition of partial sums in output order. Permit input reassignment and copies in either chunk.
-- **Next.** Derive an occupancy condition for two scale groups. Include uneven group sizes, duplicated inputs and the strongest ordinary rearrangement. Identify a falsifiable choice on the retained TinyViT weights.
-- **Stop.** Require a general construction or obstruction under free reassignment. Return to the cumulative questions before any transfer check.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Does the exact tiling obstruction occur on trained projections and does removing it help the consumer?
+- **Known.** [Two chunks](../applications.md#when-two-reduction-chunks-stop-fitting) can fail at intermediate group sizes despite arbitrary input placement. [Output support](../results.md#the-price-of-mixing-stationary-matrix-results) depends on decoder access. A structural gap alone cannot justify a device.
+- **Next.** On the two retained TinyViT value matrices, check rank, observed shift patterns and downstream error against independent per-chunk scales with free static pairing. Freeze the prediction before checking. Count matrix input capacity separately from issue time.
+- **Stop.** A missing pair limits the application to a domain guarantee. Reject an accuracy argument if the ordinary control ties or wins. Keep the general theorem either way.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | A stationary exchange is tight. | Establish practical reach. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Routing can replace dense recovery. | Price movable chunks. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Independent test missed. Broadcast separates. | Assess downstream utility. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Two-scale tiling is exact. | Establish practical reach. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Routing and scale count interact. | Check consumer impact. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | The RGB prediction missed. | Test scale routing. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Four joint returns can replace six. | Check transfer. |
 | [V5 · Application](ASSESSMENT.md#v5) | Graph cuts can price two scales. | Validate full service. |
 

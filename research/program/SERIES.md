@@ -10,11 +10,12 @@ condition is necessary but does not itself give priority or authorize work.
 
 **Status.** consolidated
 
-**Conclusion.** [Decoder support](history/V2.md#v2-217) can force routing even
-at sufficient [stationary width](history/V1.md#v1-067). [Broadcast](history/V2.md#v2-216) limits joint answers.
-The price depends on what readers can distinguish together. [Adaptive range](history/V1.md#v1-066)
-can make a prefix larger than a finished packet. [Joint returns](history/V4.md#v4-038)
-can replace six separate results by exactly four. The [trained count](history/V3.md#v3-038)
+**Conclusion.** [Tiling](history/V1.md#v1-068) prices two scales under free routing.
+[Decoder support](history/V2.md#v2-217) can force routing at sufficient
+[width](history/V1.md#v1-067). [Broadcast](history/V2.md#v2-216) limits joint answers.
+[Adaptive range](history/V1.md#v1-066)
+can enlarge a prefix. [Joint returns](history/V4.md#v4-038)
+can replace six sums by four. The [trained count](history/V3.md#v3-038)
 leaves three independent sums open. [Joint range](history/V1.md#v1-065)
 can fix the last bit. [Joint rounding](history/V1.md#v1-064)
 can beat [sums](history/V1.md#v1-063). On trained weights both
@@ -23,7 +24,7 @@ can fail to reduce traffic.
 [Score access](history/V3.md#v3-035) changes [repair](history/V1.md#v1-061).
 [Reader triples](history/V1.md#v1-057) can force a bank move despite
 all pairs fitting. The [routing law](../results.md#routing-and-retention)
-prices arbitrary binary queries on independent blocks.
+prices binary queries.
 [Early observations](../results.md#score-observations) cost work.
 [Limited reads](history/V1.md#v1-032) can require more state than
 the source. See [earlier information bounds](history/V1.md).

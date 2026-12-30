@@ -9,6 +9,10 @@ derivation collections remain reference material, not required startup reading.
 
 ### What can replace a second weight preparation?
 
+[The tiling condition](../results.md#the-exact-tiling-cost-of-two-changing-activation-scales)
+connects the code range and group sizes to the number of partial vectors.
+It holds even if the program can reassign every input slot.
+
 [The stationary argument](../results.md#stationary-matrix-weights-under-live-activation-scales)
 links the family of scales, common activation paths, result count and
 vector operations. A lower bound survives final rounding. A short

@@ -7,7 +7,11 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
-### Can one resident matrix serve all activation scales?
+### When does a change of activation scale cost another matrix issue?
+
+[The two-scale tiling law](research/results.md#the-exact-tiling-cost-of-two-changing-activation-scales)
+shows why intermediate group sizes can exhaust a fixed input width.
+The comparison already allows channel reordering and duplication.
 
 [The stationary test](research/results.md#stationary-matrix-weights-under-live-activation-scales)
 uses dependencies between columns to decide whether changing activation
