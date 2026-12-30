@@ -1,4 +1,4 @@
-# 8c9ae51ac28ab6e125322d38dadafe712497f646
+# 4278aadb2504e419f9f89ec5d66c4435e66cf3cb
 reports/2026-11-23-decoder-feedback.md	precision/case-formats-1.md
 reports/2026-11-23-paired-precision.md	precision/case-scaling-1.md
 reports/2026-11-23-spatial-feedback.md	precision/case-rounding-1.md
@@ -178,7 +178,7 @@ reports/statistics/2026-12-26-taesd-shared-input	memory/foundation-windows.md
 reports/statistics/2026-12-27-dense-operands	convolution/application-all.md
 reports/statistics/2026-12-27-ordered-join	schedule/foundation-all.md
 reports/statistics/2026-12-27-paired-spatial	convolution/application-all.md
-reports/statistics/2026-12-27-residual-finish	convolution/application-all.md
+reports/statistics/2026-12-27-residual-finish	convolution/application-delivery.md
 reports/statistics/2026-12-27-score-phase	attention/application-all.md
 reports/statistics/2026-12-27-sd15-grouped	schedule/application-sd15.md
 reports/statistics/2026-12-27-side-record	schedule/foundation-all.md
@@ -186,10 +186,11 @@ reports/statistics/2026-12-27-tied-receiver	convolution/application-all.md
 reports/statistics/2026-12-27-winograd-carry	convolution/application-all.md
 reports/statistics/2026-12-30-column-packets	attention/application-all.md
 reports/statistics/2026-12-30-group-residual	attention/application-all.md
+reports/statistics/2026-12-30-inward-reductions	convolution/application-delivery.md
 reports/statistics/2026-12-30-joint-broadcast	convolution/application-broadcast.md
 reports/statistics/2026-12-30-rgb-returns	matrix/foundation-all.md
 reports/statistics/2026-12-30-scale-tiling	attention/application-all.md
-reports/statistics/2026-12-30-staged-service	convolution/application-all.md
+reports/statistics/2026-12-30-staged-service	convolution/application-delivery.md
 reports/statistics/2026-12-30-swin2sr-broadcast	convolution/application-all.md
 reports/statistics/2026-12-30-tile-bounds	attention/application-all.md
 reports/statistics/2026-12-30-tinyvit-return	attention/application-all.md

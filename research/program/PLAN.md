@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Does moving the output path replace both serial recoding and the data tag for the two readers?
-- **Known.** [The last-bit obstruction](../results.md#when-recoding-cannot-replace-the-last-bit) applies to an ordinary chain. A split array can observe both sums but may need new transport, alignment or two different schedules.
-- **Next.** Compare an early tap and two inward reductions at fixed ports. Price changed skew, delivery, weight loading and buffering. Derive when the staged convolution schedule can be used without assuming that a change in ordering is free.
-- **Stop.** Count the additional paths and controls. A lower bound specific to the serial interface does not exclude retiming. Return to the cumulative defense questions.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a shared physical activation imply shared algebraic work after local quantization?
+- **Known.** [The path](../applications.md#two-inward-reductions-on-one-return-port) delivers the scheduled words. The strongest comparison still treats patches as independent. Actual image neighborhoods share inputs.
+- **Next.** Derive the reachable span of overlapping activation codes under fixed observations of a local range selector. Decide when independent-block bounds apply to a continuous image. Test common scales and correlated peaks as controls.
+- **Stop.** A statement for affine readers cannot by itself justify a final-code claim or a deployment decision. Specify the exact compiler freedom and numerical assumptions before another run.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Recoding has a width floor. | Allow a different path. |
-| [V2 · Unity](ASSESSMENT.md#v2) | One adder supports two readers. | Price changes in delivery. |
+| [V2 · Unity](ASSESSMENT.md#v2) | One path serves two readers. | Explain physical overlap. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Scale fit predicted, quality missed. | Compare final quality. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Two banks change the catalogue. | Check competing realizations. |
-| [V5 · Application](ASSESSMENT.md#v5) | Changing the path may save state. | Close the service argument. |
+| [V5 · Application](ASSESSMENT.md#v5) | Two arms meet the handoff. | Check a continuous source. |
 
 ## From a fixed issue count to a device choice
 

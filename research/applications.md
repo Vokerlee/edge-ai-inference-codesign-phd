@@ -8,6 +8,22 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Two inward reductions on one return port
+
+[Design](results.md#choosing-the-matrix-cut-from-the-readers) · [Hosted control and exact checks](https://github.com/Vokerlee/tensor-inference-experiments/blob/4278aadb2504e419f9f89ec5d66c4435e66cf3cb/reports/statistics/2026-12-30-inward-reductions/README.md) ·
+[Original schedule](#retiled-spatial-service)
+
+Two 128-row reductions meet in a common column stage. Select one sum
+with two binary gains or two spatial residues. At one cell per tick,
+128 reduction ticks, 127 horizontal ticks and two endpoint ticks give
+the required 257. One 256-row chain needs 383 before its endpoint.
+With two contexts both write margins reach one tick. Removing the
+weight skew overwrites an active coefficient. The checker reproduces
+the parent trace and separately exercises four panels with exact dots
+and folds. The independent staged finish is unchanged. This design
+needs matching partials at the center and separate coefficient links.
+No serial impossibility, actual clock or network-level gain transfers.
+
 ## When an extra stage costs more than a bit
 
 [Width and recoding proof](results.md#when-recoding-cannot-replace-the-last-bit) · [Single boundary](applications.md#one-matrix-boundary-for-two-readers)

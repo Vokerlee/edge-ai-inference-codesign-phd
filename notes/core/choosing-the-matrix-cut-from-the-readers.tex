@@ -1,0 +1,297 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\title{Choosing the matrix cut from the readers\\
+\large A common issue path for changing scales and spatial transforms}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Consider an edge inference engine that performs a reduction over
+$K$ input channels for each of $O$ output columns. Two subgraphs
+can impose different requirements on the same reduction. A
+projection with changing activation scales needs one weighted sum
+of two groups. A transformed convolution may need to recover both
+group sums separately. We derive a fixed cut for a family of
+such requests and check whether it can deliver a result on time.
+
+\section{Moving the meeting point}
+
+With one ordinary serial chain, retaining the first sum during the
+remaining additions costs information. For the mixed convolution
+panel one bit can remain necessary even with arbitrary recoding
+between successive additions~\cite{last}. This conclusion assumes
+the first result has no other path to the output.
+
+Simply tapping the first half gives an early result. With a
+gap of $g$ ticks, one issue per tick and an aligned consumer, a
+literal FIFO holding one 16-bit field per column uses $2Og$ bytes.
+For $O=g=128$ this is 32768 bytes. Compression or an earlier
+consumer changes that price. Instead send the two reductions
+toward the same output row.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,
+ arm/.style={draw,minimum width=3.65cm,minimum height=0.88cm,align=center},
+ every node/.style={font=\small}]
+\node[arm] (a) at (0,1.52) {Upper arm\\$h$ rows};
+\node[arm] (b) at (0,-1.52) {Lower arm\\$K-h$ rows};
+\node[arm,fill=black!6] (j) at (0,0) {Column endpoints};
+\draw[->] (-3.15,1.52) node[left,align=right]{Bytes and\\weights} -- (a);
+\draw[->] (-3.15,-1.52) node[left,align=right]{Bytes and\\weights} -- (b);
+\draw[->] (a) -- node[right]{$x$} (j);
+\draw[->] (b) -- node[right]{$y$} (j);
+\node[draw,align=center,minimum height=0.88cm] (z) at (4.4,0)
+ {Align columns\\one word each};
+\draw[->] (j) -- (z);
+\node[align=center] at (4.4,1.45) {Projection mode\\$g_x x + g_y y$};
+\node[align=center] at (4.4,-1.45) {Spatial mode\\$(x\bmod m,\,y\bmod m)$};
+\end{tikzpicture}
+\end{center}
+Each arm receives different input bytes. A common per-issue mode
+selects one of the two readers. The upper and lower halves of a
+256-byte input still total 256 bytes. The topology exposes two
+raw partials per column at the center. This additional internal
+connection is the resource replacing recoding along the chain.
+
+\newpage
+\section{Synthesis from a family of demands}
+
+Suppose request $i$ needs two separately formed dot products of
+lengths $a_i\ge b_i>0$. Each dot must be assigned intact to an
+arm. The compiler may exchange the arms, permute the inputs and
+pad with zeros. Let $h$ denote the longer arm. Each registered
+multiply and add takes one tick, operands move one column per
+tick, and the endpoints take $e$ ticks including any common
+padding. Column numbering starts at zero.
+
+\begin{theorem}
+With a deadline $D$ from issue to an aligned word in every
+column, the feasible integer cuts are precisely
+\[
+  \max\{\lceil K/2\rceil,\max_i a_i\}
+     \ \le h\le\
+  \min\{K-\max_i b_i,\ D-(O-1)-e\}.
+\]
+Within the stated delay-line layout, the smallest feasible
+$h$ simultaneously minimizes latency, input skew storage and
+the unmatched delay of partials at the center.
+\end{theorem}
+
+\begin{proof}
+The larger demand cannot exceed the longer arm. Even the smaller
+demand must fit the shorter arm, so the two size tests are
+necessary. Assigning the larger to the longer arm suffices.
+In a given arm count the rows $r$ from its outside toward the
+center. Issue $t$ supplies cell $(r,c)$ at $t+r+c$. Thus the
+last column of the longer arm cannot deliver before
+$t+h+O-1+e$. Delay the shorter partial by $2h-K$ ticks,
+join the two values and delay the endpoint word of column $c$
+by $O-1-c$. This attains the deadline bound at full throughput.
+One input stream requires
+\[
+           S(h)=\binom h2+\binom{K-h}2
+\]
+byte delays. Increasing $h$ by one adds $2h-K+1$ delays.
+The other two quantities are also nondecreasing.
+\end{proof}
+
+The two maxima may be forced by different graphs. At $K=256$
+a $(144,80)$ demand and a $(128,128)$ demand each fit separately
+with a loose deadline. Together they require $h\ge144$ and
+$h\le128$. Increasing the total size to 272 suffices if the
+operand port also grows and the deadline permits $h=144$.
+Changing the assignment, issuing an extra chunk or making the cut
+programmable are different alternatives. This example does not
+rule out a program that changes the dot products themselves.
+
+\paragraph{The selected cut.}
+Use $O=128$, $K=256$, $e=2$, $D=257$. The projection pairs
+two 112-term groups~\cite{scale}. Each convolution pair needs
+two 128-term dots~\cite{lines}. The only common cut is 128.
+The deadline also rules out a longer arm on its own.
+
+\newpage
+\section{Can weights arrive without interrupting the issues?}
+
+Every cell holds two coefficient bytes, one per alternating
+weight panel. A panel of $K O$ bytes is used for $B$ consecutive
+issues. A separate $K$-byte stream injects one column of weights
+per tick during the $O$ ticks before a new panel. It uses the
+same row delays and eastward step as the activations. The
+column at injection position $s$ can be any column $c$ of the
+panel, provided it is routed to its own destination.
+
+\begin{lemma}
+For an indefinite sequence of distinct full panels at this
+bandwidth, the minimum sweep length is $B=O$. With two
+contexts the stated path attains it. The two tight local
+write margins are $B-O+1$ and one tick.
+\end{lemma}
+\begin{proof}
+The source needs $O$ ticks per full panel, so sustained use
+requires $B\ge O$. Let $T$ be the first logical issue of a
+new panel. Subtract the cell skew $r+c$ from all times. In
+that local clock the events for its weight slot are
+\[
+\begin{array}{ll}
+ T-B-1       & \text{last use two panels earlier},\\
+ T-O+s       & \text{new write},\quad 0\le s<O,\\
+ T           & \text{first new use}.
+\end{array}
+\]
+The two gaps are $B-O+s+1$ and $O-s$. Both are positive.
+Consecutive sweeps use opposite slots. One active slot can
+be read while the other is written. Panel loads do not overlap
+at the source. These conditions suffice at every cell.
+\end{proof}
+
+For $s=c$ the physical write is at $T-O+r+2c$. Omitting the
+row delay on the load stream can overwrite an old coefficient
+while it is still needed. With only one context the old last
+use is $T-1$ in the local clock, too late for this schedule.
+A different memory interface may allow a simultaneous exchange.
+
+\section{Endpoint functions}
+
+Use signed byte codes of magnitude at most 127. Each 128-term
+partial has magnitude at most 2064512. In projection mode take
+$g_x,g_y\in\{1,2\}$, independently selected for that issue.
+Both shifted partials and their sum fit a signed 32-bit word.
+The gains must be available at the corresponding column when
+the partials meet. This mode does not estimate activation scales.
+
+In spatial mode let $m=65535$. For each partial $z$ separately
+write $z=65536q+r$ with $0\le r<65536$. Compute $v=q+r$
+in the first stage. Since $-32\le q\le31$, one conditional
+addition or subtraction of $m$ in the second stage yields
+$z\bmod m$. Pack two 16-bit fields. The subsequent inverse
+uses the signed direct range and odd-modulus arithmetic
+of~\cite{lines}. Neither mode requires an output wider than
+32 bits. The two-stage latency is an assumption on these
+endpoint operations, not a frequency estimate.
+
+\newpage
+\section{Joining a full schedule}
+
+The preceding derivation concerns group sizes and rate.
+It becomes an execution claim only after the join to its
+producer and consumer is checked. The schedule of~\cite{banks}
+uses 26 pairs of transformed dots for each independent
+$4\times4$ output block. It sweeps $B=128$ blocks per weight
+panel. Its register stages assume five vector lanes at each
+end, one 256-byte local argument access and a separate 256-byte
+weight stream, a 512-byte matrix return and a 128-byte final
+sink per active tick. The two local stores each fit 2 MiB.
+A 64 MiB source holds the independent inputs and weights.
+
+Keep the same pairs, tile order and bank addresses. Each issue
+now emits its two assigned residues in the same word at offset
+$128+127+2=257$. The internal reduction order changes no
+integer dot, and $B=O$ preserves all weight launches. Thus the
+incoming and outgoing streams have exactly the identities and
+times required by the original stores. No new permutation is
+necessary. In contrast, with the same hop rule a 256-row serial
+chain needs $256+127=383$ ticks even before its endpoint.
+The original stipulated delay alone did not establish the
+physical path.
+
+\paragraph{Independent checks.}
+The recorded replay~\cite{run} repeats the parent schedule and
+compares its output file byte for byte. Four consecutive panels
+then exercise both slots twice, over 512 issues. Each of the
+16777216 products contributes to a dot checked against direct
+integer evaluation. All 4129025 signed values of the specified
+partial envelope pass the fold test. Without the row delay for
+weights, at relative tick 128 the last row of the first arm in
+column zero sees panel 2 instead of panel 0. Both write margins
+reach one tick in the proposed program.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Delay and link data at the selected cut & Bytes\\
+\midrule
+Row delays, activation and weight streams together & 32512\\
+Horizontal links, both streams & 65024\\
+Vertical partial links strictly between cells & 130048\\
+Column alignment after the join & 32512\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two weight contexts already appear in the earlier memory
+budget. The table excludes control and endpoint registers.
+For example two 32-bit incoming registers and two 32-bit
+intermediates per column would add 2048 bytes. A final
+registered word adds 512 bytes if it is not already counted
+at the consumer. These quantities exclude connections and
+their timing. Two separate 32-bit inputs at each endpoint
+replace the serial tag path, so the tag comparison alone
+does not determine the cheaper design.
+
+\newpage
+\section{What the comparison permits}
+
+For the archived $N=12288$ independent blocks the established
+finish~\cite{banks} at $B=128$ is unchanged:
+\[
+      26N+3862+52B = 330006
+          \ <\ 27N = 331776 .
+\]
+The right side is an issue lower bound on the ordinary
+staged linear program, assigning it one issue per tick and
+free overhead. There is also a separate real lower bound
+at the same prepared panel under a full channel rank
+condition~\cite{pooled}. The 1770-tick difference is not a
+measured speedup. Losing slightly over half a percent of clock
+frequency could remove the time comparison. The unrestricted
+fused lower bound of 276480 for this instance cannot establish
+a lead, and a continuous image does not supply independent
+patches by default.
+
+For changing activation scales, the same join implements
+the specified two-group arithmetic without replicating
+panel coefficients. Earlier comparisons~\cite{scale} show that
+resident variants can tie the number of issues. Neither the
+compiler dispatch time nor the accuracy of selecting those
+scales is implied by the spatial schedule. The common design
+result is a feasible cut, loading rule and endpoint interface
+for two different reader contracts.
+
+\paragraph{What would change the design.}
+A target with two independently available partials already
+provides the essential connection. On such a target the
+remaining decision is whether the terminal operations and
+return alignment fit the service budget. Conversely a target
+with a fixed serial reduction and no early exit must retain
+the information required by its reader. Extra storage is
+one way to do so. The restrictions of that topology cannot
+be used to exclude the inward design.
+
+\begin{thebibliography}{6}
+\bibitem{last} Core note 183, \emph{When recoding cannot replace
+the last bit}. Ordinary additions and repeated recoding.
+\bibitem{scale} Core note 178, \emph{A scale change inside an
+integer accumulator}. Group sizes, gains and resident variants.
+\bibitem{lines} Core note 140, \emph{Choosing the second convolution
+transform after the first}. Input forms and residue decoding.
+\bibitem{banks} Core note 141, \emph{Recycling two banks between
+tile and panel orders}. Store allocation and cold schedule.
+\bibitem{run} \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/4278aadb2504e419f9f89ec5d66c4435e66cf3cb/reports/statistics/2026-12-30-inward-reductions/README.md}{Two inward reductions on one matrix return}.
+Recorded replay, parent digest, controls and reproducible commands.
+\bibitem{pooled} Core note 145, \emph{Pricing a shared matrix port
+without channel quotas}. Real same-panel competitor.
+\end{thebibliography}
+\end{document}

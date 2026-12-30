@@ -4,6 +4,11 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Two inward reductions](applications.md#two-inward-reductions-on-one-return-port)
+connect the scale and spatial readers through one issue path. The
+[cut and timing rule](results.md#choosing-the-matrix-cut-from-the-readers)
+includes alternating weights, link delays and the scheduled handoff.
+
 [Tiling](results.md#the-exact-tiling-cost-of-two-changing-activation-scales)
 prices a change of activation scale when the receiver adds partial vectors.
 [Four groups](applications.md#four-moving-groups-in-a-value-projection)

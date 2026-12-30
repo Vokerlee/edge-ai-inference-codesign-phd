@@ -7,6 +7,15 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+### How can the graph determine the matrix path?
+
+[Choose a cut from the readers](research/results.md#choosing-the-matrix-cut-from-the-readers)
+and check [its actual delivery](research/applications.md#two-inward-reductions-on-one-return-port).
+Two inward reductions serve changing scales and separate spatial
+results. A serial width limit no longer applies after moving the
+meeting point. The current spatial comparison requires independent
+requests or a proof that a shared source preserves the obligation.
+
 ### When does a change of activation scale cost another matrix issue?
 
 [The two-scale tiling law](research/results.md#the-exact-tiling-cost-of-two-changing-activation-scales)

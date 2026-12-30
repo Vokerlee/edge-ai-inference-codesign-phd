@@ -158,6 +158,7 @@ Step 180 converts mask diversity into visits and live storage. An ordering contr
 Step 181 replaces full column rank by a small-support certificate on selected output tiles.
 Step 182 derives the exact extra width for two spatial residues with a fixed suffix adder and freely paired convolution terms.
 Step 183 derives when repeated recoding can replace width, and proves that a single bit can survive arbitrary recoding between ordinary products.
+Step 184 derives a common cut from two readers and verifies a one-hop realization of the scheduled spatial handoff.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -429,6 +430,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 181. [When output tiles can share a scale obstruction](core/when-output-tiles-can-share-a-scale-obstruction.pdf) · [TeX](core/when-output-tiles-can-share-a-scale-obstruction.tex) | Local independence preserves the mask cover. Multiply bank choices across certified output subsets only for shared inputs and gains. |
 | 182. [Two spatial residues through one ordinary adder](core/two-spatial-residues-through-one-ordinary-adder.pdf) · [TeX](core/two-spatial-residues-through-one-ordinary-adder.tex) | A 32-bit chain needs two extra bits in the worst case after pairing. A bad order costs three. The binary scale reader needs none. |
 | 183. [When recoding cannot replace the last bit](core/when-recoding-cannot-replace-the-last-bit.pdf) · [TeX](core/when-recoding-cannot-replace-the-last-bit.tex) | Exact capacity and optimal cuts on independent intervals. On the coupled panel one bit suffices with eight internal cuts. Zero fails even after every product. |
+| 184. [Choosing the matrix cut from the readers](core/choosing-the-matrix-cut-from-the-readers.pdf) · [TeX](core/choosing-the-matrix-cut-from-the-readers.tex) | A family of two-dot readers sets a feasible interval of cuts. Two inward arms realize the required timing with separate weight links. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
