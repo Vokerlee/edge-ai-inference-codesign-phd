@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the downstream matrices themselves certify whether unequal activation precision can reduce storage while matching every error bound of a uniform code?
-- **Known.** [Independent packets](../results.md#when-a-common-reconstruction-costs-an-extra-bit) reduce the full-box problem to scalar interval sizes when each row reads each packet at most once.
-- **Next.** Derive a test using mixtures of normalized row magnitudes. Compare arbitrary finite alphabets, integer bit allocations and a uniform reference. Identify which certificate is achievable under grouping.
-- **Stop.** Require a concrete separation or an impossibility result. Do not select a tolerance from measured gains or assume independent activation ranges on a trained network.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Does a trained projection justify different precision settings per input channel under the same row guarantees as a uniform four-bit code?
+- **Known.** [Row balance](../results.md#when-a-mixture-of-output-rows-rules-out-bit-savings) can exclude savings. A fractional direction alone cannot guarantee a smaller packet.
+- **Next.** On the six frozen TinyViT QKV weight matrices compare exact certificates for shared groups with verified channel assignments. Include an explicit payload boundary and archive failed decisions.
+- **Stop.** Accept an inconclusive gap. Do not change the weights, tune tolerances or infer accuracy or device speed from a storage certificate.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | A uniform relative gain can cost the full span. | Certify bit savings at fixed absolute error. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Balancing rows can rule out bit savings. | Test trained weights. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Row incidence can make scalar coding optimal. | Test multiple trained readers. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | A shared correction helps selectively. | Bound remaining quality loss. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |

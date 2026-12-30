@@ -30,8 +30,8 @@ for both favorable and unfavorable revisions.
 
 ## V1
 
-**Answer.** The required observations depend on the receiver
-and on when it becomes known. In a real linear model a
+**Answer.** [Row balance](history/V1.md#v1-062) can exclude bit
+savings under a uniform code's worst row errors. In a real linear model a
 [uniform fraction of recoverable gain](history/V1.md#v1-061)
 requires the same observation span as exact correction.
 At a matrix issue, [joint support](history/V1.md#v1-060)
@@ -54,7 +54,7 @@ orders, products and release.
 **Missing.** Bound the gain still available in a trained graph
 under a realistic observation and issue budget.
 
-**Reviewed through.** [V1-061](history/V1.md#v1-061).
+**Reviewed through.** [V1-062](history/V1.md#v1-062).
 
 ## V2
 

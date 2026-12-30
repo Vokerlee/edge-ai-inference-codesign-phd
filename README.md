@@ -65,6 +65,11 @@ sum is omitted, refining the rest can increase the worst final error.
 [A one-byte comparison](research/applications.md#one-byte-before-a-difference)
 identifies when changing weights or moving a sum changes the choice.
 
+[A test on the weights](research/results.md#when-a-mixture-of-output-rows-rules-out-bit-savings)
+can rule out unequal precision as a way to save storage while
+preserving every row's worst error. The test prices the supported
+formats and the channels that must share one setting.
+
 [What to retain before a choice](research/results.md#when-a-common-reconstruction-costs-an-extra-bit)
 can sometimes be decided exactly. If each requested affine row
 uses at most one coordinate per independently encoded packet, fixed
