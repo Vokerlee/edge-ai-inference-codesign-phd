@@ -15,6 +15,8 @@ Two inward reductions serve changing scales and separate spatial
 results. A serial width limit no longer applies after moving the
 meeting point. [Local quantization](research/results.md#how-local-quantization-changes-spatial-reuse)
 can preserve the full affine obligation even on a continuous image.
+[Exact clipped outputs](research/applications.md#when-clipping-preserves-the-overlap-bound)
+still imply it for seven filter banks in the designed residual.
 
 ### When does a change of activation scale cost another matrix issue?
 

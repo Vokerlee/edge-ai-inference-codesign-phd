@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the last integer codes still force the independent linear map on one shared image?
-- **Known.** [The overlap argument](../results.md#how-local-quantization-changes-spatial-reuse) lifts affine equalities. A rounded residual generally hides different numerators. Earlier pinning assumed freely selectable patch coordinates.
-- **Next.** Use disjoint physical changes that preserve the scale map and probe both sides of rounding boundaries. Test sufficient conditions on saved row margins. Keep the same tied skip and final rounding.
-- **Stop.** Retain failed rows and distinguish exact integer requirements from fractional, tolerant or data-dependent programs. Do not select an easier receiver after looking at individual filters.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Must the scale map that removes reuse be prescribed, or can an accuracy requirement force it?
+- **Known.** [The shared image](../results.md#how-local-quantization-changes-spatial-reuse) and [final codes](../results.md#identifying-overlapping-patches-through-final-residual-codes) use a specified local peak rule. A different scale policy may avoid the hard map.
+- **Next.** Derive a minimax requirement from a finite code range. Allow clipping and choices based on the entire input. Decide whether all optimal selectors face the same overlap obstruction, and test when a common scale returns.
+- **Stop.** Separate activation error, final-code identity and the time to run the selector. Reassess the cumulative defense answers before any further check.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | A shared source can span all inputs. | Test final rounding. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Peak selection sets linear reuse. | Price the shared source. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Exact codes can expose overlap. | Allow different input programs. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Scale maps set linear reuse. | Derive the map from accuracy. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Scale fit predicted, quality missed. | Compare final quality. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Two banks change the catalogue. | Check competing realizations. |
 | [V5 · Application](ASSESSMENT.md#v5) | Two arms meet the handoff. | Check a continuous source. |
