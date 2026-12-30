@@ -14,6 +14,7 @@ derivation collections remain reference material, not required startup reading.
 [sufficient write service](history/V5.md#v5-060). The
 [interval test](history/V1.md#v1-090) derives a panel order and
 identifies which inverse terms can move ahead of that constraint.
+[Two placements](history/V5.md#v5-062) exchange private memory and traffic.
 For storage, begin with [what a consumer needs](history/V3.md#v3-046).
 Then test [common inputs](history/V1.md#v1-087),
 [replacement encoders](history/V2.md#v2-242) and the

@@ -7,6 +7,19 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Where to finish a spatial inverse at a given port width
+
+[Proof](../notes/core/where-to-finish-a-spatial-inverse-at-a-given-port-width.pdf) · [TeX](../notes/core/where-to-finish-a-spatial-inverse-at-a-given-port-width.tex) ·
+[Replay](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/076486b1c9c87125280dd73530173281ab83a0de/reports/statistics/2026-12-31-interval-return/README.md) · [Application](applications.md#one-return-word-per-column) · [Construction](results.md#when-every-interval-bound-can-be-met-by-one-matrix-stream)
+
+In the independent field model any three of the paired events span
+the four pixels. At service c words per lane and event from one half
+to two, the optimal retained costs are max(8−6c, 4−2c) for arbitrary
+records and max(8−6c, 4) for finished pixels. At or below two thirds,
+both costs agree. The graph supplies the order. The physical replay
+tests the programs at one word. It does not assume that trained
+filters realize all independent pairs.
+
 ## When every interval bound can be met by one matrix stream
 
 [Proof](../notes/core/when-every-interval-bound-can-be-met-by-one-matrix-stream.pdf) · [TeX](../notes/core/when-every-interval-bound-can-be-met-by-one-matrix-stream.tex) ·

@@ -92,10 +92,10 @@ sizes the second bank exactly. Forwarding or half-word addresses can
 remove the need for that bank. All meet the revised
 [scale-dispatch comparison](history/V2.md#v2-226) without extra
 weight arithmetic. For [shared returns](history/V5.md#v5-055),
-changing order can replace a return store growing with area by two
-slots. Even then a transfer price can favor computing products twice.
+reordering can reduce area-sized storage to two slots.
+Recomputation can still pay.
 [Packed replay](history/V5.md#v5-056) can use inline links.
-[Masks](history/V5.md#v5-057) and [alignment](history/V5.md#v5-058) price replay. [Two dots](history/V5.md#v5-059) can need [one shift](history/V3.md#v3-045). [Narrow writes](history/V5.md#v5-060) motivate an [early inverse](history/V1.md#v1-090).
+[Masks](history/V5.md#v5-057) and [alignment](history/V5.md#v5-058) price replay. [Two dots](history/V5.md#v5-059) can need [one shift](history/V3.md#v3-045). [Narrow writes](history/V5.md#v5-060) motivate an [early inverse](history/V1.md#v1-090) with [private ports](history/V5.md#v5-062).
 
 **Basis.** [Inward arms](history/V5.md#v5-050) support
 [strip](history/V5.md#v5-052) and [image](history/V5.md#v5-053)

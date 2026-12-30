@@ -1,0 +1,221 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{Where to finish a spatial inverse at a given port width}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+A small private memory can exchange a burst of wide matrix returns
+for a steady sequence of narrower terms. The receiver can combine
+those terms or insist on finished pixels. We calculate the price
+of this choice, then check whether the resulting schedules still
+work when the register ports, transpose and last byte are charged.
+
+\section{A comparison with fixed products}
+Use the eight paired events of the integer square inverse~\cite{interval}
+in any order. The four pixels $e_0,e_1,e_2,e_3$ are the coordinate
+vectors in clockwise order. A central event $C_j$ supplies a vector in
+$\operatorname{span}(D_j,e_j)$, where the $D_j$ are the columns of
+\[
+ \begin{pmatrix}
+ 1& 1& 1& 1\\
+ 1&-1&-1& 1\\
+ 1&-1& 1&-1\\
+ 1& 1&-1&-1
+ \end{pmatrix}.
+\]
+An edge event $E_j$ supplies a vector in
+$\operatorname{span}(e_j,e_{j+1\bmod4})$.
+The sum of the eight contributions gives the four pixels.
+For the converse every pair of coefficients ranges freely over
+an odd prime field. Require arbitrary independent successive
+groups of such outputs. Each group has the same number of lanes
+(tile and output column pairs). Each event takes all lanes before
+the next event starts. The producer may change the event order
+between groups but must respect this grouping.
+
+Give the link $c$ field words per lane and event, with rational
+capacities realized by parallel lanes in sufficient multiples.
+Count the peak number of retained field words per lane after an
+event. The messages use a fixed calendar and the sink has no
+other input. A finite drain is allowed. Compare any exact code
+with the more restrictive rule that each transmitted word is a
+finished pixel in a fixed position, with no side channel.
+
+\begin{theorem}
+For $\tfrac12\le c\le2$ the least retained sizes, over event orders
+and encodings in their respective classes, are
+\[
+ b_{\rm coded}(c)=
+ \begin{cases}
+  8-6c,&\tfrac12\le c\le1,\\
+  4-2c,&1\le c\le2,
+ \end{cases}
+ \qquad
+ b_{\rm pixel}(c)=\max\{4,8-6c\}.
+\]
+No fixed storage supports arbitrarily many groups at $c<1/2$.
+Thus the freedom to send partial results first reduces storage
+when $c>2/3$. For narrower sustainable ports finished pixels
+already attain this storage bound if their order can change.
+\end{theorem}
+
+\paragraph{Lower bounds.}
+Each complete group supplies four independent answers, proving the
+rate floor. Any three events span all four directions. Three edges
+cover all vertices, and three central events include three coordinate
+directions and a dense vector. Two edges cover at least three pixels
+and a center supplies a dense vector. For two centers and one edge
+there are either three corner coordinates or the centers lie at the
+ends of this edge. In the latter case the two $D_j$ restricted to
+the opposite edge have determinant $\pm2$.
+
+Take the last three events of one group and the first three of
+the next. Their independent outputs require eight words per lane.
+The link sends at most $6c$ and the remaining state must cover
+the difference. The last and first single events give $4-2c$.
+For finished pixels no word of the current group can be sent by
+the third event: a missing center can still change every pixel.
+So the full four dimensions must then remain at the source.
+These counts allow arbitrary mixing of lanes in the retained state.
+
+\paragraph{Attaining the pixel curve.}
+Use the order
+\[
+       C_0,C_2,C_1,C_3,E_0,E_1,E_2,E_3 .
+\]
+Until step three this takes two, then three, then four coordinates.
+After the two opposite centers, coordinates one and three of the
+partial sum agree. From step three onward keep a partial sum for
+each pixel that has not been sent. The first, second and final two
+pixels become available at steps six, seven and eight.
+For $1/2\le c\le2/3$ send $c$ words per lane from step six for
+as long as needed, with the last fractional batch padded. This is
+possible by striping whole pixels over lanes: one pixel per lane is
+ready at step six, two by step seven and four by step eight. The
+tail ends before step six of the next group. After its step $j$,
+$1\le j\le5$, at most $[4-(3+j)c]_+$ words from the previous group
+remain per lane, where $[x]_+=\max(0,x)$. Adding
+$\min(j+1,4)$ for the current group gives a peak of $8-6c$
+at $j=3$. For $c\ge2/3$ the same program can use the $2/3$ rate.
+This construction concerns aggregate state across lanes, without
+a fixed register per coordinate per lane.
+
+\paragraph{Attaining the coded curve.}
+Alternate $C_j,E_j$ clockwise. Every consecutive pair within the
+group spans three directions. An interval of length $t$ within a
+group has dimension at most $\min(t+1,4)$. A complete intervening
+group contributes no positive deficit. Each prefix or suffix has
+maximum deficit $\max(2-c,4-3c)$, and taking two such ends
+dominates the internal intervals. The simultaneous construction
+of~\cite{interval} attains this bound. Equivalently, stripe lanes
+between the five-word pixel solution at $c=1/2$, the two-word
+partial inverse at $c=1$, and the zero-state direct pair at $c=2$.
+This proves the claim. \hfill$\square$
+
+\begin{center}
+\begin{tikzpicture}[x=4.4cm,y=.69cm]
+\draw[->] (.38,0)--(2.2,0) node[right]{$c$};
+\draw[->] (.42,-.07)--(.42,5.6) node[above]{words};
+\foreach \x/\s in {.5/{1/2},.66667/{2/3},1/{1},1.5/{3/2},2/{2}}{
+  \draw (\x,0)--(\x,-.12) node[below]{$\s$};}
+\foreach \y in {1,2,3,4,5}{
+ \draw[gray!40] (.42,\y)--(2,\y);
+ \node[left] at (.42,\y){$\y$};}
+\draw[very thick,blue!60!black] (.5,5)--(1,2)--(2,0);
+\draw[thick,dashed] (.5,5)--(.66667,4)--(2,4);
+\node[above] at (1.45,4){finished pixels};
+\node[above right,blue!60!black] at (1.17,1.63){arbitrary records};
+\fill (1,4) circle(1.7pt);
+\fill[blue!60!black] (1,2) circle(1.7pt);
+\end{tikzpicture}
+
+Minimum retained state at the producer in the independent field model.
+The two dots indicate the tested service rate.
+\end{center}
+
+\section{Charging the actual layer}
+
+In the integer implementation, take the residue modulo $65535$ and
+lift at the final spatial output. The three endpoint constructions
+still work by ordinary addition and modular halving. On independent
+residues the field argument also applies componentwise over the
+four prime factors. To compare \emph{bit} capacities one must use
+the actual $\log_2(65535)$ in the converse. At $c=1$ the coded bound
+in~\cite{interval} rounds to 64 KiB for 128 tiles by 128 channels.
+For the pixel-only rule, four independent residues per lane through
+step three similarly require at least
+$\lceil4\cdot128^2\log_2(65535)/8\rceil=131072$ bytes.
+
+The tested operator uses a signed 17+15 bit split. Its bounded,
+correlated products allow the programs above, but the free-input
+lower bounds no longer establish minimality. The archived replay
+uses the clockwise order in \emph{both} implementations at $c=1$.
+For the full inverse the last center completes one right pixel,
+the last edge allows the second, and the next two panels release
+the two left pixels. Keep the earlier tail and the new partial
+results in four words. The alternative order in the theorem serves
+the weaker ports.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Resource or timing~\cite{replay} & Partial & Finished pixels\\
+\midrule
+Private state (KiB) &64&128\\
+Bytes per private read or write &512&1024\\
+Result writes (MiB)&32&16\\
+Result reservation including state (KiB)&704&512\\
+First result write (tick)&2740&3382\\
+First result gather (tick)&3764&3894\\
+End of final byte write (exclusive tick)&134851&134981\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two paths have one 256-byte local return per tick. The private
+read and write use distinct, single-port parity banks. Changing the
+order costs no new weight panels. The extra eight or ten pipeline
+ticks, respectively, and the tail are included. The two schedules
+deliver exactly the same 8,388,608 bytes as direct convolution on
+the same quantized squares. They preserve the archived activation
+rule, including the scale tag and final rounding. The largest
+spatial magnitude bound on ten banks is 16,518. Only one bank
+is replayed through the full layer.
+
+The original full-word stream~\cite{baseline} used 134,715 ticks
+at 512 bytes per tick. At 256 bytes its writes alone need 262,144
+ticks. Both new schedules beat the issue floor of 147,456 ticks
+for a strip requiring nine issues per four sites. This is a
+comparison of layer calendars at fixed model clock. The reversal
+disappears if dense scratch reads and writes must serialize at one
+access per tick, or if the converter serves only 128 entries per
+tick on this trace. The partial path minimizes neither the total
+result reservation nor the number of bytes written. It is the
+choice for a tighter \emph{private} port. Smaller payloads at the
+same private width would require another encoding.
+
+\begin{thebibliography}{3}
+\bibitem{interval}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/d549aea7/notes/core/when-every-interval-bound-can-be-met-by-one-matrix-stream.tex}{When every interval bound can be met by one matrix stream}.
+Subgroup construction, paired coordinates and two-word update.
+\bibitem{baseline}
+\href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/2132a3c7caf28e83819ffea6aeda3c103c91432e/reports/statistics/2026-12-30-square-service/README.md}{Cold square control}. Scale rule, baseline layer and delivery assumptions.
+\bibitem{replay}
+\href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/076486b1c9c87125280dd73530173281ab83a0de/reports/statistics/2026-12-31-interval-return/README.md}{Ordered partial and complete inverse replay}. Frozen predictions,
+range checks, data and checker for the timing table and adverse cases.
+The two storage curves are derived here.
+\end{thebibliography}
+\end{document}

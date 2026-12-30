@@ -140,8 +140,8 @@ The [history](history/V4.md) retains the prior reductions and limits.
 
 ## V5
 
-**Answer.** [Raw reuse and split addresses](history/V5.md#v5-054)
-save a third of the local weight bytes and beat
+**Answer.** [Reuse and split addresses](history/V5.md#v5-054)
+save a third of local weight bytes and beat
 [two specified programs](history/V2.md#v2-226). Rigid records
 need exactly 214 secondary words without forwarding.
 [Shared dilations](history/V5.md#v5-055) can trade raster storage
@@ -149,7 +149,7 @@ for two live slots. [Byte links](history/V5.md#v5-056) price replay.
 [Masks](history/V5.md#v5-057) and [alignment](history/V5.md#v5-058) price replay.
 [Pair coding](history/V5.md#v5-059) by [one trained shift](history/V3.md#v3-045)
 beats a linear issue floor. [Port width](history/V5.md#v5-060) can reverse the choice.
-[Read deadlines](history/V5.md#v5-061) and average service differ.
+[Deadlines](history/V5.md#v5-061) differ from means. [Partial inversion](history/V5.md#v5-062) trades scratch for writes.
 
 **Basis.** The [two arms](history/V5.md#v5-050), [local exact program](history/V1.md#v1-076),
 [paired transform](history/V5.md#v5-052) and [dense path](history/V5.md#v5-053)
@@ -159,6 +159,6 @@ connect the compiler decision to delivery through the sink.
 change the comparator. See [Service](SERIES.md#service) and
 [history](history/V5.md) for prior controls.
 
-**Missing.** Can the inverse meet the return calendar?
+**Missing.** Minimum writes?
 
-**Reviewed through.** [V5-061](history/V5.md#v5-061).
+**Reviewed through.** [V5-062](history/V5.md#v5-062).

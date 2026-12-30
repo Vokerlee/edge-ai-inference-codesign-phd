@@ -223,6 +223,7 @@ Step 245 prices early control before one activation record serves several masked
 Step 246 prices early local addresses for a gather and a matrix sum.
 Step 247 derives the exact early width for eliminating matrix directions in a centered two-bit product.
 Step 248 derives one streaming encoder that attains the interval memory bounds simultaneously.
+Step 249 derives the storage price of moving a spatial inverse and checks the layer calendar.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -559,6 +560,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 246. [How early addresses change the price of a matrix reduction](core/how-early-addresses-change-the-price-of-a-matrix-reduction.pdf) · [TeX](core/how-early-addresses-change-the-price-of-a-matrix-reduction.tex) | Arbitrary address partitions and unrestricted records give a sharp control versus storage law at balanced widths. |
 | 247. [How many early bits remove a matrix direction](core/how-many-early-bits-remove-a-matrix-direction.pdf) · [TeX](core/how-many-early-bits-remove-a-matrix-direction.tex) | A sign plane can save nothing. Relative orientation removes d dimensions with 2d+1 bits even when the two sign products are needed separately within the allowed rank range. |
 | 248. [When every interval bound can be met by one matrix stream](core/when-every-interval-bound-can-be-met-by-one-matrix-stream.pdf) · [TeX](core/when-every-interval-bound-can-be-met-by-one-matrix-stream.tex) | Retain directions that merge with the near future. A two-register schedule moves part of a paired Winograd inverse across the return port. |
+| 249. [Where to finish a spatial inverse at a given port width](core/where-to-finish-a-spatial-inverse-at-a-given-port-width.pdf) · [TeX](core/where-to-finish-a-spatial-inverse-at-a-given-port-width.tex) | At one word per return, private state falls from four to two words when the receiver can finish the transform. Both programs preserve every output byte. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
