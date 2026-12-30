@@ -12,6 +12,7 @@ Each section links a general claim to a proof or a specific comparison.
 Stop at the first level that answers the question. Follow a link to
 challenge a premise, recover a number or test a change of scope.
 
+[Affine joins](history/V2.md#v2-235) can reverse a local error comparison. A lower bound must survive any legal fusion.
 A late peak makes [column identities](history/V1.md#v1-081) visible
 at the sign of a product. Their entropy sets a memory law even with
 adaptive reads. [Ten trained banks](history/V3.md#v3-042) exclude

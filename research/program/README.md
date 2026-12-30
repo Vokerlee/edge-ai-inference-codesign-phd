@@ -9,6 +9,8 @@ derivation collections remain reference material, not required startup reading.
 
 ### Does a final sum remove the individual branches?
 
+[Affine joins](history/V2.md#v2-235) give an exact price for a shared interface and an explicit escape by fusion.
+
 [Repeated columns](history/V1.md#v1-081) can reduce the state needed
 for a late quantization step even when the real rank does not change.
 [Trained convolutions](history/V3.md#v3-042) retain this sensitivity
