@@ -202,8 +202,9 @@ hide [costs](history/V5.md#v5-033).
 [Cold service](derivations/spatial-decision.md) separates.
 [Masks](history/V5.md#v5-036) can fail.
 [Two blocks](history/V5.md#v5-037) can tie.
-[Late scores](history/V5.md#v5-038) force exchange.
+[Late scores](history/V5.md#v5-038) can force exchange.
+[Grouping](history/V5.md#v5-039) can avoid it.
 
 **Missing.** A supported deployment.
 
-**Reviewed through.** [V5-038](history/V5.md#v5-038).
+**Reviewed through.** [V5-039](history/V5.md#v5-039).

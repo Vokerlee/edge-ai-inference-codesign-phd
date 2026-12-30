@@ -1,0 +1,296 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\abs}[1]{\left|#1\right|}
+\setlength{\emergencystretch}{2em}
+\title{How input placement sets the width of a return group\\
+\large An exact test for shared activations and a delayed comparison}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A matrix unit splits a dot product across two input banks.
+Each side must send its results before a scalar threshold arrives.
+A narrow return field can force communication between the sides
+when each column is handled separately~\cite{link}. But all columns
+read the same input vector. How many fields must be pooled to
+avoid that communication? We derive a group test and give a dense
+integer projection for which an input permutation changes the
+minimum from eight fields to two. For a fixed signed quantizer
+the minimum can fall to one, depending on the quantization step.
+
+\section{A group is a receiver boundary}
+
+Let $A$ be a fixed integer matrix with input rows and output columns.
+An input $x$ has independent coordinates in
+$D=[-127,127]\cap\Z$. The disjoint sets $P,Q$ partition its
+coordinates. A nonempty set $G$ of output columns forms one group.
+Each side $S\in\{P,Q\}$ can inspect all its own inputs and use
+$w\abs{G}$ bits to describe its partial vector
+\[
+  u_S=x_S^{\mathsf T} A_{S,G}, \qquad
+  U_S(G)=\{z^{\mathsf T} A_{S,G}:z\in D^{\abs{S}}\}.
+\]
+Thus $U_S(G)$ is the set of attainable partial vectors.
+Within the group both encoders and the decoder are arbitrary.
+The two sides cannot consult one another~\cite{coding}. The decoder sees
+only these two messages, the fixed program and a late threshold
+$t$. It must output $[(u_P+u_Q)_j\ge t]$ for every $j$ in
+$G$. A single common $t$ can take any integer in the full
+score range, including every individual partial score,
+independently of the inputs. Brackets denote a truth value.
+
+\begin{theorem}
+The group is feasible exactly when
+\begin{equation}\label{cap}
+ \max_{S\in\{P,Q\}} \abs{U_S(G)}\le 2^{w\abs{G}}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Fix the opposite inputs to zero. Any two distinct partial vectors
+differ in at least one coordinate. Choosing the larger value there
+as the common threshold distinguishes the two outputs at that
+coordinate. Hence the local message must distinguish their inputs,
+even if the encoder sees more than the partial vector.
+Conversely each side can index its attainable set. The decoder
+recovers both vectors, adds and compares.
+\end{proof}
+
+Define the required group width as the least possible largest
+group size over all partitions of the columns satisfying
+\eqref{cap}. Column order is unrestricted. A simple upper bound
+comes from forwarding all raw inputs of a side when
+$8\abs{S}\le w\abs{G}$. That solution may duplicate the entire
+projection at the receiver. The constructions below avoid this.
+
+\section{A dense projection with a sharp boundary}
+
+Take 256 inputs, 128 columns, two banks of 128 inputs, and
+$w=16$. This is a split integer mode with 256 input bytes
+and 512 return bytes for the row. The total storage budget
+does not specify which columns can share their fields.
+
+Label the columns by all seven-bit vectors $z$. Use 32 sign
+patterns indexed by subsets $T$ of the seven positions.
+Include the empty set four times, all seven singletons once
+and all 21 pairs once. Pattern $T$ is
+\[
+   s_T(z)=(-1)^{\sum_{i\in T}z_i}.
+\]
+For each of these 32 records put four rows in each bank,
+with respective weights $s_T(z)$ times $1,96,96,96$.
+Repeated patterns refer to different input coordinates.
+All 256 rows are dense. All weights and inputs fit signed bytes.
+
+\begin{theorem}
+For this matrix, keeping the given input placement requires
+width eight. Permitting an arbitrary balanced input placement
+reduces the minimum width to two. Both minima hold with the
+same score and late comparison and arbitrary column grouping.
+\end{theorem}
+
+\begin{proof}
+\emph{One record.}
+Within a bank the record contributes $c_Ts_T(z)$, where
+$c_T=x_0+96(x_1+x_2+x_3)$ for its four inputs. The parenthesized
+sum fills $[-381,381]\cap\Z$. The unit-weight input bridges the
+gaps of length 96. Hence $c_T$ independently fills $[-B,B]\cap\Z$,
+where $B=127(1+3\cdot96)=36703$ and $2B+1=73407>2^{16}$.
+
+\emph{Any seven or fewer columns.}
+On any $g\le7$ distinct labels the sign patterns have rank $g$
+over the reals. To see this, first work over $\F_2$. For a chosen
+label among the $g$, take an affine bit that equals one there.
+For a uniformly chosen linear part, each of the $m=g-1$ other
+labels survives with probability $1/2$. For $m>0$ the constant
+one function keeps all of them. Some choice therefore keeps
+strictly fewer than $m/2$, at most two. Repeat on the survivors
+to keep none. Use a constant one factor if already isolated.
+Multiplying the two bits isolates the chosen label by a polynomial
+of degree at most two, using $z_i^2=z_i$.
+
+Thus the evaluations of the constant, singleton and pair monomials
+have a nonzero $g$-row minor modulo two. The integer determinant
+is odd, so real rank is also $g$. Their real row span equals
+that of the sign patterns since $s_{\{i\}}=1-2z_i$ and
+$s_{\{i,j\}}=(1-2z_i)(1-2z_j)$. Select $g$ independent records,
+vary only these and fix the rest to zero. Their invertible map
+gives at least $73407^g$ distinct vectors. Equation~\eqref{cap}
+excludes every such group, even after reordering columns.
+
+\emph{Groups of eight.}
+Fix four label positions and vary the other three. This partitions
+the columns into 16 groups. On each group the fixed bits give
+known signs, absorbed into the coefficients. The remaining
+patterns are constant, singletons and pairs on three bits.
+Pool the signed coefficients with the same remaining pattern.
+A pool of $m$ records lies in $[-mB,mB]$ and can be transmitted
+with a fixed bias $mB$. The budget per bank is exact for this
+particular field packing:
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Pattern & Pools & Records per pool & Values per pool & Bits per pool\\
+\midrule
+Constant & 1 & $4+4+6=14$ & 1027685 & 20\\
+Singleton & 3 & $1+4=5$ & 367031 & 19\\
+Pair & 3 & 1 & 73407 & 17\\
+\bottomrule
+\end{tabular}
+\end{center}
+The total is $20+3\cdot19+3\cdot17=128$ bits. Signed sums
+recover all eight partials. Even a bank that sees only the
+eight partials can form each pool by summing those partials
+against the corresponding sign pattern and dividing by eight.
+Distinct patterns are orthogonal because flipping one differing
+bit cancels the terms in pairs. This packing proves sufficiency
+without claiming that 128 bits is the minimum code length.
+
+\emph{A different placement.}
+Let $d$ flip four of the seven positions. Pair $z$ with
+$z\mathbin{\oplus}d$, where $\oplus$ is bitwise exclusive or.
+A pattern changes sign precisely when it contains an odd
+number of flipped positions. Four singletons and $4\cdot3$
+pairs do so. Move all eight input rows of these 16 records
+to one bank and the remaining 16 records to the other.
+This is one balanced placement for every pair in the row.
+
+In the unchanged-sign bank the pair of partials has the form
+$(u,u)$, and in the other it is $(v,-v)$. Each bank sends one
+signed integer in its two fields. The magnitude is at most
+$128\cdot96\cdot127<2^{21}$, so 22 bits suffice out of 32.
+The receiver forms $u+v$ and $u-v$ before comparing.
+The input permutation changes neither score.
+
+\emph{One field still fails.}
+For every balanced input partition at least one bank has a
+unit-weight row. That bank also has at least 64 large rows,
+since there are only 64 unit rows in total. For each column,
+absorb signs into the symmetric inputs. Even one unit row and
+64 large rows give a contiguous interval of radius
+$127(1+64\cdot96)$, exceeding the single-field capacity.
+Equation~\eqref{cap} excludes width one.
+\end{proof}
+
+\section{A quantizer known before the issue}
+
+The delayed threshold was useful to derive the group test.
+The placement effect also occurs for a fixed function in a
+graph with no late side input. Let $q$ be a nondecreasing
+integer quantizer with change set
+$\Theta=\{t\in\Z:q(t)\ne q(t-1)\}$ containing zero.
+The receiver now needs exactly $q((u_P+u_Q)_j)$ for each
+column. No comparison outside this contract is required.
+
+\begin{theorem}
+The original placement still requires eight fields per group.
+With free balanced placement, at most two suffice. If the
+thresholds occupy at most three residue classes modulo 96,
+the minimum is one. If at least four classes have a representative
+in $[-772160,772160]$, the minimum is two.
+\end{theorem}
+\begin{proof}
+For the original placement both banks have identical, symmetric
+attainable sets. Given two partial vectors that differ at some
+coordinate, choose the opposite vector to negate the one with
+the larger entry there. The totals are zero and strictly negative.
+The threshold at zero separates them. Thus the group count
+still applies. Both previous upper bounds recover exact scores.
+
+To test a single column under any balanced placement, first
+suppose both banks have unit rows. Both then fill an interval
+of radius at least $127(1+64\cdot96)$. The same cancellation
+argument excludes single fields. Hence one bank must hold all
+64 unit rows and 64 large rows, the other only large rows.
+
+Write the two partials as $a$ and $96k$. Absorbing column
+signs gives every integer in the ranges
+\[
+  \abs{a}\le A_0=127\cdot64(1+96)=788416,
+  \qquad \abs{k}\le K_0=127\cdot128=16256.
+\]
+Sending $k$ fits one field. As $a$ increases, the vector
+$(q(a+96k))_{k=-K_0}^{K_0}$ changes at exactly
+\[
+  E=(\Theta-96[-K_0,K_0]_{\Z})\cap[-A_0+1,A_0]_{\Z},
+  \qquad [l,r]_{\Z}=[l,r]\cap\Z .
+\]
+Monotonicity precludes returns to an earlier vector. Thus
+$1+\abs{E}$ is the exact number of required first messages.
+A distinguishing $k$ proves necessity, and the interval
+index together with $k$ is sufficient.
+
+Each residue contributes at most $\lceil 2A_0/96\rceil$
+boundaries. Three classes fit since $1+3\cdot16426<65536$.
+For any threshold of magnitude at most $96K_0-A_0=772160$,
+its translates cover its entire class in the interval.
+Four such classes require at least $1+4\cdot16425>65536$
+messages. This proves both tests.
+\end{proof}
+
+For the signed byte output
+$q(y)=\max(-128,\min(127,\lfloor y/2^r\rfloor))$ with
+integer $r\ge0$, the result simplifies to the following table.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Required output & Original placement & Best balanced placement\\
+\midrule
+Comparison against a late score & 8 & 2\\
+Signed byte, $0\le r\le4$ & 8 & 2\\
+Signed byte, $r\ge5$ & 8 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $r\le4$ the thresholds $0,2^r,2\cdot2^r,3\cdot2^r$
+are distinct modulo 96. For $r\ge5$ every threshold is
+a multiple of 32. In this case the encoder can simply send
+$\lfloor a/32\rfloor$ and $k$, both signed 16-bit integers.
+The receiver computes the clipped arithmetic shift of
+$\lfloor a/32\rfloor+3k$ by $r-5$ places. The identity
+also holds for negative values with floor rounding.
+The rows of the table specify different numerical contracts.
+No change to the quantizer is needed when comparing placements
+within a row.
+
+\section{What this changes in the design}
+
+For a proposed placement, check for proportional columns within
+each bank. With entries equal up to sign, a pair costs only one
+partial per bank. For a lower bound, look for independent input
+records whose output directions remain independent on a proposed
+group. These are inexpensive certificates in structured cases.
+The general attainable set can still be expensive to enumerate.
+
+The example isolates a competition between input routing and
+output pooling. Changing the input layout is free only if the
+producer can provide it. Two readers of the same stored tensor
+may require different placements. The eight-field construction
+also requires local arithmetic and routing that the two-field
+one avoids. No area, clock rate or speedup follows from the
+field count. The matrix is constructed and has repeated rows.
+The result does not assume this structure in trained weights.
+
+A tolerance on scores, two-way
+communication, a later read or a decoder shared across groups
+changes the test. In particular with all columns pooled one
+bank can simply forward its 1024 raw input bits in its 2048
+return bits. A per-column lower bound cannot establish that an
+entire array requires a link.
+
+\begin{thebibliography}{2}
+\bibitem{link} \textit{How a late reader changes the link between
+matrix halves.} Core note 137. Late-score separation with fixed fields.
+\bibitem{coding} M. Sefidgaran and A. Tchamkerten.
+\textit{On Cooperation in Multi-Terminal Computation and Rate Distortion.}
+\href{https://arxiv.org/abs/1303.0817v2}{arXiv:1303.0817v2},
+Definitions 1--2. The coding model allows a private link and vanishing
+block error. Here the private link is absent and every answer is exact.
+\end{thebibliography}
+\end{document}

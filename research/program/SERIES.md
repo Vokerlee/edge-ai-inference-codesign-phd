@@ -174,7 +174,9 @@ can improve [mixing](history/V2.md#v2-200) yet lose on
 [causality](METHODS.md#when-one-graph-can-represent-another-in-a-device-comparison).
 
 **Defense impact.** [Masks](history/V5.md#v5-036) limit deployment.
-[Two blocks](history/V5.md#v5-037) can tie but [late readers](history/V5.md#v5-038) require exchange.
+[Two blocks](history/V5.md#v5-037) can tie. [Late readers](history/V5.md#v5-038)
+can force exchange with fixed fields. [Pooling](history/V5.md#v5-039)
+or an input permutation can replace that link.
 
 **Limit.** Conservative schedules overprice resources. Archives guided design.
 

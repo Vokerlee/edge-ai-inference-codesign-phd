@@ -7,6 +7,37 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Grouping return fields
+
+[Proof](../notes/core/how-input-placement-sets-the-width-of-a-return-group.pdf) · [TeX](../notes/core/how-input-placement-sets-the-width-of-a-return-group.tex) ·
+[Separate columns](#exchange-before-a-quantized-return)
+
+For a late comparison covering all possible partial scores,
+count the distinct partial **vectors** in each proposed group
+on each side. The two counts must separately fit the two
+messages. The same test applies to a fixed monotone quantizer
+with a transition at zero if the opposite side can cancel
+every partial vector. Scalar counts need not multiply.
+
+A constructed dense 256 × 128 byte matrix has two 128-input
+banks and one 16-bit return field per bank and column. The
+decoder sees only its group. No communication between banks
+is allowed. Arbitrary regrouping of output columns is free.
+
+| Exact output required | Smallest maximum group, original placement | Best balanced input placement |
+|---|---:|---:|
+| Late comparison | 8 | 2 |
+| Signed byte after floor shift by 0–4 bits and clipping | 8 | 2 |
+| Same conversion with shift of at least 5 bits | 8 | 1 |
+
+The two-field layout pairs equal and opposite columns within
+the banks. The one-field layout exploits a common factor of
+the weights in one bank and the threshold spacing. Changing
+placement preserves the exact output within each row. Neither
+placement is free if a shared producer fixes the order.
+This is an existence result with repeated weight patterns.
+It establishes no speedup or prevalence on trained weights.
+
 ## Unknown threshold radius
 
 [Rule and proof](../notes/core/the-price-of-an-unknown-comparison-threshold.pdf) · [TeX](../notes/core/the-price-of-an-unknown-comparison-threshold.tex) ·

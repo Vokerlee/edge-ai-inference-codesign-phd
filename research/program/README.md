@@ -16,6 +16,9 @@ width can force different link directions. Delaying the first
 result can also remove the need for the link.
 [Threshold uncertainty](../results.md#unknown-threshold-radius)
 determines an exact boundary for one bit of local communication.
+[Pooling fields](../results.md#grouping-return-fields) can avoid
+communication. The minimum pooling depends on input placement
+and the quantizer following the projection.
 
 ### Can a final code require two independent returns?
 

@@ -22,6 +22,8 @@ For two blocks the [arrival of the comparison score](results.md#exchange-before-
 can change the minimum local exchange at fixed port width.
 [An interval of late thresholds](results.md#unknown-threshold-radius)
 gives an exact test and a shared decoder.
+[Input placement](results.md#grouping-return-fields) can
+reduce the number of fields that must be decoded together.
 
 [Rounding before normalization](results.md#when-rounded-attention-must-keep-the-entire-value-prefix)
 can require the whole shared value prefix after score fusion,

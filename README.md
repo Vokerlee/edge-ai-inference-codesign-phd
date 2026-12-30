@@ -17,7 +17,9 @@ The proof gives a narrow interface proposal and a competing
 schedule when latency can increase.
 [The threshold rule](research/results.md#unknown-threshold-radius)
 determines when one internal bit suffices, even if the decoder
-never sees it.
+never sees it. [Shared activations](research/results.md#grouping-return-fields)
+can replace a local link with a change of input placement
+and a pair of jointly decoded fields.
 
 ### When do final codes determine a hardware requirement?
 
