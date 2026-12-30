@@ -1,0 +1,295 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+
+\newcommand{\HH}{\mathcal H}
+\title{When one mask bit replaces a column shift\\
+\large A return bound with unrestricted joint decoding}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A linear spatial decoder can be a substantial restriction.
+Counting the bits needed to restore every intermediate product
+can err in the opposite direction if the graph discards most
+products. We exhibit a graph where the final rounded bytes
+alone force the distinction. The receiver can use any nonlinear
+function of all the returns in its column group. Changing the
+time at which one control bit arrives removes the obstruction.
+
+\section{A finite rule for an unknown spatial operation}
+
+Suppose an early computation forms a vector $z$ of integer
+projected samples. The next operation is selected by a
+control value $\lambda$. Its unrounded answer is $D_\lambda z$,
+for a known integer matrix $D_\lambda$. The actual observations
+are final signed bytes with a common late signed bias byte $b$:
+\[
+    F_b(y)=\clip_{[-128,127]}\bigl(\RNE((y+b)/128)\bigr).
+\]
+Here $\RNE$ rounds to nearest even. Assume every tested scalar
+$y$ lies in $[-16020,16020]$. Over the 256 bias values both
+directions of a tie occur, away from saturation. Thus distinct
+integers give different response functions of $b$. A common
+bias is enough, since a difference at one output suffices.
+
+Let $E$ be the set of attainable $z$ and $\HH$ the controls
+remaining possible after a fixed early hint. Every control
+in $\HH$ and every bias must be possible for every $z\in E$.
+Write $D_\HH$ for the vertical stack of the corresponding maps.
+
+\begin{lemma}
+The smallest arbitrary lossless record for this computation
+has exactly $|D_\HH E|$ states. If $E$ is the full integer
+box $[-T,T]^p$ and $D_\HH$ has rank $r$, then for any row basis
+$d_1,\ldots,d_r$ selected from the stack,
+\[
+ (2T+1)^r\le |D_\HH E|\le
+           \prod_{i=1}^{r}(2T\|d_i\|_1+1).
+\]
+In particular full column rank forces the entire source box.
+\end{lemma}
+\begin{proof}
+Two sources with different stacked answers have a common
+continuation distinguishing them by a final byte. Equal stacks
+allow identical records. For the lower bound vary only $r$
+independent columns. For the upper bound store the row basis
+values. Their integer ranges have the stated sizes.
+\end{proof}
+
+This is the finite zero-error version of distinguishing
+inputs by a future computation~\cite{coding}. The unrestricted
+record is only a target. If its sole implementation consists of
+$M$ ordinary issues, with $d$ columns visible together and
+at most $A$ distinct results per column per issue, then
+\[
+                  A^{dM}2^s\ge |D_\HH E|
+                  \tag{1}
+\]
+when $s$ additional state bits survive the cut. Timing,
+addresses or variable message lengths that reveal data must
+be charged too. The inequality alone gives no way to form the
+record by the allowed arithmetic.
+
+\section{A graph where all responses matter}
+
+Consider a pointwise projection from 128 channels to 128
+channels on sixteen sites. Input codes are independent
+integers in $[-6,6]$, with common step one. The projection
+uses fixed integer weights in $[-7,7]$. Partition the sites
+into four disjoint cells of four sites. In one output channel
+write the projected samples in one cell as
+$z_i=\sum_{c=1}^{128} w_c a_{ic}$, $i=0,1,2,3$.
+A late validity mask omits site $k$ and requests
+\[
+                           F_b\Big(\sum_{i\ne k}z_i\Big).
+\]
+Only one answer per cell per column is needed. The same
+$k$ can be used in every cell. Each sum has magnitude at
+most $3\cdot128\cdot6\cdot7=16128$. For the constructed
+weights below it never exceeds 16020. Choosing cells as
+the four parity classes of a $4\times4$ tile makes this
+a $2\times2$ spatial filter at dilation two with a single
+missing tap. Contiguous pooling cells also work.
+Validity masks occur in sparse convolution~\cite{mask}.
+The delayed choice, count of three and fixed output scale
+are model assumptions, not a timing observation from that work.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth, every node/.style={font=\small}]
+\node[draw,rounded corners,align=center] (a) at (0,0) {16 sites\\128 codes each};
+\node[draw,rounded corners,align=center] (p) at (3.4,0) {matrix issues\\before mask};
+\node[draw,rounded corners,align=center] (d) at (7.5,0) {joint receiver\\$d$ columns};
+\node[draw,rounded corners,align=center] (y) at (11,0) {four bytes\\per column};
+\draw[->] (a)--(p);
+\draw[->] (p)--node[above]{returns}(d);
+\draw[->] (d)--(y);
+\draw[->] (7.5,1.2) node[above]{$k$ and bias} --(d);
+\draw[->,dashed] (3.4,1.2) node[above]{optional bit of $k$} --(p);
+\draw[thick,dotted] (5.45,-0.75)--(5.45,0.83);
+\end{tikzpicture}
+\end{center}
+
+Stacking the four possible sums gives $J-I$, where $J$ is the
+four-by-four all-ones matrix. It has eigenvalues $3,-1,-1,-1$.
+Thus every projected sample is distinguishable. With known
+$k$ the rank per cell is only one. With two possible omissions
+it is two. The change concerns the set of future uses, even
+though the executed graph always emits four bytes per column.
+
+\section{A separation on the same final reader}
+
+An ordinary issue delivers one sum of at most 256 signed
+byte products per column. The input field can be any byte
+function of the available data. The postprocessor may mix
+all $M$ results within its group and use arbitrary constants.
+There is no other input-dependent path, no reread and no
+further matrix issue after the mask. Lower bounds even
+allow input fields chosen separately for each column.
+The upper bounds below use common activation fields.
+
+\begin{theorem}
+There are four-bit projection weights for which eight ordinary
+issues cannot suffice, even when up to eight specified columns
+are jointly decoded. An isolated column can require at least ten
+issues. Eight issues suffice with a single midpoint
+shift by 15. Eight ordinary issues suffice instead if the
+first bit of $k$ arrives before issuing. No intermediate dot
+or particular decoding technique is specified by the graph.
+\end{theorem}
+
+\begin{proof}
+\emph{One column.}
+Each product lies between $-128\cdot127$ and $128^2$.
+Hence
+\[
+           A\le 256\cdot128\cdot255+1=8355841<2^{23}
+\]
+even with a nominal 32-bit accumulator. Fixed wraparound or
+a known offset cannot increase this count. Take one unit
+weight and 127 weights equal to seven. Every integer between
+$-5340$ and $5340$ is attainable at each site. Indeed the
+unit-weight channel fills the gaps between consecutive
+multiples of seven. All sixteen sites vary independently.
+Even when decoding all returned words jointly without
+any arithmetic limit, $10681^{16}>2^{9\cdot23}$ proves
+the ten-issue floor. At eight issues the side state must
+supply at least $\lceil16\log_2(10681)-184\rceil=31$
+additional bits.
+
+\noindent\emph{Several columns.}
+For each $d=2,4,8$, partition 128 input channels into $d$
+blocks of $128/d-1$ channels and $d$ remaining singletons.
+In each block use one weight one and the rest seven. Let
+$u_j$ be the resulting scalar in block $j$. For one site
+the output vector in the group is
+\[
+ z=H_d u+e,\qquad
+ H_1=(1),\qquad H_{2d}=\begin{bmatrix} H_d&H_d\\H_d&-H_d\end{bmatrix},
+\]
+where $e$ contains the singleton inputs. This is just a
+fixed signed four-bit weight matrix. It can be repeated or
+permuted across the other groups. Each $u_j$ covers all
+integers in $[-T_d,T_d]$ for $T_d=6(1+7(128/d-2))$.
+Every sample has magnitude at most $dT_d+6\le5226$.
+
+The $e$ box covers every residue class of
+$\mathbb Z^d/H_d\mathbb Z^d$. For any integer target $v$
+take $e=v-H_d\RNE(H_d^{-1}v)$. Each coordinate has magnitude
+at most $d/2\le4$. Since $H_d^TH_d=dI$, the number of
+classes is $|\det H_d|=d^{d/2}$ by the lattice volume
+formula. One representative per class gives disjoint images
+of the full $u$ box. Consequently each site supplies at least
+$[(2T_d+1)\sqrt d]^d$ possible outputs. The table uses
+the sixteenth power for the complete tile, with $d=1$
+from the separate construction.
+
+\begin{center}
+\begin{tabular}{rcrr}
+\toprule
+$d$ & Min. states per site, $d$th root &
+\multicolumn{2}{c}{Issue floors}\\
+\cmidrule(lr){3-4}
+& & ordinary sum & arbitrary 24-bit field\\
+\midrule
+1 & $10681$ & 10 & 9\\
+2 & $5221\sqrt2$ & 9 & 9\\
+4 & $2533\sqrt4$ & 9 & 9\\
+8 & $1189\sqrt8$ & 9 & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, even $1189\sqrt8>2^{23/2}$, so eight ordinary
+issues fail for this eight-column receiver. The last entry
+of eight in the table gives no construction. These examples
+use group-specific banks. The eight-column obstruction
+also applies to any finer subdivision of those same groups.
+
+\noindent\emph{Two ways to reach eight.}
+With no hint, pair projected sites and shift the first
+128-product sum left by 15 before adding the second. Both
+magnitudes fit a signed 15-bit field. The low field gives the
+second sum. Its sign supplies the borrow correction for the
+first, as in~\cite{shift}. Eight issues supply the sixteen
+samples. After the mask, sum the three required values per cell.
+Alternatively the first bit of $k$ leaves two choices. For
+each cell and each remaining choice form the sum of the three
+input codes per channel. This is a signed byte of magnitude
+at most 18. One ordinary issue with the original weights
+forms the corresponding answer before bias. Four cells
+and two choices cost eight issues. With both bits early
+four issues suffice. All three constructions are exact.
+\end{proof}
+
+\section{Consequences for a compiler and an accelerator}
+
+\paragraph{A sharp width for an isolated column.}
+At eight issues with no hint the first example requires
+at least 27 bits per issue at a uniform storage port, since
+$10681^{16}>2^{26\cdot8}$. This is attainable for a
+programmable encoder. Offset each signed sample by 5340 and
+encode two digits in radix 10681. The pair needs 27 bits
+since $10681^2<2^{27}$. An accumulator can multiply its
+first partial sum by this radix, add the second sum and
+then add the fixed offset before storage. Alternatively
+recode after unpacking a shifted word. This prices states,
+not constant multiplication, unpacking or clock time.
+Even an arbitrary 24-bit field cannot sustain eight issues
+in the first three examples. A single early bit instead
+allows the eight ordinary masked results to be stored in
+15 signed bits each.
+
+\paragraph{The relation to transformed convolutions.}
+The same sixteen projected samples can first be transformed
+along both axes by the invertible $B$ of~\cite{shift}.
+A fixed spatial kernel followed by four spatial outputs need
+not reveal those sixteen coordinates. The four possible mask
+continuations do. In particular the proof does not require
+the decoder to expose individual Winograd pairs. The application
+is a conditional spatial reduction after a channel projection.
+It gives no nonlinear lower bound for a single fixed dense
+convolution from the earlier cold schedule.
+
+\paragraph{What can defeat the bound.}
+With free exchange across all 128 columns there is a simple
+counterprogram. Pack two signed codes per channel as
+$a+13a'$ in $[-84,84]$. Issue against an identity matrix
+eight times. A joint decoder recovers the complete input
+and can perform the projection itself. It pays substantial
+arithmetic outside the matrix array. This demonstrates why
+an issue-only bound must specify the receiver. Similarly,
+waiting for the mask is preferable if the deadline permits
+it. A mask available with the input does not justify a
+new accumulator. The result trades early control, surviving
+state and arithmetic capacity. It does not show how often a
+late mask occurs or which circuit is faster.
+
+\begin{thebibliography}{3}
+\bibitem{coding}
+C.-Y. Wang, S. H. Lim and M. Gastpar.
+\href{https://arxiv.org/abs/1504.00553}{Information-theoretic caching:
+Sequential coding for computing}. Coding for future requests.
+Here the alphabet bound uses a worst-case finite record.
+\bibitem{mask}
+J. Uhrig, N. Schneider, L. Schneider, U. Franke, T. Brox
+and A. Geiger.
+\href{https://www.cvlibs.net/publications/Uhrig2017THREEDV.pdf}{Sparsity invariant CNNs}.
+3DV, 2017, equations (2) and (3). Validity gating and propagation.
+\bibitem{shift}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/f2a5732d/notes/core/a-cold-service-bound-for-a-shifted-column.tex}{A cold service bound for a shifted column}.
+Signed extraction and the fixed-filter linear comparison.
+\end{thebibliography}
+\end{document}

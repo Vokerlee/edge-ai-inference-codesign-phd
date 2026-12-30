@@ -38,6 +38,7 @@ cost ten versus nine paired. [Rectangles](history/V1.md#v1-084)
 lose [linearly](history/V1.md#v1-085) within eighteen sites.
 [Shared accumulation](history/V1.md#v1-077) prices return limits.
 [A fused sum](history/V1.md#v1-078) separates affine and nonlinear codes.
+[A late mask](history/V1.md#v1-086) survives joint nonlinear decoding within eight columns.
 
 **Basis.** [The projection proof](history/V1.md#v1-075) carries
 individual byte obstructions through shared decoding. A
@@ -50,9 +51,9 @@ and [retiling](history/V1.md#v1-055) can reverse a claim based on
 one implementation. See [the controls](history/V1.md) for the other
 information, ordering and width results.
 
-**Missing.** [A shift](history/V5.md#v5-060) works. Can a nonlinear decoder recover both sums without it?
+**Missing.** Can addressing replace the retained record?
 
-**Reviewed through.** [V1-085](history/V1.md#v1-085).
+**Reviewed through.** [V1-086](history/V1.md#v1-086).
 
 ## V2
 
@@ -78,7 +79,7 @@ and [deadlines](../results.md#one-output-deadline) can prevent it.
 [Representation](SERIES.md#representation), [history](history/V2.md)
 and [design](derivations/graph-to-precision-design.md) give controls.
 
-**Missing.** Which costs survive a change in tiling?
+**Missing.** How do bank addresses and early coding interact under replay?
 
 **Reviewed through.** [V2-237](history/V2.md#v2-237).
 

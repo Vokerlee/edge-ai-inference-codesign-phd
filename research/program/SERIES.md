@@ -10,7 +10,7 @@ condition is necessary but does not itself give priority or authorize work.
 
 **Status.** consolidated
 
-**Conclusion.** [Moving sensitivity](history/V1.md#v1-083) prices late gates. [Column classes](history/V1.md#v1-081) price peaks and [balance](history/V1.md#v1-082) prices replay.
+**Conclusion.** [Moving gates](history/V1.md#v1-083) price storage. [One mask bit](history/V1.md#v1-086) can replace a shift. [Classes](history/V1.md#v1-081) price peaks and [balance](history/V1.md#v1-082) prices replay.
 [A mean](history/V1.md#v1-079) can expose counts through [one bit](history/V1.md#v1-080)
 unless a [margin](history/V4.md#v4-044) limits them.
 [Rectification](history/V1.md#v1-078) separates affine and general codes.
@@ -22,7 +22,7 @@ leaves three independent sums open. [Joint range](history/V1.md#v1-065)
 can fix the last bit. [Joint rounding](history/V1.md#v1-064)
 can beat [sums](history/V1.md#v1-063). [Sums](history/V3.md#v3-037) and [widths](history/V3.md#v3-036) can fail.
 [Score access](history/V3.md#v3-035) changes [repair](history/V1.md#v1-061).
-[Earlier bounds](history/V1.md) include [routing](../results.md#routing-and-retention).
+[History](history/V1.md) · [Routing](../results.md#routing-and-retention).
 
 **Basis.** [Partial reads and joint error](../results.md#collective-error),
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex),

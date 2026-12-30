@@ -8,6 +8,20 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## A bit of control or a shifted accumulator
+
+[Proof](results.md#when-one-mask-bit-replaces-a-column-shift) · [Mask semantics](../literature/papers/2017-uhrig-validity.md)
+
+In a pointwise projection followed by a spatial reduction,
+first ask when the validity mask arrives. If it is available,
+sum the selected input codes before projection. If only one of
+the two selection bits is available, project both remaining
+sums. If neither bit is ready, the isolated-column example needs
+at least 27 stored bits per issue at eight issues, even for
+an arbitrary encoder. The record fits 27 bits by radix coding.
+This is a conditional graph, not evidence that a specific
+depth pipeline actually delays its mask.
+
 ## When a narrower return reverses the schedule choice
 
 [Schedule](results.md#a-cold-service-bound-for-a-shifted-column) · [Ledger](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/2132a3c7caf28e83819ffea6aeda3c103c91432e/reports/statistics/2026-12-30-square-service/README.md)

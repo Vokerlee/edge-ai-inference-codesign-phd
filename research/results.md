@@ -7,6 +7,23 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When one mask bit replaces a column shift
+
+[Proof](../notes/core/when-one-mask-bit-replaces-a-column-shift.pdf) · [TeX](../notes/core/when-one-mask-bit-replaces-a-column-shift.tex) ·
+[Validity control](../literature/papers/2017-uhrig-validity.md)
+
+A late choice of which of four projected samples to omit
+makes all four distinguishable through a single rounded result
+and the late bias. The rank of the stacked future spatial maps
+bounds the required record on integer boxes. For one column
+a complete tile needs at least ten ordinary byte-dot issues.
+Even joint nonlinear decoding within eight specified columns
+can still require nine. Shifting the partial sum reaches eight.
+There is no demand to deliver particular transformed dots.
+One bit of the choice before issue also permits eight ordinary
+issues. Free mixing of all 128 columns and free recomputation
+can bypass the bound.
+
 ## A cold service bound for a shifted column
 
 [Proof](../notes/core/a-cold-service-bound-for-a-shifted-column.pdf) · [TeX](../notes/core/a-cold-service-bound-for-a-shifted-column.tex) ·
