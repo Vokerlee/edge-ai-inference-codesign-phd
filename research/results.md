@@ -7,6 +7,27 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## The exact tiling cost of two changing activation scales
+
+[Proof](../notes/core/the-exact-tiling-cost-of-two-changing-activation-scales.pdf) · [TeX](../notes/core/the-exact-tiling-cost-of-two-changing-activation-scales.tex) ·
+[Threshold example](applications.md#when-two-reduction-chunks-stop-fitting)
+
+For two public modes and independent weight columns, assign one scalar
+gain per partial vector. The relative change of group scale is a power
+of two. If the code range can absorb it, one byte position per input
+suffices. Otherwise the exact excess is the smallest overflow after
+allocating whole chunks to groups. Double the overflow by selecting
+between copies. This is optimal even against arbitrary reassignment of
+individual positions and nonlinear unary recoding.
+
+In the graph of the two assignments a tree can save one position.
+Splitting vertices by proportional byte differences extracts an affine
+subtree. The exponent of two along its edges forces each saving to use
+a compatible chunk or a member of the other group. Rank deficiency
+weakens the lower bound by at most twice the number of dependent columns.
+The result assumes exact sums, stationary coefficients and a common
+program across output tiles.
+
 ## The price of mixing stationary matrix results
 
 [Proof](../notes/core/the-price-of-mixing-stationary-matrix-results.pdf) · [TeX](../notes/core/the-price-of-mixing-stationary-matrix-results.tex) ·

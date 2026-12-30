@@ -1,0 +1,309 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\val}{\nu_2}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\title{The exact tiling cost of two changing activation scales\\
+\large When arbitrary byte placement cannot save a reduction chunk}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Two activation groups share a projection. Their relative scale can
+change between positions while the weights stay resident. Giving
+each group a separate reduction chunk avoids mixed scales. Alternatively
+the program can duplicate some weights and select the appropriate
+copies through the inputs. We derive when these two ordinary choices,
+used together, are optimal even against arbitrary reassignment of
+the input bytes. A consequence is a nonmonotone dependence on the
+size of the group that changes scale.
+
+\section{A projection with one scale per partial vector}
+
+Let $W=[W_A\ W_B]$ be an integer matrix with $n=A+B$ columns,
+group lengths $A,B$ and entries of magnitude at most seven.
+In public modes $t=0,1$ the required vectors are
+\[
+  y_0 = W_A a+W_B b,\qquad
+  y_1 = W_A a+2^e W_B b,\qquad e\in\{1,2,3,4\}.
+\]
+A common activation scale and fixed nonzero row scales can be removed
+from both sides. Write $q=(a,b)$ and let each integer code range
+from $-Q$ to $Q$, with $1\le Q\le127$. For each coordinate and mode,
+one fixed choice of the other codes must allow that whole range.
+The choice can differ across coordinates. For example, another
+coordinate in the same group may hold its peak fixed.
+
+There are $p$ reduction chunks of $C$ byte positions each. In chunk
+$j$ a stationary signed-byte matrix $V_j$ and a vector of signed-byte
+inputs $f_{jt}$ produce a partial vector. The program can change
+each position's source with the mode. It can copy a code, apply any
+unary function, or use a constant. Its output is
+\[
+   y_t=\sum_{j=1}^p g_{jt} V_j f_{jt}(q)+d_t.
+\]
+The scalar $g_{jt}$ is common to the whole partial vector. The
+offset $d_t$ is public. Accumulation is exact, with no overflow.
+If output rows are tiled, this model shares the input program and
+the partial scales across those tiles. It permits arbitrary input
+routing but no mixing of different output coordinates~\cite{rank,mix}.
+
+Count $K$ physical positions used across the two modes, including
+a position active in just one. This counts resident weight columns
+and input capacity. It does not measure average traffic after gating.
+Assume $n\le pC$. Put
+\[
+ L=\left\lfloor\log_2\left\lfloor\frac{255}{2Q}\right\rfloor\right\rfloor .
+\]
+An affine signed byte that varies with a code has nonzero integer
+slope of magnitude at most $\lfloor255/(2Q)\rfloor$. A repeated
+code can use nonlinear functions, so the slope restriction alone
+does not give a capacity bound.
+
+\newpage
+\section{The tiling law}
+
+Let $x_+=\max(x,0)$ and define
+\[
+ \delta =
+ \begin{cases}
+ 0,&e\le 2L,\\
+ \displaystyle\min_{0\le k\le p,\ k\ {\rm integer}}
+  \left[\pos{A-kC}+\pos{B-(p-k)C}\right],&e>2L .
+ \end{cases}
+\]
+For a given allocation of chunks at most one group overflows because
+$n\le pC$. The excess is the number of its coordinates that will
+need a second slot.
+
+\begin{theorem}
+If $W$ has independent columns, the program exists if and only if
+$n+\delta\le pC$. When it exists the minimum $K$ is $n+\delta$.
+For general $W$ the construction still works when it fits, and any
+program satisfies
+\[
+             K\ \ge\ n+\delta-2(n-\rank W).
+\]
+\end{theorem}
+
+\paragraph{Construction for small scale changes.}
+Choose integers $s,u\in[0,L]$ with $s+u=e$.
+Use stationary columns $W_A$ and $2^s W_B$, gains $2^{-s}$ and
+$1$ in modes zero and one, and inputs $(2^s a,b)$ and $(a,2^u b)$
+respectively. All bytes fit since $2^L Q\le127$ and $2^e\le16$.
+Each channel can go in any chunk. At full rank each coordinate
+must appear, so $n$ positions are necessary.
+
+\paragraph{Construction for larger changes.}
+Use $k$ chunks with gains $(1,1)$ for group $A$ and $p-k$
+chunks with gains $(2^{-e},1)$ for group $B$. Use $W_A$ and
+$2^e W_B$ for their own columns. An excess $A$ coordinate goes
+into two spare positions of the other type, with weight columns
+$2^e w,w$ for its original column $w$. Send its code to the
+first in mode zero and to the second in mode one, zeroing the
+other. For excess $B$ in an $A$ chunk use $w,2^e w$ in that order.
+The two positions need not be adjacent or even in the same chunk.
+They fit precisely when the spare positions can hold twice the
+excess. The largest possible weight magnitude is 112.
+
+\paragraph{Why a lower bound is needed.}
+The placement above fixes most channel identities across modes.
+The comparison program could assign unrelated codes to the same
+position, scatter a code over many weights, and cancel contributions
+from different positions. Counting separate copies in a prescribed
+placement would exclude these alternatives by assumption.
+The next argument counts which positions can actually be shared.
+
+\newpage
+\section{A graph of the two assignments}
+
+Make one vertex for each coordinate in each mode. A position that
+depends on a code in both modes joins its two vertices. If it depends
+on a code in just one mode it attaches only to that vertex. Ignore
+constant contributions and zero gains. Multiple edges are allowed.
+A connected component with $v$ vertices needs at least $v$ positions
+unless it is a tree with no singly attached position. Such a tree
+uses $v-1$. This includes an isolated vertex. Hence
+\[
+  K\ge 2n-T,\qquad
+  T=\text{number of trees without singly attached positions}.
+\]
+Fix a basis of columns of $W$. At most $2(n-\rank W)$ trees contain
+a vertex outside the basis. In every remaining tree the distinct
+column labels are independent. We now show how this restricts
+the sharing that saves one slot in each such tree.
+
+\begin{lemma}
+In a tree on basis labels, each coordinate occurs in both modes.
+There is a nonempty subtree containing both occurrences of all its
+labels, with affine byte functions on both ends of all its edges.
+\end{lemma}
+\begin{proof}
+At vertex $v=(i,t)$ take an arbitrary linear combination of successive
+unit differences in $q_i$ with coefficients summing to one. The
+resulting equation is
+\[
+  s_{it} w_i=\sum_{l\sim v} g_{j(l)t}\,\beta_{vl}\,v_l .
+\]
+Here $s_{i0}=1$, $s_{i1}=1$ on $A$ and $2^e$ on $B$,
+$w_i$ is column $i$ of $W$, $v_l$ is the stationary column
+at position $l$, $j(l)$ is its chunk and $\beta_{vl}$ is the
+chosen combination of byte differences. The same coefficients
+act on all incident edges. They can be chosen independently at
+each vertex, avoiding zero $\beta$ on every edge since the
+functions are nonconstant. The excluded choices lie on finitely
+many proper affine hyperplanes.
+
+Choose nonzero multipliers $h_v$ along the tree, starting at an
+arbitrary root, to cancel each edge in the sum of these equations.
+For edge $l$ between $v=(i,0)$ and $v'=(i',1)$ this means
+\[
+  h_v g_{j(l)0}\beta_{vl}=-h_{v'}g_{j(l)1}\beta_{v'l}.
+\]
+Independence of the labels forces both occurrences of every
+coordinate to be present and $h_{i0}/h_{i1}=-s_{i1}$. In particular
+an isolated basis vertex is impossible.
+
+The product of edge ratios on the unique path between the two
+occurrences is therefore fixed for every admissible choice of
+differences. At either endpoint only one incident factor enters
+this product. Varying the coefficients there shows that its
+$\beta$ is constant, so all unit differences are identical.
+At an internal vertex the ratio of the two path factors is fixed.
+This does not by itself force either factor to be constant.
+
+
+\newpage
+Split each vertex by putting incident edges with proportional
+nonzero lists of unit differences at the same copy. There is one
+copy with constant differences, since the endpoint argument
+applies at every vertex. Each path joining the two occurrences
+of a label stays intact. Indeed it starts and ends at constant
+copies, and its two factors at an internal vertex are proportional
+as functions of the difference coefficients. Proportionality on
+the admissible choices extends to all choices, hence to the lists.
+
+Adding $u$ copies in total makes a forest with $u+1$ components,
+since no edges were added. There are exactly $u$ copies with
+nonconstant differences. Some component therefore contains only
+constant copies. Each such copy retains its path to its other
+occurrence. This proves the claim and avoids assuming all bytes
+of a repeated input are affine.
+\end{proof}
+
+\section{Charging each saving to a chunk or a coordinate}
+
+It suffices to consider rational gains. Once the integer matrices
+and encoders are fixed, exact agreement on the finite domains gives
+a rational linear system for gains and offsets. Rational solutions
+are dense in its real solution space, so any specified zero and
+nonzero pattern of gains can be retained. Choose rational difference
+coefficients as well. Write $\val(x)$ for the exponent of two in a
+nonzero rational $x$, ignoring sign. It adds under multiplication.
+The multipliers $h_v$ can be chosen rational by setting the root
+multiplier to one.
+
+Suppose $e>2L$. Call a chunk low when
+$\val(g_{j1}/g_{j0})\le L$ and high otherwise. A zero gain
+prevents two-sided use, so assign such a chunk to either class.
+On the affine subtree, $\val(\beta_{vl})$ lies in $[0,L]$.
+Writing $H_{it}=\val(h_{it})$, the edge and label equations give
+\[
+  H_{i0}-H_{i'1}
+   =\val(g_{j1}/g_{j0})+\val(\beta_{v'l})-\val(\beta_{vl}),
+  \qquad
+  H_{i0}-H_{i1}=\begin{cases}0&i\in A,\\ e&i\in B.\end{cases}
+\]
+Every tree consisting only of basis labels from $A$ uses a low
+position. Otherwise on the affine subtree each adjacent mode-zero
+potential exceeds its mode-one neighbor. Take a mode-one vertex
+with largest potential. Its neighbor would exceed that maximum,
+although the two modes have equal maxima on the subtree. For
+a tree entirely from $B$, some position must be high. Otherwise
+each mode-zero potential exceeds a neighbor's by at most $2L$,
+contradicting the difference $e$ between the maxima.
+
+With $k$ low chunks the number of basis trees is consequently at most
+\[
+          \min\{n,\ B+kC,\ A+(p-k)C\}.
+\]
+Indeed each tree contains a complete pair. Each tree with a $B$
+label consumes one of $B$ distinct pairs, and the rest each use a
+low position. The other count is symmetric. Adding the excluded
+trees and using $K\ge2n-T$ proves the lower bound. For $e\le2L$
+the simpler bound $K\ge\rank W$ suffices by taking differences.
+
+\newpage
+\section{A prediction that can change the architecture choice}
+
+Consider $n=448$, $p=2$, $C=256$ and $0\le B\le224$, so $B$ is
+the smaller group. For full column rank and $e>2L$ the excess is
+\[
+               \delta=\min\{B,(192-B)_+\}.
+\]
+There are 64 spare positions. Thus two chunks fail precisely for
+$64<B<128$. A rare second scale permits copying all of its inputs.
+A large enough second group leaves at most 64 excess first-group
+inputs to copy. Between those cases even mode-dependent placement
+cannot fit. The following numbers are capacity predictions under
+the stated assumptions.
+
+\begin{center}
+\begin{tabular}{rrrrl}
+\toprule
+$A$&$B$&$\delta$&Required positions&Two 256-byte chunks\\
+\midrule
+384&64&64&512&fit by copying $B$\\
+336&112&80&528&infeasible\\
+320&128&64&512&fit by copying part of $A$\\
+256&192&0&448&fit by separation\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Three ways to change the decision.}
+With $A=336$, $B=112$, a third chunk permits separation.
+For two equally wide chunks the smallest feasible width is
+262 bytes. Indeed one chunk per type needs $448+336-C\le2C$
+near the threshold, while assigning both to the same type still
+fails. At 262 use 262 direct $A$ inputs, then $112+2(336-262)=260$
+positions. Alternatively, split the second 256-byte chunk into
+two independently scaled partial vectors for the remaining 80
+and 112 inputs. That needs another scale boundary and a way to
+combine the two contributions. Its cycle cost is separate.
+
+\paragraph{Precision can remove the boundary.}
+For a factor eight, $Q=63$ gives $L=1$ and the obstruction applies.
+At $Q=31$, $L=2$ and the direct construction fits in 448 positions.
+Even $Q=32$ falls on the obstructed side. The conclusion compares
+exact execution of the selected codes. Whether the shorter code
+preserves the downstream task must be tested separately.
+
+\paragraph{Scope.}
+The result assumes a fixed assignment program per public mode and
+one gain across each whole partial vector. It allows mode-dependent
+routing, without runtime access to any other data for selecting the
+route. It does not exclude changing the weights, mixed-source vector
+arithmetic, different programs by output tile or a tolerable rounding
+error. The copy construction can require wider stored weights than
+the original four-bit coefficients. Counting input positions does
+not certify a speedup or a saving in total memory.
+
+\small
+\begin{thebibliography}{2}
+\bibitem{rank} Core note 174, \textit{Stationary matrix weights under
+live activation scales}. Width with unrestricted affine recovery.
+\bibitem{mix} Core note 175, \textit{The price of mixing stationary
+matrix results}. A stream exchange can defeat fixed placement.
+\end{thebibliography}
+\end{document}
