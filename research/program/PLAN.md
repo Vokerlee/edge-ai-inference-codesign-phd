@@ -6,18 +6,18 @@
 
 ## Current decision
 
-- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Does the joint certificate save retained bits after packing, and what happens to stereo disparity?
-- **Known.** [Delayed sensitivity](history/V1.md#v1-083) motivates [a coupled GRU bound](history/V4.md#v4-045). It is exact for free shifts at one step. The final disparity is a different target.
-- **Next.** On a fixed pretrained stereo decoder and data with ground truth, compare the joint rule to separate bounds and ordinary fixed widths. Include all recurrent uses, metadata, unchanged reset and the smaller raw context.
-- **Stop.** Retain only the claim supported at the tested cut and output. No tolerance selection using the resulting disparity.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a guarantee for one gated update survive reuse of the same context over time?
+- **Known.** [Joint gates](history/V4.md#v4-045) have flat regions at one step. [Stereo](history/V3.md#v3-044) separates local worst error from final mean drift.
+- **Next.** Isolate repeated use from changes in the recurrent features. Derive a sharp horizon law or a counterexample for repeated shifts. Show which conclusions feedback invalidates.
+- **Stop.** A control that rules out adding independent local errors as the explanation. Do not tune the stereo trial.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Moving sensitivity survives fusion. | Trained domain. |
-| [V2 · Unity](ASSESSMENT.md#v2) | A shared interface prices joins. | Fusion freedom. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | A new cut arises in stereo. | Task-level control. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Fusion changes a bound. | Temporal reuse. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Static wins final drift in stereo. | Reuse or feedback. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
 | [V5 · Application](ASSESSMENT.md#v5) | Alignment replaces correction tags. | Joint outputs. |
 
