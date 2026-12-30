@@ -1,5 +1,7 @@
 # 11 — Operator fusion and streaming inference
 
+[Koetter and Médard](../papers/2003-koetter-network-coding.md) choose a common code by satisfying several determinant conditions. For a changing read schedule, first determine which inputs each available record can depend on.
+
 [Dyadic counts](../papers/2004-shrivastava-qdigest.md) and [one-centre costs](../papers/2023-huang-small-dimensional-coresets.md) give controls for online activation summaries. Check which queries remain after the final gate is fused.
 
 [Anderson and Gregg](../papers/2018-anderson-primitive-selection.md)

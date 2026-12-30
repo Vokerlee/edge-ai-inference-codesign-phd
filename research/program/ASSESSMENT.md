@@ -68,6 +68,7 @@ price [width](history/V2.md#v2-228).
 [Pooling](history/V2.md#v2-233), [alignment](history/V2.md#v2-234),
 [joins](history/V2.md#v2-235), [reuse](history/V2.md#v2-236) and [feedback](history/V2.md#v2-237) price bits.
 [Pairs](history/V2.md#v2-238), [routing](history/V2.md#v2-239) and [scores](history/V2.md#v2-240) price reads.
+[Orders](history/V2.md#v2-241) constrain the same early code.
 
 **Basis.** [Information loss](../results.md#distortion-under-limited-early-memory),
 [scale timing](../results.md#scale-choice-across-a-stream-boundary),
@@ -79,9 +80,9 @@ and [deadlines](../results.md#one-output-deadline) can prevent it.
 [Representation](SERIES.md#representation), [history](history/V2.md)
 and [design](derivations/graph-to-precision-design.md) give controls.
 
-**Missing.** Can the average and worst cases favor different designs?
+**Missing.** What if a trained consumer needs only part of each word?
 
-**Reviewed through.** [V2-240](history/V2.md#v2-240).
+**Reviewed through.** [V2-241](history/V2.md#v2-241).
 
 ## V3
 
@@ -109,7 +110,7 @@ needs no guard in its control. [Paired service](history/V3.md#v3-030)
 meets a steady interval. The [history](history/V3.md) preserves
 earlier controls, ties and counterexamples.
 
-**Missing.** Can a simpler code reach fifteen?
+**Missing.** Do trained attention scores force value reads?
 
 **Reviewed through.** [V3-045](history/V3.md#v3-045).
 
@@ -162,6 +163,6 @@ connect the compiler decision to delivery through the sink.
 change the comparator. See [Service](SERIES.md#service) and
 [history](history/V5.md) for prior controls.
 
-**Missing.** Does a second consumption phase change placement?
+**Missing.** Can earlier score information avoid a read in time?
 
 **Reviewed through.** [V5-061](history/V5.md#v5-061).

@@ -8,6 +8,24 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## A shared port changes from activations to weights
+
+[Order test](results.md#which-consumer-orders-need-coded-storage)
+
+Suppose any three of four activation words can be due first. The
+backing store supplies one of these, then switches to weights.
+Three early cells cover two reads now and one later. Store two
+singletons and the XOR of the other two words. If a member of
+the pair is late, read its mate now and retain it. Otherwise
+recover the pair now. No choice of three raw words works. If
+that carry takes another full cell, four raw words fit instead.
+
+With any two due first and two late, the same totals no longer
+suffice with whole cells. Two independently addressable pieces
+per word suffice with two parity equations over a suitable field.
+The decoder and mapping remain costs. Giving software one final
+deadline removes the reason to code.
+
 ## A deadline advantage can be small on average
 
 [Simultaneous bound](results.md#a-port-decision-under-a-read-deadline)
