@@ -7,6 +7,23 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When parity cannot hide an activation bit
+
+[Proof](../notes/core/when-parity-cannot-hide-an-activation-bit.pdf) · [TeX](../notes/core/when-parity-cannot-hide-an-activation-bit.tex) ·
+[Boolean comparison](../literature/papers/2019-sanyal-fourier.md) · [Routing](results.md#when-routed-attention-needs-split-addresses)
+
+For a full bit cube and a fixed direction of monotonicity per
+bit and output, a kernel support realizes the entire range
+of that subcube. One choice of raw coordinates therefore
+matches or improves every output diameter of a fixed binary
+affine observation. This does not give a shared placement.
+For the rounded average of 64 signed nibbles, exact output needs
+256 bits while one code of tolerance needs 160. For routed
+attention a single fine query per region set can still require
+all values under cross-region bit parities or arbitrary
+region-local functions. A different score profile admits a
+six-bit local sum.
+
 ## When routed attention needs split addresses
 
 [Proof](../notes/core/when-routed-attention-needs-split-addresses.pdf) · [TeX](../notes/core/when-routed-attention-needs-split-addresses.tex) ·

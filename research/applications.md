@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Fine scores do not always save value reads
+
+[Read test](results.md#when-parity-cannot-hide-an-activation-bit) · [Service](applications.md#when-packing-keys-with-values-removes-the-gain)
+
+Within the top-16 operator, choose scores preferring one token
+position per row across all selected regions. Every change of
+one region can then cross an output threshold by varying the
+other regions. This preserves the 24 versus 32 tick guarantee
+even for addresses selected after the scores, within the two
+code classes. With equal token weights per region, retaining
+a six-bit sum can suffice instead. A single schedule cannot
+be judged by the volume of its materialized intermediates.
+
 ## When packing keys with values removes the gain
 
 [Proof](results.md#when-routed-attention-needs-split-addresses) · [Source boundary](../literature/papers/2023-zhu-biformer.md)

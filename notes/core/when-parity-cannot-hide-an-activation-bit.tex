@@ -1,0 +1,297 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{When parity cannot hide an activation bit\\
+\large A worst-case precision rule for matrix and vector graphs}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Consider two uses of XOR. A compiler can try to retain fewer
+bits for a known numerical computation. It can also retain
+one parity today to make several different reads possible
+tomorrow. We show why the first use can have no advantage
+at any error tolerance even when the second saves space.
+We then allow an attention reader to choose its addresses
+after seeing \emph{all} its scores. A concentrated example
+from~\cite{route} ceases to need the original reads. A new
+distributed example forces them for two classes of hardware
+codes through the rounded answer alone.
+
+\section{One reader at a prescribed tolerance}
+
+Let $x$ range over the full $m$-bit cube and let the requested
+answer be $f(x)\in\mathbb R^a$. Each scalar $f_j$ is
+\emph{unate}: for every bit it is nondecreasing or
+nonincreasing as the bit changes from zero to one, with a
+fixed direction over the cube. Directions may differ between
+outputs. A fixed real matrix on two's-complement integers,
+followed by coordinatewise monotone operations such as
+clipping and rounding, satisfies this assumption. So does
+a graph with a consistent sign along all active paths from
+a given bit to a given output. Competing paths, changing
+attention scores and input-dependent scale choices need
+separate checks.
+
+The reader obtains $Ax+c$ over $\F_2$, with arbitrary
+decoding. This includes raw reads and XORs of bits from
+arbitrary packets. The actual rows read are fixed for this
+reader before inspecting $x$. For $U\subseteq\{1,\ldots,m\}$
+write
+\[
+  \omega_j(U)=\max_{x,x':\,x_i=x'_i\ (i\notin U)}
+                        |f_j(x)-f_j(x')|.
+\]
+It is nondecreasing in $U$. An observation has worst
+diameter $d_j$ if the largest difference of answer $j$ on
+inputs with equal observation is $d_j$. Real estimates with
+errors at most $\varepsilon_j$ exist exactly when every
+$d_j\le2\varepsilon_j$, by taking interval midpoints.
+For integer outputs and integer tolerances one may round
+those midpoints to the nearest integer.
+
+\begin{theorem}\label{th:bit}
+For any affine binary observation of rank $r$ there is a
+common selection of $r$ original bits whose diameters are
+no larger on any output. Consequently the minimum rank
+meeting the given tolerances, in the absence of layout
+constraints, is
+\[
+      m-\max\{|U|:\ \omega_j(U)\le2\varepsilon_j\
+                                    \text{for every }j\}.
+\]
+In the exact case the original observation determines every
+bit on which any answer depends.
+\end{theorem}
+\begin{proof}
+For a kernel vector $v$ and its support $S$, the largest
+difference between $f_j(x)$ and $f_j(x\oplus v)$ is precisely
+$\omega_j(S)$. Indeed, fixing the other bits, two opposite
+corners realize the extrema in the directions prescribed
+by $f_j$. The two corners have the same observation.
+Choose $m-r$ coordinates $U$ on which projection of the
+kernel is bijective, by elimination. Some kernel vector
+equals one on all of $U$. Its support contains $U$, so
+$\omega_j(U)\le d_j$ simultaneously for every $j$.
+Retaining the complement proves the first assertion and
+the formula. For exact answers, no kernel vector can
+touch a relevant bit. Such a bit is constant within each
+observation class.
+\end{proof}
+
+The exact Boolean setting has the classical nonadaptive
+parity and Fourier dimension characterization~\cite{sanyal}.
+The argument above compares the individual error diameters
+for a vector of real answers. It does not construct one
+choice of raw bits for every future schedule. For instance
+with $x=(a,b)$ a stored parity plus a read of $a$ or $b$
+can recover the other bit. The appropriate raw replacement
+depends on the read. Under simultaneous bank constraints this
+distinction is decisive~\cite{pair}.
+
+\section{An exact cost of relaxing a rounded average}
+
+Consider $N$ signed four-bit values with independent
+two's-complement codes and $N$ a multiple of 16.
+Let $f=\RNE(\sum_i x_i/N)$. For a hidden bit set $U$ sum
+its absolute place values $1,2,4,8$ to get $W$. For an
+integer tolerance $t\in\{0,\ldots,7\}$ the exact criterion is
+\[
+                         W\le 2tN .
+\]
+Indeed the raw averages within any class differ by at most
+$W/N$. Nearest-even rounding commutes with translation by
+the even integer $2t$, which proves sufficiency. To see
+necessity, start with all entries at their minimum $-8$.
+Moving all hidden bits to their increasing extremes raises
+the sum by $W$. If $W>2tN+N/2$ this gives a rounded
+difference greater than $2t$. Otherwise, for
+$2tN<W\le2tN+N/2$, the visible place values total at
+least $N/2$. Some subset totals exactly $N/2$: take
+descending powers greedily, since each weight divides the
+target $N/2$ and every larger weight. Raise those visible bits in both
+inputs. The lower average is now $-7.5$, rounded to $-8$.
+The higher exceeds $-7.5+2t$, proving the claim.
+
+For $N=64$, exact computation requires all 256 bits under
+affine binary observations. With tolerance one the cheapest
+96 bits by place value cost $64+2\cdot32=128$, so 160
+retained bits are necessary and sufficient. This is a
+chosen tolerance in output codes, not a measured network
+quality target. An unrestricted encoder for this one
+known answer can simply compute and retain its four-bit
+result. Neither the affine class nor the timing of the
+computation can be omitted from the claim.
+
+\section{A fine-score test for a routed tensor}
+
+Use the operator boundary of~\cite{route}, motivated by
+BiFormer~\cite{bi}. A regional query selects 16 out of 49
+regions. Each region has four tokens of 384 channels,
+in twelve heads of 32. For each head the output before
+any positional addition is
+\[
+           Y=\RNE\bigl(\operatorname{softmax}
+                     (QK^\top/\sqrt{384})V\bigr).
+\]
+Use exact softmax before rounding. Values are arbitrary
+signed four-bit codes. Keys are fixed. The early record is
+independent of the future query. Read addresses may now
+depend on the complete query, keys and scores, but not on
+the values or replies. The encoder has one of two forms.
+\begin{enumerate}
+\item All returned fields are affine over the input bits.
+They can mix different regions.
+\item Each field is an arbitrary function of just one
+region. Different fields can be in different banks.
+\end{enumerate}
+
+\begin{theorem}\label{th:fixed}
+There are fixed four-bit keys and a byte query for each
+requested set such that an exact implementation in either
+class must recover the entire selected value data from
+its reads. The query need not vary within a set.
+\end{theorem}
+
+\begin{proof}
+We construct the scores before choosing values.
+\paragraph{Four position codes.}
+Use in each head three key coordinates for the four token
+positions, with the respective signs
+\[
+ t_0=(1,1,1),\quad t_1=(1,-1,-1),\quad
+ t_2=(-1,1,-1),\quad t_3=(-1,-1,1).
+\]
+Give token $i$ the key $7t_i$ and query row $i$ the vector
+$12t_i$. Both average to zero over the four positions.
+Distribute 49 additional axes across the heads with at
+most five per head. Each key has a one on its own region
+axis. Each query row has a one on every axis of the
+requested set. All unused coordinates vanish. Hence
+regional mean products are one on the desired set and
+zero elsewhere. The fine query is fixed by that set.
+
+For a fixed head and output row $i$, scale all exponential
+weights by the same positive constant to cancel the
+matching position score. A token at position $i$ has
+weight $1$ or $1+\eta$, where
+$\eta=\exp(1/\sqrt{384})-1$ and $0.05<\eta<0.053$.
+Let $h\le5$ be the number of selected regions receiving
+this boost in this head. Other positions carry the
+additional factor $\delta=\exp(-336/\sqrt{384})<4\cdot10^{-8}$,
+since the signs have inner product three on the diagonal
+and minus one off it.
+
+\paragraph{Distinguishing even a single code step.}
+Fix one region in the selected set and two different full
+value arrays there. Choose a head, channel and position
+$i$ at which they differ, with entries $x<x'$. Write
+$g=1$ if this region receives the boost and zero otherwise.
+We construct common contents of the other regions that
+separate the answers. Compare the weighted mean in row
+$i$ with $1/2$ by subtracting half the weight sum from
+the numerator. For the matching positions alone this is
+\[
+           U-8+\eta(gx-h/2),
+\]
+where $U$ is the unweighted sum over these sixteen positions
+and every boosted competitor is set to zero.
+For the higher input replace $x$ by $x'$ and increase $U$
+accordingly. There are at least ten unboosted competitors,
+enough to achieve the small sums used below. Set every
+off-position competitor in other regions to $-8$.
+The total off-position correction is strictly negative
+for either input, since only three entries can oppose
+the other 45. Its magnitude is less than $0.00002$.
+
+If $gx-h/2\le0$, make $U=8$ on the lower input. The
+result lies below the threshold and the other lies above,
+since $1-0.053(8+5/2)>0.44$. Otherwise make the
+unweighted sum eight on the higher input. The higher
+correction from the boost is at least $\eta/2$, and the
+lower sum is at most seven with boost at most $7\eta$.
+Again the threshold is crossed strictly. Rounding
+distinguishes the two answers. No tie at the actual
+softmax output is needed.
+
+\paragraph{What the read transcript must contain.}
+In the second class any collision of the observed fields
+of the changed region persists under the common assignment
+above, which is impossible. In the first class every bit
+is relevant by the same test. Each scalar is unate in the
+value bits, so Theorem~\ref{th:bit} forces recovery of all
+selected bits even with cross-region parity. The argument
+applies simultaneously to the read schedule of every
+selected set. No additional output exposing the selected values is
+required.
+\end{proof}
+
+\section{What this changes in the hardware comparison}
+
+Each value region is 768 bytes, or three 256-byte backing
+words. With 18816 fast bytes, one backing word and two
+128-byte fast reads per tick, Theorem~\ref{th:fixed}
+restores the minimum of 32 whole-address ticks versus
+24 split-address ticks with three fast banks~\cite{route}.
+For the upper bound each fast parity is both local and
+affine. For the lower bound the recovered selected data
+meet the premise of the replay argument even when those
+data are never materialized by the actual program.
+
+There are two distinct exits from this bound.
+\begin{itemize}
+\item On a concentrated family a later schedule can read
+just the winning positions~\cite{route}. Concentration
+must be strong enough for all allowed values.
+\item Remove the three position coordinates from the
+present query. In each head every region then has a
+common weight across its four tokens. A local nonlinear
+code can retain just the sum of four values in six bits
+per channel, since the range is $[-32,28]$. The sum
+suffices for all such queries, including the softmax
+denominator computed from the keys. Full value recovery
+fails. For a uniform row Theorem~\ref{th:bit} still
+requires all bits for exact affine binary observations.
+\end{itemize}
+The general case of nonlinear records mixing regions
+and addresses chosen from fine scores is not settled by
+this argument. Nor do the constructed tensors establish
+which regime occurs on trained inputs. The result isolates
+the numerical and storage assumptions that a transfer
+test must check.
+
+\begin{thebibliography}{4}
+\bibitem{pair}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/346d09bc/notes/core/which-addresses-can-replace-activation-storage.tex}{Which addresses can replace activation storage?}
+Parity placement and joint bank limits for a late pair.
+\bibitem{sanyal} S. Sanyal.
+\href{https://theoryofcomputing.org/articles/v015a011/}{Fourier sparsity and dimension}.
+Theory of Computing 15(11), 2019, Proposition 2.7 and the
+prior characterization cited there.
+\bibitem{route}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/74101de6/notes/core/when-routed-attention-needs-split-addresses.tex}{When routed attention needs split addresses}.
+Region service theorem, timing convention and operator sources.
+\bibitem{bi}
+L. Zhu, X. Wang, Z. Ke, W. Zhang and R. Lau.
+\href{https://openaccess.thecvf.com/content/CVPR2023/papers/Zhu_BiFormer_Vision_Transformer_With_Bi-Level_Routing_Attention_CVPR_2023_paper.pdf}{BiFormer: Vision transformer with bi-level routing attention}.
+CVPR, 2023. The projection codes here are test inputs
+to the operator, not a reconstruction of trained activations.
+\end{thebibliography}
+\end{document}

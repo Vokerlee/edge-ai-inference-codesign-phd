@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a service bound survive if the compiler sees all attention scores before selecting addresses?
-- **Known.** [The region proof](history/V2.md#v2-239) uses a common read schedule for queries sharing a mean. Waiting for the individual rows defeats its concentrated witness.
-- **Next.** Decide whether distributed scores and integer rounding can force the same reads for a single fixed query, including practical code classes. Compare with a legitimate compressed statistic. State exactly where the reduction fails.
-- **Stop.** A sufficient condition with a constructive test or a counterprogram. Then reassess the series, including simultaneous key placement, before any transfer run.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a strong whole-word placement erase most of the apparent service gain across requests?
+- **Known.** [The route](history/V2.md#v2-239) and [the fine receiver](history/V2.md#v2-240) force a 24 versus 32 tick worst case. This says little about a sequence or a known distribution.
+- **Next.** Compare against any whole-word record and layout chosen for a request family. Derive a distributional or reuse control that decides whether the change is useful for throughput or only for a deadline.
+- **Stop.** A design rule and a control that can remove the expected advantage. Do not equate value service with complete inference.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Bank coloring prices a pair. | Fused reads. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Odd region length changes service. | Score-aware reads. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Fine scores can preserve the gap. | Reuse. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | One shift works at six. | Range versus cost. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
-| [V5 · Application](ASSESSMENT.md#v5) | The trained shift wins at 512 bytes. | Earlier inverse. |
+| [V5 · Application](ASSESSMENT.md#v5) | Split reads save worst-case ticks. | Throughput. |
 
 ## From a fixed issue count to a device choice
 
