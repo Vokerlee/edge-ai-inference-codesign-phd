@@ -92,11 +92,12 @@ constrain [memory](history/V2.md#v2-197).
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-[Final codes](history/V2.md#v2-202) force an affine map.
+[Ties](history/V2.md#v2-202) can force equality,
+[slack](history/V2.md#v2-203) can still force rank.
 
-**Missing.** Transfer beyond exact ties.
+**Missing.** Nonstationary replacements.
 
-**Reviewed through.** [V2-202](history/V2.md#v2-202).
+**Reviewed through.** [V2-203](history/V2.md#v2-203).
 
 ## V3
 

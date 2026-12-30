@@ -16,6 +16,8 @@ matrix issues. The [paired alternative](research/applications.md#cold-residual-f
 meets a tighter deadline under explicit port and patch conditions.
 [The decision rule](research/program/derivations/spatial-decision.md)
 also shows why a sparse edit can fail the test.
+[Allowing a code of error](research/results.md#tolerant-filter-rank)
+can leave a rank requirement in place even when coefficients may change.
 
 ### Can a larger convolution window remove a hardware advantage?
 

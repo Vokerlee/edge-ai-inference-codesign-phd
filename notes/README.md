@@ -108,6 +108,7 @@ Step 130 asks whether larger dense windows can bypass the issue bound.
 Step 131 joins final rounded codes, fixed weights, spatial masks and cold delivery.
 Step 132 bounds the mask condition and tests the block size of a published application.
 Step 133 constructs an ordinary program that ties the paired issue count on complete blocks.
+Step 134 tests which filter directions must survive a tolerance on the rounded output.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -329,6 +330,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 131. [When final rounded codes force the entire affine map](core/when-final-rounded-codes-force-the-entire-affine-map.pdf) · [TeX](core/when-final-rounded-codes-force-the-entire-affine-map.tex) | A spanning set of reachable ties carries a linear lower bound through a residual and clipping to a cold finish comparison. Count actual shared pixels for a mask. |
 | 132. [A mask test before selecting a spatial return](core/a-mask-test-before-selecting-a-spatial-return.pdf) · [TeX](core/a-mask-test-before-selecting-a-spatial-return.tex) | Sharp isolation bounds reject a hardware argument for coarse sparse blocks even at low update density. |
 | 133. [A single-return construction for dense spatial blocks](core/a-single-return-construction-for-dense-spatial-blocks.pdf) · [TeX](core/a-single-return-construction-for-dense-spatial-blocks.tex) | A five-issue line correction and a periodic decomposition give 32 ordinary issues for 16 outputs. The byte limit holds for eight of ten archived contracts. |
+| 134. [When a final code tolerance still forces filter rank](core/when-a-final-code-tolerance-still-forces-filter-rank.pdf) · [TeX](core/when-a-final-code-tolerance-still-forces-filter-rank.tex) | A test across channels survives one code of slack. Identical channel spectra permit opposite decisions about replacing a spatial filter by a pointwise one. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

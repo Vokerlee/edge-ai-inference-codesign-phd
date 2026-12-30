@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can a final receiver allow numerical differences yet still force enough independent filter responses to constrain hardware?
-- **Known.** [Exact ties](../results.md#when-final-codes-identify-a-row) pin an affine map. One code of tolerance can break equality. [Dense blocks](../results.md#ordinary-dense-blocks) already tie the four-tile paired reference on eight contracts.
-- **Next.** Seek a rank certificate that applies to all admissible replacements of an isolated filter. Compare a stationary filter change with a general affine program. Keep final acceptance and routing assumptions explicit.
-- **Stop.** A legal rank loss defeats an argument based on forced rank. Failure of a sufficient test is inconclusive. Keep [joint device and mapping comparisons](RESEARCH.md#joint-architecture-and-mapping-comparisons) for deployment claims.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Does the [tolerant rank test](../results.md#tolerant-filter-rank) still constrain ordinary implementations for trained filters?
+- **Known.** Aligned and dispersed readers separate at equal spectra. A full tap span in a reference filter alone gives no robust guarantee. [Dense blocks](../results.md#ordinary-dense-blocks) can tie the paired reference even with exact codes.
+- **Next.** Fix a certificate before inspecting the archived filter coefficients. Check how much loss of rank is possible at the existing receiver with one code of slack. Report inconclusive layers.
+- **Stop.** A passing certificate covers stationary replacements on isolated tiles. A failure leaves rank open. Reused weights cannot establish independent deployment performance.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Isolated patches separate, dense blocks can tie. | Price service or relax routing. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Final codes can identify an affine map. | Relax exact ties. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Final tolerance can force rank. | Allow nonstationary programs. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Transfer holds on new weights. | Test service independently. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Trained byte ranks exclude minimal grids. | Compare shared-direction constructions. |
 | [V5 · Application](ASSESSMENT.md#v5) | Coarse blocks fail the mask test. | Justify deployment. |
