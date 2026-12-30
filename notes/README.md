@@ -221,6 +221,7 @@ Step 243 derives the effect of the activation grid on the best pair graph and it
 Step 244 matches a packet lower bound for arbitrary encoders with a nonlinear code for a late masked product.
 Step 245 prices early control before one activation record serves several masked products.
 Step 246 prices early local addresses for a gather and a matrix sum.
+Step 247 derives the exact early width for eliminating matrix directions in a centered two-bit product.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -555,6 +556,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 244. [An exact packet count for late masked products](core/an-exact-packet-count-for-late-masked-products.pdf) · [TeX](core/an-exact-packet-count-for-late-masked-products.tex) | At 128 by 128, masked integer sums with error two take one packet less than raw storage. No joint record saves a second packet. |
 | 245. [How early mask information replaces value coding](core/how-early-mask-information-replaces-value-coding.pdf) · [TeX](core/how-early-mask-information-replaces-value-coding.tex) | A covering test is exact for all affine choices. Two control bits beat any record without feedback for one request but lose that advantage for two. |
 | 246. [How early addresses change the price of a matrix reduction](core/how-early-addresses-change-the-price-of-a-matrix-reduction.pdf) · [TeX](core/how-early-addresses-change-the-price-of-a-matrix-reduction.tex) | Arbitrary address partitions and unrestricted records give a sharp control versus storage law at balanced widths. |
+| 247. [How many early bits remove a matrix direction](core/how-many-early-bits-remove-a-matrix-direction.pdf) · [TeX](core/how-many-early-bits-remove-a-matrix-direction.tex) | A sign plane can save nothing. Relative orientation removes d dimensions with 2d+1 bits even when the two sign products are needed separately within the allowed rank range. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

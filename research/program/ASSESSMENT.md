@@ -50,14 +50,14 @@ must meet the cuts together. [Recomputation](history/V1.md#v1-054)
 and [retiling](history/V1.md#v1-055) can reverse a claim based on
 one implementation. [Controls](history/V1.md).
 
-**Missing.** What survives shared inputs?
+**Missing.** Can one code meet all cuts?
 
 **Reviewed through.** [V1-089](history/V1.md#v1-089).
 
 ## V2
 
 **Answer.** [One plan](COMPOSITION.md#joint-continuation-condition)
-must preserve every required response and serve it on time.
+must deliver all answers on time.
 [Error](history/V2.md#v2-225) and [dispatch](history/V2.md#v2-226)
 change [issue counts](history/V1.md#v1-076).
 [Sharing](history/V2.md#v2-227) and [updates](history/V1.md#v1-077)
@@ -67,7 +67,7 @@ price [width](history/V2.md#v2-228).
 [Pooling](history/V2.md#v2-233), [alignment](history/V2.md#v2-234),
 [joins](history/V2.md#v2-235), [reuse](history/V2.md#v2-236) and [feedback](history/V2.md#v2-237) price bits.
 [Pairs](history/V2.md#v2-238), [routing](history/V2.md#v2-239) and [scores](history/V2.md#v2-240) price reads.
-[Order](history/V2.md#v2-241), [grid](history/V2.md#v2-242) and [control](history/V2.md#v2-243) price coding.
+[Order](history/V2.md#v2-241), [grid](history/V2.md#v2-242), [hint](history/V2.md#v2-243) and [plane](history/V2.md#v2-244) set bits.
 
 **Basis.** [Information loss](../results.md#distortion-under-limited-early-memory),
 [scale timing](../results.md#scale-choice-across-a-stream-boundary),
@@ -78,9 +78,9 @@ can be tight together. [Order](../results.md#precision-and-issue-order)
 and [deadlines](../results.md#one-output-deadline) can prevent it.
 [Series](SERIES.md#representation) · [History](history/V2.md) · [Design](derivations/graph-to-precision-design.md).
 
-**Missing.** Tied entries?
+**Missing.** Causal cost?
 
-**Reviewed through.** [V2-243](history/V2.md#v2-243).
+**Reviewed through.** [V2-244](history/V2.md#v2-244).
 
 ## V3
 

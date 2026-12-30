@@ -8,6 +8,18 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Sixty-one bits before a matrix product
+
+[Width proof](results.md#how-many-early-bits-remove-a-matrix-direction) · [Independent positions](applications.md#one-choice-per-window)
+
+For a loaded 128-square four-bit panel and centered two-bit input,
+60 early bits require 26 packets of 256 bytes. One more bit permits
+25 and 62 gives a simpler control. A sign plane uses 128 bits yet
+needs all 32 packets. The same 128 bits for the first 64 full levels
+give 17 packets. Count the source reads and partial dot products.
+With all levels available, source execution can send one packet.
+Reusing a panel at the consumer changes the comparison.
+
 ## One choice per window
 
 [Proof](results.md#how-early-addresses-change-the-price-of-a-matrix-reduction) · [Arbitrary masks](applications.md#a-two-bit-return-before-the-last-eight-packets)

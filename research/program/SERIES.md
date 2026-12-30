@@ -55,10 +55,10 @@ a strip needs [ten](history/V1.md#v1-076) against nine paired.
 [Four-bit fields](history/V2.md#v2-228) can erase it.
 [Fused sums](history/V2.md#v2-229) can expose a second moment.
 The [centred image](history/V2.md#v2-230) prices fusion and
-[partial replay](history/V2.md#v2-231) trades retained bits for reads.
+[replay](history/V2.md#v2-231) trades bits for reads.
 [Scale tags](history/V2.md#v2-232) can shorten a broadcast.
 [Pooling](history/V2.md#v2-233), [scales](history/V3.md#v3-043), [reach](history/V2.md#v2-234) and [joins](history/V2.md#v2-235) interact.
-[Pairs](history/V2.md#v2-238), [regions](history/V2.md#v2-239), [scores](history/V2.md#v2-240), [order](history/V2.md#v2-241) and [trained rows](history/V3.md#v3-046) price reads. [Grid](history/V2.md#v2-242) and [control](history/V2.md#v2-243) affect reuse.
+[Pairs](history/V2.md#v2-238), [regions](history/V2.md#v2-239), [scores](history/V2.md#v2-240), [order](history/V2.md#v2-241) and [trained rows](history/V3.md#v3-046) price reads. [Grid](history/V2.md#v2-242), [control](history/V2.md#v2-243) and [planes](history/V2.md#v2-244) affect reuse.
 
 **Basis.** The [complete decision](derivations/mixing-strip-requests.md)
 links [weight access](history/V3.md#v3-040),
@@ -66,7 +66,7 @@ links [weight access](history/V3.md#v3-040),
 [joint decoding](history/V1.md#v1-075),
 [signed code admission](history/V4.md#v4-040)
 and [hardware service](history/V5.md#v5-053).
-Other [reader constraints](derivations/reader-aware-representation.md),
+[Readers](derivations/reader-aware-representation.md),
 [affine controls](derivations/affine-baseline-equivalence.md),
 [precision fallbacks](../../notes/core/precision-fallback-on-graphs.tex)
 and [finite-word effects](history/V3.md#v3-029) delimit transfer.
@@ -74,7 +74,7 @@ and [finite-word effects](history/V3.md#v3-029) delimit transfer.
 **Defense impact.** Test [gain motion](history/V2.md#v2-218), [routing](history/V2.md#v2-217)
 and extra products before adding arithmetic. Compare [late scales](history/V2.md#v2-187),
 [attention](history/V3.md#v3-034) and [Haar coefficients](history/V2.md#v2-213)
-only after fixing their observable quantities and access constraints.
+after fixing the observable quantities and access constraints.
 
 **Limit.** Activation fidelity does not specify output quality on
 a trained network. The paired schedule uses a particular reader.
