@@ -19,7 +19,8 @@ The converse uses ordinary vector transformations and vertical pairing.
 [A compiler using extra products](../results.md#the-exact-cost-of-a-local-convolution-strip)
 closes the gap between the lower bound and feasible fixed local programs.
 [Dispatch on scale labels](history/V2.md#v2-226) can erase the gap on a
-particular image. Keep the worst-case and input-specific claims separate.
+particular image. [Raw retention](history/V5.md#v5-054) and weight
+placement can meet the stronger worst-case deadline.
 [A projection without convolution](../results.md#when-a-channel-mask-costs-one-matrix-issue)
 isolates the role of bounded input fields at equal ordinary and block ranks.
 

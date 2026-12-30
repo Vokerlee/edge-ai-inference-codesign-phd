@@ -7,6 +7,20 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When retaining activations can hide weight delivery
+
+[Proof](../notes/core/when-retaining-activations-can-hide-weight-delivery.pdf) · [TeX](../notes/core/when-retaining-activations-can-hide-weight-delivery.tex) ·
+[Weight service replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/f0acdef3b3802cf5f290075ebe751b823d287248/reports/statistics/2026-12-30-weight-arrivals/README.md)
+
+A known activation trace frees H(k) input ticks before k. The matrix
+starts reading W distinct weight words at T. With two single-access
+banks of sizes W−b and b, b ≤ W/2, and no forwarding, the exact extra
+delay is max(0, W−2b−H(T), W−H(T+W−1)). The source supplies a new
+word to the opposite bank for a later read. Alternating these writes
+attains both limits. A single bank with forwarding instead needs
+max(0, W−H(T+W)). Under optional retention of equal-sized raw records
+one placement can maximize both useful hit prefixes.
+
 ## How scale tags can replace activation access
 
 [Proof](../notes/core/how-scale-tags-can-replace-activation-access.pdf) · [TeX](../notes/core/how-scale-tags-can-replace-activation-access.tex) ·

@@ -89,48 +89,34 @@ Earlier controls and reversals remain in the [history](history/V2.md).
 
 **Status.** consolidated
 
-**Conclusion.** [Dense](history/V5.md#v5-053) and [strip](history/V5.md#v5-052) [rasters](history/V5.md#v5-051) use [arms](history/V5.md#v5-050).
-[Visits](history/V5.md#v5-049) price a [shift](history/V5.md#v5-048).
-[Cuts](history/V5.md#v5-047) can cost rows. [Fields](history/V5.md#v5-046)
-replace a table. [Strips](history/V5.md#v5-045) share units.
-[Placement](history/V3.md#v3-012),
-[overlap](history/V5.md#v5-012) and [orientation](history/V5.md#v5-044)
-shape delivery. [Reuse](history/V5.md#v5-021)
-can help. [Early A4](history/V5.md#v5-022) saves bytes
-but [row splitting](history/V1.md#v1-041) may suffice.
-[SANA](../results.md#recomputable-data) recovers signs.
-[Replay](history/V5.md#v5-020) can favor older state.
+**Conclusion.** Earlier raw hits can hide weight traffic only on
+usable ticks. For a known trace the [first-sweep rule](history/V5.md#v5-054)
+sizes the second bank exactly. Forwarding or half-word addresses can
+remove the need for that bank. All three choices meet the revised
+[scale-dispatch comparison](history/V2.md#v2-226) without extra
+weight arithmetic.
 
-**Basis.** [Late recoding](history/V2.md#v2-147),
-[capacity](history/V2.md#v2-152),
-[cut](history/V2.md#v2-153),
-[windows](history/V2.md#v2-154),
-[returns](history/V2.md#v2-155),
-[mixed widths](history/V2.md#v2-157),
-[policy](history/V2.md#v2-158) and [signal](history/V1.md#v1-036).
+**Basis.** [Inward arms](history/V5.md#v5-050) support
+[strip](history/V5.md#v5-052) and [image](history/V5.md#v5-053)
+schedules. They charge input conversion, accumulation, scale tags
+and the sink. [Early scales](history/V5.md#v5-048) change
+[visits](history/V5.md#v5-049). Earlier [placement](derivations/activation-record-placement.md)
+and [spatial](derivations/spatial-decision.md) decisions give
+alternative cuts. The [history](history/V5.md) retains the layer,
+fusion, correction, receiver and queue controls.
 
-**Defense impact.** [Codes](history/V5.md#v5-015), [width](history/V4.md#v4-024) and [return](history/V5.md#v5-016) constrain
-[layouts](history/V2.md#v2-181) and [queues](history/V5.md#v5-017).
-[Slots](history/V2.md#v2-182) trade for flags. [Folding](history/V5.md#v5-018) changes service.
-[Admission](history/V5.md#v5-009) uses masks and weights.
-[Serial](history/V5.md#v5-010) ties.
+**Defense impact.** Test software placement, precomputation and
+data reuse first. A full preload misses the tighter bound even
+after raw retention. The width of the independently addressable
+unit then changes the design choice. A modeled deadline can
+exclude a placement without establishing a device speedup.
 
-[LTX](history/V3.md#v3-008) benefits from retention.
-[One slot](history/V1.md#v1-033) prices panels.
-[Store split](history/V4.md#v4-022) and [returns](history/V4.md#v4-023)
-can substitute.
-[Roles](history/V1.md#v1-034) depend on load cost.
-[Two instants](history/V1.md#v1-035) price both transfer directions.
-[Shared inputs](history/V2.md#v2-176) may double peak storage.
-[Joint residency](history/V5.md#v5-011) prices replay.
-[Lifetimes](history/V5.md#v5-013) can force switches.
-[Reuse](history/V5.md#v5-040) saves a panel.
-[Sources](history/V5.md#v5-043) set residency.
+**Limit.** Deterministic acquired words and fixed replay. An actual
+kernel can use another sweep, placement or receiver. The numerical
+agreement is with the specified operand contract.
 
-**Limit.** [Staging](history/V3.md#v3-009) and [suffix placement](history/V3.md#v3-011)
-need timely ports and live sums elsewhere.
-
-**Reopen when.** A measured limit survives compiler controls.
+**Reopen when.** A new graph changes the joint trace or learning
+the dispatch choice takes time that the schedule cannot hide.
 
 ## Family
 

@@ -140,38 +140,24 @@ does not exclude all earlier constrained factorizations.
 
 ## V5
 
-**Answer.** [Dense](history/V5.md#v5-053) and [strip](history/V5.md#v5-052)
-[paths](history/V5.md#v5-051) use [arms](history/V5.md#v5-050).
-[Visits](history/V5.md#v5-049), [scales](history/V5.md#v5-048)
-and [cuts](history/V5.md#v5-047) interact.
-[WaveDiff](history/V5.md#v5-045) uses fewest rows
-with [direct fields](history/V5.md#v5-046).
-[Retiling](history/V5.md#v5-044) avoids wide correction.
-[Sources](history/V5.md#v5-043) set residency.
-[Pairs](history/V5.md#v5-042) replace guards.
-[Placement](derivations/activation-record-placement.md) and
-[early A4](../applications.md#causal-activation-scales) limit
-choices. A [live copy](../results.md#permanent-slots-and-live-copies)
-can change the [deadline](../results.md#reuse-and-the-projection-deadline).
+**Answer.** A [shared input design](history/V5.md#v5-054) can serve
+the conditioned image by retaining raw sites and reading two
+independently addressed weight halves. This avoids an additional
+weight transform unit and saves a third of the local weight bytes.
+It crosses the worst-case deadline for [two specified programs](history/V2.md#v2-226).
+For rigid records, 214 words in a second bank are sufficient
+and necessary at the same startup convention without forwarding.
 
-**Basis.** [Context](../results.md#shared-conditioning),
-[completion](../results.md#final-completion),
-[replay](../results.md#recomputable-data),
-[service](SERIES.md#service), [family](SERIES.md#family),
-[design](derivations/graph-to-precision-design.md)
-and [software](ARCHITECTURE.md#tests-that-could-change-the-design).
+**Basis.** The [two arms](history/V5.md#v5-050), [local exact program](history/V1.md#v1-076),
+[paired transform](history/V5.md#v5-052) and [dense path](history/V5.md#v5-053)
+connect the compiler decision to delivery through the sink.
+[Overlap](history/V5.md#v5-031), [packing](history/V5.md#v5-032),
+[retiling](history/V5.md#v5-044) and [active copies](../results.md#permanent-slots-and-live-copies)
+change the comparator. See [Service](SERIES.md#service) and
+[history](history/V5.md) for prior controls.
 
-[Return](../applications.md#volume-return-path) and
-[queues](../applications.md#interleaved-returns) bind.
-[Bias](history/V5.md#v5-029) may fit.
+**Missing.** Determine whether the graph creates the decision outside
+this geometry. Neither a speedup over arbitrary adaptive kernels
+nor the deployment quality of these codes is established.
 
-[Overlap](history/V5.md#v5-031) and [packing](history/V5.md#v5-032)
-can hide [costs](history/V5.md#v5-033).
-[Cold](derivations/spatial-decision.md) separates.
-[Tiles](history/V5.md#v5-037) can tie.
-[Scores](history/V5.md#v5-038) may force links.
-[History](history/V5.md).
-
-**Missing.** Fixed filters and quality.
-
-**Reviewed through.** [V5-053](history/V5.md#v5-053).
+**Reviewed through.** [V5-054](history/V5.md#v5-054).

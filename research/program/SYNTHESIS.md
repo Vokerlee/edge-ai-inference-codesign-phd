@@ -24,6 +24,8 @@ can still force a further return direction. The [local strip compiler](../result
 uses more products and fewer whole returns than a shared grid.
 [Conditional dispatch](../results.md#how-scale-tags-can-replace-activation-access)
 can also replace a data connection with a label comparison and waiting.
+[Useful early hits](../results.md#when-retaining-activations-can-hide-weight-delivery)
+then determine what weight storage can meet the revised deadline.
 
 ## What changes when the meeting point moves?
 

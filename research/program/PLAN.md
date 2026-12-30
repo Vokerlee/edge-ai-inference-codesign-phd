@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a shared input port supply a compact filter and regenerate transformed weights soon enough to beat the stronger [tag dispatcher](../applications.md#a-scale-dispatcher-that-ties-on-the-archived-image)?
-- **Known.** At an error floor from two up to four the worst count of the two-program local competitor falls to 152,960. A [cold image](../applications.md#dynamic-scales-on-a-dense-conditioned-image) with pretransformed weights takes 154,874 model ticks. Its previous argument no longer suffices.
-- **Next.** Derive when extra weight arithmetic can replace preload traffic. Account for the first read, concurrent banks, live storage, last result and the closest alternative using the same ports.
-- **Stop.** A verified crossing or a specific bottleneck. Return to the combined design decision. No claim about unconstrained adaptive programs or real device time.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does the dependency graph itself force a saving from dispatch on quantizer labels? The [strip decision](derivations/mixing-strip-requests.md) used a line of sliding windows.
+- **Known.** [An exact local program](history/V1.md#v1-076), [tag dispatch](history/V2.md#v2-226) and [cold delivery](history/V5.md#v5-054) now give one complete comparison. The fragile assumption is the geometry of which inputs can set more than one label.
+- **Next.** Separate the graph of accessible inputs from the graph of allowed pairs. Seek an exact criterion for when a controller can always find compatible work. Test it on a branching family and a counterexample to prediction from pair edges alone.
+- **Stop.** A constructive graph criterion or an explicit limitation of the reduction. Do not start another port refinement or run network sweeps.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Ten local issues are exact. | Program selection. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Dispatch can recover issues. | Broader choices. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Dispatch can recover issues. | General graph support. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Grouped rank predictions hold. | Check numerical quality. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Two ranks miss byte grouping. | Wider codes. |
-| [V5 · Application](ASSESSMENT.md#v5) | Cold setup can reverse a proof. | Price weight preparation. |
+| [V5 · Application](ASSESSMENT.md#v5) | Prefix hits price banks. | Transfer to other graphs. |
 
 ## From a fixed issue count to a device choice
 
