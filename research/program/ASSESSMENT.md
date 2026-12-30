@@ -30,7 +30,7 @@ for both favorable and unfavorable revisions.
 
 ## V1
 
-**Answer.** [Bytes](history/V1.md#v1-073) limit [exchange](history/V1.md#v1-072) after [rounding](history/V1.md#v1-071).
+**Answer.** [Bytes](history/V1.md#v1-073) force [work](history/V1.md#v1-074). [Exchange](history/V1.md#v1-072) follows [rounding](history/V1.md#v1-071).
 [Recoding](history/V1.md#v1-070) trades work for bits.
 [Tiling](history/V1.md#v1-068) extends to [rows](history/V1.md#v1-069).
 [Stationarity](history/V1.md#v1-067) prices copies. [Adaptive](history/V1.md#v1-066)
@@ -53,9 +53,9 @@ can meet several cuts. [Three readers](history/V1.md#v1-057)
 can defeat pairwise plans. The [group summary](SERIES.md#information)
 and [history](history/V1.md) retain earlier controls.
 
-**Missing.** Price extra products and delivery.
+**Missing.** Construct a byte alternative.
 
-**Reviewed through.** [V1-073](history/V1.md#v1-073).
+**Reviewed through.** [V1-074](history/V1.md#v1-074).
 
 ## V2
 

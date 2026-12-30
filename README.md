@@ -17,6 +17,8 @@ Freeing the compiler to change inputs shifts the burden to
 A [load law](research/applications.md#when-balancing-two-matrix-units-doubles-traffic)
 and a [byte limit](research/applications.md#which-strip-costs-survive-byte-operands)
 separate minimum arithmetic from a feasible implementation.
+[Extra products](research/applications.md#when-extra-products-cannot-be-amortized)
+can remain necessary even at large batch size.
 
 ### When does a change of activation scale cost another matrix issue?
 

@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Does the operand obstruction disappear if the compiler can spend a few extra products?
-- **Known.** [The determinant test](../results.md#a-byte-limit-on-arithmetic-minima-across-batched-strips) prices inputs only at minimum arithmetic. [The load law](../results.md#the-exact-exchange-budget-at-minimum-matrix-work) also depends on equality. In a long stream even one extra issue for the entire batch could invalidate both arguments.
-- **Next.** Seek an excess cost that grows with the number of requests. Use the actual finite menu of weight forms or construct an escape. Allow mixing across strips and nonminimal transforms.
-- **Stop.** A stable lower bound or an explicit escape changes the scope of the comparison. Distinguish universal tap sets from known weights. Do not infer a wall-time advantage from products.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can mixing requests change whether minimum work is representable on an unchanged byte interface?
+- **Known.** [The excess](../results.md#extra-products-under-bounded-matrix-operands) is unavoidable at peak 14. [The width test](../results.md#a-byte-limit-on-arithmetic-minima-across-batched-strips) is weaker for mixed batches. This difference in necessary conditions alone does not establish an advantage.
+- **Next.** Seek a strict comparison at the same precision between separate programs with free inputs and a joint byte construction. Allow channel pooling, count actual inverse range and expose the link requirement. Check the original output contract and a stronger separate control.
+- **Stop.** A constructive separation or failure of the putative advantage requires reassessment of the argument. No new isolated trace without a decision it can reverse.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Byte width rejects real minima. | Allow extra products. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Real load law, byte counterexample. | Price other arithmetic. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Bytes can force linear excess. | Price a feasible alternative. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Real load law, byte counterexample. | Joint byte construction. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Scale fit predicted, quality missed. | Compare final quality. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Two banks change the catalogue. | Check competing realizations. |
 | [V5 · Application](ASSESSMENT.md#v5) | One raster meets the deadline. | Test compiler alternatives. |

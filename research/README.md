@@ -11,7 +11,8 @@ of one source. [Final rounding](results.md#identifying-overlapping-patches-throu
 can preserve that requirement. [One raster](applications.md#one-raster-through-the-last-scale)
 shows how to supply it. [Arbitrary output tests](results.md#the-cost-of-reconstructing-only-part-of-a-spatial-response)
 price exchanges with free inputs. The [exact load interval](results.md#the-exact-exchange-budget-at-minimum-matrix-work)
-requires a separate [operand test](results.md#a-byte-limit-on-arithmetic-minima-across-batched-strips).
+requires a separate [operand test](results.md#a-byte-limit-on-arithmetic-minima-across-batched-strips),
+including [nonminimal programs](results.md#extra-products-under-bounded-matrix-operands).
 
 [Tiling](results.md#the-exact-tiling-cost-of-two-changing-activation-scales)
 prices a change of activation scale when the receiver adds partial vectors.

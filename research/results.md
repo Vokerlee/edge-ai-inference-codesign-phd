@@ -7,6 +7,21 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Extra products under bounded matrix operands
+
+[Proof](../notes/core/extra-products-under-bounded-matrix-operands.pdf) · [TeX](../notes/core/extra-products-under-bounded-matrix-operands.tex) ·
+[Application](applications.md#when-extra-products-cannot-be-amortized)
+
+Subtract adjacent entries that must coincide in a convolution
+response. The rank of the resulting violations is at most the
+extra product count. A finite set of tap ratios limits the space
+of exact responses the program can recover at low rank. For
+bounded integer input forms a [minor](#a-byte-limit-on-arithmetic-minima-across-batched-strips)
+also retains all but at most twelve roots per excess slot.
+Consequently the excess grows at least linearly with the batch
+for four outputs at peak 14. The longer-strip weight result
+does not require linear activation features.
+
 ## A byte limit on arithmetic minima across batched strips
 
 [Proof](../notes/core/a-byte-limit-on-arithmetic-minima-across-batched-strips.pdf) · [TeX](../notes/core/a-byte-limit-on-arithmetic-minima-across-batched-strips.tex) ·
