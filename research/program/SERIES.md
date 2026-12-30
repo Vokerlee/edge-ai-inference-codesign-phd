@@ -51,42 +51,39 @@ can fail exact service even with unlimited batching.
 
 ## Representation
 
-**Status.** consolidated
+**Status.** active
 
-**Conclusion.** [Mixing](history/V2.md#v2-223) saves [work](history/V2.md#v2-222) under [signed tests](history/V4.md#v4-040). [Decoding](history/V1.md#v1-075) fails on [overlaps](history/V2.md#v2-224). [Error](history/V2.md#v2-221) sets [reuse](history/V2.md#v2-220) and [access](history/V2.md#v2-225).
-[Readers](history/V2.md#v2-219), [weights](history/V2.md#v2-218) and [bytes](history/V1.md#v1-073) price [products](history/V1.md#v1-074).
-[Peaks](history/V2.md#v2-215) can cost bits.
-[Pairs](history/V2.md#v2-214), [details](history/V2.md#v2-213),
-[centering](history/V2.md#v2-212) and [packets](history/V2.md#v2-211)
-price joint observations. [Omissions](history/V2.md#v2-210) and
-[attention](history/V3.md#v3-034) can reverse it.
-[Alignment](history/V2.md#v2-203), [paths](history/V2.md#v2-204),
-[thresholds](history/V2.md#v2-205) and [fusion](history/V2.md#v2-206)
-limit recovery. Test [overflow](history/V2.md#v2-207),
-[clipping](history/V2.md#v2-208) and [pairwise failures](history/V2.md#v2-209).
-[Order](history/V2.md#v2-177), [joins](history/V3.md#v3-016),
-[release](history/V2.md#v2-178) and [replay](history/V2.md#v2-179)
-can change the decision.
+**Conclusion.** The [numerical contract](history/V2.md#v2-225) determines
+when an input value must be available at two windows. Below its error
+threshold, the best fixed local program for a strip needs
+[ten issues](history/V1.md#v1-076). Pairing inputs needs nine per strip.
+Above the threshold a common scale lets overlap replace the link.
+This is a fixed-program statement.
 
-**Basis.** [Precision fallback](../../notes/core/precision-fallback-on-graphs.tex),
-[joint observation](history/V2.md#v2-135),
-[mixed readers](history/V2.md#v2-142),
-[BF16 frame evidence](history/V2.md#v2-146),
-[continuation bits](history/V2.md#v2-149) and
-[bounded drift](history/V2.md#v2-151).
-See [reader constraints](derivations/reader-aware-representation.md) and
-the [equal-payload control](derivations/affine-baseline-equivalence.md).
+**Basis.** The [complete decision](derivations/mixing-strip-requests.md)
+links [weight access](history/V3.md#v3-040),
+[overlap](history/V2.md#v2-224),
+[joint decoding](history/V1.md#v1-075),
+[signed code admission](history/V4.md#v4-040)
+and [hardware service](history/V5.md#v5-053).
+Other [reader constraints](derivations/reader-aware-representation.md),
+[affine controls](derivations/affine-baseline-equivalence.md),
+[precision fallbacks](../../notes/core/precision-fallback-on-graphs.tex)
+and [finite-word effects](history/V3.md#v3-029) delimit transfer.
 
-**Defense impact.** [SANA gates](history/V3.md#v3-010) preserve a fixed choice per block.
-[Visibility](history/V4.md#v4-025), [selection](history/V5.md#v5-019)
-and [FP4 access](history/V4.md#v4-026) price scale information.
-[Four paths](history/V3.md#v3-018) test joint precision.
-[A scale bit](history/V2.md#v2-187) can require earlier state.
+**Defense impact.** Compare against a compiler free to
+[move gains](history/V2.md#v2-218), [route values](history/V2.md#v2-217)
+or spend additional products before requiring special arithmetic.
+The same reasoning applies to [late scales](history/V2.md#v2-187),
+[attention](history/V3.md#v3-034) and [Haar coefficients](history/V2.md#v2-213)
+only after fixing their observable quantities and access constraints.
 
-**Limit.** Check lattices, support, order and bins. Include origins and metadata in matched payloads.
+**Limit.** Activation fidelity does not specify output quality on
+a trained network. The paired schedule uses a particular reader.
+Earlier controls and reversals remain in the [history](history/V2.md).
 
-**Reopen when.** A proof needs these limits, or a cost survives the best
-static control at a justified output tolerance.
+**Reopen when.** A controller can select the program itself from
+available metadata, or another reader changes the relevant support.
 
 ## Service
 

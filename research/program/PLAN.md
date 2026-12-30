@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the compiler actually attain the first penalty in the [strip comparison](derivations/mixing-strip-requests.md)?
-- **Known.** [Activation accuracy](history/V2.md#v2-225) can force at least ten local issues. [Trained controls](history/V3.md#v3-040) justify the lower bound for specified input groups. [Equal ranks](history/V4.md#v4-041) can hide an issue penalty. None supplies the best local program.
-- **Next.** Seek an exact local construction with byte operands. Price extra returned sums against extra issues on the same input cube. Check decoder scaling and reassignment of products before attributing a difference to hardware.
-- **Stop.** A matching program, a stronger obstruction or an explicit gap with its assumptions. No timing sweep. Map-dependent scheduling and task quality remain separate objections.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a local compiler still need ten whole returns if it can dispatch on the observed scale map?
+- **Known.** [Ten is exact](../results.md#the-exact-cost-of-a-local-convolution-strip) at the strict [error contract](derivations/mixing-strip-requests.md) with one fixed program. Equal-scale vertical neighbors can share an output decoder with local input fields.
+- **Next.** Derive a worst-case dispatch guarantee from sliding-window scale geometry. State what must be known, when the choice is due and which local programs compete. Check adversarial scale maps against realizable images.
+- **Stop.** A proven saving, impossibility or a named gap in this control. Return to the link decision. Avoid timing claims from issue counts.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Shared output has a limit. | Attain the bound. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Ten local issues are exact. | Program selection. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Error can force input access. | Adaptive programs. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Grouped rank predictions hold. | Check numerical quality. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Two ranks miss byte grouping. | Wider codes. |

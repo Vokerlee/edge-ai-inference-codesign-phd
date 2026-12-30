@@ -7,6 +7,22 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## The exact cost of a local convolution strip
+
+[Proof](../notes/core/the-exact-cost-of-a-local-convolution-strip.pdf) · [TeX](../notes/core/the-exact-cost-of-a-local-convolution-strip.tex) ·
+[Executable coefficient check](https://github.com/Vokerlee/tensor-inference-experiments/blob/154e2117df55680a52c4da9c38de6ffda292e3a3/reports/statistics/2026-12-30-local-strip/README.md)
+
+A whole return sums 2C byte products per output channel for C input
+channels. With fixed linear decoding and one strip per activation
+field, n independent four-output strips need exactly 10n issues.
+The domain must include activation peak six and weight peak seven,
+and can extend to peak eight for both. At the smaller peaks paired
+fields attain 9n for even n. The [direct sum](#when-output-sharing-cannot-replace-input-mixing)
+supplies the lower bound. Three different six-point grids attain it.
+For row-wise interpolation without factor mixing the proof also
+excludes ten issues at the exact scalar minimum. The exclusion of
+nine issues allows arbitrary changes of basis and nonlinear local fields.
+
 ## When a channel mask costs one matrix issue
 
 [Proof](../notes/core/when-a-channel-mask-costs-one-matrix-issue.pdf) · [TeX](../notes/core/when-a-channel-mask-costs-one-matrix-issue.tex) ·

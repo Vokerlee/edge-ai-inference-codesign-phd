@@ -28,7 +28,7 @@ activation must be within max(ρP, τ), with 1/7 ≤ ρ < 2/11.
 
 | Contract | What a local-field compiler can achieve |
 |---|---|
-| τ below four | At least ten issues per strip on average, even if the controller sees the entire image. Access to another coded window before multiplication permits nine. |
+| τ below four | Exactly ten per strip on average for fixed local programs, even if the scale controller sees the entire image. Access to another coded window before multiplication permits nine. |
 | τ at least four | Nine suffice with local fields, a common step and vertically adjacent strips. A raw value of four can now become zero. |
 
 To use this result, verify the reader, field visibility and weight
@@ -50,16 +50,30 @@ to a whole patch and is restored after the inverse.
 
 | Decision | Consequence |
 |---|---|
-| Execute one patch at a time | At least ten issues each on the complete peak-six domain. All nine-issue programs are excluded under the stated contract. |
-| Fill individual slots from different requests without mixing their features | At least 20 per pair on average even with all pairs decoded together. This includes cancellation using issues whose directions touch only one request. |
+| Execute one patch at a time | Exactly ten issues each. Three different interpolation grids fit the whole signed four-bit domain. |
+| Fill individual slots from different requests without mixing their features | Exactly 20 per pair on average even with all pairs decoded together. This includes cancellation using issues whose directions touch only one request. |
 | Take differences between requests before multiplication | Eighteen issues attain the joint minimum. Every product slot is used. |
 | Allow both peaks to reach seven | Admit when the transformed differences fit. A rejection requires an exact alternative. |
 | Require peak 14 on the full integer box | The byte obstruction survives mixing at the real minimum. With bounded linear activations and universal taps even a sublinear excess cannot suffice in the single-channel model. |
 
 The first and third rows compare fixed programs for the same domain.
 A different program per value or a compiler free to dispatch on more
-information is a different competitor. The first row is a lower bound,
-not a measured baseline or a claim that ten is attainable.
+information is a different competitor. The [ten-issue construction](../../results.md#the-exact-cost-of-a-local-convolution-strip)
+makes the lower bound tight.
+
+## Where the local compiler saves two issues
+
+A single grid assigns three tap rows to each of six points. Each
+whole return fits two rows, so this takes twelve issues. Keep zero
+and infinity on all rows, but change the four remaining points by row.
+Each interior point now occurs twice and needs just one issue. The
+two endpoints each take two issues. On the third row the endpoint
+activation would have coefficients 4, −17, 4. Use twice as many
+products there to fit the byte and keep both contributions in one
+return. The [certificate](https://github.com/Vokerlee/tensor-inference-experiments/blob/154e2117df55680a52c4da9c38de6ffda292e3a3/reports/statistics/2026-12-30-local-strip/README.md)
+checks all direct coefficients. The exact local count applies to
+the strict error regime above because this program uses only the
+window's own codes. It does not depend on other scale decisions.
 
 ## Why this is possible
 
