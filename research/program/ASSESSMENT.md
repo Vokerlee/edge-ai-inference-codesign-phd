@@ -51,7 +51,7 @@ and [retiling](history/V1.md#v1-055) can reverse a claim based on
 one implementation. See [the controls](history/V1.md) for the other
 information, ordering and width results.
 
-**Missing.** Can extra pair arithmetic beat a matching?
+**Missing.** Which nonlinear codes beat raw bits?
 
 **Reviewed through.** [V1-087](history/V1.md#v1-087).
 
@@ -68,7 +68,7 @@ price [width](history/V2.md#v2-228).
 [Pooling](history/V2.md#v2-233), [alignment](history/V2.md#v2-234),
 [joins](history/V2.md#v2-235), [reuse](history/V2.md#v2-236) and [feedback](history/V2.md#v2-237) price bits.
 [Pairs](history/V2.md#v2-238), [routing](history/V2.md#v2-239) and [scores](history/V2.md#v2-240) price reads.
-[Orders](history/V2.md#v2-241) constrain the same early code.
+[Orders](history/V2.md#v2-241) and [grids](history/V2.md#v2-242) constrain coding.
 
 **Basis.** [Information loss](../results.md#distortion-under-limited-early-memory),
 [scale timing](../results.md#scale-choice-across-a-stream-boundary),
@@ -77,12 +77,11 @@ price [width](history/V2.md#v2-228).
 plan. [Storage and traffic](../results.md#storage-and-traffic-in-one-program)
 can be tight together. [Order](../results.md#precision-and-issue-order)
 and [deadlines](../results.md#one-output-deadline) can prevent it.
-[Representation](SERIES.md#representation), [history](history/V2.md)
-and [design](derivations/graph-to-precision-design.md) give controls.
+[Series](SERIES.md#representation) · [History](history/V2.md) · [Design](derivations/graph-to-precision-design.md).
 
-**Missing.** When is a nonlinear decoder worth its cost?
+**Missing.** What can a free encoder do?
 
-**Reviewed through.** [V2-241](history/V2.md#v2-241).
+**Reviewed through.** [V2-242](history/V2.md#v2-242).
 
 ## V3
 
