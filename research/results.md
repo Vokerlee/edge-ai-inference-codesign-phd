@@ -7,6 +7,20 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## The exact return cost of a shared activation
+
+[Proof](../notes/core/the-exact-return-cost-of-a-shared-activation.pdf) · [TeX](../notes/core/the-exact-return-cost-of-a-shared-activation.tex) ·
+[Two examples](applications.md#when-shared-data-remove-or-require-memory)
+
+For full independent private contributions and a tensor available
+at every visit, add the digits indexing the output coset to the
+[private minimum](#a-joint-minimum-for-return-traffic-and-retained-sums).
+Unused slots carry this index. Conditional transcript entropy proves
+the converse for nonlinear coding. The result gives a rank formula
+for every pair of linear observations over a prime field. For more
+general overlaps linear codes reduce exactly to a search over extensions
+of the desired map. Conditional interval ranks alone can fail.
+
 ## When a bank assignment needs the next update
 
 [Proof](../notes/core/when-a-bank-assignment-needs-the-next-update.pdf) · [TeX](../notes/core/when-a-bank-assignment-needs-the-next-update.tex) ·

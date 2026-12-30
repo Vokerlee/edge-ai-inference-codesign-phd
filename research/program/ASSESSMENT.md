@@ -45,13 +45,13 @@ individual byte obstructions through shared decoding. A
 [masked projection](history/V4.md#v4-041) separates this effect from
 ordinary rank. [Limited reconstruction](../results.md#limited-reconstruction)
 and [finite codes](../results.md#finite-activation-codes) specify
-which differences the reader retains. [Intervals](history/V1.md#v1-090) price [traffic](history/V1.md#v1-091). [Recomputation](history/V1.md#v1-054)
+which differences the reader retains. [Intervals](history/V1.md#v1-090) price [traffic](history/V1.md#v1-091) and [reuse](history/V1.md#v1-092). [Recomputation](history/V1.md#v1-054)
 and [retiling](history/V1.md#v1-055) can reverse a claim based on
 one implementation. [Controls](history/V1.md).
 
-**Missing.** Dependent arrivals?
+**Missing.** Adaptive replay?
 
-**Reviewed through.** [V1-091](history/V1.md#v1-091).
+**Reviewed through.** [V1-092](history/V1.md#v1-092).
 
 ## V2
 

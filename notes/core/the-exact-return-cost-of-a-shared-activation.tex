@@ -1,0 +1,229 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{The exact return cost of a shared activation}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+Two matrix branches read a common activation. Their contributions
+are therefore not independent. Counting them as independent can
+require an unnecessary register. Counting only the variations
+private to each branch can miss a necessary register. We derive
+an exact correction, including arbitrary nonlinear encoders. It
+applies to any number of visits to a shared tensor under a
+specified product condition, and to every pair of linear observations
+over a prime field.
+
+\section{A common tensor at every visit}
+One sender visits slots $i=1,\ldots,T$ in order. At slot $i$ it
+sees a common input $z$ and the current private contribution $u_i$.
+The common input can be read throughout, including any drain slots.
+The private contribution is seen only once. The receiver has no
+initial side information and needs
+\[
+                 y=b(z)+\sum_{i=1}^T u_i.
+\]
+Use a finite abelian group $G$ of prime-power order with prime $p$.
+Each $u_i$ lies in a fixed subgroup $U_i\subseteq G$. For every
+allowed $z$ all tuples in $\prod_i U_i$ are possible. The input
+graph can have nonlinear operations before these observations.
+No distribution is assumed. The common output $b(z)$ can be
+nonlinear. This model charges a return path. Supplying $z$ is
+a separate resource and must be justified on the actual graph.
+
+At slot $i$ the sender can transmit at most $c_i$ base-$p$ digits
+and retain at most $m_i$ digits for the following slot, with $m_T=0$.
+Lengths are fixed, timing carries no data, and there is no feedback.
+Local computation and receiver storage are unrestricted. A solution
+must be exact on every allowed input.
+
+\paragraph{Private schedule.}
+Let $U=\sum_i U_i$ and put
+$h_{lj}=\log_p |U_l+\cdots+U_j|$.
+For the private arrivals alone, take the minimum $D$ of $\sum_i d_i$
+over integer transmission lengths satisfying
+\[
+  0\le d_i\le c_i,\qquad
+  \sum_{i=l}^{j}d_i\ge h_{lj}-m_j\qquad (1\le l\le j\le T).
+  \tag{1}
+\]
+Two earlier results~\cite{interval,traffic} supply the construction
+and integrality. The sender retains subgroup components that can
+combine with the earliest future contributions and sends the other
+coset indices. For cumulative lengths the inequalities in (1)
+become lower bounds on differences. Maximum path weights from
+time zero give an integral optimum even if the $d_i$ are real.
+A positive cycle precludes any solution.
+
+\begin{theorem}\label{shared}
+Let $N$ be the number of distinct cosets $b(z)+U$ and let
+$e=\lceil\log_p N\rceil$. Execution is possible exactly when
+(1) is feasible and
+\[
+                       D+e\le \sum_i c_i.
+\]
+Its minimum total traffic is then $D+e$ digits.
+\end{theorem}
+\begin{proof}
+Choose one $z$ from each coset, uniformly over representatives.
+Take independent uniform private inputs in their subgroups. Let
+$M_i$ denote the message and $M_{<i}$ all earlier messages. Measure
+entropy in base $p$. Define the real lengths
+\[
+        r_i=H(M_i\mid M_{<i},z).
+\]
+They are nonnegative and at most the actual transmission lengths.
+For an interval $[l,j]$ fix $z$ and all outside private arrivals.
+All earlier messages are determined. The messages in the interval
+and the state after $j$ determine the sum in that interval: finish
+the execution with the fixed future and subtract the known terms.
+The interval sum is uniform on the sum subgroup, so
+\[
+ h_{lj}\le H(M_l,\ldots,M_j\mid z,(u_i)_{i\notin[l,j]})+m_j
+          \le\sum_{i=l}^j r_i+m_j.
+\]
+The last step uses the chain rule and the fact that conditioning
+cannot increase average entropy. Thus the conditional lengths
+satisfy (1) and $H(M_1,\ldots,M_T\mid z)\ge D$.
+The receiver identifies the chosen coset from $y$, hence also
+the chosen representative $z$. The transcript has entropy at
+least $D+\log_p N$. Rounding up gives the lower bound. This is
+why the full output rank and the private work cannot simply be
+combined by taking their maximum.
+
+Conversely, fix a representative $b_s$ in each output coset $s$.
+For each $z$ choose a decomposition
+\[
+                  b(z)-b_s=\sum_i v_i(z),\qquad v_i(z)\in U_i .
+\]
+Run the private schedule on $u_i+v_i(z)$. Place the $e$ digits
+of the coset label in any unused transmission positions. They
+are available at every slot and need no extra retained state.
+The receiver adds $b_s$ to the reconstructed sum. This proves
+both claims.
+\end{proof}
+
+The proof still works if only one common input per coset admits
+the entire private product, provided the same subgroup upper
+bounds hold everywhere. A receiver that already knows $z$ removes
+the $e$ term. A common tensor known only at the first event does
+not justify the same construction.
+
+\section{Two matrix observations always have this form}
+Let $x$ range over $\mathbb F_p^n$, with $\mathbb F_p$ the field
+of $p$ elements. The two visits reveal $H_1x$ and $H_2x$. The
+receiver needs $Fx$. First require
+$\ker H_1\cap\ker H_2\subseteq\ker F$ or no program is possible.
+Write
+\[
+  U_1=F(\ker H_2),\quad U_2=F(\ker H_1),\quad
+  u=\dim U_1,\quad v=\dim U_2,\quad t=\rank F,\quad
+  e=t-\dim(U_1+U_2).
+\]
+Here $U_i$ describes answer changes invisible at the other visit.
+For slot capacities $c_1,c_2$ a finite state is sufficient exactly
+when $c_2\ge v$ and $c_1+c_2\ge t$. The exact minimum retained
+between visits is
+\[
+ \boxed{\quad m_{\min}=\max\{0,\ u-c_1,\ u+v+e-c_1-c_2\}.\quad} \tag{2}
+\]
+To see this, take a basis of the intersection of the row spaces
+of $H_1,H_2$. Extend it separately on each side. The common rows
+and both sets of additional rows together are independent. Their
+values are therefore unrestricted common and private coordinates.
+Write $Fx$ in these coordinates. Varying just the first private
+part gives precisely $U_1$, and likewise for $U_2$. Extra private
+coordinates invisible to the answer cannot defeat the lower
+bound: fix a representative preimage for each private contribution.
+The construction can compute each private contribution locally.
+
+For a proposed state $m$, the private inequalities reduce to
+$d_1\ge u-m$, $d_2\ge v$ and
+$d_1+d_2\ge t-e$ with the transmission limits. When feasible,
+$D=\max\{t-e,u+v-m\}$, since $t-e\ge v$. Substitution in
+Theorem~\ref{shared} gives (2). All matrix computations used to
+obtain the dimensions are on the graph description.
+
+\paragraph{One register missed or one register wasted.}
+Let $a,b,c$ be unrestricted field elements. The visits see $(a,b)$
+and $(c,b)$ and may each send one digit. For
+$y=(a+c,b)$, the private spaces coincide along the first coordinate.
+Here $u=v=e=1$ and $t=2$. Counting variations with the other visit
+fixed gives only one digit per visit. Counting all output variations
+gives two. Both tests accept zero storage. Yet (2) requires one
+register. Send $b$, retain $a$, then send $a+c$. If $b$ is already
+at the sink, sending $a$ and $c$ suffices without the register.
+
+Instead require $y=(a,b)+(c,-b)$. An independent-arrival model
+allows two full two-dimensional summands, requiring at least one
+register after the first visit. Here $e=0$ and $t=1$. No retention is needed:
+send $a$ then $c$ and set the second coordinate to zero.
+Both examples extend to $d$ independent coordinates by replacing
+scalars with vectors and scaling the capacities by $d$. The gaps
+are then $d$ digits even under joint nonlinear coding.
+
+\section{Which part extends to a general linear graph?}
+For $T$ observations $H_i x$ and target $Fx$ over the same field,
+the common-input construction applies when the row spaces become
+a direct sum after factoring out their common intersection.
+This is a rank test. With arbitrary overlaps there is still an
+exact reduction for \emph{linear} codes. Choose matrices $L_i$
+with the appropriate output dimension satisfying
+\[
+                      \sum_i L_i H_i=F .                       \tag{3}
+\]
+Use (1) with $U_i=\operatorname{im} L_i$. A linear program is
+feasible if and only if some lift (3) passes (1). For sufficiency
+compute $L_iH_i x$ as it arrives. Over a prime field the subgroup
+flags in the private construction can be split with linear
+complements. For necessity run the same linear encoder and decoder
+formally on independent arbitrary observation vectors $z_i$.
+The resulting output is a linear function $\sum_i L_i z_i$.
+On actual observations it equals $Fx$, proving (3). Restricting
+each $z_i$ to a linear section of $L_i$ gives the independent
+private converse. Thus the search for an extension is real work.
+There is no claim of an efficient optimizer for arbitrary (3).
+
+For example, observe $a,b,a+b$ at three visits and require $a-b$
+over an odd prime field. No nonzero coordinate is common to all
+three observations. With zero memory and just one transmission
+at the middle visit, every contiguous interval test based on
+variations invisible outside the interval passes. Each singleton
+allows no variation and each longer interval contains the middle
+slot. Nevertheless $b$ alone does not determine $a-b$. This fails
+even for nonlinear encoders. Sending $a$ and $b$ in the first
+two slots works. Interval ranks of private variations alone cannot
+be a general decision rule.
+
+\paragraph{Scope for hardware.}
+The formulas decide whether memory can be removed at a specified
+return boundary. They charge neither repeated reads of the common
+source nor the cost of the new matrix maps. A post-accumulation
+unit seeing only folded products cannot assume access to the
+original activations. Bounded integers, clipping, or the absence
+of a complete product in each output class may change the answer.
+A program valid on an enclosing support remains sufficient.
+
+\begin{thebibliography}{2}
+\bibitem{interval}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/d549aea7/notes/core/when-every-interval-bound-can-be-met-by-one-matrix-stream.tex}{When every interval bound can be met by one matrix stream}.
+Independent subgroup construction and state limits.
+\bibitem{traffic}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/8cae0a75/notes/core/a-joint-minimum-for-return-traffic-and-retained-sums.tex}{A joint minimum for return traffic and retained sums}.
+Integrality and the minimum total in (1). The common-input
+correction, two-visit formula and linear extensions are derived here.
+\end{thebibliography}
+\end{document}
