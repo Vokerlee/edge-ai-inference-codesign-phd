@@ -69,6 +69,8 @@ identifies when changing weights or moving a sum changes the choice.
 can rule out unequal precision as a way to save storage while
 preserving every row's worst error. The test prices the supported
 formats and the channels that must share one setting.
+[Six TinyViT projections](research/applications.md#six-trained-projections)
+retain the same payload count even where arbitrary intervals save bits.
 
 [What to retain before a choice](research/results.md#when-a-common-reconstruction-costs-an-extra-bit)
 can sometimes be decided exactly. If each requested affine row

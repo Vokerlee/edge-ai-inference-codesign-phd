@@ -134,7 +134,7 @@ Step 156 follows the activation decision through attention. The preferred input 
 Step 157 derives the information needed to guarantee a fraction of the best correction shared across queries. The time at which scores are visible changes the required storage. [Measured share](../research/applications.md#one-correction-across-queries).
 Step 158 prices the correction itself. One matrix issue can combine the two orientations of a product to reduce right-side writes.
 Step 159 gives an exact storage test for independent packets. It identifies when one common reconstruction loses a bit before choosing a convolution path.
-Step 160 tests unequal precision before measurement. A sufficiently balanced mixture of downstream rows can exclude every bit saving under a reference error contract.
+Step 160 tests unequal precision before measurement. A sufficiently balanced mixture of downstream rows can exclude every bit saving under a reference error contract. [Trained weights](../research/applications.md#six-trained-projections).
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -382,7 +382,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 157. [The price of repairing a shared error](core/the-price-of-repairing-a-shared-error.pdf) · [TeX](core/the-price-of-repairing-a-shared-error.tex) | A uniform relative gain can require all observations needed for the optimum. The attention construction uses aggregated inputs and the already computed branch. [Paired controls](../research/applications.md#one-correction-across-queries). |
 | 158. [The matrix cost of a late attention correction](core/the-matrix-cost-of-a-late-attention-correction.pdf) · [TeX](core/the-matrix-cost-of-a-late-attention-correction.tex) | Retile the dense control and count right-side writes. A mixed orientation lowers the placement cost at full throughput. [Service comparison](../research/applications.md#window-length-and-correction-service). |
 | 159. [When a common reconstruction costs an extra bit](core/when-a-common-reconstruction-costs-an-extra-bit.pdf) · [TeX](core/when-a-common-reconstruction-costs-an-extra-bit.tex) | A graph prices omitted bits for all encoders. The overlap of adjacent Winograd tiles can remove the advantage of separate responses. [Strip calculation](../research/applications.md#storage-before-direct-or-transformed-windows). |
-| 160. [When a mixture of output rows rules out bit savings](core/when-a-mixture-of-output-rows-rules-out-bit-savings.pdf) · [TeX](core/when-a-mixture-of-output-rows-rules-out-bit-savings.tex) | A bound for finite packets, an exact criterion for replicated channels and a distinction between binary precision and packed alphabets. [Examples](../research/applications.md#choosing-precision-before-profiling). |
+| 160. [When a mixture of output rows rules out bit savings](core/when-a-mixture-of-output-rows-rules-out-bit-savings.pdf) · [TeX](core/when-a-mixture-of-output-rows-rules-out-bit-savings.tex) | A bound for finite packets, an exact criterion for replicated channels and a distinction between binary precision and packed alphabets. [Examples](../research/applications.md#choosing-precision-before-profiling) · [Six projections](../research/applications.md#six-trained-projections). |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

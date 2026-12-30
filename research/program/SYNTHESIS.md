@@ -75,6 +75,10 @@ interval criterion into a certificate against unequal precision.
 Multiple individually skewed rows may jointly force a uniform
 allocation. The converse in a fractional model needs actual
 channel replication before it is a hardware construction.
+[The trained comparison](history/V3.md#v3-036) separates three
+decisions. Fewer labels can save bits, those bits may leave the
+number of transfers unchanged and a proof on a full input box
+may not apply to the actual normalized graph.
 [Window overlap](../applications.md#storage-before-direct-or-transformed-windows)
 can eliminate that advantage. Always specify the output at which
 the error is judged before distinguishing two factorizations.

@@ -28,6 +28,37 @@ are packed across positions. The continuous price is about 250.56.
 All three costs preserve the same row bound. None prices the work
 of a nonbinary decoder or the padding of a physical transfer.
 
+### Six trained projections
+
+[Prediction, certificates and replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/1a5ead47152f90e64d756556d02c3ec5641918f0/reports/statistics/2026-12-30-row-balance/README.md) use all six stage-three
+TinyViT-11M query, key and value projections. Each has 768 signed
+four-bit rows on 256 channels. The same row weights as in the
+[return comparison](#independent-fields-on-tinyvit) serve a different
+question. Can input coding reduce an entire 256-byte payload unit
+while preserving each row's maximum A4 midpoint error on the full
+byte grid? Each channel independently encodes 196 positions, at one
+setting across positions for the candidate assignments. The reference
+contains 200,704 bits or 98 units.
+
+| Setting | Block 0 bit savings | Blocks 1 through 5, each |
+|---|---:|---:|
+| Groups of 32 consecutive channels, binary or full menu | 0 | 0 |
+| Binary intervals per channel | 0 to 392 | 0 |
+| Arbitrary interval sizes per channel | 1,148 to 1,513 | 0 |
+
+A feasible assignment supplies each lower bound. Integer checks of
+nonnegative row prices supply the upper bounds. The full independent
+upper bound also covers arbitrary encoders per channel record. In
+block 0 the nonbinary assignment beats the entire binary family.
+It cannot reach 2,048 bits. Thus the grouped prediction holds and
+the forecast of a full unit saved by independent widths is false.
+No bit saving is possible on the other five matrices.
+
+The conclusion prices contiguous payload only. It assumes all byte
+patterns can occur, including the additional signed endpoint outside
+the earlier symmetric input grid. It cannot be applied to a restricted
+set of reachable activations or to a task metric without a new argument.
+
 ## Storage before direct or transformed windows
 
 [Exact finite code](../notes/core/when-a-common-reconstruction-costs-an-extra-bit.pdf) ·

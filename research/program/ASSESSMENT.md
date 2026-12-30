@@ -86,7 +86,8 @@ trained graph with multiple readers and a physical route.
 
 ## V3
 
-**Answer.** A predicted [change of input route](history/V3.md#v3-034)
+**Answer.** [Six projections](history/V3.md#v3-036) exclude the predicted
+payload saving at fixed row maxima. A [change of input route](history/V3.md#v3-034)
 holds at two trained attention readers under independent mixtures.
 A [shared shift](history/V3.md#v3-035) cuts seven disagreements to one
 in one block but leaves two unchanged in the other. On [Swin2SR](history/V3.md#v3-033)
@@ -112,7 +113,7 @@ earlier controls, ties and counterexamples.
 **Missing.** A useful device decision with measured quality
 and credible service under actual mixtures.
 
-**Reviewed through.** [V3-035](history/V3.md#v3-035).
+**Reviewed through.** [V3-036](history/V3.md#v3-036).
 
 ## V4
 

@@ -12,6 +12,8 @@ derivation collections remain reference material, not required startup reading.
 [Mixtures of rows](../results.md#when-a-mixture-of-output-rows-rules-out-bit-savings)
 can establish that uniform precision already minimizes storage.
 The answer depends on the allowed alphabets and sharing of settings.
+[One trained matrix](history/V3.md#v3-036) distinguishes the alphabets,
+yet all six exclude the predicted saving of a complete payload unit.
 
 [Independent packet bounds](../results.md#when-a-common-reconstruction-costs-an-extra-bit)
 give an exact test under an absolute tolerance. The same source
