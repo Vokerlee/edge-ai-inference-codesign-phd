@@ -14,6 +14,8 @@ relates input delivery, return fields, rounding and the time
 when a second score is known. Two decision bits of the same
 width can force different link directions. Delaying the first
 result can also remove the need for the link.
+[Threshold uncertainty](../results.md#unknown-threshold-radius)
+determines an exact boundary for one bit of local communication.
 
 ### Can a final code require two independent returns?
 

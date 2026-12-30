@@ -20,6 +20,8 @@ also handles position-dependent affine rows on a suitable input domain.
 is a separate choice. Input delivery can limit every fixed rectangle.
 For two blocks the [arrival of the comparison score](results.md#exchange-before-a-quantized-return)
 can change the minimum local exchange at fixed port width.
+[An interval of late thresholds](results.md#unknown-threshold-radius)
+gives an exact test and a shared decoder.
 
 [Rounding before normalization](results.md#when-rounded-attention-must-keep-the-entire-value-prefix)
 can require the whole shared value prefix after score fusion,

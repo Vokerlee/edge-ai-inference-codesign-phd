@@ -6,19 +6,19 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Which output distinctions must survive a partition when the next vector operation has parameters that become known only later?
-- **Known.** [Two matrix halves](../results.md#exchange-before-a-quantized-return) need different links for equal-width decisions. [Input delivery](../results.md#array-shape-and-input-reuse) limits a compiler bypass. Interleaving rows can trade a link for later delivery.
-- **Next.** Derive a synthesis rule from the possible continuations at the cut. Include a shared representation for several readers and a change of deadline. State what can be predicted without enumerating schedules.
-- **Stop.** A restatement of the [joint feasibility condition](COMPOSITION.md) adds no design rule. Require a computable bound with a matching construction or a counterexample to an existing design assumption.
+- **Focus V4** · [Originality](ASSESSMENT.md#v4). Does a known distributed computation result already imply the [one-bit threshold boundary](../results.md#unknown-threshold-radius) with a hidden encoder message?
+- **Known.** Joint distinctions for several functions are established. The new comparison has two separately bounded return fields, one hidden bit and a delayed reader.
+- **Next.** Compare encoder visibility, allowed error, support, block length and decoder access. Derive a separating instance or a reduction to the closest existing apparatus.
+- **Stop.** Once the exact overlap and remaining claim are clear, return to the architectural decision. No general literature survey.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Isolated patches separate, dense blocks can tie. | Price service or relax routing. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Access paths constrain affine rows. | Joint batching under slack. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Late choices have an exact price. | Joint batching under slack. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Slack test passes on reused weights. | Test service independently. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Trained byte ranks exclude minimal grids. | Compare shared-direction constructions. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Nonminimal maps can tie. | Isolate the hidden message result. |
 | [V5 · Application](ASSESSMENT.md#v5) | Reader timing controls exchange. | Justify deployment. |
 
 ## From a fixed issue count to a device choice
