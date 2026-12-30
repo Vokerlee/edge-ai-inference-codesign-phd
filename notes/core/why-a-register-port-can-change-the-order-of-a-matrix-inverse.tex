@@ -1,0 +1,280 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{Why a register port can change the order of a matrix inverse}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+Three retained words and one outgoing word per event can suffice
+to deliver a four-coordinate matrix result in five transmissions.
+Does each update require access to all three words? We show that
+the answer depends on the order of the very same products. The
+obstruction allows nonlinear encoders and a spare physical code.
+
+\section{An obstruction at five successive events}
+Let $G$ be a finite abelian group of order $q^4$. At each of five
+events an independent contribution $x_i$ ranges over a subgroup
+$U_i$ of order $q^2$. Suppose every three subgroups sum to $G$ and
+\[
+ P=U_1+U_2,\qquad K=U_4+U_5,\qquad
+ |P|=|K|=q^3,\qquad
+ U_2\cap K\subseteq U_3,\quad P\cap U_4\subseteq U_3 .
+ \tag{1}
+\]
+The sender has three registers and may touch at most two of them
+in each event. This means a fixed set of at most two addresses for
+both reading and writing together. It may keep any untapped word
+but cannot base a transmission or an update on it. It may use
+arbitrary functions of the touched words and the current arrival.
+No extra latches, earlier messages or timing signals carry data
+between events. The calendar permits at most one word per event. The chosen
+slots and addresses are public and fixed. Ultimately the sink needs the exact sum. A word has $M\ge q$
+states, for both registers and messages.
+
+\begin{theorem}\label{obstruction}
+Suppose $\log_2 q>58\log_2(M/q)$. At least two words must be sent
+during these five events. More generally, prepend three events
+whose contributions span an independent copy of $G$ in a separate
+output. Then at least six words must be sent over the eight events,
+even if encoding across the two outputs is allowed. In each case
+fix all arrivals outside the stated interval. At its end the
+messages and retained state must determine the required sums.
+\end{theorem}
+
+\paragraph{Intuition when $M=q$.}
+If one word is emitted in the five events, that word and the
+last three registers can encode exactly one state per sum. No
+distinctions outside the sum can survive. The fourth and fifth
+events can change the sum by anything in $K$, so the early word
+can describe just the class modulo $K$. With only two ports the
+same register is then forced to remain untouched from event two
+through event four. Those three events already span $G$. No
+information from the first event can be indispensable in that
+unchanged register. The proof makes this contradiction quantitative.
+
+\section{Proof with unused physical codes}
+Write $L=\log_2 q$, $\epsilon=\log_2(M/q)$ and $\eta=8\epsilon$.
+Use independent uniform arrivals. All entropies are in bits.
+For a random variable $V$ the entropy $H(V)$ is the mean of
+$-\log_2\Pr(V)$ evaluated on its outcome. We use its chain rule,
+the log-size upper bound and the fact that conditioning cannot
+increase entropy on average. These follow from factoring joint
+probabilities and concavity of entropy. Denote the coset of $s$
+modulo $U$ by $[s]_U$. A uniform independent addition from $U$
+randomizes a point uniformly within that coset.
+
+\paragraph{The calendar is forced.}
+Use $b=0$ without the three earlier events and $b=4$ with them.
+Let $O$ denote their sum, or a constant if $b=0$.
+Put $S_i=\sum_{j=1}^i x_j$. At event three $(O,S_3)$ has
+$(b+4)L$ bits of entropy. Thus at least $b+1$ messages have
+already been sent within the interval by that event: $b$ messages
+plus three registers cannot suffice. Assume only $b+1$ are sent
+over the entire interval. Pad unused fixed message slots if necessary.
+For $i=3,4,5$ these messages and the register triple $A_i$
+determine $(O,S_i)$ by fixing the subsequent arrivals to zero.
+Their conditional entropy given $(O,S_i)$ is at most
+$(b+4)\epsilon\le\eta$.
+
+Let $T$ be the transcript through event two. Conditional on $O$,
+$S_5$ is independent of $T$ because $U_3+U_4+U_5=G$.
+Therefore $H(T\mid O)\le\eta$. The event-three output is
+indispensable since otherwise only three registers and this
+almost fixed transcript could describe $S_3$.
+Denote the event-three word by $g$.
+
+\paragraph{Three approximate identifications.}
+In the remainder condition all entropies on the actual inputs of
+the earlier three events, when present. This retains $H(T)\le\eta$
+and $H(g,A_i\mid S_i)\le\eta$ for $i=3,4,5$.
+For $i=2,3,4$ let $W_i$ be a word left untouched during event $i$.
+For event three include the two other register contents at its
+entrance in $D$, whether both are used or not.
+The state $A_2$ with transcript $T$ determines $S_2$. Hence
+\[
+ H(A_2)\ge 3L-\eta,\quad
+ H(A_2\mid S_2)\le\eta+3\epsilon,\quad
+ H(W_3\mid D)\ge L-\eta-2\epsilon.                 \tag{2}
+\]
+The following bounds identify what must be readable from a few
+individual words:
+\[
+\begin{aligned}
+ H([S_2]_{U_2}\mid W_2)&\le 2\eta+5\epsilon,\\
+ H([S_3]_K\mid g)&\le 2\eta+3\epsilon,\\
+ H([S_3]_{U_4}\mid g,W_4)&\le 2\eta+2\epsilon .
+\end{aligned}                                                    \tag{3}
+\]
+For the first line, $W_2$ precedes $x_2$, so conditioning it on
+$S_2$ is equivalent in entropy to conditioning on $[S_2]_{U_2}$.
+Its own entropy is at least $L-\eta-2\epsilon$ by (2).
+Subtract the mutual information from the one full digit in the
+coset. For the second line $H(g)\ge L-\eta-3\epsilon$ since
+$T,g,A_5$ recover $S_5$. Conditioning $g$ on $S_5$ is equivalent
+to conditioning it on $[S_3]_K$. For the third line,
+$H(g,W_4)\ge2L-\eta-2\epsilon$ using $T,g,A_4$.
+The pair precedes $x_4$, so conditioning on $S_4$ is equivalent
+to conditioning on $[S_3]_{U_4}$. This coset has two digits.
+
+\paragraph{Why the untouched address cannot change.}
+If the untouched addresses at events two and three differ, then
+$D$ contains $W_2$. Given $D,x_3$ one also knows $g$.
+Subtract $x_3$ from the second coset in (3). The two cosets
+determine $[S_2]_{U_3}$ by the first inclusion in (1). Thus
+\[
+ H([S_2]_{U_3}\mid D)\le4\eta+8\epsilon.
+\]
+We have removed the conditioning on $x_3$ by independence.
+If the untouched addresses at events three and four differ,
+$D,x_3$ give both $g$ and $W_4$. Subtract $x_3$ from the last
+coset in (3) and use $S_2\in P$ and the second inclusion in (1).
+The same bound follows.
+
+In either case $H(W_3\mid[S_2]_{U_3})=H(W_3\mid S_3)\le\eta$
+because $W_3$ survives event three and does not depend on $x_3$.
+Consequently $H(W_3\mid D)\le5\eta+8\epsilon$, contradicting (2).
+All three untouched addresses must be the same. But that word
+is independent of $S_4$ since $U_2+U_3+U_4=G$. Its entropy is
+then at most $\eta$ from $H(A_4\mid S_4)\le\eta$, again contradicting
+(2). This proves Theorem~\ref{obstruction}. \hfill$\square$
+
+\section{An order change instead of a third port}
+
+Use the paired inverse of~\cite{traffic} over the residues modulo
+$q=65535$. The physical alphabet has $M=65536$ symbols, so the
+entropy inequality has ample slack. Let $e_j$, $j=0,1,2,3$,
+be the four coordinate vectors in clockwise pixel order.
+The center event $C_j$ contributes $d_jD_j+l_j e_j$ and the
+edge event $E_j$ contributes $p_j e_j+q_j e_{j+1\bmod4}$.
+Here $q_j$ is a coefficient, distinct from the modulus $q$.
+Use
+\[
+ D_0=(1,1,1,1),\quad D_1=(1,-1,-1,1),\quad
+ D_2=(1,-1,1,-1),\quad D_3=(1,1,-1,-1).
+\]
+Every three events span all four coordinates since the necessary
+minors are units over this odd modulus~\cite{port}. For the lower
+bounds the pairs are independent. Treat one lane at a time,
+with its own three registers. A single lane is one tile and one
+output column. No other lane supplies data.
+
+\paragraph{Clockwise order costs exactly six words.}
+For the order $C_0,E_0,C_1,E_1,C_2,E_2,C_3,E_3$ take the first five
+events as in (1). In zero-based coordinates, $P$ has equal entries
+two and three and $K$ has opposite entries zero and three.
+Both intersections in (1) are the line generated by $e_1$,
+which belongs to $C_1$. Thus the first five events need two words.
+Each disjoint block of the preceding last three followed by the
+next first five requires six words by the theorem. The remaining
+last three events including the drain require four by rank. With
+$N$ groups this gives $2+6(N-1)+4=6N$ transmissions.
+
+To attain the bound use the two-register seven-word schedule
+of~\cite{traffic}. In its $E_0$ row, keep $l_0+p_0$ in the third
+register instead of transmitting it. This event only needs the
+register containing $l_0$ and the new destination. Keep the new
+word untouched through $E_3$. At the following $C_0$ or the
+final drain, send its sum with $2d_3+q_3$ instead of the two
+separate terms. At $C_0$ place the new $d_0,l_0$ in the same two
+addresses used for that sum. All three register names may be
+permuted between groups. The receiver needs these two terms only
+through their sum. Each event touches at most two addresses.
+
+\paragraph{A general way to find an escape.}
+Consider five two-dimensional subspaces over a field. Suppose
+$U_1,U_2$ share a line, $U_2,U_4$ share a line, and $U_4,U_5$
+share a line. Look for a hyperplane through $U_3$ avoiding all
+three lines. Its intersections with $U_1,U_2$ are two independent
+directions, as are its intersections with $U_4,U_5$.
+Use the first pair to enter the third event and the second pair
+to leave it. The shared line of $U_2,U_4$ bypasses that event
+in the untouched register. The two touched directions plus $U_3$
+lie in the hyperplane. Emit its remaining coordinate, choosing a
+basis extending the two exit directions. To set up the entrance,
+split the first input along its hyperplane intersection and its
+line shared with $U_2$. Keep the former and update the other two
+registers in $U_2$. The exit is symmetric: update in $U_4$ while
+keeping the $U_5$ intersection, then in $U_5$. These local choices
+must agree where two such arrangements meet.
+
+\paragraph{A five-word schedule with the same two port accesses.}
+For the order
+\[
+ C_0,\ E_0,\ C_3,\ C_1,\ E_1,\ E_3,\ C_2,\ E_2
+\]
+use the two windows of five starting at events one and four.
+The hyperplanes at the third and sixth events are
+$y_0=y_1$ and $y_1+y_2=0$, respectively.
+The untouched directions are $e_1$ and $e_2$.
+The table works directly modulo $65535$. Right sides refer to
+old register values. A dot means that register is neither read
+nor written. A dash means no transmission or no remaining value.
+\begin{center}
+\begin{tabular}{cllll}
+\toprule
+Event & Transmit & New $a$ & New $b$ & New $s$\\
+\midrule
+$C_0$& previous $a$ & $d_0$ & $l_0$ & $\cdot$\\
+$E_0$& --- & $\cdot$ & $b+p_0$ & $q_0-b-p_0$\\
+$C_3$& $l_3-b-2d_3$ & $a+b+d_3$ & $2a+b$ & $\cdot$\\
+$C_1$& --- & $a+d_1$ & $\cdot$ & $s+l_1-2d_1$\\
+$E_1$& --- & $\cdot$ & $b+q_1+s+p_1$ & $s+p_1$\\
+$E_3$& $2a+q_3+s$ & $-a-s$ & $\cdot$ & $p_3-s$\\
+$C_2$& $a+d_2$ & $b+l_2$ & --- & $\cdot$\\
+$E_2$& $a+p_2$ & $s+q_2$ & $\cdot$ & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let the transmissions at $C_3,E_3,C_2,E_2$ and the following
+$C_0$ be $g,h,w,u,v$. The first group starts with no tail and
+the last has one drain word. Direct substitution yields
+\[
+  Y=g e_3+h e_0+wD_2+u e_2+v e_3
+    =(h+w,-w,u+w,g+v-w).
+\]
+In particular, after $C_3$ the retained directions in register
+order are $D_1+2e_1,e_2,e_1$ and the transmitted direction is
+$e_3$. After $E_3$ the retained directions are $D_2,e_2,e_3$ and
+the new transmitted direction is $e_0$. This explains the two
+bypasses. Five words are necessary even with all three addresses
+available~\cite{traffic}: the interval of the last three events
+and the next first three has eight dimensions and leaves at most
+three words. The finite endpoint counts are one and four.
+
+\paragraph{Architectural scope.}
+The five-word path changes neither the products nor the count
+of register addresses touched in an event. It needs a choice of
+which two addresses to access, modular arithmetic, and a feasible
+calendar for loading the reordered panels. Two fixed banks with a
+fixed assignment of three addresses need not realize all three
+possible pairs. Register read and write concurrency, operand
+routing, extra add stages and the result-bank burst have to be
+charged. A dynamic address probe or a register file with an
+uncharged bypass is outside the converse. Actual trained inputs
+are correlated, so the independent lower bounds are interface
+prices, not measured network necessities.
+
+\begin{thebibliography}{2}
+\bibitem{traffic}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/8cae0a75/notes/core/a-joint-minimum-for-return-traffic-and-retained-sums.tex}{A joint minimum for return traffic and retained sums}.
+Five-word converse without private port constraints, single-lane
+event model and seven-word update.
+\bibitem{port}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/35dd817d/notes/core/where-to-finish-a-spatial-inverse-at-a-given-port-width.tex}{Where to finish a spatial inverse at a given port width}.
+Triple spans and the distinction between free pairs and trained filters.
+The extra register-access converse and new order are derived here.
+\end{thebibliography}
+\end{document}

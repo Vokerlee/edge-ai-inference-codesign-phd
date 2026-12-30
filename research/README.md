@@ -11,7 +11,7 @@ Start with a change that could reverse a hardware decision.
   [the write path](results.md#a-cold-service-bound-for-a-shifted-column),
   [the partial inverse](applications.md#two-registers-before-a-spatial-return)
   and [the narrower replay](applications.md#one-return-word-per-column).
-  Then check [minimum traffic](applications.md#one-idle-panel-without-an-extra-register).
+  Check [traffic](applications.md#one-idle-panel-without-an-extra-register) and [private access](applications.md#one-fewer-word-without-a-wider-update).
 - **Storage.** Check [shared sources](applications.md#a-transform-can-save-reads-without-improving-fidelity),
   [simpler codes](applications.md#why-an-optimal-pair-layout-need-not-justify-a-pair-unit)
   and [a whole-packet bound](applications.md#one-fewer-packet-before-a-late-mask).

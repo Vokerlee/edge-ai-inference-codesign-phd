@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a traffic-optimal stream with minimum sender capacity require wide private access, and can another event order avoid it?
-- **Known.** [The joint law](history/V1.md#v1-091) and [the replay](history/V5.md#v5-062) separate state from traffic. An arithmetic update may need more words than the private ports supply.
-- **Next.** For saturated matrix contributions, test whether an unread word is forced to preserve a quotient across successive events. Seek a converse against nonlinear local encoders and a sufficient change of order or access.
-- **Stop.** A structural separation or a construction. Do not replay a new calendar until the private update budget is determined.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can the minimum-traffic inverse use just two physical bank accesses without losing layer throughput?
+- **Known.** [The private port](history/V2.md#v2-245) makes order matter even at the same memory size. Its five-word update uses all three pairs of registers.
+- **Next.** Synthesize physical placement, include the output stream, load order and converter, and check one archived layer against its direct reference.
+- **Stop.** A realizable bank schedule or the first unavoidable contention. Separate useful traffic, private bandwidth and layer time.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Joint schedule. | Dependence. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Calendar attained. | Private access. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Order prices access. | Physical placement. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Packet bounds close on 10366 routes. | Reachability. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
-| [V5 · Application](ASSESSMENT.md#v5) | Layer fits. | Update ports. |
+| [V5 · Application](ASSESSMENT.md#v5) | Narrow update. | Bank schedule. |
 
 ## From a fixed issue count to a device choice
 

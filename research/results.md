@@ -7,6 +7,19 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Why a register port can change the order of a matrix inverse
+
+[Proof](../notes/core/why-a-register-port-can-change-the-order-of-a-matrix-inverse.pdf) · [TeX](../notes/core/why-a-register-port-can-change-the-order-of-a-matrix-inverse.tex) ·
+[Application](applications.md#one-fewer-word-without-a-wider-update)
+
+Fix three register addresses and touch at most two per event. Under
+two incidence conditions on five subgroups, a single departure is
+impossible even with nonlinear encoding. At saturation an untouched
+word must successively preserve incompatible classes of the sum.
+Entropy bounds cover the spare code in a 16-bit word. This refines
+[the calendar law](#a-joint-minimum-for-return-traffic-and-retained-sums),
+which alone does not impose an access limit.
+
 ## A joint minimum for return traffic and retained sums
 
 [Proof](../notes/core/a-joint-minimum-for-return-traffic-and-retained-sums.pdf) · [TeX](../notes/core/a-joint-minimum-for-return-traffic-and-retained-sums.tex) ·
