@@ -1,0 +1,228 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{When a bank assignment needs the next update}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+Suppose an execution plan has paid for $R$ live registers but
+only $w$ accesses at each event. Is an extra port needed when
+the group of accessed registers changes? In a specific in-place
+model, the answer depends on which future accesses are known
+when the current results are written. There is an exact threshold
+at $R=2w$ for arbitrary traces. This is separate from the question
+of which arithmetic updates require at most $w$ accesses.
+
+\section{Placement with no copy operation}
+Let $2\le w\le R$. Each of $w$ labeled banks can read one word
+and replace it at the same address during an event. Count reads
+and writes as separate phases. Their overlap between events will
+require explicit timing. The banks have fixed integer depths
+$b_1,\ldots,b_w$ summing to $R$. Each of $R$ logical registers
+occupies exactly one physical word. No other state stores values.
+
+An event specifies $w$ distinct logical registers, consumes their
+old values and produces the same $w$ logical names. Any output can
+replace any consumed word. Even an unchanged value in this set can
+be rewritten. All other words must stay in place. The update lacks
+an operand if two required words occupy the same bank. The compiler
+can choose the initial placement, subject to the same advance
+information as later writebacks. We charge no port for a writeback
+permutation but it needs routing and control. Smaller updates may
+be padded only if these additional accesses are available.
+
+\begin{theorem}\label{off}
+Every finite, fully known trace is feasible if and only if the
+bank depths differ by at most one.
+\end{theorem}
+
+\begin{proof}
+Write $R=hw+r$ with $0\le r<w$. First touch $h$ disjoint groups
+of $w$ registers. Each group must occupy distinct banks initially
+since no earlier event can change any member. The remaining $r$
+registers, if any, can be requested together in the next event,
+padded with previously touched names. They too must start in
+distinct banks. This forces the depths.
+
+Conversely, construct a bipartite graph. Give each event a left
+vertex for its writes and a right vertex for its reads. Include
+a production of every register at initialization, grouped into
+$h$ full left vertices and, when needed, one partial left vertex
+of size $r$. Add final reads in corresponding full and partial
+groups on the right. For each register, draw an edge from each
+production to its next consumption, including final reads. A pair
+of events can have several edges between them. The real event
+vertices have degree $w$. When $r>0$, join the two partial
+vertices by $w-r$ dummy edges.
+
+This regular bipartite multigraph has a perfect matching. Indeed,
+every $k$ left vertices send $kw$ edges to at least $k$ neighbors
+and Hall's theorem applies~\cite{hall}. Delete that matching and
+repeat, giving each matching its own bank color. Discard dummy
+edges and relabel colors so that the initial partial vertex uses
+the $r$ deeper banks. The initial loads now fit exactly. At every
+event the incoming edges have one of each color, as do the outgoing
+edges. In each bank put its new word at the just vacated address.
+By induction it stays there until its next consumption, so no
+extra copy or free cell is needed.
+\end{proof}
+
+This uses a classical matching argument. A related fixed placement
+for sequential and interleaved pairs in a decoder is studied in
+\cite{turbo}. Here edges represent successive versions, so
+different occurrences of a logical register need not have the same
+color. Conversely, the proof offers no bounded local prediction
+window and does not guarantee one-period repetition of the colors.
+
+\section{An information threshold}
+An online controller with horizon $k$ sees the next $k$ event
+sets before each placement, including the initial one. It sees
+past and current events. It may keep arbitrary control history.
+The guarantee is for every trace, with no error. Assume balanced
+banks from now on.
+
+\begin{theorem}\label{lookahead}
+The minimum sufficient horizon for arbitrary finite traces is
+\[
+  k^*(R,w)=
+  \begin{cases}
+  0 & R=w,\\
+  1 & w<R\le 2w,\\
+  \text{no fixed finite horizon} & R>2w.
+  \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+With $R=w$ all registers are touched every time. For $R>w$, at
+least two names start in one bank. Without advance information
+the first request could contain both.
+
+When $w<R\le 2w$, $d=R-w$ banks have depth two and the rest have
+depth one. Place the $d$ names outside the first set one per deep
+bank, then its $w$ names one per bank. At each update the $d$
+inactive words already occupy distinct deep banks. The names
+inactive both now and next must stay. For each formerly inactive
+name needed next, put one newly inactive name in the other cell
+of that same bank. There are exactly as many new absences as
+departing ones. Write the remaining results into the other vacant
+cells bijectively. The next inactive set is again one per deep
+bank, which proves the invariant.
+
+For $R>2w$ repeat a single active set for more than $k$ events.
+There are more than $w$ untouched names. Two of them must occupy
+the same bank. Continue with a set containing those two. The
+continuation was unknown at initialization and no intervening
+write can relocate either one. Revealing the conflict before it
+occurs cannot rescue the placement. For a fixed deterministic
+controller the construction yields an ordinary fixed counterexample
+trace.
+\end{proof}
+
+This is a worst-case distinction. A specific family of graph
+branches may forbid the troublesome continuation. Idle cycles,
+speculative copies and additional data-dependent movement all
+change the problem.
+
+\section{A reordered inverse and a decision rule}
+For the five-word paired spatial inverse~\cite{access} take $R=3$
+and $w=2$. Name registers $a,b,s$ and use a bank of depth one
+and a bank of depth two, per output column and tile. Put the name
+shared with the next pair in the single-word bank. The idle name
+is untouched. Here are the physical positions after each event.
+The latter two positions share a bank. A reserved position can be
+empty when its logical word is dead.
+\[
+\begin{array}{c|c|c|c}
+\text{Event}&\text{Required pair}&\text{Positions}&\text{Send}\\ \hline
+\text{Start}&-&a,b,s&-\\
+ C_0 &a,b&b,a,s&v_{\rm previous}\\
+ E_0 &b,s&b,a,s&-\\
+ C_3 &a,b&a,b,s&g\\
+ C_1 &a,s&s,b,a&-\\
+ E_1 &b,s&s,b,a&-\\
+ E_3 &a,s&a,b,s&h\\
+ C_2 &a,b&a,b,s&w_{\rm out}\\
+ E_2 &a,s&a,b,s&u
+\end{array}
+\]
+The three pairs form a triangle, so no fixed mapping works. The
+eight-event placement returns to its initial order, and the next
+pair is known at compile time. No data-dependent test is needed.
+
+\paragraph{Timed example.}
+The replay~\cite{experiment} groups 128 columns in one 256-byte word
+vector and 128 tiles per panel. Each bank splits by tile parity.
+Reading five ticks after the matrix return and writing ten ticks
+after it makes the two concurrent parities opposite. A subsequent
+read for one tile occurs 128 ticks later. No single-port array sees
+two requests at once. The result store uses two separate banks,
+alternating by group. The launch, conversion, drain and scale-tag
+calendar, and comparison to direct correlation, are given in the
+report. On a designed activation stream and one fixed trained
+weight bank every one of the $8\,388\,608$ output bytes agrees.
+These are modeled ticks and checked accesses, not device times.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Sent & Scratch & Total & Private pairs & Result pairs & Ticks\\
+ & KiB & KiB & per tile & per tile &\\
+\midrule
+8&64&704&10&8&134851\\
+7&64&640&13&7&134853\\
+5&96&544&14&5&134853\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here a pair of accesses consists of one vector read and one
+vector write. Gate all unused accesses in each program. Total
+return storage includes $128$ KiB of staging and $2\cdot128$
+vectors per sent word. The peak private width is two vectors in
+each direction. The four-word dense alternative of~\cite{old}
+uses only $512$ KiB total, but twice that private width.
+
+Let $P$ price one private read and write together and $B$ one
+such result pair. Assume common prices across designs. Comparing
+$10P+8B$, $13P+7B$ and $14P+5B$ gives two conclusions.
+First, five beats eight in movement cost if and only if $3B>4P$.
+It increases total movement at equal prices. Second, seven cannot
+strictly beat both whenever all fit: beating eight requires
+$B>3P$, while beating five requires $2B<P$. But with at most
+64 KiB of private memory and 640 KiB total, only seven fits among
+the three. Price different memories, the arithmetic and routing
+separately before making a device claim. No exhaustive optimum
+for trained input streams follows.
+
+\begin{thebibliography}{5}
+\bibitem{hall}
+P.~Hall. \href{https://doi.org/10.1112/jlms/s1-10.37.26}{On
+representatives of subsets}. Journal of the London Mathematical Society, 1935.
+\bibitem{turbo}
+P.~Salmela, R.~Gu, S.~S.~Bhattacharyya and J.~Takala.
+\href{https://www.eurasip.org/Proceedings/Eusipco/Eusipco2007/Papers/b1l-g01.pdf}{Efficient
+parallel memory organization for turbo decoders}. EUSIPCO, 2007.
+\bibitem{access}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/db99ebe9/notes/core/why-a-register-port-can-change-the-order-of-a-matrix-inverse.tex}{Why a register port can change the order of a matrix inverse}.
+Arithmetic and symbol definitions for the five departures.
+\bibitem{experiment}
+\href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/bc64237727f9ee4a17f05798957f7f5ca4de7c10/reports/statistics/2026-12-31-banked-inverse/README.md}{A five-word inverse through two banks}.
+Physical replay, source data, timing limits and counts.
+\bibitem{old}
+\href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/076486b1c9c87125280dd73530173281ab83a0de/reports/statistics/2026-12-31-interval-return/README.md}{Which sums should cross a 256-byte local return?}
+Prior eight-word and dense four-word programs.
+\end{thebibliography}
+\end{document}

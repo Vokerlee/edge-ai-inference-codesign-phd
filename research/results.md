@@ -7,6 +7,20 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When a bank assignment needs the next update
+
+[Proof](../notes/core/when-a-bank-assignment-needs-the-next-update.pdf) · [TeX](../notes/core/when-a-bank-assignment-needs-the-next-update.tex) ·
+[Physical replay](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/bc64237727f9ee4a17f05798957f7f5ca4de7c10/reports/statistics/2026-12-31-banked-inverse/README.md)
+
+With one consumed and replaced word per bank, match successive
+versions to bank colors over the whole trace. Balanced depths
+are necessary and sufficient for all fully known traces. With
+more names than banks, one future update suffices up to two
+names per bank on average. Beyond that, two inaccessible names
+in the same bank can be requested together after any long wait.
+The threshold assumes no copy outside the current update and
+free permutation of its outputs.
+
 ## Why a register port can change the order of a matrix inverse
 
 [Proof](../notes/core/why-a-register-port-can-change-the-order-of-a-matrix-inverse.pdf) · [TeX](../notes/core/why-a-register-port-can-change-the-order-of-a-matrix-inverse.tex) ·

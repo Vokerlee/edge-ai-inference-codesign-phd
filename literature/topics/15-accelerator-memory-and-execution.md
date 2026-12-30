@@ -1,5 +1,9 @@
 # 15 — Modern neural accelerator memory hierarchies and matrix/vector execution
 
+[Salmela et al.](../papers/2007-salmela-parallel-memory.md) show why
+two fixed pairings fit two banks. An update that can change the bank
+of a result needs a separate analysis of successive versions.
+
 [Batch codes](../papers/2004-ishai-batch.md) bound probes per bucket.
 [XOR memories](../papers/2012-laforest-xor.md) trade replication and logic
 for ports. For late gathers, separate the fast redundancy budget from

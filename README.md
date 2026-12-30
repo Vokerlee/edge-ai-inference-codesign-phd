@@ -12,7 +12,7 @@ to record an answer.
 [An interval test](research/results.md#when-every-interval-bound-can-be-met-by-one-matrix-stream)
 chooses what to keep next to the matrix unit. A
 [departure schedule](research/results.md#a-joint-minimum-for-return-traffic-and-retained-sums) minimizes traffic, subject to [private access](research/applications.md#one-fewer-word-without-a-wider-update). A
-[spatial inverse](research/applications.md#one-return-word-per-column) shows what the ports must supply.
+[banked inverse](research/applications.md#trading-private-accesses-for-result-traffic) checks the total cost.
 Compare programs that serve the same future consumers. A
 [late mask](research/results.md#an-exact-packet-count-for-late-masked-products)
 can price a whole activation packet even with arbitrary coding.

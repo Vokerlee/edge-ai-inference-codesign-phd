@@ -35,8 +35,10 @@ also chooses the departure calendar. Two words of private state
 need seven transmissions instead of the eight initially tested,
 under the independent contract. Three words need five. At [two private accesses](history/V2.md#v2-245),
 five is impossible clockwise and attainable after reordering.
-A physical implementation must still map three possible register
-pairs to two banks without introducing stalls.
+[A writeback permutation](history/V5.md#v5-063) fits two banks
+per parity. It reduces reserved storage by 160 KiB but increases
+total movement at equal access prices. The remaining theoretical
+gap is which resources the actual shared source can avoid.
 A [common source](history/V1.md#v1-087) can lower observation cost.
 Allowing [different stored symbols](history/V2.md#v2-242) can make a
 new producer unnecessary.
