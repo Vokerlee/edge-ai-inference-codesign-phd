@@ -59,7 +59,9 @@ under a realistic observation and issue budget.
 ## V2
 
 **Answer.** A design must admit [one plan](COMPOSITION.md#joint-continuation-condition)
-for the receiver, storage and service. [Pair witnesses](history/V2.md#v2-209)
+for the receiver, storage and service. [Packet incidence](history/V2.md#v2-211)
+can certify scalar coding against arbitrary local encoders.
+[Pair witnesses](history/V2.md#v2-209)
 can disagree. In the [finite input model](history/V2.md#v2-210)
 the same error inequality prices discarded bits and omitted
 connections. A later difference can reverse a precision decision.
@@ -80,7 +82,7 @@ for their scope.
 **Missing.** Determine whether a numerical decision survives a
 trained graph with multiple readers and a physical route.
 
-**Reviewed through.** [V2-210](history/V2.md#v2-210).
+**Reviewed through.** [V2-211](history/V2.md#v2-211).
 
 ## V3
 

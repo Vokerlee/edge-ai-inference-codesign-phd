@@ -54,7 +54,8 @@ input support or cost of local reconstruction. More selectors alone cannot settl
 
 **Status.** consolidated
 
-**Conclusion.** [Omissions](history/V2.md#v2-210) can reverse the value of an extra bit.
+**Conclusion.** [Packets](history/V2.md#v2-211) can make scalar coding optimal.
+[Omissions](history/V2.md#v2-210) change bit value.
 [Attention](history/V3.md#v3-034) changes route choice.
 [Reader alignment](history/V2.md#v2-203) can force rank.
 [Input paths](history/V2.md#v2-204) price varying errors.
@@ -86,7 +87,7 @@ and [FP4 access](history/V4.md#v4-026) price scale information.
 [Four paths](history/V3.md#v3-018) test joint precision.
 [A scale bit](history/V2.md#v2-187) can require earlier state.
 
-**Limit.** Some proofs fix lattices, downstream support or arithmetic order. The finite code test fixes bins. Payload gains require matched coding. Origins and metadata cost capacity.
+**Limit.** Check lattices, support, order and bins. Include origins and metadata in matched payloads.
 
 **Reopen when.** A required step in the central theorem needs one of these
 conditions, or an identified application bottleneck survives the strongest

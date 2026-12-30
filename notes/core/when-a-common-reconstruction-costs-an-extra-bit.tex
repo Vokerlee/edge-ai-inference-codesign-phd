@@ -1,0 +1,354 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\al}{\alpha}
+\setlength{\emergencystretch}{2em}
+\title{When a common reconstruction costs an extra bit\\
+\large Finite activation storage before a choice of convolution path}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Consider a buffer feeding either a direct window gather or the
+first transform of a Winograd computation. We first give a
+criterion for when separate scalar quantizers suffice. A design may reconstruct
+one approximate input and apply either operation to it. Alternatively,
+it may decode the requested result directly from the same stored
+bits. We derive an exact memory requirement for the first interface,
+then identify where the second can help. The difference depends on
+overlap between tiles, even with no restrictions on encoder logic.
+
+\section{A finite decision before an unknown reader}
+
+A site $v$ holds an integer $x_v\in\{0,\ldots,q-1\}$, where
+$q=2^b$ and $b\ge1$. All combinations are allowed. A deterministic
+encoder produces one fixed-length record before the request.
+The record is the only information about the input available later.
+A reader can request any original coordinate or one of a specified
+set of signed pairs $x_v+x_w$ and $x_v-x_w$. Output negation is free.
+The same input can support several requests. Every scalar must have
+absolute error at most $\varepsilon$ in input grid steps.
+Answers may be real. We compare two interfaces.
+\begin{itemize}
+\item A \emph{common reconstruction} associates a vector $\hat x$
+with each record. Every answer is the requested function of $\hat x$.
+\item A \emph{separate response} assigns one answer per request to
+each record. A single $\hat x$ need not generate all these answers.
+\end{itemize}
+The encoder is shared in both cases. In particular, neither one
+knows the future path. We count the minimum bits of a fixed packet,
+including any input-dependent metadata. Tables fixed by the graph
+are allowed. A set of inputs sharing a record is called a cell.
+
+Make an undirected graph $G$ on the $n$ sites. Include an edge for
+each requested pair, even if only one sign is requested. An
+independent set contains no two adjacent vertices. Write $\al(G)$
+for its maximum size. This graph has one vertex per site, unlike
+a characteristic graph on source realizations~\cite{multi}.
+
+\section{When can scalar quantization be improved?}
+
+First consider a more general family of affine readers. Partition
+the input coordinates $i$ into blocks $B$, each encoded from its
+own inputs into at most $M_B$ labels. Blocks have independent
+encoders and the input domain is the full product of integer grids
+of sizes $q_i$. A decoder can see all the labels. For each requested
+row $a$, it must approximate $c_a+\sum_i w_{ai}x_i$ within an
+absolute tolerance $\varepsilon_a$. Coefficients and requests
+are specified in advance, but the eventual choice is hidden from
+the encoders. A block models one independently coded packet.
+A single physical memory can hold several such packets.
+
+\begin{theorem}\label{block}
+Suppose every requested row uses at most one coordinate of each
+block. For both interfaces, a feasible code exists exactly when
+there are integers $1\le d_i\le q_i$ such that
+\[
+  \prod_{i\in B}\left\lceil q_i/d_i\right\rceil\le M_B
+  \quad\text{for each }B,\qquad
+  \sum_i |w_{ai}|(d_i-1)\le2\varepsilon_a
+  \quad\text{for each }a.
+\]
+Fixed scalar interval quantizers attain these conditions.
+\end{theorem}
+
+\begin{proof}
+Set $d_i-1$ equal to the largest difference of coordinate $i$
+between any two inputs of its block sharing a label. Inside a
+block take the Cartesian product of coordinate grids with
+stride $d_i$, starting at zero. No two such points can share
+a label, proving the product bound.
+
+For any row, in each participating block choose two inputs
+attaining the corresponding largest difference and order them
+to agree with the sign of the coefficient. The choices can be
+combined since a row uses only one coordinate per block.
+The two full inputs give identical labels and their row answers
+differ by the stated sum. The allowed error at both inputs proves
+the second bound even for a decoder specialized to this row.
+
+Conversely, group each coordinate into consecutive intervals of
+at most $d_i$ values, encode the tuple of interval indices in a
+block and restore the midpoints. The two inequalities pay for
+the labels and bound every row error by the triangle inequality.
+\end{proof}
+
+The condition permits a dense projection at each position when
+each independent block stores several positions of one channel.
+It permits a depthwise spatial filter when each block contains
+the channels of one site. Use effective rows after composing
+linear stages if the contract is at their output. Exact direct
+and Winograd realizations of one convolution have identical
+effective rows there. A distinction requires a different exposed
+intermediate, a rounding rule, a resource constraint or a change
+of the permitted responses.
+
+For signed pairs the hypothesis holds if the ends of each edge
+are in different blocks. The proof explains why moving both ends
+into one packet can matter. The largest errors on its two
+coordinates may occur on incompatible inputs. The following
+results determine when a common reconstruction prevents this
+extra freedom from helping.
+
+\section{The cost of a common reconstruction}
+
+\begin{theorem}\label{common}
+For $1/2\le\varepsilon<2/3$, common reconstruction requires
+exactly $bn-\al(G)$ bits. The result holds for arbitrary nonlinear
+encoders and decoders. If every edge is requested with both signs,
+the same price holds even for separate responses for
+$1/2\le\varepsilon<1$.
+\end{theorem}
+
+\begin{proof}
+For $\varepsilon<1$ each coordinate in a cell takes one value or
+two consecutive integers. Indeed, the same coordinate answer lies
+within $\varepsilon$ of every such value. Call a coordinate with two
+values variable, and write it as $a_v+s_v$ with a fixed integer
+$a_v$ and $s_v\in\{0,1\}$. For a variable coordinate, the fractional
+offset $p_v=\hat x_v-a_v$ is in $[1-\varepsilon,\varepsilon]$.
+
+Consider a difference edge between variable coordinates. If
+$s_v\ne s_w$ for any member, its error is at least
+$1-|p_v-p_w|\ge2-2\varepsilon>\varepsilon$. Thus their bits
+agree throughout the cell. For a sum edge the same argument,
+replacing $s_w$ by $1-s_w$, forces complementary bits.
+Every connected component induced by the variable sites is
+therefore determined by one bit. Inconsistent constraints cannot
+occur in a nonempty cell. Choosing a vertex in each component
+gives an independent set. Each cell has at most $2^{\al(G)}$
+members, so the $q^n$ inputs require at least $2^{bn-\al(G)}$
+records.
+
+For separate responses with both signs, two inputs in a cell
+have coordinate differences $\Delta_v,\Delta_w$ satisfying
+\[
+ |\Delta_v|+|\Delta_w|
+ =\max\{|\Delta_v+\Delta_w|,|\Delta_v-\Delta_w|\}
+ \le 2\varepsilon<2.
+\]
+Both endpoints cannot vary. If one endpoint differs on two
+members, the other agrees on them. Any third member differs from
+at least one of the first endpoints and hence has that same other
+value. Variable sites are independent, yielding the same bound.
+
+To attain the bound, omit the low bit at every site of a maximum
+independent set and restore the midpoint of each omitted pair of
+levels. Keep all other values exactly. Every requested scalar
+involves at most one half-step error.
+\end{proof}
+
+For $\varepsilon<1/2$ direct coordinate requests require every
+bit. In the range of Theorem~\ref{common} the best common
+reconstruction can always use a static pattern, despite allowing
+arbitrary input-dependent bit allocation.
+
+\section{When sites have separate records}
+
+Give every site $p$ channels. Repeat the same pair requests
+within each channel. Suppose each site encodes all its channels
+jointly in $bp-k$ bits, independently of other sites. The reader
+may use all records. This is a fixed local capacity constraint.
+
+\begin{theorem}\label{local}
+For $1/2\le\varepsilon<1$ and either interface, a saving of $k$
+bits at every site is possible exactly when one can assign $k$
+distinct channel labels from $\{1,\ldots,p\}$ to each vertex
+such that adjacent vertices have disjoint labels.
+\end{theorem}
+
+\begin{proof}
+Take one largest cell of each local encoder. It contains at least
+$2^k$ channel vectors. Since each channel varies over at most
+two levels, at least $k$ channels vary at that site. The product
+of the chosen cells is a valid joint cell. If an edge shares
+a variable channel, the ends can vary independently there.
+Even one requested sign has range two, impossible for an answer
+of radius less than one. Selecting $k$ variable labels per site
+proves necessity. Conversely, drop the low bit at exactly those
+labels and reconstruct midpoints.
+\end{proof}
+
+This is the graph condition for a $k$-fold coloring. With two
+channels and one saved bit it reduces to bipartiteness. A single
+encoder reused unchanged at every site cannot save even one bit
+on a nonempty edge set. It would have the same variable labels
+at both ends. Two different assignments can suffice without
+increasing the record width or examining activation statistics.
+
+\section{Overlapping Winograd input transforms}
+
+Take $m\ge1$ tiles of length four at stride two along a row, with
+$n=2m+2$ input sites numbered from zero. A direct gather may
+request each site. A second path may request the four components
+of the $F(2,3)$ input transform~\cite[Eq.~(5)]{lavin}
+\[
+  (d_0-d_2,\ d_1+d_2,\ d_2-d_1,\ d_1-d_3),\qquad
+  d_i=x_{2j+i},\quad 0\le j<m .
+\]
+This is one spatial dimension. The contract is at the matrix input,
+before products, any second spatial transform or output inverse.
+
+In each channel, the graph has the $m$ disjoint central pairs
+$(2j+1,2j+2)$ with both signs. The other edges are the
+differences between sites two apart. The unpaired endpoints
+are 0 and $2m+1$. The table shows two small graphs. The entry
+in the last column is one maximum independent set.
+\begin{center}
+\begin{tabular}{@{}clll@{}}
+\toprule
+Tiles & Both signs & Differences only & Omit one bit at \\
+\midrule
+1 & $12$ & $02,13$ & $0,3$\\
+2 & $12,34$ & $02,13,24,35$ & $0,1,4,5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $uv$ denotes an edge with endpoints $u,v$.
+
+\begin{lemma}\label{strip}
+The independence number is $m+2$ for even $m$ and $m+1$ for odd
+$m$. For separate responses at $1/2\le\varepsilon<1$ every cell
+in one channel has at most $2^{m+2}$ members for even $m$ and
+$3\cdot2^m$ for odd $m$.
+\end{lemma}
+
+\begin{proof}
+At most one vertex per central pair can be selected. To include
+both endpoints and one vertex from every pair, start by selecting
+site 1 and alternate the first and second sites in successive
+pairs. The last selected site must be the second in its pair,
+possible exactly for even $m$. For odd $m$ omit the left endpoint
+and start with the second site. This gives $m+1$ vertices.
+
+In a cell at most one site per central pair can vary by the
+both-sign argument. There are at most $m+2$ binary variables.
+For odd $m$, if all $m+2$ vary, some difference edge joins
+two variable sites. Its two binary offsets cannot realize both
+$(0,1)$ and $(1,0)$ since the answers would differ by two.
+There are at most three choices on that edge. The remaining
+$m$ offsets give the asserted bound. Fewer variable sites
+cannot increase it.
+\end{proof}
+
+\begin{theorem}\label{stripprice}
+For two channels packed jointly, $b\ge3$, and $1/2\le\varepsilon<1$,
+the exact numbers of bits saved from $2bn$ are as follows.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Interface & Even $m$ & Odd $m$\\
+\midrule
+Common, $\varepsilon<2/3$ & $2m+4$ & $2m+2$\\
+Separate, $1/2\le\varepsilon<1$ & $2m+4$ & $2m+3$\\
+Common, $2/3\le\varepsilon<1$ & $2m+4$ & $2m+3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\begin{proof}
+Project any joint cell onto each channel. Its size is at most
+the product of those two projected sizes. Lemma~\ref{strip} gives
+a saving of at most $2m+4$ for even $m$ and
+$\lfloor 2m+2\log_2 3\rfloor=2m+3$ for odd $m$.
+The common bound at the smaller tolerance follows by applying
+Theorem~\ref{common} to two disjoint copies. This also settles
+the even case.
+
+For odd $m$, take both endpoints and the second site of the
+first pair, then alternate. Among the resulting $m+2$ sites
+only $(0,2)$ is an edge. Omit the low bit at the other $m$
+selected sites. On sites 0 and 2, divide the $q$ by $q$ grid
+into at most $s=\lceil q^2/3\rceil$ sets, each a subset of a
+translate of one of
+\[
+  \{(0,0),(0,1),(1,1)\},\qquad
+  \{(0,0),(1,0),(1,1)\}.
+\]
+To see the tiling, a three by two rectangle splits into two
+such triangles. Transposition also works. If $q$ is two or
+four modulo six, strip off multiples of six in both dimensions,
+leaving a two by two or four by four square. Use a triangle
+and a singleton in the former. In the latter cover three rows
+by four triangles and the last row by two adjacent pairs.
+These counts give $s$ since $q$ is a power of two.
+
+Each coordinate and their difference have range at most one in
+each set. Separate answers use their respective midpoints.
+All other affected pairs have an exactly known endpoint.
+For common reconstruction at tolerance $2/3$, use offsets
+$(1/3,2/3)$ in the first triangle and $(2/3,1/3)$ in the second.
+They meet both the coordinate and difference requirements.
+A single common vector need not attain $1/2$ in a triangle.
+
+Per channel the fraction of retained labels relative to all
+inputs is $2^{-m}s/q^2$. Jointly enumerate the two labels in one
+fixed packet. For $q\ge8$,
+\[
+   \frac{s}{q^2}=\frac{1+2/q^2}{3}\le\frac{11}{32},
+   \qquad (11/32)^2<1/8.
+\]
+Thus $2bn-2m-3$ bits suffice. This reaches the cell bound.
+\end{proof}
+
+\section{The resulting interface decision}
+
+For two eight-bit channels on one tile, 64 input bits become
+60 with a common tensor and 59 with separate responses at half
+a step. For two overlapping tiles, 96 bits become 88 either way.
+For all lengths the difference is at most one bit per two-channel
+strip. It cannot be multiplied by the number of tiles. Moreover,
+the sites form a bipartite graph. Color both sites of each
+successive pair $(2j,2j+1)$ alternately by the parity of $j$.
+By Theorem~\ref{local}, a 15-bit record at each site suffices
+for two eight-bit channels at either tolerance. For odd $m$
+that already attains the best common price below $2/3$.
+
+The direct gather alone would allow one omitted bit per scalar
+at half a step. Requiring both paths changes that result before
+any matrix multiplication. A late decoder is useful only at
+storage boundaries that distinguish the packet sizes and can
+afford its indexing, fractional answers and reads. Separate
+records and a joint packet have different access properties.
+The full input box and all requests are essential to the lower
+bounds. A network may reach fewer states. No task accuracy,
+energy or latency improvement follows from a bit count.
+
+\begin{thebibliography}{3}
+\bibitem{multi} S.~Feizi and M.~M\'edard.
+\href{https://www.mit.edu/~medard/mpapers/spaper1.pdf}{Multi-Functional
+Compression with Side Information}, GLOBECOM 2009, Definition 9.
+Several requests constrain one description. The present finite
+packing bounds are derived above for a uniform error contract.
+\bibitem{lavin} A.~Lavin and S.~Gray.
+\href{https://arxiv.org/abs/1509.09308v2}{Fast Algorithms for
+Convolutional Neural Networks}, CVPR 2016, Section 2.
+The transform signs and overlapping tile geometry.
+\end{thebibliography}
+\end{document}

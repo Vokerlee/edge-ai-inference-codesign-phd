@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can one derive what to retain before a late graph choice under an absolute error budget, including the cost of sharing a decision across lanes?
-- **Known.** [Uniform relative gain](../results.md#the-price-of-repairing-a-shared-error) can require every direction. [Computing after the choice](../applications.md#window-length-and-correction-service) can consume the saving.
-- **Next.** Compare an early representation common to all channels with different early decisions for independent channel groups. Derive when a lower bound from mixing late readers is implementable under group constraints.
-- **Stop.** Keep a general result only if grouping changes a resource or accuracy decision. Separate operator error, statistical assumptions and deterministic guarantees. No new model sweep.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the downstream matrices themselves certify whether unequal activation precision can reduce storage while matching every error bound of a uniform code?
+- **Known.** [Independent packets](../results.md#when-a-common-reconstruction-costs-an-extra-bit) reduce the full-box problem to scalar interval sizes when each row reads each packet at most once.
+- **Next.** Derive a test using mixtures of normalized row magnitudes. Compare arbitrary finite alphabets, integer bit allocations and a uniform reference. Identify which certificate is achievable under grouping.
+- **Stop.** Require a concrete separation or an impossibility result. Do not select a tolerance from measured gains or assume independent activation ranges on a trained network.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Uniform repair can require the full span. | Price late information. |
-| [V2 · Unity](ASSESSMENT.md#v2) | A single error test prices bits and routing. | Price shared early decisions. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | A uniform relative gain can cost the full span. | Certify bit savings at fixed absolute error. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Row incidence can make scalar coding optimal. | Test multiple trained readers. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | A shared correction helps selectively. | Bound remaining quality loss. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
 | [V5 · Application](ASSESSMENT.md#v5) | Retiling can erase a correction gain. | Bound live service. |
