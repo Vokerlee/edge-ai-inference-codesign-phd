@@ -1,0 +1,347 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\R}{\mathbb R}
+\setlength{\emergencystretch}{2em}
+\title{Pricing a shared matrix port without channel quotas\\
+\large A capacity argument for programs with a common spatial output}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+A byte port that accepts 256 scalars can take three readings from
+one channel and only one from another. A bound that assumes two
+from each channel may therefore overstate the need for a second
+return. We allow all slots to be reassigned, even to a single
+channel. The question is whether each assignment can be chosen
+independently when every slot on one issue feeds the same
+destination.
+
+\section{A rule for pooling local demands}
+
+Each of $I$ issues can read $B$ scalar features. Each reading
+occupies one slot and belongs to a single input group.
+The issue forms one weighted sum per output channel. The
+weights may differ across outputs, but each sum contributes
+along the same spatial vector, up to scale. Thus a slot supplies
+a product of an input feature and a coefficient, times this
+direction. Unused slots are allowed.
+
+Choose disjoint classes of directions, with $t_j$ issues in
+class $j$. All other issues are called mixed. Partition the
+input readings into groups, each of which can be tested by
+varying the input with the other groups silent. Give a slot
+price $\lambda_j\in[0,1]$ in class $j$ and one on mixed issues.
+If group $g$ requires price at least $L_g(t)$, then
+\begin{equation}\label{price}
+ B I\ \ge\ \sum_g L_g(t)+B\sum_j(1-\lambda_j)t_j .
+\end{equation}
+Indeed, the sum of the actual slot prices is at most the capacity
+on the left less the second term on the right. This remains
+true if the slot bounds are obtained using different probes
+for different groups. No slot is billed twice.
+
+The useful part of this elementary inequality is the choice
+of classes. A direction dedicated to one reader cannot in
+general support the others. Charge some of its entire capacity
+even if another input group uses it to cancel a term. Minimize
+the right side over the unknown counts only after this charge.
+We give an example where a plain product count falls below
+the available capacity.
+
+\section{Two destinations against one}
+
+Use $C$ input channels and $N$ independent $6\times6$ patches.
+A common bank of $3\times3$ filters gives $4\times4$ outputs
+by valid correlation. Consider static linear programs over
+the reals. Each input feature comes from the fixed panel below.
+The compiler may choose any $B=2C$ readings per issue across
+all input channels and blocks, with arbitrary repetitions,
+coefficients and spatial directions. Intermediate errors can
+cancel. Only the exact response is required.
+
+For each input channel form the matrix whose rows are its
+nine taps across the output channels. Let $R$ be the number
+of such matrices of rank nine. Restrict to one of these input
+channels and combine output channels by a right inverse of
+the tap map. This lets us vary all nine effective taps.
+A slot now supplies a product of its reading and a linear
+tap form. The spatial directions are unchanged by this test.
+
+\begin{theorem}\label{main}
+An ordinary single-destination program on this panel requires
+\[
+                        I\ge\lceil27NR/C\rceil .
+\]
+In particular, when $R=C$, two destinations can use $26N$
+issues while an ordinary sum needs at least $27N$. The
+ordinary bound also holds over any field of odd characteristic
+with ranks computed in that field.
+\end{theorem}
+
+\paragraph{Why channel coverage matters.}
+Let $C\ge26$ and only one input channel have nonzero weights.
+Choose nine independent output filters on it. Each output
+position can be computed in one ordinary issue by reading all
+52 features of that channel. Indeed they span the patch, so
+each output filter can use its own coefficients for the desired
+position. One basis direction per position gives $16N$ issues.
+This control allows arbitrary coefficients, as does the lower
+bound. A single rank-nine channel suffices with a quota of two
+slots per channel~\cite{same}, but cannot certify the pooled case.
+
+\paragraph{The fixed panel.}
+For a line $x=(x_0,\dots,x_5)$ use
+\[
+ \begin{array}{lll}
+ E=x_0-x_4,& F=x_5-x_1,&a=x_1-x_3,\\
+ P=x_1+x_2+x_3+x_4,& M=x_1-x_2+x_3-x_4,&b=x_2-x_4 .
+ \end{array}
+\]
+These six coordinates are independent. The long readings add
+$a+b$. The short readings, numbered from one, are
+\[
+ x_0-x_2,\ x_2+x_1,\ x_2-x_1,\ x_3-x_1,\
+ x_2-x_4,\ x_4+x_3,\ x_4-x_3,\ x_5-x_3 .
+\]
+First take long readings vertically. Then take long readings
+horizontally on $E,F,a,b$ and short ones on $P,M,a+b$.
+The $4\cdot7+3\cdot8$ readings span the patch since both
+horizontal lists span a line. Each reading with its own
+direction gives one term of the line construction in~\cite{split}.
+Two independent channel sums per issue evaluate the terms in
+26 issues per block.
+
+For reference let $e_i$ denote a unit vector, and put
+\[
+ p=(1,1,1,1),\quad m=(-1,1,-1,1),\quad
+ r=(0,1,0,-1),\quad q=(-1,0,1,0),\quad K=\Span(r,q).
+\]
+For taps $w=(w_0,w_1,w_2)$ the line output is
+\begin{align*}
+ Ew_0e_0+Fw_2e_3
+ &+P(w_0+w_1+w_2)p/4+M(w_0-w_1+w_2)m/4\\
+ &+\big((aA+bB)r+(bA-aB)q\big)/2,
+ \quad A=w_0-w_2,\quad B=w_1 .
+\end{align*}
+For each of $(a,b)=(1,0),(0,1),(1,-1)$ the response spans
+$K$ as taps vary. These tests activate the three pairs of
+$a,b,a+b$. Also any two of $e_0,e_3,p,m$ remain independent
+modulo $K$, since the map $y\mapsto(y_0+y_2,y_1+y_3)$ sends
+them to $(1,0),(0,1),(2,2),(-2,2)$.
+
+\section{Paying for capacity in an end row}
+
+For each block take two classes of issues, one per vertical
+end row (row 0 or 3). An issue is dedicated to a row if its
+nonzero spatial direction is supported entirely on that row
+of that block. All other useful issues are mixed. Set each
+dedicated price to $1/2$. Fix an end row, with $t$ dedicated
+issues, and one of the $R$ channels. Consider its seven
+horizontal readings on the corresponding vertical $E$ or $F$
+line. Let $n$ count all slots using them and $k$ count those
+on mixed issues, including slots used for cancellation.
+Their price is $(n+k)/2$.
+
+\begin{lemma}\label{end}
+For every end and every full-rank input channel,
+$n+k+2t\ge18$.
+\end{lemma}
+\begin{proof}
+The four horizontal singleton coordinates $E,F,P,M$ each have
+only one possible reading. Their target lines $e_0,e_3,p,m$
+are independent. The remaining two coordinates $a,b$ have
+the three possible readings $a,b,a+b$. Each pair must span
+the plane $K$ when the third reading is zero. Summing these
+three pair tests requires at least three difference slots.
+Equality requires one of each with three distinct directions
+inside the row in $K$, since every pair spans that plane.
+Consequently $n\ge7$, with equality requiring seven distinct
+dedicated directions.
+
+Let $W$ be the span in the row of its $t$ dedicated directions.
+Let $d$ count singleton target lines in $W$. Every other
+singleton needs a mixed slot as well as a second slot:
+directions dedicated elsewhere vanish on the row, and a
+single mixed direction cannot be its exact target. Thus
+singletons contribute at least $4+2(4-d)$ to $n+k$.
+
+For $t\le3$ consider the difference slots.
+\begin{itemize}
+\item If $t=d\le2$, $W$ is the span of those singleton lines
+and $K$ is still two-dimensional modulo $W$. Project onto
+the row modulo $W$. Only mixed issues survive. Repeating the
+pair tests requires three mixed slots, giving at least six
+in $n+k$ from the differences.
+\item If $t=d=3$, $K$ retains one dimension modulo $W$.
+Each pair needs a mixed slot, hence at least two in total.
+Three difference slots alone are impossible since $W$
+does not contain $K$. Their contribution is again at least six.
+\item If $t-d=1$, $W$ cannot contain $K$. Otherwise $K$ and
+the $d\le2$ singleton lines would span $2+d>t$ dimensions.
+At least one mixed slot and three total slots are necessary.
+For $t-d\ge2$ the three total slots alone suffice for the bound.
+\end{itemize}
+Adding $2t$ proves the claim in these cases.
+
+For $t=4$ and $k\ge2$ we have $n\ge8$ by the equality test.
+If $k\le1$, the four row directions must form a basis.
+Otherwise a nonzero row functional annihilating them would
+require three mixed products. Indeed any nonzero linear
+combination of the four horizontal outputs has rank three
+as a bilinear form on the input line and taps. Its three
+tap columns are shifts of the same nonzero vector, independent
+by their first nonzero positions. Use the four dual basis
+functionals in turn. Each requires at least $3-k$ slots
+on its own dedicated issue. Thus $n+k\ge4(3-k)+2k\ge10$.
+For $t=5$ equality at $n=7$ is impossible. For $t\ge6$ the
+base of seven suffices.
+\end{proof}
+
+\section{The cost outside the end rows}
+
+Project every block onto its two middle rows. All dedicated
+issues disappear. For each full-rank input channel the two
+vertical $P,M$ modes require eight mixed slots each.
+To see this, hold one vertical mode and vary its horizontal
+line. The two unit inputs at sites 0 and 5 isolate readings
+1 and 8. The sum of units at sites 0 and 2 activates only
+2, 3 and 5, with response $(w_0+w_2,w_1,w_0,0)$.
+The sum at 3 and 5 activates only 4, 6 and 7 with response
+$(0,w_2,w_1,w_0+w_2)$. These disjoint tests require
+$1+1+3+3$ products. The retained vertical factor is nonzero
+for a suitable vertical tap.
+
+\begin{lemma}\label{joint}
+The vertical $a,b$ modes together need at least 20 mixed
+slots per block and full-rank channel.
+\end{lemma}
+\begin{proof}
+Write $u,v$ for the horizontal lines of vertical coordinates
+$a,b$. The panel offers long readings of each and short readings
+of $u+v$. For any horizontal singleton $E,F,P,M$ there are
+three sets of slots. Two are the corresponding long readings
+of $u,v$. The third is the short end 1 or 8, the plus pair
+(2 and 6) or the minus pair (3 and 7), respectively.
+Excite this coordinate alone with just $u$, just $v$ or
+$u=-v$. Each pair of sets must span the two middle vertical
+positions times that horizontal target line. Hence each
+triple costs at least three. At equality each set provides
+one slot and all three directions are in this two-dimensional
+response space.
+
+Take $u=-v$ with only horizontal differences active.
+Each pair of long difference readings across the two lines
+must span both middle rows times $K$, since the line tests
+on the two axes have full two-dimensional response.
+Separable taps suffice. Summing the pair inequalities gives
+six slots. We have counted at least $4\cdot3+6=18$.
+The short readings 4 and 5 of $u+v$ are still uncounted.
+
+Suppose there is at most one extra slot. Project the middle
+rows horizontally modulo $K$. With six long difference
+slots they all disappear, since every active pair has exactly
+four directions spanning the required four dimensions.
+With seven such slots their projected span has dimension
+at most one. Indeed their scalar products as functions of
+the difference input and taps on $u=-v$ must have dimension
+at least six. A smaller basis of these products could be
+used with new directions, contradicting the same pair test.
+Every projected output coordinate gives a linear relation
+among the products on this restriction.
+
+Fix horizontal taps $(0,1,0)$. For any triple at equality
+the following coefficients are forced. With just $u$ on its
+own singleton, the long and short directions span exactly
+the two target dimensions. Thus the short coefficient on
+each end is zero for all vertical taps. On a plus or minus
+triple it is nonzero for some vertical taps since the required
+response spans both vertical positions.
+
+Now put $v=0$ and use a horizontal difference on $u$ given by
+\[
+ u=(-\beta,\alpha,\beta,-\alpha,-\beta,\alpha).
+\]
+Its four singleton coordinates vanish. The true answer is
+zero modulo $K$. The short plus readings are
+$\pm(\alpha+\beta)$ and the minus readings are
+$\pm(\beta-\alpha)$. At equality in both triples their
+contributions have rank two as a function of $(\alpha,\beta)$
+for a suitable fixed vertical filter. In fact one can avoid
+the kernels of both nonzero short coefficients, and $p,m$
+remain independent modulo $K$. A seventh long difference slot
+or one extra short reading 4 or 5 gives projected rank at most
+one, insufficient to cancel them.
+
+The only remaining place for an extra slot is a singleton
+triple. If it is the plus or minus triple, choose
+$\alpha=-\beta$ or $\alpha=\beta$, respectively, with
+$\alpha\ne0$. All its readings vanish while the other triple
+still contributes. If it is an end triple, choose $\beta=0$
+for the first end or $\alpha=0$ for the last, with the other
+parameter nonzero. Its short end vanishes and the plus and
+minus terms cannot cancel. This excludes every allocation
+of at most 19 slots.
+\end{proof}
+
+\paragraph{Summing the capacity.}
+The short and joint lines cost at least $36RN$ at price one.
+For an end with $t$ dedicated issues Lemma~\ref{end} gives
+price at least $R(9-t)$. The capacity term in~\eqref{price}
+adds $Ct$, bringing this to at least $9R$. There are $2N$
+ends. Therefore
+\[
+               2CI\ \ge\ 36RN+18RN=54RN ,
+\]
+proving Theorem~\ref{main}. Simply adding the unweighted
+slot bounds gives only $(7+7+16+20)RN=50RN$.
+
+\section{Checking the premise and the deadline}
+
+For the exact real response the archived
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/83d752886a2feb618701d6115b5d4f49b3d26776/reports/statistics/2026-12-30-tolerant-rank/tolerant-rank.json}{channel bounds}
+supply the required rank test. For a tap matrix $A$ the first
+entry of each pair in \texttt{channel\_minimum\_bounds\_scaled}
+bounds $65536\min_{\|x\|_\infty=1}\|Ax\|_1$ from below with
+the skip row omitted. The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/83d752886a2feb618701d6115b5d4f49b3d26776/scripts/verify_tolerant_rank.py}{integer test}
+uses a dual vector for each exposed face. Every first entry
+is positive across the 128 channels in each of the ten banks.
+Thus $R=C=128$ for the reference filters. The smaller
+\texttt{forced\_full\_rank} counts refer to a different question,
+where the filter can change within one code of error.
+
+With exact final codes the reachable ties of~\cite{tie} force
+this same real response for affine competitors on the specified
+residual. Eight banks admit the split byte operands. The
+cold schedule of~\cite{banks} takes 330006 modeled ticks
+for 12288 independent blocks, whereas the pooled ordinary
+bound is 331776 issues at one issue per tick. The separation
+is conditional on equal clock periods and the stated ports.
+
+The full-rank test over the reals does not establish full rank
+modulo a prime. The binary wraparound proof of~\cite{word} uses
+a per-channel quota. The two relaxations cannot simply be
+combined. An arbitrary new activation form, mixing channels
+before a slot, shared pixels, changing the output direction
+by output channel or relaxing final accuracy also requires
+another argument.
+
+\begin{thebibliography}{5}
+\bibitem{same} \textit{Two destinations on the same activation panel.}
+Core note 143. The per-channel comparison.
+\bibitem{split} \textit{Choosing the second convolution transform
+after the first.} Core note 140. The 26-issue program and byte tests.
+\bibitem{tie} \textit{When final rounded codes force the entire
+affine map.} Core note 131. Real identification with a tied skip.
+\bibitem{banks} \textit{Recycling two banks between tile and panel
+orders.} Core note 141. Cold schedule and service requirements.
+\bibitem{word} \textit{From final codes to matrix issues with
+wraparound.} Core note 144. Word arithmetic with fixed quotas.
+\end{thebibliography}
+\end{document}

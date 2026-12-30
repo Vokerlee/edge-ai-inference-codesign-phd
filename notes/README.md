@@ -119,6 +119,7 @@ Step 141 derives the capacity and cold deadline for tile and panel order on two 
 Step 142 charges only input variations visible at the final output and prices mixing between groups.
 Step 143 isolates a second return by allowing both programs the same prepared activation forms.
 Step 144 carries final rounding constraints through wrapped word arithmetic to a matrix issue bound.
+Step 145 removes the input quota per channel by pricing the total port capacity used by each direction.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -351,6 +352,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 142. [Pricing independent input variations at a shared output](core/pricing-independent-input-variations-at-a-shared-output.pdf) · [TeX](core/pricing-independent-input-variations-at-a-shared-output.tex) | A filter probe isolates reachable variations. Cancellation is free. On a continuous strip a recurrence and an integer width constraint distinguish scalar bases from mixed forms. |
 | 143. [Two destinations on the same activation panel](core/two-destinations-on-the-same-activation-panel.pdf) · [TeX](core/two-destinations-on-the-same-activation-panel.tex) | A bound on incompatible pairs survives repetitions, arbitrary mixing across independent blocks and cancellation. The same 52 forms allow 26 split issues and require at least 28 ordinary issues for one block. |
 | 144. [From final codes to matrix issues with wraparound](core/from-final-codes-to-matrix-issues-with-wraparound.pdf) · [TeX](core/from-final-codes-to-matrix-issues-with-wraparound.tex) | A step between adjacent numerators excludes an alias. Counting surviving bits extends the same-panel bound to 32-bit wraparound and modulus 65535 on the archived filters. |
+| 145. [Pricing a shared matrix port without channel quotas](core/pricing-a-shared-matrix-port-without-channel-quotas.pdf) · [TeX](core/pricing-a-shared-matrix-port-without-channel-quotas.tex) | A discount on slots and a reservation per direction eliminate fixed channel quotas. A counterprogram explains why the number of independent input channels matters. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

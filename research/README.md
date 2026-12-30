@@ -23,6 +23,8 @@ alternative lower bound without requiring exact intermediate results.
 isolates the effect of sending both products to a common destination.
 [Wrapped sums](results.md#wrapped-words-and-final-codes) connect
 the last rounding operation to the number of usable return bits.
+[One common input port](results.md#shared-port-without-channel-quotas)
+can still separate the designs without equal channel quotas.
 [Receiver alignment](results.md#tolerant-filter-rank) can decide
 which spatial directions survive a final tolerance even when
 the spectra of the individual channels agree. A [forest of input sites](results.md#position-dependent-affine-programs)

@@ -45,6 +45,8 @@ removes intermediate accuracy assumptions under an explicit routing test.
 arbitrary pairings and still separate the two interfaces.
 [A word-level proof](../results.md#wrapped-words-and-final-codes)
 allows deliberate wraparound before final rounding.
+[Pooling the inputs](../results.md#shared-port-without-channel-quotas)
+removes a channel quota for real programs with sufficient tap coverage.
 
 ### Which numerical target deserves an interface?
 

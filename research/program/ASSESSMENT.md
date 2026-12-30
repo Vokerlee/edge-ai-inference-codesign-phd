@@ -178,7 +178,7 @@ beyond fixed types.
 
 **Answer.** [Addresses](history/V5.md#v5-030) price setup.
 [Routes](history/V5.md#v5-028) and [reads](history/V5.md#v5-027)
-constrain scheduling. [Storage](history/V5.md#v5-025)
+limit service. [Storage](history/V5.md#v5-025)
 and [time](history/V5.md#v5-026) can disagree.
 
 [Source order](history/V5.md#v5-023),
@@ -186,18 +186,18 @@ and [time](history/V5.md#v5-026) can disagree.
 [early A4](../applications.md#causal-activation-scales),
 [reuse](../results.md#reuse-and-the-projection-deadline)
 or a [live copy](../results.md#permanent-slots-and-live-copies)
-can change the choice.
+affect selection.
 
 **Basis.** [Context](../results.md#shared-conditioning),
 [completion](../results.md#final-completion),
-[recomputable data](../results.md#recomputable-data),
+[replay](../results.md#recomputable-data),
 [service](SERIES.md#service), [family](SERIES.md#family),
 [precision proposal](derivations/graph-to-precision-design.md)
 and [software](ARCHITECTURE.md#tests-that-could-change-the-design).
 
 [Return](../applications.md#volume-return-path) and
 [queues](../applications.md#interleaved-returns) limit service.
-[Bias](history/V5.md#v5-029) can remove a hardware need.
+[Bias](history/V5.md#v5-029) can suffice.
 
 [Overlap](history/V5.md#v5-031) and [packing](history/V5.md#v5-032)
 hide [costs](history/V5.md#v5-033).
@@ -205,11 +205,11 @@ hide [costs](history/V5.md#v5-033).
 [Cold](derivations/spatial-decision.md) separates.
 [Masks](history/V5.md#v5-036) can fail.
 [Two blocks](history/V5.md#v5-037) can tie.
-[Late scores](history/V5.md#v5-038) can force exchange.
-[Grouping](history/V5.md#v5-039) can avoid it.
+[Late scores](history/V5.md#v5-038) can force a link.
+[Grouping](history/V5.md#v5-039) can help.
 
-[Recycling](history/V5.md#v5-040) fits.
+[Recycling](history/V5.md#v5-040) fits. [Pooling](history/V5.md#v5-041) has limits.
 
 **Missing.** Deployment.
 
-**Reviewed through.** [V5-040](history/V5.md#v5-040).
+**Reviewed through.** [V5-041](history/V5.md#v5-041).

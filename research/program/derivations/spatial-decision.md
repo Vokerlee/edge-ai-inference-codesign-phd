@@ -191,27 +191,22 @@ issue, a tie with the cold schedule already needs at least 3319
 mixed issues. These can be cheap when the routing is available.
 The continuous-strip scalar bound does not resolve that case.
 
-## Giving both paths the same prepared operands
+## Holding the 52 prepared readings fixed
 
-[Equal panels](../../results.md#equal-activation-panels) allow
-either path to pair any two readings across independent blocks.
-Counting products alone gives only 49N slots against the available
-52N. Requiring both slots to contribute in one spatial direction
-forces at least 16N/3 additional slots including wasted capacity.
-At 12288 blocks this is 333824 ordinary issues even with free
-routing and storage. The [cold path](../../applications.md#retiled-spatial-service)
-fits below this floor if both clocks are equal.
+Both programs may repeat and mix readings across independent blocks.
+The [cold path](../../applications.md#retiled-spatial-service)
+takes 330006 ticks for 12288 blocks. Compare one ordinary issue
+per tick at the same clock, granting free storage and routing.
 
-## Giving both paths word arithmetic
+| Ordinary program | Necessary issues | Reason |
+|---|---:|---|
+| [Real, two slots per channel](../../results.md#equal-activation-panels) | 333824 | The 49N product bound alone misses 16N/3 slots forced by a common direction. |
+| [Wrapped, same quota](../../results.md#wrapped-words-and-final-codes) | 333824 | Use the factor 257 of 65535 or keep 16 low binary bits. The tap minors pass on all ten banks. |
+| [Real, pooled input port](../../results.md#shared-port-without-channel-quotas) | 331776 | Every channel passes the real rank test. A single active channel would allow a 16N control. |
 
-[The word proof](../../results.md#wrapped-words-and-final-codes)
-allows the ordinary path to exploit overflow. Check the integer
-kernel witnesses, the stride of indistinguishable slopes and a
-tap minor across outputs. Modulo 65535 use the prime factor 257.
-For binary wraparound through 32-bit words it suffices to keep
-16 low bits and track losses through successive projections.
-All ten banks pass both tests for the specified receiver. The
-same lower bound still assumes two slots per input channel.
+The last two relaxations have separate proofs. Eight banks admit
+the split byte inputs. The smallest certified margin here is 1770
+ticks. No measured chip speed follows.
 
 ## Decision
 
@@ -221,6 +216,9 @@ union of admitted full blocks. This is stronger than failure of
 a sufficient mask test. An explicit ordinary program ties the
 reference even with unchanged final codes. For the retiled program,
 retain a strict comparison on independent blocks with either
-staged evaluation or the same prepared inputs. Both conditions
-can fail for a compiler changing the input representation and
-fusing the computation.
+staged evaluation or the same prepared inputs. Within the latter
+class the real proof tolerates flexible channel packing. Keep
+the quota for the binary result. A compiler changing the input
+representation and fusing the computation may escape both classes.
+The deployment question now turns on demand for the representation
+and on simultaneous constraints from other readers.

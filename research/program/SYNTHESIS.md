@@ -50,8 +50,17 @@ effect at fixed preparation.
 restore the tie. Reachable codes identify the row modulo the word.
 A determinant on the filter bank controls the precision left after
 isolating its inputs. This carries the count to binary and odd
-residues under explicit tests. Flexible channel packing, new forms
-and shared pixels remain separate questions.
+residues under explicit tests.
+
+[A shared port](../results.md#shared-port-without-channel-quotas)
+is a different relaxation. Discount a slot on a dedicated issue
+and charge the reserved capacity once across all channels. The
+ordinary count is at least 27N when every channel can realize
+the tap probes. A bank with just one active channel admits 16N.
+The receiver fixes the response, while channel coverage determines
+whether a common bandwidth budget can hide the cost of one destination.
+No comparison here combines arbitrary new forms, binary wraparound,
+pooled inputs and shared pixels.
 
 ## Which costs can share a budget?
 

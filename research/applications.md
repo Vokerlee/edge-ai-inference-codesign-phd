@@ -45,6 +45,15 @@ also allows affine 32-bit wraparound before the signed decode.
 Eight banks admit the split byte operands. The other two have
 activation peak 16 and remain outside the construction.
 
+For [a pooled port](results.md#shared-port-without-channel-quotas),
+use the first value of every channel pair in the [archived rank
+bounds](#tolerance-at-the-residual-output). All are positive for
+the reference filters. In the exact real comparison R=C=128.
+This gives 331776 ordinary issues against 330006 modeled ticks.
+The same numerical floor as in the staged proof follows here from
+different assumptions. The positive real certificates do not
+establish modular rank on every channel.
+
 ## Tolerance at the residual output
 
 [Rank test](results.md#tolerant-filter-rank) ·
