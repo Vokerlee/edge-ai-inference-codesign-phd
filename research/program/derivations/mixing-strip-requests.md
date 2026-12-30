@@ -83,6 +83,17 @@ Two passing rows with the same polarity are necessary and sufficient.
 [Repeat a panel](../../applications.md#changing-the-decoder-while-keeping-the-weights)
 when this fails. Recoding the weights changes the problem.
 
+## Does the gain survive delivery?
+
+For independent strips supplied in request order at peak six,
+the [finite schedule](../../applications.md#serving-two-strips-through-the-sink)
+takes 18N + 7,387 ticks for N pairs. At 8,192 pairs the budget for
+additional serial costs is strictly below 8,997 ticks. Exact outputs
+need 17 bits under fixed scalar coding. The issue separation would
+be hidden by a 32-bit store on the same sink. This design joins the
+two arms before reconstruction. It assumes one common vector block
+can distribute the shared sum to the two inverse lanes.
+
 ## How to decide whether to deploy it
 
 1. Check what the next reader observes. A tolerance can invalidate an

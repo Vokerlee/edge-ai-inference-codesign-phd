@@ -169,6 +169,7 @@ Step 191 uses a determinant of activation features to reject arithmetic minima e
 Step 192 proves an excess proportional to batch size even when nonminimal programs may cancel errors.
 Step 193 proves an advantage from mixing requests at fixed byte width and gives an admission rule.
 Step 194 derives exactly when the three resident weight panels can serve two signed input rows.
+Step 195 closes a finite strip schedule with an exact 17-bit receiver and a separate-program time bound.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -451,6 +452,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 192. [Extra products under bounded matrix operands](core/extra-products-under-bounded-matrix-operands.pdf) · [TeX](core/extra-products-under-bounded-matrix-operands.tex) | The dimension of violations of shift identities controls the excess work needed with byte operands on strips. |
 | 193. [When two requests fit a byte program that one cannot](core/when-two-requests-fit-a-byte-program-that-one-cannot.pdf) · [TeX](core/when-two-requests-fit-a-byte-program-that-one-cannot.tex) | At peak six, mixing requests attains 18 issues against at least 20 for separate execution. No precision change is required. |
 | 194. [When three short products fit the resident weights](core/when-three-short-products-fit-the-resident-weights.pdf) · [TeX](core/when-three-short-products-fit-the-resident-weights.tex) | Any valid three-issue identity must pass the same two-class sign test. A repeated panel always gives a four-issue fallback. |
+| 195. [Retaining a strip advantage through the last output bit](core/retaining-a-strip-advantage-through-the-last-output-bit.pdf) · [TeX](core/retaining-a-strip-advantage-through-the-last-output-bit.tex) | Two banks per side and a lossless store give 18N + 7,387 ticks against at least 20N separate issues. A 32-bit sink defeats the comparison. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

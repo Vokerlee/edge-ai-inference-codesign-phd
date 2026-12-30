@@ -8,6 +8,17 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Serving two strips through the sink
+
+[Construction](results.md#retaining-a-strip-advantage-through-the-last-output-bit) · [Paired replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/50c1cdd4e95ff21c236cc8e5ec0e758a5dfc0305/reports/statistics/2026-12-30-strip-service/README.md)
+
+A cold schedule on 8,192 pairs takes 154,843 model ticks against
+a lower bound of 163,840 issues for separate programs, including
+ones that change their spatial transforms. A 32-bit result layout
+would take 262,144 store ticks alone. The comparison uses exact
+outputs and prearranged independent strips at peak six. It establishes
+neither elapsed device time nor applicability to a dense convolution.
+
 ## Changing the decoder while keeping the weights
 
 [Exact test](results.md#when-three-short-products-fit-the-resident-weights) · [Two strips](#two-requests-on-one-byte-interface)

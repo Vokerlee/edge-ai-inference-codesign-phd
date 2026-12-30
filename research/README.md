@@ -16,7 +16,8 @@ including [nonminimal programs](results.md#extra-products-under-bounded-matrix-o
 [Two requests](program/derivations/mixing-strip-requests.md) can
 change the required operands without changing the codebook. A
 [resident test](applications.md#changing-the-decoder-while-keeping-the-weights)
-decides between three and four issues per point.
+decides between three and four issues per point. [Exact packing](applications.md#serving-two-strips-through-the-sink)
+retains the gain through the last write.
 
 [Tiling](results.md#the-exact-tiling-cost-of-two-changing-activation-scales)
 prices a change of activation scale when the receiver adds partial vectors.
