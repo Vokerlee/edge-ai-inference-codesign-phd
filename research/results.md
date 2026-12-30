@@ -7,6 +7,21 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Two Winograd sums in one word
+
+[Proof](../notes/core/two-winograd-sums-in-one-word.pdf) · [TeX](../notes/core/two-winograd-sums-in-one-word.tex) ·
+[Linear decoder limit](#a-linear-penalty-for-local-convolution-fields)
+
+Change the prefix of a 256-product reduction after 128 products.
+The other half still adds its products unmodified. At symmetric
+peaks six and seven for activations and weights, a small Winograd
+square permits two spatial sums in one 32-bit word. Pair an interior
+point with a corner by unequal ranges. Pair opposite mixed points by
+their common parity. Before the inverse, recover both residues modulo
+98,303. At least 32 bits are necessary for this per-column interface
+even with a bank-dependent common pairing. This does not lower-bound
+an arbitrary code for the four final outputs.
+
 ## A linear penalty for local convolution fields
 
 [Proof](../notes/core/a-linear-penalty-for-local-convolution-fields.pdf) · [TeX](../notes/core/a-linear-penalty-for-local-convolution-fields.tex) ·
