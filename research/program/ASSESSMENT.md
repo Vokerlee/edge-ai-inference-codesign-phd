@@ -84,7 +84,7 @@ and [design](derivations/graph-to-precision-design.md) give controls.
 
 ## V3
 
-**Answer.** [Stereo](history/V3.md#v3-044) saves certified bits but loses on drift. [Site scales](history/V3.md#v3-043) reduce U4 drift. [Ten banks](history/V3.md#v3-042) exclude a byte.
+**Answer.** [One shift](history/V3.md#v3-045) suffices at six. [Stereo](history/V3.md#v3-044) loses on drift. [Site scales](history/V3.md#v3-043) help. [Ten banks](history/V3.md#v3-042) exclude a byte.
 [Centre pairs](history/V3.md#v3-041) beat isolated grids.
 [Fixed banks](history/V3.md#v3-040) pass both rank tests.
 [Scale tiling](history/V3.md#v3-039) misses quality.
@@ -108,9 +108,9 @@ needs no guard in its control. [Paired service](history/V3.md#v3-030)
 meets a steady interval. The [history](history/V3.md) preserves
 earlier controls, ties and counterexamples.
 
-**Missing.** Separate repeated use from feedback.
+**Missing.** Can a simpler code reach fifteen?
 
-**Reviewed through.** [V3-044](history/V3.md#v3-044).
+**Reviewed through.** [V3-045](history/V3.md#v3-045).
 
 ## V4
 

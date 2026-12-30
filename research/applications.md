@@ -8,6 +8,26 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## A single shift for trained Winograd returns
+
+[Ten frozen weight banks](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/b55dee79fd2843de96ee0797bb7e3be91712ba48/reports/statistics/2026-12-30-square-return/README.md) ·
+[General code](results.md#two-winograd-sums-in-one-word)
+
+At activation peak six, none of the ten signed four-bit decoder
+banks fits raw 16+16 for every input. **One constant shift of
+15 bits works across all ten.** With the same order of the eight
+pairs, maximum magnitudes are 59544 and 10248 for the first and
+second sums. They fit signed 17 and 15 bits. Subtract the signed
+low field before decoding the high part. Withdraw the general
+encoder for this operating point.
+
+At fifteen, no pairing of raw signed intervals works for any bank.
+This rejects the predicted rescue by changing shifts. Five pass a
+fixed odd residue rule and all pass an adaptive interval rule with
+column-specific constants. The full-range code and all selected
+plans match direct integer convolution on their controls. No model
+quality or time comparison follows.
+
 ## A midpoint change instead of a second return port
 
 [Full-range encoders](results.md#two-winograd-sums-in-one-word)
