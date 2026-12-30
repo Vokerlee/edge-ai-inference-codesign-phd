@@ -12,7 +12,7 @@ EXPERIMENTS = "https://github.com/Vokerlee/tensor-inference-experiments/"
 REFERENCE = re.compile(
     re.escape(EXPERIMENTS) + r"(blob|tree)/([^/]+)/([^}\s)#]+)"
 )
-CATALOGUE = "81bdfea807186750bf91f8cc3d43b57b95488645"
+CATALOGUE = "0cf400920ec55e75de1bec5e93d94ffd2431c9e7"
 ARCHIVE = "abd13bb60fe1faee67c86fadc3cce93d54a09823"
 LEGACY = {
     "convolution-lowering-feed-retirement-and-receiver-20261216",

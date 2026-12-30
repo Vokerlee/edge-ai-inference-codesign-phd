@@ -1,4 +1,4 @@
-# 81bdfea807186750bf91f8cc3d43b57b95488645
+# 0cf400920ec55e75de1bec5e93d94ffd2431c9e7
 reports/2026-11-23-decoder-feedback.md	precision/case-formats-1.md
 reports/2026-11-23-paired-precision.md	precision/case-scaling-1.md
 reports/2026-11-23-spatial-feedback.md	precision/case-rounding-1.md
@@ -192,6 +192,7 @@ reports/statistics/2026-12-30-grouped-banks	convolution/application-shared-filte
 reports/statistics/2026-12-30-inward-reductions	convolution/application-delivery.md
 reports/statistics/2026-12-30-joint-broadcast	convolution/application-broadcast.md
 reports/statistics/2026-12-30-local-strip	convolution/foundation-all.md
+reports/statistics/2026-12-30-range-replay	memory/application-context.md
 reports/statistics/2026-12-30-rgb-returns	matrix/foundation-all.md
 reports/statistics/2026-12-30-scale-tiling	attention/application-all.md
 reports/statistics/2026-12-30-shared-dilation	convolution/application-shared-filters.md

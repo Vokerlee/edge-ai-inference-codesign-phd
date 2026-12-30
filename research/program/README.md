@@ -15,6 +15,7 @@ them to the number of centred products even with the statistic hidden.
 [One output bit](history/V1.md#v1-080) can retain the obstruction.
 [Allowing a margin](history/V4.md#v4-044) or
 [replaying raw codes](history/V2.md#v2-231) changes the memory cost.
+[Byte links](history/V5.md#v5-056) can keep replay inside the input capacity.
 For external thresholds the
 [late support sets](history/V1.md#v1-078) determine what to retain.
 One scalar sum can force injective linear coding while permitting

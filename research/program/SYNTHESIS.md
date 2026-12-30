@@ -21,6 +21,7 @@ when the normalization affects which side of a threshold is visible.
 [Approximation](history/V4.md#v4-044) caps this need even for general codes.
 [Partial replay](history/V2.md#v2-231) trades working state for later
 reads, provided the placement does not encode a free answer.
+[Bounded pages](history/V5.md#v5-056) price the placement itself.
 [The late dependency graph](history/V1.md#v1-078) determines which
 early responses a fused consumer can tell apart. The same consumer
 may need more information if only linear mixing precedes the store.
