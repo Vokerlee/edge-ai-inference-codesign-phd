@@ -68,7 +68,7 @@ and [grouped findings](SERIES.md#information).
 meets a live bound.
 
 [Interactions](history/V2.md#v2-193) price outputs.
-[Fusion](history/V2.md#v2-194) can preserve hidden directions.
+[Fusion](history/V2.md#v2-194) keeps hidden directions.
 [Windows](history/V2.md#v2-190), [replay](history/V2.md#v2-192)
 and [histograms](history/V2.md#v2-191) price spatial order.
 
@@ -77,7 +77,7 @@ constrain [memory](history/V2.md#v2-197).
 [Overlap](history/V2.md#v2-198) limits early work. [Fusion](history/V2.md#v2-199) can retain all.
 [Mixing](history/V2.md#v2-200) and [sums](history/V2.md#v2-201) set widths.
 
-**Basis.** [Approximation](../results.md#distortion-under-limited-early-memory),
+**Basis.** [Error](../results.md#distortion-under-limited-early-memory),
 [scale choice](../results.md#scale-choice-across-a-stream-boundary),
 [overlap](../results.md#opening-shared-projections),
 [rank](../results.md#arithmetic-recovery),
@@ -88,16 +88,17 @@ constrain [memory](history/V2.md#v2-197).
 [interactions](history/V2.md),
 [family](../../notes/core/price-of-generality.tex),
 [design](derivations/graph-to-precision-design.md) and
-[joint condition](COMPOSITION.md#joint-continuation-condition).
+[condition](COMPOSITION.md#joint-continuation-condition).
 
 [Ties](history/V2.md#v2-202) force equality in one regime.
 [Slack](history/V2.md#v2-203) can force rank.
-[Paths](history/V2.md#v2-204) cover varying rows.
-[Late choice](history/V2.md#v2-205) can cost an extra bit.
+[Paths](history/V2.md#v2-204) vary by row.
+[Delay](history/V2.md#v2-205) costs bits.
+[Groups](history/V2.md#v2-206) price fusion.
 
-**Missing.** Joint batching under slack.
+**Missing.** Joint slack.
 
-**Reviewed through.** [V2-205](history/V2.md#v2-205).
+**Reviewed through.** [V2-206](history/V2.md#v2-206).
 
 ## V3
 

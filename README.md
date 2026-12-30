@@ -48,7 +48,9 @@ ties its issue count on eight of ten contracts. [Retiling both engines](research
 gives 26 split issues against at least 30 for an ordinary staged program
 on one block. The [cold schedule](research/applications.md#retiled-spatial-service)
 fits both stores after bank reuse and needs a wider final sink.
-The comparison with fully fused programs remains open.
+[A final-output test](research/results.md#input-variations-after-fusion) allows
+branch cancellation and limits the claim by input routing.
+Unrestricted fusion remains open.
 For isolated tiles [changing the array shape](research/results.md#array-shape-and-input-reuse)
 can fail even with a cache. Two independent blocks then match the paired control.
 

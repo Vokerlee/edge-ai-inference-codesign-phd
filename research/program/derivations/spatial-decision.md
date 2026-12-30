@@ -179,6 +179,18 @@ This narrow margin makes clock parity and the intermediate
 contract material assumptions. No comparison with an unrestricted
 fused compiler follows.
 
+## Removing the intermediate obligation
+
+[The input variation test](../../results.md#input-variations-after-fusion)
+recovers the independent 27N bound from the final affine response
+when each issue reads one vertical observation group of dimension
+at most four in a direct decomposition. This replaces one premise
+with another. The restriction is testable on the actual activation
+forms. If a compiler uses at most two of six basis coordinates per
+issue, a tie with the cold schedule already needs at least 3319
+mixed issues. These can be cheap when the routing is available.
+The continuous-strip scalar bound does not resolve that case.
+
 ## Decision
 
 Retain the separation for isolated requests. Withdraw a strict
