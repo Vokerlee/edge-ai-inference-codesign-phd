@@ -30,14 +30,14 @@ for both favorable and unfavorable revisions.
 
 ## V1
 
-**Answer.** [Tiling](history/V1.md#v1-068) extends to [row sets](history/V1.md#v1-069).
-[Stationarity](history/V1.md#v1-067) trades copies, sums and weight changes. [Adaptive range](history/V1.md#v1-066)
-prices state. [Joint range](history/V1.md#v1-065) can fix width.
+**Answer.** [Recoding](history/V1.md#v1-070) trades operations for bits.
+[Tiling](history/V1.md#v1-068) extends to [rows](history/V1.md#v1-069).
+[Stationarity](history/V1.md#v1-067) prices copies. [Adaptive](history/V1.md#v1-066)
+and [joint](history/V1.md#v1-065) ranges set width.
 [Joint rounding](history/V1.md#v1-064) beats [sums](history/V1.md#v1-063).
 [Row balance](history/V1.md#v1-062) and [uniform gain](history/V1.md#v1-061)
 constrain correction.
-At a matrix issue, [joint support](history/V1.md#v1-060)
-can separate two masks with identical pair overlaps. [Routing](history/V1.md#v1-059)
+[Support](history/V1.md#v1-060) separates masks at equal pair overlaps. [Routing](history/V1.md#v1-059)
 changes the [width price](history/V1.md#v1-058). An ordinary
 [dense alternative](history/V1.md#v1-054) can tie, while
 [retiling](history/V1.md#v1-055) or a [fixed panel](history/V1.md#v1-056)
@@ -56,7 +56,7 @@ orders, products and release.
 **Missing.** Bound the gain still available in a trained graph
 under a realistic observation and issue budget.
 
-**Reviewed through.** [V1-069](history/V1.md#v1-069).
+**Reviewed through.** [V1-070](history/V1.md#v1-070).
 
 ## V2
 

@@ -47,7 +47,10 @@ at sufficient width. Preloaded weight variants can tie its issue count.
 the same boundary. Translate attainable sums and test collisions of
 required answers. This yields a pairing rule and two extra bits for
 two residues under the stated range and panel, even with arbitrary
-endpoint coding. A weighted sum needs none.
+endpoint coding. A weighted sum needs none. [Repeated recoding](history/V1.md#v1-070)
+can remove one bit. Set expansion at the last addition can exclude
+removing the other even with a checkpoint after every product.
+Additional stages can cost more storage than they save.
 [Compatibility](history/V4.md#v4-039) counts the panel variants needed for scaling.
 Joint configurations and matrices in independent banks can grow at
 different exponential rates. [Service](history/V5.md#v5-049) depends

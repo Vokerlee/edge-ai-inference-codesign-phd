@@ -12,7 +12,9 @@ separate execution of given codes from final logit error.
 connects the weight reference, the reader and chunk capacity.
 [Accumulator state](results.md#a-scale-change-inside-an-integer-accumulator)
 prices a change within a chunk. [Two spatial results](applications.md#one-matrix-boundary-for-two-readers)
-require more internal information at the same return width. [A family of masks](results.md#how-many-weight-configurations-serve-changing-activation-groups)
+require more internal information at the same return width.
+[Segment capacity](results.md#when-recoding-cannot-replace-the-last-bit)
+sets a limit on replacing retained bits by arithmetic. [A family of masks](results.md#how-many-weight-configurations-serve-changing-activation-groups)
 sets the number of alternative coefficient matrices. [Visit bounds](results.md#from-scale-configurations-to-panel-visits)
 price the storage needed to reuse them. [Output tiles](applications.md#four-output-tiles-with-independent-visit-orders)
 show why a shared input program matters.
