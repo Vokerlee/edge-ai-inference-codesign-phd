@@ -56,7 +56,7 @@ and [retiling](history/V1.md#v1-055) can reverse comparisons. [Controls](history
 **Answer.** [One plan](COMPOSITION.md#joint-continuation-condition)
 must meet deadlines.
 [Error](history/V2.md#v2-225) and [dispatch](history/V2.md#v2-226)
-change [issue counts](history/V1.md#v1-076).
+price [issues](history/V1.md#v1-076).
 [Sharing](history/V2.md#v2-227) and [updates](history/V1.md#v1-077)
 price [width](history/V2.md#v2-228).
 [Moments](history/V2.md#v2-229), [normalization](history/V2.md#v2-230),
@@ -64,18 +64,16 @@ price [width](history/V2.md#v2-228).
 [Pooling](history/V2.md#v2-233), [alignment](history/V2.md#v2-234),
 [joins](history/V2.md#v2-235), [reuse](history/V2.md#v2-236) and [feedback](history/V2.md#v2-237) price bits.
 [Pairs](history/V2.md#v2-238), [routing](history/V2.md#v2-239) and [scores](history/V2.md#v2-240) price reads.
-[Order](history/V2.md#v2-241), [grid](history/V2.md#v2-242), [hint](history/V2.md#v2-243), [planes](history/V2.md#v2-244), [ports](history/V2.md#v2-245), [replay](history/V2.md#v2-246), [use](history/V2.md#v2-247).
+[Order](history/V2.md#v2-241), [grid](history/V2.md#v2-242), [hint](history/V2.md#v2-243), [planes](history/V2.md#v2-244), [ports](history/V2.md#v2-245), [replay](history/V2.md#v2-246), [use](history/V2.md#v2-247), [repair](history/V2.md#v2-248).
 
-**Basis.** [Loss](../results.md#distortion-under-limited-early-memory),
-[scale timing](../results.md#scale-choice-across-a-stream-boundary),
+**Basis.** [Loss](../results.md#distortion-under-limited-early-memory), [scale](../results.md#scale-choice-across-a-stream-boundary),
 [rank](../results.md#arithmetic-recovery) and
-[error](../results.md#collective-error). [Limits](../results.md#storage-and-traffic-in-one-program) bind. [Order](../results.md#precision-and-issue-order)
-and [deadlines](../results.md#one-output-deadline) can prevent it.
+[error](../results.md#collective-error). [Bounds](../results.md#storage-and-traffic-in-one-program) depend on [order](../results.md#precision-and-issue-order) and [time](../results.md#one-output-deadline).
 [Series](SERIES.md#representation) · [History](history/V2.md) · [Design](derivations/graph-to-precision-design.md).
 
-**Missing.** Spare codes?
+**Missing.** Shared ports?
 
-**Reviewed through.** [V2-247](history/V2.md#v2-247).
+**Reviewed through.** [V2-248](history/V2.md#v2-248).
 
 ## V3
 

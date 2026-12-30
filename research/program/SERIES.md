@@ -56,7 +56,7 @@ The [centred image](history/V2.md#v2-230) prices fusion and
 [replay](history/V2.md#v2-231) trades bits for reads.
 [Scale tags](history/V2.md#v2-232) can shorten a broadcast.
 [Pooling](history/V2.md#v2-233), [scales](history/V3.md#v3-043), [reach](history/V2.md#v2-234) and [joins](history/V2.md#v2-235) interact.
-[Pairs](history/V2.md#v2-238), [regions](history/V2.md#v2-239), [scores](history/V2.md#v2-240), [order](history/V2.md#v2-241) and [trained rows](history/V3.md#v3-046) price reads. [Grid](history/V2.md#v2-242), [control](history/V2.md#v2-243), [planes](history/V2.md#v2-244), [ports](history/V2.md#v2-245), [replay](history/V2.md#v2-246) and [readers](history/V2.md#v2-247) interact.
+[Pairs](history/V2.md#v2-238), [regions](history/V2.md#v2-239), [scores](history/V2.md#v2-240), [order](history/V2.md#v2-241) and [trained rows](history/V3.md#v3-046) price reads. [Grid](history/V2.md#v2-242), [control](history/V2.md#v2-243), [planes](history/V2.md#v2-244), [ports](history/V2.md#v2-245), [replay](history/V2.md#v2-246), [use](history/V2.md#v2-247), [repair](history/V2.md#v2-248).
 
 **Basis.** [Decisions](derivations/mixing-strip-requests.md) link [weight access](history/V3.md#v3-040),
 [overlap](history/V2.md#v2-224),
@@ -91,7 +91,7 @@ weight arithmetic. For [shared returns](history/V5.md#v5-055),
 reordering can reduce area-sized storage to two slots.
 Recomputation can still pay.
 [Packed replay](history/V5.md#v5-056) can use inline links.
-[Masks](history/V5.md#v5-057) and [alignment](history/V5.md#v5-058) price replay. [Two dots](history/V5.md#v5-059) can need [one shift](history/V3.md#v3-045). [Width](history/V5.md#v5-060) prices [inversion](history/V1.md#v1-090), [ports](history/V5.md#v5-062), [banks](history/V5.md#v5-063) and [release](history/V5.md#v5-064).
+[Masks](history/V5.md#v5-057) and [alignment](history/V5.md#v5-058) price replay. [Two dots](history/V5.md#v5-059) can need [one shift](history/V3.md#v3-045). [Width](history/V5.md#v5-060) prices [inversion](history/V1.md#v1-090), [ports](history/V5.md#v5-062), [banks](history/V5.md#v5-063), [release](history/V5.md#v5-064) and [repair](history/V2.md#v2-248).
 
 **Basis.** [Inward arms](history/V5.md#v5-050) support
 [strip](history/V5.md#v5-052) and [image](history/V5.md#v5-053)

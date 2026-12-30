@@ -8,6 +8,21 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Pricing a vector correction at the join
+
+[Argument](../notes/core/the-value-of-foresight-when-a-matrix-product-can-be-repaired.pdf)
+
+A later matrix product can be replaced by a sum of selected columns.
+When that sum needs two ticks after the first product, one following
+single-tick panel hides too little work to save time. Two such panels
+suffice. For a finite queue, solving in groups visible to the
+controller costs at most one queue drain per imposed boundary.
+
+This separates a reason to provision preview from a guarantee it
+will pay on any particular graph. Count actual column banks, the
+ability to deliver results and the next vector consumer before
+claiming a gain.
+
 ## A bit saved by delaying a column
 
 [Decision](../notes/core/when-a-quantizer-can-release-a-matrix-slot.pdf) ·

@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{The value of foresight when a matrix product can be repaired}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+A graph branch can replace a matrix issue with work on a vector
+unit. The missing issue also removes time during which that unit
+could have served earlier results. We price this interaction from
+the ordered work of a tile. The same model distinguishes what a
+local controller can guarantee and what a compiler knowing the
+whole tile can attain.
+
+\section{An ordered branch and a join}
+Panels visit one matrix path in a prescribed order. Each takes
+one mandatory tick. A label $e_i=0$ means that the panel is then
+complete. Otherwise the controller can either use one more
+matrix tick immediately or give $e_i\ge1$ integer ticks of work to
+a separate serial path. This decision is binding before proceeding
+to the next panel. The work becomes available at the end of the
+mandatory tick, even if its length was known earlier. It can
+overlap later matrix work. The tile finishes when both paths
+are done. Consecutive tiles may have mandatory joins, for example
+when the correction weights are replaced at a barrier.
+
+For example, write a nonnegative vector $x=a+4b$ with two unsigned
+two-bit digits. After the first product $Wa$ the term $4Wb$
+can use a second product or a sum of selected columns. Both must
+give the same result. A column path processing $p$ nonzero
+coefficients per tick gives $e_i=\lceil|\operatorname{supp} b|/p\rceil$
+only if its reads and additions fit. Any extra port conflicts
+or final additions can change the label or invalidate independent
+service. All costs here are in issue ticks, not device timings.
+
+\section{What full observation buys}
+Let $n$ be the number of panels, $d_i=1+\mathbf 1_{\{e_i>0\}}$,
+$D=\sum_i d_i$ and $S$ the set sent to the correction path.
+Only positive labels are eligible. First allow unlimited pending
+work. The shortest time for this choice is
+\begin{equation}\label{join}
+ T(S)=D-|S|+
+ \max\left(0,\max_{1\le i\le n}
+ \left[1+\sum_{j\in S,\ j\ge i}(e_j+1)-\sum_{j=i}^n d_j\right]\right).
+\end{equation}
+For an empty suffix of selected jobs the expression is nonpositive.
+Indeed, release the matrix outputs as early as possible. Idle time
+cannot improve any release. The last continuous busy period of
+the correction path starts at some selected release. Work from
+that release onward must finish by the join. Subtract the end
+of the matrix stream to obtain the bracket. Starting a suffix at
+an earlier unselected panel cannot increase it. Serving corrections
+in release order without avoidable idle time attains the bound.
+
+\begin{theorem}\label{reverse}
+An optimal schedule can finish all corrections by the last matrix
+tick. Its saving relative to $D$ is the maximum number of selected
+panels satisfying every suffix inequality
+\[
+  \sum_{j\in S,\ j\ge i}(e_j+1)\ \le\ \sum_{j=i}^n d_j-1 .
+\]
+This number is computable in $O(n\log n)$ time.
+\end{theorem}
+\begin{proof}
+If the overrun in~\eqref{join} is positive, remove the last
+selected panel from $S$. Every violating suffix contained it.
+The overrun drops by at least one, compensating the added matrix
+tick. Repeat until no violation remains.
+
+In reverse order, give each selectable panel a job of length
+$e_i+1$ and deadline $\sum_{j=i}^n d_j-1$. These deadlines
+are increasing in that order. This is now the classical problem
+of maximizing the number of on-time jobs on one machine.
+Apply Moore--Hodgson~\cite{moore}: insert each job, and if the
+total exceeds its deadline discard a longest job so far. A
+maximum heap gives the stated complexity. Only positive labels
+create jobs but all panels contribute to deadlines.
+\end{proof}
+
+The classical scheduling rule enters \emph{after} elimination
+of the join. Using $e_i$ in place of $e_i+1$ would give free
+time when a matrix issue disappears. With two labels $(2,0)$
+the correction cannot save time. With $(2,0,0)$ it can.
+
+\section{Finite storage and restricted observation}
+Bound remaining correction work by $B$ ticks immediately after
+each admission. A correction larger than $B$ cannot be admitted.
+A controller may stall before admitting work. A tile starts
+empty and the final drain counts. For a state $w$ of pending work
+at a panel boundary the dense transition takes $d_i$ ticks and
+leaves $(w-d_i)_+$. The alternative takes $1+s$ ticks and leaves
+\[
+ (w-1-s)_++e_i,\qquad
+ s=(w-1+e_i-B)_+,\qquad 0<e_i\le B ,
+\]
+where $x_+=\max(x,0)$. More waiting can always move to the next
+boundary without making the path later. Keeping the smallest
+elapsed time per state and adding the terminal $w$ therefore
+gives an exact $O(n(B+1))$ dynamic program. A physical buffer
+must cover addresses, partial results and service descriptors.
+A bound on service work alone does not size those fields.
+
+\begin{theorem}\label{preview}
+A controller sees the current label and the next $H$ labels. It
+knows all tile lengths and joins. With capacity $B\ge1$ and
+labels zero or one, no preview is needed for optimality.
+For any fixed $B\ge4$, allowing labels zero, one and two makes
+the worst-case additive price of limited preview of order
+$n/(H+1)$ for long streams, including known joins. Specifically:
+\begin{itemize}
+\item On a stream of $n$ panels, the excess over the optimum at
+the same $B$ need never exceed $B(\lceil n/(H+1)\rceil-1)$.
+\item On $m$ pairs of joined tiles of length $H+7$ each,
+some input forces at least $m$ extra ticks for any deterministic
+controller. This holds even with the histogram of each pair.
+Some fixed stream forces at least $m/2$ extra ticks in expectation
+for any randomized controller.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+For unit jobs send every optional issue to the second path.
+Its work always fits and at most one tick remains. If the last
+panel has a correction then at least one tick beyond the $n$
+mandatory ticks is unavoidable, on either path. Otherwise the
+schedule finishes in $n$ ticks. Repeat after any required join.
+
+For the upper bound split the stream into groups of $H+1$ panels
+and a possible remainder. Impose a join at each new boundary.
+The complete next group is visible when starting it. Solve each
+group by the finite-state rule, keeping all original joins.
+Inserting a join into an optimal schedule costs at most $B$ ticks
+by draining the work. The rest can repeat its choices starting
+from an empty queue, never requiring more wait.
+
+For the lower bound write $1^h$ for $h$ consecutive ones. Use
+the following two tiles in either order:
+\[
+ A=(2,2,2,1^H,0,0,0,0),\qquad
+ C=(2,2,2,1^H,1,1,1,0).
+\]
+In $A$, routing every option to the side gives remaining work
+$2,3,4$ after the three twos. The ones keep it at four, and
+the zeros drain it. This takes exactly the length of the tile,
+so an optimal policy must route all three twos that way.
+In $C$, keeping the third two on the matrix path instead leaves
+one tick of pending work. The ones preserve it and the last
+zero drains it. Total time is the tile length plus one.
+
+If all three twos in $C$ went to the side, this latter time
+would be impossible. With no intervening delay the residual
+at the end would be three. One idle tick reduces that by at most
+one, and returning one subsequent unit job to the matrix path
+reduces it by at most two. Neither suffices. This also proves
+the stated optimum for $C$. Both schedules use at most four
+ticks of pending work.
+
+The first three choices cannot see the distinguishing label.
+The wrong decision on whether to send all three twos costs at
+least one tick. Choose the adverse order for each pair for a
+deterministic controller. For a randomized controller draw
+each order independently and uniformly. Each first tile costs
+at least half a tick extra in expectation. Averaging gives a
+fixed stream with at least the same expected loss.
+\end{proof}
+
+\paragraph{Consequences for a design.}
+A single column repair with one tick of independent service can
+be chosen locally. The first additional service tick changes
+the kind of guarantee possible. With both prices, copying the
+histogram into a configuration register cannot replace knowledge
+of the ordered activations. For instance, four ticks of queue
+capacity and a 64-panel preview group give at most four lost
+ticks per extra group. The bound is worst case. A particular
+decoder might need much less preview. A lower bound on backlogged
+service is not a lower bound on bytes if work can be regenerated.
+
+If the vector unit is shared with the next nonlinear operator
+or a return port, a measured independent service rate is still
+insufficient. One must reserve time for those readers, include
+the release of the correction, and compare with ordinary static
+issue, an immediate online choice and full information. If the
+architecture can arbitrarily reorder panels, the suffix argument
+no longer prices the best mapping. The theorem does not assign
+a value to an inaccessible preview.
+
+\begin{thebibliography}{2}
+\bibitem{moore}
+J. Cheriyan, R. Ravi and M. Skutella,
+\href{https://arxiv.org/abs/2104.06210}{A simple proof of the
+Moore--Hodgson algorithm for minimizing the number of late jobs},
+2021, Theorem 2.
+\bibitem{digit}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/5632a567/notes/core/when-a-quantizer-can-release-a-matrix-slot.tex}{When a quantizer can release a matrix slot}.
+The earlier construction motivates a single-column correction.
+The ordered reduction, finite-work transitions and observation
+bounds are derived here.
+\end{thebibliography}
+\end{document}
