@@ -155,6 +155,7 @@ Step 177 derives the least price of coarsening or omitting selected inputs to av
 Step 178 recovers a scale change within one integer word and tests the device proposal against multiple resident panels.
 Step 179 derives when a family of activation masks can share weights and counts joint configurations separately from selectable matrices.
 Step 180 converts mask diversity into visits and live storage. An ordering control ties a split with just one unfinished vector.
+Step 181 replaces full column rank by a small-support certificate on selected output tiles.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -423,6 +424,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 178. [A scale change inside an integer accumulator](core/a-scale-change-inside-an-integer-accumulator.pdf) · [TeX](core/a-scale-change-inside-an-integer-accumulator.tex) | Exact capacity with modular suffix additions, a one-bit encoding, and the competing cost of panel variants. |
 | 179. [How many weight configurations serve changing activation groups](core/how-many-weight-configurations-serve-changing-activation-groups.pdf) · [TeX](core/how-many-weight-configurations-serve-changing-activation-groups.tex) | A balanced partition test reduces unrestricted byte placement to matching. Independent banks can use far fewer matrices than a joint catalogue. |
 | 180. [From scale configurations to panel visits](core/from-scale-configurations-to-panel-visits.pdf) · [TeX](core/from-scale-configurations-to-panel-visits.tex) | Lower bounds under arbitrary token order, a rectangular schedule and a one-slot tie. Six versus two visits for disjoint banks at ample storage. |
+| 181. [When output tiles can share a scale obstruction](core/when-output-tiles-can-share-a-scale-obstruction.pdf) · [TeX](core/when-output-tiles-can-share-a-scale-obstruction.tex) | Local independence preserves the mask cover. Multiply bank choices across certified output subsets only for shared inputs and gains. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

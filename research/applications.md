@@ -8,6 +8,20 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Four output tiles with independent visit orders
+
+[Argument](results.md#when-output-tiles-can-share-a-scale-obstruction) · [Integer certificates and failed checks](https://github.com/Vokerlee/tensor-inference-experiments/blob/8c9ae51ac28ab6e125322d38dadafe712497f646/reports/statistics/2026-12-30-tile-bounds/README.md)
+
+On the two stored value projections, allow panel changes individually
+on 128, 128, 128 and 64 output rows. The full-matrix bounds on total
+programs are 10 and 11. One triple passes the new sufficient check in
+block 0 and all four triples in block 1. This leaves 10 and raises
+11 to 12 under common input preparation, against eight visits with
+an internal scale change. These are lower bounds for the ordinary
+schedule. No single tile passed, so independent inputs per tile
+leave only the baseline eight. The test uses observed masks with
+exactness required on the full byte domain for each mask.
+
 ## When more storage separates two programs
 
 [Visit law](results.md#from-scale-configurations-to-panel-visits) ·

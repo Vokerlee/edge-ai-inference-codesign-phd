@@ -30,7 +30,7 @@ for both favorable and unfavorable revisions.
 
 ## V1
 
-**Answer.** [Two scales](history/V1.md#v1-068) give an exact tiling law.
+**Answer.** [Tiling](history/V1.md#v1-068) extends to [row sets](history/V1.md#v1-069).
 [Stationarity](history/V1.md#v1-067) trades copies, sums and weight changes. [Adaptive range](history/V1.md#v1-066)
 prices state. [Joint range](history/V1.md#v1-065) can fix width.
 [Joint rounding](history/V1.md#v1-064) beats [sums](history/V1.md#v1-063).
@@ -56,7 +56,7 @@ orders, products and release.
 **Missing.** Bound the gain still available in a trained graph
 under a realistic observation and issue budget.
 
-**Reviewed through.** [V1-068](history/V1.md#v1-068).
+**Reviewed through.** [V1-069](history/V1.md#v1-069).
 
 ## V2
 

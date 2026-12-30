@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Does the mask obstruction survive a scheduler free to retain and reorder output tiles independently?
-- **Known.** [The visit bound](../results.md#from-scale-configurations-to-panel-visits) treats a whole projection as one panel. A 128-row slice of a 448-column matrix cannot have independent columns. Full-matrix rank alone does not price slice changes.
-- **Next.** Replace full rank by local column independence in the assignment proof. Test a sufficient certificate on the stored value weights, with no new model. Compare a free slice schedule and the restricted whole-panel schedule.
-- **Stop.** Preserve any failed certificate. A bound for shared input preparation across tiles cannot exclude separate programs per output tile. Return to the cumulative assessment before proceeding.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can one change at an integer accumulator boundary support both scale changes and two independent spatial results?
+- **Known.** [The scale construction](../results.md#a-scale-change-inside-an-integer-accumulator) needs a weighted sum. The 52-form convolution needs two residues. Two 16-bit return fields do not imply that one 32-bit accumulator suffices.
+- **Next.** Price information that must bypass an unchanged suffix adder. Let software reorder the convolution terms. Require an attainable filter witness and a matching program or name the gap.
+- **Stop.** Keep the same input forms and bound direct output magnitude. Separate endpoint storage from precision along the adder, output bandwidth and timing.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | A family gives a compatibility law. | Remove full rank. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Reference weights price relaxation. | Check nonlinear readers. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | A family gives a compatibility law. | Allow separate input programs. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Readers set return requirements. | Price the accumulator state. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Scale fit predicted, quality missed. | Compare final quality. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Two banks change the catalogue. | Price service. |
-| [V5 · Application](ASSESSMENT.md#v5) | Visits depend on storage. | Allow independent tiles. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Two banks change the catalogue. | Check competing realizations. |
+| [V5 · Application](ASSESSMENT.md#v5) | Ordering survives shared inputs. | Cost independent preparation. |
 
 ## From a fixed issue count to a device choice
 

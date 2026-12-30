@@ -7,6 +7,20 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When output tiles can share a scale obstruction
+
+[Proof](../notes/core/when-output-tiles-can-share-a-scale-obstruction.pdf) · [TeX](../notes/core/when-output-tiles-can-share-a-scale-obstruction.tex) ·
+[Output tile comparison](applications.md#four-output-tiles-with-independent-visit-orders)
+
+The assignment argument needs independence only for the labels of
+small tree components. With four groups of 112 and two input widths of
+256, independence of any ten columns suffices. Integer row dominance
+checks this on selected output rows without enumerating ten-element
+sets. Under common inputs and gains, every certified set of tiles must
+jointly cover the mask family, even if its pieces can be visited in any
+order. Prefixing every tile with its own code program defeats the
+concatenation argument.
+
 ## From scale configurations to panel visits
 
 [Proof](../notes/core/from-scale-configurations-to-panel-visits.pdf) · [TeX](../notes/core/from-scale-configurations-to-panel-visits.tex) ·
