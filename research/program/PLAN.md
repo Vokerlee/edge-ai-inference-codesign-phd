@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can extra recoding operations remove internal storage while keeping ordinary product additions?
-- **Known.** [The two-residue result](../results.md#two-spatial-residues-through-one-ordinary-adder) fixes a single recoding point. A compiler can change the order. The accelerator could also change the number of such points.
-- **Next.** Derive a capacity condition for independent segments, then challenge it on the coupled input panel. Test a checkpoint after every product as a competing solution before proposing extra bits.
-- **Stop.** Require a general law, a valid construction and a failure case. State which output and adder changes bypass the limitation. No timing inference.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Does moving the output path replace both serial recoding and the data tag for the two readers?
+- **Known.** [The last-bit obstruction](../results.md#when-recoding-cannot-replace-the-last-bit) applies to an ordinary chain. A split array can observe both sums but may need new transport, alignment or two different schedules.
+- **Next.** Compare an early tap and two inward reductions at fixed ports. Price changed skew, delivery, weight loading and buffering. Derive when the staged convolution schedule can be used without assuming that a change in ordering is free.
+- **Stop.** Count the additional paths and controls. A lower bound specific to the serial interface does not exclude retiming. Return to the cumulative defense questions.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Schedules and readers price state. | Allow repeated recoding. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Recoding has a width floor. | Allow a different path. |
 | [V2 · Unity](ASSESSMENT.md#v2) | One adder supports two readers. | Price changes in delivery. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Scale fit predicted, quality missed. | Compare final quality. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Two banks change the catalogue. | Check competing realizations. |
-| [V5 · Application](ASSESSMENT.md#v5) | Ordering survives shared inputs. | Cost independent preparation. |
+| [V5 · Application](ASSESSMENT.md#v5) | Changing the path may save state. | Close the service argument. |
 
 ## From a fixed issue count to a device choice
 

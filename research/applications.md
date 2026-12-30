@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## When an extra stage costs more than a bit
+
+[Width and recoding proof](results.md#when-recoding-cannot-replace-the-last-bit) · [Single boundary](applications.md#one-matrix-boundary-for-two-readers)
+
+Choose a different pairing with small products second. For the mixed
+panel, one bit and eight internal recoders suffice. Zero bits fail
+even after every product under the unchanged addition rule. Reducing
+the tag from two bits to one saves 2048 bytes on a 128 by 128 suffix.
+If each recoder inserts one stage carrying 33 bits per column, its
+eight stages add 4224 bytes. Folding into the existing logic or
+providing a separate path changes the cost. The segment count is
+optimal for the independent interval envelope only.
+
 ## One matrix boundary for two readers
 
 [Width proof](results.md#two-spatial-residues-through-one-ordinary-adder) · [Scale mode](results.md#a-scale-change-inside-an-integer-accumulator) · [Convolution](../notes/core/choosing-the-second-convolution-transform-after-the-first.pdf)

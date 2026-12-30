@@ -7,6 +7,21 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When recoding cannot replace the last bit
+
+[Proof](../notes/core/when-recoding-cannot-replace-the-last-bit.pdf) · [TeX](../notes/core/when-recoding-cannot-replace-the-last-bit.tex) ·
+[Allocation](applications.md#when-an-extra-stage-costs-more-than-a-bit)
+
+For a 2k-bit adder carrying two residues modulo 2^k − 1, each
+independent interval expands the previously reachable second residues
+by its length minus one. The exact segment capacity is 2^k + 1
+without a tag, or 2^(k+q) with q positive tag bits up to k.
+The lower bound allows checkpoint codes to split one first residue
+over several tags. Longest feasible segments minimize the number
+of cuts for a fixed order. A last-product witness proves a separate
+zero-bit obstruction for the coupled convolution panel without
+assuming dense independent product intervals.
+
 ## Two spatial residues through one ordinary adder
 
 [Proof](../notes/core/two-spatial-residues-through-one-ordinary-adder.pdf) · [TeX](../notes/core/two-spatial-residues-through-one-ordinary-adder.tex) ·

@@ -1,0 +1,302 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\title{When recoding cannot replace the last bit\\
+\large A width law for segmented additions and a convolution test}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Two results may fit a port yet fail to survive ordinary additions
+in a word of the same width. One response is to carry extra bits.
+Another is to spend operations on changing the representation.
+We allow an arbitrary change between segments, even between
+successive products, and ask which resource is still necessary.
+
+\section{An exact test for independent segments}
+
+Let $N=2^k$ for $k\ge2$, $m=N-1$, $M=N^2$ and $B=2^q\le N$.
+The receiver wants a first residue $r$ and the residue of the sum
+of subsequent increments, both modulo $m$. All $m$ first residues
+are possible. A $2k$-bit word and $q$ side bits are the entire
+data state. At a checkpoint they can be arbitrarily recoded.
+Inside a segment only the word changes, by adding the actual
+increments modulo $M$. No carry bit is visible. The decoder sees
+just the final state. The order and modes are public.
+
+Let segment $i$ independently contribute any integer in a known
+interval of length $1+d_i$, where $0\le d_i\le M-m$. Put
+\[
+ b_i=\min\left(m,1+\sum_{j<i}d_j\right),\qquad
+ C_B=\begin{cases}
+ N+1 & B=1,\\
+ BN & B\ge2 .
+ \end{cases}
+\]
+Here $b_i$ counts possible second residues at entry. The interval
+length after a new addition can exceed this count because ordinary
+addition takes place modulo $M$, not modulo $m$.
+
+\begin{theorem}
+An exact program exists precisely when $b_i+d_i\le C_B$
+for every segment. The test allows the tag to change at every
+checkpoint and to depend on both running results.
+\end{theorem}
+
+\begin{proof}
+\textit{Construction.} Split the first residues over $B$ tags,
+at most $\lceil m/B\rceil$ per tag. Each tag admits disjoint
+intervals of $C_B$ positions for its residues, since
+$\lceil m/B\rceil C_B\le M$. At entry the running sum can be
+represented by an index $j$ in $0,\ldots,b_i-1$ with a known
+offset modulo $m$. Use the actual interval start until saturation,
+then use offset zero and canonical residues.
+
+For an assigned interval starting at $a$ and upcoming contribution
+in $[\ell,\ell+d_i]$, write $a+j-\ell$ modulo $M$. At exit the
+word lies in $[a,a+b_i+d_i-1]$. Recover the first residue from
+the tag and interval, and the second from the displacement and
+the two known offsets. Recode for the next segment.
+This construction remains sufficient for any subset of the
+specified inputs.
+
+\newpage
+\noindent\textit{Necessity.} Fix a segment. Write $b=b_i$, $d=d_i$
+and $L=b+d$. For each $r$ select one entry state for each of the
+$b$ second residues. They must be distinct since the same future
+is legal for each. If $s>0$ selected states for $r$ have one
+particular tag, adding the segment interval reaches at least
+$s+d$ positions with that tag. In fact one more consecutive
+increment grows every nonempty proper subset of a cycle by at
+least one, up to saturation. Our bound $b+d\le M$ prevents a
+loss in this argument.
+
+For different first residues the reached states must be disjoint.
+Otherwise choose identical remaining contributions to obtain
+different answers at the same final state. Thus $mL\le BM$,
+and a first residue split between two tags costs at least $d$
+more states. For $B=1$ the first inequality suffices since
+$\lfloor M/m\rfloor=N+1$.
+
+For $B\ge2$ suppose $L\ge BN+1$. If no first residue is split,
+one tag must hold at least $\lceil m/B\rceil=N/B$ of them,
+requiring more than $M$ positions. If any first residue is split,
+the required positions number at least
+\[
+      mL+d\ \ge\ mL+L-m
+             \ \ge\ N(BN+1)-(N-1)=BM+1 .
+\]
+This excludes even a state-dependent reassignment of tags.
+\end{proof}
+
+\paragraph{Placing the checkpoints.}
+For a fixed stream of independent integer increments with
+interval widths $d$ (length minus one), these widths add within
+a segment. Take the longest feasible segment at each step.
+Moving its start later increases $b_i$ by at most the sum of
+the removed widths. Hence any remaining suffix of a feasible
+segment is feasible. A longest first choice can absorb complete
+segments of an optimal partition and leave a feasible suffix
+of the next. Induction proves a minimum number of segments.
+If an increment fails even alone at its position, moving the
+start earlier cannot repair it.
+
+\paragraph{The limiting case.}
+At $k=16$, after the second residue can take all 65535 values,
+a word without a tag admits only $d\le2$. Thus even a contribution
+in $[-2,2]$ can be impossible. One extra bit admits $d\le65537$.
+For increments in $[-2520,2520]$ this means up to 26 increments
+in the first segment and 13 thereafter. For 128 increments,
+the minimum is nine segments under these independent intervals.
+No independence claim about real filter responses is needed
+for the upper bound.
+
+\newpage
+\section{An application with coupled, sparse increments}
+
+Consider the fixed P/S convolution panel of~\cite{pair}.
+A patch has $6\times6$ signed integer inputs per channel with
+peak $D\le15$. Each of 128 output columns has $3\times3$ taps
+on 128 input channels, of magnitude at most seven. Their total
+absolute mass $W$ per column satisfies $DW\le32767$.
+The 52 spatial terms are paired freely after the filters are
+known. Pairs are common to all columns. The first 128-product
+dot $x$ is known at the boundary. The second dot $y$ follows
+in any fixed channel order. Each column must deliver
+$(x\bmod65535,y\bmod65535)$ separately. No other column or
+operand supplies information to an endpoint or checkpoint.
+
+\begin{theorem}
+With the 32-bit addition rule, one extra bit suffices with
+eight internal checkpoints in the second dot. With no extra
+bit some filter bank fails even if recoding is allowed between
+every two products. The failure survives arbitrary common
+pairing and any fixed permutation of the second dot's channels.
+\end{theorem}
+
+\begin{proof}
+\textit{Upper bound.} The coefficient table of~\cite{pair}
+gives the following counts. Support means number of nonzero
+coefficients, all of magnitude one.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Source & Activation support & Tap support & Count\\
+\midrule
+Small vertical P, small horizontal P & 4 & at most 4 & 16\\
+Small vertical P, large horizontal P & 8 & 3 & 9\\
+Small vertical P, large horizontal P & 8 & 6 & 3\\
+Large vertical P, horizontal S ends & 8 & 3 & 12\\
+Large vertical P, horizontal S middle & 8 & 9 & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+Place the 15 large terms with tap support six or nine first
+in pairs ending in small terms. Pair the remainder freely.
+Each second product then has magnitude at most
+\[
+        \max(4\cdot15\cdot4\cdot7,\ 8\cdot15\cdot3\cdot7)=2520.
+\]
+Use the preceding construction with these enclosing intervals.
+Make the first cut after 26 additions, then cut every 13
+additions until the final 11. This is a sufficient placement,
+not a minimal count on the actual coupled panel.
+
+\paragraph{Facts for the lower bound.}
+At least one pair has two support-eight terms because there are
+36 such terms and only 16 smaller ones. Let $U,V$ be the two
+activation rows of this ordered pair in one channel and $X,Y$
+its two tap rows. From the line table in~\cite{pair}, the supports
+of $U,V$ are equal with orthogonal signs, or intersect in at
+most four sites. Therefore at $D=15$, $U$ fills $[-120,120]$
+on its own. With $U=0$, $V$ can still take every even value of
+this interval. On equal supports, balance the sums over agreeing
+and disagreeing signs. On distinct supports, compensate the
+shared part on the private sites of $U$.
+
+\newpage
+\noindent\textit{A bank fixed before the program.}
+Every $Y$ contains a full horizontal filter row or a full
+vertical line in column zero or two. Use ten templates consisting
+of the first two taps on one of these five lines with either
+relative sign. For each of nine possible single taps and ten
+templates prepare one output column. The remaining 38 columns
+are zero. In each of the 90 columns use the following disjoint
+channel groups.
+\begin{center}
+\begin{tabular}{clrr}
+\toprule
+Group & Nonzero taps & Channels & Mass\\
+\midrule
+A & Single tap, forty sevens and two units & 42 & 282\\
+B & Template pair of sevens in 62 channels, & 64 & 870\\
+  & one unit on its first tap in two more & & \\
+C & Sixteen full filters of sevens, one of mass 24 & 17 & 1032\\
+\bottomrule
+\end{tabular}
+\end{center}
+The remaining five channels are zero. For mass 24 use
+$7,7,7,3$ on four taps. Thus $W=2184$ and $DW=32760$.
+
+For the forced large pair choose a column whose single tap is
+in $X$ and whose template matches $Y$. Let $c\ne0$ be the
+coefficient of the \emph{last} nonzero product of the second
+dot in that column, in whatever order was chosen. Reserve that
+channel, even if it is in group A. Impose $U=0$ there and
+vary its $V$ over all 121 even values independently.
+
+In the remaining A channels the first dot fills an interval
+of radius at least $120(282-7)=33000$, since at least one unit
+tap remains to fill gaps of seven. Choose a fixed input there
+for each first residue. Set inputs of all unreserved C channels
+to zero. In the remaining B channels set $U=0$ and vary $V$.
+Their coefficients have magnitudes 14 and one. They give every
+even number through radius at least $120(870-14)$ in both
+directions. The unit terms bridge gaps of 14 after division
+by two. Thus, for each first residue, the earlier second-dot
+sum covers all residues modulo 65535, since this modulus is odd.
+The A contribution merely shifts this set.
+
+\paragraph{The final addition.}
+Immediately before that product there must be at least $m=65535$
+word states for each first residue. The reserved channel has
+left $x$ unchanged and its increment is still free, even after
+all preceding recodings. The last product adds a progression
+of length 121 and step $2c$. Translation by $2c$ on the
+32-bit circle has cycles longer than $m+120$ since
+$1\le\abs c\le63$. Select $m$ states. Each of 120 extensions
+by one further step adds at least one position until $m+120$
+positions are reached. A smaller nonempty set cannot be a
+union of complete cycles.
+
+\newpage
+The resulting sets for different first residues must be
+disjoint. All later products in that column are zero. Therefore
+a word without a tag would need
+\[
+                       m(m+120)>2^{32}
+\]
+positions. No deterministic checkpoint after this addition can
+separate states that have already collided.
+\end{proof}
+
+\section{Which resource can be removed?}
+
+For the hard bank the zero-bit impossibility even survives
+choosing a smaller common odd modulus for exact signed recovery
+over the full direct range. A direct output attains both
+extremes $\pm32760$ by aligning independent inputs with the taps,
+and the two unit taps bridge the other tap sizes. Any such
+modulus must be at least 65521. Both preceding coverage
+arguments hold from 65521 through 65535, and
+$65521(65521+120)>2^{32}$. This observation concerns direct
+recovery from a single odd residue. A different final reader
+may require less.
+
+\begin{center}
+\begin{tabular}{lrrl}
+\toprule
+Program & Extra bits & Internal cuts & Scope\\
+\midrule
+Poor pairing, one boundary~\cite{pair} & 3 & 0 & Worst order\\
+Chosen pairing, one boundary~\cite{pair} & 2 & 0 & Exact worst case\\
+Choose small suffix products & 1 & 8 & Sufficient\\
+Arbitrary recoding, ordinary addition & 0 & up to 127 & Impossible in general\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first program permits arbitrary orders. The next two programs
+choose different pairings for different resources. The last bound
+requires that each product feed an ordinary addition whose input
+state cannot depend on the arriving product. A custom modular
+adder, a simultaneous view of the product and incoming state,
+or releasing the first result before the second dot ends
+changes this premise.
+
+For 128 columns over 128 suffix rows, reducing the tag by one
+bit saves 2048 data bytes at full occupancy. It requires space
+and time for the recoders. For instance, holding all 33 bits for
+one additional stage at each of eight cuts would add
+$8\cdot128\cdot33/8=4224$ bytes of pipeline registers.
+A width saving need not be a storage saving for the complete
+implementation. Conversely a design with slack in existing
+stages need not add a register at each cut. The counts do not
+predict timing.
+
+\begin{thebibliography}{1}
+\bibitem{pair} Core note 182, \emph{Two spatial residues through
+one ordinary adder}. P/S panel, support structure, residue
+contract and the one-boundary comparison.
+\end{thebibliography}
+\end{document}

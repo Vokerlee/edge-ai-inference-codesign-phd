@@ -10,7 +10,8 @@ condition is necessary but does not itself give priority or authorize work.
 
 **Status.** consolidated
 
-**Conclusion.** [Tiling](history/V1.md#v1-068) can survive [output slicing](history/V1.md#v1-069).
+**Conclusion.** [Recoding](history/V1.md#v1-070) can leave a width floor.
+[Tiling](history/V1.md#v1-068) survives some [slices](history/V1.md#v1-069).
 [Decoder support](history/V2.md#v2-217) can force routing at sufficient
 [width](history/V1.md#v1-067). [Broadcast](history/V2.md#v2-216) limits joint answers.
 [Adaptive range](history/V1.md#v1-066)
