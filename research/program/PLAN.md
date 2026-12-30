@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Does a trained projection justify different precision settings per input channel under the same row guarantees as a uniform four-bit code?
-- **Known.** [Row balance](../results.md#when-a-mixture-of-output-rows-rules-out-bit-savings) can exclude savings. A fractional direction alone cannot guarantee a smaller packet.
-- **Next.** On the six frozen TinyViT QKV weight matrices compare exact certificates for shared groups with verified channel assignments. Include an explicit payload boundary and archive failed decisions.
-- **Stop.** Accept an inconclusive gap. Do not change the weights, tune tolerances or infer accuracy or device speed from a storage certificate.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a guarantee derived for independent byte inputs survive a preceding normalization and a scale chosen from the current input?
+- **Known.** [Six trained projections](../applications.md#six-trained-projections) exclude a payload reduction on a full box. Prior [packet bounds](../results.md#when-a-common-reconstruction-costs-an-extra-bit) require simultaneous extremes.
+- **Next.** Characterize which extreme error directions a centered and dynamically scaled activation can still reach. Separate the guarantee for a fixed midpoint decoder from that for arbitrary decoders.
+- **Stop.** Give a transfer condition and an explicit failure boundary or withdraw the transfer. No inference sweep or fitted thresholds.
 
 ## Questions for the defense
 
@@ -17,7 +17,7 @@
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Balancing rows can rule out bit savings. | Test trained weights. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Row incidence can make scalar coding optimal. | Test multiple trained readers. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | A shared correction helps selectively. | Bound remaining quality loss. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Row prices exclude a payload change. | Check reachable activations. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
 | [V5 · Application](ASSESSMENT.md#v5) | Retiling can erase a correction gain. | Bound live service. |
 

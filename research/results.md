@@ -11,6 +11,7 @@ proofs for scrutiny. They do not certify publication priority.
 
 [Proof](../notes/core/when-a-mixture-of-output-rows-rules-out-bit-savings.pdf) · [TeX](../notes/core/when-a-mixture-of-output-rows-rules-out-bit-savings.tex) ·
 [Examples](applications.md#choosing-precision-before-profiling) ·
+[Six trained projections](applications.md#six-trained-projections) ·
 [Multiple-output allocation](../literature/papers/2006-chan-multiple-output-wordlengths.md)
 
 Fix the maximum absolute error of a uniform code in each output row

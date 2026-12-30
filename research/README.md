@@ -12,7 +12,8 @@ an extra bit can raise the error of a fixed partial computation.
 [A row mixture](results.md#when-a-mixture-of-output-rows-rules-out-bit-savings)
 can exclude savings relative to a uniform quantizer. [Matched row
 histograms](applications.md#choosing-precision-before-profiling) can still
-give different bit budgets.
+give different bit budgets. [Six trained projections](applications.md#six-trained-projections)
+exclude a full payload reduction even where the bit count improves.
 
 [Independent packet coding](results.md#when-a-common-reconstruction-costs-an-extra-bit)
 links required storage to the incidence of future affine rows.
