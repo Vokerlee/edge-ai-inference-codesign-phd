@@ -7,6 +7,20 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Which consumer orders need coded storage
+
+[Proof](../notes/core/which-consumer-orders-need-coded-storage.pdf) · [TeX](../notes/core/which-consumer-orders-need-coded-storage.tex) ·
+[One deadline](#a-port-decision-under-a-read-deadline) ·
+[Common coefficients](../literature/papers/2003-koetter-network-coding.md)
+
+When all read slots are tight, every delivered prefix must have
+exactly its assigned number of cells fully supported inside it.
+At each phase, cells entering the prefix must match distinct
+newly due inputs. This condition is necessary for arbitrary codes
+and sufficient over a large enough field. The same choice of
+supports and coefficients has to work for **every** permitted order.
+A phase can reuse values already delivered. Price this state too.
+
 ## A port decision under a read deadline
 
 [Proof](../notes/core/a-port-decision-under-a-read-deadline.pdf) · [TeX](../notes/core/a-port-decision-under-a-read-deadline.tex) ·

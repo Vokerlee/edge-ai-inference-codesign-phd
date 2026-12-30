@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does whole-word software placement still dominate a coded record if one part is due earlier?
-- **Known.** [The placement theorem](history/V5.md#v5-061) uses a common deadline. [Split addresses](history/V2.md#v2-238) can make coding useful at fixed bandwidth. Neither prices the release of a shared read port.
-- **Next.** Let one matrix input group be due while the shared port is still available and the remainder after it is reassigned. Establish when raw placement suffices and whether the graph of possible suffixes forces coding or a finer access unit.
-- **Stop.** A reusable decision rule with a counterexample and an alternative compiler program. Avoid another isolated timing run.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Do trained fine scores force the value reads priced by the theory?
+- **Known.** [Possible scores](history/V2.md#v2-240) can expose every bit. [Placement](history/V5.md#v5-061) can remove most of the average benefit. [Order](history/V2.md#v2-241) constrains reuse.
+- **Next.** Predict which complete transfers remain necessary for one independent trained attention geometry. Separate exact answers, a declared tolerance and the effect on final outputs. Compare a fixed placement before pricing data-dependent selection.
+- **Stop.** One transfer test with controls, then return to the common architectural question even on failure. No latency claim from counted reads.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Bank coloring prices a pair. | Fused reads. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Fine scores can preserve the gap. | Earlier deadlines. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | One shift works at six. | Range versus cost. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Tight prefixes constrain codes. | Partial words. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Dense scores can expose every bit. | Trained scores. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
-| [V5 · Application](ASSESSMENT.md#v5) | Small mean gap despite a deadline. | Port release. |
+| [V5 · Application](ASSESSMENT.md#v5) | Order can force a carry. | Score timing. |
 
 ## From a fixed issue count to a device choice
 

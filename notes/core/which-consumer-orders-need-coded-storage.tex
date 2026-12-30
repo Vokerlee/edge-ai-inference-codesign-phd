@@ -1,0 +1,280 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\F}{\mathbb F}
+\title{Which consumer orders need coded storage?\\
+\large A common record before a shared memory port changes use}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+With one deadline and original whole-word reads, storing
+unaltered inputs can dominate every coded record~\cite{whole}.
+What changes when the shared port must be released to the
+next matrix operand before all the current inputs are due?
+We characterize a family of schedules that saturate the
+available reads. One fixed choice of dependencies must work
+for every order. The result also identifies when the code
+transfers a storage requirement to the decoder.
+
+\section{One record and many orders}
+
+There are $n$ independent symbols $X_i$ from an alphabet
+of size $q$. All tuples are permitted. An early store has
+$m$ cells of that alphabet, with arbitrary functions of
+the inputs. A backing copy has each original symbol. A
+public route is revealed after placement. For each of
+finitely many routes it specifies an ordered partition
+$D_1,\ldots,D_h$ of the input positions. By deadline $t$
+the receiver must have recovered every input in the prefix
+$P_t=D_1\cup\cdots\cup D_t$.
+
+In phase $t$, exactly $a_t$ reads of early cells and
+$|D_t|-a_t$ reads of backing symbols are available. Here
+$0\le a_t\le|D_t|$ and $\sum_t a_t=m$. These numbers may
+depend on the route. Read addresses are determined by
+the route before reading. There is no other information
+channel. Values already delivered can be used again by
+the decoder. We price this last assumption separately.
+The phase is a service budget up to a deadline. Operations
+inside a phase may be buffered. The problem models, for
+example, two successive groups of rows feeding different
+matrix operations while another stream takes over the
+backing port.
+
+\section{A test using supports and matchings}
+
+Give each early cell $j$ a nonempty support $B_j$ of input
+positions. Define $J(P)=\{j:B_j\subseteq P\}$.
+
+\begin{theorem}\label{th:orders}
+The following conditions are necessary for arbitrary codes.
+They are sufficient with linear codes over a finite field
+of size larger than the number of routes.
+\begin{enumerate}
+\item For every prefix on every route,
+\[
+                 |J(P_t)|=a_1+\cdots+a_t.
+\]
+\item For every phase, the cells in $J(P_t)\setminus
+J(P_{t-1})$ admit a matching to distinct inputs of $D_t$,
+each within its support. Here $P_0=\emptyset$.
+\end{enumerate}
+If every support must be a singleton, the test is exact
+for raw copies over any alphabet.
+\end{theorem}
+
+\begin{proof}
+For necessity let $B_j$ contain the positions on which
+the actual stored function depends. At deadline $t$ the
+transcript has exactly $|P_t|$ symbols. Recovering the
+full prefix forces a bijection of prefix values with
+transcripts. In particular no earlier read can depend on
+an input outside the prefix. Moreover the final transcript
+is a bijection of all inputs, so all $m$ early cells must
+be read exactly once and none is constant. A cell depending
+only on $P_t$ cannot be left until later since it would
+then be determined by earlier reads. Thus the set of early
+cells read so far is exactly $J(P_t)$.
+
+Fix the preceding prefix. The new transcript is a bijection
+on the new inputs. Any subset of the new cells must admit
+all combinations of its alphabet. It therefore depends on
+at least that many different new inputs. This is the matching
+criterion. For completeness, if a maximum matching misses a
+cell, follow alternating paths from unmatched cells. No
+reachable input can be unmatched or the matching could grow.
+The reachable cells then outnumber all their neighbors,
+contradicting the condition.
+
+For sufficiency put a separate indeterminate at each allowed
+entry of the cell-by-input matrix. Choose a matching for
+each phase and form its square submatrix on the new cells
+and their matched inputs. Each determinant is a nonzero
+polynomial because its matching product occurs once.
+Take their product over all routes and phases, using one
+for empty determinants. This polynomial is nonzero and the
+degree in any one variable is at most the number of routes:
+a cell is new once per route. A field with more elements
+therefore permits a simultaneous nonzero evaluation. Indeed,
+successively choose a value keeping a nonzero coefficient
+of the remaining polynomial nonzero, using the univariate
+root bound. This is the simultaneous determinant argument
+of network coding~\cite{network}.
+
+Install this one matrix. In each phase read the unmatched
+new inputs from backing. Subtract their contributions
+and those of the previous prefix from the new early cells.
+The chosen submatrix recovers the remaining inputs. For
+singleton supports the matching itself gives a copy program.
+\end{proof}
+
+The support counts alone do not ensure decodability.
+For example two cells both depending just on the same
+input are useless for a two-input phase with no backing
+read. Conversely independent solutions of the matching
+problems do not select a common placement. The supports
+must be the same in all of them.
+
+\section{Releasing the port before an arbitrary suffix}
+
+Let the first $k$ out of $n$ sites be any $k$-subset.
+Put $\ell=n-k\ge1$. There are $r$ backing and $k-r$
+early reads in phase one and only $\ell$ early reads in
+phase two. Thus $m=n-r$. Focus on $0<r<k$.
+Each individual route can use copies if the placement
+is chosen after the route. A common copy placement would
+have to contain every possible late site, which exceeds
+$m$.
+
+\begin{theorem}\label{th:release}
+For a single late site a common coded placement always
+exists. For two or more late sites no common placement
+of $m$ whole symbols works, even nonlinearly. If each
+site splits into $f$ equal separately addressed pieces,
+the same total volumes suffice whenever $k$ divides $rf$
+and the piece alphabet is a field of size at least
+$n$.
+\end{theorem}
+
+\begin{proof}
+For one late site partition the $n$ positions into $m$
+nonempty groups. Store the sum modulo $q$ of each group.
+For a group not containing the late site, read its sum and
+all but one input. For the remaining group, read every
+input except the late one and defer its sum. These counts
+are $m-1$ early cells and $n-m=r$ backing symbols. The
+deferred sum recovers the last site. On binary words one
+may use bitwise XOR instead.
+
+For the converse write $N(U)$ for the early cells touching
+any site in $U$. Every $\ell$-subset $U$ is a possible
+suffix. By the prefix condition $|N(U)|=\ell$. Matching
+on that suffix implies $|N(A)|\ge|A|$ for each smaller
+set $A$, since it can be extended to a suffix. We claim
+equality for every $A$ of size at most $\ell$. Descend
+from size $j$ to size $j-1$. If $|N(A)|\ge j$, extending
+$A$ by any site cannot add a neighbor because the larger
+set has just $j$. All cells would then lie in $N(A)$
+with $|N(A)|=j$, contradicting $m>\ell$. Hence equality
+holds. In particular every singleton has one neighbor.
+For $\ell\ge2$ every pair has two. Thus $n$ distinct
+cells are necessary, a contradiction.
+
+For the split construction set $g=rf/k$. Store $f-g$
+pieces of each site directly. For each of the other $g$
+piece positions store $\ell$ sums with coefficients
+$1,\alpha_i,\ldots,\alpha_i^{\ell-1}$ for site $i$,
+using distinct field elements $\alpha_i$. The total is
+\[
+           n(f-g)+\ell g=(n-r)f .
+\]
+Read $k(f-g)$ copies and $kg=rf$ backing pieces in phase
+one. In phase two, the remaining copies and all sums use
+$\ell f$ reads. After removing the known inputs each
+square system on the unknown sites is invertible: its
+transpose evaluates a polynomial of degree below $\ell$
+at $\ell$ distinct points. This proves sufficiency without
+enumerating all routes. It does not assert divisibility
+is necessary for other codes.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,every node/.style={font=\small}]
+\node at (0,1.3) {Route};
+\node at (3.3,1.3) {Phase one};
+\node at (8,1.3) {Phase two};
+\draw[dashed] (5.65,-1.7)--(5.65,1.65);
+\foreach \y/\u/\v/\w in {0.6/{a,b}/{a\enspace;\enspace b}/{c=(b\oplus c)\oplus b},-0.2/{a,c}/{a\enspace;\enspace c}/{b=(b\oplus c)\oplus c},-1/{b,c}/{b\oplus c\enspace;\enspace b}/{a}}{
+ \node at (0,\y) {$\u$};
+ \node[fill=blue!8,draw,rounded corners,minimum width=3cm] at (3.3,\y) {$\v$};
+ \node[fill=blue!8,draw,rounded corners,minimum width=3.7cm] at (8,\y) {$\w$};
+ \draw[->] (4.9,\y)--(6,\y);
+}
+\end{tikzpicture}
+\end{center}
+For $n=3,k=2,r=1$ the record is $(a,b\oplus c)$.
+Phase one lists the early cell and the backing value,
+in that order. The pair on the left must be available
+before the backing port closes. If there were only a
+final deadline, two raw copies could be combined with
+one backing read on every route.
+
+\section{The cost at the decoder}
+
+The previous constructions use earlier inputs again.
+Suppose the first consumer discards them. Information
+needed later must now survive in explicit decoder state.
+Fix a route. Write $x$ for first-phase inputs and $y$
+for the late inputs. The unread cells $z$ must give a
+bijection $z=\pi_x(y)$ for each fixed $x$. Distinct
+permutations need distinct decoder states. Otherwise the
+same $z$ would require different inverse answers.
+Conversely storing the permutation index suffices.
+Thus the exact number of states is the number of distinct
+maps $\pi_x$. This is an information requirement, not a
+claim that evaluating or indexing an arbitrary permutation
+is cheap.
+
+For a linear code $z=Ay+Bx$ the answer is
+$q^{\operatorname{rank} B}$ because $A$ is invertible.
+For the split construction the required summary is
+$g\min(k,\ell)$ field symbols: each of the $g$ known
+contributions has that rank by polynomial evaluation.
+They can be accumulated as phase one runs.
+
+For one late site even arbitrary optimal whole-word
+codes need at least one full word of carry on some route.
+Indeed the singleton neighborhood condition partitions the
+sites among the $m$ cells, with at least one shared cell
+since $m<n$. This cell is invertible in any one of its
+sites when the others are fixed, by choosing that site
+late. With one such site late, varying a second site
+changes the permutation in $q$ different ways, even at
+a fixed value of the late site. The group sum attains
+one word. A claimed saving of one stored word can therefore
+vanish if the carry requires additional physical capacity.
+
+\section{Use and limits}
+
+For a compiler the first question is whether a common
+ordering or a later shared-port reservation is legal.
+With one final deadline, test raw placement first.
+With tight successive deadlines, derive the supports and
+price both matching and decoder state. Splitting a word
+can restore feasibility but needs suitable bank addresses,
+field arithmetic and a way to make earlier contributions
+available. An extra read, a free alternate order, an
+unused slot or a consumer that merges inputs can invalidate
+the saturation argument. A field-size bound is sufficient,
+not a hardware implementation. This result is about
+scheduling and retention, not about the time of a matrix
+operation on a particular chip.
+
+\begin{thebibliography}{2}
+\bibitem{whole}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/5a1da45d/notes/core/a-port-decision-under-a-read-deadline.tex}{A port decision under a read deadline}.
+Joint domination for simultaneous whole-word requests.
+\bibitem{network}
+R. Koetter and M. M\'edard.
+\href{https://www.mit.edu/~medard/mpapers/networkcoding.pdf}{An algebraic approach to network coding}.
+IEEE/ACM Transactions on Networking, 2003. Proof of Theorem 4.
+The common polynomial technique is used here after deriving
+the permitted supports from the consumer deadlines.
+\end{thebibliography}
+\end{document}
