@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can the downstream range law give a cheap physical code without a large inverse table?
-- **Known.** [The Haar reservation](../applications.md#when-a-generator-stack-fits) is sensitive to decoder storage. A general volume argument establishes width without a cheap inverse.
-- **Next.** Derive a criterion for jointly impossible high magnitude bits from the linear reader. Construct direct packing for four-bit details and their pairs, and bound what changes under other filters and ties.
-- **Stop.** Require a bit-level inverse and an architecture decision that changes. Otherwise leave the table cost in place. Return to the main claim before extending this series.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Must preserving the direct code make dynamic quantization less accurate?
+- **Known.** [The filter test](../results.md#a-filter-test-for-direct-magnitude-bit-packing) fixes one scale. An ordinary adaptive quantizer could set a much tighter range after observing the current detail values.
+- **Next.** Price the minimum nonclipping scale for each code using only current data. Compare a static choice and a live selector under a common error contract. Include the price of retaining the values until the decision.
+- **Stop.** Require a general rule and a counterexample to unconditional savings. Do not equate range or an error bound with measured quality.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Joint volume can fix width. | Bound efficient indexing. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Joint volume can fix width. | Test adaptive scales. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Dependent requests can change width. | Relate the cost to a practical decoder. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | All six exact-sum records overflow. | Test a constructive prediction. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
-| [V5 · Application](ASSESSMENT.md#v5) | A pair code meets the row minimum. | Can the table be removed? |
+| [V5 · Application](ASSESSMENT.md#v5) | Direct decoding removes the table. | Establish live service. |
 
 ## From a fixed issue count to a device choice
 

@@ -7,6 +7,12 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+### Can the range proof yield a short decoder?
+
+[The filter test](../results.md#a-filter-test-for-direct-magnitude-bit-packing)
+identifies mutually exclusive high bits. A [position code](../applications.md#eliminating-the-detail-inverse-table)
+removes the 4 KiB table in the generator example.
+
 ### Does the rank of the answers fix the minimum width?
 
 [Relative softmax comparisons](../results.md#relative-score-precision-at-equal-linear-rank)

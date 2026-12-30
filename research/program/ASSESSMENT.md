@@ -156,20 +156,15 @@ beyond fixed types.
 
 ## V5
 
-**Answer.** [WaveDiff](history/V5.md#v5-045) has a row-optimal pair code.
+**Answer.** [WaveDiff](history/V5.md#v5-045) permits optimal row storage
+with [direct fields](history/V5.md#v5-046).
 [Retiling](history/V5.md#v5-044) defeats a wide correction.
 [Sources](history/V5.md#v5-043) set residency.
 [Pairs](history/V5.md#v5-042) replace guards.
-[Setup](history/V5.md#v5-030),
-[routes](history/V5.md#v5-028) and [reads](history/V5.md#v5-027) bind. [Storage](history/V5.md#v5-025)
-and [time](history/V5.md#v5-026) differ.
-
-[Order](history/V5.md#v5-023),
-[placement](derivations/activation-record-placement.md),
-[early A4](../applications.md#causal-activation-scales),
-[reuse](../results.md#reuse-and-the-projection-deadline)
-or a [live copy](../results.md#permanent-slots-and-live-copies)
-bind.
+[Placement](derivations/activation-record-placement.md) and
+[early A4](../applications.md#causal-activation-scales) constrain
+the available choices. A [live copy](../results.md#permanent-slots-and-live-copies)
+can change the [deadline](../results.md#reuse-and-the-projection-deadline).
 
 **Basis.** [Context](../results.md#shared-conditioning),
 [completion](../results.md#final-completion),
@@ -189,6 +184,6 @@ can hide [costs](history/V5.md#v5-033).
 [Scores](history/V5.md#v5-038) may force links.
 [History](history/V5.md) covers groups, carries, masks, reuse and pools.
 
-**Missing.** Deployment.
+**Missing.** Match a practical scale and a service deadline.
 
-**Reviewed through.** [V5-045](history/V5.md#v5-045).
+**Reviewed through.** [V5-046](history/V5.md#v5-046).

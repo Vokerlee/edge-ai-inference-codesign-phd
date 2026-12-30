@@ -20,6 +20,15 @@ show how the same device can require independent destinations
 for one graph and a local exchange for another. The reader
 and its deadline determine which alternative is sufficient.
 
+## When can the decoder avoid a table?
+
+[A fixed half-scale threshold](history/V5.md#v5-046) turns a
+geometric condition into a compiler test. Detect compatible filters,
+encode their high flags by position and restore the original
+multiply operands directly. The criterion requires a shared scale
+and an exact boundary convention. Replacing that scale with the
+observed peak changes what can occur together.
+
 ## Why is rank insufficient?
 
 [Comparisons with a reference](history/V2.md#v2-214) and arbitrary
