@@ -72,6 +72,9 @@ can require more bits at the same rank and tolerance.
 have a finite width test from their joint range. Even matching
 every proper subset of outputs can miss a whole storage unit.
 
+[Direct bit fields](research/results.md#a-filter-test-for-direct-magnitude-bit-packing)
+replace a rank table when the filters forbid two large outputs.
+
 [Independent rows](research/applications.md#when-a-generator-stack-fits)
 can make pairing worthwhile. Four-row strips remove that requirement
 if boundary units can be shared and the inverse table is elsewhere.

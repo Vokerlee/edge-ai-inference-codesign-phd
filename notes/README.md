@@ -142,6 +142,7 @@ Step 164 derives the exact width of a Haar detail record. The future filter, tie
 Step 165 connects label counts to row allocation. A two-rank code achieves the minimum, but strip tiling can remove the need for pairing.
 Step 166 derives a bit threshold from the joint output range. All three-output tests can agree while four responses force another unit.
 Step 167 compares equally ranked requests. A common shift is irrelevant to all softmax ratios, yet asking for every pair can cost extra bits.
+Step 168 gives a compiler test and direct bit fields for removing the large inverse table. The tie rule is part of the proof.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -397,6 +398,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 165. [When local pairs attain the aligned storage minimum](core/when-local-pairs-attain-the-aligned-storage-minimum.pdf) · [TeX](core/when-local-pairs-attain-the-aligned-storage-minimum.tex) | Alignment can make a pair optimal or remove its need. [WaveDiff](../research/applications.md#when-a-generator-stack-fits). |
 | 166. [Packet width from the joint range of linear readers](core/packet-width-from-the-joint-range-of-linear-readers.pdf) · [TeX](core/packet-width-from-the-joint-range-of-linear-readers.tex) | A finite threshold and two matrices indistinguishable by any proper subset of rows. [Storage decision](../research/applications.md#identical-triples-different-packets). |
 | 167. [Relative score precision at equal linear rank](core/relative-score-precision-at-equal-linear-rank.pdf) · [TeX](core/relative-score-precision-at-equal-linear-rank.tex) | All softmax odds versus one reference. [Exact widths](../research/applications.md#when-relative-comparisons-cost-more). |
+| 168. [A filter test for direct magnitude bit packing](core/a-filter-test-for-direct-magnitude-bit-packing.pdf) · [TeX](core/a-filter-test-for-direct-magnitude-bit-packing.tex) | Filter weights determine when two flags cannot coexist. [Decoder options](../research/applications.md#eliminating-the-detail-inverse-table). |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

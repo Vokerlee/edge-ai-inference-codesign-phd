@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{A filter test for direct magnitude bit packing\\
+\large When a common activation makes two high flags incompatible}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A count of attainable outputs~\cite{range} gives a packet length but may leave a
+large index table on the critical path. We ask when one bit from each
+quantized output can instead be reconstructed by decoding a position.
+This leads to a direct test on linear weights and to a table-free
+implementation of both detail layouts in~\cite{pair}.
+
+\section{An exact test at half scale}
+
+For two scalar outputs $u,v$, normalize their separate maximum
+magnitudes to one. Assume their joint range $Z$ is compact, convex
+and centrally symmetric about zero. Call an output high if its
+magnitude is strictly greater than $1/2$.
+For a midpoint grid of $2^p$ levels on $[-1,1]$, $p\ge2$,
+write the signed reconstruction as
+$\pm(2a+1)/2^p$, $0\le a<2^{p-1}$. On an exact tie round
+inwards in magnitude and fix a sign for zero. Then the high flag
+is precisely the top bit of the unsigned magnitude index $a$.
+
+\begin{theorem}\label{diamond}
+The two high flags are mutually exclusive on $Z$ if and only if
+\[
+                        Z=\{(u,v): |u|+|v|\le1\}.                 \tag{1}
+\]
+If $u=w^\top x$ and $v=b^\top x$ on $x\in[-1,1]^n$, with both
+rows normalized to unit $\ell_1$ norm, this is equivalent to
+\[
+             \|w+b\|_1=\|w-b\|_1=1.                             \tag{2}
+\]
+Equivalently the normalized absolute weights coincide coordinate
+by coordinate and the signs agree on exactly half the common
+weight mass.
+\end{theorem}
+
+\begin{proof}
+Assume mutual exclusion. Take $(1,\alpha),(\beta,1)$ in $Z$ using
+compactness, symmetry and the separate ranges. Then
+$|\alpha|,|\beta|\le1/2$. The segment between these points meets
+the positive diagonal at coordinate
+$(1-\alpha\beta)/(2-\alpha-\beta)$. It cannot exceed $1/2$.
+Reflecting the second coordinate and using central symmetry gives
+the same restriction with $-\alpha,-\beta$. Together these imply
+\[
+              |\alpha+\beta|\le2\alpha\beta .
+\]
+This forces both values to vanish. Opposite signs give a negative
+right side, while with equal signs the sum of magnitudes exceeds
+twice the product unless both vanish.
+
+Consequently $Z$ contains the four axis vertices of (1). If it
+contained a point outside the diamond, reflect coordinates for
+the argument so that both components are nonnegative. One must
+exceed $1/2$. Join that point to the unit vertex on the other
+axis. At the point where the first, larger component reaches
+$1/2$, the component sum is still greater than one. Moving back
+a small distance gives two high flags, a contradiction. Convexity
+now gives (1). The converse is immediate.
+
+On a full box the maximum of $|u|+|v|$ equals the larger norm in
+(2). The sum of the two norms is
+$2\sum_i\max(|w_i|,|b_i|)\ge2$, with equality precisely at equal
+absolute profiles. Thus the maximum is at most one precisely in
+(2). With the profiles equal, the plus norm is twice the weight
+mass on agreeing signs. The minus norm counts the rest.
+\end{proof}
+
+A compiler can group rows by equal normalized absolute profiles
+and test the sign split with integer sums for rational weights.
+Join two rows by an edge when (2) holds. Every clique permits a
+single high position or none. Conversely every group using that
+rule on the whole box must be a clique. In a group of $g$ rows
+the sign and lower magnitude bits use $g(p-1)$ bits. The position
+requires $\lceil\log_2(g+1)\rceil$ bits because zero input and
+each separate maximum realize all positions including none.
+This is the minimum for that separate position field. A code
+jointly changing the other fields can have a different price.
+The criterion is stricter than orthogonality alone. The normalized
+rows $(1,0)$ and $(0,1)$ are orthogonal but both can be high.
+
+\section{Direct fields for three details}
+
+For normalized two-by-two Haar details all three rows have four
+equal-magnitude coefficients, with two matching signs in every
+pair. Use one two-bit position and the sign and $p-2$ lower
+magnitude bits per row. The total is $3p-1$ bits, attaining the
+minimum even against arbitrary local decoders under the midpoint
+error budget~\cite{detail}. For $p=4$, one two-bit comparison per
+output reconstructs its missing magnitude bit. There is no rank
+table. The sign and magnitude can also be converted directly to
+a signed four-bit affine digit. Use $a$ for a positive value and
+$-1-a$ for a negative value so the odd index is twice the digit
+plus one.
+
+\section{A pair in 21 bits using only short fields}
+
+The preceding 11-bit word allows unused states. A pair of
+independent triples has $1,232^2>2^{20}$ possibilities at $p=4$
+by~\cite{detail}. The minimum is 21 bits if we can encode each
+triple in a consecutive range of at most 1,280 ranks as
+in~\cite{pair}. We construct such an injection without a general
+rank or inverse table.
+
+For each triple keep all three signs as low bits. The magnitude
+indices $a_i\in\{0,\ldots,7\}$ obey $a_i+a_j\le7$ for every
+distinct pair. If all indices are below four, store their
+concatenated two-bit fields as $m=0,\ldots,63$. Otherwise the
+unique high axis $i$ has a zero-based index $0,1,2$ and the
+magnitude code is
+\[
+        m=64+32i+c,\qquad 0\le c<32 .
+\]
+Let $b,d$ be the other two magnitudes in axis order. The following
+table specifies $c$. Here $[b,d]_2$ denotes concatenation of
+two two-bit fields, with numerical value $4b+d$.
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+$a_i$ & Allowed other values & $c$\\
+\midrule
+4 & $0\le b,d\le3$ & $[b,d]_2$\\
+5 & $0\le b,d\le2$ & $16+[b,d]_2$\\
+6 & $0\le b,d\le1$ & $16+[3,2b+d]_2$\\
+7 & $b=d=0$ & $16+[0,3]_2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+If $c<16$, decode the high magnitude as four. Otherwise split
+$c-16$ into two two-bit fields. First field three means magnitude
+six, with the remaining two bits giving $b,d$. Fields zero and
+three mean magnitude seven. If neither field is three the high
+magnitude is five. The unused combinations are invalid. The
+decoder recovers the axis from $\lfloor m/32\rfloor-2$ in the
+outer region. These rules also prove injectivity.
+
+Appending the three signs gives an index $r=8m+\text{sign bits}$
+strictly below $8\cdot160=1,280$. For two indices below 1,024
+use a zero followed by two ten-bit fields. Otherwise use a two-bit
+tag, 10 or 11, to indicate one index at least 1,024, preferring
+the first if both qualify. Its excess uses eight bits and the
+other index uses eleven. The inverse uses masks, comparisons and
+multiplexers. This pair layout achieves 21 bits even though
+some of the individual indices are unused. The outer pair
+packing rule is the one tested in~\cite{pair}. The internal
+assignment here differs from a lexicographic table.
+
+\section{Storage decision and a failure boundary}
+
+The retained WaveDiff example~\cite{pair} has a 2 MiB reservation,
+16-bit scales on groups of 64 triples and 256-byte alignment.
+The following are payload and padding counts for a 256-wide
+internal grid. The reserve excludes all other tensors.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Representation & Strip rows & Units & Bytes free without table\\
+\midrule
+Three independent fields & 1 & 8,984 & $-202,752$\\
+Direct 11-bit triple & 1 & 8,256 & $-16,384$\\
+Direct 11-bit triple & 4 & 8,190 & $512$\\
+Direct 21-bit pair & 1 & 7,880 & $79,872$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A 4 KiB inverse table in this reservation would exclude the
+four-row option. The position code removes that cost. It does
+not remove the cost of extracting split fields or carrying a
+shared unit across rows. The pair still reaches the row-aligned
+storage minimum when shared units are forbidden. These conclusions
+do not assert single-cycle service. They identify which added
+storage is unnecessary before timing the logic.
+
+Exact boundary handling matters. For the normalized rows
+$(1,1)/2$ and $(1,-1)/2$, input $(1,0)$ gives two halves.
+Rounding both magnitudes outwards would set both flags.
+For Haar details the same issue occurs at $(1,-1,-1,-1)$
+with three half-scale magnitudes. A finite-precision transform
+needs its own guarantee. One sufficient condition is to inflate
+the common output range by a factor $1+2\epsilon$ if every
+computed normalized value differs from its ideal value by at
+most $\epsilon$. The sum of two computed magnitudes is then at
+most $1+2\epsilon$ before division by the factor. This assumes
+the comparisons use the new scale accurately. Changing scale
+can change the labels, so it is a separate numerical contract.
+
+\small
+\begin{thebibliography}{3}
+\bibitem{detail} \textit{Minimum record widths for a Haar detail
+skip}. Core note 164. Attainable triples, tie rules and the
+arbitrary-decoder lower bound.
+\bibitem{pair} \textit{When local pairs attain the aligned storage
+minimum}. Core note 165. Two-rank packing and the
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/5e7e2cbd435b832d433adfbfb9c489cfcb7b9d13/reports/statistics/2026-12-30-wavediff-storage/README.md}{checked generator layouts}.
+\bibitem{range} \textit{Packet width from the joint range of linear
+readers}. Core note 166. A volume criterion that need not give
+a cheap inverse.
+\end{thebibliography}
+\end{document}

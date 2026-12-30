@@ -16,6 +16,9 @@ separate source dimension from the cost of redundant requests.
 can certify a minimum against arbitrary decoders. This extends
 the three-detail example to independent linear rows.
 
+[Filter test](results.md#a-filter-test-for-direct-magnitude-bit-packing).
+The missing magnitude bits can be recovered by decoding positions.
+
 [From labels to rows](results.md#when-local-pairs-attain-the-aligned-storage-minimum).
 A two-rank code reaches the whole-row storage lower bound on
 the largest internal WaveDiff grid.

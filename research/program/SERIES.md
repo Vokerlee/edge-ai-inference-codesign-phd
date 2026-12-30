@@ -93,18 +93,14 @@ static control and has a justified receiver tolerance.
 
 **Status.** consolidated
 
-**Conclusion.** [Strips](history/V5.md#v5-045) can replace pairing.
-[Orientations](history/V5.md#v5-044) save writes.
-[Slots](history/V1.md#v1-042) have a price. [Two cuts](history/V5.md#v5-014)
-price handover, [five](history/V2.md#v2-180) wiring.
-[Overlap](history/V5.md#v5-012) can erase or
-[preserve a gain](history/V2.md#v2-186).
-[Placement](history/V3.md#v3-012) governs [completion](history/V1.md#v1-031).
+**Conclusion.** [Direct fields](history/V5.md#v5-046) remove a table.
+[Strips](history/V5.md#v5-045) replace pairing when rows can share
+units. More generally, [placement](history/V3.md#v3-012),
+[overlap](history/V5.md#v5-012) and [orientation](history/V5.md#v5-044)
+decide if a payload change helps. [Reuse](history/V5.md#v5-021)
+can replace a codec. [Early A4](history/V5.md#v5-022) saves bytes
+but [row splitting](history/V1.md#v1-041) may suffice.
 [SANA](../results.md#recomputable-data) recovers signs.
-[Reuse](history/V5.md#v5-021) can replace a codec.
-[Early A4](history/V5.md#v5-022) saves bytes but
-[row splitting](history/V1.md#v1-041) may suffice.
-[Conditioning](history/V5.md#v5-008) limits refinements.
 [Replay](history/V5.md#v5-020) can favor older state.
 
 **Basis.** [Late recoding](history/V2.md#v2-147),

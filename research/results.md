@@ -7,6 +7,24 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## A filter test for direct magnitude bit packing
+
+[Proof](../notes/core/a-filter-test-for-direct-magnitude-bit-packing.pdf) · [TeX](../notes/core/a-filter-test-for-direct-magnitude-bit-packing.tex) ·
+[Decoder options](applications.md#eliminating-the-detail-inverse-table) ·
+[Capacity decision](#when-local-pairs-attain-the-aligned-storage-minimum)
+
+In a centrally symmetric convex joint range with both maxima normalized
+to one, two magnitudes cannot both exceed one half exactly when the
+joint range is the unit diamond. On a full input box this requires
+identical absolute weight profiles and agreement of signs on exactly
+half the weight mass. Ordinary orthogonality is insufficient.
+
+Apply the pair test to a set of readers. A clique permits one flag
+position or none. With inward ties at midpoint cell boundaries one
+position field can replace all their high magnitude bits. The three
+Haar rows give the optimal 3p−1 field directly. A second construction
+at four bits gives a table-free 21-bit pair.
+
 ## Relative score precision at equal linear rank
 
 [Proof](../notes/core/relative-score-precision-at-equal-linear-rank.pdf) · [TeX](../notes/core/relative-score-precision-at-equal-linear-rank.tex) ·

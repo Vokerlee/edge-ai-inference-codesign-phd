@@ -8,6 +8,25 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Eliminating the detail inverse table
+
+[Direct fields](results.md#a-filter-test-for-direct-magnitude-bit-packing) ·
+[Original storage comparison](#when-a-generator-stack-fits)
+
+For a four-bit midpoint label keep the sign and two low magnitude
+bits. A two-bit position restores the three missing flags. This
+eliminates the optional 4 KiB inverse table that would have defeated
+the four-row fit with 512 bytes spare. With independent rows the
+direct pair still attains the 7,880-unit minimum. The internal
+assignment uses short fields rather than the earlier enumeration.
+The original hosted test covers the outer pair tags, while the
+new inner fields have a constructive proof.
+
+The input (1, −1, −1, −1) reaches all three half-scale thresholds.
+Outward ties break the position rule. Finite arithmetic needs its
+own admissibility check. Neither the placement proof nor the direct
+inverse establishes a throughput gain.
+
 ## When relative comparisons cost more
 
 [Packet and proof](results.md#relative-score-precision-at-equal-linear-rank)
