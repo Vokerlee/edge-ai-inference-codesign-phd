@@ -19,6 +19,26 @@ exact convolution, linear reconstruction with common directions.
 Known weights require an access rule as described below. Changing
 the code requirement or input graph changes the comparison.
 
+## Which connection should the designer keep?
+
+Start with the activation error permitted by the application.
+For the [threshold result](../../results.md#when-activation-accuracy-forces-a-connection-before-multiplication)
+let P be the window peak in integer units. Each reconstructed
+activation must be within max(ρP, τ), with 1/7 ≤ ρ < 2/11.
+
+| Contract | What a local-field compiler can achieve |
+|---|---|
+| τ below four | At least ten issues per strip on average, even if the controller sees the entire image. Access to another coded window before multiplication permits nine. |
+| τ at least four | Nine suffice with local fields, a common step and vertically adjacent strips. A raw value of four can now become zero. |
+
+To use this result, verify the reader, field visibility and weight
+assumptions below. The proof combines [forced changes](../../results.md#when-overlapping-quantized-windows-act-as-independent-requests)
+with [trained filter tests](../../results.md#how-many-trained-filters-can-replace-universal-tap-tests)
+and a [direct sum](../../results.md#when-output-sharing-cannot-replace-input-mixing).
+The [control](../../applications.md#trading-activation-error-for-access-to-a-second-window)
+changes which activations may be lost. It does not show comparable
+image quality or a timing improvement for a deployed network.
+
 ## Which alternatives are being compared?
 
 Consider a pair of disjoint 3 by 6 patches of 128-channel activations.

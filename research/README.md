@@ -13,15 +13,12 @@ shows how to supply it. [Arbitrary output tests](results.md#the-cost-of-reconstr
 price exchanges with free inputs. The [exact load interval](results.md#the-exact-exchange-budget-at-minimum-matrix-work)
 requires a separate [operand test](results.md#a-byte-limit-on-arithmetic-minima-across-batched-strips),
 including [nonminimal programs](results.md#extra-products-under-bounded-matrix-operands).
-[Two requests](program/derivations/mixing-strip-requests.md) can
-change the required operands without changing the codebook. A
-[resident test](applications.md#changing-the-decoder-while-keeping-the-weights)
-decides between three and four issues per point. [Exact packing](applications.md#serving-two-strips-through-the-sink)
-retains the gain through the last write, even against a
-[single decoder for the whole batch](results.md#when-output-sharing-cannot-replace-input-mixing).
-[Scalar cuts](results.md#when-overlapping-quantized-windows-act-as-independent-requests)
-transfer the issue penalty to a [dense graph with a clipped receiver](applications.md#dynamic-scales-on-a-dense-conditioned-image).
-[Grouped inputs](applications.md#specializing-the-program-to-trained-weights) permit specialization to a trained filter.
+[The strip decision](program/derivations/mixing-strip-requests.md)
+shows when a connection before multiplication is necessary and
+[when a looser error budget removes it](applications.md#trading-activation-error-for-access-to-a-second-window).
+Start with [the proof](results.md#when-activation-accuracy-forces-a-connection-before-multiplication),
+[trained banks](applications.md#specializing-the-program-to-trained-weights)
+or [the complete path](applications.md#dynamic-scales-on-a-dense-conditioned-image).
 
 [Tiling](results.md#the-exact-tiling-cost-of-two-changing-activation-scales)
 prices a change of activation scale when the receiver adds partial vectors.

@@ -53,16 +53,16 @@ can fail exact service even with unlimited batching.
 
 **Status.** consolidated
 
-**Conclusion.** [Mixing](history/V2.md#v2-223) saves [work](history/V2.md#v2-222) under [signed tests](history/V4.md#v4-040). [Decoding](history/V1.md#v1-075) alone fails on [overlaps](history/V2.md#v2-224). [Error](history/V2.md#v2-221) limits [reuse](history/V2.md#v2-220).
+**Conclusion.** [Mixing](history/V2.md#v2-223) saves [work](history/V2.md#v2-222) under [signed tests](history/V4.md#v4-040). [Decoding](history/V1.md#v1-075) fails on [overlaps](history/V2.md#v2-224). [Error](history/V2.md#v2-221) sets [reuse](history/V2.md#v2-220) and [access](history/V2.md#v2-225).
 [Readers](history/V2.md#v2-219), [weights](history/V2.md#v2-218) and [bytes](history/V1.md#v1-073) price [products](history/V1.md#v1-074).
 [Peaks](history/V2.md#v2-215) can cost bits.
 [Pairs](history/V2.md#v2-214), [details](history/V2.md#v2-213),
 [centering](history/V2.md#v2-212) and [packets](history/V2.md#v2-211)
 price joint observations. [Omissions](history/V2.md#v2-210) and
-[attention](history/V3.md#v3-034) can reverse a local choice.
+[attention](history/V3.md#v3-034) can reverse it.
 [Alignment](history/V2.md#v2-203), [paths](history/V2.md#v2-204),
 [thresholds](history/V2.md#v2-205) and [fusion](history/V2.md#v2-206)
-constrain joint recovery. Test [overflow](history/V2.md#v2-207),
+limit recovery. Test [overflow](history/V2.md#v2-207),
 [clipping](history/V2.md#v2-208) and [pairwise failures](history/V2.md#v2-209).
 [Order](history/V2.md#v2-177), [joins](history/V3.md#v3-016),
 [release](history/V2.md#v2-178) and [replay](history/V2.md#v2-179)

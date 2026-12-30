@@ -7,25 +7,14 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
-### How can the graph determine the matrix path?
+### When does accuracy require a connection before multiplication?
 
-[A worked decision](research/program/derivations/spatial-decision.md)
-connects local activation scales, exact residual outputs and the
-[delivery of one raster](research/applications.md#one-raster-through-the-last-scale).
-Freeing the compiler to change inputs shifts the burden to
-[output exchange](research/applications.md#when-two-spatial-readers-share-results).
-A [load law](research/applications.md#when-balancing-two-matrix-units-doubles-traffic)
-and a [byte limit](research/applications.md#which-strip-costs-survive-byte-operands)
-separate minimum arithmetic from a feasible implementation.
-[Extra products](research/applications.md#when-extra-products-cannot-be-amortized)
-can remain necessary even at large batch size. At another range
-[mixing requests](research/program/derivations/mixing-strip-requests.md)
-can attain a minimum impossible with [output sharing alone](research/results.md#when-output-sharing-cannot-replace-input-mixing).
-A [signed test](research/results.md#when-three-short-products-fit-the-resident-weights)
-decides when the same weight rows suffice. [Cold delivery](research/applications.md#serving-two-strips-through-the-sink)
-requires a compatible output layout. [Overlapping windows](research/results.md#when-overlapping-quantized-windows-act-as-independent-requests)
-can impose the same issue penalty on a [dense image with dynamic scales](research/applications.md#dynamic-scales-on-a-dense-conditioned-image),
-including [specified trained banks](research/applications.md#specializing-the-program-to-trained-weights).
+[One decision from requirement to delivery](research/program/derivations/mixing-strip-requests.md)
+links a [sharp error boundary](research/results.md#when-activation-accuracy-forces-a-connection-before-multiplication)
+to [trained filter checks](research/applications.md#specializing-the-program-to-trained-weights)
+and a [complete image schedule](research/applications.md#dynamic-scales-on-a-dense-conditioned-image).
+A different [raster decision](research/program/derivations/spatial-decision.md)
+asks whether to split returned sums.
 
 ### When does a change of activation scale cost another matrix issue?
 

@@ -61,7 +61,7 @@ and [history](history/V1.md) retain earlier controls.
 ## V2
 
 **Answer.** [One plan](COMPOSITION.md#joint-continuation-condition)
-links [scales](history/V2.md#v2-224), [work](history/V2.md#v2-223) and [links](history/V2.md#v2-222). [Error](history/V2.md#v2-221) limits [reuse](history/V2.md#v2-220).
+links [accuracy](history/V2.md#v2-225), [scales](history/V2.md#v2-224), [work](history/V2.md#v2-223) and [links](history/V2.md#v2-222). [Error](history/V2.md#v2-221) limits [reuse](history/V2.md#v2-220).
 [Readers](history/V2.md#v2-219), [relaxation](history/V2.md#v2-218)
 and [routing](history/V2.md#v2-217) set recovery cost. [Broadcast](history/V2.md#v2-216)
 trades feeds for sums. [Late peaks](history/V2.md#v2-215) can force storage. [Pairs](history/V2.md#v2-214)
@@ -81,9 +81,9 @@ and [deadlines](../results.md#one-output-deadline) can prevent it.
 See [Representation](SERIES.md#representation), [history](history/V2.md)
 and [design](derivations/graph-to-precision-design.md) for scope.
 
-**Missing.** Compilers with more information.
+**Missing.** Map-dependent programs.
 
-**Reviewed through.** [V2-224](history/V2.md#v2-224).
+**Reviewed through.** [V2-225](history/V2.md#v2-225).
 
 ## V3
 

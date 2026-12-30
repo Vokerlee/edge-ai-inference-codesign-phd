@@ -6,19 +6,19 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a specified numerical budget force cross-window mixing, or can a better scale policy avoid it at the same issue count?
-- **Known.** [Dense delivery](../applications.md#dynamic-scales-on-a-dense-conditioned-image) works under a specified quantizer. [Fixed banks](../applications.md#specializing-the-program-to-trained-weights) meet both rank predictions. Neither result prevents the compiler from choosing different scales when the graph permits it.
-- **Next.** Let the scale policy inspect the full image and choose any permitted step with fixed nearest-even rounding. Identify inputs forcing specific steps and seek a matching local program when the numerical budget is relaxed. Include overlapping vertical neighbors as a control.
-- **Stop.** State a boundary only with an attainable alternative. Keep a fixed output contract distinct from a class of allowed activation errors.
+- **Focus V4** · [Originality](ASSESSMENT.md#v4). Is the [direct-sum argument](../results.md#when-output-sharing-cannot-replace-input-mixing) a restatement of an existing result on tensor or linear circuit decomposition?
+- **Known.** [The decision](derivations/mixing-strip-requests.md) now connects an activation budget, forced observations, an additive arithmetic penalty and an attainable counterprogram. Short-Dot accounts for the static code. The scope of the projection argument needs a direct comparison.
+- **Next.** Match the exact resource and allowed shared factors against the strongest adjacent result. Supply a counterexample to an invalid reduction or a reduction that shortens the proof. Then return to the whole argument and its practical limitations.
+- **Stop.** One focused comparison. Retain the application even if a mathematical component is classical. Do not start a survey or another shape sweep.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Shared output has a limit. | More flexible control. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Fixed scales admit separation. | Free the policy. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Error can force input access. | Adaptive programs. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Grouped rank predictions hold. | Check numerical quality. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Static code is known. | Compare the proof scope. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Static code is known. | Test direct-sum overlap. |
 | [V5 · Application](ASSESSMENT.md#v5) | Known weights can qualify. | Numerical policy. |
 
 ## From a fixed issue count to a device choice

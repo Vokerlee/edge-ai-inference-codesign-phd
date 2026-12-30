@@ -1,0 +1,256 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{When activation accuracy forces a connection before multiplication\\
+\large A sharp change in attainable work under arbitrary scale selection}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A compiler can change scale selection to save matrix work.
+We ask which accuracy requirements defeat \emph{every} such
+policy. We give one boundary at which the same physical matrix,
+the same convolution and the same output reader change from
+requiring cross-window fields to permitting local fields alone.
+The comparison fixes the permitted error in the activations.
+Different admissible policies need not produce identical images.
+
+\section{Decision}
+
+Use a dense valid $3\times3$ cross-correlation with 128 input and
+128 output channels. Each horizontal strip of four output sites
+has a $3\times6$ input window including all channels. The output
+height is even and its width is divisible by four. There are $n$
+strips covering the output. Raw entries are independent integers
+in $[-48,48]$. For each window the scale controller may inspect
+the whole image. It chooses $g\in\{1,2,4,8\}$ and the codes are
+\[
+ q_g(x)=\clip_{[-6,6]}(\RNE(x/g)),\qquad
+ \max_{x\ \mathrm{in\ window}}|x-gq_g(x)|\le \max(\rho P,\tau),
+ \qquad P=\max_{x\ \mathrm{in\ window}}|x|.
+\]
+Rounding is to nearest with ties to even. The absolute floor
+$\tau\ge0$ is in raw integer units. Use $1/7\le\rho<2/11$.
+The controller must meet the bound on every window of every
+image. With $\tau=0$ the lower endpoint $1/7$ is the minimax
+relative error for these dyadic steps~\cite{accuracy}.
+
+The reader computes the exact signed byte
+\[
+       \clip_{[-128,127]}\bigl(\RNE((gy+b)/128)\bigr),
+\]
+where $y$ is the unscaled convolution of the coded window and
+$b$ is an independent late signed byte per output channel,
+broadcast over space. The program must reproduce these codes
+for its chosen policy at every admissible input and every $b$.
+
+One matrix issue combines 256 byte products per output channel.
+One fixed real direction distributes its sum across all spatial
+positions. Different issues can have different directions.
+A local activation field is an arbitrary byte function of one
+coded window and its scale. A slot can never see raw entries or
+another scale. Slot functions and the spatial inverse are fixed
+over inputs. The controller communicates to the fields only
+through the specified local observations. Allow either
+\begin{itemize}
+\item the universal filter test of~\cite{window}, with arbitrary
+integer taps in $[-7,7]$, fixed input functions and linear
+weight forms, or
+\item the known-bank test of~\cite{bank}, with the same tap
+bound, a fixed partition into channel groups, full column rank
+on each group and one group per field. Fields and directions
+are common across the tested banks. Weights can differ.
+\end{itemize}
+
+\begin{theorem}\label{threshold}
+A fixed local-field program and an admissible scale policy can
+meet a budget of $9n$ matrix issues if and only if $\tau\ge4$.
+For $\tau<4$ every local-field program requires at least $10n$
+issues, even with arbitrary joint linear decoding. Allowing a
+field to combine two windows suffices for $9n$ for every $\tau$.
+\end{theorem}
+
+\section{The strict side of the boundary}
+
+\paragraph{Force two scales.}
+Fix a target window. Choose two scalar locations in it and put
+22 and 4 there. All other entries in the target have magnitude
+at most 22. Put 48 in one channel at every spatial site outside
+the target, zero in the others. Then:
+\begin{itemize}
+\item The target has $P=22$, hence allowed error strictly below
+four. Steps one and two cannot represent the peak to this accuracy.
+Step eight incurs error four at the second marker. Only step four
+is possible.
+\item Every other window contains an outside site since the
+windows have equal size and distinct supports. Its peak is 48.
+Steps at most four miss the peak by at least 24, which exceeds
+the allowed error. Only step eight is possible.
+\end{itemize}
+This argument uses the entire allowed range of $\rho$ and
+does not prescribe how decisions on other images are made.
+
+\paragraph{Isolate a change of one code.}
+For each adjacent pair of target codes in $[-6,6]$, one can move
+a raw value by one unit inside $[-22,22]$ to cross that step-four
+boundary without changing its step-eight code. The following
+table lists the nonnegative boundaries. Reflection supplies the
+others.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Lower step-four code & 0 & 1 & 2 & 3 & 4 & 5\\
+Lower raw value & 2 & 5 & 10 & 13 & 18 & 21\\
+Unchanged step-eight code & 0 & 1 & 1 & 2 & 2 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus all other windows keep their complete observations.
+Within one target code, changing its raw representative changes
+no target field. Different representatives may therefore be
+used at consecutive edges. Only one isolated comparison at a
+time is required.
+
+\paragraph{Recover variations at a rounded reader.}
+Vary at most 22 other scalar entries in one target group,
+with the two markers placed outside those entries. On each
+resulting test image, a receptive field contains at most nine
+outside markers with restored magnitude 48 and at most
+24 target entries with restored magnitude 24. Hence
+\[
+                  |gy|\le7(9\cdot48+24\cdot24)=7056.
+\]
+The 256 bias values give two consecutive half ties of opposite
+rounding directions. Neither saturates. Therefore agreement of
+the final bytes for every bias implies equality of the unscaled
+outputs on all these probes, including outputs outside the target,
+by the two-tie argument of~\cite{bank}.
+
+Subtract the equations at either end of one isolated change.
+Every field outside the target cancels. In the grouped case
+only the target group can change, so the stacked filter
+inverse recovers its formal tap variations as in~\cite{bank}.
+Under the universal test use the unit filters directly.
+
+\paragraph{Why the two markers do not cost dimensions.}
+Use these differences as the individual equations of the
+direct-sum proof~\cite{sum}. Each equation asks for the response
+to a coordinate difference. For each of the $18\cdot128$
+coordinates, choose markers elsewhere and change just that
+coordinate by one code. This gives the full response dimension
+$9\cdot256$ on every strip.
+
+At nine issues per strip in the individual test, all product
+tensors are a basis. For every slot the field difference is
+then a fixed linear coordinate of the input difference.
+This statement concerns differences on the probes only. The
+basis is the same when the markers move, since the slot weight
+and the spatial direction are fixed. Unit steps show that the
+coefficients are integers and vanish outside the field's group.
+
+Suppose their absolute sum is at least 22. Select at most 22
+coordinates witnessing this and fix two markers elsewhere.
+Move each chosen target code from one signed extreme to the
+other in the direction of its coefficient, one step at a time.
+Sum the isolated field differences. They telescope since the
+target observation at a given code vector is the same regardless
+of the raw representative used to reach it. This would produce
+a field difference of at least $12\cdot22=264$ inside one
+byte. Therefore the coefficient sum is at most 21. The individual
+determinant obstruction~\cite{pair} requires at least 23.
+
+The projection argument of~\cite{sum} depends only on the
+simultaneous individual equations and the impossibility of
+repacking them into nine issues with real weight forms.
+The probe differences have exactly these properties. It gives
+$10n$ issues, including arbitrary sharing of whole returned sums.
+
+\section{A local construction at the boundary}
+
+At $\tau=4$ the constant step eight meets the requirement on
+the entire raw interval, including ties. Pair strips on adjacent
+rows at the same horizontal position. They share two out of
+three input rows. At a common step, their overlapping codes
+are identical. Let $U_1,U_2,U_3$ and $V_1,V_2,V_3$ denote their
+transformed channel vectors at one horizontal interpolation
+point~\cite{pair}. Then $V_1=U_2$ and $V_2=U_3$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.65cm,y=0.72cm,font=\small]
+\foreach \row/\lab in {0/1,1/2,2/3,3/4}{
+  \draw[fill=black!4] (0,-\row) rectangle (1.25,-\row-0.8);
+  \node at (0.625,-\row-0.4) {row \lab};
+}
+\draw[thick] (-0.06,0.07) -- (-0.24,0.07) -- (-0.24,-2.87) -- (-0.06,-2.87);
+\draw[thick] (1.31,-0.93) -- (1.49,-0.93) -- (1.49,-3.87) -- (1.31,-3.87);
+\node at (-0.55,-1.4) {$U$};
+\node at (1.8,-2.4) {$V$};
+\node[anchor=west] at (2.25,-0.7) {first difference in $U$};
+\node[anchor=west] at (2.25,-1.5) {$U_1-V_1=U_1-U_2$};
+\node[anchor=west] at (2.25,-2.5) {second difference in $V$};
+\node[anchor=west] at (2.25,-3.3) {$V_3-U_3=V_3-V_2$};
+\end{tikzpicture}
+\end{center}
+
+At each of six points use the original three operand pairs
+\[
+       (U_1-V_1,U_2),\quad (V_2,V_3-U_3),\quad(V_1,U_3).
+\]
+The diagram gives local replacements for the two differences.
+The third pair needs only the two shared rows. Each field can
+therefore be computed within a single coded window and its own
+input channel. The dot products and inverse are unchanged.
+This costs 18 issues per pair. For a strict budget the original
+two-window differences still fit for every pair of coded inputs.
+The peak rule selecting the least $g$ with $P\le7g$ meets
+$\rho=1/7$~\cite{accuracy}. This proves Theorem~\ref{threshold}.
+
+\section{Interpretation}
+
+The boundary tests the need for \emph{access} to both coded
+windows when targeting nine issues per strip. It need not
+require a dedicated hardware unit if ordinary vector instructions
+already have that access. The strict lower bound covers controllers
+that coordinate all scale choices. It requires a fixed slot
+program and linear spatial decoder, local observations and
+the specified nearest-even coding. Changing the codebook,
+allowing raw pixel access or changing the reader changes the test.
+
+The strict-side paired program can use the existing
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/754ed5097c857606b67fb6e1651cacab01a03404/reports/statistics/2026-12-30-conditioned-image/README.md}{dense schedule}
+with the stated peak rule. The alternative at the boundary
+establishes an issue count, with no assertion of identical
+elapsed time. It uses vertical pairing. At a raw value of four
+the step-eight code is zero. Such loss is permitted at the
+boundary and can matter to an actual network. This argument
+does not identify the acceptable image error of any application.
+
+\small
+\begin{thebibliography}{5}
+\setlength{\itemsep}{1pt}
+\bibitem{accuracy} Core note 187, \emph{When accuracy forces a
+loss of window reuse}. Dyadic minimax rule.
+\bibitem{pair} Core note 193, \emph{When two requests fit a byte
+program that one cannot}. Transform and determinant.
+\bibitem{sum} Core note 196, \emph{When output sharing cannot
+replace input mixing}. Projection and relation count.
+\bibitem{window} Core note 197, \emph{When overlapping quantized
+windows act as independent requests}. Scalar cuts and final reader.
+\bibitem{bank} Core note 198, \emph{How many trained filters
+can replace universal tap tests?} Sparse probes, two ties and
+group inversion.
+\end{thebibliography}
+\end{document}
