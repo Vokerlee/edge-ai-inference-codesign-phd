@@ -6,6 +6,8 @@
 
 [One output after rectification](results.md#when-a-sum-of-rectifiers-requires-every-matrix-response)
 can require [every early code](applications.md#encoding-before-or-after-the-return-store).
+[A fixed projection](results.md#which-matrix-panels-can-be-compressed-before-a-rectified-sum)
+changes which [collisions](applications.md#a-single-bias-changes-a-paired-port-budget) are safe.
 
 [Two inward reductions](applications.md#two-inward-reductions-on-one-return-port)
 support two readers on one path. For a residual, [activation error](results.md#when-accuracy-forces-a-loss-of-window-reuse)

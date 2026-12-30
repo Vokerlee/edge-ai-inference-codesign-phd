@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Which matrix panels can be compressed\\before a rectified sum?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+A cut through independent branch values can give a misleading
+hardware choice. In a neural network those values can all be
+functions of a smaller common panel. We give an exact method for
+deciding which sparse linear codes of the panel suffice. It reduces
+the design to packing trees on input coordinates. A second-moment
+argument settles most full-column-rank cases without constructing
+any trees. At the remaining boundary, two panels with identical
+Gram matrices can require different numbers of returns.
+
+\section{Cut before a fixed projection}
+
+An early input $u$ runs over $\{0,\ldots,K\}^n$ with $K\ge2$.
+A fixed integer matrix $W$ with $m$ rows and an integer bias $b$
+give $x=Wu+b$ in $\{0,\ldots,L\}^m$. A common late input
+$t\in\{0,\ldots,L\}$, independent of $u$, determines the only
+observed output
+\[
+             F_u(t)=\sum_{i=1}^{m}\pos{x_i-t},
+             \qquad \pos{a}=\max(0,a).
+\]
+The computation is exact. Two input panels are interchangeable
+if and only if their response multisets agree. Indeed
+$F_u(t-1)-F_u(t)$ counts values at least $t$, and $m$ is
+known~\cite{branch}. No full cube is assumed for $x$.
+
+Before $t$ is known, a port supplies a fixed list of scalar
+returns $Ru$, with integer coefficients bounded in magnitude
+by $A\ge1$ and at most two nonzeros per row. No reread of $u$
+is possible~\cite{message}. The receiver knows $R,W,b$ and may decode arbitrarily.
+We minimize the number of returns, allowing enough bits for each.
+This is the price at the chosen cut. It excludes the cost of
+evaluating $W$, recovering a representative or placing the cut.
+
+\section{The collision test}
+
+For an integer displacement $d$ let $B_d$ contain the early inputs
+for which both $u$ and $u+d$ are legal. Call $d$ admissible if
+the two panels are interchangeable for every $u\in B_d$.
+This includes the case of empty $B_d$.
+
+\begin{lemma}\label{lem:curvature}
+If $\nin{d}<K$, the displacement is admissible exactly when
+$Wd=0$. At $\nin{d}=K$ a necessary condition is
+$(W^\top Wd)_j=0$ at every $j$ with $|d_j|<K$.
+\end{lemma}
+\begin{proof}
+A null displacement suffices. For an admissible displacement with
+nonempty box the second moment cannot change. It is observable as
+$2\sum_{t=0}^L F_u(t)-F_u(0)=\|Wu+b\|_2^2$. Therefore
+\[
+       2(Wu+b)^\top Wd+\|Wd\|_2^2=0
+                       \quad\text{for all } u\in B_d.
+\]
+At every coordinate with slack the box contains neighbours differing
+only there by one. Subtraction gives the stated necessary condition.
+With slack everywhere, multiplying $W^\top Wd=0$ by $d^\top$
+gives $Wd=0$.
+\end{proof}
+
+This use of the second moment only needs a quantity determined by
+the reader. For example, the same obstruction holds for a reader
+that supplies a squared norm and no thresholds. For such a reader
+the second-moment identity itself is also sufficient. A clipped
+output that hides this moment requires a separate test.
+
+\paragraph{Exact boundary decision without scanning the input cube.}
+For $\nin{d}=K$, put $B=m+1$ and let $w_i$ be row $i$ of $W$.
+The integer $\sum_i B^{x_i}$ has the histogram of the panel as
+its digits. Let $l$ be the lower corner of $B_d$ and
+$h_j=K-|d_j|$ its side lengths in unit steps. Define
+$c_i=B^{w_i(l+d)+b_i}-B^{w_i l+b_i}$.
+Equality of the digit records on every legal pair is equivalent to
+\[
+ \sum_{i,k=1}^m c_i c_k
+        \prod_{j=1}^n \left(\sum_{a=0}^{h_j}
+                    B^{(W_{ij}+W_{kj})a}\right)=0.              \tag{1}
+\]
+Indeed the left side expands the sum of squared record differences
+over the box $u=l+q$, $0\le q_j\le h_j$. Each term before expansion
+is a nonnegative integer. Formula (1) costs $m^2 n$ geometric sums.
+Negative exponents denote exact rationals. The large integers can
+make this expensive in $L$, and a floating-point zero is not a
+certificate.
+
+\section{Exact synthesis for the port}
+
+Consider a tree on a subset of the input coordinates. Each edge
+carries a row with two nonzero allowed coefficients at its endpoints.
+A single vertex without edges is also a tree. The homogeneous
+edge equations have a one-dimensional null space on these vertices.
+Let $d$ be its integer generator with common factors removed, extended
+by zeros on all other coordinates. Either sign gives the same test.
+Call a tree feasible if $d$ is admissible. Let $P$ denote the
+maximum number of such trees with disjoint vertex sets.
+
+\begin{theorem}\label{th:packing}
+The minimum number of returns is $n-P$.
+\end{theorem}
+\begin{proof}
+For any proposed linear record use edges for two-coordinate rows.
+A connected component on $s$ vertices has at least $s-1$ rows.
+It saves a return relative to raw coordinates only if it is a
+tree with no singleton row. If its generator fails the test, two
+inputs separated by that generator agree on every row of the
+record and a future threshold distinguishes them. Thus each saving
+gives one feasible tree.
+
+Conversely, implement all trees of a packing and send uncovered
+coordinates individually. Equal records differ on each tree by
+an integer multiple of its primitive generator. Any such displacement
+between legal endpoints can be traversed one generator at a time.
+Intermediate coordinates lie between their endpoint values, and
+different trees change disjoint sets of coordinates. Each step
+preserves the output for every threshold, including when the
+other tree coordinates have already changed. Thus the record suffices.
+\end{proof}
+
+This is an exact finite formulation. It can require a combinatorial
+search for a packing. It does not assert an efficient algorithm
+for every matrix.
+
+\section{The exceptional alphabet size}
+
+Suppose now that $W$ has full column rank. A tree with $k$ edges
+has a primitive generator of maximum magnitude at most $A^k$:
+at each vertex multiply the absolute coefficients on the remote
+end of each edge when rooted there, choose cancelling signs along
+edges and divide out common factors~\cite{branch}. For $A=1$ the
+lemma rules out every saving. For $A\ge2$ let $r$ be the least
+positive integer with $A^r>K$.
+
+\begin{theorem}\label{th:power}
+Assume $A\ge2$. If $K$ is not a power of $A$, the minimum is
+$n-\lfloor n/(r+1)\rfloor$. If $K=A^{r-1}$, let $q$ be the
+maximum number of disjoint feasible trees on exactly $r$ vertices
+each. Then the minimum is
+\[
+           n-q-\left\lfloor\frac{n-rq}{r+1}\right\rfloor .
+\]
+In this exceptional case only trees with maximum generator
+magnitude exactly $K$ need testing to determine $q$.
+\end{theorem}
+\begin{proof}
+A tree with $A^k<K$ is excluded by Lemma~\ref{lem:curvature}.
+A tree with $r$ edges always exists on any $r+1$ coordinates:
+use consecutive rows $A u_i+u_{i+1}$. Its generator begins
+with one and ends with magnitude $A^r>K$, so there is no
+collision in the box. These observations settle the nonpower
+case. At equality, a tree with $r-1$ edges can save one only at
+the boundary. After choosing $j$ disjoint feasible trees of this
+size, at most $\lfloor(n-rj)/(r+1)\rfloor$ further larger trees fit,
+and chains attain that number. The sum of $j$ and this bound is
+nondecreasing in $j$, so a maximum packing of small trees suffices.
+\end{proof}
+
+\subsection*{Finding the exceptions from the matrix}
+
+We can find all candidate sets of $r$ vertices from at most $n$
+directions. Put $G=W^\top W$. At equality $K=A^{r-1}$ perform
+the following test for each column $s$ of $G^{-1}$. Scale the column
+so its $s$th entry is $K$. Keep the resulting vector $d$ only if
+it has $r$ nonzero entries. In decreasing order of magnitude,
+starting at $s$, require every next magnitude divided by the
+previous one to be
+\[
+             \frac{c}{A},\qquad 1\le c<A,\quad \gcd(c,A)=1.
+\]
+Use test (1) on the survivors. The passing supports are exactly the
+sets that can save a return using $r-1$ rows.
+
+To prove this claim, take a feasible small tree and a vertex $s$
+at which the primitive generator reaches magnitude $K$.
+Every factor away from $s$ in the rooted product must be $A$,
+and no common factor could have been removed. Re-rooting at
+another vertex reverses just the edges along the path from $s$.
+If there were no path using every edge, every product would
+still contain a factor $A$. Thus the tree is a path starting
+at $s$. Its far end has magnitude equal to the product of the
+reversed factors. All these factors must be coprime to $A$,
+since every other vertex still contains $A$ as a factor.
+The magnitudes therefore decrease strictly with the stated ratios.
+In particular $s$ is the only saturated coordinate.
+Lemma~\ref{lem:curvature} implies that $Gd$ is supported at $s$,
+which gives the claimed column. Conversely the ratios construct
+a path using coefficients of magnitudes $c$ and $A$ with signs
+chosen to cancel. Its generator is integral and primitive by the
+two endpoint products. Test (1) now decides admissibility.
+
+\paragraph{Unsigned activations and symmetric signed coefficients.}
+Take $K=2^b-1$ and $A=2^w-1$, with $b,w\ge2$ and $w$ magnitude
+bits. A power equality is possible only when $b=w$. Indeed even
+powers of $A$ are one modulo four. For an odd power $j>1$,
+$A^j+1$ has an odd factor $(A^j+1)/(A+1)>1$. Neither can give
+$2^b-1$ as the power.
+
+When $K=A$, draw an edge wherever $G^{-1}$ has a nonzero
+off-diagonal entry. Every exceptional pair must touch a vertex
+of degree one. The candidate pairs therefore form disjoint stars
+and isolated edges after the tests. Taking one passing pair in
+each nonempty component gives $q$. If $G^{-1}$ has no degree-one
+vertex, the ordinary chain count is already optimal.
+
+\section{Equal Gram matrices, unequal return budgets}
+
+Use $K=A\ge2$ and $h$ independent two-coordinate groups $(a,b)$.
+The late threshold is common to all groups. Choose one of three
+panels, repeated over the groups, and take $L=K+K^2$.
+\[
+ \begin{aligned}
+     U(a,b)&=(a,K-a,a+Kb),\\
+     V(a,b)&=(a,a,a+Kb),\\
+     Z(a,b)&=(a,K+1-a,a+Kb).
+ \end{aligned}
+\]
+Here $a,b$ are local scalar names. All three linear parts have
+full column rank, the same sparsity, absolute coefficients and
+per-group Gram matrix
+$\left(\begin{smallmatrix}3&K\\K&K^2\end{smallmatrix}\right)$.
+The marginal law of each response agrees for $U$ and $V$ on a
+uniform input cube. Panels $U$ and $Z$ even have identical signed
+weights. They differ in a bias by one code.
+
+For $U$, send $a+Kb$. A nontrivial collision must exchange
+$a=0$ and $a=K$, permuting the first two responses and leaving
+the last unchanged. Thus one return per group is sufficient and
+necessary. For both other panels, any saving on a two-vertex tree
+would have to use both coordinates in the same group, by the
+inverse Gram test. All other groups remain fixed in its collision
+test, so their contributions cancel. For $V$ the repeated value in
+the triple identifies $a$ and the remaining entry identifies $b$.
+For $Z$, the sum at threshold zero identifies $a+Kb$.
+At a collision the first two entries would change from
+$\{0,K+1\}$ to $\{K,1\}$ or conversely. The histograms differ.
+Thus neither panel permits such a tree. Consequently
+\[
+            T_U=h,\qquad T_V=T_Z=2h-\lfloor 2h/3\rfloor .
+\]
+For instance, on 64 three-bit inputs ($K=7$) the respective
+counts are 32 and 43, with each constructed message at most 56.
+A port budget between those counts distinguishes the panels.
+The same pair of coefficients can be admissible or inadmissible
+depending on a bias following the matrix. The count prices
+returns at this cut, not the decoder or a physical speedup.
+The panels are an analytical separation, not a frequency estimate
+for trained networks.
+
+\begin{thebibliography}{2}
+\bibitem{branch}
+\emph{When a sum of rectifiers requires every matrix response}.
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/1e4a13c7/notes/core/when-a-sum-of-rectifiers-requires-every-matrix-response.tex}{Histogram and pair-return derivations}.
+\bibitem{message}
+T. Roughgarden. \emph{Communication Complexity (for Algorithm Designers)}.
+\href{https://theory.stanford.edu/~tim/w15/l/l2.pdf}{Lecture 2, 2015}.
+A retained state as information for a future computation.
+\end{thebibliography}
+\end{document}

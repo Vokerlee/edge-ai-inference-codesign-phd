@@ -13,6 +13,8 @@ to record an answer.
 can make a single final sum require every branch. The [position of
 an encoder](research/applications.md#encoding-before-or-after-the-return-store)
 then determines which storage reductions are possible.
+Moving the cut to a [matrix input](research/results.md#which-matrix-panels-can-be-compressed-before-a-rectified-sum)
+can make a one-code bias change the port requirement.
 
 ### When does accuracy require a connection before multiplication?
 
