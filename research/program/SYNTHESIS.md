@@ -12,6 +12,10 @@ Each section links a general claim to a proof or a specific comparison.
 Stop at the first level that answers the question. Follow a link to
 challenge a premise, recover a number or test a change of scope.
 
+[The late dependency graph](history/V1.md#v1-078) determines which
+early responses a fused consumer can tell apart. The same consumer
+may need more information if only linear mixing precedes the store.
+
 [A complete decision](derivations/early-matrix-work.md)
 connects the numerical question to instruction budgets and
 a condition for rejecting a hardware change.

@@ -10,13 +10,12 @@ condition is necessary but does not itself give priority or authorize work.
 
 **Status.** consolidated
 
-**Conclusion.** [Final codes](history/V1.md#v1-071) can expose overlapping inputs.
+**Conclusion.** [A rectified sum](history/V1.md#v1-078) can require every
+input for affine encoding while a histogram suffices with general coding.
+[Final codes](history/V1.md#v1-071) can expose overlapping inputs.
 [Recoding](history/V1.md#v1-070) can leave a width floor.
-[Tiling](history/V1.md#v1-068) survives some [slices](history/V1.md#v1-069).
-[Routing](history/V2.md#v2-217), [width](history/V1.md#v1-067)
-and [broadcast](history/V2.md#v2-216) interact.
-[Adaptive range](history/V1.md#v1-066)
-can enlarge a prefix. [Joint returns](history/V4.md#v4-038)
+[Routing](history/V2.md#v2-217) and [adaptive range](history/V1.md#v1-066)
+change the relevant prefix. [Joint returns](history/V4.md#v4-038)
 can replace six sums by four. The [trained count](history/V3.md#v3-038)
 leaves three independent sums open. [Joint range](history/V1.md#v1-065)
 can fix the last bit. [Joint rounding](history/V1.md#v1-064)
@@ -24,11 +23,8 @@ can beat [sums](history/V1.md#v1-063). On trained weights both
 [exact sums](history/V3.md#v3-037) and [independent widths](history/V3.md#v3-036)
 can fail to reduce traffic.
 [Score access](history/V3.md#v3-035) changes [repair](history/V1.md#v1-061).
-[Triples](history/V1.md#v1-057) can defeat pairwise plans. The [routing law](../results.md#routing-and-retention)
-prices binary queries.
-[Early observations](../results.md#score-observations) cost work.
-[Limited reads](history/V1.md#v1-032) can exceed source size.
-[Earlier bounds](history/V1.md).
+[Earlier bounds](history/V1.md) include limited reads, slices, tiling
+and the cost of [routing](../results.md#routing-and-retention).
 
 **Basis.** [Partial reads and joint error](../results.md#collective-error),
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex),
