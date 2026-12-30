@@ -105,8 +105,8 @@ constrain [memory](history/V2.md#v2-197).
 [Expansion](history/V3.md#v3-022) absorbs an
 update at two predicted prices. [Context](history/V3.md#v3-021)
 separates placements. A [decoder](history/V3.md#v3-020) predicted
-a memory exclusion after skip and ReLU. [Earlier](history/V3.md#v3-019)
-geometry was known. Codes can change at fixed width and scales at fixed codes.
+a memory exclusion after skip and ReLU. [Geometry](history/V3.md#v3-019)
+was known. [Slack](history/V3.md#v3-031) still forces tap rank.
 
 **Basis.** [Four paths](../applications.md#activation-transfer)
 and the [matrix test](../results.md#activation-effects-with-quantized-weights).
@@ -131,7 +131,7 @@ paths can lose numerically.
 
 **Missing.** Independent validation of an execution advantage.
 
-**Reviewed through.** [V3-030](history/V3.md#v3-030).
+**Reviewed through.** [V3-031](history/V3.md#v3-031).
 
 ## V4
 

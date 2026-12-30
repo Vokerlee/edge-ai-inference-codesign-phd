@@ -155,9 +155,9 @@ price grouped rows. [Replay](history/V3.md#v3-028) challenges
 can improve [mixing](history/V2.md#v2-200) yet lose on
 [finite words](history/V3.md#v3-029).
 
-[Spatial specialization](derivations/spatial-decision.md) separates
-isolated tiles. A [construction](history/V1.md#v1-054) ties
-four paired tiles in 32 ordinary issues on eight contracts.
+[Isolated tiles](derivations/spatial-decision.md) separate even with
+[slack](history/V3.md#v3-031) for stationary filters.
+[Dense blocks](history/V1.md#v1-054) can tie.
 
 **Basis.** [Coupled errors](history/V2.md#v2-171),
 [service](history/V2.md#v2-184),
