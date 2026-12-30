@@ -124,7 +124,9 @@ fixed. [Short-Dot](history/V4.md#v4-040) gives the underlying static
 code. The additional question is when the code fits and which
 restrictions prevent a compiler from avoiding it.
 [Finite panels](history/V4.md#v4-042) force some activation widening
-without linear weight coding. A second span test fixes exact widths.
+without linear weight coding. [Bit assembly](history/V4.md#v4-043)
+removes a projected-panel difference. For those consumers it even
+matches unrestricted two-input encoders over a range of widths.
 
 **Basis.** [Closest comparisons](../../literature/README.md#closest-comparisons)
 and [the affine control](derivations/affine-baseline-equivalence.md)
@@ -138,10 +140,10 @@ minimum. [Extra products](history/V1.md#v1-054) can recover a tie.
 [mask-dependent panels](history/V4.md#v4-039) change the control.
 The [history](history/V4.md) retains the prior reductions and limits.
 
-**Missing.** With spare capacity the basis argument fails.
-Nor does the comparison exclude all constrained factorizations.
+**Missing.** A sharp result for one port need not survive a cut
+change. With spare capacity the finite-panel basis argument fails.
 
-**Reviewed through.** [V4-042](history/V4.md#v4-042).
+**Reviewed through.** [V4-043](history/V4.md#v4-043).
 
 ## V5
 

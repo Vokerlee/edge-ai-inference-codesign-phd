@@ -186,6 +186,7 @@ Step 208 tests the grid against whole-layer regrouping. Three dilation branches 
 Step 209 prices a shared return against a repeated product. At full saving, changing site order can replace a store growing with area by two slots.
 Step 210 allows a fused sum of rectified branches. The graph prices a nonlinear record, while any affine record must distinguish the full input cube.
 Step 211 moves the record ahead of a fixed projection. Full rank fixes the paired return count except at power equality. An inverse Gram column then identifies a candidate, but the bias can veto it.
+Step 212 allows arbitrary two-input functions at equal word width. Splitting raw fields attains the exact counts on three panel families, withdrawing a proposed need for specialized mixing.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -485,6 +486,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 209. [Pricing recomputation and live returns in a shared convolution](core/pricing-recomputation-and-live-returns-in-a-shared-convolution.pdf) · [TeX](core/pricing-recomputation-and-live-returns-in-a-shared-convolution.tex) | Exact storage and transfer prices for shared dilated filters with free visits, and a tight raster lower bound. |
 | 210. [When a sum of rectifiers requires every matrix response](core/when-a-sum-of-rectifiers-requires-every-matrix-response.pdf) · [TeX](core/when-a-sum-of-rectifiers-requires-every-matrix-response.tex) | Count the exact states from late input supports and derive the minimum number of bounded pair returns. |
 | 211. [Which matrix panels can be compressed before a rectified sum?](core/which-matrix-panels-can-be-compressed-before-a-rectified-sum.pdf) · [TeX](core/which-matrix-panels-can-be-compressed-before-a-rectified-sum.tex) | Synthesize bounded two-input returns for a fixed matrix and a late threshold. A bias alone can change the optimum. |
+| 212. [When bit packing removes a matrix port advantage](core/when-bit-packing-removes-a-matrix-port-advantage.pdf) · [TeX](core/when-bit-packing-removes-a-matrix-port-advantage.tex) | Tree separation and a collision probability bound give the exact counts even when a panel permutation is invisible. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

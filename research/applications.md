@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Ordinary bit assembly at the projection cut
+
+[Proof](results.md#when-bit-packing-removes-a-matrix-port-advantage) ·
+[Arithmetic control](#a-single-bias-changes-a-paired-port-budget)
+
+For 64 three-bit inputs, the three panels all need 64, 48, 43 or
+32 messages at widths three, four, five or at least six bits,
+respectively. Concatenation at six bits removes the apparent reason
+to specialize the mixer. Every message can use any two inputs.
+The raw assembly needs access to a shared source for several
+messages at narrower widths. Downstream matrix work, access and
+port timing must be accounted for separately.
+
 ## A single bias changes a paired port budget
 
 [Proof and construction](results.md#which-matrix-panels-can-be-compressed-before-a-rectified-sum)
