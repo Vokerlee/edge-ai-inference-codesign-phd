@@ -8,6 +8,25 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## When more storage separates two programs
+
+[Visit law](results.md#from-scale-configurations-to-panel-visits) ·
+[Mask sets](applications.md#seven-configurations-and-six-matrices)
+
+One pending vector forces frequent changes even with internal shifts.
+When all unfinished answers fit, a pair of fixed panels needs two
+visits. For the second trained mask set, the ordinary program needs
+six in the two-bank model and at least five in a shared pool. The
+disjoint bank minimum is attained. At four output tiles per visit
+the banked comparison saves 16 tile setups with equal issue counts.
+This is meaningful only if the exposed setup cost exceeds the added
+split cost in aggregate.
+
+The pooled window uses the same eight probes and a mask-dependent
+order. It fits the two 2 MiB stores by capacity. Interleaving output
+tiles and independent selection of coefficient slices could change
+the comparison.
+
 ## Seven configurations and six matrices
 
 [Family proof](results.md#how-many-weight-configurations-serve-changing-activation-groups) ·

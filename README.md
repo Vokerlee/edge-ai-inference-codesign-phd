@@ -18,7 +18,8 @@ to justify a hardware change. [The relaxed optimum](research/results.md#the-pric
 selects channels to coarsen or omit. [Accumulator or panels](research/applications.md#one-integer-word-or-another-resident-panel)
 compares a boundary change with more resident weights.
 [Mask compatibility](research/results.md#how-many-weight-configurations-serve-changing-activation-groups)
-sets the minimum number of prepared choices.
+sets the minimum number of prepared choices. [Panel visits](research/results.md#from-scale-configurations-to-panel-visits)
+depend on how many answers can wait for completion.
 
 [The stationary test](research/results.md#stationary-matrix-weights-under-live-activation-scales)
 uses dependencies between columns to decide whether changing activation

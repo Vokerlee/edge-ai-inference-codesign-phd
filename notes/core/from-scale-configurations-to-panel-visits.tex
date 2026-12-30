@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\mask}{\mathcal M}
+\title{From scale configurations to panel visits\\
+\large A storage law for a serial matrix engine with free token order}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Preparing different coefficient matrices can match the number of
+dot products issued by an engine with an internal scale boundary.
+Does that also match the number of changes to the resident matrix?
+For a family of projections we derive a time--storage tradeoff in
+terms of panel visits. Two programs can tie with a very small
+result store and separate as more storage becomes available.
+
+\section{What constitutes service}
+
+A window contains $T$ independent tokens. Their public activation
+scale masks are known. Any token order is allowed. A \emph{panel}
+here specifies one input chunk across all output rows. A visit
+processes that panel, output tile by output tile, for any selected
+tokens. One panel is active at a time. It may be revisited.
+Each token uses two visits to different panels and adds the two
+partial vectors. The first contribution persists between the visits.
+No product is replayed. First and second refer to time order and
+may be reversed independently per token.
+
+For each mask the two panels must support its admissible input
+domain. Schedules, byte sources and the panel pair may depend on
+masks, never on the remaining private codes. The ordinary program
+has a single scalar gain per partial vector. The competing split
+program permits local shifts within a chunk. Both use the same
+two-chunk arithmetic target. The argument does not model an
+unrestricted fused evaluator.
+
+Let $B\ge1$ be the number of available vector slots for unfinished
+results. Final outputs can drain and code inputs remain available
+for the second visit within its assigned input budget. For a fixed
+choice of left and right panels for each token, draw an edge between
+the two panels. Parallel edges represent distinct tokens.
+
+\paragraph{Exact scheduling interpretation.}
+Replace each panel vertex by one copy per visit and attach each
+incident edge to the copy serving that token. Order all copies.
+The required vector slots equal the largest number of edges crossing
+a cut in this order. Necessity follows because each crossing token
+is unfinished. Conversely, at each visit finish incoming tokens
+before starting outgoing ones. A dying partial can donate its slot
+to a new one. With tiled outputs recycle the corresponding stripes
+in the same order within every tile. This uses addressable storage
+with sufficient read and write service, and does not imply free
+in-place updates on a single-ported memory.
+
+Thus the least feasible visit count is the least number of copies
+needed to obtain an order of cutwidth at most $B$. We next give a
+bound that does not require the assignment graph to be fixed.
+
+\newpage
+\section{A lower bound that permits alternative programs}
+
+Let $J$ be the minimum number of unordered pairs of panels whose
+joint capabilities cover all requested masks. For the ordinary
+two-chunk family in~\cite{catalogue} this number follows from
+a matching. It is independent of the order and can be much smaller
+than the token count.
+
+\begin{theorem}
+For any schedule of $R$ visits,
+\[
+   \binom R2\ge J,\qquad
+   B(R-1)\ \ge\ \max\left\{T,\ \frac{J^2}{2R}+\frac J2\right\}.
+\]
+\end{theorem}
+\begin{proof}
+At least $J$ different pairs of visit indices must be used. Otherwise
+their panels would give a smaller cover. Choose one token edge for
+each of $J$ such pairs. If $d_i$ of the selected edges begin at
+visit $i$, their positive integer lengths are distinct. Their sum
+is at least $d_i(d_i+1)/2$. Summing over $i$ and using
+$\sum_i d_i^2\ge J^2/R$ proves the second term.
+All $T$ edges, counting repetitions, have length at least one.
+The sum of lengths counts unfinished tokens over the $R-1$ cuts
+and cannot exceed $B(R-1)$.
+\end{proof}
+
+\paragraph{When the store need not contain whole vectors.}
+Suppose a token has $n$ independent integer codes from $-127$ to
+127 and an injective target. The second visit reads at most $C<n$
+of the original coordinates and has no other access to the prefix
+beyond the retained state. At a cut, hold those second-visit codes
+and all unrelated inputs fixed. For $b$ unfinished tokens at least
+$255^{b(n-C)}$ different answers must still be distinguished.
+Consequently any joint state of at most $S$ bits permits at most
+\[
+           B_{\rm info}=\left\lfloor
+                 \frac{S}{(n-C)\log_2 255}\right\rfloor
+\]
+unfinished tokens. The lower bound on visits holds with this
+substitution even for nonlinear joint compression. If at most
+$f$ coordinates per token must be fixed to witness its public
+mask, replace $n-C$ by $n-C-f$ when positive and the remaining
+coordinates really vary independently. Variation of one coordinate
+at a time alone does not suffice.
+
+This counts all prefix-dependent information that can still affect
+an answer outside the allowed suffix reads. Extra reads of the raw
+source or an observable change in schedule must be charged before
+using this bound.
+
+\newpage
+\section{Matching growth rates for independent binary scales}
+
+Take $2h$ equal groups of $b$ codes and $n=2hb$. A token requires
+$\sum_i 2^{x_i} W_i q_i$ for a binary mask $x$, independent columns
+of $W$ and integer coefficients of magnitude at most seven.
+Each chunk has capacity $C=hb+s$ with $0\le 3s<b$. Its byte positions
+may copy or arbitrarily recode individual original coordinates
+according to the mask. Consider one token for each mask except the
+all-zero mask, so $D=2^h$ and $T=D^2-1$. Use $1\le B\le T$.
+
+\begin{theorem}
+Under the full-vector slot contract the optimal ordinary visit count
+and the visit count for a fixed pair with all required internal
+scale boundaries satisfy
+\[
+ R_{\rm ordinary}=\Theta\left(\frac{T}{\sqrt B}+\sqrt T\right),
+ \qquad
+ R_{\rm split}=1+\left\lceil T/B\right\rceil .
+\]
+This compares visits. It leaves the cost of the $h-1$ internal
+boundaries per chunk explicit as a separate design question.
+\end{theorem}
+\begin{proof}
+A joint ordinary configuration can cover at most two nonuniform
+masks by the common partition criterion~\cite{catalogue}. Thus
+$J\ge(T-1)/2$. The first theorem gives both lower bounds on the
+ordinary program. For the split program $T$ intervals still have
+positive length, proving its stated lower bound.
+
+To attain the split bound, batch at most $B$ tokens. Start a batch
+on the first panel. On the other panel finish that batch, then
+start the next. Alternate until the last batch is finished.
+Local scales implement the required changes on either panel.
+
+For an ordinary program, divide the groups into two fixed halves.
+Each of $D$ possible patterns in a half specifies a prepared matrix
+with each group multiplied by one or two. The token requests form
+a $D$ by $D$ grid with one missing cell. Partition rows and columns
+into blocks of at most $l=\lfloor\sqrt B\rfloor$ each. Process one
+rectangle at a time, visiting all its row panels then its column
+panels. At most $l^2$ tokens wait across a cut. This uses at most
+$2D\lceil D/l\rceil$ visits, proving the upper bound.
+\end{proof}
+
+\paragraph{Exact tie at one vector slot.}
+For $B=1$ the ordinary program achieves $T+1$ visits too.
+The full bipartite graph of the two sets of $D$ patterns is connected
+and has even degrees. Trace unused edges until returning to the
+start, then splice in tours from vertices with unused edges until
+all are covered. Removing the unrequested edge opens the tour into
+a trail. The sequence of its vertices is the visit order, finishing
+one token and starting the next at each internal visit. Distinct
+patterns with equivalent coefficients may share a stored matrix.
+They need not occupy separate physical slots.
+
+\newpage
+\section{A finite decision and when to withdraw it}
+
+For any request graph, the ordinary and split programs can both
+issue exactly two chunks per token. Let $u$ count output tiles of
+at most 128 rows, $F$ be the exposed setup ticks per output tile
+of a visit, and $X$ the total additional nonoverlapped cost of the
+split program relative to the ordinary one. With a common unit
+issue time and equal setup cost per programmed tile, the split
+wins exactly when
+\[
+       X < uF(R_{\rm ordinary}-R_{\rm split}).
+\]
+Common issue time $2Tu$ cancels. A visit lower bound gives a
+sufficient threshold against all ordinary programs if their other
+costs are bounded consistently. A concrete ordinary schedule gives
+a test for rejecting the split. With hidden programming or at the
+one-slot tie, visits alone give no argument for a change.
+
+\paragraph{Four groups of 112.}
+The second trained projection in~\cite{record} has 12 observed masks
+requiring $J=7$ joint configurations for their full domains
+at $C=256$~\cite{catalogue}. Thus at least five visits are needed
+even from a common pool. If the panels are assigned to two
+disjoint banks each supplying one contribution, $P$ and $Q$ visited
+matrices give $PQ\ge7$. At least six visits are necessary. Three
+relative patterns per half suffice. With storage for all pending
+tokens, process each used pattern once, so six is exact in this
+banked model. The two fixed split panels need two visits.
+
+For $T=8\cdot49=392$ tokens processed together, 448 output rows
+give $u=4$. Eight issues per token are common. The banked
+comparison saves 16 tile setups, so its threshold is $X<16F$.
+This is a retrospective batch of probes, not a required batch size.
+Every individual 49-token window contains an incompatible pair,
+so at least three visits versus two are needed within each window
+even without pooling the batch.
+
+\paragraph{Capacity and exclusions.}
+At four bytes per returned lane and padding to 512 lanes, all 392
+partials occupy 802,816 bytes. A second such buffer fits beside
+them in 2 MiB. Six variants with two chunks of 256 inputs selected
+from three options each occupy $6\cdot512\cdot256=786\,432$
+bytes at one byte per weight. The padded input takes 200,704 bytes.
+These fit the separate 2 MiB operand store including a mask byte
+and a four-byte scale per token. Buffer capacity does not supply
+the required ports. The service comparison excludes arbitrary
+interleaving of output tiles, additional resident matrix engines,
+on-demand transformations during a visit and approximate answers.
+Alternative codes can win against the original model~\cite{record}.
+
+\small
+\begin{thebibliography}{2}
+\bibitem{catalogue} Core note 179, \textit{How many weight configurations
+serve changing activation groups?} Compatibility and the joint count.
+\bibitem{record} \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/b5512a830e0de49cf26a0a035566a7cb23fcf38f/reports/statistics/2026-12-30-scale-tiling/README.md}{Four-quarter
+scale comparison, 30 December 2026}. Histograms and per-window masks.
+\end{thebibliography}
+\end{document}

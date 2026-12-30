@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a library of ordinary coefficient variants serve a stream cheaply when unfinished outputs compete for storage?
-- **Known.** [Mask compatibility](../results.md#how-many-weight-configurations-serve-changing-activation-groups) prices configurations, not visits. [One word](../applications.md#one-integer-word-or-another-resident-panel) can avoid variant changes at the cost of internal scale handling.
-- **Next.** Derive a joint limit on panel visits, live partial information and mask diversity under a common output schedule. Compare a free token order, repeated loads and a local scale boundary. Expose a regime where the limit is inactive.
-- **Stop.** A visit count must survive arbitrary reassignment or carry its narrower scope explicitly. Do not equate state counts with elapsed time.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Does the mask obstruction survive a scheduler free to retain and reorder output tiles independently?
+- **Known.** [The visit bound](../results.md#from-scale-configurations-to-panel-visits) treats a whole projection as one panel. A 128-row slice of a 448-column matrix cannot have independent columns. Full-matrix rank alone does not price slice changes.
+- **Next.** Replace full rank by local column independence in the assignment proof. Test a sufficient certificate on the stored value weights, with no new model. Compare a free slice schedule and the restricted whole-panel schedule.
+- **Stop.** Preserve any failed certificate. A bound for shared input preparation across tiles cannot exclude separate programs per output tile. Return to the cumulative assessment before proceeding.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | A family gives a compatibility law. | Test its scope. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | A family gives a compatibility law. | Remove full rank. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Reference weights price relaxation. | Check nonlinear readers. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Scale fit predicted, quality missed. | Compare final quality. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Two banks change the catalogue. | Price service. |
-| [V5 · Application](ASSESSMENT.md#v5) | A reversible word suffices. | Price panel changes. |
+| [V5 · Application](ASSESSMENT.md#v5) | Visits depend on storage. | Allow independent tiles. |
 
 ## From a fixed issue count to a device choice
 
