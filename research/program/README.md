@@ -9,7 +9,9 @@ derivation collections remain reference material, not required startup reading.
 
 ### Does a final sum remove the individual branches?
 
-[Late support sets](history/V1.md#v1-078) determine what to retain.
+[Attainable means](history/V1.md#v1-079) separate one-pass costs
+for centred statistics. For external thresholds the
+[late support sets](history/V1.md#v1-078) determine what to retain.
 One scalar sum can force injective linear coding while permitting
 a much smaller nonlinear record. At the [input of a fixed matrix](history/V2.md#v2-229),
 its second moment excludes interior collisions. A bias can decide

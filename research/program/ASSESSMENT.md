@@ -30,13 +30,12 @@ for both favorable and unfavorable revisions.
 
 ## V1
 
-**Answer.** A restriction on what each operand may observe can cost a
-whole return per request even with arbitrary linear output sharing.
-For [convolution strips](history/V1.md#v1-076) the local price is
-exactly ten. Nine per strip suffice with paired inputs at the common
-peak. A row-dependent compiler spends extra products to reduce the
-ordinary count from twelve to ten. The distinction survives
-[overlap and rounding](history/V2.md#v2-225) under a fixed program.
+**Answer.** At a [centre computed by the graph](history/V1.md#v1-079),
+a change of formula can raise one-pass memory from a few moments to
+histogram order. For [convolution strips](history/V1.md#v1-076) local
+access costs ten returns against nine with pairing even allowing
+extra products. The distinction survives [overlap and rounding](history/V2.md#v2-225)
+under a fixed program.
 [Eliminating a return](history/V1.md#v1-077) prices shared accumulation
 and gives tight grouping and write requirements on projection grids.
 [A fused sum](history/V1.md#v1-078) can force an injective affine
@@ -53,10 +52,10 @@ and [retiling](history/V1.md#v1-055) can reverse a claim based on
 one implementation. See [the controls](history/V1.md) for the other
 information, ordering and width results.
 
-**Missing.** The strip proof fixes tiling. A shared matrix input
-can correlate the responses used in the rectifier proof.
+**Missing.** The strip proof fixes tiling. A projection could hide
+the normalization statistics after fusion.
 
-**Reviewed through.** [V1-078](history/V1.md#v1-078).
+**Reviewed through.** [V1-079](history/V1.md#v1-079).
 
 ## V2
 

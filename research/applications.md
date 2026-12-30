@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## The price of replacing a square root
+
+[Proof](results.md#the-storage-cost-of-a-centre-computed-by-the-graph) ·
+[L1 layer normalization](../literature/papers/2020-lin-integer-transformer.md)
+
+For 1,024 eight-bit codes, 44 bits suffice for the raw sum and
+sum of squares. Even 238 bits do not suffice to compute the
+exact sum of absolute deviations from the same mean in one pass.
+A suffix can expose individual counts among 86 central codes.
+This compares two different reductions. Retaining the input for a
+second pass, reporting only a projection or rounding the denominator
+can change the hardware implication.
+
 ## Ordinary bit assembly at the projection cut
 
 [Proof](results.md#when-bit-packing-removes-a-matrix-port-advantage) ·

@@ -4,6 +4,8 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[The graph can compute the threshold](results.md#the-storage-cost-of-a-centre-computed-by-the-graph)
+that determines [one-pass storage](applications.md#the-price-of-replacing-a-square-root).
 [One output after rectification](results.md#when-a-sum-of-rectifiers-requires-every-matrix-response)
 can require [every early code](applications.md#encoding-before-or-after-the-return-store).
 [A fixed projection](results.md#which-matrix-panels-can-be-compressed-before-a-rectified-sum)
