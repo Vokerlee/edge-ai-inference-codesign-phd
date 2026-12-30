@@ -8,6 +8,20 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## A masked addition before a projection
+
+[Channel criterion](results.md#when-a-channel-mask-costs-one-matrix-issue)
+
+Add selected channels of row u to row v and project both by W.
+For peak 63 a byte preaddition suffices. At peak 64, selecting
+all channels still takes two issues because the addition can move
+after the projection. Selecting just one of 256 requires three.
+The selected and unselected partial sums of u have different readers,
+even though there are exactly as many useful scalar products.
+A split at the correct position supplies the two partial sums in one
+issue. An equal split fits the balanced case. This comparison assumes
+exact results and free operand placement.
+
 ## Trading activation error for access to a second window
 
 [Threshold](results.md#when-activation-accuracy-forces-a-connection-before-multiplication) · [Decision](program/derivations/mixing-strip-requests.md) · [Timing under the strict policy](#dynamic-scales-on-a-dense-conditioned-image)

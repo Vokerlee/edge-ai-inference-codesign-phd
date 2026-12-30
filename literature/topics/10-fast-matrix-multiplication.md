@@ -1,5 +1,11 @@
 # 10 — Fast matrix multiplication for neural inference
 
+[Block terms](../papers/2018-domanov-multilinear-decomposition.md)
+capture products sharing one output direction.
+[Rank additivity](../papers/2019-buczynski-rank-additivity.md)
+concerns scalar products. Test both controls before attributing an
+issue penalty to bounded operands.
+
 [Coded convolution](../papers/2017-dutta-coded-convolution.md)
 protects against late worker responses. For a fixed number of input
 slots, identify which coordinates the code forces to zero.

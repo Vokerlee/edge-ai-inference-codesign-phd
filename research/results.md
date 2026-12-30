@@ -7,6 +7,23 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When a channel mask costs one matrix issue
+
+[Proof](../notes/core/when-a-channel-mask-costs-one-matrix-issue.pdf) · [TeX](../notes/core/when-a-channel-mask-costs-one-matrix-issue.tex) ·
+[Block terms](../literature/papers/2018-domanov-multilinear-decomposition.md) ·
+[Direct sums](../literature/papers/2019-buczynski-rank-additivity.md)
+
+For each channel, mix b rows by an invertible matrix before projecting.
+The ordinary rank per output channel is bL for L input channels.
+With unrestricted linear forms, b groups of L products suffice.
+On an independent integer cube of radius 64 through 127 the same b
+issues suffice precisely when all channel matrices have the same set
+of column lines. At equality the activation functions have unique linear
+coordinates. The byte diameter permits only signed copies of individual
+inputs up to constant offsets. An extra line then forces at least one
+further issue per request by the [direct-sum bound](#when-output-sharing-cannot-replace-input-mixing).
+Grouping by line attains that cost when there is just one extra line.
+
 ## When activation accuracy forces a connection before multiplication
 
 [Proof](../notes/core/when-activation-accuracy-forces-a-connection-before-multiplication.pdf) · [TeX](../notes/core/when-activation-accuracy-forces-a-connection-before-multiplication.tex) ·

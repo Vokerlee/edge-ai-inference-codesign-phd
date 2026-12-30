@@ -117,43 +117,29 @@ earlier controls, ties and counterexamples.
 
 ## V4
 
-**Answer.** Short-Dot gives the code. [Signs](history/V4.md#v4-040)
-decide fit. [Masks](history/V4.md#v4-039) price panels.
-[Sharing](history/V4.md#v4-038) saves sums.
-[Filters](history/V4.md#v4-028), [inputs](history/V4.md#v4-029),
-[FP4](../results.md#scale-storage-and-access) and
-[scales](../results.md#late-activation-scale) matter.
+**Answer.** A [masked addition](history/V4.md#v4-041) changes the byte
+issue cost while both scalar rank and unrestricted block count stay
+fixed. [Short-Dot](history/V4.md#v4-040) gives the underlying static
+code. The additional question is when the code fits and which
+restrictions prevent a compiler from avoiding it.
 
-**Basis.** [Score proof](../results.md#score-observations),
-[static caching](../../literature/papers/2016-wang-sequential-coding.md),
-[comparisons](../../literature/README.md#closest-comparisons),
-[segmented construction](history/V4.md#v4-018) and
-[affine control](derivations/affine-baseline-equivalence.md).
+**Basis.** [Closest comparisons](../../literature/README.md#closest-comparisons)
+and [the affine control](derivations/affine-baseline-equivalence.md)
+separate classical constructions from the machine constraints.
+[Width](../results.md#exact-filtering-at-a-fixed-operand-width),
+[return arithmetic](history/V4.md#v4-035) and
+[trained rank](history/V4.md#v4-036) can exclude an unrestricted
+minimum. [Extra products](history/V1.md#v1-054) can recover a tie.
+[Resident selection](../results.md#weight-residency-as-an-alternative),
+[shared sums](history/V4.md#v4-038) and
+[mask-dependent panels](history/V4.md#v4-039) change the control.
+The [history](history/V4.md) retains the prior reductions and limits.
 
-[Split stores](../results.md#separate-store-prices) defeat additive prices.
-[Resident selection](../results.md#weight-residency-as-an-alternative)
-changes cuts.
+**Missing.** Determine how much of the penalty survives alternative
+coding or input-dependent dispatch. The distinction from two measures
+does not exclude all earlier constrained factorizations.
 
-[Operand width](../results.md#exact-filtering-at-a-fixed-operand-width)
-prices narrow products. [Correction sharing](history/V4.md#v4-030)
-survives reassignment and prediction.
-
-[Interface widths](history/V4.md#v4-031) match classical gradient
-spans to tree rates.
-
-[Read counts](history/V4.md#v4-032) also depend on signed range.
-[Padding](history/V4.md#v4-033) changes filter choice.
-[Variable sums](history/V4.md#v4-034) price lanes and accumulation
-jointly.
-[Division](history/V4.md#v4-035) prices a return.
-[Trained rank](history/V4.md#v4-036) excludes minimal grids.
-
-[Extra products](history/V1.md#v1-054) can tie.
-[Cooperation](history/V4.md#v4-037) separates error criteria.
-
-**Missing.** Price program service.
-
-**Reviewed through.** [V4-040](history/V4.md#v4-040).
+**Reviewed through.** [V4-041](history/V4.md#v4-041).
 
 ## V5
 

@@ -19,6 +19,8 @@ a condition for rejecting a hardware change.
 show how the same device can require independent destinations
 for one graph and a local exchange for another. The reader
 and its deadline determine which alternative is sufficient.
+At fixed real rank and block count the [byte fields](../results.md#when-a-channel-mask-costs-one-matrix-issue)
+can still force a further return direction.
 
 ## What changes when the meeting point moves?
 

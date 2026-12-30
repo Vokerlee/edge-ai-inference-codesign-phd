@@ -1,0 +1,203 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\title{When a channel mask costs one matrix issue\\
+\large A change of basis invisible to two ordinary rank measures}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Consider two rows going through a common linear projection.
+Before multiplication a fixed subset of the channels of the
+first row is added to the second row. Adding every channel can
+be done on the outputs. A proper nonempty subset may instead
+require a further matrix issue, even with no extra scalar
+products. We derive the criterion for general invertible
+channel-dependent row maps and an exact cost for this mask.
+
+\section{One projection and two different resources}
+
+Let $X$ have $b$ rows and $L$ channels. Column $j$ is
+$x_j\in[-D,D]^b\cap\Z^b$, with all entries independent. Let
+$A_j$ be a fixed invertible real $b\times b$ matrix. For a common
+$L\times O$ weight matrix $W$ compute the $b\times O$ output
+\[
+             T(X)W,\qquad
+             T(X)=[\,A_1x_1\quad\cdots\quad A_Lx_L\,].
+\]
+The problem is exact for every integer input and every $W$,
+or a spanning family of weight tests. One issue returns one
+row of length $O$. It uses at most $L$ products per output
+channel. Each has an activation field taking integer values in
+$[-128,127]$ and a real linear weight form acting identically
+on each column of $W$. A fixed real vector in $\R^b$ distributes
+the returned row to output positions. Arbitrary joint linear
+decoding is allowed across repeated requests, subject to one
+direction per issue. A field may be any function of one
+request. The slot positions and decoding directions stay fixed.
+
+\paragraph{Unconstrained comparison.}
+Consider one output channel and extend the given bilinear
+formula to real variables. The ordinary tensor rank is $bL$.
+There are $bL$ independent responses from varying the input,
+and one elementary product per input variable suffices. For
+unrestricted linear activation fields, one issue is a block
+term $d\otimes E$ with $\rank E\le L$ in the notation
+of~\cite{block}. Indeed its $L$ product slots give a
+rank factorization of $E$, and conversely every such factorization
+fits a real issue. Exactly $b$ terms suffice by taking one per
+row of $T(X)$. Output dimension forces at least $b$.
+Neither number depends on the $A_j$.
+
+\section{The geometric condition on the byte port}
+
+Let $\mathcal D$ be the set of distinct lines spanned by the
+columns of all $A_j$, identifying nonzero proportional vectors.
+Write $s=|\mathcal D|$. Each matrix contributes $b$ different
+lines since it is invertible.
+
+\begin{theorem}
+For $64\le D\le127$ and $N$ independent requests, $bN$ issues
+suffice if and only if $s=b$. If $s>b$, the cost lies between
+$(b+1)N$ and $sN$, inclusive. In particular the cost is exact
+for $s=b+1$.
+\end{theorem}
+
+\begin{proof}
+A single request has response dimension $bL$. At the
+$b$-issue minimum every product tensor is part of a basis of
+the response space. On subtracting the value at zero each
+activation field is a linear coordinate of this response.
+This follows from uniqueness of the basis expansion even if
+the original field was nonlinear. Unit inputs show that its
+coefficient vector $c$ is integral. Taking opposite signed
+extremes gives
+\[
+                      2D\sum_k |c_k|\le255.
+\]
+At the stated $D$, every centred field must therefore be
+one original scalar with either sign. Every scalar must occur
+exactly once. Its coefficient in the output is a column of
+$A_j$ times row $j$ of $W$, so the issue carrying it must use
+the corresponding line. More than $b$ lines obstruct $b$ issues,
+even with arbitrary real weight forms.
+
+The direct-sum bound~\cite{sum} applies to these centred fields.
+It charges at least one further issue per obstructed request.
+For the upper bound, group the products of each request by line.
+Each channel contributes at most one scalar to any line. Thus
+each group fits one issue. Absorb the scalar of proportionality
+into its weight form and distribute by the representative
+direction. This uses exactly $bL$ products per request.
+\end{proof}
+
+Equivalently, the minimum is attainable if and only if
+$A_j=B P_j S_j$ with the same invertible $B$ for all channels,
+permutation matrices $P_j$ and nonsingular diagonal matrices
+$S_j$. This describes the freedom to reorder and rescale each
+channel before applying one common output transform.
+
+\section{A masked addition before a matrix product}
+
+For $b=2$ denote the input rows by $u,v$. Let $M$ be a
+diagonal matrix with entries $m_j\in\{0,1\}$. The target is
+\[
+        y_1=uW,\qquad y_2=(v+uM)W,\qquad
+        A_j=\begin{bmatrix}1&0\\m_j&1\end{bmatrix}.
+\]
+The only possible lines are $e_1$, $e_2$ and $e_1+e_2$.
+All three occur precisely for a nonempty proper subset.
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Mask & Ordinary rank & Real issues & Byte issues for $N$ requests\\
+ & per request & per request & $64\le D\le127$\\
+\midrule
+All zero & $2L$ & 2 & $2N$\\
+All one & $2L$ & 2 & $2N$\\
+Proper nonempty subset & $2L$ & 2 & $3N$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+If $1\le D\le63$, even a proper mask permits $2N$ issues.
+Form $v+uM$ before multiplication. Every entry lies in
+$[-126,126]$. For larger inputs the three-issue program is
+\[
+        p=u(I-M)W,\qquad q=uMW,\qquad r=vW,\qquad
+        (y_1,y_2)=(p+q,r+q).
+\]
+Using only the selected slots for $p$ and $q$ keeps the total
+at $2L$ products per output channel. The extra issue comes from
+the different destinations. This construction needs no weight
+rescaling, so native byte rows suffice on a spanning set of
+byte-valued weights. One selected channel costs as many issues
+as half of the channels. At all channels selected the cost
+drops again. A count of selected channels alone misses this
+discontinuity unless it tests the two endpoints.
+
+\paragraph{Example.}
+Take $L=256$ and one selected channel. The high-range program
+has groups of 255, 1 and 256 products. The first two groups fit
+together by slot count, but only one of them must also reach
+the second output. If the machine can return two independent
+subtotals from that issue, one for each group, two issues
+suffice again. This requires an appropriate split, or a
+partition of slots respecting the available cut. A fixed
+128 and 128 split suffices for a balanced mask. These are
+capability statements. They do not price lane remapping,
+traffic or the cycle cost of a second result.
+
+\section{What the comparison establishes}
+
+The ordinary rank and the real block count above are identical
+on both sides of the byte threshold. Even knowing that ordinary
+tensor ranks add in a particular direct sum cannot decide this
+example. For clarity, one can give each request its own formal
+weight copy when testing individual input variations. The
+ordinary rank on the resulting direct sum is exactly $2LN$ by
+the same input dimension and product decomposition. Dividing by
+$L$ still gives only $2N$.
+
+Buczy\'nski, Postinghel and Rupniewski~\cite{direct} study
+rank-one terms in a direct sum of tensor factors. Their
+Theorem 4.17 gives additivity for a concise summand close to a
+factor dimension. The present comparison grants even the
+\emph{exact} ordinary rank. The remaining information is which
+activation coordinates are available together with one common
+direction per group of products. For linear fields, dropping
+the integer range gives exactly the block term representation
+of~\cite{block}. The field restriction here is retained even
+when nonlinear preprocessing is allowed. At saturation, the
+basis argument forces linearity on the tested inputs.
+
+This example isolates the difference from those two measures.
+It does not establish priority over every possible restricted
+decomposition model. Nor is the constructed mask a measurement
+of how often such a graph arises in a trained network.
+
+\begin{thebibliography}{3}
+\bibitem{block} I. Domanov and L. De Lathauwer.
+\href{https://arxiv.org/abs/1808.02423v3}{On uniqueness and
+computation of the decomposition of a tensor into multilinear
+rank-$(1,L_r,L_r)$ terms}, 2019 revision. Section 1, (1.1).
+\bibitem{direct} J. Buczy\'nski, E. Postinghel and F. Rupniewski.
+\href{https://arxiv.org/abs/1902.06582v2}{On Strassen's rank
+additivity for small three-way tensors}, 2019. Theorem 4.17.
+\bibitem{sum} Core note 196, \emph{When output sharing cannot
+replace input mixing}. First obstruction and joint linear decoding.
+\end{thebibliography}
+\end{document}

@@ -16,6 +16,8 @@ activation access to meet the issue target. [Output sharing](history/V1.md#v1-07
 cannot replace that access. The [trained controls](history/V3.md#v3-040)
 and [complete schedule](history/V5.md#v5-053) delimit the application.
 The converse uses ordinary vector transformations and vertical pairing.
+[A projection without convolution](../results.md#when-a-channel-mask-costs-one-matrix-issue)
+isolates the role of bounded input fields at equal ordinary and block ranks.
 
 For the complementary decision after multiplication follow the
 [cut rule](../results.md#choosing-the-matrix-cut-from-the-readers),

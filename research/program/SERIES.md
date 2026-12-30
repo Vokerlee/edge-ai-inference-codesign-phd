@@ -139,46 +139,32 @@ need timely ports and live sums elsewhere.
 
 **Status.** consolidated
 
-**Conclusion.** [Fusion](history/V1.md#v1-072) costs links, [masks](history/V4.md#v4-039) panels.
-[Responses](history/V2.md#v2-162) link
-[routes](history/V2.md#v2-189), [products](history/V4.md#v4-029),
-[outputs](history/V2.md#v2-193) and [widths](history/V4.md#v4-031).
-[Order](history/V3.md#v3-021) uses [readers](history/V3.md#v3-022),
-[sums](history/V5.md#v5-027), [fusion](history/V2.md#v2-194)
-and [timing](history/V1.md#v1-047).
-[Time](derivations/early-matrix-work.md) trades
-[repair](history/V2.md#v2-195) for [service](history/V5.md#v5-029).
-[Filters](history/V2.md#v2-198) risk
-[padding](history/V4.md#v4-033) or [caching](history/V3.md#v3-027).
-[Time](history/V1.md#v1-050) and [scale](history/V5.md#v5-034) price rows. [Replay](history/V3.md#v3-028) challenges
-[fusion](history/V2.md#v2-199). A [sum](history/V1.md#v1-052)
-aids [mixing](history/V2.md#v2-200) yet loses on
-[finite words](history/V3.md#v3-029).
+**Conclusion.** Match a [graph family](METHODS.md#certifying-choices-for-the-family)
+to a device through the responses it must deliver. Equal operation
+counts, or even equal scalar and unrestricted block ranks, can miss
+a [change of destination](history/V4.md#v4-041) forced by a bounded
+operand. A compiler can sometimes [retile](history/V1.md#v1-055)
+or [recompute](history/V1.md#v1-054) to remove that requirement.
 
-[Isolation](derivations/spatial-decision.md) needs
-[slack](history/V3.md#v3-031) for fixed filters.
-[Dense tiles](history/V1.md#v1-054) can tie.
-[Retiling](history/V1.md#v1-055) and
-[equal panels](history/V1.md#v1-056) separate. [Pooling](history/V5.md#v5-041).
-[Routes](history/V1.md#v1-059) change [width](history/V1.md#v1-058).
-[Swin2SR](history/V3.md#v3-033) excludes pairs.
-[Groups](history/V1.md#v1-060).
+**Basis.** [Graph conditions](../../notes/supporting/graphs-preserving-resource-requirements.tex)
+and [device comparison](METHODS.md#when-one-graph-can-represent-another-in-a-device-comparison)
+specify what must transfer. The [precision decision](derivations/graph-to-precision-design.md)
+and [cost of generality](derivations/price-of-generality.md) compare families.
+[Producer order](derivations/producer-order-decision.md) and
+[early work](derivations/early-matrix-work.md) change the timing of the
+choice. The [spatial comparison](derivations/spatial-decision.md)
+covers pooling, routing, panels and tiling.
 
-**Basis.** [Errors](history/V2.md#v2-171),
-[service](history/V2.md#v2-184),
-[replay](history/V2.md#v2-185),
-[late scale](history/V4.md#v4-021),
-[controls](history/V2.md),
-[design](derivations/graph-to-precision-design.md),
-[cost](derivations/price-of-generality.md),
-[graphs](../../notes/supporting/graphs-preserving-resource-requirements.tex),
-[scope](history/V2.md#v2-002),
-[test](METHODS.md#certifying-choices-for-the-family) and
-[order](METHODS.md#when-one-graph-can-represent-another-in-a-device-comparison).
+**Defense impact.** Compare [fusion](history/V1.md#v1-072),
+[mask placement](history/V4.md#v4-039) and [input sharing](history/V1.md#v1-075)
+at a common numerical requirement. A split can help with
+[groups](history/V1.md#v1-060) and [pairs](history/V5.md#v5-042)
+yet tie on [tiles](history/V5.md#v5-037). A claim based on one fixed
+program should survive an explicit alternative.
 
-**Defense impact.** [Masks](history/V5.md#v5-036) can fail.
-[Tiles](history/V5.md#v5-037) tie. [Scores](history/V5.md#v5-038) may need links. [Groups](history/V5.md#v5-039) and [pairs](history/V5.md#v5-042) help.
+**Limit.** The [Swin2SR control](history/V3.md#v3-033) excludes a
+class of pairs. Arbitrary regrouping and different trained weights
+can change the answer. These examples do not predict deployment frequency.
 
-**Limit.** Post hoc.
-
-**Reopen when.** [Order](derivations/producer-order-decision.md) changes.
+**Reopen when.** A new choice of input range, scheduling information,
+graph order or weight reuse changes what the compiler can deliver.

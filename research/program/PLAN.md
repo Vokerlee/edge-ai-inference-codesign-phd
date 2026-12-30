@@ -6,19 +6,19 @@
 
 ## Current decision
 
-- **Focus V4** · [Originality](ASSESSMENT.md#v4). Is the [direct-sum argument](../results.md#when-output-sharing-cannot-replace-input-mixing) a restatement of an existing result on tensor or linear circuit decomposition?
-- **Known.** [The decision](derivations/mixing-strip-requests.md) now connects an activation budget, forced observations, an additive arithmetic penalty and an attainable counterprogram. Short-Dot accounts for the static code. The scope of the projection argument needs a direct comparison.
-- **Next.** Match the exact resource and allowed shared factors against the strongest adjacent result. Supply a counterexample to an invalid reduction or a reduction that shortens the proof. Then return to the whole argument and its practical limitations.
-- **Stop.** One focused comparison. Retain the application even if a mathematical component is classical. Do not start a survey or another shape sweep.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the compiler actually attain the first penalty in the [strip comparison](derivations/mixing-strip-requests.md)?
+- **Known.** [Activation accuracy](history/V2.md#v2-225) can force at least ten local issues. [Trained controls](history/V3.md#v3-040) justify the lower bound for specified input groups. [Equal ranks](history/V4.md#v4-041) can hide an issue penalty. None supplies the best local program.
+- **Next.** Seek an exact local construction with byte operands. Price extra returned sums against extra issues on the same input cube. Check decoder scaling and reassignment of products before attributing a difference to hardware.
+- **Stop.** A matching program, a stronger obstruction or an explicit gap with its assumptions. No timing sweep. Map-dependent scheduling and task quality remain separate objections.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Shared output has a limit. | More flexible control. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Shared output has a limit. | Attain the bound. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Error can force input access. | Adaptive programs. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Grouped rank predictions hold. | Check numerical quality. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Static code is known. | Test direct-sum overlap. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Two ranks miss byte grouping. | Wider codes. |
 | [V5 · Application](ASSESSMENT.md#v5) | Known weights can qualify. | Numerical policy. |
 
 ## From a fixed issue count to a device choice

@@ -13,6 +13,7 @@ shows how to supply it. [Arbitrary output tests](results.md#the-cost-of-reconstr
 price exchanges with free inputs. The [exact load interval](results.md#the-exact-exchange-budget-at-minimum-matrix-work)
 requires a separate [operand test](results.md#a-byte-limit-on-arithmetic-minima-across-batched-strips),
 including [nonminimal programs](results.md#extra-products-under-bounded-matrix-operands).
+[Equal ranks](results.md#when-a-channel-mask-costs-one-matrix-issue) can hide different issue counts.
 [The strip decision](program/derivations/mixing-strip-requests.md)
 shows when a connection before multiplication is necessary and
 [when a looser error budget removes it](applications.md#trading-activation-error-for-access-to-a-second-window).
