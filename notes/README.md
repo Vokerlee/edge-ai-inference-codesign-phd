@@ -172,6 +172,7 @@ Step 194 derives exactly when the three resident weight panels can serve two sig
 Step 195 closes a finite strip schedule with an exact 17-bit receiver and a separate-program time bound.
 Step 196 proves an additive issue penalty for any number of independent requests, even with arbitrary joint linear decoding.
 Step 197 identifies nonlinear contributions of overlapping windows from scalar quantizer cuts and a final rounded byte.
+Step 198 replaces hypothetical unit filters by a grouped or shared input program on known banks and exposes a loophole without either restriction.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -457,6 +458,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 195. [Retaining a strip advantage through the last output bit](core/retaining-a-strip-advantage-through-the-last-output-bit.pdf) · [TeX](core/retaining-a-strip-advantage-through-the-last-output-bit.tex) | Two banks per side and a lossless store give 18N + 7,387 ticks against at least 20N separate issues. A 32-bit sink defeats the comparison. |
 | 196. [When output sharing cannot replace input mixing](core/when-output-sharing-cannot-replace-input-mixing.pdf) · [TeX](core/when-output-sharing-cannot-replace-input-mixing.tex) | At an integral slot minimum the first activation-basis obstruction adds across requests. Projection counts lost output dimensions and repacking rules out one shared direction. |
 | 197. [When overlapping quantized windows act as independent requests](core/when-overlapping-quantized-windows-act-as-independent-requests.pdf) · [TeX](core/when-overlapping-quantized-windows-act-as-independent-requests.tex) | A cut hidden at some scale for every adjacent fine pair isolates arbitrary local functions. Two signed ties then transfer the issue bound to dense convolution. |
+| 198. [How many trained filters can replace universal tap tests](core/how-many-trained-filters-can-replace-universal-tap-tests.pdf) · [TeX](core/how-many-trained-filters-can-replace-universal-tap-tests.tex) | Sparse probes suffice to recover formal taps. Fourteen-channel groups on one bank or one input program across nine banks attain the dimension limit. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

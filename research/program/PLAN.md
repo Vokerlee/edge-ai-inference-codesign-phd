@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Does the [dense separation](../applications.md#dynamic-scales-on-a-dense-conditioned-image) survive specialization to trained weights with channel mixing?
-- **Known.** A universal program cannot avoid the local-field penalty with a better decoder. A specialized one can hide weight-dependent work in free activation processing. Per-channel tap spans were checked, but do not certify groups.
-- **Next.** Derive a condition for fixed groups, define where it must fail and freeze a falsifiable grouped prediction for the existing decoder banks. Test the final reader as well as the tap rank. Seek a counterexample without locality.
-- **Stop.** A failed rank certificate alone cannot establish a faster algorithm. Preserve the actual boundary. No new models or service traces unless they change the decision.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a specified numerical budget force cross-window mixing, or can a better scale policy avoid it at the same issue count?
+- **Known.** [Dense delivery](../applications.md#dynamic-scales-on-a-dense-conditioned-image) works under a specified quantizer. [Fixed banks](../applications.md#specializing-the-program-to-trained-weights) meet both rank predictions. Neither result prevents the compiler from choosing different scales when the graph permits it.
+- **Next.** Let the scale policy inspect the full image and choose any permitted step with fixed nearest-even rounding. Identify inputs forcing specific steps and seek a matching local program when the numerical budget is relaxed. Include overlapping vertical neighbors as a control.
+- **Stop.** State a boundary only with an attainable alternative. Keep a fixed output contract distinct from a class of allowed activation errors.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Shared output has a limit. | More flexible control. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Cuts link windows and reader. | More flexible control. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Previous quality forecast missed. | Fixed-bank specialization. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Fixed scales admit separation. | Free the policy. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Grouped rank predictions hold. | Check numerical quality. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Static code is known. | Compare the proof scope. |
-| [V5 · Application](ASSESSMENT.md#v5) | Dense graph meets its bound. | Trained weights and quality. |
+| [V5 · Application](ASSESSMENT.md#v5) | Known weights can qualify. | Numerical policy. |
 
 ## From a fixed issue count to a device choice
 

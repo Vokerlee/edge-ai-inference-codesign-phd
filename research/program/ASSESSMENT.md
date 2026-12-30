@@ -87,9 +87,10 @@ and [design](derivations/graph-to-precision-design.md) for scope.
 
 ## V3
 
-**Answer.** [Scale tiling](history/V3.md#v3-039) predicts capacity but
-misses the quality win. [The RGB prediction](history/V3.md#v3-038) failed to exclude
-three independent results. On six matrices [independent widths](history/V3.md#v3-036) save no transfer.
+**Answer.** [Fixed banks](history/V3.md#v3-040) pass both rank tests.
+[Scale tiling](history/V3.md#v3-039) misses quality.
+[RGB](history/V3.md#v3-038) admits three results.
+[Widths](history/V3.md#v3-036) save no transfer.
 [Exact sums](history/V3.md#v3-037) overflow in all six, five by prediction.
 [Attention routes](history/V3.md#v3-034) can reverse. A [shift](history/V3.md#v3-035)
 helps one block. [Swin2SR](history/V3.md#v3-033) resists regrouping
@@ -110,10 +111,9 @@ needs no guard in its control. [Paired service](history/V3.md#v3-030)
 meets a steady interval. The [history](history/V3.md) preserves
 earlier controls, ties and counterexamples.
 
-**Missing.** A useful device decision with measured quality
-and credible service under actual mixtures.
+**Missing.** A device choice at measured quality.
 
-**Reviewed through.** [V3-039](history/V3.md#v3-039).
+**Reviewed through.** [V3-040](history/V3.md#v3-040).
 
 ## V4
 

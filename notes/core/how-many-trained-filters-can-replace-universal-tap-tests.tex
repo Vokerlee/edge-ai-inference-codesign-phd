@@ -1,0 +1,230 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{How many trained filters can replace universal tap tests?\\
+\large Identifying the input program from a fixed bank or a shared repertoire}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A compiler may know all the weights. This can defeat a lower
+bound based on hypothetical unit filters. We show when a finite
+set of trained weights is already sufficient, even if the only
+observed outputs are rounded bytes. The number of output channels
+and the number of banks using the same input program determine
+which channel groups can be certified.
+
+\section{Fixed weights and a shared program}
+
+Use the dense graph of~\cite{window}. Each horizontal strip of
+four outputs reads a $3\times6$ window of 128 channels, stride
+one row and four columns. Raw signed integers have magnitude
+at most 48. Select the least $g\in\{1,2,4,8\}$ with window
+peak at most $7g$. Use codes
+$q_g(x)=\clip_{[-6,6]}(\RNE(x/g))$. The output for one unscaled
+integer convolution value $y$ is
+\[
+  \clip_{[-128,127]}\left(\RNE\left((g y+b)/128\right)\right)
+\]
+with ties to even. The late conditioning byte $b$ varies
+independently for each output channel and can be broadcast
+across spatial positions. Both programs use this reader.
+
+There are $k$ known filter banks with $O$ output channels each.
+Each bank has integer taps in $[-7,7]$. Partition the 128 input
+channels into groups. Each activation field is a signed byte
+computed from the codes in one window and one group, plus
+the scale of that window. Within this scope it can be any
+function and can be designed using all the known weights.
+Each matrix issue has 256 product slots. The assignment of
+fields to slots and the one linear spatial direction per issue
+are common to all banks. Each slot can use a different weight
+vector of length $O$ for each bank. We count issues in one
+invocation with one bank, without evaluating the others.
+For $k=1$ the compiler can specialize the entire program to
+the selected bank.
+
+For a group $G$ of $c$ channels stack all the output filters
+restricted to $G$ to form $A_G\in\mathbb Z^{kO\times9c}$.
+Rows index a bank and one of its outputs. Columns index a
+channel in $G$ and a spatial tap.
+
+\begin{theorem}\label{group}
+If every $A_G$ has column rank $9c$, any program as above
+producing the prescribed bytes for every input and conditioning
+byte requires at least ten matrix issues per strip on average.
+For even strip counts nine suffice with fields mixing two
+windows, still within one channel. The rank certificate requires
+$9c\le kO$. A failure of this dimension test alone does not
+imply a cheaper program.
+\end{theorem}
+
+\section{Why clipping does not destroy this certificate}
+
+\paragraph{A sparse set of probes.}
+For each target window and each group vary at most 22 scalar
+coordinates there in $[-6,6]$, leaving the rest zero. Compare
+two such assignments differing by one at a single coordinate.
+Assume their combined support has size at most 22. As in
+the scalar cut test of~\cite{window}, choose a step $s\in\{4,8\}$
+hiding that change. Outside the target window put $6s$ in
+\emph{one} channel at each spatial site and zero in the others.
+All other windows contain an outside site and select $s$.
+Their codes and scale are identical between the two images.
+The target stays at step one. The test can reach every probe
+from zero through such adjacent changes.
+
+It is necessary to identify the response at \emph{all} output
+positions, since the decoder can cancel signals through other
+strips. At any output at most nine marker values of magnitude at
+most 48 occur after restoring the scale. All other nonzero
+entries have restored magnitude at most eight, with at most
+22 of them. Thus for every tested bank
+\[
+                       |gy|\le 7(9\cdot48+22\cdot8)=4256 .
+\]
+This bound applies even when all input channels belong to one
+group.
+
+\paragraph{Two ties.}
+As $b$ takes the 256 consecutive signed byte values, $gy+b$
+hits exactly two integers congruent to 64 modulo 128. They
+are consecutive half ties of opposite rounding directions.
+Both are far from saturation. A strictly larger real candidate
+changes the code at the tie that rounds down. A strictly smaller
+one changes it at the tie that rounds up. Equality of final
+bytes therefore forces equality of the unscaled responses on
+every probe. This uses two tests per value, with the choice
+of tests permitted to vary across output positions.
+
+\paragraph{Recovering formal taps.}
+Subtract the two executions at these neighboring inputs.
+Only fields in the target window and group can change.
+Summing differences along a path from zero gives the response
+on that sparse input with fields centred at zero and the fine
+scale. Stack the resulting equations across banks and channels.
+The desired output for each position now has the form $A_G t$,
+where $t$ is the vector of the $9c$ input values at that
+position, extended by zeros for other strips.
+Apply a left inverse of $A_G$ to each output position.
+The result is the response to all formal unit taps of that
+group. The same inverse simply maps each slot's stacked weight
+vector to a new real vector. It leaves the spatial direction
+and bounded input field unchanged.
+
+Embed these vectors in disjoint formal tap coordinates for the
+different groups. Because each slot has exactly one assigned
+input group, no slot is copied. A centred field of that group
+vanishes on all other single-group probes. Hence we have the
+individual equations required by~\cite{sum} on the union of
+the sparse probe sets. This step does not assume the computed
+field is a linear function.
+
+\paragraph{Why 22 is sufficient.}
+Unit probes alone give the full response dimension
+$18\cdot128=9\cdot256$. In a hypothetical nine-issue basis,
+uniqueness makes each centred field linear on the probes.
+Its coefficients are integral from the unit tests and vanish
+outside its own group. If their absolute sum were at least 22,
+at most 22 coordinates would already have that sum or more.
+Testing the opposite signed inputs of magnitude six on those
+coordinates would require a diameter at least $12\cdot22=264$,
+greater than 255. Thus every coefficient sum is at most 21.
+The determinant argument of~\cite{pair} requires at least
+23 for one row. The individual obstruction follows even with
+unrestricted replacement weights. Applying~\cite{sum} proves
+the lower bound. The paired construction of~\cite{pair} uses
+only the original signed filters, independently per output
+channel, and has common input fields and directions.
+
+\section{A control that beats the bound by changing the model}
+
+Consider a single known bank with 128 output channels and allow
+an arbitrary free activation function of all channels in the
+window. It can compute every unscaled output $y$ itself. This
+is a serious omission if the model charges only matrix issues.
+Indeed $\abs{y}\le48384$. Compute
+\[
+  d_2=\RNE(y/16384),\qquad r=y-16384d_2,\qquad
+  d_1=\RNE(r/127),\qquad d_0=r-127d_1.
+\]
+Then $\abs{d_2}\le3$, $\abs{d_1}\le65$ and $\abs{d_0}\le63$.
+At one site, one issue can send $d_0+127d_1$ to each of 128
+output channels using two slots per channel with one-hot weight
+vectors scaled by 1 and 127. A second issue sends $d_2$ with
+unit weights and an output multiplier of 16384. Four sites take
+eight issues. All matrix operands fit, the late conditioning
+byte is still unknown and the result is exact.
+
+This control is a lower-bound counterexample, not a cheap
+implementation. It moves the entire convolution to the field
+generator. A useful comparison must either constrain the
+generator's inputs, require reuse across banks or price its work.
+The dimension condition in Theorem~\ref{group} locates a regime
+where even arbitrary computations on the allowed inputs cannot
+hide that work.
+
+\section{Application to archived decoder filters}
+
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/110bc537f7f997c5c034bc04ec9f4b8eb6e844ce/reports/statistics/2026-12-30-grouped-banks/README.md}{grouped filter comparison}
+uses ten frozen signed four-bit banks, five from SDXL and five
+from Stable Diffusion 1.5, with $O=128$. Each group consists of
+consecutive input channels in cyclic order. Each omission removes
+a different bank before stacking the other nine. All matrices
+tested have full column rank modulo 65521. A nonzero integer
+minor follows, hence full real column rank.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Known banks, channel access & Matrix shape & Tested & Full rank\\
+\midrule
+One SDXL bank, 14 channels & $128\times126$ & 640 & 640\\
+One SD 1.5 bank, 14 channels & $128\times126$ & 640 & 640\\
+Any nine banks, all channels & $1152\times1152$ & 10 & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every shorter interval is a subset of an independent interval.
+The first two rows thus certify any fixed partition into intervals
+of length at most fourteen, including a final short interval.
+One bank cannot supply the 135 columns needed at fifteen channels.
+For all channels, eight banks supply only 1024 rows.
+For this rank test the dimension limits are attained in both
+comparisons.
+
+The paired implementation remains unchanged. On the specified
+256 by 256 output graph the
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/754ed5097c857606b67fb6e1651cacab01a03404/reports/statistics/2026-12-30-conditioned-image/README.md}{service schedule}
+uses 154,874 model ticks. The lower bound of 163,840 local
+issues now applies under either certified access rule. This is
+a transfer of a proof to fixed integer weights using a designed
+activation and reader contract. The two sets of weights were
+already known. The replay exercised a synthetic signal, without
+measuring image quality or timing a deployed accelerator.
+
+\begin{thebibliography}{3}
+\bibitem{window} Core note 197, \emph{When overlapping quantized
+windows act as independent requests}. Marker construction
+and late conditioning.
+\bibitem{sum} Core note 196, \emph{When output sharing cannot
+replace input mixing}. Individual equations and the first excess
+issue.
+\bibitem{pair} Core note 193, \emph{When two requests fit a byte
+program that one cannot}. The activation determinant and paired
+program.
+\end{thebibliography}
+\end{document}

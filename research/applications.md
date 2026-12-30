@@ -8,6 +8,20 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Specializing the program to trained weights
+
+[Argument](results.md#how-many-trained-filters-can-replace-universal-tap-tests) ·
+[Prediction and exact ranks](https://github.com/Vokerlee/tensor-inference-experiments/blob/110bc537f7f997c5c034bc04ec9f4b8eb6e844ce/reports/statistics/2026-12-30-grouped-banks/README.md) ·
+[Service](#dynamic-scales-on-a-dense-conditioned-image)
+
+All 1,280 cyclic groups of fourteen input channels in ten W4 banks
+have rank 126. Any nine banks together attain rank 1,152. Thus the
+local-field comparison survives specialization with partitioned
+input access on each bank, or with all channels if the fields and
+spatial decoder remain fixed across nine banks. Both boundaries are
+sharp for this rank certificate. The weights were known, the graph
+was designed and model quality was not measured.
+
 ## Dynamic scales on a dense conditioned image
 
 [Quantizer criterion](results.md#when-overlapping-quantized-windows-act-as-independent-requests) ·
