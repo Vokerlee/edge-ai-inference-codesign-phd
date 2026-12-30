@@ -26,7 +26,7 @@ For the [threshold result](../../results.md#when-activation-accuracy-forces-a-co
 let P be the window peak in integer units. Each reconstructed
 activation must be within max(ρP, τ), with 1/7 ≤ ρ < 2/11.
 
-| Contract | What a local-field compiler can achieve |
+| Contract | What a fixed local-field compiler can achieve |
 |---|---|
 | τ below four | Exactly ten per strip on average for fixed local programs, even if the scale controller sees the entire image. Access to another coded window before multiplication permits nine. |
 | τ at least four | Nine suffice with local fields, a common step and vertically adjacent strips. A raw value of four can now become zero. |
@@ -38,6 +38,18 @@ and a [direct sum](../../results.md#when-output-sharing-cannot-replace-input-mix
 The [control](../../applications.md#trading-activation-error-for-access-to-a-second-window)
 changes which activations may be lost. It does not show comparable
 image quality or a timing improvement for a deployed network.
+
+## What changes when scale labels can select the program?
+
+The [dispatch theorem](../../results.md#how-scale-tags-can-replace-activation-access)
+uses the ten-issue program or an equal-step pair of vertical neighbors.
+At separation up to two, n rows in a column cost 10n − 2 floor(n/P)
+in the worst case. P is 7, 5, 3 or 2 as the floor crosses 1, 2 and 4.
+The [archived image](../../applications.md#a-scale-dispatcher-that-ties-on-the-archived-image)
+ties the paired count because its vertical labels never change.
+The stronger comparator can require 159,232 issues at the strictest
+floor but only 152,960 at a floor of two. The original 154,874-tick
+cold schedule proves an advantage against the first worst case alone.
 
 ## Which alternatives are being compared?
 

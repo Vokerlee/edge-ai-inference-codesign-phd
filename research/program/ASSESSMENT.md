@@ -58,17 +58,15 @@ certificate fixes the strip geometry.
 ## V2
 
 **Answer.** [One plan](COMPOSITION.md#joint-continuation-condition)
-links [accuracy](history/V2.md#v2-225), [scales](history/V2.md#v2-224), [work](history/V2.md#v2-223) and [links](history/V2.md#v2-222). [Error](history/V2.md#v2-221) limits [reuse](history/V2.md#v2-220).
-[Readers](history/V2.md#v2-219), [relaxation](history/V2.md#v2-218)
-and [routing](history/V2.md#v2-217) set recovery cost. [Broadcast](history/V2.md#v2-216)
-trades feeds for sums. [Late peaks](history/V2.md#v2-215) can force storage. [Pairs](history/V2.md#v2-214)
-change width at equal rank. [Haar](history/V2.md#v2-213) and
-[centering](history/V2.md#v2-212) price a shift.
-[Packets](history/V2.md#v2-211) certify scalar coding.
-[Pairs](history/V2.md#v2-209) can fail. [Codes](history/V2.md#v2-210)
-and [slack](history/V2.md#v2-208) constrain width.
+links a numerical requirement, what a window can distinguish, the
+products that fit and the delivery schedule. At fixed local access
+[activation error](history/V2.md#v2-225) can force
+[ten issues](history/V1.md#v1-076) against nine. A
+[scale dispatcher](history/V2.md#v2-226) can recover part or all
+of this difference without exchanging activation values. Its exact
+worst case depends on both permitted error and waiting distance.
 
-**Basis.** [Error under limited storage](../results.md#distortion-under-limited-early-memory),
+**Basis.** [Information loss](../results.md#distortion-under-limited-early-memory),
 [scale timing](../results.md#scale-choice-across-a-stream-boundary),
 [rank](../results.md#arithmetic-recovery) and
 [collective error](../results.md#collective-error) constrain the same
@@ -76,11 +74,13 @@ plan. [Storage and traffic](../results.md#storage-and-traffic-in-one-program)
 can be tight together. [Order](../results.md#precision-and-issue-order)
 and [deadlines](../results.md#one-output-deadline) can prevent it.
 See [Representation](SERIES.md#representation), [history](history/V2.md)
-and [design](derivations/graph-to-precision-design.md) for scope.
+and [design](derivations/graph-to-precision-design.md) for additional
+controls, including rounding, routing, late peaks and code support.
 
-**Missing.** Map-dependent programs.
+**Missing.** Match the last routing decision to cold service costs.
+The adaptive bound is exact for two programs only.
 
-**Reviewed through.** [V2-225](history/V2.md#v2-225).
+**Reviewed through.** [V2-226](history/V2.md#v2-226).
 
 ## V3
 

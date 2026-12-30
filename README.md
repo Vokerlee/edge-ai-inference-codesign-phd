@@ -14,7 +14,8 @@ links a [sharp error boundary](research/results.md#when-activation-accuracy-forc
 and [the best fixed local program](research/results.md#the-exact-cost-of-a-local-convolution-strip)
 to [trained filter checks](research/applications.md#specializing-the-program-to-trained-weights)
 and a [complete image schedule](research/applications.md#dynamic-scales-on-a-dense-conditioned-image).
-A different [raster decision](research/program/derivations/spatial-decision.md)
+A [scale dispatcher](research/applications.md#a-scale-dispatcher-that-ties-on-the-archived-image)
+can tie on the archived input. A different [raster decision](research/program/derivations/spatial-decision.md)
 asks whether to split returned sums. [A masked projection](research/applications.md#a-masked-addition-before-a-projection)
 shows why equal multiplication counts can require different returns.
 

@@ -18,6 +18,8 @@ and [complete schedule](history/V5.md#v5-053) delimit the application.
 The converse uses ordinary vector transformations and vertical pairing.
 [A compiler using extra products](../results.md#the-exact-cost-of-a-local-convolution-strip)
 closes the gap between the lower bound and feasible fixed local programs.
+[Dispatch on scale labels](history/V2.md#v2-226) can erase the gap on a
+particular image. Keep the worst-case and input-specific claims separate.
 [A projection without convolution](../results.md#when-a-channel-mask-costs-one-matrix-issue)
 isolates the role of bounded input fields at equal ordinary and block ranks.
 

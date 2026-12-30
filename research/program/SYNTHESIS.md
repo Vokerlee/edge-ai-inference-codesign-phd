@@ -22,6 +22,8 @@ and its deadline determine which alternative is sufficient.
 At fixed real rank and block count the [byte fields](../results.md#when-a-channel-mask-costs-one-matrix-issue)
 can still force a further return direction. The [local strip compiler](../results.md#the-exact-cost-of-a-local-convolution-strip)
 uses more products and fewer whole returns than a shared grid.
+[Conditional dispatch](../results.md#how-scale-tags-can-replace-activation-access)
+can also replace a data connection with a label comparison and waiting.
 
 ## What changes when the meeting point moves?
 
