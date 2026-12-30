@@ -13,7 +13,7 @@ retains the gain through delivery on independent requests.
 [Excess cost](../../../notes/core/extra-products-under-bounded-matrix-operands.pdf) ·
 [Byte construction](../../../notes/core/when-two-requests-fit-a-byte-program-that-one-cannot.pdf)
 
-**Limit.** Independent patches, same filter, integer input codes,
+**Limit.** For the base case, independent patches, same filter, integer input codes,
 exact convolution, linear reconstruction with common directions.
 For trained banks, keep individual activation features within one
 input channel. Changing the code requirement or input graph changes
@@ -72,6 +72,18 @@ contradicting the single-strip determinant. Each relation can pay
 for at most two of the required component dimensions. This gives
 one extra issue per strip. The argument permits real weight forms
 and only needs the activation obstruction.
+
+## Does the distinction survive a dense image?
+
+[Yes for a specified graph](../../applications.md#a-dense-image-and-one-late-conditioning-byte).
+Each sliding strip has its own activation step. To isolate one
+window, force the other windows to use a scale hiding a change
+of one fine integer value. Steps four and eight hide complementary
+changes. A late broadcast byte can expose each unit-tap output
+using the two ties next to zero. The [criterion](../../results.md#when-overlapping-quantized-windows-act-as-independent-requests)
+permits arbitrary local nonlinear fields and visible local scales.
+Its decoder cannot change with the whole map. The prepared-input
+schedule does not by itself establish the dense timing result.
 
 ## What carries over to known filters?
 

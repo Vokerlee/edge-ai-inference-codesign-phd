@@ -7,6 +7,20 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When overlapping quantized windows act as independent requests
+
+[Proof](../notes/core/when-overlapping-quantized-windows-act-as-independent-requests.pdf) · [TeX](../notes/core/when-overlapping-quantized-windows-act-as-independent-requests.tex) ·
+[Independent requests](#when-output-sharing-cannot-replace-input-mixing) · [Receiver](applications.md#a-dense-image-and-one-late-conditioning-byte)
+
+Force all windows outside a target to change scale by altering its
+complement. If some available scale hides each adjacent fine value
+change, arbitrary local functions are identified up to constants on
+the fine cube. Inclusion handles nested windows. A cut visible at
+every scale supplies a cancelling bit on an overlap. The converse
+uses monotone quantizers and locally visible scales. This is stronger
+than an affine rank test on the observations, but requires that the
+program work across scale maps.
+
 ## When output sharing cannot replace input mixing
 
 [Proof](../notes/core/when-output-sharing-cannot-replace-input-mixing.pdf) · [TeX](../notes/core/when-output-sharing-cannot-replace-input-mixing.tex) ·

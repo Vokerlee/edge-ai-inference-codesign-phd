@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can the [direct-sum penalty](../results.md#when-output-sharing-cannot-replace-input-mixing) hold for overlapping windows of one image with a nonlinear reader?
-- **Known.** Joint decoding cannot compensate for missing input mixing on independent requests. [Scale-dependent reuse](../results.md#how-local-quantization-changes-spatial-reuse) so far identifies linear dependencies. A competitor can use nonlinear local activation features.
-- **Next.** Seek an exact condition on window geometry, quantizer and visible metadata that separates arbitrary per-window functions. Require a final rounded observation or explain why it destroys identification. Test a rival with more metadata.
-- **Stop.** A fixed-scale map or a rank computation alone cannot certify this transfer. Delimit the program class before extrapolating the service result.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can the [dense conditioned graph](../applications.md#a-dense-image-and-one-late-conditioning-byte) beat the unrestricted local-field issue bound on the same memory and matrix paths?
+- **Known.** A scalar cut test transfers the direct-sum penalty to overlapping windows and clipped final bytes. [Prepared strips](../applications.md#serving-two-strips-through-the-sink) meet the deadline without the image addressing, scale selection, delayed metadata and final vector operation.
+- **Next.** Check one continuous image and all service assumptions changed by the proof. Charge the complete path including rereads, range selection, conversion, tags and output ordering. Compare with the local-field bound and identify any additional hardware.
+- **Stop.** A missed deadline withdraws the timing claim. A met deadline establishes the result only for this specified graph. Return to the defense questions before another application.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Joint decoding retains a penalty. | Overlapping inputs. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Input mixing can save issues. | Link scales to final codes. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Shared output has a limit. | More flexible control. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Scale cuts isolate windows. | Deliver the final graph. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Scale fit predicted, quality missed. | Compare final quality. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Known code, exact signed test. | Price the implementation. |
-| [V5 · Application](ASSESSMENT.md#v5) | Two cold paths work. | Establish practical demand. |
+| [V5 · Application](ASSESSMENT.md#v5) | Prepared strips work. | Charge dynamic quantization. |
 
 ## From a fixed issue count to a device choice
 
