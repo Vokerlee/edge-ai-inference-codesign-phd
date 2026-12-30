@@ -51,8 +51,8 @@ and [retiling](history/V1.md#v1-055) can reverse a claim based on
 one implementation. See [the controls](history/V1.md) for the other
 information, ordering and width results.
 
-**Missing.** The strip proof fixes tiling. The grid construction
-can exceed four bits even for four-bit source codes.
+**Missing.** The strip proof fixes tiling. The [grid width](history/V2.md#v2-228)
+uses independent weights and linear coding.
 
 **Reviewed through.** [V1-077](history/V1.md#v1-077).
 
@@ -66,8 +66,9 @@ products that fit and the delivery schedule. At fixed local access
 [scale dispatcher](history/V2.md#v2-226) can recover part or all
 of this difference without exchanging activation values. Its exact
 worst case depends on both permitted error and waiting distance.
-For [paired projections](history/V2.md#v2-227) source incidence
-and error determine which grouping links are indispensable.
+[Source incidence](history/V2.md#v2-227) and error determine
+grouping links. [Repeated updates](history/V1.md#v1-077) need
+[selectively wider fields](history/V2.md#v2-228) to pay off.
 
 **Basis.** [Information loss](../results.md#distortion-under-limited-early-memory),
 [scale timing](../results.md#scale-choice-across-a-stream-boundary),
@@ -80,10 +81,10 @@ See [Representation](SERIES.md#representation), [history](history/V2.md)
 and [design](derivations/graph-to-precision-design.md) for additional
 controls, including rounding, routing, late peaks and code support.
 
-**Missing.** The [strip schedule](history/V5.md#v5-054) covers two
-programs. A shared accumulator may beat disjoint grouping.
+**Missing.** Compare against recoding. The [strip schedule](history/V5.md#v5-054)
+has no counterpart yet for the grid.
 
-**Reviewed through.** [V2-227](history/V2.md#v2-227).
+**Reviewed through.** [V2-228](history/V2.md#v2-228).
 
 ## V3
 

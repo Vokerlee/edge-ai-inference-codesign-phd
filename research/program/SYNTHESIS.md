@@ -32,7 +32,10 @@ On a grid only a common maximum is forced. With three levels, a single
 missing link can lose the entire guaranteed saving.
 At two levels [a shared accumulator](../results.md#when-one-accumulator-beats-every-disjoint-pairing)
 can do better than disjoint pairs, with an exact price per extra write.
-The construction shares weights as well as activations.
+The construction shares weights as well as activations. It can fail
+with [four-bit fields](../results.md#the-activation-width-needed-to-benefit-from-shared-returns)
+even on a fully connected device. The proof gives the minimum
+[peak lane count](../applications.md#choosing-the-width-of-individual-matrix-slots) on a sparse alternative.
 
 ## What changes when the meeting point moves?
 

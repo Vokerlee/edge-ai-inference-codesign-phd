@@ -7,6 +7,27 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## The activation width needed to benefit from shared returns
+
+[Proof](../notes/core/the-activation-width-needed-to-benefit-from-shared-returns.pdf) · [TeX](../notes/core/the-activation-width-needed-to-benefit-from-shared-returns.tex) ·
+[Allocation example](applications.md#choosing-the-width-of-individual-matrix-slots) · [Routing control](results.md#when-one-accumulator-beats-every-disjoint-pairing)
+
+At two levels, two opposed stars with no equal diagonal force
+the independent issue count on an odd grid even with all links
+when every activation field has at most sixteen values. A four-bit
+integer linear form on the full weight box can only select one
+coordinate up to sign. Removing a return at each active leaf leaves
+a private and a common code to be combined. Their joint responses
+require at least nineteen values. Even two fields that must cancel
+at a second destination cannot do that work with sixteen.
+
+On the cyclic graph with 2b−1 links per row, guaranteeing b saved
+issues forces one correction with at least 24b+1 states per
+channel. The exact peak wide-lane count with free placement is
+ceil(2C/(m−2b+1)). This separates storing four-bit inputs, using
+four-bit products and widening a subset of slots. The bound fixes
+the receiver, weight domain, admissible step labels and locality.
+
 ## When one accumulator beats every disjoint pairing
 
 [Proof](../notes/core/when-one-accumulator-beats-every-disjoint-pairing.pdf) · [TeX](../notes/core/when-one-accumulator-beats-every-disjoint-pairing.tex) ·

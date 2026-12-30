@@ -63,6 +63,8 @@ archived image. Its worst case depends on how long data can wait.
 [Overlapping returns](history/V1.md#v1-077) improve on disjoint
 pairs at two scale levels on a grid. Independent central weights
 can eliminate the advantage even at matching steps.
+[Four-bit fields](history/V2.md#v2-228) can remove every saving.
+Both total wider uses and simultaneous lanes admit tight bounds.
 
 **Basis.** The [complete decision](derivations/mixing-strip-requests.md)
 links [weight access](history/V3.md#v3-040),
@@ -86,7 +88,7 @@ only after fixing their observable quantities and access constraints.
 a trained network. The paired schedule uses a particular reader.
 Earlier controls and reversals remain in the [history](history/V2.md).
 
-**Reopen when.** Another kernel, reader or deadline changes the pair test.
+**Reopen when.** New coding freedom, readers or physical placement change a width requirement.
 
 ## Service
 
