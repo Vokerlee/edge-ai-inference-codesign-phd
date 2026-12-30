@@ -62,6 +62,16 @@ The prediction establishes a change of decision under a stated
 criterion. It cannot certify typical quality. Any repair must
 account for the scores actually mixing the value errors.
 
+## Can a proof survive a vector operation?
+
+[Centering and dynamic scaling](history/V2.md#v2-212) distinguish
+two questions. The same worst-case endpoints can remain reachable
+for a fixed midpoint program. An optimal decoder can exploit
+the constraint on the sum of the rounded codes. Its matching
+lower bound requires indistinguishable states that both obey the
+preceding normalization. Channel signs relative to this constraint
+can decide the value of a side signal even at fixed singular values.
+
 ## What does one packet have to preserve?
 
 [Independent encoders](history/V2.md#v2-211) can limit the possible

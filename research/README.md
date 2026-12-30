@@ -9,6 +9,10 @@ are linked by the downstream operation. In a
 [one-byte comparison](applications.md#one-byte-before-a-difference)
 an extra bit can raise the error of a fixed partial computation.
 
+[A vector operation before the matrix](results.md#the-price-of-rounding-a-centered-activation)
+changes the feasible errors. [Two matched matrices](applications.md#one-sum-before-the-matrix)
+distinguish the effect of knowing one rounded sum.
+
 [A row mixture](results.md#when-a-mixture-of-output-rows-rules-out-bit-savings)
 can exclude savings relative to a uniform quantizer. [Matched row
 histograms](applications.md#choosing-precision-before-profiling) can still

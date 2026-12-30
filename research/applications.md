@@ -8,6 +8,40 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## One sum before the matrix
+
+[Minimax bound](results.md#the-price-of-rounding-a-centered-activation) ·
+[Construction](../notes/core/the-price-of-rounding-a-centered-activation.pdf) ·
+[Real-arithmetic comparison](../literature/papers/2024-ashkboos-slicegpt.md)
+
+Take a 256 by 256 matrix of ones with diagonal entries changed to
+minus one. Produce another by reversing every other column's sign.
+All entry magnitudes and singular values agree. The preceding
+vector operation centers, scales by the current peak and rounds
+to 256 odd levels between −255 and 255. Each matrix must match its
+own best maximum row error from four-bit prefixes with no fine sum.
+
+| Maximum error in doubled code units | Original | Reversed columns |
+|---|---:|---:|
+| Four-bit midpoints | 3,840 | 3,840 |
+| Best four-bit decoder without sum | 284 | 3,840 |
+| Best three-bit decoder without sum | 316 | 7,936 |
+| Best three-bit decoder with sum | 62 | 7,874 |
+
+A one-bit prefix per channel and an eight-bit fine sum suffice for
+the first matrix, with error at most 254. For the second, even
+three bits and that sum fail. The distinction concerns one specific
+statistic. A separately priced signed sum could expose the second
+matrix's common term. The construction proves a difference in
+required information, without a speed claim. Both matrices have
+cheap factorizations.
+
+This test uses a particular order of normalization, scaling and
+rounding. The [six trained projections](#six-trained-projections)
+used full byte inputs. The result transfers ordinary midpoint
+bounds to the stated centered domain only. It does not show
+that a checkpoint implements this order of operations.
+
 ## Choosing precision before profiling
 
 [Row mixture bounds](results.md#when-a-mixture-of-output-rows-rules-out-bit-savings) ·

@@ -65,6 +65,11 @@ sum is omitted, refining the rest can increase the worst final error.
 [A one-byte comparison](research/applications.md#one-byte-before-a-difference)
 identifies when changing weights or moving a sum changes the choice.
 
+[Centering before a matrix](research/results.md#the-price-of-rounding-a-centered-activation)
+does not force the sum of rounded inputs to vanish. An exact minimax
+test shows when sending the sum can replace activation bits and why
+the same statistic can fail on a matrix with the same singular values.
+
 [A test on the weights](research/results.md#when-a-mixture-of-output-rows-rules-out-bit-savings)
 can rule out unequal precision as a way to save storage while
 preserving every row's worst error. The test prices the supported

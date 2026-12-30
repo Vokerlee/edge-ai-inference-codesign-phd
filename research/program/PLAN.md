@@ -6,18 +6,18 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a guarantee derived for independent byte inputs survive a preceding normalization and a scale chosen from the current input?
-- **Known.** [Six trained projections](../applications.md#six-trained-projections) exclude a payload reduction on a full box. Prior [packet bounds](../results.md#when-a-common-reconstruction-costs-an-extra-bit) require simultaneous extremes.
-- **Next.** Characterize which extreme error directions a centered and dynamically scaled activation can still reach. Separate the guarantee for a fixed midpoint decoder from that for arbitrary decoders.
-- **Stop.** Give a transfer condition and an explicit failure boundary or withdraw the transfer. No inference sweep or fitted thresholds.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). What can an accelerator recover from grouped statistics of the discarded activation bits across all rows?
+- **Known.** [One exact sum](../results.md#the-price-of-rounding-a-centered-activation) helps only some row directions. A separate optimum for each row can demand incompatible groups.
+- **Next.** Derive a common limitation for all permutation-invariant residual statistics and a certificate against any partition into too few groups. Compare with supplying exact sums and price the retained information.
+- **Stop.** Require a restriction or construction that holds across partitions. Do not equate exact sums with arbitrary side messages.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Balancing rows can rule out bit savings. | Test trained weights. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Row incidence can make scalar coding optimal. | Test multiple trained readers. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Row prices exclude a payload change. | Check reachable activations. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Centering changes optimal recovery. | Price the shared statistic. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Row prices exclude a payload change. | Test a different information source. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
 | [V5 · Application](ASSESSMENT.md#v5) | Retiling can erase a correction gain. | Bound live service. |
 
