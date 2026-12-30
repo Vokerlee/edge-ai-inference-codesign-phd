@@ -72,6 +72,10 @@ exact repair. [In attention](../applications.md#one-correction-across-queries),
 the useful average may depend on scores observed after the input
 would normally be released. The correction's output size therefore
 does not determine the required input storage.
+[On the two blocks](history/V3.md#v3-035) using the actual head
+profiles removes most of the projected error energy. A uniform mean
+can increase error. The choice of observation matters even when
+both remedies add a single vector to every query.
 
 ## Which graph information is lost by counting pairs?
 

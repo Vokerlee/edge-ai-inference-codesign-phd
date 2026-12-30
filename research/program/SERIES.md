@@ -11,6 +11,7 @@ condition is necessary but does not itself give priority or authorize work.
 **Status.** consolidated
 
 **Conclusion.** [Shared repair](history/V1.md#v1-061) can require every source.
+[Score access](history/V3.md#v3-035) beats uniform means in two blocks.
 [Products](history/V1.md#v1-049) and [lanes](history/V2.md#v2-197) price side memory.
 [Reader directions](history/V2.md#v2-183) constrain replay.
 [Ordered responses](history/V2.md#v2-188) price approximate answers.

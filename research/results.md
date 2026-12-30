@@ -10,7 +10,7 @@ proofs for scrutiny. They do not certify publication priority.
 ## The price of repairing a shared error
 
 [Proof](../notes/core/the-price-of-repairing-a-shared-error.pdf) · [TeX](../notes/core/the-price-of-repairing-a-shared-error.tex) ·
-[Attention construction](applications.md#one-correction-across-queries) ·
+[Attention construction and paired controls](applications.md#one-correction-across-queries) ·
 [Earlier integer observation](#one-more-observation-of-the-value-matrix)
 
 For any fixed linear space of output corrections, the optimal

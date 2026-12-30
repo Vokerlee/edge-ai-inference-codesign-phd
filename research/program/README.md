@@ -14,7 +14,8 @@ sets a ceiling before implementation. The span of possible reader
 directions determines how much information must survive a late
 choice. [Attention](../applications.md#one-correction-across-queries)
 gives an example where a single correction can require the original
-tokens if their weights arrive late.
+tokens if their weights arrive late. [Two interventions](history/V3.md#v3-035)
+recover most of the squared error. Only one reduces decision changes.
 
 ### When do precision and data routing interact?
 

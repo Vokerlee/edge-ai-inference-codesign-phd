@@ -12,7 +12,8 @@ an extra bit can raise the error of a fixed partial computation.
 [The correction price](results.md#the-price-of-repairing-a-shared-error)
 distinguishes how much error can be removed from how much information
 must be retained. [An attention construction](applications.md#one-correction-across-queries)
-moves the exact product after token aggregation.
+moves the exact product after token aggregation. In two trained blocks
+it reduces output error more than centering the activations first.
 
 [Independent attention mixtures](results.md#value-delivery-through-attention)
 give an exact comparison on a larger domain. [Two TinyViT blocks](applications.md#value-delivery-in-the-final-attention-stage)

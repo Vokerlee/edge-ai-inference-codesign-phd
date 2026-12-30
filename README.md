@@ -68,7 +68,8 @@ identifies when changing weights or moving a sum changes the choice.
 [Shared corrections](research/results.md#the-price-of-repairing-a-shared-error)
 link output error to the time a graph choice becomes known.
 Even a single correction vector may require retaining every token
-when the reader is revealed late.
+when the reader is revealed late. [A TinyViT comparison](research/applications.md#one-correction-across-queries)
+shows why a reduction in output error can leave class disagreements unchanged.
 
 [On two trained attention blocks](research/applications.md#value-delivery-in-the-final-attention-stage)
 the preferred route changes after the output projection. That
