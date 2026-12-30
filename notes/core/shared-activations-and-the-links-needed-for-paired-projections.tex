@@ -1,0 +1,322 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{Shared activations and the links needed\\for paired projections}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+A pair of projections may be able to share arithmetic because both read the
+same vector. Quantizing the two inputs separately can destroy that
+opportunity. Conversely, overlaps \emph{elsewhere} in the graph may force a
+compatible pair. The graph of permitted pairs alone cannot distinguish
+these cases. We derive the optimal worst-case number of matrix issues in a
+local execution model, then turn the result around to size the set of
+permitted pairs. A link means permission to group two requests, without
+specifying a physical wire.
+
+\section{Two incidence structures}
+
+Let $V$ be the requests. Each request $v$ reads an ordered list of
+$m=2h+1\ge3$ distinct source vectors, with support $A_v$ and position
+$a(v,r)$ for $1\le r\le m$. Their union is $A$. Vector $x_a$ has $C\ge3$
+entries from $[-48,48]\cap\frac14\mathbb Z$. All entries can vary
+independently at the source. All references to the same entry see the
+same raw value. A simple undirected graph $G$ on $V$ permits pairs.
+For each edge $uv$ we require $|A_u\cap A_v|=1$. Other overlaps need not
+be enabled.
+
+\paragraph{Numerical contract.}
+The controller sees the raw input and selects one step $g_v\in\{1,2,4,8\}$
+per request. Write $\RNE$ for nearest integer with ties to even and
+$\clip$ for saturation. With $P_v=\max_{a\in A_v}\nin{x_a}$, require for
+every entry $x$ of that request
+\[
+ q_g(x)=\clip_{[-6,6]}(\RNE(x/g)),\qquad
+ |x-g_v q_{g_v}(x)|\le\max(\rho P_v,\tau),\qquad
+ \tfrac17\le\rho<\tfrac{2}{11},\quad \tfrac12\le\tau\le4 .
+\]
+This is a reconstruction constraint on activations. It does not bound
+task loss. All requests use the same integer matrices
+$W_r\in[-7,7]^{C\times O}$ with freely varying entries and $O\ge1$.
+For a late integer bias $b$ with arbitrary signed-byte entries, the
+required output is the componentwise signed byte
+\[
+ Y_v=\clip_{[-128,127]}\!\left(\RNE\!\left((g_v y_v+b)/128\right)\right),
+ \qquad y_v=\sum_{r=1}^m q_{g_v}(x_{a(v,r)})^\top W_r .
+\]
+
+\paragraph{Execution contract.}
+The entire step vector selects a partition into singletons and permitted
+pairs and a fixed program for each group. Neither decision can inspect
+residual values, weights or bias. Groups do not exchange returns.
+One issue produces one dot product per output column, with at most $2C$
+products. Each product has a signed-byte field computed by any function
+of \emph{one} member's coded input and a signed-byte linear form of the
+filter column. The member can differ by product. The output of an issue
+is distributed with one fixed real coefficient per group member.
+The linear combination feeds the specified scale, bias and byte reader.
+We count only issues. No limits on planning time, storage or delivery
+are implied.
+
+\section{Which steps can the input force?}
+
+Let $g_0$ be the largest allowed step at most $2\tau$. Index the steps
+from $g_0$ through 8 in increasing order by $1,\ldots,K$.
+The number $K$ decreases from four to one at $\tau=1,2,4$.
+For source labels $z_a\in\{1,\ldots,K\}$ define
+\[
+ c_v(z)=\max_{a\in A_v} z_a .
+\]
+\begin{lemma}
+A legal controller can remain within the patterns $c(z)$. Conversely
+every such pattern is forced on some inputs, with enough independent
+variations to test each coded coordinate at its own step.
+\end{lemma}
+\begin{proof}
+Choose the smallest step $g\ge g_0$ with $P_v\le7g$.
+It exists since $48\le56$. This monotone rule takes the maximum of
+the labels obtained separately on the source vectors. Rounding costs
+at most $g/2$ away from saturation. This is at most $\tau$ at the base,
+and less than $P_v/7$ after a step increase since $P_v>7g/2$.
+Clipping beyond $6g$ costs at most $P_v/7$.
+
+For the converse put two marker entries on each source, according to
+its assigned step, and set the rest initially to zero.
+\begin{center}
+\begin{tabular}{rccc}
+\toprule
+Step & Markers & Error at any finer step, at least &
+Error at any coarser step, at least\\
+\midrule
+1 & $(5,1)$  & --- & 1\\
+2 & $(11,2)$ & 5 & 2\\
+4 & $(22,4)$ & 10 & 4\\
+8 & $(48,0)$ & 24 & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each request the highest label gives the peak. For a highest step
+below 8 the error of a coarser step exceeds the tolerance, since
+$\tau<g_0$ and $\rho<2/11$. The peak excludes every finer step,
+including when 8 is highest. The legal rule above selects the forced step.
+
+For any coordinate, place that source's markers on two other entries.
+Change the test entry from $g/2$ to $g/2+1/4$ at the step $g$ of the
+request under test. Both raw values are below 5, so no peak or forced
+step changes. Only at $g$ does the code change, from zero to one.
+At finer steps the first value is an integer multiple and at coarser
+steps both values are below the first rounding boundary. Marker positions
+may differ between probes because the program is fixed throughout the
+forced pattern.
+\end{proof}
+
+\section{The cost of arbitrary programs within a group}
+
+Let $G[c]$ keep the vertices of $G$ and just the edges whose endpoints
+have equal labels. Let $\nu$ be maximum matching cardinality, the
+largest number of disjoint edges.
+\begin{theorem}
+The minimum worst-case number of issues over all legal controllers and
+programs in this model is
+\[
+ I_*=(h+1)|V|-\mu_K,\qquad
+ \mu_K=\min_{z\in\{1,\ldots,K\}^{A}}\nu(G[c(z)]) .
+\]
+\end{theorem}
+\begin{proof}
+A singleton uses $h+1$ issues by packing two positions per dot product.
+An equal-step pair uses $m$ issues. Denote the two coded inputs as row
+vectors $U_r,V_r$ by position and their common vector by $p=U_i=V_j$.
+For $i=j$ share $pW_i$ and pack the rest separately. For $i\ne j$
+choose $k\notin\{i,j\}$ and issue
+\[
+ D=(U_j-p)W_j+U_kW_k,\quad
+ E=(V_i-p)W_i+V_kW_k,\quad
+ F=pW_i+pW_j.
+\]
+Use $D+F$ and $E+F$ respectively and pack the remaining $m-3$
+positions per request in pairs. Differences fit signed bytes.
+Matching equal-step pairs after the controller of the lemma gives
+the upper bound.
+
+For the converse, fix a forced pattern and one output column.
+Take a filter with a single unit entry. Then $|g_v y_v|\le48$ in that
+column. The biases $64-g_vy_v$ and $-64-g_vy_v$ are both signed bytes.
+Both rounded outputs must be zero. The two closed intervals of valid
+pre-bias values intersect only at $g_vy_v$. Thus the reader identifies
+the exact pre-scale response to every unit filter. This argument uses
+two separate evaluations and needs no independent bias for each request.
+
+Consider the matrix of responses indexed by group member and unit
+filter. Each product slot can contribute only a scalar multiple of
+$d w^\top$, where $d$ is the issue's decoder direction and $w$ the
+coefficient vector of the weight form on the $mC$ filter coordinates.
+The lemma's differences must lie in the span of these fixed matrices.
+A singleton has $mC$ independent coordinate responses and needs
+$\lceil m/2\rceil=h+1$ issues. An equal-step pair has $(2m-1)C$
+independent responses. Each shared coordinate changes two distinct
+member entries together, and the supports of different probes are
+disjoint. This requires at least $m$ issues.
+
+For unequal steps, even the shared vector admits separate changes
+on the two members. All $2mC$ response coordinates are independent.
+Suppose $m$ issues sufficed. Every slot would be needed. For each
+member the probes changing only its codes can affect only its own
+fields, so its slots span at least its $mC$ coordinates. Equality of
+total capacity forces exactly $mC$ slots per member, spanning precisely
+its own coordinate space. Each nonzero slot is therefore confined to
+that member's decoder line. An issue has only one line, so it cannot
+mix the two sets. Full issues of $2C$ slots cannot partition $mC$ for
+odd $m$. Hence an unequal pair costs two singletons. Only disjoint
+equal-step edges can save one issue each. The adversary can force the
+pattern with the smallest matching.
+\end{proof}
+
+\section{A structural test without numerical search}
+
+For a source $a$, let $B_a=\{v:a\in A_v\}$ be its users.
+A candidate vector $c$ of labels is realizable by taking source maxima
+if and only if
+\[
+ c_v=\max_{a\in A_v}\min_{u\in B_a}c_u\quad\text{for all }v .
+\]
+Indeed each source label must be at most the minimum on its users.
+Assigning all these upper bounds cannot overshoot any request and
+reaches any attainable vector. At each threshold the formula retains
+the union of user sets wholly inside the upper level set. This is the
+incidence opening from mathematical morphology~\cite{morph}. Its role
+here is to restrict the adversary in a separate pairing graph.
+
+\paragraph{Independent layers.}
+One can lose all savings exactly when all requests can be exposed in
+at most $K$ stages. At a stage choose a set of sources. The newly
+exposed users, those reached for the first time, must form an independent
+set in $G$. To see necessity, expose sources by descending label.
+For sufficiency assign successive stages decreasing labels and give
+unused sources label one. Each request receives its first exposure
+label. No edge has equal labels at both ends.
+
+When $K\ge |V|$, repeatedly remove the remaining users of any single
+source whose residual user set is nonempty and independent. If the
+process finishes, the removal order gives the required stages. If it
+stalls on a nonempty set $R$, every source touching $R$ has a pair of
+adjacent users in $R$. A source of highest label among those touching
+$R$ forces an equal edge there for \emph{any} labelling. The outcome
+is therefore independent of the choices. With fewer labels the
+obstruction remains sufficient, but a long removal order alone no
+longer proves zero savings.
+
+\paragraph{Counting guaranteed pairs.}
+For bipartite $G$, $\mu_K$ is the fewest requests one must delete to
+make the independent-layer test succeed within $K$ stages, with sources
+restricted to the surviving users. For fixed labels, K\H{o}nig's
+theorem~\cite{konig} equates the matching size to the smallest vertex
+cover of equal edges. Removing the cover gives the stages. Conversely,
+extend a successful residual labelling to all sources, assigning
+arbitrary labels to those no longer used. Every equal edge touches a
+deleted request. Minimizing proves the claim.
+
+\section{Design consequence for two projections of a grid}
+
+Place one source vector at each site of an $m\times m$ grid. Project
+each row in column order and each column in row order. A link may join
+a row to a column. The possible step labels are exactly those with
+the same maximum on both sides. Necessity follows from the grid maximum.
+For sufficiency give every cell the smaller label of its row and column.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small}]
+\foreach \x/\q/\t in {0/A/{One level},4.75/B/{Two levels},9.5/C/{Three or more}}{
+  \node at (\x+1,0.65) {\t};
+  \foreach \i in {0,1,2}{
+    \node[draw,circle,inner sep=2pt] (a\q\i) at (\x+\i,0) {$r_{\i}$};
+    \node[draw,circle,inner sep=2pt] (b\q\i) at (\x+\i,-1.7) {$c_{\i}$};
+    \draw (a\q\i)--(b\q\i);
+  }
+}
+\draw (bB0)--(aB1) (bB1)--(aB2);
+\foreach \i in {0,1,2}{
+  \foreach \j in {0,1,2}{
+    \ifnum\i=\j\else\draw (aC\i)--(bC\j);\fi
+  }
+}
+\node at (1,-2.35) {3 links, 3 saved};
+\node at (5.75,-2.35) {5 links, 1 saved};
+\node at (10.5,-2.35) {9 links, 1 saved};
+\end{tikzpicture}
+
+\small Minimum link sets attaining the best guarantee on the $3\times3$
+grid. Each line allows a pair. Crossings have no operational meaning.
+\end{center}
+
+\begin{theorem}
+For one level $\mu_1=\nu(G)$. For two levels $\mu_2$ equals one if
+$G$ is connected on all $2m$ vertices, and zero otherwise. For three
+or more levels $\mu_K$ equals one if all $m^2$ links are present, and
+zero otherwise.
+\end{theorem}
+\begin{proof}
+One level permits every link. With at least two levels, put one row
+and all columns high, all other rows low. Every compatible link touches
+the high row, so at most one pair is guaranteed.
+
+For two levels, absence of an equal edge on a connected graph would
+give a proper two-colouring. The rows would all have one colour and
+the columns the other, contradicting equal maxima. For disconnected
+$G$, some row and column lie in different components. Orient the two
+colours in each component to make these two vertices high, including
+isolated vertices as needed. This gives equal maxima with no equal edge.
+
+For three or more levels a missing link permits label 3 on its two
+endpoints, 2 on every other row, and 1 on every other column.
+No allowed pair has equal labels. With every link present, a row
+and column attaining the common maximum always give a pair.
+\end{proof}
+
+A matching of $m$ links, a spanning tree of $2m-1$ links and the
+complete set of $m^2$ links are respectively minimal to achieve the
+best guarantees. For $m=3$ these reduce twelve singleton issues to
+nine, eleven and eleven. The last case shows why the most flexible
+grouping may be unattractive when measured against its cost.
+
+\paragraph{Same links, different outcome.}
+Keep the two-level path in the middle diagram. Replace the grid by
+one shared source per path edge and fill each request to three positions
+with distinct private sources. Every adjacent pair still shares one
+vector. Now the private sources can force either label independently
+with all shared sources low. Alternating the labels removes every saving.
+Thus even knowing the overlap on \emph{each permitted pair} is insufficient.
+
+\paragraph{Scope.}
+This bound concerns grouped issue counts with a byte reader and fixed
+response within a step pattern. It does not cover payload-dependent
+programs, transfers between groups, or a program combining more than two
+requests. The source markers certify a worst case, without estimating
+its frequency on trained networks. No throughput gain follows until
+scale acquisition, data movement and return distribution are costed.
+
+\begin{thebibliography}{2}
+\bibitem{morph}
+V. Bino Sebastian, A. Unnikrishnan, K. Balakrishnan and P. B. Ramkumar.
+\emph{Morphological filtering on hypergraphs}, Sec.~4, 2014.
+\href{https://arxiv.org/abs/1402.4258}{arXiv:1402.4258}.
+\bibitem{konig}
+D. K\H{o}nig. \emph{Graphs and matrices}, 1931.
+\href{https://arxiv.org/abs/2009.03780}{English translation by
+G. Sz\'arnyas}, 2020.
+\end{thebibliography}
+\end{document}

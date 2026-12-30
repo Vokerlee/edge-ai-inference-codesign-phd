@@ -21,6 +21,8 @@ closes the gap between the lower bound and feasible fixed local programs.
 [Dispatch on scale labels](history/V2.md#v2-226) can erase the gap on a
 particular image. [Raw retention](history/V5.md#v5-054) and weight
 placement can meet the stronger worst-case deadline.
+On [graphs of projections](history/V2.md#v2-227) a change in permitted
+error can change the necessary pairing links from a tree to every edge.
 [A projection without convolution](../results.md#when-a-channel-mask-costs-one-matrix-issue)
 isolates the role of bounded input fields at equal ordinary and block ranks.
 

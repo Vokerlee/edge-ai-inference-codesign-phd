@@ -8,6 +8,25 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## A path with two different pairing guarantees
+
+[Graph theorem](results.md#shared-activations-and-the-links-needed-for-paired-projections)
+
+Project all rows and columns of an odd m by m grid with tied weights.
+At one scale a matching of m links attains the best saving of m issues.
+At two available levels a spanning tree suffices to guarantee one.
+With three or more, every one of the m² links is necessary to guarantee
+even that one. Losing one link lets the highest row and column miss
+each other. These are permissions to group work, without a physical
+interconnect cost.
+
+For m = 3 a five-link path forces eleven issues instead of twelve at
+two levels. Keep that path and one shared vector per enabled pair,
+but give each request its own remaining vectors. The private peaks
+can alternate the labels, forcing twelve. Overlaps beyond enabled
+edges matter. A running accumulator shared across groups is outside
+this comparison.
+
 ## Supplying weights on raw reuse ticks
 
 [Preload theorem](results.md#when-retaining-activations-can-hide-weight-delivery) ·

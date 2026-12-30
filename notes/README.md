@@ -178,6 +178,7 @@ Step 200 gives two projections with the same tensor rank and block count but dif
 Step 201 closes the strip comparison at ten local returns against nine with paired inputs. Extra products make the local program fit.
 Step 202 derives the exact worst case for a scale dispatcher. The archived image admits all pairs and cannot show a gap against this control.
 Step 203 uses early raw hits to size a second weight bank. Splitting addresses can instead remove one of three weight records.
+Step 204 derives the links needed to guarantee compatible pairs from the users of each activation and the permitted error.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -469,6 +470,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 201. [The exact cost of a local convolution strip](core/the-exact-cost-of-a-local-convolution-strip.pdf) · [TeX](core/the-exact-cost-of-a-local-convolution-strip.tex) | Choose interpolation points by row, align the denominators and split one large operand inside a whole return. The best local issue count holds through signed INT4. |
 | 202. [How scale tags can replace activation access](core/how-scale-tags-can-replace-activation-access.pdf) · [TeX](core/how-scale-tags-can-replace-activation-access.tex) | A sliding maximum forces repeated labels. Optimal equal-step pairing turns the accuracy floor and waiting distance into a worst-case issue count for two programs. |
 | 203. [When retaining activations can hide weight delivery](core/when-retaining-activations-can-hide-weight-delivery.pdf) · [TeX](core/when-retaining-activations-can-hide-weight-delivery.tex) | A prefix bound and a chain of writes give the exact preload delay. Half addresses and direct forwarding can change the bank requirement. |
+| 204. [Shared activations and the links needed for paired projections](core/shared-activations-and-the-links-needed-for-paired-projections.pdf) · [TeX](core/shared-activations-and-the-links-needed-for-paired-projections.tex) | An exact grouped issue count, an independent-layer criterion and a change from a spanning tree to all links. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

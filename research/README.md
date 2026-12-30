@@ -24,6 +24,9 @@ Start with [the exact local cost](results.md#the-exact-cost-of-a-local-convoluti
 or [the complete path](applications.md#dynamic-scales-on-a-dense-conditioned-image).
 [Weight delivery](applications.md#supplying-weights-on-raw-reuse-ticks)
 addresses the stronger control.
+[Shared sources](results.md#shared-activations-and-the-links-needed-for-paired-projections)
+allow a design test beyond strips. Equal permitted links can give
+[different guarantees](applications.md#a-path-with-two-different-pairing-guarantees).
 
 [Tiling](results.md#the-exact-tiling-cost-of-two-changing-activation-scales)
 prices a change of activation scale when the receiver adds partial vectors.

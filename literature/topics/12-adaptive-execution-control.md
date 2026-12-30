@@ -89,6 +89,8 @@ integer range of every early operand and every correction.
 
 [Adjustable robust optimization](../papers/2004-ben-tal-adjustable-robust.md) already distinguishes decision timing and studies static/adjustable equivalence.
 
+[Incidence maps](../papers/2014-sebastian-morphological-filtering.md) test which upper level sets can be unions of source users. A separate pairing graph determines whether simultaneous high labels can save work.
+
 [Hypergraph morphology](../papers/2014-sebastian-hypergraph-morphology.md) supplies an existing incidence/adjunction framework; a numerical range-summary application must separately justify arithmetic, retained information, acquisition and service.
 
 [Knowledge compilation](../papers/2002-darwiche-knowledge-compilation-map.md) already organizes prepared representations by succinctness, supported queries and transformations; distinguish representation existence, construction cost and native query service.
