@@ -156,6 +156,28 @@ issues per tile. The dispersed case needs at most four ordinary
 issues per tile. These are counts in the shared-direction model.
 No latency, trained accuracy or unrestricted routing follows.
 
+## Wrapped words and final codes
+
+[Proof](../notes/core/from-final-codes-to-matrix-issues-with-wraparound.pdf) · [TeX](../notes/core/from-final-codes-to-matrix-issues-with-wraparound.tex) ·
+[Real test](#when-final-codes-identify-a-row) · [Panel](#equal-activation-panels) ·
+[Filter checks](applications.md#retiled-spatial-service)
+
+If the only observable is a rounded code, an alternative program
+could use overflow deliberately. Use the three reachable ties of
+the residual and an integer kernel basis. An additional input one
+unit above the middle numerator excludes a modular alias when the
+modulus divided by its gcd with the rounding step is at least that
+step. A smaller stride admits a counterexample on the witness set.
+
+To count issues after this identification, use a tap determinant
+to probe the response without dividing by the determinant. Retain
+enough low bits to separate each pair of target directions. The
+ordinary lower bound of ceil(163N/6) survives both modulus 65535
+and binary wraparound with at least 16 bits, including 32-bit sums
+on the selected banks. The reconstruction must be affine modulo
+the word before decoding, with a fixed skip and final rounding.
+A change of modulus between stages can break this premise.
+
 ## Equal activation panels
 
 [Proof](../notes/core/two-destinations-on-the-same-activation-panel.pdf) · [TeX](../notes/core/two-destinations-on-the-same-activation-panel.tex) ·
@@ -176,8 +198,9 @@ Next charge a shared direction when a product must reach an output
 space incompatible with its partner. A connected component argument
 accounts for repetitions and charges at least another 16N/3 slots.
 The proof also gives the transfer conditions for a trained bank.
-Changing the forms, sharing raw pixels, using a purely modular
-identity or allowing final error requires a separate argument.
+[Wrapped arithmetic](#wrapped-words-and-final-codes) has a separate
+proof. Changing the forms, sharing raw pixels or allowing final
+error still requires a separate argument.
 
 ## Input variations after fusion
 

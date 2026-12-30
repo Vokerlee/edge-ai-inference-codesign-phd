@@ -200,9 +200,18 @@ Counting products alone gives only 49N slots against the available
 forces at least 16N/3 additional slots including wasted capacity.
 At 12288 blocks this is 333824 ordinary issues even with free
 routing and storage. The [cold path](../../applications.md#retiled-spatial-service)
-fits below this floor if both clocks are equal. It evaluates a
-real identity through residues. A purely modular competitor need
-not have such an identity.
+fits below this floor if both clocks are equal.
+
+## Giving both paths word arithmetic
+
+[The word proof](../../results.md#wrapped-words-and-final-codes)
+allows the ordinary path to exploit overflow. Check the integer
+kernel witnesses, the stride of indistinguishable slopes and a
+tap minor across outputs. Modulo 65535 use the prime factor 257.
+For binary wraparound through 32-bit words it suffices to keep
+16 low bits and track losses through successive projections.
+All ten banks pass both tests for the specified receiver. The
+same lower bound still assumes two slots per input channel.
 
 ## Decision
 

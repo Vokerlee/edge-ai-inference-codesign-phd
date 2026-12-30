@@ -37,6 +37,14 @@ blocks. The ordinary lower bound becomes 333824 issues, leaving 3818
 ticks if clocks are equal. Neither ordinary class contains the other.
 These two margins cannot be added.
 
+[The modular test](results.md#wrapped-words-and-final-codes)
+uses the archived tap minor across output channels at input channel
+zero. For all ten banks it survives reduction modulo 257, and its
+binary valuation is at most three. Thus the same-panel lower bound
+also allows affine 32-bit wraparound before the signed decode.
+Eight banks admit the split byte operands. The other two have
+activation peak 16 and remain outside the construction.
+
 ## Tolerance at the residual output
 
 [Rank test](results.md#tolerant-filter-rank) ·

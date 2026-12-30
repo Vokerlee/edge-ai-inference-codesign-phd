@@ -44,8 +44,14 @@ reach compatible output directions on the same issue. Arbitrary
 pairing, cancellation and mixing between independent blocks
 still cost at least ceil(163N/6) ordinary issues on this panel.
 The two-output construction takes 26N. This isolates an interface
-effect at fixed preparation. A different panel, modular-only
-programs and shared pixels remain separate questions.
+effect at fixed preparation.
+
+[Wraparound](../results.md#wrapped-words-and-final-codes) need not
+restore the tie. Reachable codes identify the row modulo the word.
+A determinant on the filter bank controls the precision left after
+isolating its inputs. This carries the count to binary and odd
+residues under explicit tests. Flexible channel packing, new forms
+and shared pixels remain separate questions.
 
 ## Which costs can share a budget?
 

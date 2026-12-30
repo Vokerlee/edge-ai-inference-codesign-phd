@@ -21,6 +21,8 @@ preserve a small cold margin in the model.
 alternative lower bound without requiring exact intermediate results.
 [Matching the activation panel](results.md#equal-activation-panels)
 isolates the effect of sending both products to a common destination.
+[Wrapped sums](results.md#wrapped-words-and-final-codes) connect
+the last rounding operation to the number of usable return bits.
 [Receiver alignment](results.md#tolerant-filter-rank) can decide
 which spatial directions survive a final tolerance even when
 the spectra of the individual channels agree. A [forest of input sites](results.md#position-dependent-affine-programs)
