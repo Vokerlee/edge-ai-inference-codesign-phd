@@ -16,7 +16,9 @@ When [the peak is late](../results.md#when-a-late-peak-forces-activation-storage
 even the error limit alone can require most of the original information.
 [Changing the representation](../results.md#trading-scale-bits-for-one-pass-activation-storage)
 removes that requirement. The graph decides whether a second scale
-also requires a second reduction.
+also requires a second reduction under separate decoding. A
+[joint decoder](../results.md#joint-returns-for-independently-scaled-matrix-inputs)
+can replace six separate sums by four, with a matching lower bound.
 
 ### Can the range proof yield a short decoder?
 

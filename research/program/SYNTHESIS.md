@@ -32,7 +32,9 @@ can force near-raw storage for independently decoded triples on a common
 odd grid. A small allowance permits coarser streaming records. At the
 original tolerance [two alternatives](history/V5.md#v5-047) can fit the
 same 90 bytes. Splitting the peak uses less temporary state but can
-force a second result on rows crossing the split.
+force a second result on rows crossing the split. [Shared decoding](history/V4.md#v4-038)
+reduces six sums to four in one family. Three can still fail, even after
+changing the weights. A relaxed output tolerance can reverse that decision.
 
 ## When can the decoder avoid a table?
 

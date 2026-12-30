@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V4** · [Originality](ASSESSMENT.md#v4). When does an extra reduction really require an extra interface?
-- **Known.** [The packet comparison](../results.md#trading-scale-bits-for-one-pass-activation-storage) separates individual row answers on a narrow fixed-weight dot product. The device might fold scales, change weights, widen operands or share answers.
-- **Next.** Compare against existing vector scaling and integer folding. Seek the boundary between software recoding, in-array work and a separate return, under a fixed receiver contract. Use a stronger control before selecting an application.
-- **Stop.** A cheaper ordinary implementation withdraws the corresponding hardware argument. A restricted exclusion must identify the alternative that remains.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can joint decoding still fail after replacing designed columns with a trained projection?
+- **Known.** [A whole-matrix count](../results.md#joint-returns-for-independently-scaled-matrix-inputs) rules out three results and attains four on repeated directions. That alone says little about a trained reader.
+- **Next.** Freeze an operator-domain prediction for the trained SDXL RGB convolution. Test modular columns and independent triples, with a matching common-peak control and constructive upper bound. Account for legal retiling and for the output tolerance.
+- **Stop.** Preserve any failed certificate. No extra variants to rescue a miss. Distinguish the need for additional integer results from any need for extra issues.
 
 ## Questions for the defense
 
@@ -17,8 +17,8 @@
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Precision and prefix state trade off. | Bound downstream utility. |
 | [V2 · Unity](ASSESSMENT.md#v2) | One-pass replacement fits. | Test a mixed receiver. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | All six exact-sum records overflow. | Test a constructive prediction. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Separate row results may be needed. | Compare scale folding. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Repeated directions admit a tight count. | Test the trained reader. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Four joint returns can replace six. | Check transfer. |
 | [V5 · Application](ASSESSMENT.md#v5) | Graph cuts can price two scales. | Validate full service. |
 
 ## From a fixed issue count to a device choice

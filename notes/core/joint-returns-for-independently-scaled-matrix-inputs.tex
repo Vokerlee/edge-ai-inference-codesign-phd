@@ -1,0 +1,284 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{Joint returns for independently scaled matrix inputs\\
+\large When three ordinary reductions fail and four replace six}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Splitting the peak of an activation packet can reduce temporary storage,
+but a matrix row may then need two partial results~\cite{packet}.
+A compiler can change the operands and share results across rows.
+Does this eliminate the extra information? We allow the entire vector
+of returned integers to be decoded jointly. A repetition of the same
+weights will support a cheap construction, but the lower bound will
+hold even if none of these weights is retained in the implementation.
+
+\section{Count the answers of the whole matrix}
+
+Fix the weight matrix and public group peaks $P_g$. In group $g$ a
+decoded scalar is $P_g(2k_i-11)/12$ with $k_i\in\{0,\ldots,11\}$.
+The target is the exact vector
+\[
+ y=\frac1{12}\sum_g P_g W_g(2k_g-11\mathbf 1).
+\]
+Here $W_g$ consists of the columns reading group $g$ and $k_g$ is its
+digit vector. A controller can request $r$ integer reductions. Each
+returns the sum of at most $K$ signed byte products. All requests may
+be redesigned, and the decoder knows the public description and
+sees all returned sums. It has no other activation-dependent channel.
+Any data-dependent selection of visible indices, offsets, timing or
+metadata has to be counted. A fixed number of returns is assumed.
+
+\begin{theorem}
+Let $\mathcal Y$ be the set of attainable $y$ at fixed public data.
+If the decoder receives $b$ further bits, exact evaluation requires
+\begin{equation}
+ |\mathcal Y|\le 2^b C(K)^r,\qquad C(K)=1+32640K.
+ \label{eq:count}
+\end{equation}
+The same bound holds with $|\mathcal Y|$ replaced by the size of any
+subset with pairwise maximum-norm distances greater than twice the
+allowed absolute error.
+\end{theorem}
+
+\begin{proof}
+A signed byte product lies between $-128\cdot127$ and $128^2$.
+The inclusive integer range of a sum thus has $C(K)$ elements.
+Multiplication of the numbers of possible outcomes bounds the full
+transcript, also for adaptive requests. Two answers requiring distinct
+reconstructions cannot share a transcript.
+\end{proof}
+
+A signed 32-bit accumulator therefore need not communicate 32
+independent bits. When a fixed total of $L$ products may be retiled
+over $r>0$ returns, the bound is at most
+$2^b(1+32640L/r)^r$ by the arithmetic-geometric mean inequality for
+fixed lengths. If lengths are adaptive with a hard path budget, the
+same maximum follows by induction on the transcript tree: spend
+$k$ products at its root and grant every child the entire remaining
+budget $L-k$. Choosing a length by a hidden data-dependent message
+outside that tree would violate the channel assumption.
+
+\section{An exact four-return family}
+
+Let $W=[W_0\ W_1]$ have three rows and two equal blocks of 96 columns.
+In each block put 31 copies of each column of $7H$ and one copy of
+each column of $R$, with
+\[
+ H=\begin{pmatrix}1&1&-1\\1&-1&1\\1&-1&-1\end{pmatrix},
+ \qquad
+ R=\begin{pmatrix}1&1&1\\1&2&1\\1&1&2\end{pmatrix}.
+\]
+All 576 weights are nonzero and fit signed four-bit storage. The
+group peaks are $P_0=32766$ and $P_1=32767$. Every digit is attainable
+from signed 16-bit integers by rounding its reconstruction to the
+nearest integer and quantizing back. In each group fix one copy of
+each repeated direction at the positive peak, leaving 30 free copies
+per direction. The public peaks are now fixed correctly for every
+combination of the remaining entries.
+
+\begin{theorem}
+At $K=256$ the minimum number of ordinary returns is four. Three
+remain insufficient even with one extra bit or an absolute error
+strictly below $1/12$ per answer coordinate. Four suffice for exact
+recovery for all digits and any public peaks.
+\end{theorem}
+
+\begin{proof}[Lower bound]
+In each group, up to a known shift and a factor of two, attainable
+vectors include
+\[
+ 7Hs+Ru,\qquad
+ s\in\{0,\ldots,330\}^3,\quad
+ u\in\{0,\ldots,6\}\times\{0,\ldots,11\}^2 .
+\]
+Each $s_i$ is a sum of 30 digits and every integer in its range is
+possible. To check injectivity, equality implies $R\Delta u$ is
+divisible componentwise by seven. As $\det R=1$, write
+$\Delta u=7v$, where $v_1=0$ and $v_2,v_3\in\{-1,0,1\}$.
+Now $Rv=-H\Delta s$ has all coordinates of equal parity because all
+entries of $H$ are odd. Subtracting the first coordinate of $Rv$
+from the other two forces $v_2$ and $v_3$ even. Hence $v=0$ and
+$\Delta s=0$ since $\det H=4$.
+
+Thus each group admits at least $D=331^3\cdot7\cdot12^2$ distinct
+vectors of odd weighted sums. The two peaks are coprime. A collision
+after scaling would force each change of the first group's odd sum
+to be a multiple of 32767. Its magnitude is at most
+$22\cdot96\cdot7<32767$. The two group contributions are therefore
+independently distinguishable. In particular
+\[
+ |\mathcal Y|\ge D^2>2(8355841)^3=2C(256)^3 .
+\]
+All differences are multiples of $2/12$ since the multipliers are odd.
+This also gives the stated tolerance. The counting argument applies
+even to nonlinear recoding that mixes both groups and all three rows.
+\end{proof}
+
+\begin{proof}[Construction]
+Let $A_i,B_i$ be the sums of all 31 digits of direction $i$ in the
+two groups, with $i=0,1,2$ and $0\le A_i,B_i\le341$. Write $a_i,b_i$
+for the single digits on the columns of $R$. Split $a_i=\ell_i+6h_i$,
+where $0\le\ell_i<6$ and $h_i\in\{0,1\}$. Request
+\begin{align*}
+ T_i &= \ell_i+6A_i+2112B_i,\qquad i=0,1,2,\\
+ T_3 &=h_0+2h_1+4h_2+8b_0+96b_1+1152b_2 .
+\end{align*}
+No vector pre-sums are needed. The following entries specify a single
+shared byte input. Each listed weight goes only to the indicated
+return. Other weights are zero.
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Source & Input byte & Weight & Destination\\
+\midrule
+Each digit $k$ of $A_i$ & $k$ & 6 & $T_i$\\
+Each digit $k$ of $B_i$ & $22k-121$ & 96 & $T_i$\\
+Low part of $a_i$ & $\ell_i$ & 1 & $T_i$\\
+High part of $a_i$ & $h_i$ & $2^i$ & $T_3$\\
+$b_0$ & $b_0$ & 8 & $T_3$\\
+$b_1$ & $b_1$ & 96 & $T_3$\\
+$b_2$ & $12b_2-66$ & 96 & $T_3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Add the fixed offsets $31\cdot121\cdot96$ to the first three sums
+and $66\cdot96$ to the last. This uses $186+6+3=195$ input bytes.
+Since $6\cdot341+5<2112$, the quotient by 2112 gives $B_i$ and the
+remainder gives $A_i,\ell_i$ by division by six. The bottom three bits
+of $T_3$ give the $h_i$ and its quotient by eight has the $b_i$ as
+radix-12 digits. The first unscaled vector is now
+$7H(2A-341\mathbf1)+R(2a-11\mathbf1)$, and the second uses $B,b$.
+Use the public peaks to combine them.
+\end{proof}
+
+\section{When the fourth result is unnecessary}
+
+\paragraph{Exact scale folding.}
+If the peaks are $P_g=p m_g$ with positive integers $m_g\le23$,
+the signed bytes $m_g k_i-128$ suffice. One ordinary reduction gives
+each row before a factor $2p/12$ and a known correction
+$p\sum_i w_i(256-11m_{g(i)})/12$, with $g(i)$ the group of entry $i$.
+The bound $23=\lfloor255/11\rfloor$ uses the entire byte span.
+This is a shifted-code instance of the operand expansion in~\cite{two}.
+Allowing an integer weight multiplier can extend its range.
+It is a sufficient condition for three returns, not a converse for
+the joint decoder.
+
+\paragraph{An output tolerance can reverse the decision.}
+With the two close peaks above, simply use their mean for both groups.
+Each row then needs a single ordinary dot and the signed offset.
+The change relative to exact decoding is at most
+\[
+  \frac{11}{24}|P_0-P_1| \sum_i |w_i|.
+\]
+For these two peaks this is at most $1/(2\cdot32766)$ of the natural
+row envelope $(11/12)\sum_i P_{g(i)}|w_i|$.
+A tolerance of that size relative to the envelope already makes
+three sufficient here. The ratio is not a bound relative to a
+possibly cancelling row output.
+
+The exact separation is also possible at very different peaks.
+Keep $P_1=32767$ and set $P_0=12$. All twelve levels of the first
+group are then integers, and the same coprimality argument applies.
+In either case selecting a new quantizer before committing to the
+packet is a different option. Likewise, if a matrix has full column
+rank, a decoder with unrestricted computation can invert its unscaled
+row results to recover the input digits. The per-row penalty cannot
+simply be summed over rows.
+
+\section{Transfer to other weight matrices}
+
+Here is a certificate that uses neither the repeated directions nor
+a separate decoder per row. Use positive public peaks and vary digits
+independently after fixing one peak anchor per group. Multiplying the
+output by six and removing the constant part reduces the question to
+counting possible sums of columns times digits.
+
+\paragraph{Separate some groups by residues.}
+Choose an integer radix $p\le12$, $p\ge2$, and a positive depth $s$.
+Suppose one selected group at each depth $j=0,\ldots,s-1$ has peak
+$p^s-p^j$ and $d$ free columns forming a $d$-by-$d$ matrix with
+determinant coprime to $p$, where $d$ is the output dimension.
+Use only digits $0,\ldots,p-1$ on these columns. Other variable
+groups have peak $p^s$. All selected digits must be attainable.
+Reduction modulo $p$ determines the digits at depth zero. Subtract
+their contribution and divide by $p$. Repeating determines the other
+selected digits. Consequently the selected groups multiply the
+number of answers of the remaining groups by $p^{sd}$. Different
+choices of nonzero peaks or available columns need a new test.
+
+\paragraph{Count the remaining sums.}
+Let $V$ be the list of remaining free columns, with each digit ranging
+over $0,\ldots,11$. The following lower bound uses ordinary linear
+independence and includes the empty set:
+\[
+ \left|\left\{\sum_i v_i k_i:0\le k_i\le11,\ k_i\in\mathbb Z\right\}\right|
+ \ \ge\ \sum_{I\ {\rm independent\ in}\ V}11^{|I|}.
+\]
+To see this, delete one nonzero column $v$. In every occupied line
+parallel to $v$ the addition of $\{0,v,\ldots,11v\}$ increases the
+count by at least 11, by adding to the last point. The number of
+lines is the count in the quotient by the span of $v$. Induct on
+the list length for both counts. Independent sets omitting $v$
+give the deletion term. Those containing $v$ are obtained by adjoining
+it to independent sets of projected columns. Zero columns can be
+ignored. This elementary bound does not require full independence of
+all columns.
+
+Together these two counts can test~\eqref{eq:count} without running
+a network. For example $p=12$, $s=4$ and $d=3$ give four special
+peaks from 19008 to 20735, with 20736 on all remaining groups.
+Pair each special group with an ordinary group. Every pair now has
+the same overall peak. For $D_3$ independent triples of remaining
+columns, the number of answers is at least
+$20736^3\cdot11^3D_3$. The criterion concerns the full operator domain,
+not the probability of those inputs in a trained graph.
+
+\section{What the comparison establishes}
+
+Per-vector scaled arithmetic and explicit rescaling of partial sums
+are established~\cite{vs}. Integer factors under a common activation
+scale~\cite{rrq}, folding group factors into prepared weight
+bytes~\cite{weight} and low-bit arithmetic packing~\cite{pack} provide
+important controls. We use these mechanisms as alternatives. The
+result above couples a joint answer count to an attainable number of
+ordinary sums, with the same original decoded values on both sides.
+
+Four sums can occupy four of 128 output columns in one issue if the
+195 input bytes and transformed weights are available. Six direct
+sums may also fit. Decoding the four requires digit extraction,
+fixed linear combinations, two scales and final accumulation.
+Repeated columns also admit a separate vector pre-aggregation.
+A specialized path that scales each partial sum before delivering
+the three combined results changes the allowed response. None of the
+counts alone establishes a throughput gain, an area advantage or a
+need to change the array. Their role is to decide which alternatives
+must still be scheduled.
+
+\small
+\begin{thebibliography}{6}
+\bibitem{packet} \textit{Trading scale bits for one-pass activation storage}.
+Core note 171. Two-peak control and row-wise cuts.
+\bibitem{two} \textit{Two activation scales on one integer dot product}.
+Core note 80. Primitive ratios and common anchors.
+\bibitem{vs} S.~Dai et al.,
+\href{https://arxiv.org/pdf/2102.04503}{VS-Quant}, MLSys 2021, Sec.~4.
+\bibitem{rrq} M.~Kang et al.,
+\href{https://arxiv.org/html/2611.32096v1}{Rethinking Post-Training
+Quantization for Large Vision-Language Models}, 2026, Appendix A.3.
+\bibitem{weight} S.~Kang et al.,
+\href{https://arxiv.org/html/2611.00486v2}{Integer-Exact Microscaling},
+2026, Sec.~3.
+\bibitem{pack} J.~Won et al.,
+\href{https://proceedings.mlsys.org/paper_files/paper/2022/file/e09d45e14e9ece7142217550ddd3c4d0-Paper.pdf}{ULPPACK},
+MLSys 2022, Sec.~3.
+\end{thebibliography}
+\end{document}
