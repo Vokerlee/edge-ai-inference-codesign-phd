@@ -223,6 +223,7 @@
 | 2014 | [Robustness Analysis of Floating-Point Programs by Self-Composition](../papers/2014-chen-floating-self-composition.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2014 | [Affine Permutations and an Affine Catalan Monoid](../papers/2014-denton-affine-catalan.md) | [08](../topics/08-accumulation-and-block-scaling.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2014 | [Approximation Algorithms for Stochastic Boolean Function Evaluation and Stochastic Submodular Set Cover](../papers/2014-deshpande-stochastic-function-evaluation.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
+| 2014 | [Congruence and Metrical Invariants of Zonotopes](../papers/2014-gover-zonotope-volume.md) | [04](../topics/04-dynamic-activation-quantization.md) |
 | 2014 | [Computing's Energy Problem (and What We Can Do About It)](../papers/2014-horowitz-computing-energy.md) | [01](../topics/01-inference-energy.md) |
 | 2014 | [When is rounding allowed in integer nonlinear optimization?](../papers/2014-hubner-rounding-property.md) | [13](../topics/13-end-to-end-quality.md) |
 | 2014 | [Near Optimal Bayesian Active Learning for Decision Making](../papers/2014-javdani-hyperedge-cutting.md) | [12](../topics/12-adaptive-execution-control.md) |

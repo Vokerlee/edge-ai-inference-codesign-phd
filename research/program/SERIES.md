@@ -10,25 +10,19 @@ condition is necessary but does not itself give priority or authorize work.
 
 **Status.** consolidated
 
-**Conclusion.** [Choosing errors](history/V1.md#v1-064) can beat [sums](history/V1.md#v1-063).
-[Trained sums](history/V3.md#v3-037) overflow.
-[Balance](history/V1.md#v1-062) [excludes a payload gain](history/V3.md#v3-036).
-[Repair](history/V1.md#v1-061) can need all sources.
-[Score access](history/V3.md#v3-035) beats uniform means in two blocks.
-[Products](history/V1.md#v1-049) and [lanes](history/V2.md#v2-197) price side memory.
-[Reader directions](history/V2.md#v2-183) constrain replay.
-[Ordered responses](history/V2.md#v2-188) price approximate answers.
-[Late reads](history/V1.md#v1-043) can replace an early signal.
-Separate cut minima may conflict. [Reader triples](history/V1.md#v1-057)
-can force a bank move even when all pairs fit.
-With independent candidate blocks, the [routing law](../results.md#routing-and-retention)
-also prices arbitrary binary route queries and exact finite codes.
-[Scores](../results.md#score-observations) cost work before the request is known.
-[Codes](../results.md#finite-activation-codes),
-[fusion](history/V1.md#v1-038) and [window labels](history/V1.md#v1-039)
-price reader distinctions.
-[Hidden signs](../results.md#shared-matrix-producer) set error floors.
-[Limited reads](history/V1.md#v1-032) can force more state than the source.
+**Conclusion.** The price of a record depends on what readers
+can distinguish together. [Joint range](history/V1.md#v1-065)
+can fix the last bit. [Joint rounding](history/V1.md#v1-064)
+can beat [sums](history/V1.md#v1-063). On trained weights both
+[exact sums](history/V3.md#v3-037) and [independent widths](history/V3.md#v3-036)
+can fail to reduce traffic.
+[Score access](history/V3.md#v3-035) changes [repair](history/V1.md#v1-061).
+[Reader triples](history/V1.md#v1-057) can force a bank move despite
+all pairs fitting. The [routing law](../results.md#routing-and-retention)
+prices arbitrary binary queries on independent blocks.
+[Early observations](../results.md#score-observations) cost work.
+[Limited reads](history/V1.md#v1-032) can require more state than
+the source. See [earlier information bounds](history/V1.md).
 
 **Basis.** [Partial reads and joint error](../results.md#collective-error),
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex),

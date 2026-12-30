@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the reader geometry predict a fixed field width beyond the Haar example?
-- **Known.** [WaveDiff](../applications.md#when-a-generator-stack-fits) links a specific reachable set to storage. The alignment rule is general. The local width proof still uses a special shape.
-- **Next.** For arbitrary full-row-rank linear readers on a box, derive a finite precision law and a constructive encoder. Seek two readers with the same dimensions, ranges and row correlations but different exact bit budgets.
-- **Stop.** State a quantitative boundary for exactness and separate classical volume and covering results from the new comparison. If spectra suffice, withdraw the claimed distinction. No further layout sweep.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can a dependent set of nonlinear requests force more bits than its independent linear coordinates suggest?
+- **Known.** [The volume threshold](../results.md#packet-width-from-the-joint-range-of-linear-readers) assumes full row rank. Relative scores before a softmax have a hidden shift but the reader can require many pairwise comparisons at once.
+- **Next.** Under an explicit log-odds tolerance compare all pair differences with a subset at the same rank. Allow arbitrary decoders in the lower bound. Seek a bounded integer rounding construction.
+- **Stop.** Require a strict distinction and a feasible code, or withdraw the claim that redundant comparisons cost a bit. No timing claims from the field count.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Joint encoding can win. | Derive the general width law. |
-| [V2 · Unity](ASSESSMENT.md#v2) | A hidden shift sets local width. | Extend to other reader geometries. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Joint volume can fix width. | Bound efficient indexing. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Independent readers have a width test. | Price dependent comparisons. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | All six exact-sum records overflow. | Test a constructive prediction. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
 | [V5 · Application](ASSESSMENT.md#v5) | A pair code meets the row minimum. | Establish service at a real deadline. |

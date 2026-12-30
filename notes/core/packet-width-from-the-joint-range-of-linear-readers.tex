@@ -1,0 +1,228 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\title{Packet width from the joint range of linear readers\\
+\large A finite test for when storing outputs separately wastes a bit}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A producer sees one bounded vector before several consumers need
+different linear functions of it. A common fixed-width record must
+support all requests. We derive an exact integer width when an
+explicit precision test succeeds. Two operators can then require
+different widths even though every proper subset of their requests
+has the same attainable set. The test extends the geometric argument
+for three Haar details~\cite{haar}.
+
+\section{Contract and geometric quantities}
+
+Take a real input $x\in[-1,1]^n$ and $m$ linearly independent
+nonzero rows. Divide each row and its tolerance by the sum of its
+absolute coefficients. The resulting matrix $A$ has unit row
+$\ell_1$ norms. Write $y=Ax$. The decoder must give all answers
+within $|y_i-\widehat y_i|\le\delta_i=2^{-p_i}$, where the $p_i$
+are positive integers. An answer can be requested individually
+or together with others. Decoding need not reproduce a feasible
+input. For one common $p_i=p$ these are also the worst errors
+of applying the rows to uniformly midpoint-rounded $p$-bit
+inputs. We do not assume the encoder is computationally cheap.
+The packet is the only information about the input reaching the
+readers. No joint source distribution is assumed.
+
+Each output ranges over $[-1,1]$. The independent midpoint fields
+use $P=\sum_i p_i$ bits. Let $Z=A[-1,1]^n$ be the joint range,
+a sum of line segments, and define
+\[
+ V(A)=\frac{\operatorname{vol}_m Z}{2^m}
+      =\sum_{|J|=m}|\det A_{:,J}|,\quad
+ F(t)=V\big([A\ \operatorname{diag}(t)]\big).                    \tag{1}
+\]
+The right sides use the classical zonotope volume formula
+\cite[Prop.~3.1]{gover}. In the definition of $F$, apply the
+determinant sum without renormalizing the augmented matrix.
+Equivalently, $2^m F(t)$ is the volume after adding the box
+$\prod_i[-t_i,t_i]$ to $Z$. Here $0<V(A)\le1$ by full row rank
+and normalization. Expanding minors along the added columns gives
+\[
+      F(t)=\sum_{I\subseteq\{1,\ldots,m\}}
+               V(A_{I,:})\prod_{i\notin I}t_i,\qquad
+      V(A_{\varnothing,:})=1.                                  \tag{2}
+\]
+In particular $F(2\delta)-V(A)\le\prod_i(1+2\delta_i)-1$.
+The volume formula is a tool for the communication question.
+It does not count the exact image of a discrete input alphabet.
+
+\section{A finite test and the integer threshold}
+
+\begin{theorem}\label{width}
+If $V=V(A)=1$, the minimum fixed width $b$ is $P$. Otherwise put
+\[
+  \eta=-\log_2 V,\qquad s=\lceil\eta\rceil-1 .
+\]
+Then $b\ge\max(0,P-s)$, and
+\[
+      F(2\delta)\le2^{-s}\quad\Longrightarrow\quad b=P-s.          \tag{3}
+\]
+Indexing the reachable tuples of the ordinary midpoint quantizers
+achieves (3). For fixed $A$, equality $b=P-s$ holds once the
+smallest precision is high enough. If $s=0$ it holds at every
+precision, independently of the test on $F$.
+\end{theorem}
+
+\begin{proof}
+Each label permits an answer box of volume
+$\prod_i 2\delta_i=2^{m-P}$. Thus $N$ labels require $N\ge2^PV$.
+For $V=1$ the independent fields attain this lower bound.
+For $V<1$, $Z$ is a full-dimensional polytope with a facet not
+parallel to a coordinate hyperplane. Otherwise its facet
+halfspaces and full coordinate ranges would give the entire cube.
+Equality in the volume bound would require each closed answer
+box to lie inside $Z$. A protruding box would waste positive
+volume. A contained axis-aligned box meets that oblique facet
+in dimension at most $m-2$. Finitely many such intersections
+cannot cover the facet. Consequently $N>2^P V$. This gives
+the stated bit bound, including when $2^P V$ is an integer
+power of two.
+
+For the other direction, partition $[-1,1]^m$ into the midpoint
+cells with the given widths $2\delta_i$. Use any fixed tie rule.
+Keep only cells reached by $Z$. Their interiors are disjoint,
+and each entire cell lies in $Z+\prod_i[-2\delta_i,2\delta_i]$.
+Their number is at most $2^P F(2\delta)$, proving (3).
+Since $V<2^{-s}$ strictly and $F$ is continuous at zero, the
+test eventually succeeds. The original independent fields
+always supply the upper bound $P$.
+\end{proof}
+
+A finite construction with rational coefficients can retain
+all closed cells intersecting $Z$. Feasibility for each cell is
+a system of linear inequalities in $x$ with its box bounds.
+Keeping both sides of a tie still obeys the upper bound because
+cell boundaries have zero volume. Order the retained cells,
+store the rank of the selected one and decode its midpoint.
+This proves attainability without claiming that the table or
+a scan of all minors is practical at large dimensions.
+
+\paragraph{Consequences.}
+A saving at any sufficiently high precision is possible exactly
+when $V<1/2$. Merely excluding some tuples is insufficient.
+For the two rows $(1,1)/2$ and $(1,-1)/2$ the range is a
+diamond with $V=1/2$, so separate fields are optimal in bits.
+For $k$ independent copies packed together, $V=2^{-k}$.
+The same proof gives a saving of $k-1$ bits at sufficiently
+high precision. This is a fixed-$k$ statement. It does not
+interchange limits in precision and record length.
+For normalized Haar details $V=1/4$ and the eventual saving
+is one bit. The explicit code in~\cite{haar} already works for
+$p\ge2$ even where the sufficient test (3) is inconclusive.
+
+\section{A pair invisible to all three-output comparisons}
+
+Consider two matrices with four outputs and twenty inputs,
+\[
+ A_0=[S_0\ I_4]/17,\qquad A_1=[S_1\ I_4]/17 .
+\]
+The 16 columns of $S_1$ are all sign vectors of length four.
+The columns of $S_0$ are all sign vectors whose entries multiply
+to $+1$, each twice. The signed blocks have $S_i S_i^\top=16I_4$,
+so both normalized row Gram matrices are $I_4/17$. The absolute
+weights coincide entry by entry. On any three rows every sign
+pattern appears twice in each block. Hence restriction to any
+proper subset of outputs agrees up to an input permutation.
+All such restricted ranges, and even all their exact record-width
+problems on the product box, coincide.
+
+\begin{theorem}\label{four}
+At common precision $p\ge8$, the minimum fixed widths for
+$A_0$ and $A_1$ are $4p-3$ and $4p-2$, respectively.
+\end{theorem}
+
+\begin{proof}
+For $d=1,2,3$ the sum of absolute maximal minors on any $d$
+rows of $S_i$ is respectively $16,128,1024$. In two dimensions
+there are two sign directions up to reversal, each with eight
+columns, and distinct directions give determinant magnitude two.
+In three dimensions there are four directions with four copies
+each. Any three distinct directions give determinant magnitude
+four, yielding $\binom43 4^3\cdot4=1024$.
+
+For four rows of $S_0$ there are four mutually orthogonal directions
+with four copies each. Hence $D_0=4^4\cdot16=4096$.
+For $S_1$ there are eight directions with two copies each.
+Mutual orthogonality requires the entry products to agree:
+two orthogonal sign vectors differ in exactly two positions.
+Each of the two product classes contains four mutually orthogonal
+directions. There are therefore $2\cdot2^4=32$ minors of magnitude
+16. Every other nonzero minor has magnitude eight. Indeed subtract
+the first row from the remaining rows to get divisibility by eight.
+The determinant bound from the column lengths is 16 with equality
+only at orthogonality. By Cauchy--Binet the sum of squares is
+$16^4$, so there are $(16^4-32\cdot16^2)/8^2=896$ minors of
+magnitude eight. Thus $D_1=32\cdot16+896\cdot8=7680$.
+
+Combine the original identity columns with the added box in (2).
+For $u=1+34/2^p$ we obtain
+\[
+  17^4 F_i(2\delta)=D_i+4096u+768u^2+64u^3+u^4 .
+\]
+Setting $u=1$ gives $17^4 V(A_i)$. For $p\ge8$ we may bound
+$u$ by $6/5$. Substitution gives
+\[
+ \begin{aligned}
+  1/16 &< V(A_0)=9025/83521 \ \le F_0(2\delta)<1/8,\\
+  1/8  &< V(A_1)=12609/83521\le F_1(2\delta)<1/4 .
+ \end{aligned}
+\]
+Equation (3) proves both widths against arbitrary decoders.
+\end{proof}
+
+At eight bits per output the packet needs 29 or 30 bits.
+This distinction survives even an unrestricted encoder on
+70 independent copies. For $A_0$, concatenate 70 fields of
+29 bits. Their 2,030 bits fit in one 256-byte unit. For $A_1$,
+the volume bound on the product body forces the number of labels
+to exceed
+\[
+  (2^{32}\cdot3/20)^{70}
+     =2^{2030}(6/5)^{70} > 2^{2048},
+\]
+since $V(A_1)>3/20$, $(6/5)^{10}>6$ and $6^7>2^{18}$.
+Thus no joint recoding makes the second block fit. The same
+per-output tolerances apply to all 280 answers. This is a
+capacity separation, without an efficient implementation of the
+large cell table. For a case with small explicit decoders
+see~\cite{alignment}.
+
+\section{Scope of the result}
+
+Pairwise correlation, singular values and all proper marginal
+ranges may miss the joint width. The test makes no assertion
+about whether a typical network reaches the required box or
+how likely its extreme points are. In particular quantized sources
+can give finite sets with holes, and a preceding normalization
+can impose exact relations. An affine box follows by translation
+and scaling. General rank-deficient maps have a different covering
+geometry because axis-aligned error boxes intersect a lower
+dimensional set. Replacing $m$ by the rank in (1) without changing
+the shape of the error set is unjustified.
+
+\small
+\begin{thebibliography}{3}
+\bibitem{gover} E. Gover.
+\href{https://arxiv.org/abs/1401.4749v2}{Congruence and Metrical
+Invariants of Zonotopes}, Prop. 3.1. Volume of a zonotope from
+the absolute determinants of its generators.
+\bibitem{haar} \textit{Minimum record widths for a Haar detail skip}.
+Core note 164. Three details, later readers and exact finite codes.
+\bibitem{alignment} \textit{When local pairs attain the aligned
+storage minimum}. Core note 165. Row storage, independent access
+and a pair code with a short inverse.
+\end{thebibliography}
+\end{document}
