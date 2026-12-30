@@ -86,7 +86,8 @@ trained graph with multiple readers and a physical route.
 
 **Answer.** A predicted [change of input route](history/V3.md#v3-034)
 holds at two trained attention readers under independent mixtures.
-One block still loses seven of eight decisions. On [Swin2SR](history/V3.md#v3-033)
+A [shared shift](history/V3.md#v3-035) cuts seven disagreements to one
+in one block but leaves two unchanged in the other. On [Swin2SR](history/V3.md#v3-033)
 the complete-pair obstruction survives regrouping but irregular rates
 remain open. [Earlier TinyViT returns](history/V3.md#v3-032)
 tie a static alternative. [Slack](history/V3.md#v3-031) need not
@@ -109,7 +110,7 @@ earlier controls, ties and counterexamples.
 **Missing.** A useful device decision with measured quality
 and credible service under actual mixtures.
 
-**Reviewed through.** [V3-034](history/V3.md#v3-034).
+**Reviewed through.** [V3-035](history/V3.md#v3-035).
 
 ## V4
 

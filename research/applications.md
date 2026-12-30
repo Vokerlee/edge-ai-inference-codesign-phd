@@ -32,6 +32,29 @@ precision, temporary sums, loads and output correction all need
 separate pricing. Neither count establishes that the removable
 component is large on real inputs.
 
+[Paired measurements and controls](https://github.com/Vokerlee/tensor-inference-experiments/blob/3d6503270879aeb34cb85cafedc0524ffd0fd9df/reports/statistics/2026-12-30-query-repair/README.md) use the same frozen inputs
+as the original delivery comparison. For eight unlabelled probes the
+best constant shift removes 73.61% and 94.69% of the squared projected
+error in the two final TinyViT blocks. Each correction acts on one
+block only. All errors below use dense quantized execution as reference.
+
+| Intervention | Block 0 projected / logit error (%) | Block 1 projected / logit error (%) | Class disagreements out of eight, blocks 0 / 1 |
+|---|---:|---:|---:|
+| Uncorrected | 28.94 / 20.10 | 199.00 / 134.46 | 2 / 7 |
+| Uniform mean restoration | 32.26 / 24.76 | 198.35 / 132.45 | 2 / 7 |
+| Recenter then quantize | 32.06 / 24.78 | 113.63 / 97.65 | 1 / 5 |
+| One score profile for all heads | 19.47 / 12.26 | 71.10 / 63.99 | 1 / 4 |
+| Separate profile per head | 14.87 / 7.44 | 45.86 / 26.23 | 2 / 1 |
+| Integer masses and three digits | 14.87 / 7.45 | 45.86 / 26.23 | 2 / 1 |
+| Integer masses and one byte | 14.94 / 7.46 | 46.67 / 27.36 | 2 / 1 |
+
+The percentages use a single relative Euclidean norm over all probes.
+The predicted majority in block 1 holds. The score-weighted correction
+beats the two early controls in both norms, yet in block 0 centering
+changes fewer decisions. Neither prediction measures task accuracy.
+The one-byte result motivates a separate service comparison. It is
+not an exact substitute for the wider aggregate.
+
 ## Value delivery in the final attention stage
 
 [Reader criterion](results.md#value-delivery-through-attention) ·
