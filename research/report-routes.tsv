@@ -1,4 +1,4 @@
-# cb8de632a762d0ae3f4868653272e48c92a7a4b4
+# 50c1cdd4e95ff21c236cc8e5ec0e758a5dfc0305
 reports/2026-11-23-decoder-feedback.md	precision/case-formats-1.md
 reports/2026-11-23-paired-precision.md	precision/case-scaling-1.md
 reports/2026-11-23-spatial-feedback.md	precision/case-rounding-1.md
@@ -192,6 +192,7 @@ reports/statistics/2026-12-30-rgb-returns	matrix/foundation-all.md
 reports/statistics/2026-12-30-scale-tiling	attention/application-all.md
 reports/statistics/2026-12-30-shared-image	convolution/application-delivery.md
 reports/statistics/2026-12-30-staged-service	convolution/application-delivery.md
+reports/statistics/2026-12-30-strip-service	convolution/application-delivery.md
 reports/statistics/2026-12-30-swin2sr-broadcast	convolution/application-all.md
 reports/statistics/2026-12-30-tile-bounds	attention/application-all.md
 reports/statistics/2026-12-30-tinyvit-return	attention/application-all.md

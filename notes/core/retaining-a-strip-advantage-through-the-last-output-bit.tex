@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\title{Retaining a strip advantage through the last output bit\\
+\large A finite service separation with a common integer receiver}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Combining two requests before multiplication can reduce the
+number of issues at the same precision. A narrow output port can
+consume the entire saving. We give a schedule in which the range
+of the \emph{exact} answer determines whether the comparison
+survives data delivery. All times are ticks in a specified
+architecture model.
+
+\section{Matched work and decision}
+
+There are $N$ pairs of independent requests, with $128\mid N$.
+Each request supplies three rows of six sites, 128 integer channels
+per site, in $[-6,6]$. A common $3\times3$ filter bank with 128
+output channels and integer taps in $[-7,7]$ produces four
+consecutive output sites by valid cross-correlation. Preserve
+all 128 exact integer outputs per site. The common memory starts
+with the inputs in request order and precomputed filter panels
+for the selected program. The local stores start empty.
+
+An ordinary matrix issue accepts 256 activation bytes and a
+$256\times128$ signed byte panel. After pipeline fill it can
+return 128 joined signed 32-bit sums per tick. The reference
+runs a separate program for each request. It can choose its own
+spatial basis, mix input channels and interleave issues in time.
+Each product uses an integer activation feature and a linear
+filter form within the byte port. Each issue has one fixed
+spatial decoding direction per common program, with no mixing
+of output channels. Each reference program must work throughout
+the input and filter boxes. By~\cite{pair} it needs at least ten
+issues per request even with free transformations and delivery.
+
+\begin{theorem}
+Under the service assumptions below, for $N$ satisfying the
+memory limit, a joint program delivers all outputs by tick count
+\[
+             T(N)=18N+7387.
+\]
+At $N\ge3712$ this is strictly less than the $20N$ matrix issues
+alone required by the reference. Requiring a separate 32-bit
+store for each scalar prevents \emph{any} implementation from
+beating this issue threshold on the specified sink.
+\end{theorem}
+
+The separation is between two programming classes on one device.
+It does not establish a need for a second matrix result path.
+Both sides may use the same compact output format.
+
+\section{Service model and proof}
+
+Use independent on-die ports for 256 input bytes and 128 output
+bytes per tick. One private local weight stream supplies 256
+bytes per tick. Two matrix arms of height 128 and width 128
+align products and join them in 257 ticks~\cite{arms}. Successive
+groups use alternating local banks. Each bank has one access
+per tick to one full record. Vector lanes support a dependent
+128-element add or subtract per tick, with one operand optionally
+shifted by a fixed amount. Register fanout, shifts at stage
+boundaries and fixed wiring for fields are part of the design.
+
+\paragraph{Inputs.}
+Read two sites at a time for 18 ticks. Start a row every three
+ticks, rotating across four lanes. For one row $x_0,\ldots,x_5$
+compute
+\[
+ a=x_4-4x_2,\ b=x_3-4x_1,\ c=x_4-x_2,\ d=x_3-x_1,\
+ e=x_0-x_2,\ f=x_5-x_3.
+\]
+In point order $0,\infty,1,-1,2,-2$ the responses are
+\[
+         c+4e,\quad f-4d,\quad a+b,\quad a-b,\quad c+2d,\quad c-2d.
+\]
+Each lane takes twelve ticks per row including the intermediates.
+The last row completes at offset 30. A fifth lane computes
+two cross-request differences per point. Beginning at offset 35
+it uses two of every three ticks. At the next tick after each
+difference the corresponding record can be staged. For each
+point with first-strip rows $u_1,u_2,u_3$ and second-strip rows
+$v_1,v_2,v_3$, stage the activation pairs
+\[
+        (u_1-v_1,u_2),\quad(v_2,v_3-u_3),\quad(v_1,u_3)
+\]
+with respective filter-row indices $(1,2),(2,3),(1,3)$.
+Call the three dot products $A,B,C$. The two strip responses
+are $A+C$ and $B+C$ by cancellation. Their common input bound
+guarantees that all three records fit~\cite{pair}.
+
+\paragraph{Local transpose.}
+Let $P=18\cdot128=2304$. Stage each group in pair order, then
+read the previous group in panel order from the other bank.
+For pair $i$ and panel $j$ within one group the address is
+$18i+j$. The read order visits that address at offset $128j+i$.
+Store matrix returns at the same addresses in a separate pair
+of banks. Read them in pair order after one complete group.
+Both index maps are permutations. Each bank switches role every
+$P$ ticks. The 128 ticks per matrix panel permit loading the
+next panel into the other context. Reloading follows the same
+cell skew as issue, so the first replacement trails the last
+use of that context by one tick~\cite{arms}.
+
+\paragraph{Return precision.}
+Each prefix sum has magnitude at most
+$256\cdot120\cdot49=1\,505\,280$. Store each final matrix
+return in three byte planes, sign-extending on read.
+Two banks of 32-bit words would exceed 2 MiB.
+
+\paragraph{Exact inverse.}
+For each strip use one lane for the six joins and the next
+twelve operations. Denote the joined point values by
+$y_0,y_\infty,y_1,y_{-1},y_2,y_{-2}$. Form
+$s_i=y_i+y_{-i}$ and $d_i=y_i-y_{-i}$ for $i=1,2$.
+The four negated numerators from interpolation~\cite{pair} are
+\[
+  (4s_1-s_2)-6y_0,\quad 2(2d_1-d_2),\quad 4(s_1-s_2),\quad
+  4\big((d_1-2d_2)-6y_\infty\big).
+\]
+After the four sums and differences, form $3y_0,3y_\infty$,
+the two bracketed partial sums and the four final differences.
+Even the bound $48\cdot2\cdot1\,505\,280$ fits signed 32 bits.
+For an output $x$, its numerator is $-24x$. Shift right by
+three exactly to obtain $q=-3x$. Four successive operations
+$q\gets q+(q\ll s)$ modulo $2^{17}$ for $s=2,4,8,16$
+return $x$ because
+\[
+             (-3)\prod_{s\in\{2,4,8,16\}}(1+2^s)=1-2^{32}.
+\]
+The signed representative is unique since
+$\abs{x}\le9\cdot128\cdot6\cdot7=48\,384$. Two further lanes
+take 16 ticks each for this step, one lane per strip.
+
+\paragraph{Sink.}
+Store the low 16 bits of all eight sites in 16 records.
+Store the 1024 high bits together in a seventeenth record.
+The next reader must accept the two fields or pay to reassemble
+them. The 17-bit width is sharp for a fixed scalar code over
+the full contract. For example, take all 1152 taps equal to
+seven except one equal to one. The unit tap fills all gaps
+between multiples of seven with input codes $-6,\ldots,6$.
+This gives more than $2^{16}$ distinct outputs for that filter.
+This does not bound joint compression. With 32-bit stores the
+sink instead takes $32N$ ticks, exceeding $20N$.
+
+\paragraph{Cold path.}
+Preload the 18 panels in 2304 ticks with one initial tick and
+128 guard ticks. For group $g$ and pair $i$ within it the raw
+read starts at $2433+gP+18i$. Offsets in the table are relative
+to that start, except for the two panel-order stages which
+refer to the first pair of the group.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Stage & Start offset & Ticks per pair or group\\
+\midrule
+Raw input & 0 & 18\\
+Argument bank write & 36 & 18\\
+First issue, panel order & 2340 & 2304\\
+First return, panel order & 2597 & 2304\\
+Gather in pair order & 4901 & 18\\
+Join and invert & 4919 & 18\\
+Exact division & 4937 & 16\\
+Store & 4955 & 17\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Thus the count through the last stored bit is
+$2433+18(N-1)+4955+17$. Comparing with $20N$ and rounding
+to complete groups proves the claimed threshold.
+
+\paragraph{Simultaneous storage.}
+The two argument banks hold $2P$ records of 256 bytes.
+The two result banks hold $2P$ records of 384 bytes. Each side includes its own
+staging and controls. In bytes the totals are
+\begin{align*}
+ S_{\rm in}&=2P\cdot256+589824+65536+131072\\
+           &\qquad+9216+13824+20480+8192=2\,017\,792,\\
+ S_{\rm out}&=2P\cdot384+18432+8192+8192+32768+8192
+              =1\,845\,248.
+\end{align*}
+The input side includes the weight set, two matrix contexts,
+a $512\times256$ byte ring reserve, two raw groups of six
+rows, three groups of intermediate rows, temporary vectors and
+control. The output side includes double buffers for gathering,
+numerators and final outputs, temporary vectors and control.
+Both fit 2 MiB. Fixed internal array links are separate. The
+64 MiB common store must hold $589824+6784N$ bytes with
+independent input and output regions. At 8192 pairs this is
+$56\,164\,352$ bytes.
+
+\section{Evidence and limits}
+
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/50c1cdd4e95ff21c236cc8e5ec0e758a5dfc0305/reports/statistics/2026-12-30-strip-service/README.md}{archived replay}
+checks all 147,456 record identities across the delayed matrix
+path, the weight schedule, vector intervals, memory and sink
+layout. Arithmetic is checked separately on 324 bilinear basis
+pairs, eight replicated extrema and every signed integer in the
+division range. This gives 154,843 ticks against 163,840, with
+8,997 ticks left for any additional serial costs at that size.
+The replay uses a model, without physical timing or power data.
+
+The filter is fixed across all pairs. Inputs start in the required
+layout at the specified precision. A dense frame can admit a
+different tiling. Real data can require more bits. A different
+receiver, a shared memory port or a new cost of gathering requests
+can reverse the decision. There is no claim of a frequent use
+pattern in an existing network. The stronger question of how
+much a compiler can share \emph{after} multiplication without
+mixing inputs is separate from the independent reference.
+
+\begin{thebibliography}{2}
+\bibitem{pair} Core note 193, \emph{When two requests fit a byte
+program that one cannot}. Upper construction, separate-program
+lower bound and fixed-filter qualifications.
+\bibitem{arms} Core note 184, \emph{Choosing the matrix cut from
+the readers}. Ordinary joined mode, weight skew and latency.
+\end{thebibliography}
+\end{document}

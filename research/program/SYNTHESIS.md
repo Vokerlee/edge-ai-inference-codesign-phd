@@ -43,6 +43,8 @@ arises before the matrix, even with a fully occupied port.
 [Short-Dot](../../literature/papers/2017-dutta-short-dot.md) recovers
 the fixed construction. The [converse](history/V4.md#v4-040) shows
 when changing only signs and routing suffices on any given input.
+[Closing the schedule](history/V5.md#v5-052) requires pricing the
+width of the returned sums and the last exact store separately.
 
 [One path for two readers](history/V5.md#v5-050) closes the gap
 between a prescribed delay and a constructive cell schedule. A

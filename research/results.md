@@ -7,6 +7,19 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Retaining a strip advantage through the last output bit
+
+[Proof](../notes/core/retaining-a-strip-advantage-through-the-last-output-bit.pdf) · [TeX](../notes/core/retaining-a-strip-advantage-through-the-last-output-bit.tex) ·
+[Joint basis](#when-two-requests-fit-a-byte-program-that-one-cannot) · [Service](applications.md#serving-two-strips-through-the-sink)
+
+For complete groups of 128 independent pairs, the first profitable
+group count is 29 under the proved threshold. The finite path includes
+a cold load, five forward and four inverse lanes, two local banks on
+each side and a final lossless store. A 24-bit buffer prevents a
+capacity violation. A 17-bit store prevents a sink bottleneck.
+The receiver must support that layout. The number of groups,
+availability of inputs and reader precision all matter.
+
 ## When three short products fit the resident weights
 
 [Proof](../notes/core/when-three-short-products-fit-the-resident-weights.pdf) · [TeX](../notes/core/when-three-short-products-fit-the-resident-weights.tex) ·

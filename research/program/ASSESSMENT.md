@@ -156,10 +156,10 @@ jointly.
 
 ## V5
 
-**Answer.** [One image](history/V5.md#v5-051) feeds [two arms](history/V5.md#v5-050).
-[Visits](history/V5.md#v5-049) depend on storage.
-[One word](history/V5.md#v5-048) can rescale.
-[Cuts](history/V5.md#v5-047) price rows.
+**Answer.** [Pairs](history/V5.md#v5-052) save ticks.
+[Images](history/V5.md#v5-051) use [arms](history/V5.md#v5-050).
+[Visits](history/V5.md#v5-049), [scales](history/V5.md#v5-048)
+and [cuts](history/V5.md#v5-047) interact.
 [WaveDiff](history/V5.md#v5-045) uses fewest rows
 with [direct fields](history/V5.md#v5-046).
 [Retiling](history/V5.md#v5-044) avoids wide correction.
@@ -188,6 +188,6 @@ can hide [costs](history/V5.md#v5-033).
 [Scores](history/V5.md#v5-038) may force links.
 [History](history/V5.md).
 
-**Missing.** Free input forms and model quality.
+**Missing.** Sharing, demand and quality.
 
-**Reviewed through.** [V5-051](history/V5.md#v5-051).
+**Reviewed through.** [V5-052](history/V5.md#v5-052).

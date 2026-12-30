@@ -23,7 +23,9 @@ can still force excess products when the batch grows.
 converse example at a different activation range. The
 [static code](../../literature/papers/2017-dutta-short-dot.md) is known.
 [Signed admission](../results.md#when-three-short-products-fit-the-resident-weights)
-is exact for a common point with resident filter rows.
+is exact for a common point with resident filter rows. A
+[cold schedule](../applications.md#serving-two-strips-through-the-sink)
+beats separate execution when the sink accepts exact packed results.
 
 ### What can replace a second weight preparation?
 

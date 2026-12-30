@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can the [joint strip program](derivations/mixing-strip-requests.md) finish before every separate program under an explicit service contract?
-- **Known.** At peak six two independent strips need 18 issues jointly against at least 20 separately. [Signed admission](../applications.md#changing-the-decoder-while-keeping-the-weights) handles larger inputs. These are counts, without prices for the transformations.
-- **Next.** Price a cold sequence with the full raw input, resident weights, ordinary returns, exact inverse and final writes. Derive which port or storage conditions remove the advantage. Require a realizable schedule or withdraw the timing claim.
-- **Stop.** Compare like requests and outputs. A model deadline cannot establish device latency, prevalence or model quality. Do not extend a bound for distinct requests to arbitrary dense tilings.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can an ordinary program erase the [joint advantage](derivations/mixing-strip-requests.md) by packing products from many requests and decoding them together, without mixing activations before multiplication?
+- **Known.** Every separate strip needs at least ten issues. Every fixed pair without joint activation features misses the 18-issue minimum. [Cold service](../applications.md#serving-two-strips-through-the-sink) needs less than 19 per pair at scale. Missing the minimum by a single issue across an unrestricted batch would be insufficient.
+- **Next.** Seek an extensive lower bound or an amortizing construction for independent requests. Allow cancellation via private outputs and unused slots. Identify the weakest extra restriction if the general statement fails.
+- **Stop.** Compare a proved rate with the complete cost. Do not infer the batch result by multiplying a bound that constrains the grouping.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Bytes can force linear excess. | Price delivery. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Bytes can force linear excess. | Price joint decoding. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Joint inputs change attainable work. | Price links and time. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Scale fit predicted, quality missed. | Compare final quality. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Known code, exact signed test. | Price the implementation. |
-| [V5 · Application](ASSESSMENT.md#v5) | One raster meets the deadline. | Price the strip program. |
+| [V5 · Application](ASSESSMENT.md#v5) | Two cold paths work. | Establish practical demand. |
 
 ## From a fixed issue count to a device choice
 
