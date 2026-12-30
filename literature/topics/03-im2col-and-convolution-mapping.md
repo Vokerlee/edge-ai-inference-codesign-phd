@@ -1,5 +1,9 @@
 # 03 — Efficient hardware im2col and convolution mapping
 
+[HiKonv](../papers/2022-chen-hikonv.md) packs convolution terms into
+fields of a product. Extraction gives the receiver capabilities
+outside a single linear combination per returned sum.
+
 [MobileNetV2](../papers/2018-sandler-mobilenetv2.md) and its
 [checkpoint](../papers/2026-timm-mobile-trace.md) give a pointwise
 projection where the reduction width exceeds a tile and the

@@ -1,5 +1,9 @@
 # 10 — Fast matrix multiplication for neural inference
 
+[Coded convolution](../papers/2017-dutta-coded-convolution.md)
+protects against late worker responses. For a fixed number of input
+slots, identify which coordinates the code forces to zero.
+
 [Short-Dot](../papers/2017-dutta-short-dot.md) already attains the
 balanced short-row count when every worker returns. Distinguish
 static product packing from activation range and row release times.
