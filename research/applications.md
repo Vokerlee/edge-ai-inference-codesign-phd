@@ -8,6 +8,18 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Tie control on a common reduction
+
+[Proof](results.md#activation-replay-and-matrix-discrepancy) · [Measured distinction](applications.md#u4-scales-on-shared-decoder-lines)
+
+For the mean of 64 independent activations at a factor of two, the
+worst error in requested steps is 3/4 with ties to even. Alternating
+directions by lane gives 1/2. Alternating only among tied lanes
+gives 33/128 using prefix parity. For an identity receiver neither
+rule improves 3/4. The useful freedom comes from balancing matrix
+columns before the next operation, not from changing the storage
+capacity. A general joint signing need not be cheap.
+
 ## Six positions ahead or one additional bit
 
 [Graph derivation](results.md#the-reach-of-a-shared-activation-scale) · [Line evidence](applications.md#u4-scales-on-shared-decoder-lines)

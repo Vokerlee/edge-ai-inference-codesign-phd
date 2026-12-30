@@ -14,7 +14,7 @@ can set the memory cost when a peak selects the quantization step.
 [Early information](research/applications.md#two-bits-after-the-maximum)
 can shorten a broadcast without shortening the reduction.
 [Pooling](research/applications.md#one-stencil-and-two-memory-organizations) changes placement and [selective reads](research/applications.md#choosing-a-read-layout-for-overlapping-scales) change the preferred record.
-[Alignment width](research/results.md#the-reach-of-a-shared-activation-scale) sets how far a peak can affect shared activations.
+[Alignment width](research/results.md#the-reach-of-a-shared-activation-scale) sets scale reach and [column balance](research/results.md#activation-replay-and-matrix-discrepancy) controls replay error.
 [A mean computed by the graph](research/results.md#the-storage-cost-of-a-centre-computed-by-the-graph)
 can force a distribution of codes to survive a reduction.
 [The centred matrix image](research/results.md#storage-after-fusing-normalization-with-an-arbitrary-projection)
