@@ -7,6 +7,19 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## The state price of a truncated activation across a matrix join
+
+[Proof](../notes/core/the-state-price-of-a-truncated-activation-across-a-matrix-join.pdf) · [TeX](../notes/core/the-state-price-of-a-truncated-activation-across-a-matrix-join.tex) ·
+[Width example](applications.md#when-two-carry-values-need-three-states)
+
+At an exact two-stage join with a free late summand in a subgroup,
+the first message identifies the output class. The second message
+permutes the possible residuals within each class. Their permutations
+force translated carry sets to align across the replay. A box count
+over parity slices gives the joint optimum for independent odd-weight
+pairs. Wider discarded fields admit a range test for separate groups.
+This addresses a case outside [additive replay](#when-adaptive-replay-cannot-save-a-register).
+
 ## When adaptive replay cannot save a register
 
 [Proof](../notes/core/when-adaptive-replay-cannot-save-a-register.pdf) · [TeX](../notes/core/when-adaptive-replay-cannot-save-a-register.tex) ·

@@ -12,7 +12,7 @@ Start with a change that could reverse a hardware decision.
   [the partial inverse](applications.md#two-registers-before-a-spatial-return)
   and [the narrower replay](applications.md#one-return-word-per-column).
   Check [traffic](applications.md#one-idle-panel-without-an-extra-register), [access](applications.md#one-fewer-word-without-a-wider-update) and [banking](applications.md#trading-private-accesses-for-result-traffic).
-- **Storage.** Check [shared data](applications.md#when-shared-data-remove-or-require-memory), [replay](applications.md#which-activation-packet-to-reread), [transforms](applications.md#a-transform-can-save-reads-without-improving-fidelity),
+- **Storage.** Check [shared data](applications.md#when-shared-data-remove-or-require-memory), [replay](applications.md#which-activation-packet-to-reread), [carry](applications.md#when-two-carry-values-need-three-states), [transforms](applications.md#a-transform-can-save-reads-without-improving-fidelity),
   [simpler codes](applications.md#why-an-optimal-pair-layout-need-not-justify-a-pair-unit)
   and [a whole-packet bound](applications.md#one-fewer-packet-before-a-late-mask).
 - **Delivery.** Compare [mean and worst service](applications.md#a-deadline-advantage-can-be-small-on-average),

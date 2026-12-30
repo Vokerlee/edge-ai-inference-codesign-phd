@@ -1,0 +1,267 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{The state price of a truncated activation across a matrix join}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+A graph may retain an activation at reduced precision because
+another operator already needs that representation. Can we reuse
+it to finish a different, exact matrix result? We price the
+additional state when that result crosses a link in two stages.
+Even if the receiver has already seen the low bits of the answer,
+the later sender may no longer know them. With just two possible
+carries at any fixed low bit, three states per channel can be
+unavoidable. The penalty survives arbitrary joint encoding of
+many channels.
+
+\section{An exact test for arbitrary replay}
+Let $G$ be a finite abelian group, $H$ a subgroup and
+$F:X\to G$ an arbitrary function on a finite input set. A first
+visit sees $x\in X$, sends a message $P(x)$ to a receiver and
+keeps state $S(x)$. The second visit sees only $S(x)$, a replay
+$z=R(x)$ and a new operand $u\in H$. Every $u$ is possible for
+every $x$. This sender has no copy of $P(x)$ other than information
+in the state or replay. It sends a second message $Q$. The receiver
+must return $F(x)+u$ from $P,Q$ alone. Timing and addresses carry
+no other information.
+
+Write $c(x)=F(x)+H$ for the class of $F(x)$ and $\mathcal C$ for
+the set of attainable classes. Allow exactly $|\mathcal C|$ first
+message symbols and $|H|$ second message symbols. Thus the product
+equals the number of possible outputs. For each class $c$ fix a
+representative $b_c$. The residual $\eta(x)=F(x)-b_{c(x)}$
+belongs to $H$. For each replay and class define
+\[
+                 K_{zc}=\{\eta(x):R(x)=z,\ c(x)=c\}.
+\]
+An empty set imposes no constraint. No linearity, uniform inputs
+or restrictions on local encoders are needed.
+
+\begin{theorem}\label{align}
+The exact minimum number of retained states is
+\[
+      M^*=\min_{(t_c)\in H^{\mathcal C}}\
+                  \max_z \left|\bigcup_{c\in\mathcal C}
+                         (K_{zc}+t_c)\right| .                 \tag{1}
+\]
+The same shifts $t_c$ must work for all replays. In contrast,
+if $P$ is available to the second sender for free, the minimum
+is $\max_{z,c}|K_{zc}|$.
+\end{theorem}
+\begin{proof}
+For each fixed $x$, varying $u$ needs $|H|$ outputs. Consequently
+a first symbol cannot serve two different classes. All first symbols
+are necessary, so $P$ is precisely $c$ up to renaming. At a fixed
+class the second messages label all residuals bijectively.
+There is some permutation $\phi_c$ from $H$ to the second alphabet
+such that
+\[
+                     Q=\phi_c(\eta(x)+u).
+\]
+The permutations are not assumed to be group maps.
+
+Group the classes by equivalence of their permutations under
+input translation. In each group choose a reference permutation
+$\psi$ and shifts $t_c$ such that $\phi_c(v)=\psi(v+t_c)$.
+If $x,x'$ have the same replay and state, then
+$\phi_c(\eta(x)+u)=\phi_{c'}(\eta(x')+u)$ for every $u$.
+This forces equivalence by translation, and by injectivity of
+the same $\psi$ it forces
+$\eta(x)+t_c=\eta(x')+t_{c'}$.
+Hence at a fixed replay, each state specifies just one shifted
+residual, even after combining all equivalence groups. This proves
+the lower bound for arbitrary nonlinear codes.
+
+For sufficiency, send $c$ and keep the index of $\eta(x)+t_c$
+in the union for $z$. A different indexing is allowed for each
+$z$, since both visits can compute it. On replay send the indexed
+value plus $u$. The receiver subtracts $t_c$ and adds $b_c$.
+With a free early symbol the sender can instead index $K_{zc}$
+directly, and distinct residuals there are necessary already at
+$u=0$.
+\end{proof}
+
+The need to align translated sets here follows from saturation
+and the varying continuation. It does not impose a particular
+adder on the implementation, unlike a fixed-addition path~\cite{adder}.
+Dropping low bits is not generally homomorphic, so a replay
+criterion for homomorphisms~\cite{fixed} alone cannot price it.
+
+\section{An integer matrix followed by an aligned addition}
+
+Let $d$ denote the number of output channels. Arithmetic in each
+channel is modulo $2^{k+1}$ with $k\ge2$. The first branch forms
+$Wx$ for an integer matrix $W$. Write the activation as
+$x=2z+r$ with $r$ binary and $z$ the high bits. A different branch
+already stores $z$. Only $z$ can be read again. Require
+\[
+                  Y=Wx+2y\pmod{2^{k+1}},
+        \qquad y\in(\mathbb Z/2^k\mathbb Z)^d .
+\]
+This covers signed inputs by taking the remainder $r$ in
+$\{0,1\}$, including for negative numbers. The late addition can
+supply any even vector. Assume all binary $r$ are possible at
+one fixed $z$ and all $d$ output parities are attainable. Send
+$d$ bits early and $kd$ bits late. The early message is forced
+to represent $p=Wr\bmod 2$. The high result is
+\[
+       Wz+y+h(r),\qquad h(r)=\frac{Wr-p}{2}\pmod{2^k}.
+\]
+Write $K_p=\{h(r):Wr\bmod 2=p\}$.
+Translation by $Wz$ is common to all classes. Thus (1) is
+$\min_{t_p}|\bigcup_p(K_p+t_p)|$. One complete fiber of low
+bits gives the lower bound. Restricting the other fibers cannot
+hurt the construction.
+
+\paragraph{One channel.}
+For a row with weights $(1,3)$, the four low input pairs give
+\[
+\begin{array}{c|rrrr}
+r & (0,0)&(1,1)&(1,0)&(0,1)\\ \hline
+p & 0&0&1&1\\
+h(r) & 0&2&0&1
+\end{array}
+\]
+The carry sets $\{0,2\}$ and $\{0,1\}$ each contain two elements.
+The first has constant parity and the second has both parities.
+No shifts can make them coincide. Aligning one value gives exactly
+three states. With weights $(1,1)$ the sets are $\{0,1\}$ and
+$\{0\}$, so two states suffice at identical dimensions and link
+width.
+
+\begin{theorem}\label{pairs}
+Suppose each row uses a separate pair of input channels with
+two odd weights $a_j,b_j$. Let $J$ count rows with
+$a_j\not\equiv \pm b_j \pmod{2^{k+1}}$. Then
+\[
+                       M^*=3^J\,2^{d-J}.
+\]
+The optimum may mix all channels, all early parities and all
+late operands in a single nonlinear code.
+\end{theorem}
+
+\begin{proof}
+For one row the two possible carry sets have differences
+$(a_j+b_j)/2$ and $(a_j-b_j)/2$ up to sign. Exactly one
+difference is odd. The other is even and is nonzero modulo
+$2^k$ precisely on the $J$ counted rows. Align one value of
+each pair at zero. Componentwise coding therefore gives the
+stated upper bound.
+
+For the converse, first take $J=d$. Let $S$ contain a translate
+of every product of the row carry sets, allowing a distinct
+arbitrary vector shift for each whole parity pattern. For every
+subset $A$ of the $d$ coordinates, select the even-difference
+pair on $A$ and the odd-difference pair elsewhere. Its translate
+meets $2^{d-|A|}$ parity slices of $S$. A parity slice fixes
+the parity of every coordinate of the shifted high vector.
+In each such slice the selected translate includes a box with
+two distinct values in every coordinate of $A$ and one fixed
+value in each remaining coordinate.
+
+A finite set containing boxes for $q$ different subsets $A$
+has at least $q$ elements. To verify this, use integer
+representatives of the coordinates. For each box take the
+alternating sum of point evaluations over its variable coordinates,
+including the single evaluation for an empty subset. On the real
+monomial $\prod_{j\in B}x_j$ this functional vanishes unless
+$A\subseteq B$. For $B=A$ its value is the product of nonzero
+differences up to sign. Ordering by subset size gives a triangular
+matrix with nonzero diagonal. The $q$ functionals are independent
+on the point set. Summing this bound over parity slices yields
+\[
+                      |S|\ge\sum_A 2^{d-|A|}=3^d .
+\]
+
+For the other $d-J$ rows choose the odd-difference pair throughout.
+Slice by parity only on the $J$ counted coordinates. In each
+slice each qualifying box now also varies in the remaining
+$d-J$ coordinates. By fixing any of those extra coordinates
+at one of its two values, obtain boxes for all subsets of them.
+The same independence proof therefore multiplies the bound by
+$2^{d-J}$.
+\end{proof}
+
+For $128$ separate $(1,3)$ rows, the largest fixed-class count
+would suggest $128$ bits. The optimum is
+$\lceil128\log_2 3\rceil=203$ bits. Storing both low inputs
+or giving each channel two bits takes $256$ bits. Five ternary
+indices fit in a byte. A local implementation using $25$ such
+groups and three two-bit fields takes $206$ bits before alignment.
+This is a way to approach the count without a long mixed-radix
+conversion. A fixed bus may erase the saving.
+
+\section{Discarding a wider field}
+Let the retained activation be $z$ with $x=Dz+r$,
+$D=2^\ell$ and $0\le r_i<D$. Increase the output modulus to
+$D2^k$, align the late term as $Dy$, and send $\ell$ low bits
+per channel before the $k$ high bits. Consider separate input
+groups for the output rows. For each row sort its nonzero weight
+magnitudes $a_1\le\cdots\le a_n$. Suppose
+\[
+              a_1=1,\qquad
+              a_j\le1+(D-1)\sum_{i<j}a_i \quad(j>1).
+\]
+Then the exact number of states for that row is
+\[
+          L=\min\left(2^k,\ 1+
+              \left\lfloor\frac{(D-1)\sum_j a_j}{D}\right\rfloor\right).
+                                                               \tag{2}
+\]
+Indeed, reverse the digits of negative coefficients by
+$r_j\mapsto D-1-r_j$. This adds a known constant which can be
+removed from the target and restored by the receiver. The
+positive sum reaches every integer from zero through
+$(D-1)\sum_j a_j$: successive translates of the previous
+interval touch or overlap by the hypothesis. For each low
+residue the possible high values start at zero and the longest
+list occurs at residue zero. These lists are nested even after
+modular reduction. Their largest size is necessary and sufficient
+by (1). For independent groups the product of (2) is exact since
+all longest lists occur together.
+
+For an eight-bit activation stored as its four high bits and a
+row of signed four-bit weights, the interval hypothesis holds
+as soon as a unit magnitude is present. For example nine unit
+weights, $D=16$ and $k\ge4$ give nine states per output instead
+of storing nine four-bit remainders. This is a per-window
+comparison. Overlapping spatial outputs can share the original
+remainders, so multiplying this saving by the number of windows
+would be unjustified.
+
+\paragraph{Scope.}
+The formulas price the additional state under a given graph
+cut. They assume an existing high-bit replay and an aligned late
+addition with full variation. If only this one answer needs the
+activation, storing an early product may avoid the replay.
+Computing on both fields, packing the carry, moving the early
+message, and delivery of the coarse activation must all be
+charged. A rounded or clipped-only consumer or a partially idle
+link changes the argument. Exact recovery here does not assert
+that discarding activation bits preserves the accuracy of the
+other branch.
+
+\begin{thebibliography}{2}
+\bibitem{adder}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/03da2714/notes/core/two-spatial-residues-through-one-ordinary-adder.tex}{Two spatial residues through one ordinary adder}.
+Translation arising from an imposed addition path.
+\bibitem{fixed}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/311b1994/notes/core/when-adaptive-replay-cannot-save-a-register.tex}{When adaptive replay cannot save a register}.
+Homomorphic replay and its scope. The permutation argument, box
+bound and truncated-input results are derived here.
+\end{thebibliography}
+\end{document}
