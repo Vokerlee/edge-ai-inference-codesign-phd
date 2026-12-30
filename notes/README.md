@@ -121,6 +121,7 @@ Step 143 isolates a second return by allowing both programs the same prepared ac
 Step 144 carries final rounding constraints through wrapped word arithmetic to a matrix issue bound.
 Step 145 removes the input quota per channel by pricing the total port capacity used by each direction.
 Step 146 derives a graph of placement conflicts from integer projection weights and a late correction bit.
+Step 147 derives a safe activation threshold before a dot product and tests independent returns in TinyViT.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -355,6 +356,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 144. [From final codes to matrix issues with wraparound](core/from-final-codes-to-matrix-issues-with-wraparound.pdf) · [TeX](core/from-final-codes-to-matrix-issues-with-wraparound.tex) | A step between adjacent numerators excludes an alias. Counting surviving bits extends the same-panel bound to 32-bit wraparound and modulus 65535 on the archived filters. |
 | 145. [Pricing a shared matrix port without channel quotas](core/pricing-a-shared-matrix-port-without-channel-quotas.pdf) · [TeX](core/pricing-a-shared-matrix-port-without-channel-quotas.tex) | A discount on slots and a reservation per direction eliminate fixed channel quotas. A counterprogram explains why the number of independent input channels matters. |
 | 146. [When several projections cannot share one activation layout](core/when-several-projections-cannot-share-one-activation-layout.pdf) · [TeX](core/when-several-projections-cannot-share-one-activation-layout.tex) | Every pair of readers fits. Three together force movement or a change to the return interface. One range bit can remove the conflict for a restricted domain. |
+| 147. [How much activation mass fits one matrix return?](core/how-much-activation-mass-fits-one-matrix-return.pdf) · [TeX](core/how-much-activation-mass-fits-one-matrix-return.tex) | A compile-time limit certifies when two absolute sums suffice. An exact converse applies to complete magnitude sets. TinyViT matches the full reduction issue count on eight inputs. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

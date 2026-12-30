@@ -22,6 +22,9 @@ and the quantizer following the projection.
 [Several readers](../results.md#one-layout-for-several-projections)
 can force a change that every pair avoids. An exact trade connects
 input swaps, return routing and the time of a correction bit.
+[An independent TinyViT test](../applications.md#independent-fields-on-tinyvit)
+transfers the decision to exact quantized projections. Two absolute
+sums admit all observed panels, matching a complete reduction.
 
 ### Can a final code require two independent returns?
 

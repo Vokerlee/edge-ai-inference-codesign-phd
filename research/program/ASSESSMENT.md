@@ -104,9 +104,10 @@ constrain [memory](history/V2.md#v2-197).
 
 ## V3
 
-**Answer.** [Paired service](history/V3.md#v3-030) meets a steady interval.
+**Answer.** [TinyViT](history/V3.md#v3-032) ties a merged sum.
+[Paired service](history/V3.md#v3-030) meets a steady interval.
 [Expansion](history/V3.md#v3-022) absorbs an
-update at two predicted prices. [Context](history/V3.md#v3-021)
+update at two prices. [Context](history/V3.md#v3-021)
 separates placements. A [decoder](history/V3.md#v3-020) predicted
 a memory exclusion after skip and ReLU. [Geometry](history/V3.md#v3-019)
 was known. [Slack](history/V3.md#v3-031) still forces tap rank.
@@ -130,11 +131,11 @@ needs no guard in its control.
 [Join](history/V3.md#v3-025) and [BF16](history/V3.md#v3-026) pass.
 [Cache](history/V3.md#v3-027) limits [service](history/V3.md#v3-024).
 [Exact](history/V3.md#v3-028) and [narrow](history/V3.md#v3-029)
-paths can lose numerically.
+can lose.
 
-**Missing.** Independent validation of an execution advantage.
+**Missing.** Device advantage.
 
-**Reviewed through.** [V3-031](history/V3.md#v3-031).
+**Reviewed through.** [V3-032](history/V3.md#v3-032).
 
 ## V4
 

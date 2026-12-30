@@ -19,6 +19,9 @@ schedule when latency can increase.
 can make three projections incompatible even when every pair fits.
 The graph determines how many input swaps replace a programmable
 return. Earlier information can remove both costs.
+[The TinyViT test](research/applications.md#independent-fields-on-tinyvit)
+used two sums of absolute activation codes to admit every tested
+projection in one issue per panel. A full adder ties this count.
 [The threshold rule](research/results.md#unknown-threshold-radius)
 determines when one internal bit suffices, even if the decoder
 never sees it. [Shared activations](research/results.md#grouping-return-fields)

@@ -8,6 +8,9 @@
 links a late numerical decision to the common bank placement.
 [The design comparison](applications.md#choosing-a-return-for-several-projections)
 prices reordering, a range indicator and return wiring.
+[On TinyViT](applications.md#independent-fields-on-tinyvit)
+a [threshold compiled from weights](results.md#one-pass-activation-threshold)
+preserves every observed quantized result with separate fields.
 
 [A complete residual comparison](applications.md#cold-residual-finish)
 links final codes, matrix issues, skip lifetime and a cold deadline.

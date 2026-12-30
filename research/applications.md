@@ -8,6 +8,35 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Independent fields on TinyViT
+
+[Prediction](https://github.com/Vokerlee/tensor-inference-experiments/blob/b8a91ec81dbf76baddbcf5d6ae992edb65e65501/data/tinyvit-return-20261230/README.md) ·
+[Report](https://github.com/Vokerlee/tensor-inference-experiments/blob/28f001e9c1949e733a4c089a45aa170bd3532e57/reports/statistics/2026-12-30-tinyvit-return/README.md) ·
+[Data](https://github.com/Vokerlee/tensor-inference-experiments/blob/28f001e9c1949e733a4c089a45aa170bd3532e57/reports/statistics/2026-12-30-tinyvit-return/tinyvit-return.json) ·
+[Input rule](results.md#one-pass-activation-threshold)
+
+Can separate spatial return fields also serve a trained projection?
+In TinyViT-11M, six blocks send the same 256 codes of each token to
+query, key and value projections. Quantize those weights to W4 and
+the input to A8. Require the exact dot before scaling. This tests
+a new projection family and receiver. It does not impose the
+[constructed late bit](#choosing-a-return-for-several-projections)
+or test its triangle count.
+
+| Prediction | Observation on eight images |
+|---|---|
+| At least four blocks exclude some column even with arbitrary balanced input placement | All six. The full-box test excludes 264 of 4608 columns. |
+| Two absolute sums admit at least 90% of row-panel pairs in one issue | All 56448. Squared norms and the oracle give the same coverage. |
+| Fewer issues than a static one-or-two-pass plan even with fractional packing | 56448 against a lower bound of 59682. A complete merged reduction also uses 56448. |
+
+The guarded integer results and final logits equal the matched
+quantized reference. W4/A8 itself changed the top class on two
+images. The static proof assumes independent per-column fields on
+the full code domain. The preceding normalization could restrict it.
+An extra serialized input scan would consume more than the margin
+of 11/32 ticks per token at one issue per tick. No device speed or
+population accuracy follows from this CPU test.
+
 ## Choosing a return for several projections
 
 [Graph and exact trade](results.md#one-layout-for-several-projections) ·

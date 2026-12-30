@@ -1,0 +1,241 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\left|#1\right|}
+\setlength{\emergencystretch}{2em}
+\title{How much activation mass fits one matrix return?\\
+\large A compile-time threshold, its converse and a test on TinyViT}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Two halves of a matrix engine can work independently on spatial
+tasks~\cite{spatial}. A dense projection needs a single sum across
+the halves. If the two return fields are narrow, can a statistic
+already available from the input side decide when the sum is
+recoverable in one pass? We give an exact rule for ordinary signed
+returns. For certain integer weights even arbitrary independent
+encoders cannot raise its threshold. We then compare the rule with
+a static control that can reorder inputs separately for each output.
+
+\section{Observable and decision}
+
+Each half holds $n$ integer activation codes $x_i$ with
+$\abs{x_i}\le D$. In each output column it forms a partial sum
+$w^\top x$. A consumer must recover the exact sum of both partials
+before applying scales and bias. The halves cannot communicate.
+Each sends one $b$-bit word per column. A decoder sees only the
+two fields, the known program and the choice of one or more passes.
+For the one-pass choice it has no other row information.
+
+The producer of the activation computes one integer per bank,
+\[
+                     S(x)=\sum_{i=1}^{n}\abs{x_i}.
+\]
+We call it the mass of that bank. The compiler specifies a pair
+of upper limits. Both tests must pass to admit the row to one
+pass. We study this downward-closed rectangular acceptance rule.
+The slower path is exact too. With several panels reading one
+activation, different threshold pairs can reuse the same two
+statistics.
+
+Assume that any bank vector in its accepted box can occur together
+with one fixed accepted vector in the other bank. This holds for
+independent boxes. For peak-normalized rows with at least one
+endpoint anywhere it suffices to allow a fixed endpoint in the
+opposite bank. The argument does not assert such reachability for
+the outputs of an entire preceding network.
+
+\section{A threshold without trial products}
+
+For a nonzero column in a bank, let $g$ be the greatest common
+divisor of its absolute weights. Work first with normalized
+coefficients $a_i=\abs{w_i}/g$ sorted in descending order.
+If no division by $g$ is implemented, use the unnormalized
+magnitudes for the signed-return test. For $0\le L\le nD$,
+put $k=\lfloor L/D\rfloor$, $r=L-kD$ and $a_{n+1}=0$. Define
+\begin{equation}\label{support}
+         F(L)=D\sum_{i=1}^{k}a_i + r a_{k+1}.
+\end{equation}
+An all-zero column imposes no restriction.
+
+\begin{theorem}\label{threshold}
+The largest magnitude under $S(x)\le L$ equals $F(L)$ in
+the chosen units. Thus the greatest admissible mass threshold
+for signed $b$-bit returns is the last $L$ satisfying
+$F(L)\le 2^{b-1}-1$. Use the minimum threshold over all
+columns of a panel, separately in each bank.
+
+If the normalized positive magnitudes include every integer
+from 1 through their maximum, the normalized threshold is also
+optimal among arbitrary independent $b$-bit encoders for this
+acceptance rule.
+\end{theorem}
+
+\begin{proof}
+Align the signs with the weights. Move one unit of mass from
+a smaller coefficient to a larger unsaturated one. The objective
+cannot decrease. Filling the sorted coordinates gives
+\eqref{support}. Either sign can be attained, which explains the
+positive signed limit. The attaining input may differ by column,
+but failure on one column suffices to reject a uniform guarantee.
+
+With all magnitudes present, list $D$ copies of each positive
+coefficient in decreasing order. For any positive target up to
+$F(L)$ take the shortest prefix reaching or exceeding it.
+For an overshoot replace the last term by the smaller positive
+coefficient needed for equality. It is present and unused.
+The mass has not increased. Thus the bank attains every integer
+from $-F(L)$ through $F(L)$ in normalized units. Fixing the
+opposite bank, all $2F(L)+1$ values give distinct required
+answers. They must have different messages even if the encoder
+sees its entire local input. Conversely sending the normalized
+sum and restoring $g$ is sufficient.
+\end{proof}
+
+\paragraph{A bound with missing magnitudes.}
+For $D=127$, $b=16$, and magnitudes at most seven including a
+unit, an arbitrary encoder can raise the signed threshold by
+at most five mass units. To see the only nontrivial case, let
+$T<127n$ be the last safe mass. The full sum of magnitudes is
+at least 259, so the complete list has sum at least
+$259\cdot127=32893$. Every target through 32768 can be reached
+using a prefix of at most $T$ terms followed by at most six
+unit increments: stop just before the prefix first reaches
+the target. If unit terms have already been touched, every
+remaining term is a unit and at least 125 remain. Otherwise
+127 units are available on one coordinate. With mass $T+6$
+all 65537 signed values are therefore attainable. If the box
+ends earlier the bound is automatic. This converse is a
+deduction about a class of weights. The test below does not
+assume that every trained half meets the unit condition.
+
+\paragraph{Why normalization alone is insufficient.}
+Coprime magnitudes need not cover every small interval. With
+weights 3 and 5, $D=1$ and threshold one, the attainable set
+is $\{0,\pm3,\pm5\}$. Three bits distinguish these five values,
+yet the maximum does not fit an ordinary signed three-bit field.
+A full-box statement for a larger input alphabet needs its own
+argument.
+
+\section{What can a static partition do?}
+
+Take $n=128$, $D=127$, $b=16$ and weight magnitudes at most
+seven. A static one-pass column may use arbitrary independent
+encoders, but must work on the entire operator domain and
+cannot consult the activation statistics. Let $L_w$ be the
+sum of normalized magnitudes, or zero in an empty bank.
+
+\begin{lemma}\label{static}
+One bank fits a static field exactly when $L_w\le258$.
+\end{lemma}
+\begin{proof}
+For sufficiency, $127\cdot258=32766$. For necessity translate
+the sign-aligned inputs to the interval $[0,254]$ of integers.
+Let $h\le7$ be the largest normalized magnitude. Reserve one
+whole coordinate of size $h$ and six increments of one coordinate
+for each smaller distinct positive magnitude. These smaller
+increments have total value at most $6(1+\dots+6)=126$.
+
+Since the normalized gcd is one, every residue modulo $h$ can
+be reached from zero by adding the smaller magnitudes. Repeated
+addition realizes inverses in this finite cyclic group and a
+shortest path visits no vertex twice. It uses at most $h-1$
+increments and has value at most 42. For $h=1$ the only residue
+is zero. With the reserved $h$ coordinate we can now realize every
+integer from 42 through $254h$. Each remaining increment enlarges
+this interval by its value since it is at most seven. Thus at
+least $254L_w+1-168$ distinct sums occur. For $L_w\ge259$ this
+exceeds 65536. The opposite bank can again be held fixed.
+\end{proof}
+
+To exclude even a private reordering per column, take a column
+with at least one unit and unnormalized total above 516.
+At least one bank must then have a common prime divisor
+$p\in\{2,3,5,7\}$ of its weights. An empty bank counts as
+divisible. The other bank contains the unit. Place the 128
+heaviest multiples of $p$ together, when enough exist.
+This minimizes the remaining mass. If every prime fails to
+supply 128 inputs or leaves more than 258, no balanced placement
+can serve that column. This exclusion is sufficient. It does
+not certify a common layout when it fails.
+
+Let $U$ columns in a matrix of width $J$ be excluded. Grant
+the static schedule fractional packing across rows, free
+reordering and one pass for all remaining columns. In a class
+that charges a further column pass for each excluded dot and
+permits no inter-column coding, the average issue count per
+row is at least $(J+U)/128$. A joint encoder or an internal
+sum changes this comparison~\cite{readers}.
+
+\section{A transfer check and its service limit}
+
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/b8a91ec81dbf76baddbcf5d6ae992edb65e65501/data/tinyvit-return-20261230/README.md}{frozen test}
+uses all six attention blocks of width 256 in the third stage of
+\href{https://huggingface.co/timm/tiny_vit_11m_224.dist_in22k_ft_in1k/tree/47df2afc2abd1405d5917a6ceabf9b921ca3d5ad}{TinyViT-11M}.
+One activation row feeds 768 query, key and value coordinates
+in six panels per block. The test quantizes weights to symmetric
+four-bit codes per output and activations to symmetric eight-bit
+codes per row. It uses raw signed returns, with no division by a
+common weight factor on the fast path. For a failed test write
+$x_i=16h_i+l_i$ with $0\le l_i\le15$ and $-8\le h_i\le7$.
+Each digit dot fits since $128\cdot15\cdot7=13440$.
+Two passes suffice with exact reconstruction.
+
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/28f001e9c1949e733a4c089a45aa170bd3532e57/reports/statistics/2026-12-30-tinyvit-return/tinyvit-return.json}{observations}
+give $8,43,36,38,57,82$ excluded columns in stage order.
+These 264 exclusions hold on the entire operator domain.
+They do not require a conflict between readers. All eight
+sample images together give 1568 rows per block.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Control across six blocks & Matrix issues\\
+\midrule
+Static, second pass per failing native panel & 112896\\
+Static, fractional lower bound & 59682\\
+Mass test with fallback & 56448\\
+Ordinary complete reduction & 56448\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every observed pair of bank masses passed. The squared norm
+test admitted no further rows. The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/28f001e9c1949e733a4c089a45aa170bd3532e57/reports/statistics/2026-12-30-tinyvit-return/README.md}{replay}
+matched every integer dot and the final quantized logits.
+The original floating-point classifier selected a different
+top class on two of eight images. An exact dispatcher does
+not remove the effect of quantization on the task.
+
+\paragraph{Decision.}
+The two bank statistics each fit 14 bits. They can be reduced
+while writing activation codes. Six panel decisions take six
+bits per token. To beat even the fractional static floor at
+one issue per tick, all additional serialized service on this
+trace must cost less than
+\[
+           \frac{59682-56448}{6\cdot1568}=\frac{11}{32}
+                    \quad\text{ticks per token}.
+\]
+An extra full input scan at one token per tick loses this
+guarantee. If a complete reduction is already available at
+the same rate, the observed issue counts tie. The application
+is retaining separate halves with a bounded fallback when
+there is no such reduction. The counts neither measure device
+time nor guarantee this admission rate on other inputs.
+
+\begin{thebibliography}{2}
+\bibitem{spatial} \textit{Recycling two banks between tile and
+panel orders.} Core note 141. The spatial schedule motivating
+two independent returns.
+\bibitem{readers} \textit{When several projections cannot share
+one activation layout.} Core note 146. Inter-column alternatives
+and the role of side information.
+\end{thebibliography}
+\end{document}

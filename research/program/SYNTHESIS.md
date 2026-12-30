@@ -80,6 +80,15 @@ two outputs together or passing an activation range from the producer.
 The graph is a witness of a trade. A trained bank must be evaluated
 from its own attainable sums.
 
+[On TinyViT](../applications.md#independent-fields-on-tinyvit) some
+columns fail on their own under the full code box. Sorting the
+weights gives [limits on the input](../results.md#one-pass-activation-threshold)
+before the matrix issue. This avoids extra passes on the trace
+and ties a complete reduction. A static decoder shared across
+columns could remove the need for the input test. The next design
+decision should compare these capabilities before choosing an
+implementation.
+
 ## Which costs can share a budget?
 
 The central question is which hardware resources two operations

@@ -20,7 +20,7 @@ With independent candidate blocks, the [routing law](../results.md#routing-and-r
 also prices arbitrary binary route queries and exact finite codes.
 The [caching comparison and score bound](../results.md#score-observations)
 separate the receiver term from the cost of producing a request partition.
-A partial maximum may require far more work than a bit of the final index.
+A partial maximum can be costly.
 [Codes](../results.md#finite-activation-codes),
 [fusion](history/V1.md#v1-038) and [window labels](history/V1.md#v1-039)
 price reader distinctions.
@@ -38,7 +38,8 @@ the required distinctions.
 
 **Defense impact.** [Shared inputs](history/V1.md#v1-037) give
 an exact price of early control. [Parity](history/V3.md#v3-013) filters fixed columns.
-[LTX](history/V3.md#v3-014) needs no guard. The
+[LTX](history/V3.md#v3-014) needs no guard.
+[TinyViT](history/V3.md#v3-032) uses two sums. The
 [SDXL bound](history/V3.md#v3-017) survives
 [limited replay](history/V1.md#v1-040).
 
@@ -47,8 +48,7 @@ an exact price of early control. [Parity](history/V3.md#v3-013) filters fixed co
 can fail exact service even with unlimited batching.
 
 **Reopen when.** A real interface changes the available observations,
-input support or cost of local reconstruction. A further independent
-selector example cannot settle those premises.
+input support or cost of local reconstruction. More selectors alone cannot settle this.
 
 ## Representation
 
