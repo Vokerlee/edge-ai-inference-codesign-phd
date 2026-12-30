@@ -16,7 +16,7 @@ at a byte output in every fixed site order.
 [Partial knowledge](history/V2.md#v2-232) is cheaper to transmit
 after the maximum than before it for a dyadic scale.
 [Shared storage](history/V2.md#v2-233) changes which projections to place before a barrier.
-[Physical bit planes](history/V5.md#v5-057) constrain which requests can read only their own minimum.
+[Bit planes](history/V5.md#v5-057) affect line reads. [Decoder fidelity](history/V3.md#v3-043) favours separate site scales within a product sum.
 
 [Attainable means](history/V1.md#v1-079) separate one-pass costs
 for centred statistics. The [fused law](history/V2.md#v2-230) relates
