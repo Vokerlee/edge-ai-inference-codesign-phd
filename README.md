@@ -11,6 +11,8 @@ to record an answer.
 
 [Column multiplicities](research/results.md#column-multiplicities-and-one-pass-activation-quantization)
 can set the memory cost when a peak selects the quantization step.
+[Early information](research/applications.md#two-bits-after-the-maximum)
+can shorten a broadcast without shortening the reduction.
 [A mean computed by the graph](research/results.md#the-storage-cost-of-a-centre-computed-by-the-graph)
 can force a distribution of codes to survive a reduction.
 [The centred matrix image](research/results.md#storage-after-fusing-normalization-with-an-arbitrary-projection)

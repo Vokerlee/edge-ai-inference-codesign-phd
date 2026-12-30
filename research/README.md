@@ -8,6 +8,8 @@
 can separate two [equal-rank layers](applications.md#one-byte-before-four-bit-quantization).
 [Ten trained banks](applications.md#a-late-activation-peak-at-a-trained-convolution-byte)
 also exclude an input byte under a late peak.
+[Early messages](results.md#how-much-of-an-activation-scale-must-arrive-early)
+trade retained bits for information at a specific graph cut.
 [The graph can compute the threshold](results.md#the-storage-cost-of-a-centre-computed-by-the-graph)
 that determines [one-pass storage](applications.md#the-price-of-replacing-a-square-root).
 [Projection size](applications.md#one-scalar-or-a-broad-normalized-projection)

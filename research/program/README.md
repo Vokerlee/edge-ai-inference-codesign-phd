@@ -13,6 +13,8 @@ derivation collections remain reference material, not required startup reading.
 for a late quantization step even when the real rank does not change.
 [Trained convolutions](history/V3.md#v3-042) retain this sensitivity
 at a byte output in every fixed site order.
+[Partial knowledge](history/V2.md#v2-232) is cheaper to transmit
+after the maximum than before it for a dyadic scale.
 
 [Attainable means](history/V1.md#v1-079) separate one-pass costs
 for centred statistics. The [fused law](history/V2.md#v2-230) relates

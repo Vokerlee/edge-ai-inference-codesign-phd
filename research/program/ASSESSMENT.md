@@ -62,15 +62,14 @@ The strip proof fixes tiling. Exact decisions need no fixed margin.
 
 **Answer.** [One plan](COMPOSITION.md#joint-continuation-condition)
 connects numerical accuracy to operands, returns and timing.
-[Error](history/V2.md#v2-225) can force [ten local issues](history/V1.md#v1-076)
-against nine with paired access. [Scale dispatch](history/V2.md#v2-226)
-can recover the difference if data wait. [Shared inputs](history/V2.md#v2-227)
-condition the links. [Repeated updates](history/V1.md#v1-077)
+[Error](history/V2.md#v2-225) can force [ten issues](history/V1.md#v1-076)
+against nine. [Scale dispatch](history/V2.md#v2-226) can recover one.
+[Sharing](history/V2.md#v2-227) changes links. [Updates](history/V1.md#v1-077)
 can need [wider fields](history/V2.md#v2-228).
-A [second moment](history/V2.md#v2-229) constrains port codes.
-One [normalized product](history/V2.md#v2-230) can expose hidden
-statistics. [Partial replay](history/V2.md#v2-231) exchanges local
-state for a high-field layout and later reads.
+[Moments](history/V2.md#v2-229) constrain codes.
+[Normalization](history/V2.md#v2-230) can force storage.
+[Replay](history/V2.md#v2-231) can reduce it. [Early scale information](history/V2.md#v2-232)
+prices memory by remaining codes and reduction links by tag runs.
 
 **Basis.** [Information loss](../results.md#distortion-under-limited-early-memory),
 [scale timing](../results.md#scale-choice-across-a-stream-boundary),
@@ -84,9 +83,10 @@ and [design](derivations/graph-to-precision-design.md) for additional
 controls, including rounding, routing, late peaks and code support.
 
 **Missing.** [Packed words](history/V5.md#v5-056) price one receiver.
-A general bound for programs with arbitrary placement is open.
+Sharing an activation across differently scaled readers needs a
+joint account of what can be discarded.
 
-**Reviewed through.** [V2-231](history/V2.md#v2-231).
+**Reviewed through.** [V2-232](history/V2.md#v2-232).
 
 ## V3
 
