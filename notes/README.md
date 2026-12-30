@@ -156,6 +156,7 @@ Step 178 recovers a scale change within one integer word and tests the device pr
 Step 179 derives when a family of activation masks can share weights and counts joint configurations separately from selectable matrices.
 Step 180 converts mask diversity into visits and live storage. An ordering control ties a split with just one unfinished vector.
 Step 181 replaces full column rank by a small-support certificate on selected output tiles.
+Step 182 derives the exact extra width for two spatial residues with a fixed suffix adder and freely paired convolution terms.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -425,6 +426,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 179. [How many weight configurations serve changing activation groups](core/how-many-weight-configurations-serve-changing-activation-groups.pdf) · [TeX](core/how-many-weight-configurations-serve-changing-activation-groups.tex) | A balanced partition test reduces unrestricted byte placement to matching. Independent banks can use far fewer matrices than a joint catalogue. |
 | 180. [From scale configurations to panel visits](core/from-scale-configurations-to-panel-visits.pdf) · [TeX](core/from-scale-configurations-to-panel-visits.tex) | Lower bounds under arbitrary token order, a rectangular schedule and a one-slot tie. Six versus two visits for disjoint banks at ample storage. |
 | 181. [When output tiles can share a scale obstruction](core/when-output-tiles-can-share-a-scale-obstruction.pdf) · [TeX](core/when-output-tiles-can-share-a-scale-obstruction.tex) | Local independence preserves the mask cover. Multiply bank choices across certified output subsets only for shared inputs and gains. |
+| 182. [Two spatial residues through one ordinary adder](core/two-spatial-residues-through-one-ordinary-adder.pdf) · [TeX](core/two-spatial-residues-through-one-ordinary-adder.tex) | A 32-bit chain needs two extra bits in the worst case after pairing. A bad order costs three. The binary scale reader needs none. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

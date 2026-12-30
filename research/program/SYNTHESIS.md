@@ -43,7 +43,12 @@ and bit losses jointly with tiling. Even if a split saves a chunk at
 fixed codes it can add no value at the optimum of the reader loss.
 [An integer boundary](history/V5.md#v5-048) needs no second register
 at sufficient width. Preloaded weight variants can tie its issue count.
-[Compatibility](history/V4.md#v4-039) counts how many are needed.
+[A spatial reader](history/V2.md#v2-219) changes the conclusion at
+the same boundary. Translate attainable sums and test collisions of
+required answers. This yields a pairing rule and two extra bits for
+two residues under the stated range and panel, even with arbitrary
+endpoint coding. A weighted sum needs none.
+[Compatibility](history/V4.md#v4-039) counts the panel variants needed for scaling.
 Joint configurations and matrices in independent banks can grow at
 different exponential rates. [Service](history/V5.md#v5-049) depends
 on unfinished answers as well. With one slot a trail recovers a tie.
