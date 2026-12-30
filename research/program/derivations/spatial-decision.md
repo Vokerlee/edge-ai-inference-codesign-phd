@@ -3,7 +3,8 @@
 **Series.** [Family](../SERIES.md#family)
 
 **Status.** A complete conditional comparison and a rejected
-deployment argument. The proposed integer graph has a faster
+deployment argument, with a constructive ordinary control
+for complete blocks. The proposed integer graph has a faster
 schedule in one resource model. A published sparse editing
 workload does not satisfy its sufficient mask test.
 
@@ -123,12 +124,27 @@ Either effect, a bound on legal operands, or a constructive
 ordinary program can change the decision. A search over
 single projections without an additional constraint cannot.
 
+## A constructive answer for full blocks
+
+The [ordinary program](../../results.md#ordinary-dense-blocks)
+uses a common horizontal sum and four corrections on each of
+four vertical terms. A periodic decomposition handles the
+remaining directions in twelve issues. Each of the 32 results
+is one sum with one fixed spatial direction. Extra work relative
+to the 36-product minimum lets the compiler pack all 64 products
+in exactly as many issues as four paired tiles.
+
+At the [recorded ranges](../../applications.md#cold-residual-finish),
+three development and all five transfer banks fit. On the other
+two, a difference of two column sums can reach 128. Changing
+their input range would change the comparison.
+
 ## Decision
 
-Retain the architecture as a derived conditional example.
-Do not start a full simulator or fit a workload to the boundary.
-The decisive competitor for one four-by-four output is a
-linear program using additional products in a shared direction.
-A 32-issue ordinary construction at the same codes would remove
-the issue-count argument for that block. A lower bound must
-also account for programs that mix different blocks.
+Retain the separation for isolated requests. Withdraw a strict
+issue-count rationale for the four-tile paired schedule on any
+union of admitted full blocks. This is stronger than failure of
+a sufficient mask test. An explicit ordinary program ties the
+reference even with unchanged final codes. It does not settle
+the best paired schedule for that larger block or the relative
+cost of the transforms, delivery, storage and clock period.

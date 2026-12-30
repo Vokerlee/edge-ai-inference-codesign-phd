@@ -48,6 +48,8 @@ one patch. For a dense strip the obstruction weakens.
 persistent state on all five layers under a specific row choice.
 [A trained rank test](../results.md#dense-filtering-widths) excludes
 strictly cheaper ordinary minimal rectangles on two decoders.
+[Extra products](../results.md#ordinary-dense-blocks) let an ordinary
+program tie the four-tile paired reference on eight contracts.
 
 [The scheduling result](../results.md#matrix-returns-under-row-releases)
 takes the release times of completed codes from the graph.

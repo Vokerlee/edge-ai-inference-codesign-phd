@@ -154,12 +154,9 @@ price grouped rows. [Replay](history/V3.md#v3-028) challenges
 can improve [mixing](history/V2.md#v2-200) yet lose on
 [finite words](history/V3.md#v3-029).
 
-[Spatial specialization](derivations/spatial-decision.md) gives
-one complete constructive comparison. The compiler can remove
-persistent carries on trained rows. The paired issue count
-beats a class bound for sufficiently isolated requests, while
-coarse blocks cannot pass the same test. One projection alone
-can certify at most 30 issues per 4×4 block.
+[Spatial specialization](derivations/spatial-decision.md) separates
+isolated tiles. A [construction](history/V1.md#v1-054) ties
+four paired tiles in 32 ordinary issues on eight contracts.
 
 **Basis.** [Coupled errors](history/V2.md#v2-171),
 [service](history/V2.md#v2-184),
@@ -178,4 +175,4 @@ can certify at most 30 issues per 4×4 block.
 
 **Limit.** Conservative schedules overprice resources. Archives guided design.
 
-**Reopen when.** [Order](derivations/producer-order-decision.md) prevents a software bypass.
+**Reopen when.** A receiver or [service order](derivations/producer-order-decision.md) changes the software alternative.

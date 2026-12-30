@@ -7,6 +7,26 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Ordinary dense blocks
+
+[Proof](../notes/core/a-single-return-construction-for-dense-spatial-blocks.pdf) · [TeX](../notes/core/a-single-return-construction-for-dense-spatial-blocks.tex) ·
+[Contracts](applications.md#cold-residual-finish)
+
+A six-sample line with three taps needs exactly five issues at
+two products per channel and one spatial direction per issue.
+A common sum reduces each output to a two-product correction.
+Combine this with periodic filtering on the other axis. Four
+real terms cost twenty issues. The remaining two directions
+use twelve more by pairing real and imaginary parts.
+
+For 4×4 outputs, input magnitude D ≤ 15 and weight magnitude
+G ≤ 21, the resulting 64 products fit 32 ordinary byte issues.
+The paired reference uses four smaller tiles. This tie excludes
+a strict issue advantage for that reference on complete blocks
+in range. It leaves intact the [isolated bound](#spatial-directions-per-issue).
+The construction fails at D = 16. A faster paired mapping or a
+limit on reconstruction and buffering could change the decision.
+
 ## Mask isolation
 
 [Proof](../notes/core/a-mask-test-before-selecting-a-spatial-return.pdf) · [TeX](../notes/core/a-mask-test-before-selecting-a-spatial-return.tex) ·
