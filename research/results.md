@@ -7,6 +7,25 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## The memory cost of moving sensitivity
+
+[Proof](../notes/core/the-memory-cost-of-moving-sensitivity.pdf) · [TeX](../notes/core/the-memory-cost-of-moving-sensitivity.tex) ·
+[Sixty-four values and seven thresholds](applications.md#when-three-early-bits-replace-thirty-retained-bits) · [Interface control](results.md#when-activation-errors-meet-again)
+
+Stack the final responses still possible at the cut. For ordered
+scalar responses the longest compatible intervals give an exact
+number of labels, even for joint coding. For a finite piecewise
+affine response curve the high-resolution cost uses the length of
+the image, counting retraced segments once. In the monotone case
+this integrates the largest active sensitivity at each input.
+
+In a family of shifted residual gates the exact finite cost depends
+on how much of the sensitive range moves. No hidden code is imposed.
+An early tag groups the remaining functions. A dense residual product
+still excludes the original width, while identical sensitive regions
+remove the extra cost. A real application must identify the late
+information and the alternatives to retaining these activations.
+
 ## When activation errors meet again
 
 [Proof](../notes/core/when-activation-errors-meet-again.pdf) · [TeX](../notes/core/when-activation-errors-meet-again.tex) ·

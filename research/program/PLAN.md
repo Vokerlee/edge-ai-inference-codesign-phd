@@ -6,19 +6,19 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the final task alone force extra state when a compiler can fuse or recode every internal branch?
-- **Known.** [Affine joins](history/V2.md#v2-235) force width at a specified branch interface. Directly computing the final mixtures bypasses that obstruction.
-- **Next.** Remove internal code requirements. Compare a late nonlinear continuation with the same continuation known before storage. Allow arbitrary joint coding and constrain only final error. Check a dense projection and a control where no extra bit is needed.
-- **Stop.** A resource law or a proof that fusion always suffices for the proposed class. Keep synthetic and deployed conclusions separate.
+- **Focus V4** · [Originality](ASSESSMENT.md#v4). Identify a real cut where a future matrix shifts sensitivity after an earlier matrix result has been stored.
+- **Known.** [Joint outputs](history/V2.md#v2-235) can admit fusion. [Moving sensitivity](history/V1.md#v1-083) can survive it, but a known condition or cheap recomputation removes the storage case.
+- **Next.** Check a recurrent stereo graph against the original implementation and prior quantization methods. Derive a bounded-error rule for actual smooth gates and compare caching with recomputation.
+- **Stop.** A verified causal cut, a quantitative decision and its failure conditions, or withdraw the example. No checkpoint sweep.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Column balance prices replay. | Final outputs alone. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Moving sensitivity survives fusion. | A real delayed mode. |
 | [V2 · Unity](ASSESSMENT.md#v2) | A shared interface prices joins. | Fusion freedom. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Site scales improve model fidelity. | Alignment cost. |
-| [V4 · Originality](ASSESSMENT.md#v4) | One-bit margin retains the exponent. | Read access. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Functional coding gives a baseline. | Smooth gates. |
 | [V5 · Application](ASSESSMENT.md#v5) | Alignment replaces correction tags. | Joint outputs. |
 
 ## From a fixed issue count to a device choice

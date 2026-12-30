@@ -9,7 +9,7 @@ derivation collections remain reference material, not required startup reading.
 
 ### Does a final sum remove the individual branches?
 
-[Affine joins](history/V2.md#v2-235) give an exact price for a shared interface and an explicit escape by fusion.
+[Affine joins](history/V2.md#v2-235) permit an escape by fusion. [A moving sensitive region](history/V1.md#v1-083) can force additional bits even with that freedom.
 
 [Repeated columns](history/V1.md#v1-081) can reduce the state needed
 for a late quantization step even when the real rank does not change.

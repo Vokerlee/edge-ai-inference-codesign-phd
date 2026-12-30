@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## When three early bits replace thirty retained bits
+
+[Final-output proof](results.md#the-memory-cost-of-moving-sensitivity)
+
+A tile of 64 values in 0 through 15 uses a clipped residual with
+one of seven shifts. At maximum error 0.5 each shift alone fits
+256 bits. If the shift arrives after the tile, arbitrary joint
+coding and fusion need exactly 286 bits. A three-bit message before
+storage suffices for the narrower record. After a dense residual
+mixing, at least 267 bits remain necessary without the early message.
+This analytical example compares information at one cut, excluding
+the cost of obtaining the condition.
+
 ## When a skip changes the value of a bit
 
 [Joint error and proof](results.md#when-activation-errors-meet-again)
