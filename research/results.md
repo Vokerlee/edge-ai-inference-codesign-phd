@@ -7,6 +7,21 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When output sharing cannot replace input mixing
+
+[Proof](../notes/core/when-output-sharing-cannot-replace-input-mixing.pdf) · [TeX](../notes/core/when-output-sharing-cannot-replace-input-mixing.tex) ·
+[Individual obstruction](#when-two-requests-fit-a-byte-program-that-one-cannot) · [Decision](program/derivations/mixing-strip-requests.md)
+
+Suppose each independent response span fills an integer number of
+issues. Test each request at that minimum, allowing arbitrary weight
+forms and centred activation features. Count one more issue per
+failed test. This bound survives arbitrary joint linear decoding,
+even when private directions carry products from other requests.
+The proof projects away directions and counts relations in the
+remaining output spaces. Saturation requires two independent shared
+directions per obstruction. It does not add penalties beyond the
+first, or cover activation features that change on two input axes.
+
 ## Retaining a strip advantage through the last output bit
 
 [Proof](../notes/core/retaining-a-strip-advantage-through-the-last-output-bit.pdf) · [TeX](../notes/core/retaining-a-strip-advantage-through-the-last-output-bit.tex) ·

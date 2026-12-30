@@ -17,7 +17,8 @@ including [nonminimal programs](results.md#extra-products-under-bounded-matrix-o
 change the required operands without changing the codebook. A
 [resident test](applications.md#changing-the-decoder-while-keeping-the-weights)
 decides between three and four issues per point. [Exact packing](applications.md#serving-two-strips-through-the-sink)
-retains the gain through the last write.
+retains the gain through the last write, even against a
+[single decoder for the whole batch](results.md#when-output-sharing-cannot-replace-input-mixing).
 
 [Tiling](results.md#the-exact-tiling-cost-of-two-changing-activation-scales)
 prices a change of activation scale when the receiver adds partial vectors.

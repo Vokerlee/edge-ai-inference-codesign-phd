@@ -38,8 +38,10 @@ integer construction on two outputs.
 products can repair. At peak 14 even mixed batches incur
 an excess proportional to the request count. At peak six,
 [the joint basis](derivations/mixing-strip-requests.md) attains
-the minimum while separate execution cannot. The distinction
-arises before the matrix, even with a fully occupied port.
+the minimum. The [direct-sum bound](history/V1.md#v1-075) charges
+one extra issue for every affected strip even with arbitrary joint
+linear decoding. A connection before the product can therefore
+matter with all slots occupied.
 [Short-Dot](../../literature/papers/2017-dutta-short-dot.md) recovers
 the fixed construction. The [converse](history/V4.md#v4-040) shows
 when changing only signs and routing suffices on any given input.

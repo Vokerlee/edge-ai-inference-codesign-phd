@@ -170,6 +170,7 @@ Step 192 proves an excess proportional to batch size even when nonminimal progra
 Step 193 proves an advantage from mixing requests at fixed byte width and gives an admission rule.
 Step 194 derives exactly when the three resident weight panels can serve two signed input rows.
 Step 195 closes a finite strip schedule with an exact 17-bit receiver and a separate-program time bound.
+Step 196 proves an additive issue penalty for any number of independent requests, even with arbitrary joint linear decoding.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -453,6 +454,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 193. [When two requests fit a byte program that one cannot](core/when-two-requests-fit-a-byte-program-that-one-cannot.pdf) · [TeX](core/when-two-requests-fit-a-byte-program-that-one-cannot.tex) | At peak six, mixing requests attains 18 issues against at least 20 for separate execution. No precision change is required. |
 | 194. [When three short products fit the resident weights](core/when-three-short-products-fit-the-resident-weights.pdf) · [TeX](core/when-three-short-products-fit-the-resident-weights.tex) | Any valid three-issue identity must pass the same two-class sign test. A repeated panel always gives a four-issue fallback. |
 | 195. [Retaining a strip advantage through the last output bit](core/retaining-a-strip-advantage-through-the-last-output-bit.pdf) · [TeX](core/retaining-a-strip-advantage-through-the-last-output-bit.tex) | Two banks per side and a lossless store give 18N + 7,387 ticks against at least 20N separate issues. A 32-bit sink defeats the comparison. |
+| 196. [When output sharing cannot replace input mixing](core/when-output-sharing-cannot-replace-input-mixing.pdf) · [TeX](core/when-output-sharing-cannot-replace-input-mixing.tex) | At an integral slot minimum the first activation-basis obstruction adds across requests. Projection counts lost output dimensions and repacking rules out one shared direction. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

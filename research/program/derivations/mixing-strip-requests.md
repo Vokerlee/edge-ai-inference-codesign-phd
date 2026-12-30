@@ -2,9 +2,10 @@
 
 **Series.** [Representation](../SERIES.md#representation)
 
-**Status.** A strict separation from separate execution at fixed
-numerical precision and port width, with a matching integer construction.
-The cost of serving the program at a sustained rate is open.
+**Status.** A [direct-sum bound](../../results.md#when-output-sharing-cannot-replace-input-mixing)
+separates joint decoding from joint input features at fixed precision.
+A [finite schedule](../../applications.md#serving-two-strips-through-the-sink)
+retains the gain through delivery on independent requests.
 
 **Basis.** [Output tests](../../../notes/core/the-cost-of-reconstructing-only-part-of-a-spatial-response.pdf) ·
 [Load law](../../../notes/core/the-exact-exchange-budget-at-minimum-matrix-work.pdf) ·
@@ -30,7 +31,7 @@ to a whole patch and is restored after the inverse.
 | Decision | Consequence |
 |---|---|
 | Execute one patch at a time | At least ten issues each on the complete peak-six domain. All nine-issue programs are excluded under the stated contract. |
-| Fill individual slots from different requests without mixing their features | Still cannot reach 18. At equality the dual feature matrix would separate the requests and force the inverse to separate them too. |
+| Fill individual slots from different requests without mixing their features | At least 20 per pair on average even with all pairs decoded together. This includes cancellation using issues whose directions touch only one request. |
 | Take differences between requests before multiplication | Eighteen issues attain the joint minimum. Every product slot is used. |
 | Allow both peaks to reach seven | Admit when the transformed differences fit. A rejection requires an exact alternative. |
 | Require peak 14 on the full integer box | The byte obstruction survives mixing at the real minimum. With bounded linear activations and universal taps even a sublinear excess cannot suffice in the single-channel model. |
@@ -58,6 +59,19 @@ activation coefficient sum is 20. The largest transformed weight
 magnitude at tap peak seven is 49. The inverse uses an exact final
 division by 24. This explains the value of the joint basis even
 when a single request has enough work to use the whole input port.
+
+## Why an entire batch cannot hide the penalty
+
+The [projection proof](../../results.md#when-output-sharing-cannot-replace-input-mixing)
+first removes shared directions without losing any individual input
+variation. Every removed dimension costs an issue. At saturation
+an obstructed request needs at least two independent directions
+shared with other requests. With only one such line its products
+could be regrouped into a whole number of issues on that line,
+contradicting the single-strip determinant. Each relation can pay
+for at most two of the required component dimensions. This gives
+one extra issue per strip. The argument permits real weight forms
+and only needs the activation obstruction.
 
 ## What carries over to known filters?
 
