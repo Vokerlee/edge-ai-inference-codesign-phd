@@ -16,6 +16,8 @@ for coarse sparse blocks. On complete 4×4 outputs an
 which spatial directions survive a final tolerance even when
 the spectra of the individual channels agree. A [forest of input sites](results.md#position-dependent-affine-programs)
 also handles position-dependent affine rows on a suitable input domain.
+[Reshaping the array](results.md#array-shape-and-input-reuse)
+is a separate choice. Input delivery can limit every fixed rectangle.
 
 [Rounding before normalization](results.md#when-rounded-attention-must-keep-the-entire-value-prefix)
 can require the whole shared value prefix after score fusion,

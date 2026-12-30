@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [Architecture](ASSESSMENT.md#v5). Can a different rectangular array and input reuse replace a second return at the same product and operand budgets?
-- **Known.** [A fixed interface](derivations/spatial-decision.md) separates isolated patches. [Slack](../applications.md#tolerance-at-the-residual-output) can preserve the bound. [Dense blocks](../results.md#ordinary-dense-blocks) can tie.
-- **Next.** Price the compulsory input features and their uses across output panels. Include cached operands and a physical split as controls. Identify the capability that the graph requires independently of its implementation.
-- **Stop.** A tie removes the claim against that alternative. Do not equate equal product counts with equal chip cost. Use [the joint comparison](RESEARCH.md#joint-architecture-and-mapping-comparisons) before any deployment claim.
+- **Focus V5** · [Architecture](ASSESSMENT.md#v5). Is there a graph family for which independent blocks also need to exchange information before returning their results?
+- **Known.** [Reshaping](../results.md#array-shape-and-input-reuse) can fail but separate blocks can tie. [Dense blocks](../results.md#ordinary-dense-blocks) can also eliminate an issue advantage.
+- **Next.** Derive the least exchange for a quantizing reader of two partial sums. Compare a local message with a full reduction and delayed execution. Account for the interface and the decision deadline.
+- **Stop.** A legal no-exchange implementation removes that requirement. Do not prescribe a full adder when a smaller signal suffices. Apply the [joint comparison](RESEARCH.md#joint-architecture-and-mapping-comparisons) before any deployment claim.
 
 ## Questions for the defense
 
@@ -19,7 +19,7 @@
 | [V2 · Unity](ASSESSMENT.md#v2) | Access paths constrain affine rows. | Joint batching under slack. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Slack test passes on reused weights. | Test service independently. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Trained byte ranks exclude minimal grids. | Compare shared-direction constructions. |
-| [V5 · Application](ASSESSMENT.md#v5) | Coarse blocks fail the mask test. | Justify deployment. |
+| [V5 · Application](ASSESSMENT.md#v5) | Separate blocks can tie. | Price interaction across graphs. |
 
 ## From a fixed issue count to a device choice
 

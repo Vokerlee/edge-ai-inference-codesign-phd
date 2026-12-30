@@ -7,6 +7,28 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Array shape and input reuse
+
+[Proof](../notes/core/when-reshaping-a-matrix-array-cannot-replace-a-second-return.pdf) · [TeX](../notes/core/when-reshaping-a-matrix-array-cannot-replace-a-second-return.tex) ·
+[Fixed interface](#spatial-directions-per-issue)
+
+On independent tiles suppose every nonzero tap direction in
+each input channel reaches more than two thirds of the outputs.
+At two fresh forms per channel on average per tick, an eight-tick
+budget per tile forces the delivered forms to be a basis. The
+dual basis exposes how often each form must occupy array slots.
+Even with free reuse no fixed rectangle at the paired product
+budget can finish that fast with one spatial direction per issue.
+Two independent blocks match the paired count.
+
+A finite example uses 128 channels on each side and a 512-byte
+paired return. The stronger rate bound requires limiting the total
+number of forms, even if execution runs longer. This condition
+concerns decoded operands. Recombining cached inputs for free
+would change the result. The example uses prescribed filters.
+The [trained rank test](applications.md#tolerance-at-the-residual-output)
+does not establish the response support condition.
+
 ## Position-dependent affine programs
 
 [Proof](../notes/core/from-rounded-output-slack-to-a-spatial-issue-bound.pdf) · [TeX](../notes/core/from-rounded-output-slack-to-a-spatial-issue-bound.tex) ·

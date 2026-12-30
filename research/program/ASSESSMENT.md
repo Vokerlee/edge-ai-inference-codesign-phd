@@ -199,9 +199,10 @@ and [software](ARCHITECTURE.md#tests-that-could-change-the-design).
 [storage](history/V5.md#v5-033).
 [Grouping](history/V5.md#v5-034) survives at ten sites.
 [Carry fields](history/V5.md#v5-035) recover five trained layers.
-[Cold execution](derivations/spatial-decision.md) separates
-one class. [Coarse masks](history/V5.md#v5-036) fail the test.
+[Cold service](derivations/spatial-decision.md) separates.
+[Masks](history/V5.md#v5-036) can fail.
+[Reshaping](history/V5.md#v5-037) can lose to two blocks.
 
 **Missing.** A supported deployment.
 
-**Reviewed through.** [V5-036](history/V5.md#v5-036).
+**Reviewed through.** [V5-037](history/V5.md#v5-037).
