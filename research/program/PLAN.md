@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can the receiving error budget decide when packing smaller codes replaces a wider input path?
-- **Known.** [Joint support](../results.md#joint-support-of-a-matrix-issue) prices exact inputs. [Retention](../applications.md#when-two-weight-contexts-suffice) and extra reads can tie. Exact service may be unnecessary after quantization.
-- **Next.** Derive a common distortion criterion for omission, precision and input selection. Give the same target to fixed and heterogeneous allocations. Identify which receiver or hardware constraint changes the decision.
-- **Stop.** A sharp condition with a constructive boundary or evidence that the comparison reduces to a known scalar rule. Do not select tolerances after observing the result.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Does a delivery choice at the value projection survive the attention output?
+- **Known.** [Omitted terms and discarded bits](../results.md#precision-and-routing-at-a-vector-receiver) interact. A downstream linear reader can defeat the choice made for the intermediate tensor.
+- **Next.** Derive a test over independent head mixtures. Compare a common byte path with packed fields and per-row selection on trained projections. Keep the attention scores fixed across implementations and charge the different paths.
+- **Stop.** Preserve any gap between a local certificate, a downstream bound and feasible execution. No new network search to rescue a failed comparison.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Pair overlaps can miss an issue gap. | Transfer to trained operators. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Pair witnesses can disagree. | Preserve one common schedule. |
+| [V2 · Unity](ASSESSMENT.md#v2) | A single error test prices bits and routing. | Transfer to a real reader. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Swin2SR excludes complete pairs. | Full rate with irregular service is open. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
 | [V5 · Application](ASSESSMENT.md#v5) | Sources set residency. Extra reads can tie. | Transfer to a real graph. |

@@ -8,6 +8,25 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## One byte before a difference
+
+[Minimax test and full example](results.md#precision-and-routing-at-a-vector-receiver)
+
+Two lanes target 3x + 2y and 2x + 3y with one selected term each.
+The receiver uses both rows and 0.8 times their difference.
+Inputs range independently over the odd integers from −255 to 255.
+A common byte costs 765 in worst absolute error. Four bits
+for each input with the retained coefficients cost 792. Two
+bits each reduce this to 715.2 because the missing terms no
+longer cancel the surviving terms. With no difference reader
+the four-bit choice wins instead.
+
+Allowing real gains restores the four-bit choice at 8400/13.
+Allowing both originals to be read and averaged before the bus
+achieves 408 but erases the difference entirely. Each change
+grants a different capability. This is a finite analytical
+example at large distortion, not a deployment tolerance.
+
 ## When two weight contexts suffice
 
 [Source assignment](results.md#weight-residency-and-record-lifetime) ·
