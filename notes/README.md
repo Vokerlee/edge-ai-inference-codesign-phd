@@ -188,6 +188,7 @@ Step 210 allows a fused sum of rectified branches. The graph prices a nonlinear 
 Step 211 moves the record ahead of a fixed projection. Full rank fixes the paired return count except at power equality. An inverse Gram column then identifies a candidate, but the bias can veto it.
 Step 212 allows arbitrary two-input functions at equal word width. Splitting raw fields attains the exact counts on three panel families, withdrawing a proposed need for specialized mixing.
 Step 213 makes the graph compute its own threshold. At a running mean, a change in the polynomial formula separates moment storage from histogram storage.
+Step 214 moves the boundary past both normalization and the next matrix. Its centred discrete image determines when the statistic changes the storage order.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -489,6 +490,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 211. [Which matrix panels can be compressed before a rectified sum?](core/which-matrix-panels-can-be-compressed-before-a-rectified-sum.pdf) · [TeX](core/which-matrix-panels-can-be-compressed-before-a-rectified-sum.tex) | Synthesize bounded two-input returns for a fixed matrix and a late threshold. A bias alone can change the optimum. |
 | 212. [When bit packing removes a matrix port advantage](core/when-bit-packing-removes-a-matrix-port-advantage.pdf) · [TeX](core/when-bit-packing-removes-a-matrix-port-advantage.tex) | Tree separation and a collision probability bound give the exact counts even when a panel permutation is invisible. |
 | 213. [The storage cost of a centre computed by the graph](core/the-storage-cost-of-a-center-computed-by-the-graph.pdf) · [TeX](core/the-storage-cost-of-a-center-computed-by-the-graph.tex) | Count the exact states for the mean absolute deviation. Compare one-pass memory for global and piecewise polynomial statistics. |
+| 214. [Storage after fusing normalization with an arbitrary projection](core/storage-after-fusing-normalization-with-an-arbitrary-projection.pdf) · [TeX](core/storage-after-fusing-normalization-with-an-arbitrary-projection.tex) | A nonconstant row can retain the histogram obstruction in one observable scalar. An injective centred projection already costs raw order for either denominator. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

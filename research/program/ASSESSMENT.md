@@ -66,8 +66,9 @@ against nine with paired access. [Scale dispatch](history/V2.md#v2-226)
 can recover the difference if data wait. [Shared inputs](history/V2.md#v2-227)
 condition the links. [Repeated updates](history/V1.md#v1-077)
 can need [wider fields](history/V2.md#v2-228).
-For [a fused sum](history/V2.md#v2-229) a second moment ties
-observable outputs to legal port codes through the matrix kernel.
+A [second moment](history/V2.md#v2-229) constrains port codes.
+A [normalized product](history/V2.md#v2-230) can expose the whole
+statistical cost even through one scalar.
 
 **Basis.** [Information loss](../results.md#distortion-under-limited-early-memory),
 [scale timing](../results.md#scale-choice-across-a-stream-boundary),
@@ -80,10 +81,10 @@ See [Representation](SERIES.md#representation), [history](history/V2.md)
 and [design](derivations/graph-to-precision-design.md) for additional
 controls, including rounding, routing, late peaks and code support.
 
-**Missing.** Test nonlinear port coding. The [strip schedule](history/V5.md#v5-054)
-has no counterpart yet for the grid.
+**Missing.** Rounding can hide the witness of the hidden statistic.
+The [strip schedule](history/V5.md#v5-054) does not cover the grid.
 
-**Reviewed through.** [V2-229](history/V2.md#v2-229).
+**Reviewed through.** [V2-230](history/V2.md#v2-230).
 
 ## V3
 

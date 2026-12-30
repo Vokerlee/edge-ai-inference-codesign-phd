@@ -1,0 +1,262 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\card}[1]{\left|#1\right|}
+\title{Storage after fusing normalization\\with an arbitrary projection}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+A network may expose only the result of a matrix product following
+normalization. In this case an algorithm need never explicitly form
+the mean, the deviation or the normalized vector. We determine
+the order of the minimum one-pass storage from two quantities:
+the number of attainable centred matrix outputs before division
+and the number of input histograms. The result holds for every
+fixed visit order, without a separate-output requirement for the
+intermediate nodes.
+
+\section{The observable block}
+
+Let $x\in\cD^N$, where $\cD=\{0,\ldots,K\}$, $N\ge8$, $K\ge16$.
+Write $\mu=N^{-1}\sum_i x_i$. For a fixed real matrix $W$ with
+$N$ columns let
+\[
+ A=W(I-\mathbf1\mathbf1^\top/N),\qquad
+ D_1=\sum_i |x_i-\mu|,\qquad D_2=\sum_i(x_i-\mu)^2.
+\]
+Only one of these two exact outputs is requested in a given problem:
+\[
+      Y_1=\frac{Ax}{\epsilon+D_1/N},\qquad
+      Y_2=\frac{Ax}{\sqrt{\epsilon+D_2/N}},\qquad \epsilon>0.
+\]
+A fixed gain before the projection can be absorbed into $W$ and
+a known output offset removed. The first denominator is motivated
+by L1 layer normalization~\cite{lin}. Constant calibration factors
+can be included by rescaling. No equivalence of the two models
+is assumed.
+
+A deterministic processor reads each entry once, in any static
+order. It delivers the answer at the end. Count every bit retained
+between reads, with no free external copy or early output.
+The position and fixed parameters are known. Allow arbitrary
+encoding, transitions and terminal arithmetic. This isolates an
+information requirement. Denote the minimum peak widths by
+$B_1,B_2$. Put
+\[
+ J=\card{\{Ax:x\in\cD^N\}},\quad
+ R=\log_2 J,\qquad H=\log_2 {N+K\choose K}.
+\]
+Thus $R$ measures the image of the discrete cube, not real rank.
+A zero $A$ makes both outputs constant.
+
+\begin{theorem}\label{t:main}
+For every $A\ne0$, uniformly over the matrix, the number of output
+rows and the static order,
+\[
+                 B_1=\Theta(H+R),\qquad
+                 B_2=\Theta(\log_2(NK)+R).
+\]
+\end{theorem}
+
+\paragraph{Upper bounds.}
+The running centred projection is a member of the full image
+by filling unvisited coordinates with zero. Its index costs at most
+$\lceil R\rceil$ bits. For $Y_1$, also retain the histogram.
+For $Y_2$, retain the sum and the sum of squares. This works
+at every cut. It need not be economical to index the projection
+image. We give a direct implementation for a narrow row below.
+
+\paragraph{Lower bound from the projection.}
+Given the record before the last read and that last code, one
+can compute $Y_i$. If told also the final histogram for $i=1$,
+or two raw moments for $i=2$, one recovers $Ax$. Thus
+\[
+ \begin{split}
+ R&\le B_1+\log_2(K+1)+H,\\
+ R&\le B_2+\log_2(K+1)+\log_2(NK+1)+\log_2(NK^2+1).
+ \end{split}
+\]
+To finish it suffices to prove $B_1=\Omega(H)$ and
+$B_2=\Omega(\log(NK))$, even if the projected output has only
+one nonconstant scalar.
+
+\section{Exposing the hidden denominator}
+
+Select any nonzero row of $A$, with coefficients $a_j$ summing to
+zero. Relabel in visit order. Write $p=\lfloor N/2\rfloor$,
+$r=N-p$ and let $s,P$ be the sum and centred row product of
+the prefix. A suffix $z$ with total $u$ yields numerator
+$P+\sum_{j=1}^r a_{p+j}z_j$.
+Two prefixes in the same state must give the same scalar for
+every common suffix. We call a prefix silent if this numerator
+vanishes on every suffix. This occurs exactly when all tail
+coefficients and $P$ are zero.
+
+\begin{lemma}\label{l:recover}
+For either reader, two nonsilent prefixes in the same state have
+the same $s$ and $P$. For $Y_1$ their prefix absolute-deviation
+functions agree at all attainable means with totals
+$1\le u\le rK-1$, except possibly for one value of $u$.
+\end{lemma}
+\begin{proof}
+Use central suffix totals
+\[
+         U\le u\le rK-U,\qquad U=\max(N,2K-1).
+\]
+There are at least three. Indeed $rK\ge4N$ and $rK\ge4K$.
+For any prefix the mean then lies in $[1,K-1]$.
+For every $1\le v\le K-1$, we can place either $(v,v)$
+or $(v-1,v+1)$ in two suffix positions, filling the other $r-2$
+positions with the same nonconstant entries in both trials.
+This is possible since $1\le u-2v\le(r-2)K-1$ and $r-2\ge2$.
+All the trial suffixes are nonconstant.
+
+\paragraph{Unequal tail coefficients.}
+Given any nonconstant suffix, permute it to put distinct values
+at two positions with unequal coefficients, then exchange these
+values. The denominator within each history is unchanged. The
+difference of the numerators is the same known nonzero number
+for both prefixes. Equality of the two observed differences
+forces equality of the denominators for that suffix. It also
+forces equality of $P$. This applies to every nonconstant suffix.
+
+\paragraph{Equal tail coefficients.}
+Let the common coefficient be $a$. At total $u$ the numerator
+is $P+au$. Exclude its at most one zero. The other prefix must
+also have nonzero numerator at this total. Equality of outputs
+forces the two denominators to have a fixed positive ratio for
+all suffixes of that total. The ratio may depend on $u$.
+
+\paragraph{Identifying the mean for $Y_1$.}
+In the two-entry trial the change of $D_1$ is
+\[
+                 2\max(0,1-|\mu-v|).
+\]
+At a central total not excluded above, these changes for the
+two prefixes must be proportional, with the denominator ratio
+as proportionality factor. As $v$ runs from 1 to $K-1$, the
+half-changes sum to one and their first moment equals $\mu$.
+Indeed a noninteger mean places its mass on the two adjacent
+integers with linearly interpolated weights. The ratio is
+therefore one, and the means coincide. This gives $s$ and then
+$P$ equal for both prefixes.
+
+At any interior total there is a nonconstant suffix. Whenever
+its numerator can be made nonzero, equality of $P,s$ and the
+answers implies equal denominators. Subtract the common suffix
+deviation. This gives the last assertion of the lemma.
+
+\paragraph{Identifying the mean for $Y_2$.}
+The same trial changes $D_2$ by two independently of the mean.
+Apply it to the squared denominator. Any fixed positive ratio
+of denominators must again be one. Thus $P$ agrees and so do
+the squared deviations for at least two distinct central totals.
+If $Q$ is the prefix sum of squares, then
+\[
+           D_2=Q+\sum_j z_j^2-(s+u)^2/N.
+\]
+Taking the difference across histories at these two totals
+forces equal $s$.
+\end{proof}
+
+\section{From one scalar to a matrix bound}
+
+For every nonconstant prefix histogram we can choose a nonsilent
+ordering of its entries. If some suffix coefficient is nonzero
+this is automatic. Otherwise the prefix coefficients sum to zero
+and are not all equal. Exchanging two distinct codes at unequal
+coefficients changes $P$, so at least one ordering has $P\ne0$.
+This argument chooses inputs for an arbitrary fixed schedule.
+It does not change the schedule.
+
+For every $1\le s<pK$ a nonconstant prefix exists: fill with
+as many $K$ entries as possible, a remainder if needed and zeros.
+Lemma~\ref{l:recover} gives at least $pK-1$ states for $Y_2$.
+
+For $Y_1$, take all nonconstant prefix histograms on the $m$ codes
+from $\lceil3K/8\rceil$ through $\lfloor5K/8\rfloor$.
+Their feasible means extend from at most $5K/16$ to at least
+$11K/16$. For each used code $i$ both intervals $[i-1,i]$
+and $[i,i+1]$ therefore lie in that range. On each interval the
+prefix function $G(z)=\sum_{j\le p}|x_j-z|$ is affine.
+Even if the two outer grid endpoints and one other sample are
+lost, each interval retains at least two of its $N+1$ samples.
+By the lemma, indistinguishable histories have the same $s$,
+so the sample locations agree. The slopes then agree, and the
+jump at $i$ recovers twice its count~\cite{centre}.
+
+We have thus distinguished at least
+\[
+                        {p+m-1\choose m-1}-m
+\]
+prefixes. Here $p\ge N/3$ and $m-1\ge K/8$.
+The logarithm has order $H$: both arguments of the two-part
+binomial count are within constant factors of $N,K$, respectively.
+One can use
+$(1+v/u)^u\le {u+v\choose u}\le[e(1+v/u)]^u$ for $1\le u\le v$.
+Removing the $m$ constant histograms costs at most one bit since
+$p\ge4$ and $m\ge3$. This completes Theorem~\ref{t:main}.
+
+\section{Which bottleneck can change?}
+
+\paragraph{One projected value.}
+Let $N=1024$, $K=255$ and let $W$ be a single nonconstant
+integer row of magnitude at most seven. For $Y_2$ compute
+$Wx$ in 22 signed bits and the two moments in 18 and 26 bits.
+Apply the centring correction at the end. Thus 66 bits suffice
+between reads. For $Y_1$, the sharper interval of prefix codes
+$86,\ldots,169$ still exposes all adjacent unit intervals:
+the possible mean range covers $[84.5,170.5]$.
+The number of necessary states is at least
+\[
+     {595\choose83}-84 > 13^{40}7^{43}-84>2^{256}.
+\]
+In the binomial product $(512+j)/j$ the first forty factors
+exceed thirteen and all the others exceed seven. Thus even a
+256-bit record fails. The mean, scale and normalized entries
+were never required as outputs.
+
+\paragraph{A broad projection.}
+If the restriction of $W$ to the zero-sum subspace is injective,
+fixing one coordinate to zero gives $(K+1)^{N-1}$ distinct centred
+products. Now $R\ge(N-1)\log_2(K+1)$, while raw storage costs
+$N\log_2(K+1)$ bits up to rounding. Both problems have the
+same storage order. Counting the deviation in isolation would
+miss this regime.
+
+\paragraph{Implication for a design.}
+For a family of projections the one-pass memory ratio grows
+without bound exactly when $H/(\log_2(NK)+R)$ tends to infinity.
+An integer row with bounded coefficients keeps $R$ small.
+The memory distinction also disappears if a cheap extra pass
+is allowed: accumulate the raw sum first, then the absolute
+deviation and projection on a second pass. Its reread and
+latency must be charged. Terminal scratch, update cost, final
+rounding, data-dependent visits and task quality are outside
+the state model. A coarse output can hide the differences used
+in the proof.
+
+\begin{thebibliography}{2}
+\bibitem{centre}
+\emph{The storage cost of a centre computed by the graph}.
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/ed8d61a2/notes/core/the-storage-cost-of-a-center-computed-by-the-graph.tex}{Prefix function and state proof}.
+\bibitem{lin}
+Y. Lin et al. \emph{Towards Fully 8-bit Integer Inference for the Transformer Model}.
+\href{https://www.ijcai.org/Proceedings/2020/0520.pdf}{IJCAI 2020, Sec.~4.2}.
+\end{thebibliography}
+\end{document}

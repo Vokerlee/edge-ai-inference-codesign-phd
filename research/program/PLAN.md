@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a one-pass storage requirement survive when the network exposes only the next matrix product?
-- **Known.** [Centred reductions](history/V1.md#v1-079) have different costs. [Bit assembly](history/V4.md#v4-043) overturned a prior hardware recommendation. Assuming a visible intermediate can do the same.
-- **Next.** Analyse a matrix after normalization, with the statistic hidden. Allow a compiler to choose the order and fuse the entire operation. Seek an exact distinction that survives a meaningful competing implementation.
-- **Stop.** A bound on the actual output under a stated contract, or a construction that removes the separation. Keep normalization alternatives numerically distinct.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the lower bound for a hidden normalization statistic survive a coarsely quantized projection?
+- **Known.** With [one exact output](history/V2.md#v2-230) a matrix can preserve [the histogram cost](history/V1.md#v1-079). Its proof uses differences of exact ratios. A quantized reader need not expose those differences.
+- **Next.** Seek an integer threshold decision on a fixed bounded matrix family. Allow any fixed order and general records. Derive which continuations separate prefixes without exact ratio queries.
+- **Stop.** A rounding-robust lower bound and a condition that removes it, or a smaller sufficient record. Then revisit the practical need for single-pass service.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Centred functions set storage order. | Fused projection. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Graph moments price sparse returns. | Hidden statistics. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Fused width can follow histograms. | Quantized reader. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Centred image prices both paths. | Revisit cost. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Whole-layer grouping reverses a choice. | Measured quality. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Bit packing ties arbitrary pair codes. | Other cuts. |
 | [V5 · Application](ASSESSMENT.md#v5) | Order prices return storage. | Input and output constraints. |

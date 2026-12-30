@@ -10,7 +10,9 @@ derivation collections remain reference material, not required startup reading.
 ### Does a final sum remove the individual branches?
 
 [Attainable means](history/V1.md#v1-079) separate one-pass costs
-for centred statistics. For external thresholds the
+for centred statistics. The [fused law](history/V2.md#v2-230) relates
+them to the number of centred products even with the statistic hidden.
+For external thresholds the
 [late support sets](history/V1.md#v1-078) determine what to retain.
 One scalar sum can force injective linear coding while permitting
 a much smaller nonlinear record. At the [input of a fixed matrix](history/V2.md#v2-229),

@@ -7,6 +7,21 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Storage after fusing normalization with an arbitrary projection
+
+[Proof](../notes/core/storage-after-fusing-normalization-with-an-arbitrary-projection.pdf) · [TeX](../notes/core/storage-after-fusing-normalization-with-an-arbitrary-projection.tex) ·
+[Width regimes](applications.md#one-scalar-or-a-broad-normalized-projection) ·
+[Statistic alone](#the-storage-cost-of-a-centre-computed-by-the-graph)
+
+Let R be the logarithm of the number of possible centred products
+and H that of the number of input histograms. When only the final
+normalized product is visible, the absolute-deviation path costs
+order R + H bits and the squared path order R + log(NK), for
+length N and codes 0 through K. This holds for every nonzero
+centred matrix and static order in the stated range. Equal-total
+suffix changes identify the hidden mean and denominator from one
+row. The bounds permit general coding and do not price transitions.
+
 ## The storage cost of a centre computed by the graph
 
 [Proof](../notes/core/the-storage-cost-of-a-center-computed-by-the-graph.pdf) · [TeX](../notes/core/the-storage-cost-of-a-center-computed-by-the-graph.tex) ·

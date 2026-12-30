@@ -51,20 +51,18 @@ can fail exact service even with unlimited batching.
 
 **Status.** active
 
-**Conclusion.** The [numerical contract](history/V2.md#v2-225) determines
-when an input value must be available at two windows. Below its error
-threshold, the best fixed local program for a strip needs
-[ten issues](history/V1.md#v1-076). Pairing inputs needs nine per strip.
-A common step can remove that need. [Scale dispatch](history/V2.md#v2-226)
-already saves some returns below the threshold and ties on the
-archived image. Its worst case depends on how long data can wait.
+**Conclusion.** At tight [activation error](history/V2.md#v2-225)
+a fixed local strip needs [ten issues](history/V1.md#v1-076)
+against nine with paired inputs. [Scale dispatch](history/V2.md#v2-226)
+can tie on one image. Its guarantee depends on the wait allowed.
 [Overlapping returns](history/V1.md#v1-077) improve on disjoint
 pairs at two scale levels on a grid. Independent central weights
 can eliminate the advantage even at matching steps.
 [Four-bit fields](history/V2.md#v2-228) can remove every saving.
-[Fused sums](history/V2.md#v2-229) can instead expose a second
-moment. It rules out interior collisions unless they lie in the
-matrix kernel. Boundary collisions can turn on a bias.
+[Fused sums](history/V2.md#v2-229) can expose a second moment.
+For [normalization and projection](history/V2.md#v2-230) the
+centred image size determines whether a histogram changes the
+storage order even if all statistics are hidden.
 
 **Basis.** The [complete decision](derivations/mixing-strip-requests.md)
 links [weight access](history/V3.md#v3-040),
