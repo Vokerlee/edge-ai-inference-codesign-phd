@@ -11,9 +11,8 @@ condition is necessary but does not itself give priority or authorize work.
 **Status.** consolidated
 
 **Conclusion.** [A mean computed by the graph](history/V1.md#v1-079)
-can expose a whole interval of activation counts. A single polynomial
-needs only moments. [A rectified sum](history/V1.md#v1-078) can require every
-input for affine encoding while a histogram suffices with general coding.
+can expose activation counts even through [one bit](history/V1.md#v1-080).
+[A rectified sum](history/V1.md#v1-078) separates affine and general coding.
 On fixed panels [arbitrary pair coding](history/V4.md#v4-043) cannot
 beat raw bit splitting even when the final sum hides permutations.
 [Final codes](history/V1.md#v1-071), [routing](history/V2.md#v2-217)

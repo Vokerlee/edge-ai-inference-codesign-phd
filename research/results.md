@@ -7,6 +7,21 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## One output bit can expose a hidden normalization histogram
+
+[Proof](../notes/core/one-output-bit-can-expose-a-hidden-normalization-histogram.pdf) · [TeX](../notes/core/one-output-bit-can-expose-a-hidden-normalization-histogram.tex) ·
+[Eight-bit input](applications.md#one-output-bit-at-two-thresholds) ·
+[Exact projection](#storage-after-fusing-normalization-with-an-arbitrary-projection)
+
+Project an absolute-deviation normalized vector on any balanced
+sign row. For threshold zero the denominator disappears. For one
+half it takes histogram-order memory even with adaptive reads,
+early exit and arbitrary records. Reflecting the prefix on unused
+addresses sets the mean. Opposite-sign pairs set the comparison
+without moving that mean. Different histograms can then force
+different output bits without ties. The separation is finite but
+the guaranteed margin can shrink as length and range grow.
+
 ## Storage after fusing normalization with an arbitrary projection
 
 [Proof](../notes/core/storage-after-fusing-normalization-with-an-arbitrary-projection.pdf) · [TeX](../notes/core/storage-after-fusing-normalization-with-an-arbitrary-projection.tex) ·

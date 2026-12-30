@@ -6,19 +6,19 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the lower bound for a hidden normalization statistic survive a coarsely quantized projection?
-- **Known.** With [one exact output](history/V2.md#v2-230) a matrix can preserve [the histogram cost](history/V1.md#v1-079). Its proof uses differences of exact ratios. A quantized reader need not expose those differences.
-- **Next.** Seek an integer threshold decision on a fixed bounded matrix family. Allow any fixed order and general records. Derive which continuations separate prefixes without exact ratio queries.
-- **Stop.** A rounding-robust lower bound and a condition that removes it, or a smaller sufficient record. Then revisit the practical need for single-pass service.
+- **Focus V4** · [Originality](ASSESSMENT.md#v4). Is the histogram obstruction an artefact of exact classification arbitrarily close to a rounding threshold?
+- **Known.** [The mean](history/V1.md#v1-079) can expose counts after [matrix fusion](history/V2.md#v2-230) and even at [one bit](history/V1.md#v1-080). The guaranteed separation of the last test can shrink with the input size.
+- **Next.** For a specified decision margin compare the best affordable approximation of the deviation function with a bound for one graph-derived threshold. Distinguish the existing problem of estimating costs at arbitrary centres from the one-bit task.
+- **Stop.** A quantitative dependence on the margin or a construction that rules out the original extrapolation. Do not equate exact hidden states with a deployed memory bottleneck.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Fused width can follow histograms. | Quantized reader. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | A binary gate can expose counts. | Decision margin. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Centred image prices both paths. | Revisit cost. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Whole-layer grouping reverses a choice. | Measured quality. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Bit packing ties arbitrary pair codes. | Other cuts. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Bit packing ties arbitrary pair codes. | Approximation baseline. |
 | [V5 · Application](ASSESSMENT.md#v5) | Order prices return storage. | Input and output constraints. |
 
 ## From a fixed issue count to a device choice

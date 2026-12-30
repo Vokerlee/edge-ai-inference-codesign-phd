@@ -13,6 +13,8 @@ to record an answer.
 can force a distribution of codes to survive a reduction.
 [The centred matrix image](research/results.md#storage-after-fusing-normalization-with-an-arbitrary-projection)
 determines whether the cost still matters after fusion.
+[One output bit](research/applications.md#one-output-bit-at-two-thresholds)
+can preserve it even with adaptive reads.
 [Late inputs](research/results.md#when-a-sum-of-rectifiers-requires-every-matrix-response)
 can make a single final sum require every branch. The [position of
 an encoder](research/applications.md#encoding-before-or-after-the-return-store)

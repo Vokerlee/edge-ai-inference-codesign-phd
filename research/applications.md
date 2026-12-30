@@ -8,6 +8,18 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## One output bit at two thresholds
+
+[Proof](results.md#one-output-bit-can-expose-a-hidden-normalization-histogram)
+
+One balanced sign projection after absolute-deviation normalization,
+1,024 eight-bit inputs, no rereads. Testing positivity needs only
+an 18-bit signed sum. For the positive rounded code even 161 bits
+do not suffice. The decision can be tested using integers only.
+A different graph with a squared denominator uses 62 retained bits
+for its comparison. Changing the operator or the threshold changes
+the requested output. A second read removes the one-pass obstruction.
+
 ## One scalar or a broad normalized projection
 
 [Width proof](results.md#storage-after-fusing-normalization-with-an-arbitrary-projection)
