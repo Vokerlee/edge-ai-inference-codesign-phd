@@ -38,6 +38,9 @@ Increasing the affected group can first require and then release a chunk.
 16 sampled windows. In one block the ranking by activation error reverses
 after attention, then reverses again under the floating reference.
 Hold the receiver and the reference fixed when comparing alternatives.
+[The relaxed optimum](history/V2.md#v2-218) prices selected omissions
+and bit losses jointly with tiling. Even if a split saves a chunk at
+fixed codes it can add no value at the optimum of the reader loss.
 
 ## When does adapting the range help?
 

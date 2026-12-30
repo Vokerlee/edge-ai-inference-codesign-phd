@@ -14,7 +14,8 @@ shows why intermediate group sizes can exhaust a fixed input width.
 The comparison already allows channel reordering and duplication.
 [Trained weights](research/applications.md#four-moving-groups-in-a-value-projection)
 confirm the capacity prediction. They also show why this is insufficient
-to justify a hardware change.
+to justify a hardware change. [The relaxed optimum](research/results.md#the-price-of-relaxing-a-tiled-projection)
+selects channels to coarsen or omit before pricing an extra scale boundary.
 
 [The stationary test](research/results.md#stationary-matrix-weights-under-live-activation-scales)
 uses dependencies between columns to decide whether changing activation
