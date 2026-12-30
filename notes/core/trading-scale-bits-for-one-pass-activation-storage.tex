@@ -1,0 +1,325 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{Trading scale bits for one-pass activation storage\\
+\large A constructive alternative to retaining the full source}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Consider an edge of a tensor graph whose producer sees independent
+detail triples, retains a compressed group and later supplies it to a
+reader. The peak is unavailable until the last triple. We ask whether
+the \emph{finished} packet should put as many bits as possible into
+the scale. A finer grid for the values can tolerate two other errors:
+a less accurate scale and a short local record written before the peak
+is known. The latter can decide whether a one-pass producer fits.
+
+\section{A rule for distributing the error allowance}
+
+Let $M>0$ denote the peak absolute input of a group. For every scalar
+$t$ the receiver needs $|t-\widehat t|\le\epsilon M$.
+Suppose the first pass retains a local approximation $z$ with
+$|t-z|\le\eta M$. A header gives an upper bound $U$ on the peak with
+$1\le U/M\le\rho$. Choose a positive constant $c$ and an integer $k\ge1$.
+Return the closest point to $z$ among
+\[
+  \widehat t=jcU,\qquad j=-k,\ldots,k.
+\]
+Ties may be resolved either way.
+
+\begin{theorem}
+The following two inequalities suffice for the required error:
+\[
+ kc\ge1-\epsilon,\qquad \eta+c\rho/2\le\epsilon .
+\]
+Thus a feasible step exists whenever
+$\rho(1-\epsilon)\le2k(\epsilon-\eta)$.
+\end{theorem}
+
+\begin{proof}
+If $z$ lies between the extreme levels, nearest rounding costs at most
+$cU/2$. Otherwise the closest endpoint lies between $t$ and $z$, or
+$t$ lies outside the range on the same side as $z$. In the first case
+the error is at most $\eta M$. In the second it is at most $M-kcU$.
+The inequalities control both cases.
+\end{proof}
+
+This rule separates endpoint coverage from interior rounding.
+Adding the local error to the worst saturation error would charge for
+two losses that cannot coincide. For $N$ scalars, header length $h$
+and independently ranked chunks of lengths $m_i$ summing to $N$, the
+final length in bits is
+\[
+ h+\sum_i\left\lceil m_i\log_2(2k+1)\right\rceil .
+\]
+The peak ratio achievable with $h$ bits, the register limit on each
+rank and the temporary storage needed for $\eta$ are joint constraints.
+The rule is sufficient. It does not characterize arbitrary codes.
+
+\section{A 90-byte packet with a late peak}
+
+Use $g=64$ triples of integers in $[-32767,32767]$ and $N=192$.
+Require $\epsilon=1/12$. The baseline~\cite{adaptive,late} independently
+decodes 11 bits per triple on a common signed odd grid, using up to
+16 header bits. Its 12-level fallback meets the bound at every peak.
+We change the reconstruction and packing unit while keeping the
+group, packet size, one-pass access and numerical requirement.
+
+\paragraph{Before the peak.}
+For each arriving triple let $P$ be its maximum magnitude and take
+$e=\lfloor\log_2\max(1,P)\rfloor$. Store the four-bit exponent and,
+for each entry, a sign and the eight-bit integer
+\[
+ b=\left\lfloor128|t|/2^e\right\rfloor .
+\]
+Indeed $0\le e\le14$ and $b<256$. The signed cell midpoint has magnitude
+$(2b+1)2^e/256$. For a nonzero group its distance from the input is at
+most $2^e/256\le M/256$, even for an all-zero triple.
+The word takes $4+3(1+8)=31$ bits. Track the exact group peak with
+a separate 15-bit maximum. No earlier word changes when the peak grows.
+
+\paragraph{Header without an endpoint table.}
+Reserve code zero for an all-zero group with zero payload. For positive
+$M$ below 32 use the integer itself and $U=M$. Otherwise put
+$H=2^{\lfloor\log_2 M\rfloor}$. Each of the ten octaves from $2^5$ to
+$2^{14}$ has 22 bins. Within an octave, partition the normalized
+interval as follows, including each left endpoint and excluding the right.
+Take $U/H$ equal to the selected bin's upper endpoint.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$M/H$ & Bin width & Bin count & Largest $U/M$\\
+\midrule
+$[1,5/4)$ & $1/32$ & 8 & $33/32$\\
+$[5/4,13/8)$ & $3/64$ & 8 & $83/80$\\
+$[13/8,2)$ & $1/16$ & 6 & $27/26$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column follows by evaluating the first left endpoint of
+each row. Codes $32+22(\log_2 H-5)+i$, $i=0,\ldots,21$, fit in one
+byte. There are $1+31+220=252$ codes and $\rho=27/26$.
+
+\paragraph{Final levels.}
+Choose $k=6$, $c=313/2048$ and $\eta=1/256$.
+The step uses a binary fraction deliberately above the minimum
+$11/72$ to leave room for rounding on both sides. The two error
+coefficients are
+\[
+ 1-kc=\frac{85}{1024},\qquad
+ \eta+c\rho/2=\frac1{256}+\frac{313}{4096}\frac{27}{26}
+ =\frac{8867}{106496}.
+\]
+Both are below $1/12-2^{-14}$. Thus a final rounding error of at most
+$2^{-14}M$ still meets the requirement. The reconstruction has a true
+zero level and does not reproduce the baseline's individual labels.
+
+\section{Fields and executable operations}
+
+Let $A=2U$ and $Z=256|z|$. Both are integers, since even the smallest
+octave has $H=32$. To round inward at ties, count the thresholds passed
+for $j=0,\ldots,5$:
+\[
+ 32Z > 313(2j+1)A.
+\]
+This is the comparison with the midpoint $(j+1/2)cU$ after clearing
+denominators. The two sides fit in signed 32 bits since $Z<2^{23}$
+and $A\le2^{16}$. Apply the stored sign. A receiver can use the exact
+common factor $313A/4096$.
+
+For example, let a matrix row have integer weights $w_i$ with
+$|w_i|\le8$. For one packet, form the sum $\sum_i w_i j_i$ over
+its participating digits. Each term costs at most 48 in magnitude.
+Multiply this sum by $313A$ before adding it to other packets on the
+common denominator 4096. Up to $2^{16}$ terms across all packets
+give an absolute numerator below $2^{46}$, fitting a signed 64-bit
+accumulator even for partial sums. The row error before any other
+rounding is bounded by $\sum_i |w_i|M_i/12$, with $M_i$ the respective
+packet peak. The scale must be applied per packet unless factors
+coincide. A full input permutation or a low-precision accumulation is
+a separate cost.
+
+Each consecutive eight triples form 24 digits $j+6$ in radix 13.
+Accumulate the first 17 and the last seven separately by
+$R\leftarrow13R+(j+6)$ from $R=0$. The ranks use 63 and 26 bits since
+\[
+ 2^{62}<13^{17}<2^{63},\qquad 2^{25}<13^7<2^{26}.
+\]
+Write the header and then the eight pairs of ranks, without padding
+between fields. Total length is $8+8(63+26)=720$ bits.
+The last digit of a rank is its remainder modulo 13. Division by 13
+removes that digit. For forward sequential decoding, the producer may
+reverse the digits within each rank, or the receiver may start at
+the highest power of 13. Neither method changes the bit count.
+
+\paragraph{Why a 63-bit register?}
+Within a 24-digit unit, 89 bits are necessary for the full alphabet
+since $13^{24}>2^{88}$. For an independently ranked substring of $m$
+digits, $\lceil m\log_2 13\rceil>3.7m$, because $13^{10}>2^{37}$.
+The difference from $3.7m$ is at least $0.1$. The available difference
+for the whole unit is only $89-3.7\cdot24=0.2$. Therefore at most two
+independent ranks fit. With two, each must have difference $0.1$,
+requiring $m\equiv7\pmod{10}$. Only the lengths 7 and 17 work.
+A single 89-bit rank needs a wider register. This argument assumes
+independent fixed fields and full digit products, without exploiting
+unreachable words.
+
+\section{A storage separation and its limits}
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+State after 60 triples & Bits & Condition\\
+\midrule
+Raw prefix & 2880 & 16 bits per scalar\\
+Any encoder in the fixed-list family~\cite{late} & $\ge2701$ & no replay\\
+Local records and peak & 1875 & packed 31-bit records\\
+Word-aligned records and peak & 1935 & 32-bit records\\
+\bottomrule
+\end{tabular}
+\end{center}
+All rows count surviving prefix data. The last two specify what the
+producer actually retains between arrivals. The lower bound even
+counts data sent to provisional storage. All 64 aligned records plus
+the peak take 2063 bits. A producer with 256 bytes for those records
+and 64 bytes of working registers fits within 2560 bits.
+One serial organization uses eight 64-bit registers for the peak and
+header, a current triple, its local word, a threshold operand,
+a digit and its sign, the running rank, a partial output byte and
+loop counters. The two operands can also be compared by recomputing
+one from the header and loop index. The rank can be drained byte by
+byte before processing the next rank. No external data are required
+before the group closes. The output stream must accept the completed
+bytes or stall the producer. This is a feasibility budget for data,
+excluding instructions and fixed control logic.
+
+\paragraph{What the comparison changes.}
+With the same 320-byte allowance for all data surviving before the
+decision, the fixed-list family fails even if arithmetic is free.
+The alternative uses a shorter scale field to afford a thirteenth
+level. It pays for local exponent extraction, 64 scratch writes and
+reads, header calculation, up to six comparisons per scalar and radix
+conversion on both ends. The 89-bit units can cross memory words. In
+each unit one triple straddles the two ranks. Independent access to a
+single triple can therefore require both ranks instead of one field.
+The fixed-list implementation remains attractive if a peak arrives
+early, the source is already resident for replay, or the task requires
+the original labels.
+
+A conventional 16-level midpoint quantizer plus a 16-bit peak field
+would take 784 bits and has maximum error $M/16$ with the exact peak.
+A fixed 12-level implementation can read twice and emit 11 bits per
+triple directly on its second pass. These are valid competing designs
+if the packet or access restriction is relaxed. The separation predicts
+neither latency nor task quality. A change to a final layer error
+criterion, conversion to floating point or a second downstream reader
+can alter the design decision.
+
+\section{A stronger control decided by the graph}
+
+\paragraph{Two exact peaks also fit.}
+Split the 64 triples into two equal parts, each arriving contiguously.
+Store one part as 96 raw words, find its peak $P$ and emit twelve
+midpoint levels per scalar with spacing $P/6$ and saturation levels
+$\pm11P/12$. A zero peak denotes all zeros. The error on this part
+is at most $P/12\le M/12$. A 15-bit peak and three pairs of radix-12
+ranks for 17 and 15 digits cost
+\[
+ 15+3\left(\lceil17\log_2 12\rceil+\lceil15\log_2 12\rceil\right)
+ =15+3(61+54)=360\quad\text{bits}.
+\]
+The two parts therefore meet the same 720-bit limit.
+The raw half needs only 1536 bits, plus the peak and rank workspace.
+It can be released independently. A third separate 15-bit peak would
+exceed the budget even with ideal packing of all $12^{192}$ payloads.
+This last observation assumes the full digit product and fixed peak
+fields. Changing the code or exploiting dependencies changes the count.
+
+\paragraph{What a row must recover.}
+Fix a row of integer weights $w_i$ with $1\le |w_i|\le8$ on its support.
+The receiver must return the exact dot product of the decoded packet.
+In a single reduction it may compute $\sum_i w_i q_i$ on that support
+with one signed four-bit integer $q_i$ per input. The $q_i$ may be
+recoded jointly. The row can postprocess this one sum arbitrarily using
+the weights and packet scales, with no other activation-dependent
+information. This is a restriction on delivered row results. It
+does not specify the number of array instructions.
+
+The 13-level packet always fits one reduction since its signed indices
+are in $[-6,6]$. A row wholly within one twelve-level part also fits.
+Write its odd multipliers as $2q_i+1$ for $-6\le q_i\le5$ and add
+the known weight sum after doubling the result. Across parts, two such
+reductions always suffice, one per scale.
+
+\begin{theorem}
+Suppose a row has $m>0$ terms in the first part and $n>0$ in the second.
+Put $m'=\min(m,95)$ and $n'=\min(n,95)$. One reduction cannot always
+recover the two-peak result if
+\begin{equation}
+ (1+11m')(1+11n')>1+15\sum_i |w_i| .
+ \label{eq:cross}
+\end{equation}
+This holds for every mixed row of unit-magnitude weights and for
+every fully dense row of the stated weight range.
+\end{theorem}
+
+\begin{proof}
+Fix the two peaks to 12 and 32767 by one fixed scalar per part,
+outside the support whenever possible. Each remaining term independently
+attains all twelve odd multipliers on integer inputs. For peak 12 use
+the levels themselves. For peak 32767 round each level to its nearest
+integer, strictly inside its cell.
+
+Write the two odd weighted sums as $a,b$. The first has at least
+$1+11m'$ values and the second at least $1+11n'$. Indeed the sum
+of two finite ordered real sets of sizes $s,t$ has at least $s+t-1$
+values, by increasing the first summand to its largest element and
+then increasing the second. Apply this successively to the independent
+terms. The decoded output is $(12a+32767b)/12$. No two distinct
+pairs give the same answer: the two peaks are coprime and
+$|\Delta a|\le22\cdot8\cdot95<32767$. An equality would force
+$\Delta a$ to be a multiple of 32767 and hence zero.
+
+The four-bit reduction takes integer values in an interval of length
+$15\sum_i|w_i|$. Even arbitrary postprocessing at these fixed peaks
+cannot increase its number of possible outputs. This proves the test.
+For unit magnitudes $11m'\ge10m$ and $11n'\ge10n$, so the product
+exceeds $1+15(m+n)$. For a dense row it is $1046^2$ against at most
+$1+15\cdot8\cdot192$.
+\end{proof}
+
+\paragraph{Decision before choosing a mapping.}
+Take the triples as vertices and the triples used by each row as one
+hyperedge. For unit-magnitude rows and a fixed per-row allocation, the
+minimum number of reductions for the two-peak control is the number
+of nonempty rows plus the minimum number of cut hyperedges over legal
+balanced partitions. This is exact under the row interface above.
+If the components can be divided into two legal equal parts, no
+extra reductions are necessary. For a connected graph every balanced partition cuts at
+least one row. With general weights count only rows certified
+by~\eqref{eq:cross} for a lower bound. If a desired order requires
+a permutation, charge the corresponding storage or exclude it.
+
+The result gives a reason to consider one scale on a mixed reader and
+two on separated readers. The cheaper producer can win outright
+when all rows stay within parts. The lower bound requires exact recovery
+of the rival's decoded result. A new accuracy requirement evaluated
+only at the row output, shared information between rows, a wider dot
+product or extra data-dependent corrections require a new analysis.
+It does not establish a universal need for the 13-level code.
+
+\small
+\begin{thebibliography}{2}
+\bibitem{late} \textit{When a late peak forces activation storage}.
+Core note 170. Converse for fixed per-site lists on the common odd grid.
+\bibitem{adaptive} \textit{Adaptive range selection for a fixed activation
+packet}. Core note 169. A policy retaining ordinary labels on a subset
+of groups, with a different temporary storage requirement.
+\end{thebibliography}
+\end{document}

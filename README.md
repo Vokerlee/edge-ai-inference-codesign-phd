@@ -77,6 +77,9 @@ retains four-bit labels when a group passes. Its late decision can require
 more temporary state than the entire finished packet. A
 [late peak](research/results.md#when-a-late-peak-forces-activation-storage)
 can force near-raw storage even if only an error bound is specified.
+[Two packet designs](research/results.md#trading-scale-bits-for-one-pass-activation-storage)
+remove that obstruction. Row supports decide whether splitting the scale
+costs extra reduction results.
 
 [Direct bit fields](research/results.md#a-filter-test-for-direct-magnitude-bit-packing)
 replace a rank table when the filters forbid two large outputs.

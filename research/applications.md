@@ -8,6 +8,20 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## One peak or two
+
+[Derivation and controls](results.md#trading-scale-bits-for-one-pass-activation-storage) ·
+[Late peak](#late-peak-or-replay)
+
+Two halves of 32 triples each can be encoded in 45 bytes per half. If the
+graph permits that partition without separating any row, two independent
+scales need no extra row result. A dense signed four-bit weight row reading
+both halves admits inputs that need two results at a four-bit activation
+interface. The single-scale 13-level packet always uses one for that row.
+The alternatives meet a common error bound and need not agree pointwise.
+Charge the permutation, radix conversion, extra reductions and any replay
+before choosing a device. No measured latency follows from the count.
+
 ## Late peak or replay
 
 [Proof](results.md#when-a-late-peak-forces-activation-storage) ·
