@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Which part of the two-sum interface survives specializing to trained weights?
-- **Known.** [Rectangles](history/V1.md#v1-084) and the [area bound](history/V1.md#v1-085) describe a linear return. [Midpoint coding](history/V5.md#v5-059) gives a full-range alternative.
-- **Next.** On the same frozen banks, predict when simple signed packing or a fixed residue suffices. Verify the proposed integer path against direct correlation including endpoint stress and a wrong-code control.
-- **Stop.** Withdraw any unnecessary mechanism. Separate the useful activation range from model quality and service, then select a physical comparison.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can the trained single-shift design improve the complete service path?
+- **Known.** [One shift](history/V3.md#v3-045) suffices at six. [Input pairing](history/V5.md#v5-054) sets a comparison that already charges delivery.
+- **Next.** Derive a complete square schedule at the same activation tolerance and resource budget. Include scale selection, input reads, weight service, midpoint, inverse, port widths and final storage. Challenge it with a strong competing program.
+- **Stop.** A realizable schedule and a bottleneck that can reverse the decision, or an infeasible resource. Keep comparisons at different activation scales distinct from identical outputs.
 
 ## Questions for the defense
 
@@ -17,9 +17,9 @@
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Rectangular loss is extensive. | Interface change. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Signed feedback prices bits. | A common tile budget. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Static wins final drift in stereo. | Trained word limits. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | One shift works at six. | Range versus cost. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
-| [V5 · Application](ASSESSMENT.md#v5) | Two sums fit 32 bits. | Simpler trained path. |
+| [V5 · Application](ASSESSMENT.md#v5) | Two sums fit 32 bits. | Complete service. |
 
 ## From a fixed issue count to a device choice
 
