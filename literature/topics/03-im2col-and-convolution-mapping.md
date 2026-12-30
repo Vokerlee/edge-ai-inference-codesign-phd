@@ -1,5 +1,7 @@
 # 03 — Efficient hardware im2col and convolution mapping
 
+[KSAC](../papers/2019-huang-ksac.md) shares spatial weights across dilation rates. Check if a physical site and a filter offset agree before paying for a transformed group.
+
 [HiKonv](../papers/2022-chen-hikonv.md) packs convolution terms into
 fields of a product. Extraction gives the receiver capabilities
 outside a single linear combination per returned sum.

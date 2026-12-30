@@ -26,19 +26,11 @@ uses more products and fewer whole returns than a shared grid.
 can also replace a data connection with a label comparison and waiting.
 [Useful early hits](../results.md#when-retaining-activations-can-hide-weight-delivery)
 then determine what weight storage can meet the revised deadline.
-[Beyond strips](../results.md#shared-activations-and-the-links-needed-for-paired-projections),
-distinguish which requests read a source from which can share a return.
-On a grid only a common maximum is forced. With three levels, a single
-missing link can lose the entire guaranteed saving.
-At two levels [a shared accumulator](../results.md#when-one-accumulator-beats-every-disjoint-pairing)
-can do better than disjoint pairs, with an exact price per extra write.
-The construction shares weights as well as activations. It can fail
-with [four-bit fields](../results.md#the-activation-width-needed-to-benefit-from-shared-returns)
-even on a fully connected device. The proof gives the minimum
-[peak lane count](../applications.md#choosing-the-width-of-individual-matrix-slots) on a sparse alternative.
-[Rank alone](../applications.md#what-a-shared-program-on-nine-trained-banks-must-keep)
-excludes a fully four-bit solution there. The exact widths require
-[a stronger span test](history/V4.md#v4-042) if weight coding is arbitrary.
+[A shared accumulator](history/V1.md#v1-077) may need
+[selectively wider lanes](history/V2.md#v2-228), even allowing
+[nonlinear weight codes](history/V4.md#v4-042). But the device
+choice must survive [whole-layer regrouping](history/V3.md#v3-041).
+For a shared dilation filter the isolated geometry loses that test.
 
 ## What changes when the meeting point moves?
 

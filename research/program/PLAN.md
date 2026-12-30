@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can a shared-filter convolution graph use the projection result when the compiler may regroup across a whole layer?
-- **Known.** [The finite panel](history/V4.md#v4-042) removes linear coding at saturation. Reusing trained weights on an artificial grid does not establish a relevant workload.
-- **Next.** Check actual dilation ratios and spatial extent. Predict how much work fits disjoint grids, then compare with pairing equal taps directly across the original branches. Retain the cheaper alternative if it invalidates a proposed capability.
-- **Stop.** A transfer condition and a constructive control, or rejection by geometry. Do not equate issue savings with latency.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a different legal order replace a large return store for a whole family of shared-filter layers?
+- **Known.** [Whole-layer placement](history/V3.md#v3-041) can remove the need for a specialized grid. Its shifted pairs have two output sites. A saved issue can create a live return or a replay.
+- **Next.** Price peak outstanding products against recomputation, with matched output obligations and a strong alternate order. Separate strict output bytes from the separate-gain program.
+- **Stop.** A constructive storage threshold or a counterexample to transfer from arithmetic alone. Reassess the argument before adding further hardware details.
 
 ## Questions for the defense
 
@@ -17,9 +17,9 @@
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | One star attains the grid guarantee. | Tiling freedom. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Steps can force wider lanes. | Timed delivery. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Panel rank excludes four bits. | Real graph and quality. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Whole-layer grouping reverses a choice. | Measured quality. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Some weight codes are forced. | Spare capacity. |
-| [V5 · Application](ASSESSMENT.md#v5) | Prefix hits price banks. | Transfer to other graphs. |
+| [V5 · Application](ASSESSMENT.md#v5) | Prefix hits price banks. | Cross-site returns. |
 
 ## From a fixed issue count to a device choice
 

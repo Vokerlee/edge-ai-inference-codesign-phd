@@ -88,15 +88,14 @@ has no counterpart yet for the grid.
 
 ## V3
 
-**Answer.** [Fixed banks](history/V3.md#v3-040) pass both rank tests.
+**Answer.** [Centre pairs](history/V3.md#v3-041) beat isolated grids.
+[Fixed banks](history/V3.md#v3-040) pass both rank tests.
 [Scale tiling](history/V3.md#v3-039) misses quality.
 [RGB](history/V3.md#v3-038) admits three results.
 [Widths](history/V3.md#v3-036) save no transfer.
 [Exact sums](history/V3.md#v3-037) overflow in all six, five by prediction.
-[Attention routes](history/V3.md#v3-034) can reverse. A [shift](history/V3.md#v3-035)
-helps one block. [Swin2SR](history/V3.md#v3-033) resists regrouping
-for complete pairs. [TinyViT](history/V3.md#v3-032) can tie a static plan.
-[Slack](history/V3.md#v3-031) need not remove a rank obstruction.
+[Attention](history/V3.md#v3-034) can reverse. [Swin2SR](history/V3.md#v3-033)
+resists complete pairs. [TinyViT](history/V3.md#v3-032) can tie.
 
 **Basis.** The [SDXL suffix](../applications.md#trained-terminal-test)
 excludes 3 MiB without replay for BF16 on its operator domain.
@@ -112,9 +111,10 @@ needs no guard in its control. [Paired service](history/V3.md#v3-030)
 meets a steady interval. The [history](history/V3.md) preserves
 earlier controls, ties and counterexamples.
 
-**Missing.** A device choice at measured quality.
+**Missing.** Price shifted delivery and establish a device choice
+at measured quality.
 
-**Reviewed through.** [V3-040](history/V3.md#v3-040).
+**Reviewed through.** [V3-041](history/V3.md#v3-041).
 
 ## V4
 

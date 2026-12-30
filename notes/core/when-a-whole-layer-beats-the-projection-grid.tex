@@ -1,0 +1,245 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{When a whole layer beats the projection grid\\
+\large A placement rule for shared dilated filters}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+A lower bound for disjoint groups can fail as a design recommendation
+when a compiler can regroup across the layer. This note identifies
+the exact embedding of one projection construction in a published
+convolution geometry and gives a less demanding alternative.
+The comparison separates a bit-preserving program from one that
+relaxes the location of an activation scale.
+
+\section{Workload and cost}
+
+Huang et al.~\cite{ksac} use the same $3\times3$ filter on a common
+input with rates $6,12,18$ before branch normalization. Study this
+part of the graph with rates $d,2d,3d$, positive integer $d$, unit
+stride and symmetric zero padding preserving the $H\times W$ map.
+At location $p$ and rate $r$, offset $u\in\{-1,0,1\}^2$ uses the
+input vector at $p+ru$ and the filter matrix $W_u$. Exclude terms
+outside the map. All requests are evaluated. An issue supplies a
+dot per output channel for at most two vectors of $C$ products each.
+A shared issue can reach two requests. All counts are per panel
+of output channels.
+
+Each request chooses step 4 up to input peak 28 and 8 above,
+then rounds to nearest with ties to even and clips to $[-6,6]$
+before restoring the scale. Raw values have magnitude at most 48.
+If the request has $n$ real taps, direct local packing takes
+$\lceil n/2\rceil$ issues. We compare this with programs sharing
+one identical tap between two otherwise independent requests,
+with every request in at most one pair. This is a compiler class,
+not a bound on all possible filtering algorithms.
+
+\paragraph{Finite maps.}
+For a length $L\ge r$ the number of real incidences in one dimension
+is $3L-2r$. The number of positions with an odd number of valid
+taps is $|L-2r|$. These have three taps if $L>2r$ and one if
+$L<2r$. In two dimensions the tap counts multiply. Define
+\[
+ O_r=|H-2r|\,|W-2r|,\qquad
+ I_0=\tfrac12\sum_{r\in\{d,2d,3d\}}
+       \bigl((3H-2r)(3W-2r)+O_r\bigr).
+\]
+Here $O_r$ counts odd requests and $I_0$ includes the rounding
+cost of independent packing. Sharing one tap saves one issue
+precisely when both requests are odd. Indeed removing the tap
+reduces the two local counts by one each in that case, and the
+common tap costs one.
+
+\section{Testing an isolated group against the whole layer}
+
+Use zero-based indices. A complete grid starts at anchor $a$ and
+reads sites
+\[
+              a+d(3i+j),\qquad i,j\in\{0,1,2\}^2 .
+\]
+Fixing $i$ gives an ordinary rate-$d$ window. Fixing $j$ gives
+a rate-$3d$ window. Both use the same order of the nine weights.
+Thus the nine-by-nine projection example~\cite{star} occurs
+exactly on these sites, without materializing a matrix of patches.
+The two sets of output centres are $a+d(3i+\mathbf1)$ and
+$a+d(j+3\mathbf1)$, where $\mathbf1=(1,1)$.
+
+For $d=6$ this requires a span of 49 on both axes. It cannot fit
+on $33\times33$. On $65\times65$ both anchor coordinates are
+between 0 and 16. Two anchors of the same residue modulo 6 in both
+coordinates repeat at least one rate-18 output. The 36 anchors in
+$\{0,\ldots,5\}^2$ use disjoint output requests, so 36 groups are
+possible and optimal. At most nine guaranteed issues per group
+can be saved under the isolated projection contract of~\cite{star}.
+Thus grouping complete grids alone with independent work elsewhere
+cannot guarantee more than 324 saved issues. This bound does
+not apply to partial groups or overlapping output programs.
+
+\paragraph{A simpler exact program.}
+At any position where all three requests are odd, at least two
+use the same step. Their centre uses the same raw site, code and
+weight. Send that product to both and pack the rest separately.
+This preserves the original computation exactly, with no change to
+the steps, widths or order of final rounding. On a $65\times65$ map
+at least $29^2=841$ issues are saved. Even this lower guarantee
+exceeds the isolated-grid ceiling. On $33\times33$ the rate-18
+branch has one valid tap at each of the central nine positions.
+Those positions also have odd counts on the two other branches.
+
+\paragraph{A finite-size trap.}
+The residue test for disjoint anchors must not be extrapolated.
+At side 72 the difference $(18,6)$ between two anchors preserves
+both residues. The row centres of the rate-18 outputs are disjoint
+and the column centres of the rate-6 outputs are disjoint. The
+complete sets of output requests therefore need not overlap.
+
+\section{Moving one tap rather than widening an operand}
+
+Consider a second contract. Permit one tap in each paired request
+to use the smaller of the two steps, with a separate gain at the
+accumulator. On a shared tap this leaves the lower-step request
+unchanged. If the steps differ the shared raw value is at most
+28 in magnitude. Below magnitude 28 the nearest step-8 reconstruction
+can also be represented on the clipped step-4 grid. At magnitude
+28 the choices 24 and 32 are equally far away. Hence the absolute
+entry error never increases. All other terms are untouched.
+
+This change can still break cancellation. With two unit weights,
+inputs 5 and 3 and a high step forced by a different tap with zero
+weight, rounding at 8 gives $8+0$, the correct sum. Giving the
+first term step 4 yields $4+0$. With bias 57 and a final nearest-even
+division by 128 the byte changes from 1 to 0. A separate gain is
+therefore a distinct numerical contract.
+
+\begin{theorem}
+If $5d\le H,W\le12d$, all odd requests at rates $2d$ and $3d$
+can be assigned to distinct odd requests at $d$ sharing the same
+site and filter offset. With a separate gain the saving $O_{2d}+O_{3d}$
+is optimal among disjoint single-tap pairs of different branches.
+For square maps with side $L>12d$ full assignment to the first
+branch is impossible.
+\end{theorem}
+\begin{proof}
+Every pair uses a request from one of the larger rates, giving the
+upper bound. Work separately for each residue of both coordinates
+modulo $d$, dividing the remaining coordinates by $d$. Each axis
+now has length $n$ between 5 and 12, and the rates are 1, 2 and 3.
+A move from rate $r$ at $p$ to rate 1 at $p+(r-1)u$ aligns
+both source site and tap $u$.
+
+In one axis odd positions at rates 1 and 2 are the intervals
+$1,\ldots,n-2$ and $2,\ldots,n-3$. Reserve one gap in each
+parity class of the first interval, taking the upper median in
+increasing order. Match the second interval in order to the rest.
+The displacement is at most one. Taking the product in both axes
+gives the rate-2 assignments.
+
+Rate-3 odd positions are $3,\ldots,n-4$ for $n\ge7$, none for
+$n=6$ and only 2 for $n=5$. In each parity class the displacement
+from its gap is $0$ or $\pm2$. If either coordinate already equals
+its gap, use the same site. Otherwise write the signs of those
+two displacements as $\sigma,\eta$. Relative to the two gaps
+in units of two, use
+\[
+  (\sigma,\eta)\longmapsto
+  \begin{cases}
+     (2\sigma,0),&\sigma=\eta,\\
+     (0,2\eta),&\sigma\ne\eta .
+  \end{cases}
+\]
+Every such endpoint exists. A nonzero displacement occurs only
+at an interior member of the parity class, leaving a further
+position in the same direction. The four images are distinct
+and avoid every fixed site. All images use a gap and thus avoid
+the rate-2 assignments. The move is by zero or two per axis,
+so the resulting tap is legal. For $n=5$ the only rate-3 odd
+position 2 is a gap and does not move on that axis, as required
+when only the centre is real.
+
+For larger squares, $O_{2d}+O_{3d}-O_d=(L-4d)(L-12d)>0$,
+which precludes full assignment to the first branch.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=.64cm,y=.64cm]
+\foreach \x in {-2,...,2}{
+  \foreach \y in {-2,...,2}{
+    \fill[black!28] (\x,\y) circle (.075);
+  }
+  \fill (\x,0) circle (.085);
+  \fill (0,\x) circle (.085);
+}
+\foreach \x/\y/\a/\b in {-1/-1/-2/0,1/1/2/0,1/-1/0/-2,-1/1/0/2}{
+ \draw[thick] (\x,\y) circle (.14);
+ \draw[->,thick,shorten <=3pt,shorten >=2pt] (\x,\y)--(\a,\b);
+}
+\node[anchor=west,text width=9cm,align=left,font=\small] at (3.3,0)
+ {One parity class. Rate 2 occupies the grey sites. The dark
+ cross remains for rate 3. Five interior sites on the cross stay
+ fixed. Only the four circled corners of the inner square move.};
+\end{tikzpicture}
+\end{center}
+
+\section{Replay and limits}
+
+An independent augmenting-path assignment~\cite{record} used actual
+site and offset identities. The table counts issues per panel.
+The last two columns give savings on one synthetic input per map,
+using the fixed geometric pairs. Equal-step dispatch rejects
+incompatible pairs and preserves all output bytes.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Map & Independent & Three odd at site & Equal steps & Separate gain\\
+\midrule
+$33\times33$ & 8,847 & 9 & 59 & 90\\
+$65\times65$ & 46,671 & 841 & 1,570 & 2,522\\
+$33\times65$ & 20,166 & 87 & 301 & 456\\
+$72\times72$ & 59,040 & 1,296 & 2,256 & 3,600\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $73\times73$ the independent matching found 3,721 slots for
+3,770 requests. At $65\times65$ the separate gain changed 165 of
+12,675 branch bytes despite improving or preserving each individual
+reconstruction. The exact centre program saved 1,270 issues on
+that input. Its guarantee of 841 does not rely on the sample.
+
+The branch rates and shared kernel come from~\cite{ksac}.
+Map extents, quantization, padding, test values and the two-destination
+interface are study assumptions. The result does not cover bank
+conflicts, delivery of shifted taps, execution time, normalization
+or segmentation quality. The strict and relaxed policies must be
+compared at the output required by the actual receiver.
+
+\begin{thebibliography}{3}
+\bibitem{ksac}
+Y. Huang, Q. Wang, W. Jia and X. He.
+\emph{See More Than Once: Kernel-Sharing Atrous Convolution for Semantic Segmentation},
+Fig.~4 and Algorithm~1, 2019.
+\href{https://arxiv.org/abs/1908.09443v4}{arXiv:1908.09443v4}.
+\bibitem{star}
+\emph{When one accumulator beats every disjoint pairing}.
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/474d0479/notes/core/when-one-accumulator-beats-every-disjoint-pairing.tex}{Isolated grid contract and lower bound}.
+\bibitem{record}
+\emph{When a whole layer offers simpler pairs than a projection grid}.
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/07a9eb1bfe3f8780d43961a2a5617daf5592a050/reports/statistics/2026-12-30-shared-dilation/README.md}{Predictions, source and recorded results}.
+\end{thebibliography}
+\end{document}

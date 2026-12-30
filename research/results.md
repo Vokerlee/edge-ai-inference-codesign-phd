@@ -7,6 +7,26 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When a whole layer beats the projection grid
+
+[Proof](../notes/core/when-a-whole-layer-beats-the-projection-grid.pdf) · [TeX](../notes/core/when-a-whole-layer-beats-the-projection-grid.tex) ·
+[Frozen predictions and replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/07a9eb1bfe3f8780d43961a2a5617daf5592a050/reports/statistics/2026-12-30-shared-dilation/README.md) · [Filter source](../literature/papers/2019-huang-ksac.md)
+
+In a shared three-branch convolution at rates d, 2d and 3d a
+nine-by-nine projection grid fits only with a spatial span of
+8d+1. At d = 6 on 65 by 65, 36 output-disjoint complete groups
+guarantee at most 324 saved issues in total if the rest stays
+independent. Equal-step centre pairs guarantee 841 without changing
+the codes. Withdraw the need for the grid mechanism in this comparison.
+
+A separate gain on one aligned tap admits a fixed placement. On each
+axis of length between 5d and 12d, reserve one position per parity in
+each residue class and place rate 2d around the gaps. Rate 3d fills
+the cross of gaps. All odd requests in the two larger branches
+get distinct odd partners at the first rate, optimal for disjoint
+cross-branch pairs sharing one tap. The [finite check](applications.md#finite-map-controls-for-a-shared-dilation-filter)
+rejects extrapolation to all sizes or to identical output bytes.
+
 ## When a finite filter panel forces the operand code
 
 [Proof](../notes/core/when-a-finite-filter-panel-forces-the-operand-code.pdf) · [TeX](../notes/core/when-a-finite-filter-panel-forces-the-operand-code.tex) ·
