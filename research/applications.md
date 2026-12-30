@@ -8,6 +8,17 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Which activation packet to reread
+
+[Adaptive replay theorem](results.md#when-adaptive-replay-cannot-save-a-register)
+
+For (a+y,b,c) with two early and one late digit, rereading a
+removes the register. Rereading b or c leaves the same number
+of unknown dimensions but still needs a register. A late mask
+instead can force a full extra vector if addresses are fixed.
+Homomorphic replay over modular integers can also waste the
+benefit of a digit when the useful information lies in a high bit.
+
 ## When shared data remove or require memory
 
 [Common activation theorem](results.md#the-exact-return-cost-of-a-shared-activation)

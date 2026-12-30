@@ -57,7 +57,7 @@ The [centred image](history/V2.md#v2-230) prices fusion and
 [replay](history/V2.md#v2-231) trades bits for reads.
 [Scale tags](history/V2.md#v2-232) can shorten a broadcast.
 [Pooling](history/V2.md#v2-233), [scales](history/V3.md#v3-043), [reach](history/V2.md#v2-234) and [joins](history/V2.md#v2-235) interact.
-[Pairs](history/V2.md#v2-238), [regions](history/V2.md#v2-239), [scores](history/V2.md#v2-240), [order](history/V2.md#v2-241) and [trained rows](history/V3.md#v3-046) price reads. [Grid](history/V2.md#v2-242), [control](history/V2.md#v2-243), [planes](history/V2.md#v2-244) and [ports](history/V2.md#v2-245) affect reuse.
+[Pairs](history/V2.md#v2-238), [regions](history/V2.md#v2-239), [scores](history/V2.md#v2-240), [order](history/V2.md#v2-241) and [trained rows](history/V3.md#v3-046) price reads. [Grid](history/V2.md#v2-242), [control](history/V2.md#v2-243), [planes](history/V2.md#v2-244), [ports](history/V2.md#v2-245) and [replay](history/V2.md#v2-246) interact.
 
 **Basis.** The [complete decision](derivations/mixing-strip-requests.md)
 links [weight access](history/V3.md#v3-040),

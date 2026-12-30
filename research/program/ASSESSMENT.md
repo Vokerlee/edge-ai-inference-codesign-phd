@@ -56,7 +56,7 @@ one implementation. [Controls](history/V1.md).
 ## V2
 
 **Answer.** [One plan](COMPOSITION.md#joint-continuation-condition)
-must deliver all answers on time.
+must meet deadlines.
 [Error](history/V2.md#v2-225) and [dispatch](history/V2.md#v2-226)
 change [issue counts](history/V1.md#v1-076).
 [Sharing](history/V2.md#v2-227) and [updates](history/V1.md#v1-077)
@@ -66,19 +66,18 @@ price [width](history/V2.md#v2-228).
 [Pooling](history/V2.md#v2-233), [alignment](history/V2.md#v2-234),
 [joins](history/V2.md#v2-235), [reuse](history/V2.md#v2-236) and [feedback](history/V2.md#v2-237) price bits.
 [Pairs](history/V2.md#v2-238), [routing](history/V2.md#v2-239) and [scores](history/V2.md#v2-240) price reads.
-[Order](history/V2.md#v2-241), [grid](history/V2.md#v2-242), [hint](history/V2.md#v2-243), [plane](history/V2.md#v2-244) and [ports](history/V2.md#v2-245) interact.
+[Order](history/V2.md#v2-241), [grid](history/V2.md#v2-242), [hint](history/V2.md#v2-243), [planes](history/V2.md#v2-244), [ports](history/V2.md#v2-245), [replay](history/V2.md#v2-246).
 
 **Basis.** [Information loss](../results.md#distortion-under-limited-early-memory),
 [scale timing](../results.md#scale-choice-across-a-stream-boundary),
 [rank](../results.md#arithmetic-recovery) and
-[collective error](../results.md#collective-error) interact. [Storage and traffic](../results.md#storage-and-traffic-in-one-program)
-can be tight. [Order](../results.md#precision-and-issue-order)
+[collective error](../results.md#collective-error) interact. [Joint limits](../results.md#storage-and-traffic-in-one-program) can bind. [Order](../results.md#precision-and-issue-order)
 and [deadlines](../results.md#one-output-deadline) can prevent it.
 [Series](SERIES.md#representation) · [History](history/V2.md) · [Design](derivations/graph-to-precision-design.md).
 
-**Missing.** Banking?
+**Missing.** Bit slices?
 
-**Reviewed through.** [V2-245](history/V2.md#v2-245).
+**Reviewed through.** [V2-246](history/V2.md#v2-246).
 
 ## V3
 
