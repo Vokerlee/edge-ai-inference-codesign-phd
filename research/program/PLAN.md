@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can one derive the minimum transferred data as well as the peak storage and link width?
-- **Known.** [Intervals](history/V1.md#v1-090) give the minimum retained state. [The inverse](history/V5.md#v5-062) needs less private memory but writes twice as many words as the pixel path.
-- **Next.** Synthesize the departure calendar itself. Require a lower bound against all legal codes and orders where possible. Give a concrete program or prove that less traffic requires changing another resource.
-- **Stop.** A constructive trade or a specific failed premise. Reassess the whole argument before a further replay.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a traffic-optimal stream with minimum sender capacity require wide private access, and can another event order avoid it?
+- **Known.** [The joint law](history/V1.md#v1-091) and [the replay](history/V5.md#v5-062) separate state from traffic. An arithmetic update may need more words than the private ports supply.
+- **Next.** For saturated matrix contributions, test whether an unread word is forced to preserve a quotient across successive events. Seek a converse against nonlinear local encoders and a sufficient change of order or access.
+- **Stop.** A structural separation or a construction. Do not replay a new calendar until the private update budget is determined.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Interval law. | Joint cost. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Sign order sets packets. | Causal cost. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Joint schedule. | Dependence. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Calendar attained. | Private access. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Packet bounds close on 10366 routes. | Reachability. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
-| [V5 · Application](ASSESSMENT.md#v5) | Two schedules fit. | Minimum writes. |
+| [V5 · Application](ASSESSMENT.md#v5) | Layer fits. | Update ports. |
 
 ## From a fixed issue count to a device choice
 
