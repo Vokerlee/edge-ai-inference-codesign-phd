@@ -95,6 +95,9 @@ If [each lane can steer](../results.md#independent-column-routes),
 the activation slots must still serve all readers together.
 [Two assignments](../applications.md#steering-or-splitting) have
 identical channel spectra but permit different hardware choices.
+For the [Swin2SR ×2 projection](../applications.md#two-panels-before-pixel-shuffle),
+the [factor test](../results.md#filter-incidence-at-saturation)
+prices every partition serving each reader once in two issues.
 
 [Spatial correlation](../results.md#spatial-directions-per-issue)
 requires ten or eleven ordinary issues versus eight split for

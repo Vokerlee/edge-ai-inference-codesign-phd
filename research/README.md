@@ -42,6 +42,9 @@ can separate two destinations even on a connected image.
 [Independent output routes](results.md#independent-column-routes)
 remove the common direction requirement. [Matched filters](applications.md#steering-or-splitting)
 then need different amounts of shared activation data.
+[Filter factors](results.md#filter-incidence-at-saturation)
+exclude all complete two-issue partitions on a
+[trained subpixel convolution](applications.md#two-panels-before-pixel-shuffle).
 [Receiver alignment](results.md#tolerant-filter-rank) can decide
 which spatial directions survive a final tolerance even when
 the spectra of the individual channels agree. A [forest of input sites](results.md#position-dependent-affine-programs)

@@ -7,6 +7,30 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Filter incidence at saturation
+
+[Proof](../notes/core/counting-filter-factors-before-pixel-shuffle.pdf) · [TeX](../notes/core/counting-filter-factors-before-pixel-shuffle.tex) ·
+[Trained comparison](applications.md#two-panels-before-pixel-shuffle) ·
+[Independent bases](#independent-column-routes)
+
+Fix one issue and one input channel. Its activation features on
+unit probes span a rational space. Within this space each scalar
+sent to an output reader requires an independent multiple of
+that reader's filter. Intersect the feature space and the product
+spaces with the integer lattice before reducing modulo two.
+The dimensions survive. Primitive filter divisibility survives
+as well. This is a proof about rational slots computing exact
+sums. It does not change the arithmetic used for inference.
+
+Each nonzero binary vector has a block of bidegree at most (5,5).
+Share the total degree of each distinct irreducible factor among
+the readers whose filters contain it. A vector covers at most ten
+units of this weight. Count vectors in the space of each input
+channel, then charge the required dimensions to the shared port.
+Adding capacities across a complete pair allows arbitrary reader
+partitions. Independent prices for arbitrary schedules discard
+the requirement that all channels serve the same assignments.
+
 ## Independent column routes
 
 [Proof](../notes/core/independent-column-routes-and-shared-activation-slots.pdf) · [TeX](../notes/core/independent-column-routes-and-shared-activation-slots.tex) ·

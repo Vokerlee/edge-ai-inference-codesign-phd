@@ -58,6 +58,9 @@ many input regions are independent.
 [Steering individual output lanes](research/applications.md#steering-or-splitting)
 can replace a second reduction for some filters. A permutation
 of filters among readers can remove that option at equal spectra.
+[On the trained Swin2SR upsampler](research/applications.md#two-panels-before-pixel-shuffle),
+even a free partition serving all readers once needs more
+input slots than two ordinary issues provide.
 
 [Two independent returns](research/results.md#spatial-directions-per-issue)
 separate matrix issue counts on small patches. Dense windows
