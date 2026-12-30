@@ -7,6 +7,25 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Signed feedback and the precision of a retained record
+
+[Proof](../notes/core/signed-feedback-and-retained-precision.pdf) · [TeX](../notes/core/signed-feedback-and-retained-precision.tex) ·
+[External control](#reusing-one-rounded-record-through-gated-updates)
+
+Let a bounded state feed both update logits. Require every incoming
+state and retained-record error box to map back inside the state
+box at every common scaling down to zero. The open gate and the
+first-order inequality near closure decide this implication exactly.
+No minimum opening is needed. The near-closure test keeps the sign
+of the feedback rather than summing its absolute effects.
+
+For affine logits, sort at most one breakpoint per neighbor. The
+resulting quadratic tests yield a convex width allocation. With
+a reset the check is still finite but may need exponential search.
+Free common drives and arbitrary incoming errors make this a
+sufficient test for a restricted graph, with no converse for its
+reachable trajectories.
+
 ## Reusing one rounded record through gated updates
 
 [Proof](../notes/core/reusing-one-error-through-gated-updates.pdf) · [TeX](../notes/core/reusing-one-error-through-gated-updates.tex) ·

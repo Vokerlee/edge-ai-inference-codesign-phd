@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+
+\newcommand{\sig}{\sigma}
+\title{Signed feedback and the precision of a retained record}
+\date{}
+\author{}
+\begin{document}
+\maketitle
+
+\noindent
+A matrix engine may project a constant feature map once, then
+a recurrent subgraph may use the result at every step. How many
+bits suffice for the stored projection when a changed state also
+changes the next gate? The external-input result~\cite{reuse}
+excludes this path. Incremental stability conditions such as
+Bonassi et al.~\cite[Theorem 2]{bonassi} address a different
+guarantee, including decay of the initial discrepancy.
+Here a closed gate may retain an error indefinitely. We ask for
+a prescribed componentwise error box to remain invariant. For a
+linear scaling of all error budgets we obtain an exact test,
+including cancellation between the state and the candidate.
+
+\section{The interface and the guarantee}
+
+Let $w\in[0,1]^n$ be the current state, so that a conventional
+hidden state is $h=2w-1$. Write $\sig(x)=1/(1+e^{-x})$. Each
+coordinate of the next state is
+\[
+  w_i^+ = (1-z_i)w_i+z_i q_i,\qquad
+  z_i=\sig(u_i),\quad q_i=\sig(v_i).
+\]
+Here $z_i$ is the fraction written, and $v_i$ is twice the
+argument if the candidate is originally expressed with $\tanh$.
+First let the logits be affine in the state,
+\[
+ u=Cw+x+c,\qquad v=Dw+y+f .
+\]
+Rows $C_i,D_i$ include all state coefficients, including the
+normalization factors. The external drives $x,y$ are free real
+vectors, identical across the two executions at each step.
+The retained projection $(c,f)$ changes by at most
+$\lambda(\mu,\nu)$ componentwise in absolute value, with
+$\mu,\nu\ge0$. This covers one repeated change. The certificate
+also permits a different change at each step.
+
+Given $p_i>0$, require for every scale $0<\lambda\le1$ that
+\begin{equation}\label{eq:box}
+ |w'-w|\le\lambda p
+ \quad\Longrightarrow\quad
+ |(w')^+-w^+|\le\lambda p
+\end{equation}
+for every admissible pair of states, drives and record errors.
+This gives a time-uniform guarantee by induction, including
+equal initial states. Scaling the record error and the incoming
+box together asks that each extra bit can halve the certified
+state radius. Necessity will refer to this whole implication.
+A fixed pair of reachable trajectories is a weaker requirement.
+
+\section{Two tests per output row}
+
+Fix row $i$. Use $d_j\in\{-p_j,p_j\}$ for a vertex of the
+state perturbation box. For each such vertex with $d_i=p_i$
+and sign $s\in\{-1,1\}$ set
+\[
+ G=D_i d+\nu_i,\qquad H=s C_i d+\mu_i .
+\]
+\begin{theorem}\label{th:test}
+The scaled guarantee~\eqref{eq:box} holds if and only if all
+rows pass the following tests.
+\begin{align}
+  \tfrac14\left(\sum_j |D_{ij}|p_j+\nu_i\right)&\le p_i,
+  &&\text{fully open,}\label{eq:open}\\
+  t\big[H+(1-t)G\big]&\le p_i \quad(0\le t\le1),
+  &&\text{near closure, for every stated $d,s$.}\label{eq:closed}
+\end{align}
+There is no lower bound on the gate opening.
+\end{theorem}
+
+\begin{proof}
+For interior states take derivatives along any state direction
+$|d|\le p$ and record directions $|\alpha|\le\mu$,
+$|\beta|\le\nu$. Write $z=z_i$, $q=q_i$ and put
+\[
+ g=q(1-q)(D_i d+\beta_i),\qquad
+ c_*=(q-w_i)(C_i d+\alpha_i).
+\]
+The output derivative in that row is
+\begin{equation}\label{eq:derivative}
+  (1-z)d_i+zg+z(1-z)c_* .
+\end{equation}
+Bounds by $p_i$ in absolute value on every such derivative are
+necessary by taking $\lambda\downarrow0$ in~\eqref{eq:box}.
+They are sufficient by integrating along the segment between
+the two state-record pairs with the drives fixed. Continuity
+allows all state endpoints. Free drives make $q$ and $z$
+independently selectable in $(0,1)$, with endpoints as limits.
+By symmetry of the directions it suffices to bound the positive
+derivative. By linearity, vertices of each box suffice.
+
+As $z\to1$ the maximum is the left side of~\eqref{eq:open}.
+When $d_i=p_i$, subtract $(1-z)p_i$ and divide by $z$.
+The remaining condition is $g+(1-z)c_*\le p_i$.
+It is affine in $z$, so only the open test and $g+c_*\le p_i$
+remain. Maximizing over $w_i$ takes an endpoint. At $w_i=0$
+use $t=q$, $s=1$. At $w_i=1$ use $t=1-q$, $s=-1$.
+Maximizing the two record contributions now gives exactly
+\eqref{eq:closed}.
+
+At $t=1$ the latter test yields $|C_i d|+\mu_i\le p_i$
+for $d_i=p_i$. It holds also for $d_i=-p_i$ by reversing
+the whole direction. Thus $|c_*|\le p_i$. For the remaining
+vertices $d_i=-p_i$, the derivative in~\eqref{eq:derivative}
+is at most
+\[
+  -(1-z)p_i+zp_i+z(1-z)p_i
+   =p_i-(1-z)(2-z)p_i\le p_i .
+\]
+This excludes any additional test at a partially open gate.
+\end{proof}
+
+\section{From a matrix row to a width allocation}
+
+The apparent enumeration of $2^{n-1}$ directions can be avoided.
+For fixed $s,t$ each off-diagonal sign maximizing~\eqref{eq:closed}
+is the sign of
+\[
+  s C_{ij}+(1-t)D_{ij}.
+\]
+It switches at most once as $t$ increases. Sort the roots strictly
+between zero and one and use one maximizing vertex per open interval.
+Identically zero entries can take either sign. Continuity covers
+all breakpoints. Test each collected vertex on the \emph{whole}
+unit interval. This is necessary since each vertex is admissible
+everywhere, and sufficient since a maximizing vertex was collected
+at every point or its limit. There are at most $m+1$ vertices per
+sign for $m$ off-diagonal positions in the union of the two row
+supports. Updating the two sums at each sign change gives a
+fixed-budget check in $O((m+1)\log(m+2))$ operations per row.
+
+For design rather than verification, the same collected signs
+work for all positive $p$. Each full-interval test is equivalent to
+\begin{equation}\label{eq:cone}
+ H\le p_i,\qquad (H+G-2p_i)_+^2\le4p_i(p_i-H),
+ \qquad x_+=\max(x,0).
+\end{equation}
+Indeed, substitute $t=x/(1+x)$ and multiply by $(1+x)^2$.
+The quadratic $p_i+(2p_i-H-G)x+(p_i-H)x^2$ must be nonnegative
+for $x\ge0$. Its minimum and its limiting leading coefficient
+give~\eqref{eq:cone}, including $H=p_i$. An auxiliary nonnegative
+variable above $H+G-2p_i$ gives a rotated second-order cone.
+
+Suppose a retained group $j$ has $N_j$ scalars, known range
+$[-R_j,R_j]$, and a uniform midpoint code of width $k_j$ bits.
+With no saturation its radius is $R_j2^{-k_j}$. Assign these
+radii to the corresponding entries of $\mu,\nu$. Minimize
+$\sum_j N_j k_j$ with the tests above, allowed upper bounds on
+$p$, and lower bounds on widths. A positive design floor on $p$
+can be imposed if needed. Continuous widths give a convex
+relaxation since the nonnegative radii enter monotonically and
+can be bounded below by the exponential functions of width.
+Rounding widths up preserves feasibility and costs less than
+one extra bit per stored scalar relative to a relaxed optimum.
+This counts payload only. Block alignment, range headers and
+restrictions on supported formats must be priced separately.
+
+\section{A sign that no extra record bit can replace}
+
+Consider any $n\ge2$ and let $C=\tfrac34 I$. Each row of $D$
+has off-diagonal absolute sum one, with arbitrary neighbor
+positions and signs. Compare diagonal entries all $-5/2$
+with entries all $+5/2$. Both families have identical absolute
+weights. Require $p_i=p=1/16$ in normalized units. Use unit
+half-ranges for both retained logits.
+
+For the negative diagonal the open test requires $\nu_i\le p/2$.
+The closed test at $t=1$ requires $\mu_i\le p/4$. Together they
+suffice since $G\le(-5/2+1+1/2)p=-p$ and $H\le p$. Thus six
+bits for the write logit and five for the candidate are necessary
+and sufficient \emph{for these independent midpoint radii and
+this box}. The original hidden state error is at most $1/8$
+at every step. An unsigned triangle estimate would reject this
+allocation even with no record error.
+
+For the positive diagonal even unequal positive radii cannot
+restore the scaled guarantee. Take a row with minimal $p_i$,
+choose the other signs to align its candidate weights, and set
+$s=1$. Even with $\mu=\nu=0$, at $t=1/2$ the closed test needs
+\[
+ \tfrac12\big[\tfrac34+\tfrac12(\tfrac52+1)\big]p_i
+    =\tfrac54 p_i\le p_i ,
+\]
+which is impossible. The objection concerns all incoming errors
+in the box. Exact records with identical initial states of course
+produce identical trajectories. The test can reject a safe
+restricted input domain.
+
+\section{An exact extension with a reset path}
+
+Keep the same write gate and replace the candidate logit by
+\[
+ r=\sig(Rw+x_r+c_r),\qquad
+ v=F\big(r\odot(2w-1)\big)+y+f .
+\]
+Here $R,F$ are matrices, $\odot$ denotes componentwise
+multiplication, $x_r$ is another free shared drive and the
+reset record error is bounded by $\lambda\rho$. The derivative
+of the candidate logit in row $i$ is now
+\[
+ \beta_i+\sum_j F_{ij}
+ \left[2r_j d_j+(2w_j-1)r_j(1-r_j)(R_jd+\gamma_j)\right],
+ \qquad |\gamma|\le\rho .
+\]
+The following finite procedure preserves shared direction signs.
+For fixed $d$ and $w_i=\omega\in\{0,1\}$ form
+\[
+\begin{split}
+ B_j &=
+ \begin{cases}
+ |F_{ij}|(|R_jd|+\rho_j), &j\ne i,\\
+ (2\omega-1)F_{ii}R_id+|F_{ii}|\rho_i, & j=i ,
+ \end{cases}\\
+ G_\omega(d)&=\nu_i+
+ \sum_j\max_{0\le r\le1}\{2F_{ij}d_j r+B_j r(1-r)\}.
+\end{split}
+\]
+Each inner maximum uses the endpoints and any interior stationary
+point. For the open test require $G_\omega(d)\le4p_i$ for both
+$\omega$ and all vertices $d$. For closure use only $d_i=p_i$
+and take $G=G_\omega(d)$, $H=(1-2\omega)C_i d+\mu_i$
+in~\eqref{eq:cone}.
+
+To verify exactness, hold the gate values fixed by the independent
+drives. The output derivative is affine in $w$ for fixed directions,
+and affine in the directions for fixed $w$. Thus endpoint states
+and direction vertices suffice. Outside coordinate $i$ choose the
+endpoint of $w_j$ and the reset perturbation sign to maximize the
+reset term independently. At coordinate $i$ the same endpoint
+must serve the reset and the write term, giving the second case
+of $B_j$. Each reset value can then be chosen separately. The
+argument for $d_i=-p_i$ in Theorem~\ref{th:test} is unchanged.
+The resulting exact check may be exponential in the number of
+state coordinates reaching a row. The affine sorting bound does
+not apply to an arbitrary reset matrix.
+
+\paragraph{Scope.}
+The tests apply to the real-valued updates under the stated
+uncertainty boxes. State rounding on every iteration would add
+another disturbance, which need not vanish with $z_i$. Nor do
+free common drives cover changing sampled features fed back
+from a disparity estimate. The sign example is a family of
+graphs, not a certificate for a trained stereo system.
+
+\begin{thebibliography}{2}
+\bibitem{reuse}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/2c55fb39/notes/core/reusing-one-error-through-gated-updates.tex}{Reusing one rounded record through gated updates}.
+External logit shifts and a scalar feedback counterexample.
+\bibitem{bonassi} F. Bonassi, M. Farina and R. Scattolini.
+\href{https://arxiv.org/abs/2011.06806}{On the stability properties of Gated Recurrent Units neural networks}.
+Theorem 2, arXiv preprint, 2020, revised 2021.
+\end{thebibliography}
+\end{document}
