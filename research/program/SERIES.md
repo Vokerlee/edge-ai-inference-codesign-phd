@@ -150,19 +150,19 @@ need timely ports and live sums elsewhere.
 and [timing](history/V1.md#v1-047).
 [Early work](derivations/early-matrix-work.md) trades
 [repair](history/V2.md#v2-195) for [service](history/V5.md#v5-029).
-[Early filtering](history/V2.md#v2-198) can lose after
+[Early filtering](history/V2.md#v2-198) can lose to
 [padding](history/V4.md#v4-033) or [caching](history/V3.md#v3-027).
 [Releases](history/V1.md#v1-050) and [scale](history/V5.md#v5-034)
 price rows. [Replay](history/V3.md#v3-028) challenges
 [fusion](history/V2.md#v2-199). A [sum](history/V1.md#v1-052)
-can improve [mixing](history/V2.md#v2-200) yet lose on
+aids [mixing](history/V2.md#v2-200) yet loses on
 [finite words](history/V3.md#v3-029).
 
-[Isolation](derivations/spatial-decision.md) separate even with
+[Isolation](derivations/spatial-decision.md) works with
 [slack](history/V3.md#v3-031) for stationary filters.
 [Dense tiles](history/V1.md#v1-054) can tie.
 [Retiling](history/V1.md#v1-055) and
-[equal panels](history/V1.md#v1-056) separate independent blocks.
+[equal panels](history/V1.md#v1-056) separate. [Pooling](history/V5.md#v5-041) can preserve this.
 
 **Basis.** [Coupled errors](history/V2.md#v2-171),
 [service](history/V2.md#v2-184),
@@ -179,8 +179,8 @@ can improve [mixing](history/V2.md#v2-200) yet lose on
 
 **Defense impact.** [Masks](history/V5.md#v5-036) limit deployment.
 [Two blocks](history/V5.md#v5-037) can tie. [Late readers](history/V5.md#v5-038)
-can force exchange. [Pooling](history/V5.md#v5-039)
-or placement can replace it.
+can force a link. [Pooling](history/V5.md#v5-039)
+can avoid it.
 
 **Limit.** Schedules may overprice. Archives guided design.
 

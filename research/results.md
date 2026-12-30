@@ -156,6 +156,31 @@ issues per tile. The dispersed case needs at most four ordinary
 issues per tile. These are counts in the shared-direction model.
 No latency, trained accuracy or unrestricted routing follows.
 
+## Shared port without channel quotas
+
+[Proof](../notes/core/pricing-a-shared-matrix-port-without-channel-quotas.pdf) · [TeX](../notes/core/pricing-a-shared-matrix-port-without-channel-quotas.tex) ·
+[Fixed panel](#equal-activation-panels) · [Cold path](applications.md#retiled-spatial-service)
+
+An issue may choose 2C slots from any of C channels without limits
+on repetition. Slots still use one channel and one prepared form.
+All slots contribute along the same spatial direction. Give a reduced
+price to slots in issues dedicated to an end row. Charge the rest
+of the capacity once per such issue, irrespective of how many channels
+actually occupy it. The resulting bound is uniform over the number
+of dedicated issues and their assignments.
+
+If R input channels have rank nine across output filters, N independent
+blocks require at least ceil(27NR/C) ordinary issues. With R=C this
+exceeds the 26N split count. Counting products alone only forces 50N
+slots per channel out of the available 52N. If just one channel has
+weights, reading its entire panel takes only 16N ordinary issues
+with arbitrary coefficients and C at least 26. The stronger coverage
+requirement has a concrete reason.
+
+This proof works over the reals or a field of odd characteristic.
+The [binary word proof](#wrapped-words-and-final-codes) uses a channel
+quota. Their relaxations are separate.
+
 ## Wrapped words and final codes
 
 [Proof](../notes/core/from-final-codes-to-matrix-issues-with-wraparound.pdf) · [TeX](../notes/core/from-final-codes-to-matrix-issues-with-wraparound.tex) ·

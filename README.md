@@ -55,7 +55,9 @@ both programs may mix freely across independent blocks. One
 ordinary output requires at least 28 issues for one block.
 [Binary overflow](research/results.md#wrapped-words-and-final-codes)
 preserves this bound for the specified integer graph.
-Changing the input representation remains a separate option.
+[Pooling slots across channels](research/results.md#shared-port-without-channel-quotas)
+requires a separate test of the filter bank. Changing the input
+representation remains a separate option.
 For isolated tiles [changing the array shape](research/results.md#array-shape-and-input-reuse)
 can fail even with a cache. Two independent blocks then match the paired control.
 

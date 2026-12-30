@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a compiler pool the product slots across channels and remove the [panel separation](../results.md#equal-activation-panels)?
-- **Known.** [Word arithmetic](../results.md#wrapped-words-and-final-codes) passes the code test. The proof still gives each input channel two slots. A physical port constrains their total.
-- **Next.** Allow any allocation of 2C byte readings per issue across C channels, keeping one common output direction. Derive a capacity bound or a counterprogram. Identify the required coverage of the tap bank.
-- **Stop.** Compare against accepting the per-channel theorem as the limit. Reassess the practical case before any further refinement of the fixed panel.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). When does one shared activation force a capability that each projection alone can avoid?
+- **Known.** [Return grouping](../results.md#grouping-return-fields) depends on input placement. [Slot pooling](../results.md#shared-port-without-channel-quotas) shows how a shared capacity changes a per-channel rule. A separate optimal placement per reader may be impossible.
+- **Next.** Derive a reusable condition for several quantized readers of one resident activation. Price the least change in input placement, control timing or communication. Include a case where software removes the hardware need.
+- **Stop.** Compare against reordering inputs, shared encoding, a later result and an earlier decision before claiming a need. Return to the application gap after this test.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Equal panels separate returns. | Price changes of representation. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Equal panels separate returns. | Resolve competing readers. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Final codes can pin words. | Handle nonlinear alternatives. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Slack test passes on reused weights. | Test service independently. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact service differs from block rates. | Test joint alternatives. |
-| [V5 · Application](ASSESSMENT.md#v5) | Retiled service fits with port changes. | Relax channel allocation. |
+| [V5 · Application](ASSESSMENT.md#v5) | A full port still has a limit. | Establish application demand. |
 
 ## From a fixed issue count to a device choice
 
