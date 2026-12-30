@@ -8,6 +8,23 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Using a quantizer guarantee for early control
+
+[Construction](../notes/core/how-a-quantizer-code-changes-the-value-of-an-early-flag.pdf)
+
+An early consumer tests whether all high nibbles vanish. The late
+sender can reread the high nibbles. It must help a second branch
+recover all bytes. Two equal messages for 128 bytes require 512
+retained bits with unrestricted inputs. Reserving byte 0x80 at one
+known coordinate cuts the optimum to eight. Excluding it everywhere
+reduces the unrestricted optimum to two, with no cheap decoder implied.
+
+Two unsigned panels under one exact nonzero peak scale guarantee
+a 255 somewhere. Local encoders still need 1024 bits in total.
+A joint encoder needs only three, or 17 with simple fields. The
+price includes seeing both panels together. Neither the early
+availability of a matrix operand nor release of a late slot follows.
+
 ## One early flag can replace a refinement store
 
 [First-reader law](results.md#how-a-first-matrix-reader-prices-the-rest-of-an-activation)

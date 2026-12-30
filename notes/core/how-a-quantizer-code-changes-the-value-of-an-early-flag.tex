@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{How a quantizer code changes the value of an early flag}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+A coarse matrix path may skip a panel if its high nibbles are all
+zero. A later branch still needs the exact bytes. Under two equal
+transmissions the early test appears to require an entire panel
+of refinements. We show why a single forbidden byte or the
+granularity of a dynamic scale changes that conclusion. The
+constructions include simple field routing as a separate competitor
+to unconstrained coding.
+
+\section{An unequal number of refinements}
+Write the possible activation records as $(u,v)$, where the
+refinement $v$ belongs to a nonempty set $V_u$ determined by the
+coarse record $u$. Put $w_u=|V_u|$. A first sender sees the full
+record and sends one of $A$ symbols. An immediate consumer must
+recover $t=T(u)$ from that message. The sender retains a state
+with $M$ possible values. Later it sees only that state and $u$
+again. It sends one of $L$ symbols. The two messages together must
+recall the original record exactly. Count fixed alphabets with no
+free timing or feedback. The cost of the coarse copy is separate.
+
+\begin{theorem}\label{pack}
+Allocate $a_t$ early symbols to each attainable $t$, with
+$\sum_t a_t\le A$. Define
+\[
+ N_t=\sum_{u:T(u)=t} w_u,\qquad
+ W_t=\max_{u:T(u)=t} w_u .
+\]
+An allocation is feasible with some state if and only if
+$a_t L\ge N_t$ for each $t$. At a feasible allocation, the
+minimum number of states lies between
+\[
+ B=\max_t\left\lceil W_t/a_t\right\rceil
+ \quad\text{and}\quad
+ \max_t\left\lceil (W_t+a_t-1)/a_t\right\rceil\le B+1 .
+\]
+For a class with at most $\lfloor L/m\rfloor$ coarse records and
+$W_t\le m a_t$, $m$ states suffice for that class.
+\end{theorem}
+\begin{proof}
+Each early symbol is one decoder row and can serve only one
+immediate answer. Each row has $L$ columns labeled by the late
+message. Distinct records need distinct cells. For each fixed
+$u$ at most $M$ columns are accessible, so $w_u\le M a_t$.
+For sufficiency fill each answer's subarray down consecutive
+columns, placing the $w_u$ refinements of a given $u$ in a
+single run. Even starting at the last row, the run meets at
+most $\lceil(w_u+a_t-1)/a_t\rceil$ columns. Store the local
+column index as in~\cite{full}. For the last assertion reserve
+$m$ entire columns per coarse record, reusing column names
+between different answers.
+\end{proof}
+
+Consequently, a test for a proposed $M$ is
+\[
+ \sum_t\max\{\lceil N_t/L\rceil,\lceil W_t/M\rceil\}\le A.
+                                                               \tag{1}
+\]
+Failure rules out $M$ and success guarantees at most $M+1$
+states. When allocating a power-of-two register, one extra
+state can still cost one bit. This test needs counts, not a
+table with one entry per input.
+
+\section{A byte missing from a panel}
+Use $d=128$ bytes, early and late links of $4d$ bits each,
+$A=L=16^d$. Take $u$ to be all high nibbles, $v$ the low nibbles
+and $T$ the flag for any nonzero high nibble. A zero high panel
+gives zero contribution to the corresponding matrix product.
+This is a test of a particular integer representation, not a
+test that all bytes are zero.
+
+\paragraph{All 256 codes.}
+The case $u=0$ alone gives $L$ refinements. All other cases
+require at least $L-1$ rows. Only one early row is available for
+zero, so $M=L$: 512 retained bits. Sending the high nibbles first
+and keeping the low ones suffices. One additional early flag
+allows sending all lows first and all highs later, with no
+retained refinement bits.
+
+\paragraph{One known coordinate cannot be 128.}
+The excluded byte is hexadecimal \texttt{80}, a high nibble
+of eight and a low nibble of zero. It is the unused signed code
+in a symmetric quantizer restricted to $[-127,127]$ in two's
+complement. Suppose initially only coordinate zero excludes it.
+There are $255L^2/256$ inputs and $L$ of them have zero high
+panel. At most $L/256+1$ early rows remain for zero. Hence
+$M\ge\lceil L/(L/256+1)\rceil=256$. Eight retained bits suffice:
+
+\begin{itemize}
+\item For a nonzero high panel send byte zero and the low nibbles
+of coordinates 2 through 127. Keep the low nibble of coordinate
+one. Later send byte one and the high nibbles of coordinates
+2 through 127.
+\item For zero high panel send \texttt{80} and those same low
+nibbles. Keep the first two low nibbles and send them later.
+All high nibbles are known zeros.
+\end{itemize}
+The late sender distinguishes the cases from $u$ alone. The
+first consumer uses one equality test. No cross-panel order
+or large table is needed. A single guaranteed hole at a known
+position replaces 504 bits of state at fixed link width.
+
+\paragraph{All 128 coordinates exclude 128.}
+Now $N_0=W_0=L$, $N_1=255^{128}-L$, and $W_1=L$ is attained
+without a high nibble of eight. Since
+$0.60<(255/256)^{128}<0.61$, two states fail (1).
+Give the zero case $\lceil L/3\rceil$ rows and the other case
+the remainder. The former needs three columns and the latter
+has enough space with each run touching at most three columns.
+Thus $M=3$, or two retained bits. This is a count for arbitrary
+encoding. Indexing the possible records can be much more expensive
+than the preceding eight-bit routing. An unused value must be
+guaranteed by the quantizer, not inferred from a trace.
+
+\section{Two panels sharing a dynamic maximum}
+Consider an unsigned max-based quantizer applied to a nonzero
+group of 256 nonnegative values. It maps the maximum to 255
+and rounds other entries to nearest on the same grid. Assume
+an exact scale and no further clipping before this step. The
+support is exactly the byte strings containing at least one 255,
+provided the input domain includes the corresponding grid
+points. Necessity follows from the maximum. For sufficiency use
+the bytes themselves at maximum 255. This witness fixes the
+scale. A zero group can be handled separately if its scale is
+supplied as control. A rounded scale that misses the endpoint
+invalidates this premise.
+
+Split the group into two 128-byte panels. The first deadline
+requires both high-panel flags. The second requires all the
+bytes. Each panel separately can still take every byte pattern
+because the other panel can supply the maximum. A program
+restricted to each panel's own observations, own two 512-bit
+messages and independent state therefore needs 512 retained
+bits per panel. Merely knowing the common scale does not change
+this. For a joint program the total links both have 1024 bits.
+It may see both panels before sending the pair of early messages
+and read both coarse copies before either late one.
+
+\begin{theorem}\label{joint}
+The joint minimum is six states, requiring three binary bits.
+\end{theorem}
+\begin{proof}
+Now $A=L=16^{256}$. Use labels $11,10,01$ for the three possible
+pairs of flags. The active panel in a one-active case must
+supply a peak. Therefore
+\[
+\begin{aligned}
+ N_{10}=N_{01}&=16^{128}(256^{128}-255^{128}),\\
+ N_{11}&=L^2-255^{256}-2N_{10},\\
+ W_{10}=W_{01}&=L(1-(15/16)^{128}).
+\end{aligned}
+\]
+The largest refinement set occurs when every high nibble of
+the active panel is 15. In particular
+$0.63L^2<N_{11}<0.64L^2$ and $W_{10}>0.99L$,
+as can be checked by integer powers. With five states, (1)
+requires more than $(0.63+2\cdot0.99/5)L>L$ rows.
+For six states give each one-active case $\lceil L/6\rceil$
+rows. Each has at most $16^{128}$ coarse records, so six
+whole columns per record fit. The remaining rows suffice for
+$11$ and its runs have length at most $L$, touching at most
+three columns. This proves both directions.
+\end{proof}
+
+\paragraph{A field program with 17 bits of state.}
+The following program avoids enumerating a thousand-bit alphabet.
+It uses detection of the first peak, two panel flags, selection
+of nibbles and a fixed escape value. Number the bytes 0 through
+255. Each message has 256 nibble positions. All lists below
+follow coordinate order.
+
+\begin{enumerate}
+\item In case $11$, let $i$ be the first index at which the
+byte is 255. If $i<255$, choose $j=0$ unless $i=0$, then
+choose $j=1$. Send $i$ in eight bits and the 254 low nibbles
+other than $i,j$. Retain $i$ and the low nibble at $j$, using
+12 bits. Send the 255 high nibbles other than $i$ and the
+retained low nibble at $j$. Byte $i$ is known.
+\item In case $11$ with $i=255$ send \texttt{FF}, byte zero
+and the 252 low nibbles of coordinates 3 through 254.
+Byte zero is not \texttt{FF}. Retain $i$ and the low nibbles
+at 1 and 2, using 16 bits. Send the 254 high nibbles at
+1 through 254 and those two retained nibbles.
+\item In either one-active case send \texttt{FF FF}, one bit
+naming the active panel and the first 1007 bits of the full
+low plane. Keep its remaining 17 bits. Send those bits with
+the 512 high bits of the active panel and pad to the same width.
+\end{enumerate}
+
+The first message identifies both flags because the escape
+cannot occur in either $11$ path. The second sender recovers
+the flags from the high nibbles and needs the stored index only
+in case $11$. The two visits need no extra payload slot. The
+17-bit realization is an upper bound on a simple program, not
+a proof of the minimum cost of a selector network.
+
+\paragraph{What the comparison decides.}
+A design can keep early control separate, reserve a code already
+excluded by the numerical format, or couple two panels when
+their common scale enforces a peak. A cross-panel program with
+the same number of transmitted bits still needs earlier visibility,
+routing, staging and time to form the flag. If the first panel
+must leave before the next arrives, the joint result cannot by
+itself justify waiting. If a hardware maximum unit exposes a
+peak address for free, that also changes the observations.
+Coarse replay and receiver storage are charged separately.
+These results concern exact delivery, not agreement between
+different quantizers or the frequency of skippable products.
+
+\begin{thebibliography}{1}
+\bibitem{full}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/14609ad4/notes/core/how-a-first-matrix-reader-prices-the-rest-of-an-activation.tex}{How a first matrix reader prices the rest of an activation}.
+The full-box comparison uses the same two deadlines. The
+unequal refinement test, peak-dependent counts and field
+programs are derived here.
+\end{thebibliography}
+\end{document}

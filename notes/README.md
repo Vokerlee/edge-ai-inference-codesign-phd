@@ -233,6 +233,7 @@ Step 255 derives the exact extra state for an aligned addition with a truncated 
 Step 256 uses fresh sites to price an entire spatial map under two replay ownership choices.
 Step 257 connects a clipped output to indexing and derives the late alphabet and joint state bounds.
 Step 258 prices a first matrix reader by the sizes of its coarse preimages.
+Step 259 uses guaranteed quantizer exclusions to price two activation deliveries.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -579,6 +580,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 256. [State bounds from one shared activation map](core/state-bounds-from-one-shared-activation-map.pdf) · [TeX](core/state-bounds-from-one-shared-activation-map.tex) | A fresh-site product lower bound survives shared inputs. Reusing an existing high plane helps four downsampling operators but charging a new copy reverses every decision. |
 | 257. [The price of an extra late code for quantized outputs](core/the-price-of-an-extra-late-code-for-quantized-outputs.pdf) · [TeX](core/the-price-of-an-extra-late-code-for-quantized-outputs.tex) | Overlapping ranges determine a sharp late alphabet for a divisible family. A volume argument forces extra state even under joint coding of 128 clipped channels. |
 | 258. [How a first matrix reader prices the rest of an activation](core/how-a-first-matrix-reader-prices-the-rest-of-an-activation.pdf) · [TeX](core/how-a-first-matrix-reader-prices-the-rest-of-an-activation.tex) | Exact coarse replay gives a cell count. For a full input box the zero columns of the first exact matrix control the state, even for nonlinear codes. |
+| 259. [How a quantizer code changes the value of an early flag](core/how-a-quantizer-code-changes-the-value-of-an-early-flag.pdf) · [TeX](core/how-a-quantizer-code-changes-the-value-of-an-early-flag.tex) | One excluded byte replaces 504 retained bits. Coupling two panels under a common peak changes the answer again. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
