@@ -30,7 +30,7 @@ for both favorable and unfavorable revisions.
 
 ## V1
 
-**Answer.** [Moving sensitivity](history/V1.md#v1-083) prices a late gate after fusion. [Balance](history/V1.md#v1-082) prices replay. [Column entropy](history/V1.md#v1-081) prices peaks for sign matrices.
+**Answer.** [Rounded pairs](history/V1.md#v1-087) price reads. [Moving gates](history/V1.md#v1-083) survive fusion. [Balance](history/V1.md#v1-082) prices replay. [Column entropy](history/V1.md#v1-081) prices peaks for sign matrices.
 [Centring](history/V1.md#v1-079) can expose counts through
 [one bit](history/V1.md#v1-080). Both allow adaptive reads.
 At a [rounded reader](history/V2.md#v2-225), [strips](history/V1.md#v1-076)
@@ -51,9 +51,9 @@ and [retiling](history/V1.md#v1-055) can reverse a claim based on
 one implementation. See [the controls](history/V1.md) for the other
 information, ordering and width results.
 
-**Missing.** Can sibling projections substitute for stored words?
+**Missing.** Can extra pair arithmetic beat a matching?
 
-**Reviewed through.** [V1-086](history/V1.md#v1-086).
+**Reviewed through.** [V1-087](history/V1.md#v1-087).
 
 ## V2
 
@@ -80,7 +80,7 @@ and [deadlines](../results.md#one-output-deadline) can prevent it.
 [Representation](SERIES.md#representation), [history](history/V2.md)
 and [design](derivations/graph-to-precision-design.md) give controls.
 
-**Missing.** What does the shared source change?
+**Missing.** When is a nonlinear decoder worth its cost?
 
 **Reviewed through.** [V2-241](history/V2.md#v2-241).
 

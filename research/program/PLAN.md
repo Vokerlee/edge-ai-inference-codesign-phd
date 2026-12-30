@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). When can an already available branch of the graph replace storage for another branch?
-- **Known.** [Value witnesses](history/V3.md#v3-046) close the packet count for most routes but require independent inputs. [Port deadlines](history/V2.md#v2-241) price full words. Neither assumption is automatic when the same activation produces both operands.
-- **Next.** Retain the common source constraint. Bound what a second projection still needs after the first has been delivered. Identify which part additional multiplication can avoid and which part needs information even with unlimited arithmetic. Test the conclusion against an ordinary compiler schedule.
-- **Stop.** A resource law or a specific obstruction for a reusable graph class. No new attention trace until it alters the design decision.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does extra arithmetic on the same sources replace reads beyond what disjoint pairs achieve?
+- **Known.** [Common-source recovery](history/V1.md#v1-087) prices exact reads against rounded sums on bipartite graphs. It leaves open what shared operands and nonlinear decoding buy on other graphs.
+- **Next.** At a fixed budget of raw and rounded inputs derive the best possible error from the graph and quantization grid. Give an attaining circuit or program and compare with ordinary storage, simpler arithmetic and production cost.
+- **Stop.** A design rule with an explicit reversal or a reason to reject the branch. Do not infer a device advantage from free summaries.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | One channel per witness suffices. | Shared source. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Tight prefixes constrain codes. | Sibling reuse. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | One zero path suffices for pairs. | Beyond matching. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Pair observations can replace reads. | Decoder cost. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Packet bounds close on 10366 routes. | Reachability. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Joint GRU distance has flat regions. | Trained use. |
 | [V5 · Application](ASSESSMENT.md#v5) | Order can force a carry. | Score timing. |

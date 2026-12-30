@@ -216,6 +216,7 @@ Step 238 compares raw bits and XOR measurements under a vector of tolerances and
 Step 239 separates a worst-case read deadline from mean service on the request family.
 Step 240 derives when a shared port can change use before all the inputs are due.
 Step 241 bounds unread value packets before inspecting the values and tests the bound on trained attention.
+Step 242 derives when a rounded sibling projection can replace an activation read.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -545,6 +546,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 239. [A port decision under a read deadline](core/a-port-decision-under-a-read-deadline.pdf) · [TeX](core/a-port-decision-under-a-read-deadline.tex) | One whole-word placement dominates a static code across all requests. The eight-tick worst-case gap falls below one tick in optimized mean. |
 | 240. [Which consumer orders need coded storage](core/which-consumer-orders-need-coded-storage.pdf) · [TeX](core/which-consumer-orders-need-coded-storage.tex) | Tight deadlines constrain the support of every record. One late site admits a group sum, two arbitrary late sites can force finer reads. |
 | 241. [When an activation packet can stay unread](core/when-an-activation-packet-can-stay-unread.pdf) · [TeX](core/when-an-activation-packet-can-stay-unread.tex) | One rounding witness per row bounds all masks. Enough independent channels can confront an adaptive reader with every witness at once. |
+| 242. [When one rounded branch can replace another](core/when-one-rounded-branch-can-replace-another.pdf) · [TeX](core/when-one-rounded-branch-can-replace-another.tex) | Integer differences split into two zero-cell inputs for rounded signed pairs. A matching prices the extra reads for a bipartite pooling branch. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
