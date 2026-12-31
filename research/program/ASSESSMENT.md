@@ -42,12 +42,12 @@ lose [linearly](history/V1.md#v1-085) within eighteen sites.
 
 **Basis.** [Projections](history/V1.md#v1-075) survive shared decoding. A
 [masked projection](history/V4.md#v4-041) separates this effect from
-ordinary rank. [Loss](../results.md#limited-reconstruction) and [codes](../results.md#finite-activation-codes) define visibility. [Intervals](history/V1.md#v1-090) price [traffic](history/V1.md#v1-091), [reuse](history/V1.md#v1-092), [carry](history/V1.md#v1-093), [codes](history/V1.md#v1-094) and [writes](history/V1.md#v1-095). [Recomputation](history/V1.md#v1-054)
+ordinary rank. [Loss](../results.md#limited-reconstruction) and [codes](../results.md#finite-activation-codes) define visibility. [Intervals](history/V1.md#v1-090) price [traffic](history/V1.md#v1-091), [reuse](history/V1.md#v1-092), [carry](history/V1.md#v1-093), [codes](history/V1.md#v1-094), [writes](history/V1.md#v1-095) and [bypass](history/V1.md#v1-096). [Recomputation](history/V1.md#v1-054)
 and [retiling](history/V1.md#v1-055) can reverse comparisons. [Controls](history/V1.md).
 
-**Missing.** Feedback?
+**Missing.** Lane access?
 
-**Reviewed through.** [V1-095](history/V1.md#v1-095).
+**Reviewed through.** [V1-096](history/V1.md#v1-096).
 
 ## V2
 

@@ -7,6 +7,21 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## The slot cost of ordered and bypass digit issue
+
+[Proof](../notes/core/the-slot-cost-of-ordered-and-bypass-digit-issue.pdf) · [TeX](../notes/core/the-slot-cost-of-ordered-and-bypass-digit-issue.tex) ·
+[Independent issue](#reordering-channel-groups-under-a-fixed-return-budget) · [Application](applications.md#when-a-pooled-array-can-replace-corrections)
+
+A tile needs at least one tick per live destination and enough
+ticks for all its digit tasks. With L interchangeable lanes the
+larger bound is attained with b+1 slots if each job takes at most
+bL tasks. This is sharp for b at least two and L at least four
+with common opening and retirement order. Let the short result
+pass the long one and two slots suffice for any positive sizes.
+Pair each residual with a record on the opposite side of the
+mean. Always include the existing carry. This extra condition
+controls the number of live sums across successive pairs.
+
 ## Reordering channel groups under a fixed return budget
 
 [Proof](../notes/core/reordering-channel-groups-under-a-fixed-return-budget.pdf) · [TeX](../notes/core/reordering-channel-groups-under-a-fixed-return-budget.tex) ·

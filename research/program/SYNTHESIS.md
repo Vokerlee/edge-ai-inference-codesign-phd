@@ -22,6 +22,9 @@ case concerns the delivery of simultaneous results. [A single final write](histo
 bounded local state. A wider native matrix changes the comparator.
 [Equalizing digit operations](history/V5.md#v5-065) still leaves a
 margin against full-panel issue. [Grouped issue](history/V3.md#v3-049) changes the count. Free queues alone do not eliminate the gap.
+[Pooling](history/V1.md#v1-096) with zero suppression can reverse
+the decision. Two slots suffice once a short result may retire first.
+The unresolved cost is which groups each lane must be able to read.
 A [table](history/V2.md#v2-249) using only the current site can lose
 linearly even when allowed to wait automatically. The missing
 observation can sometimes be supplied by a neighboring site.
