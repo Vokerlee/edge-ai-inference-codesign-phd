@@ -9,6 +9,23 @@ derivation collections remain reference material, not required startup reading.
 
 ### What freedom does the compiler have?
 
+Use the [same continuation](COMPOSITION.md) for all claims.
+Allow another order, extra arithmetic and a new encoding before
+arguing for a special unit. Then require the chosen alternative
+to meet all deadlines using one set of resources.
+
+- [Retiling](history/V1.md#v1-054) removes a proposed separation.
+  [The return port](history/V5.md#v5-060) still constrains delivery.
+- [Interval bounds](history/V1.md#v1-090) give a constructive storage
+  minimum. [Banking](history/V5.md#v5-063) can reverse a traffic gain.
+- [Early use](history/V5.md#v5-064) can require arithmetic after a
+  matrix slot is released. [Ordered service](history/V2.md#v2-248)
+  predicts when future information matters. [Decoder evidence](history/V3.md#v3-048)
+  distinguishes it from the effect of queue capacity.
+
+<details>
+<summary>Detailed links by compiler alternative</summary>
+
 [Retiling](history/V1.md#v1-085) can leave a penalty.
 [One shift](history/V3.md#v3-045) helps only with
 [sufficient write service](history/V5.md#v5-060). The
@@ -50,6 +67,8 @@ its second moment excludes interior collisions. A bias can decide
 which boundary collisions save returns. [Raw fields](history/V4.md#v4-043)
 can tie unrestricted pair functions. This removes the panel distinction
 when a bit assembly path is available.
+
+</details>
 
 ### Can an accuracy target determine which units need to communicate?
 

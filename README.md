@@ -9,6 +9,19 @@ to record an answer.
 
 ### What survives a change of compiler plan?
 
+A capability is justified only after testing how the compiler could
+serve the same consumers without it. Begin with the required result,
+when it is needed and what is known before each irreversible choice.
+
+| Decision | Bound | Application |
+|---|---|---|
+| Can a different transform remove an issue? | [Retiling](research/program/history/V1.md#v1-054) | [Winograd delivery](research/program/history/V5.md#v5-060) |
+| What must stay near the matrix path? | [Intervals](research/program/history/V1.md#v1-090) | [Banks and traffic](research/program/history/V5.md#v5-063) |
+| Does knowing the next digit help? | [Ordered service](research/program/history/V2.md#v2-248) | [Two four-bit decoders](research/applications.md#a-narrow-matrix-path-with-column-corrections) |
+
+<details>
+<summary>Derivations and competing compiler choices</summary>
+
 [An interval test](research/results.md#when-every-interval-bound-can-be-met-by-one-matrix-stream)
 chooses what to keep next to the matrix unit. A
 [departure schedule](research/results.md#a-joint-minimum-for-return-traffic-and-retained-sums) minimizes traffic, subject to [private access](research/applications.md#one-fewer-word-without-a-wider-update). A
@@ -53,6 +66,8 @@ Moving the cut to a [matrix input](research/results.md#which-matrix-panels-can-b
 can make a one-code bias change the port requirement.
 [Ordinary bit assembly](research/applications.md#ordinary-bit-assembly-at-the-projection-cut)
 removes this distinction if raw fields are available.
+
+</details>
 
 ### When does accuracy require a connection before multiplication?
 
