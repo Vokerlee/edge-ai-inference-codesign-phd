@@ -6,7 +6,7 @@
 
 Start with a change that could reverse a hardware decision.
 A [decoder example](applications.md#a-narrow-matrix-path-with-column-corrections) separates the value of future information from the value of a larger queue. [One write](applications.md#one-final-write-for-the-decoder) and a [local counter](applications.md#a-local-counter-instead-of-a-feedback-wire) can suffice. [Neighbor views](applications.md#which-neighboring-sites-can-replace-controller-memory) can change the required queue.
-Price [independent groups](applications.md#giving-the-extra-multipliers-to-the-dense-route) before choosing the matrix route.
+[Independent groups](applications.md#independent-issue-in-two-decoders) can still lose with unlimited storage.
 
 - **Arithmetic.** Compare [retiling](results.md#a-linear-penalty-for-local-convolution-fields),
   [trained shifts](applications.md#a-single-shift-for-trained-winograd-returns),

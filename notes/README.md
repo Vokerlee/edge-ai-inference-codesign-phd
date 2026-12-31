@@ -240,6 +240,7 @@ Step 262 derives when local buffering can replace a result write under the order
 Step 263 prices one bit of remembered activation history against arbitrary tables using the present site.
 Step 264 solves the minimum correction queue from the positions at which neighboring sites are visible.
 Step 265 gives all available digit products to the dense competitor and solves the buffer threshold for independent groups.
+Step 266 bounds reordering at a channel join and prices its queue representation.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -593,6 +594,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 263. [The cost of forgetting previous matrix panels](core/the-cost-of-forgetting-previous-matrix-panels.pdf) · [TeX](core/the-cost-of-forgetting-previous-matrix-panels.tex) | A position table loses 2n/15 ticks to leading order for two-tick jobs on three streams. One remembered bit removes the linear term. |
 | 264. [The queue cost of intermittent activation visibility](core/the-queue-cost-of-intermittent-activation-visibility.pdf) · [TeX](core/the-queue-cost-of-intermittent-activation-visibility.tex) | At equal observation density a graph can need 3, 5 or 7 pending ticks. A residue and interval test gives the exact threshold. |
 | 265. [A common digit budget and independent matrix groups](core/a-common-digit-budget-and-independent-matrix-groups.pdf) · [TeX](core/a-common-digit-budget-and-independent-matrix-groups.tex) | Bound an ideally packed dense route, then let channel groups shift separately and compute the exact depth for matching every unlimited deadline. |
+| 266. [Reordering channel groups under a fixed return budget](core/reordering-channel-groups-under-a-fixed-return-budget.pdf) · [TeX](core/reordering-channel-groups-under-a-fixed-return-budget.tex) | Seven destinations defeat every common order with two slots. Offset sums make a third slot fit the old payload. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

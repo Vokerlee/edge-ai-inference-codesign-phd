@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can independently advancing sections of the regular array eliminate the need for a column path?
-- **Known.** [The common budget](history/V5.md#v5-065) rules out a full-panel explanation. The earlier label histograms do not identify per-group issue order.
-- **Next.** Replay only the frozen decoder inputs and verify digests. Compare independently advancing groups under the same payload cap, with unlimited buffering and with ideal pooling of all digit arithmetic. Check the one-write schedule.
-- **Stop.** Accept a loss or state exactly which resource is still separating the paths. No tuning on these images.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can flexible digit lanes reach their work bound with few live results and one write?
+- **Known.** [The grouped comparison](history/V3.md#v3-049) rejects queue stalls alone. Its pooled floor has no constructive schedule.
+- **Next.** Derive a universal depth or obstruction under arbitrary spatial order. Charge the order generator and data access on the same decoder totals.
+- **Stop.** Reject a need for column repair if a realizable service contract reverses the ranking. State what that contract costs. Then reassess the argument.
 
 ## Questions for the defense
 
@@ -17,9 +17,9 @@
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Return bound. | State for control. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Table penalty. | Shared views. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Local queue. | Split-array control. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Independent issue. | Pooled service. |
 | [V4 · Originality](ASSESSMENT.md#v4) | View threshold. | Physical exposure. |
-| [V5 · Application](ASSESSMENT.md#v5) | Common budget. | Independent groups. |
+| [V5 · Application](ASSESSMENT.md#v5) | Equal work. | Flexible access. |
 
 ## From a fixed issue count to a device choice
 

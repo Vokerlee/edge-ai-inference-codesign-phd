@@ -8,6 +8,25 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Independent issue in two decoders
+
+[Matched schedules](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/f867865ee68019f8675a3acb940c31ac3b05fb9a/reports/statistics/2026-12-31-grouped-digits/README.md) · [Proof](results.md#reordering-channel-groups-under-a-fixed-return-budget)
+
+On the selected W4/U4 convolutions the column route needs
+8,920,390 and 8,991,912 modeled ticks including one ordered
+write. It saves 17.82% and 17.43% against choosing the best
+of four finite group layouts per tap on TAESD and TAESDXL.
+Even unlimited queues and free merging leave gaps of 10.53%
+and 10.49%. A spatial permutation cannot reduce the most
+loaded group's total. All 83,230,720 integer sums match in
+each layout. These are service estimates on the same images.
+
+Giving every column access to any group and skipping zero
+subgroups lowers the work floor below both column schedules.
+Whether this requires an impractical number of live results
+is a separate question. A wider native digit wins on this
+calendar. Equal area and clock speed are not established.
+
 ## Giving the extra multipliers to the dense route
 
 [Argument](../notes/core/a-common-digit-budget-and-independent-matrix-groups.pdf) ·

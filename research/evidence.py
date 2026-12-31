@@ -14,7 +14,7 @@ REFERENCE = re.compile(
     rf"(?:{re.escape(EXPERIMENTS)}|{re.escape(PREVIOUS)})"
     r"(blob|tree)/([^/]+)/([^}\s)#]+)"
 )
-CATALOGUE = "3a8ef00683d66108be75db6d95aa2d42b97a2301"
+CATALOGUE = "f867865ee68019f8675a3acb940c31ac3b05fb9a"
 ARCHIVE = "abd13bb60fe1faee67c86fadc3cce93d54a09823"
 LEGACY = {
     "convolution-lowering-feed-retirement-and-receiver-20261216",

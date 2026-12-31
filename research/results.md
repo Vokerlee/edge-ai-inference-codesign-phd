@@ -7,6 +7,19 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Reordering channel groups under a fixed return budget
+
+[Proof](../notes/core/reordering-channel-groups-under-a-fixed-return-budget.pdf) · [TeX](../notes/core/reordering-channel-groups-under-a-fixed-return-budget.tex) ·
+[Independent issue](#a-common-digit-budget-and-independent-matrix-groups) · [Decoder comparison](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/f867865ee68019f8675a3acb940c31ac3b05fb9a/reports/statistics/2026-12-31-grouped-digits/README.md)
+
+With g independent groups taking one or two ticks per destination,
+a common permutation with g entries per group always suffices.
+Center padded work and apply the Steinitz bound in dimension g−1.
+Seven cyclic triples need three slots even if order is free.
+For eight signed W4 weights and unsigned U4 codes a known lower
+endpoint reduces each partial sum to ten bits. Storing offsets
+is a separate cost. This does not bound eight groups by three.
+
 ## A common digit budget and independent matrix groups
 
 [Proof](../notes/core/a-common-digit-budget-and-independent-matrix-groups.pdf) · [TeX](../notes/core/a-common-digit-budget-and-independent-matrix-groups.tex) ·
