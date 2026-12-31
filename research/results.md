@@ -7,6 +7,20 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## The cost of forgetting previous matrix panels
+
+[Proof](../notes/core/the-cost-of-forgetting-previous-matrix-panels.pdf) · [TeX](../notes/core/the-cost-of-forgetting-previous-matrix-panels.tex) ·
+[Ordered service](program/history/V2.md#v2-248) · [One write](program/history/V1.md#v1-095)
+
+Compare an all-heavy stream with each possible phase of a sparse
+stream having one heavy site in q. Offloading a heavy panel replaces
+the second matrix issue by q correction ticks. With room for q + 1
+ticks, a table seeing only the current operand and its position has
+leading worst-case regret q(q−1)n / ((q+1)(q²+1)) over n panels.
+The lower bound admits random tables and automatic waiting.
+A balanced periodic table attains it. One stored bit or the next
+label reduces the loss to a bounded term.
+
 ## When one result write can serve two compute paths
 
 [Proof](../notes/core/when-one-result-write-can-serve-two-compute-paths.pdf) · [TeX](../notes/core/when-one-result-write-can-serve-two-compute-paths.tex) ·

@@ -1,0 +1,210 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{The cost of forgetting previous matrix panels}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+A local controller that selects a matrix route from a current
+operand may have a separate table for every position. Does that
+remove the need for history? We give the exact leading penalty
+on a family of streams. The calculation grants automatic stalls
+to the table. We then distinguish a need for history from a
+need to wire the queue status back to the dispatcher.
+
+\section{A family at one matrix input}
+There are $n$ ordered panels. A light panel takes one matrix
+tick. A heavy panel takes either two consecutive matrix ticks
+or a single matrix tick followed by $q$ ticks on a separate
+serial path, where $q\ge2$ is fixed. Each panel yields one
+record. Work on the side can start only after its matrix issue.
+At most $B\ge q+1$ ticks of remaining side work can be admitted.
+An automatic stall delays an admission until it fits. The
+route cannot change on a stall. There is a join at the end.
+A single ordered write per tick costs at most a further $B$
+ticks with the local storage of~\cite{write}. All bounds allow
+this port and hold with independent delivery as well.
+
+Consider $q+1$ streams. In the first every panel is heavy.
+In each other stream just one residue class of positions modulo
+$q$ is heavy. The heavy operand is the same at every heavy
+position in every stream. The light operand is likewise fixed.
+
+A table can depend on position, length, weights and every bit
+of the current operand. It cannot inspect absolute time, a queue
+flag, a stream identifier, another operand, or remembered data.
+Its choices may be correlated through randomness independent of
+the input. This permits arbitrary program specialization subject
+to the stated observation. A policy which reads the stall signal
+to revise a choice already has extra information.
+
+For input $x$ let $T^*(x)$ denote the least completion time
+with the same resources and the entire stream known. Define
+the regret of a rule $P$ as
+\[
+  \max_x \bigl(\mathbb E[T_P(x)]-T^*(x)\bigr).
+\]
+Expectations concern the internal randomness of the rule. No
+distribution on streams is needed.
+
+\begin{theorem}\label{minimax}
+For fixed $q,B$, the minimum regret of a table is
+\[
+ \frac{q(q-1)}{(q+1)(q^2+1)}\,n+O_{q,B}(1).
+\]
+One remembered bit in addition to the position and current
+operand suffices for $O_{q,B}(1)$ regret. A table observing the
+next label instead of remembering the bit also attains bounded
+regret.
+\end{theorem}
+
+\section{The reference and lower bound}
+On the all-heavy stream sending $k$ jobs to the side requires
+at least $\max(2n-k,qk)$ ticks, hence at least $2qn/(q+1)$.
+A period of $q+1$ panels with two offloads suffices up to a
+constant. Separate the offloads by alternating gaps of
+$\lfloor(q+1)/2\rfloor$ and $\lceil(q+1)/2\rceil$ positions.
+A gap of $g$ takes $2g-1$ ticks between releases. The times are
+both $q$, or alternate $q-1,q+1$. The pending work never exceeds
+$q+1$. On each sparse stream all heavy jobs can be sent to the
+side with time $n+O_{q,B}(1)$ since releases are $q$ ticks apart.
+The two reference costs follow. Two initial labels distinguish
+the dense stream from every sparse one. The controller may spend
+two matrix ticks on each initial heavy panel and remember only
+whether both were heavy. For one-step preview, a heavy panel
+followed by another heavy panel identifies the dense stream
+immediately. The last panel can use the matrix. This proves the
+bounded-regret assertions.
+
+Let $k$ now be the expected number of positions where the table
+sends the heavy operand to the side, and $f=k/n$. On the dense
+stream its side work alone gives regret at least
+$(qf-2q/(q+1))n-O_{q,B}(1)$. Across the $q$ sparse streams,
+every heavy choice is tested once. At least one such stream
+has expected additional matrix work at least $(n-k)/q$.
+Minimizing the larger of the two lower bounds sets
+\[
+ f=\frac{2q^2+q+1}{(q+1)(q^2+1)},\qquad
+ \frac{1-f}{q}=\frac{q(q-1)}{(q+1)(q^2+1)} .
+\]
+This argument allows waiting and does not depend on the layout
+or size of the table.
+
+\section{A matching table}
+Use the displayed fraction $f$ and send a heavy operand at
+position $i$ to the side exactly when
+\[
+  \sigma_i=\lfloor if\rfloor-\lfloor(i-1)f\rfloor=1.
+\]
+The word has a period $P=(q+1)(q^2+1)$ coprime to $q$.
+Every residue class sees the same fraction $f$ up to a bounded
+end effect. Sparse streams cannot overflow the side queue,
+since even sending every eligible job would fit. The matrix
+duration is $n+(1-f)n/q+O_q(1)$ and the final drain is bounded.
+
+For the dense stream write $w_i$ for the remaining work after
+panel $i$. With automatic stalls,
+\[
+ w_i =
+ \begin{cases}
+ \min\{B,(w_{i-1}-1)_+ + q\}, & \sigma_i=1,\\
+ (w_{i-1}-2)_+, & \sigma_i=0,
+ \end{cases}
+ \qquad w_0=0 ,
+\]
+where $z_+=\max(0,z)$. Before the first visit to $B$ the
+increments are bounded below by $(q+1)\sigma_i-2$.
+The sum of these lower bounds on any interval of length $l$
+strictly exceeds
+\[
+ l\bigl((q+1)f-2\bigr)-(q+1)
+ = l\,\frac{q-1}{q^2+1}-(q+1).
+\]
+Thus a long enough prefix reaches $B$ in a bounded number of
+panels. After the latest visit to $B$ the same inequality gives
+$w_i>B-(q+1)\ge0$. At an offload with a stall, the side has work
+until the admission because $B\ge q+1$. Between visits, positive
+remaining work after a two-tick panel rules out idling within
+it, and an ordinary one-tick release follows at least one tick
+of pending work. Hence after the initial bounded prefix the side
+runs continuously until the drain. The time is $qfn+O_{q,B}(1)$,
+attaining the other lower bound and proving Theorem~\ref{minimax}.
+
+\section{Can a convolution generate these choices?}
+For two-bit products on unsigned four-bit activations the
+\href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/3a8ef00683d66108be75db6d95aa2d42b97a2301/reports/statistics/2026-12-31-ordered-repair/README.md}{decoder schedule}
+uses four column banks, with channel number modulo four selecting
+a bank. A bank can supply one correction coefficient per tick.
+The correction time is the smaller of the two digits' maximum
+bank loads when neither a single shifted digit nor a bypass
+suffices. For $2\le q\le16$, choose $q$ channels in one bank.
+Use 12 in every channel of a light site. At a heavy site replace
+the selected entries by 9 and 11, using each at least once.
+The high digit is dense and the low digit has exactly $q$
+nonzeros in one bank. No common unsigned two-bit digit with
+a single shift works for this heavy vector. The light vector
+needs only one shifted product.
+
+Both sites have maximum 12. Direct dyadic window quantization
+takes the smallest power-of-two step covering the peak with
+codes 0 through 15. Every window has step one even with overlap.
+For a fixed tap and interior windows the tapped sites are distinct,
+so either kind can be chosen independently. The separation is at a
+single tap of this operator, with the input site and scale visible.
+A controller that reads adjacent sites of the same patch may
+already have the next label. If every patch must be visible,
+a stream of disjoint windows with the other sites fixed gives the
+same lower bound. These are attainable operator inputs, not a
+claim that earlier trained layers generate the adversarial patterns.
+The route set excludes other factorizations and reuse of completed
+products between panels.
+
+\paragraph{History without a feedback connection.}
+The family above needs just one bit. A different question is
+how to reproduce the specific rule which sends a correction of
+length $e$ exactly when $(w-1)_++e\le B$. Here $w$ is the prior
+pending work. For a known deterministic service calendar keep
+$z=(w-1)_+$ locally. This state takes the $B$ values $0,\ldots,B-1$.
+After a light panel, an offload or a double matrix product,
+respectively, update it to
+\[
+ (z-1)_+,\qquad z+e-1,\qquad (z-2)_+ .
+\]
+Each value is reachable after one offload of length $z+1$.
+If all lengths $1,\ldots,B$ are possible, two distinct values
+give different decisions for some next length. Thus $B$ states
+are necessary and sufficient for these dispatch decisions if
+no other history is visible. This does not count the descriptor
+queue or identify the exact final drain, since $w=0,1$ merge.
+Unknown stalls or another client of the column banks can invalidate
+the local prediction.
+
+For $q=2$ the leading table penalty is $2n/15$ and the table
+uses 11 of every 15 positions. For a four-tick service bound
+two bits reproduce the general local rule. The first result
+concerns worst-case regret on the stated family and the second
+concerns exact simulation of a given rule. They answer different
+hardware questions.
+
+\begin{thebibliography}{2}
+\bibitem{write}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/23aaefae/notes/core/when-one-result-write-can-serve-two-compute-paths.tex}{When one result write can serve two compute paths}.
+\bibitem{time}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/44d4db72/notes/core/the-value-of-foresight-when-a-matrix-product-can-be-repaired.tex}{The value of foresight when a matrix product can be repaired}.
+These give the return and service assumptions. The minimax
+constant, table construction and state distinction are derived here.
+\end{thebibliography}
+\end{document}

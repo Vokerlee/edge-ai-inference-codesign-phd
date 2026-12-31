@@ -56,17 +56,17 @@ The [centred image](history/V2.md#v2-230) prices fusion and
 [replay](history/V2.md#v2-231) trades bits for reads.
 [Scale tags](history/V2.md#v2-232) can shorten a broadcast.
 [Pooling](history/V2.md#v2-233), [scales](history/V3.md#v3-043), [reach](history/V2.md#v2-234) and [joins](history/V2.md#v2-235) interact.
-[Pairs](history/V2.md#v2-238), [regions](history/V2.md#v2-239), [scores](history/V2.md#v2-240), [order](history/V2.md#v2-241) and [trained rows](history/V3.md#v3-046) price reads. [Grid](history/V2.md#v2-242), [control](history/V2.md#v2-243), [planes](history/V2.md#v2-244), [ports](history/V2.md#v2-245), [replay](history/V2.md#v2-246), [use](history/V2.md#v2-247), [repair](history/V2.md#v2-248).
+[Pairs](history/V2.md#v2-238), [regions](history/V2.md#v2-239), [scores](history/V2.md#v2-240), [order](history/V2.md#v2-241) and [trained rows](history/V3.md#v3-046) price reads. [Grid](history/V2.md#v2-242), [control](history/V2.md#v2-243), [planes](history/V2.md#v2-244), [ports](history/V2.md#v2-245), [replay](history/V2.md#v2-246), [use](history/V2.md#v2-247), [repair](history/V2.md#v2-248), [state](history/V2.md#v2-249).
 
 **Basis.** [Decisions](derivations/mixing-strip-requests.md) link [weight access](history/V3.md#v3-040),
 [overlap](history/V2.md#v2-224),
-[joint decoding](history/V1.md#v1-075),
-[signed code admission](history/V4.md#v4-040)
-and [hardware service](history/V5.md#v5-053).
+[decoding](history/V1.md#v1-075),
+[signs](history/V4.md#v4-040)
+and [service](history/V5.md#v5-053).
 [Readers](derivations/reader-aware-representation.md),
 [affine controls](derivations/affine-baseline-equivalence.md),
 [precision fallbacks](../../notes/core/precision-fallback-on-graphs.tex)
-and [finite-word effects](history/V3.md#v3-029) delimit transfer.
+and [width](history/V3.md#v3-029) limit transfer.
 
 **Defense impact.** Test [gain motion](history/V2.md#v2-218), [routing](history/V2.md#v2-217)
 and extra products before adding arithmetic. Compare [late scales](history/V2.md#v2-187),
