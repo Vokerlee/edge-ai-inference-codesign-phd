@@ -8,6 +8,21 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Which neighboring sites can replace controller memory
+
+[Construction](../notes/core/the-queue-cost-of-intermittent-activation-visibility.pdf)
+
+A three-tick correction is needed at every site or every third
+site with unknown phase. At some positions the current window
+also reveals an adjacent label. Seeing it every second position
+allows a position table with three pending ticks. Two visible
+positions then two blind need five, and three then three need
+seven. A four-tick buffer distinguishes these arrangements even
+though each gives the same number of observations. One bit of
+history bypasses the visibility requirement on this family.
+The access mask itself must be justified by the actual window
+layout and ports.
+
 ## A local counter instead of a feedback wire
 
 [Construction](../notes/core/the-cost-of-forgetting-previous-matrix-panels.pdf)
