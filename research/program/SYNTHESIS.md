@@ -20,6 +20,8 @@ same queue saves less than two ticks per tap and tile on average.
 Lifting the queue limit as well saves more than four. The design
 case concerns the delivery of simultaneous results. [A single final write](history/V1.md#v1-095) still suffices with
 bounded local state. A wider native matrix changes the comparator.
+[Equalizing digit operations](history/V5.md#v5-065) still leaves a
+margin against full-panel issue. Grouped issue changes the count.
 A [table](history/V2.md#v2-249) using only the current site can lose
 linearly even when allowed to wait automatically. The missing
 observation can sometimes be supplied by a neighboring site.

@@ -139,16 +139,16 @@ for two live slots. [Byte links](history/V5.md#v5-056) price replay.
 [Masks](history/V5.md#v5-057) and [alignment](history/V5.md#v5-058) price replay.
 [Pair coding](history/V5.md#v5-059) by [one trained shift](history/V3.md#v3-045)
 beats a linear issue floor. [Port width](history/V5.md#v5-060) can reverse the choice.
-[Deadlines](history/V5.md#v5-061) differ from means. [Partial inversion](history/V5.md#v5-062) saves writes but [traffic](history/V5.md#v5-063) can grow. [Release](history/V5.md#v5-064) can need correction.
+[Deadlines](history/V5.md#v5-061) differ from means. [Partial inversion](history/V5.md#v5-062) saves writes but [traffic](history/V5.md#v5-063) can grow. [Release](history/V5.md#v5-064) and [groups](history/V5.md#v5-065) affect cost.
 
 **Basis.** The [two arms](history/V5.md#v5-050), [local exact program](history/V1.md#v1-076),
 [paired transform](history/V5.md#v5-052) and [dense path](history/V5.md#v5-053)
-connect the compiler decision to delivery through the sink.
+link choices to delivery.
 [Overlap](history/V5.md#v5-031), [packing](history/V5.md#v5-032),
 [retiling](history/V5.md#v5-044) and [active copies](../results.md#permanent-slots-and-live-copies)
 change the comparator. See [Service](SERIES.md#service) and
 [history](history/V5.md) for prior controls.
 
-**Missing.** Correction cost?
+**Missing.** Group service?
 
-**Reviewed through.** [V5-064](history/V5.md#v5-064).
+**Reviewed through.** [V5-065](history/V5.md#v5-065).

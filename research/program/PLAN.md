@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Is the gain from the routing method or just from adding multipliers?
-- **Known.** [The two decoders](history/V3.md#v3-048) favor a local route even with [one result write](history/V1.md#v1-095). Native U4 uses fewer issues. The result lacks a comparison at a common digit arithmetic budget.
-- **Next.** Price a dense competitor with all available digit products. Derive when a different codebook, grouping or input schedule could overturn the result before asking for new data.
-- **Stop.** A matched decision or a stated failure, with the strongest missing competitor and no inference about silicon area.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can independently advancing sections of the regular array eliminate the need for a column path?
+- **Known.** [The common budget](history/V5.md#v5-065) rules out a full-panel explanation. The earlier label histograms do not identify per-group issue order.
+- **Next.** Replay only the frozen decoder inputs and verify digests. Compare independently advancing groups under the same payload cap, with unlimited buffering and with ideal pooling of all digit arithmetic. Check the one-write schedule.
+- **Stop.** Accept a loss or state exactly which resource is still separating the paths. No tuning on these images.
 
 ## Questions for the defense
 
@@ -17,9 +17,9 @@
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Return bound. | State for control. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Table penalty. | Shared views. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Queue vs preview. | Competitor. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Local queue. | Split-array control. |
 | [V4 · Originality](ASSESSMENT.md#v4) | View threshold. | Physical exposure. |
-| [V5 · Application](ASSESSMENT.md#v5) | One write. | Equal arithmetic. |
+| [V5 · Application](ASSESSMENT.md#v5) | Common budget. | Independent groups. |
 
 ## From a fixed issue count to a device choice
 
