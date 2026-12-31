@@ -12,6 +12,15 @@ Each section links a general claim to a proof or a specific comparison.
 Stop at the first level that answers the question. Follow a link to
 challenge a premise, recover a number or test a change of scope.
 
+**A decision across three levels.** A [released issue](history/V5.md#v5-064)
+is not free if it leaves a correction. That correction removes a
+tick of overlap, which [changes the choice](history/V2.md#v2-248).
+On [two decoders](history/V3.md#v3-048), knowing the future at the
+same queue saves less than two ticks per tap and tile on average.
+Lifting the queue limit as well saves more than four. The design
+case concerns the delivery of simultaneous results. A wider native
+matrix product changes the comparator again.
+
 **A controllable comparison.** Freeze the future answers and the
 time at which their identity is known. A [mask bit](history/V1.md#v1-086)
 can remove a data-path requirement. If no such control is available,

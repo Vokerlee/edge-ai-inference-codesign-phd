@@ -77,7 +77,7 @@ price [width](history/V2.md#v2-228).
 
 ## V3
 
-**Answer.** [Replay](history/V3.md#v3-047) needs a shared lifetime. [Packets](history/V3.md#v3-046) need a tolerance. [One shift](history/V3.md#v3-045) suffices at six. [Stereo](history/V3.md#v3-044) loses on drift. [Site scales](history/V3.md#v3-043) help. [Ten banks](history/V3.md#v3-042) exclude a byte.
+**Answer.** [Repair](history/V3.md#v3-048) needs overlap. [Replay](history/V3.md#v3-047) needs reuse. [Packets](history/V3.md#v3-046) need a tolerance. [One shift](history/V3.md#v3-045) suffices at six. [Stereo](history/V3.md#v3-044) loses on drift. [Site scales](history/V3.md#v3-043) help. [Ten banks](history/V3.md#v3-042) exclude a byte.
 [Centre pairs](history/V3.md#v3-041) beat isolated grids.
 [Banks](history/V3.md#v3-040) pass.
 [Scale tiling](history/V3.md#v3-039) misses quality.
@@ -91,18 +91,17 @@ resists complete pairs. [TinyViT](history/V3.md#v3-032) can tie.
 excludes 3 MiB without replay for BF16 on its operator domain.
 [Clipped bytes](../results.md#replay-control) exclude only 2 MiB.
 [Video](../applications.md#temporal-projection) preserves the step.
-[Four paths](../applications.md#activation-transfer),
+[Paths](../applications.md#activation-transfer),
 [receiver limits](history/V3.md#v3-007) and
 [activation packets](../applications.md#activation-packets)
 test transfer.
-[SANA gates](../results.md#gate-dependent-choice) can stay fixed
-within a block. [LTX](../applications.md#trained-filter-control)
+[SANA](../results.md#gate-dependent-choice) can stay fixed. [LTX](../applications.md#trained-filter-control)
 needs no guard in its control. [Paired service](history/V3.md#v3-030)
 meets a steady interval. [History](history/V3.md).
 
-**Missing.** Is the lifetime necessary?
+**Missing.** Shared write?
 
-**Reviewed through.** [V3-047](history/V3.md#v3-047).
+**Reviewed through.** [V3-048](history/V3.md#v3-048).
 
 ## V4
 

@@ -13,6 +13,8 @@ proofs for scrutiny. They do not certify publication priority.
 [Release](program/history/V5.md#v5-064) ·
 [Classical scheduling step](../literature/papers/2021-cheriyan-late-jobs.md)
 
+[Testing this choice on two decoders](applications.md#a-narrow-matrix-path-with-column-corrections) separates the value of preview from that of pending work.
+
 On a fixed stream with one final join, any optimum can be matched
 with no correction overrun. Reverse the stream and give each
 candidate its correction length plus the displaced matrix tick.

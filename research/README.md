@@ -5,6 +5,7 @@
 [How to maintain this map](../CONTRIBUTING.md)
 
 Start with a change that could reverse a hardware decision.
+A [decoder example](applications.md#a-narrow-matrix-path-with-column-corrections) separates the value of future information from the value of a larger queue.
 
 - **Arithmetic.** Compare [retiling](results.md#a-linear-penalty-for-local-convolution-fields),
   [trained shifts](applications.md#a-single-shift-for-trained-winograd-returns),

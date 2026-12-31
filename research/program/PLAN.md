@@ -6,18 +6,18 @@
 
 ## Current decision
 
-- **Focus V3** · [Prediction](ASSESSMENT.md#v3). On a real decoder, should an exact narrow product have a correction path, a preview buffer or neither?
-- **Known.** [The ordered bound](history/V2.md#v2-248) separates worst-case observation from service. The [slot result](history/V5.md#v5-064) alone does not price the correction.
-- **Next.** Fix the same numerical receiver and panel order. Compare a static route, causal control, an offline optimum, a shared port and a native wide product on existing decoder inputs.
-- **Stop.** Return to the defense questions with the measured decision and the strongest losing case. No parameter sweep.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Does the matrix and vector split need an extra result port or can bounded storage substitute?
+- **Known.** [The decoder test](history/V3.md#v3-048) loses with serialized arithmetic. This does not imply a need for simultaneous writes. [The service law](history/V2.md#v2-248) admits a bounded correction delay.
+- **Next.** Return to the cut at the final consumer. Derive a constructive port and storage bound valid for the whole stream. Test it against delayed completion, an ordered successor and the measured break-even point.
+- **Stop.** A decision including finite state and a matching obstruction, or a precise failure under shared service.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Support matters. | Early consumption. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Correction bound. | Shared service. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Map lower bound. | Useful preview. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Conditional release. | Port replacement. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Correction bound. | Shared return. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Queue vs preview. | Shared return. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Finite cover price. | Early use. |
 | [V5 · Application](ASSESSMENT.md#v5) | Release priced. | Cost of correction. |
 

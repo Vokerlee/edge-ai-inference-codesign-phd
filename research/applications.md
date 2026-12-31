@@ -8,6 +8,33 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## A narrow matrix path with column corrections
+
+[Matched decoder schedules](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/3a8ef00683d66108be75db6d95aa2d42b97a2301/reports/statistics/2026-12-31-ordered-repair/README.md) ·
+[Theory](results.md#the-value-of-foresight-when-a-matrix-product-can-be-repaired)
+
+On the same W4 weights and U4 activations, keep the first two-bit
+digit on the matrix path. Route the second to four column banks
+if the pending work after admission is at most four ticks.
+Otherwise issue it on the matrix path. A single shifted product
+or a zero bypass takes precedence. All 83,230,720 integer sums and
+all 20 decoder outputs match the direct computation.
+
+The better fixed U2 route per tap and tile costs 18,227,808 and
+18,316,830 ticks on TAESD and TAESDXL. Including setup, the local
+rule takes 15,292,551 and 15,362,102 under the same service model.
+Most of the difference from the unlimited optimum requires changing
+resources. Exact foresight alone saves 1.31 and 1.30 ticks per
+tap on average at the existing queue. Lifting its limit after
+that saves a further 2.78 and 2.79. The predicted ceiling of two
+ticks for the combined change fails on both.
+
+These are modeled schedules for twenty convolutions per decoder,
+not measured inference times. Native U4 uses fewer issues. Removing
+all overlap makes the same decisions worse than matrix-only U2.
+It is still necessary to distinguish a shared final write port
+from serialized arithmetic.
+
 ## Pricing a vector correction at the join
 
 [Argument](../notes/core/the-value-of-foresight-when-a-matrix-product-can-be-repaired.pdf)
