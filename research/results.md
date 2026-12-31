@@ -7,6 +7,25 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When one result write can serve two compute paths
+
+[Proof](../notes/core/when-one-result-write-can-serve-two-compute-paths.pdf) · [TeX](../notes/core/when-one-result-write-can-serve-two-compute-paths.tex) ·
+[Ordered correction](program/history/V2.md#v2-248)
+
+For each record take the latest ready time among the record
+and its predecessors. The records satisfying these effective
+times form a growing set closed under predecessors. Its count
+and the available write slots determine the maximum departures
+at every prefix, simultaneously. This prices live records
+independently of a choice among eligible writes.
+
+A correction delay bounded by B and one creation per tick give a
+one-write implementation with B outstanding records. For m blocks
+each starting with a B-tick correction and followed by B direct
+panels, an ordered stream takes n + m ticks below B slots and
+n + min(B,m) at or above B. This allows extra matrix work and
+stalls. Independent destinations need just one slot for n + 1.
+
 ## The value of foresight when a matrix product can be repaired
 
 [Proof](../notes/core/the-value-of-foresight-when-a-matrix-product-can-be-repaired.pdf) · [TeX](../notes/core/the-value-of-foresight-when-a-matrix-product-can-be-repaired.tex) ·

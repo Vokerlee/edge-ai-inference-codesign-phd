@@ -8,6 +8,28 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## One final write for the decoder
+
+[Port proof](../notes/core/when-one-result-write-can-serve-two-compute-paths.pdf) ·
+[Timing inputs](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/3a8ef00683d66108be75db6d95aa2d42b97a2301/reports/statistics/2026-12-31-ordered-repair/README.md)
+
+With at most four pending correction ticks, use separate queues
+for the matrix results and completed corrections. Five entries
+per queue with one interface slot require 2,560 payload bytes
+plus tags and state. One final write and an independent older-sum
+read suffice under the given raster order. Charge a tick to
+register the final adder and deduct the drain already counted.
+
+| Charged ticks over ten images | TAESD | TAESDXL |
+|---|---:|---:|
+| Better fixed U2 route per tap and tile | 18,227,808 | 18,316,830 |
+| Single-write local rule, upper bound | 15,529,557 | 15,602,309 |
+
+Even with the comparator unchanged this leaves at least 14.80%
+of its schedule as savings. Concurrent arithmetic and local
+queues still matter. The bound proves neither a device speedup
+nor a need for a second result-memory write.
+
 ## A narrow matrix path with column corrections
 
 [Matched decoder schedules](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/3a8ef00683d66108be75db6d95aa2d42b97a2301/reports/statistics/2026-12-31-ordered-repair/README.md) ·

@@ -21,7 +21,8 @@ to meet all deadlines using one set of resources.
 - [Early use](history/V5.md#v5-064) can require arithmetic after a
   matrix slot is released. [Ordered service](history/V2.md#v2-248)
   predicts when future information matters. [Decoder evidence](history/V3.md#v3-048)
-  distinguishes it from the effect of queue capacity.
+  distinguishes it from queue capacity. [Output order](history/V1.md#v1-095)
+  determines the price of one final write.
 
 <details>
 <summary>Detailed links by compiler alternative</summary>

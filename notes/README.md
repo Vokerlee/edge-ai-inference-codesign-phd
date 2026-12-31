@@ -236,6 +236,7 @@ Step 258 prices a first matrix reader by the sizes of its coarse preimages.
 Step 259 uses guaranteed quantizer exclusions to price two activation deliveries.
 Step 260 requires useful computation before returning a matrix slot to the scheduler.
 Step 261 derives the exact price of a vector correction that displaces a matrix tick and bounds the loss of local control.
+Step 262 derives when local buffering can replace a result write under the order required by a graph.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -585,6 +586,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 259. [How a quantizer code changes the value of an early flag](core/how-a-quantizer-code-changes-the-value-of-an-early-flag.pdf) · [TeX](core/how-a-quantizer-code-changes-the-value-of-an-early-flag.tex) | One excluded byte replaces 504 retained bits. Coupling two panels under a common peak changes the answer again. |
 | 260. [When a quantizer can release a matrix slot](core/when-a-quantizer-can-release-a-matrix-slot.pdf) · [TeX](core/when-a-quantizer-can-release-a-matrix-slot.tex) | Reclaiming an inactive transfer costs more than early control. Finishing the first low product can cost more again. |
 | 261. [The value of foresight when a matrix product can be repaired](core/the-value-of-foresight-when-a-matrix-product-can-be-repaired.pdf) · [TeX](core/the-value-of-foresight-when-a-matrix-product-can-be-repaired.tex) | Displacing a matrix issue removes a service opportunity. A second correction tick changes the need for future information. |
+| 262. [When one result write can serve two compute paths](core/when-one-result-write-can-serve-two-compute-paths.pdf) · [TeX](core/when-one-result-write-can-serve-two-compute-paths.tex) | A partial order gives the exact live record count. An ordered consumer can need B records where independent destinations need one. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

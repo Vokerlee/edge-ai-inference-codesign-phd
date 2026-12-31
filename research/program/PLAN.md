@@ -6,18 +6,18 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Does the matrix and vector split need an extra result port or can bounded storage substitute?
-- **Known.** [The decoder test](history/V3.md#v3-048) loses with serialized arithmetic. This does not imply a need for simultaneous writes. [The service law](history/V2.md#v2-248) admits a bounded correction delay.
-- **Next.** Return to the cut at the final consumer. Derive a constructive port and storage bound valid for the whole stream. Test it against delayed completion, an ordered successor and the measured break-even point.
-- **Stop.** A decision including finite state and a matching obstruction, or a precise failure under shared service.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can a table using position and the current activation alone replace queue-aware control?
+- **Known.** [The single-write construction](history/V1.md#v1-095) avoids a second result write. [The decoder rule](history/V3.md#v3-048) still uses pending work. A deterministic service history might allow a smaller local state instead of feedback.
+- **Next.** Price a controller against a compiled table even with automatic stalls. Check that the input family survives convolution overlap and dynamic quantization. Distinguish memory from an actual feedback wire.
+- **Stop.** A separating family or a simulation preserving the schedule. Do not infer the best decision on images from worst-case inputs.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Conditional release. | Port replacement. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Correction bound. | Shared return. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Queue vs preview. | Shared return. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Return bound. | State for control. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Correction bound. | Table vs state. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Queue vs preview. | Competitor. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Finite cover price. | Early use. |
 | [V5 · Application](ASSESSMENT.md#v5) | Release priced. | Cost of correction. |
 
