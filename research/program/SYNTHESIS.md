@@ -28,6 +28,11 @@ the decision. Two slots suffice once a short result may retire first.
 sufficient for entire tiles if deleting tasks preserves legality.
 The static placement bound is known. Its sufficiency over time
 uses freedom to choose the next subset of the longer job.
+[Equal skips](history/V3.md#v3-050) leave a gap even against the
+fixed-group floor. Against corrections a single extra tick can
+reverse the choice. [A receiver tolerance](history/V2.md#v2-251)
+changes the graph of required connections itself. Transferring
+that bound to a fixed nonlinear reader is still open.
 A [table](history/V2.md#v2-249) using only the current site can lose
 linearly even when allowed to wait automatically. The missing
 observation can sometimes be supplied by a neighboring site.

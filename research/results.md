@@ -7,6 +7,20 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## From an activation error budget to a lane graph
+
+[Proof](../notes/core/from-an-activation-error-budget-to-a-lane-graph.pdf) · [TeX](../notes/core/from-an-activation-error-budget-to-a-lane-graph.tex) ·
+[Access theorem](#when-one-output-determines-the-entire-digit-array) · [Exact-digit control](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/316aa069f8190b3352ec3ad2b51ff0585d7f221a/reports/statistics/2026-12-31-cyclic-issue/README.md)
+
+At most h of L activation groups need a second digit, with
+2h ≤ L. For the sum of group maximum errors E in code units,
+0 ≤ E ≤ 3h, the design needs exactly L(1+h−floor(E/3)) links
+to meet the reference deadlines. A cyclic graph suffices.
+Constant 15 and 3 groups exclude every cheaper topology even
+if the competitor changes the digit policy. This is a uniform
+guarantee over the specified receiver family. A fixed nonlinear
+reader can remove the obstruction.
+
 ## When one output determines the entire digit array
 
 [Proof](../notes/core/when-one-output-determines-the-entire-digit-array.pdf) · [TeX](../notes/core/when-one-output-determines-the-entire-digit-array.tex) ·

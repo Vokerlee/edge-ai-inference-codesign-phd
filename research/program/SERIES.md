@@ -56,7 +56,7 @@ The [centred image](history/V2.md#v2-230) prices fusion and
 [replay](history/V2.md#v2-231) trades bits for reads.
 [Scale tags](history/V2.md#v2-232) can shorten a broadcast.
 [Pooling](history/V2.md#v2-233), [scales](history/V3.md#v3-043), [reach](history/V2.md#v2-234) and [joins](history/V2.md#v2-235) interact.
-[Pairs](history/V2.md#v2-238), [regions](history/V2.md#v2-239), [scores](history/V2.md#v2-240), [order](history/V2.md#v2-241) and [trained rows](history/V3.md#v3-046) price reads. [Grid](history/V2.md#v2-242), [control](history/V2.md#v2-243), [planes](history/V2.md#v2-244), [ports](history/V2.md#v2-245), [replay](history/V2.md#v2-246), [use](history/V2.md#v2-247), [repair](history/V2.md#v2-248), [state](history/V2.md#v2-249) and [access](history/V2.md#v2-250).
+[Pairs](history/V2.md#v2-238), [regions](history/V2.md#v2-239), [scores](history/V2.md#v2-240), [order](history/V2.md#v2-241) and [trained rows](history/V3.md#v3-046) price reads. [Grid](history/V2.md#v2-242), [control](history/V2.md#v2-243), [planes](history/V2.md#v2-244), [ports](history/V2.md#v2-245), [replay](history/V2.md#v2-246), [use](history/V2.md#v2-247), [repair](history/V2.md#v2-248), [state](history/V2.md#v2-249), [access](history/V2.md#v2-250), [loss](history/V2.md#v2-251).
 
 **Basis.** [Decisions](derivations/mixing-strip-requests.md) link [weight access](history/V3.md#v3-040),
 [overlap](history/V2.md#v2-224),
@@ -119,7 +119,7 @@ by required responses. Equal ranks can hide a
 may avoid it. [Pairing](history/V2.md#v2-227) depends on source
 incidence and permitted groups.
 [Panels](history/V4.md#v4-042) can force width despite recoding.
-[Layers](history/V3.md#v3-041) can reverse a grid. [Replay](history/V3.md#v3-047) needs a shared lifetime. [Repairs](history/V3.md#v3-048) need overlap.
+[Layers](history/V3.md#v3-041) can reverse a grid. [Replay](history/V3.md#v3-047) needs a shared lifetime. [Repair](history/V3.md#v3-048) can [lose](history/V3.md#v3-050).
 [Gates](history/V4.md#v4-045), [time](history/V4.md#v4-046) and [views](history/V4.md#v4-047) price bits. [Reuse](history/V2.md#v2-236) and [feedback](history/V2.md#v2-237) differ from [task drift](history/V3.md#v3-044).
 
 **Basis.** [Graph conditions](../../notes/supporting/graphs-preserving-resource-requirements.tex)

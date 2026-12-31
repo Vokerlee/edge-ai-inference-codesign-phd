@@ -1,0 +1,154 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{From an activation error budget to a lane graph}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+Can a tolerance at a consumer justify removing connections
+between weight groups and compute lanes? We give an exact
+answer for a restricted input family. The guarantee holds
+against any alternative digit choice in the stated menu.
+The restriction concerns the number of difficult groups in
+one result, not their positions or their average frequency.
+
+\section{Numerical contract and deadline}
+For one destination let $x=(x_0,\ldots,x_{L-1})$ consist
+of $L$ groups of unsigned four-bit activation codes at a
+known common scale. Work in units of that scale. A group
+can be omitted (reconstructed as zero), sent as one digit
+$2^s u$ with a common shift $s\in\{0,1,2\}$ and individual
+entries $u_j\in\{0,1,2,3\}$, or represented exactly by
+two digits $u+4v$. Each digit is one task accessing its
+own group's weights. No cross-group code or free correction
+is allowed. A hard group has no exact single-digit
+representation. At most $h\le\lfloor L/2\rfloor$ groups
+are hard per destination. Their identities may vary.
+
+Require the reconstructed activation $\hat x$ to satisfy
+\[
+       D(x,\hat x)=\sum_{j=0}^{L-1}\|x_j-\hat x_j\|_\infty
+       \le E,\qquad 0\le E\le 3h.
+\]
+This is an exact requirement for a reader that retains this
+activation with the displayed norm. It also guarantees a
+scalar projection error at most $E$ for every concatenated
+weight row with $\|w_j\|_1\le1$ in each group. Conversely the
+worst absolute error over those rows equals $D$, by picking
+a signed maximizing coordinate in each group. For a known
+matrix or after a nonlinear consumer the same condition can
+be conservative. The converse requires a common activation
+representation for all those rows.
+
+Fix the reference deadline before selecting the connections.
+Preserve zero groups, use one digit on each easy nonzero
+group, and on up to $p=\lfloor E/3\rfloor$ hard groups use
+one digit rounded to the nearest multiple of four clipped
+to $[0,12]$. Keep all other groups exact. Use as many of
+the $p$ allowances as possible. Each altered group costs at
+most three error units. For $n$ nonempty records with $S$
+tasks under this rule the target is
+$T=\max(n,\lceil S/L\rceil)$ ticks. Each record requires
+one indexed retirement. Assume the independent lane access,
+two live results and bypass contract of~\cite{access}.
+Competing policies can choose different codes within the
+same error bound but must meet the same deadline.
+
+\section{A sharp design rule}
+\begin{theorem}
+Over all such input tiles the least number of group-to-lane
+connections meeting the numerical and time requirements is
+\[
+                   L(1+h-\lfloor E/3\rfloor).
+\]
+\end{theorem}
+\begin{proof}
+Put $k=h-p$. At most $k$ groups need a second task under
+the reference rule. Connect group $j$ to lanes
+$j,\ldots,j+k$ modulo $L$. The request family with at
+most two occurrences of any type and at most $k$ repeated
+types is closed under deletion. By~\cite{access} it suffices
+to assign any one request of at most $L$ tasks.
+
+Pad to $L$ with absent types and sort the type indices
+$g_0\le\cdots\le g_{L-1}$. On a cyclic interval from
+position $i$ to $i+a$ inclusive, $0\le a<L$, there are at
+least $a+1-k$ distinct types. With $g_{i+L}=g_i+L$ this
+gives $g_{i+a}-g_i\ge a-k$. Hence the range of $g_i-i$
+is at most $k$. Rotate task $i$ to lane
+$(i+\max_j(g_j-j))\bmod L$ and discard padding. This
+uses only the permitted offsets and proves sufficiency.
+
+For necessity suppose one lane has at most $k$ incoming
+connections. Pick $L-k$ groups missing that lane. This
+set contains at least $h$ groups. Give $h$ of them constant
+value 15 and the others constant value 3. All outside
+groups are zero. With exact representation the selected
+groups need at least $L-k+h=L+p$ tasks. Removing any one
+required task costs at least three units. In particular
+the largest single-digit value is 12, and omitting an
+entire group of 15s costs 15, more than twice three.
+The additive norm therefore allows at most $p$ task savings
+on the selected groups even if all other groups are
+represented arbitrarily. At least $L$ tasks still require
+the other $L-1$ lanes. The reference rule needs exactly
+$L$ tasks, so a one-record tile misses its one-tick
+deadline. Repeating the witness $n$ times requires at
+least $\lceil nL/(L-1)\rceil$ ticks for $L\ge2$.
+Thus every lane needs at least $k+1$ connections.
+\end{proof}
+
+\section{Use and limits}
+For $L=8$, $h=4$ and local copies of 256 bytes per
+connection, the result gives the following design choices.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Tolerance $E$ & Maximum second tasks & Connections & KiB per tap\\
+\midrule
+$[0,3)$ & 4 & 40 & 10\\
+$[3,6)$ & 3 & 32 & 8\\
+$[6,9)$ & 2 & 24 & 6\\
+$[9,12)$ & 1 & 16 & 4\\
+$12$ & 0 & 8 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+A designer can use this in either direction. A lane seeing
+three groups suffices at six units if every lane receives
+the stated cyclic neighborhood. A lane seeing only two
+excludes that guarantee even if all other lanes are fully
+connected. Replacing local copies by broadcast changes
+the memory price. Exact output for a zero matrix requires
+none of this information, illustrating why the receiver
+qualification matters.
+
+The threshold three follows from the digit alphabet. It
+is not an empirical accuracy target. The domain cap $h$,
+the admissible receiver norm and the planning throughput
+must be justified before using this rule for a model.
+A histogram of rare hard groups cannot establish a uniform
+cap. The charged decoder schedules with exact digits are
+independent evidence and do not validate lossy choices.
+
+\begin{thebibliography}{1}
+\bibitem{access}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/12c86062/notes/core/when-one-output-determines-the-entire-digit-array.tex}{When one output determines the entire digit array}.
+The two-slot extension and static assignment method.
+The error-constrained input family, deadline and lower
+bound against alternative codes are derived here.
+\end{thebibliography}
+\end{document}

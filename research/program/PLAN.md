@@ -6,18 +6,18 @@
 
 ## Current decision
 
-- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can free zero suppression on regular groups explain the apparent value of flexible access?
-- **Known.** [The access theorem](history/V2.md#v2-250) guarantees service on every tile. [Earlier groups](history/V3.md#v3-049) spent one issue on a zero subgroup.
-- **Next.** Reuse the pinned inputs and compare against a lower bound granting every fixed group zero skips and free merging. Count the exact conditional service and the overhead margin by image. No new models or tuning.
-- **Stop.** Withdraw any unsupported routing claim. Return to the defense questions with a concrete decision and its limits.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). When does a fixed matrix and its actual vector consumer still force the connections predicted for a family of readers?
+- **Known.** [The tolerance law](history/V2.md#v2-251) is sharp for a common representation. [The decoder control](history/V3.md#v3-050) tests exact digits only.
+- **Next.** Seek a lower witness surviving the actual projection and nonlinear branch, with a matching feasible code or a counterexample to transfer. Allow recoding and cancellation.
+- **Stop.** No new benchmark before that distinction. Keep the nine-to-ten tick routing boundary as a separate implementation constraint.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Bypass bound. | Port contention. |
-| [V2 · Unity](ASSESSMENT.md#v2) | One-job test. | Coupled resources. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Independent issue. | Free zero skips. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Tolerance to links. | Fixed consumer. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Equal zero skips. | Physical delay. |
 | [V4 · Originality](ASSESSMENT.md#v4) | View threshold. | Physical exposure. |
 | [V5 · Application](ASSESSMENT.md#v5) | Cyclic access. | Routing cost. |
 
