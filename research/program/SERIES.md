@@ -125,16 +125,13 @@ may avoid it. [Pairing](history/V2.md#v2-227) depends on source
 incidence and permitted groups.
 [Panels](history/V4.md#v4-042) can force width despite recoding.
 [Layers](history/V3.md#v3-041) can reverse a grid. [Replay](history/V3.md#v3-047) needs a shared lifetime. [Repairs](history/V3.md#v3-048) need overlap.
-[Joint gates](history/V4.md#v4-045) and [output timing](history/V4.md#v4-046) can save bits. [Reuse](history/V2.md#v2-236) and [feedback](history/V2.md#v2-237) differ from [task drift](history/V3.md#v3-044).
+[Gates](history/V4.md#v4-045), [time](history/V4.md#v4-046) and [views](history/V4.md#v4-047) price bits. [Reuse](history/V2.md#v2-236) and [feedback](history/V2.md#v2-237) differ from [task drift](history/V3.md#v3-044).
 
 **Basis.** [Graph conditions](../../notes/supporting/graphs-preserving-resource-requirements.tex)
 and [device comparison](METHODS.md#when-one-graph-can-represent-another-in-a-device-comparison)
 specify what must transfer. The [precision decision](derivations/graph-to-precision-design.md)
 and [cost of generality](derivations/price-of-generality.md) compare families.
-[Producer order](derivations/producer-order-decision.md) and
-[early work](derivations/early-matrix-work.md) change the timing of the
-choice. The [spatial comparison](derivations/spatial-decision.md)
-covers pooling, routing, panels and tiling.
+[Order](derivations/producer-order-decision.md) and [early work](derivations/early-matrix-work.md) change [spatial decisions](derivations/spatial-decision.md).
 
 **Defense impact.** Compare [fusion](history/V1.md#v1-072),
 [mask placement](history/V4.md#v4-039) and [input sharing](history/V1.md#v1-075)

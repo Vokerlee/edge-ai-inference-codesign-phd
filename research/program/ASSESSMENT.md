@@ -103,15 +103,14 @@ meets a steady interval. [History](history/V3.md).
 
 ## V4
 
-**Answer.** [Cover overlap](history/V4.md#v4-046) sets link width. [Gates](history/V4.md#v4-045) have two flat regions. [A margin](history/V4.md#v4-044) brings the one-median
+**Answer.** [Views](history/V4.md#v4-047) set queue depth. [Covers](history/V4.md#v4-046) set width. [Gates](history/V4.md#v4-045) have two flat regions. [A margin](history/V4.md#v4-044) brings the one-median
 exponent to one graph-chosen bit with arbitrary encoders. A
 [masked addition](history/V4.md#v4-041) changes issue cost even
 at fixed ranks. [Short-Dot](history/V4.md#v4-040) supplies the
 unrestricted static code.
 [Finite panels](history/V4.md#v4-042) force some activation widening
 without linear weight coding. [Bit assembly](history/V4.md#v4-043)
-removes a projected-panel difference. For those consumers it even
-matches unrestricted two-input encoders over a range of widths.
+can match arbitrary encoders for those consumers.
 
 **Basis.** [Closest comparisons](../../literature/README.md#closest-comparisons) including [indexing](../../literature/papers/2002-hellerstein-indexability.md)
 and [the affine control](derivations/affine-baseline-equivalence.md)
@@ -123,11 +122,11 @@ minimum. [Extra products](history/V1.md#v1-054) can recover a tie.
 [Resident selection](../results.md#weight-residency-as-an-alternative),
 [shared sums](history/V4.md#v4-038) and
 [mask-dependent panels](history/V4.md#v4-039) change the control.
-The [history](history/V4.md) retains the prior reductions and limits.
+[History](history/V4.md) · [Automata](../../literature/papers/2010-chatterjee-mean-payoff.md).
 
-**Missing.** Which consumers force the timing?
+**Missing.** Physical access?
 
-**Reviewed through.** [V4-046](history/V4.md#v4-046).
+**Reviewed through.** [V4-047](history/V4.md#v4-047).
 
 ## V5
 

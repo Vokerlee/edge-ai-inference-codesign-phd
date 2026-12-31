@@ -23,6 +23,8 @@ bounded local state. A wider native matrix changes the comparator.
 A [table](history/V2.md#v2-249) using only the current site can lose
 linearly even when allowed to wait automatically. The missing
 observation can sometimes be supplied by a neighboring site.
+[Its availability pattern](history/V4.md#v4-047) determines the
+minimum pending work even at fixed observation density.
 
 **A controllable comparison.** Freeze the future answers and the
 time at which their identity is known. A [mask bit](history/V1.md#v1-086)

@@ -1,5 +1,10 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Mean-payoff automata](../papers/2010-chatterjee-mean-payoff.md)
+provide a joint cycle test for periodic service with a shared
+controller. Distinguish such a test from a formula for the
+queue needed at a particular observation schedule.
+
 [Moore–Hodgson](../papers/2021-cheriyan-late-jobs.md) gives
 an offline control when one extra matrix issue can move to
 a serial correction path. Account for the lost tick of overlap

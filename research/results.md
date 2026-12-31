@@ -7,6 +7,21 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## The queue cost of intermittent activation visibility
+
+[Proof](../notes/core/the-queue-cost-of-intermittent-activation-visibility.pdf) · [TeX](../notes/core/the-queue-cost-of-intermittent-activation-visibility.tex) ·
+[Automata comparison](../literature/papers/2010-chatterjee-mean-payoff.md) ·
+[Current-site penalty](program/history/V2.md#v2-249)
+
+A shared controller can meet all separate leading times on a
+fixed periodic family if a reachable joint cycle realizes each
+minimum. This uses classical product and mean-cycle reasoning.
+For the matrix and correction streams, eliminating the joint
+states gives a capacity formula. The maximum deficit of visible
+positions must include the residue of pending service. The
+minimizing phase constructs a programmed schedule. Below the
+required observation density no finite queue suffices.
+
 ## The cost of forgetting previous matrix panels
 
 [Proof](../notes/core/the-cost-of-forgetting-previous-matrix-panels.pdf) · [TeX](../notes/core/the-cost-of-forgetting-previous-matrix-panels.tex) ·

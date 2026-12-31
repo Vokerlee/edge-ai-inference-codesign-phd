@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V4** · [Originality](ASSESSMENT.md#v4). When does an operand that is already visible at some positions replace remembered history?
-- **Known.** [The sharp table penalty](history/V2.md#v2-249) disappears if every decision sees the next site. Overlapping windows can grant that information intermittently.
-- **Next.** Separate a general finite-state average-cost test from a closed design rule for a periodic observation mask. Compare equal densities with different placement and a larger queue.
-- **Stop.** A necessary and sufficient decision or a counterexample to such a rule, with an explicit boundary against existing automaton results.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Is the gain from the routing method or just from adding multipliers?
+- **Known.** [The two decoders](history/V3.md#v3-048) favor a local route even with [one result write](history/V1.md#v1-095). Native U4 uses fewer issues. The result lacks a comparison at a common digit arithmetic budget.
+- **Next.** Price a dense competitor with all available digit products. Derive when a different codebook, grouping or input schedule could overturn the result before asking for new data.
+- **Stop.** A matched decision or a stated failure, with the strongest missing competitor and no inference about silicon area.
 
 ## Questions for the defense
 
@@ -18,8 +18,8 @@
 | [V1 · Contribution](ASSESSMENT.md#v1) | Return bound. | State for control. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Table penalty. | Shared views. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Queue vs preview. | Competitor. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Cover and control. | Intermittent view. |
-| [V5 · Application](ASSESSMENT.md#v5) | Release priced. | Cost of correction. |
+| [V4 · Originality](ASSESSMENT.md#v4) | View threshold. | Physical exposure. |
+| [V5 · Application](ASSESSMENT.md#v5) | One write. | Equal arithmetic. |
 
 ## From a fixed issue count to a device choice
 

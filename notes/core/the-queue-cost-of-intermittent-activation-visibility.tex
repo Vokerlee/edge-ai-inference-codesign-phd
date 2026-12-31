@@ -1,0 +1,225 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{The queue cost of intermittent activation visibility}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+A known layout can expose another site of a convolution window
+at some decisions. This may let a position table choose between
+an extra matrix product and an independent vector correction
+without remembering earlier operands. We derive the least queue
+capacity that preserves both service rates. The number of exposed
+sites alone need not determine that capacity.
+
+\section{A finite-state test and its scope}
+Consider a fixed finite family of periodic input streams and a
+finite physical state, with known transitions and bounded tick
+costs per panel. Assume that feasible executions can drain at a
+bounded cost from every reachable state. The demand is to match
+the best leading time on each stream separately with one
+controller. Its table may depend on panel index. Give it $M$
+internal states and an explicit observation function. A transition
+must be chosen before the next unseen input. Time and pending work
+are observations only if explicitly granted.
+
+For each stream $s$ the separate optimum over $n$ panels has the
+form $n\lambda_s+O(1)$, where $\lambda_s$ is the least reachable
+mean cycle cost with the input phase included in the state.
+Removing cycles from a walk proves the lower bound up to the
+length of a simple path. Repeating a minimizing cycle after
+reaching it gives the upper bound.
+
+In a joint graph store the common phase and a copy of the physical
+and controller states for each stream. One edge chooses a common
+table of actions and next controller states indexed by current
+controller state and observation. The table must be legal for
+every component. It advances all copies and charges a vector of
+tick costs. Each path is an implementable sequence of tables:
+equal observations in equal controller states always get the same
+entry at that position. The tuple of physical states is used
+only in synthesis and is never handed to the online rule.
+
+\begin{lemma}\label{cycle}
+One controller can meet all separate optima up to a bounded
+additive term exactly when a reachable joint cycle has projected
+mean $\lambda_s$ on every stream $s$. In its absence the worst
+expected excess is at least linear in $n$, even for randomized
+tables independent of the hidden stream.
+\end{lemma}
+\begin{proof}
+Reach and repeat the cycle for sufficiency. Subtract $\lambda_s$
+from component $s$ of every edge. Every projected cycle has
+nonnegative total excess. With no common zero cycle, the sum of
+excesses has strictly positive minimum mean over the finite set of
+reachable simple cycles. Removing cycles leaves a bounded path,
+so the sum grows at least linearly. This argument also holds in
+expectation after fixing the random choices at each position
+and table entry. At least one of the finitely many streams pays
+a linear expected excess. If no joint cycle exists at all, there
+is no arbitrary-length legal program.
+\end{proof}
+
+Products and attainable cycle means are classical tools of weighted
+automata~\cite{automata}. Lemma~\ref{cycle} uses only the common
+minimum and finite walks. It does not characterize general vector
+limits by a single convex hull. The next step eliminates the joint
+state graph for a specific hardware decision.
+
+\section{A visibility mask at a matrix input}
+Use the following family from~\cite{history}. A light site takes
+one matrix tick. A heavy site takes two matrix ticks or one tick
+followed by $q\ge2$ ticks of work on a separate serial path.
+Automatic waiting is allowed before admission so that its remaining
+work never exceeds $B$ ticks. The side can work during the next
+matrix issues. The tile closes with a drain. Independent writes
+or a bounded ordered output stage add at most a constant. One
+stream is dense with every site heavy. In each of $q$ other
+streams one residue class modulo $q$ is heavy and all other
+sites are light. The targets in ticks per panel are
+\[
+  \lambda_{\rm dense}=\frac{2q}{q+1},
+   \qquad \lambda_{\rm sparse}=1 .
+\]
+These are the separate optima with sufficient capacity. Indeed,
+offloading $k$ of $n$ heavy sites costs at least
+$\max(2n-k,qk)$ ticks in the dense case. Spacing two offloads
+evenly in each $q+1$ positions attains its leading minimum.
+Offloading every heavy site suffices in the sparse case.
+
+The current site and position are always visible. There is no
+mutable controller state. At a heavy site a periodic bit $h_i$
+indicates whether the available view distinguishes dense from the
+unique sparse stream heavy there. This is a property of the
+observation, not a free input-dependent tag. Seeing a site one
+position away is sufficient. Seeing only sites in the current
+residue class is insufficient. Neither stalls nor the absolute
+clock can enter the table.
+
+\begin{theorem}\label{capacity}
+Let $c=q-1$, $m=q+1$, let $p$ be a period of $h$ and put
+$P=\operatorname{lcm}(p,m)$. For mean visibility below $c/m$
+no finite $B$ attains both target rates. Otherwise the least
+capacity is
+\begin{equation}\label{formula}
+ B_* = 1+\min_{0\le \phi<m}
+ \max_{\substack{0\le i<P\\0\le l<P}}
+ \left\{[\phi+c(i-l)]_m+c l
+      -m\sum_{j=i-l+1}^{i}h_j\right\},
+\end{equation}
+where $\phi$ is integral, $[z]_m$ is the least nonnegative
+residue and the mask extends periodically to all integers.
+The formula includes $l=0$. Capacity is in ticks of work.
+\end{theorem}
+
+\begin{proof}
+If both rates are met, the cycle argument applies with these
+targets as lower bounds even at a capacity too small to meet
+the separate optima. Every sparse heavy site on a common optimal
+cycle must be offloaded. On the dense stream write $d_i=1$
+when the table uses the second matrix tick and zero otherwise.
+Then $d_i\le h_i$, since at a blind position one sparse stream
+sees exactly the dense observation.
+
+At the dense optimum both units are continuously occupied.
+Indeed the lower bound on time from the two workloads is tight
+only at their intersection. There is no waiting and no idle side
+tick on the cycle. Pending work $w_i$ after a panel cannot be
+zero, as the following mandatory tick would leave the side idle.
+Consequently
+\[
+  1\le w_i\le B,\qquad
+  w_i=w_{i-1}+c-md_i,\qquad d_i\in\{0,1\},\quad d_i\le h_i .
+\]
+Summing proves the density requirement. The converse also holds:
+such a periodic walk keeps both units busy, and a table can use
+$d_i$ only on distinguished dense sites. On sparse streams it
+selects every repair. Any such walk requires $B\ge q$, since
+some step adds $q-1$ to positive work. This suffices for the
+sparse streams. Starting empty rather than at the periodic value
+cannot increase the work or cause an overflow, and only a bounded
+initial deficit can be lost to idle time.
+
+To solve the walk set $u_i=w_i-1$. There is a common phase
+$\phi$ with $u_i\equiv\phi+ci\pmod m$. At every earlier time $t$,
+$u_t\ge r_t=[\phi+ct]_m$. Hence
+\[
+  u_i\ge r_t + c(i-t)-m\sum_{j=t+1}^{i}h_j,\qquad t\le i .
+\]
+Take the maximum over $t$. Removing a complete period $P$ from
+the length cannot decrease the bound, by the density condition.
+Call this maximum $U_i$ for the chosen phase. It is periodic
+and satisfies
+\[
+ U_i=\max\{r_i,U_{i-1}+c-mh_i\}.
+\]
+All terms have the same residue. If $h_i=0$, the second term is
+nonnegative, so it wins. If $h_i=1$, subtract $m$ whenever this
+keeps the result nonnegative. Otherwise $U_{i-1}+c$ is already
+the least residue. Thus $U_i$ itself follows the allowed walk.
+It gives the smallest possible peak at that phase. Minimizing
+over phases proves~\eqref{formula}. The witness is a fixed
+periodic table, not a runtime test of $w_i$.
+\end{proof}
+
+\section{Equal visibility, different hardware}
+For $q=3$, suppose half the positions expose the next site.
+For the repeated mask $10$ the walk alternates between 1 and
+3. For $1^a0^a$, the blind run adds $2a$ before the controller
+can spend another matrix tick. Starting that run at one and
+then decreasing by two at every visible site gives the exact
+capacity $2a+1$. The density is identical for every $a$.
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Visible positions in each period & $10$ & $1100$ & $111000$\\
+\midrule
+Minimum pending ticks & 3 & 5 & 7\\
+Meets both rates with four ticks & yes & no & no\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A four-tick buffer that works at alternating positions fails on
+the second pattern. Keeping one bit of history instead identifies
+the dense case after two labels, removing the need for any such
+extra observations in this family. Merely adding capacity cannot
+rescue a visibility fraction below one half.
+
+The common-scale construction in~\cite{history} realizes these
+labels with unsigned four-bit sites at a fixed convolution tap.
+Whether another site really is available depends on window order,
+read ports and staging. Near a row boundary a different neighbor
+or a charged decision may be necessary. The theorem does not
+make that access free, infer these patterns from a trained model
+or apply directly to arbitrary changes of scale, shared arithmetic
+or a controller that reads the queue. It predicts what changing
+a particular observation can replace under a stated service rule.
+
+\begin{thebibliography}{2}
+\bibitem{automata}
+K. Chatterjee, L. Doyen, H. Edelsbrunner, T. A. Henzinger and
+P. Rannou, \href{https://arxiv.org/abs/1006.1492}{Mean-payoff
+Automaton Expressions}, 2010, pp.~6--7, product construction and
+Lemma 1.
+\bibitem{history}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/74812008/notes/core/the-cost-of-forgetting-previous-matrix-panels.tex}{The cost of forgetting previous matrix panels}.
+This supplies the family and the no-view comparison. The
+intermittent observation rule, capacity formula and placement
+comparison are derived here.
+\end{thebibliography}
+\end{document}
