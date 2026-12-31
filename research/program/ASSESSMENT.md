@@ -59,23 +59,22 @@ price [issues](history/V1.md#v1-076).
 price [width](history/V2.md#v2-228).
 [Moments](history/V2.md#v2-229), [norms](history/V2.md#v2-230),
 [replay](history/V2.md#v2-231) and [tags](history/V2.md#v2-232) price storage.
-[Pooling](history/V2.md#v2-233), [alignment](history/V2.md#v2-234),
-[joins](history/V2.md#v2-235), [reuse](history/V2.md#v2-236) and [feedback](history/V2.md#v2-237) price bits.
+[Pooling](history/V2.md#v2-233) through [feedback](history/V2.md#v2-237) price bits.
 [Pairs](history/V2.md#v2-238), [routing](history/V2.md#v2-239) and [scores](history/V2.md#v2-240) price reads.
-[Order](history/V2.md#v2-241), [grid](history/V2.md#v2-242), [hint](history/V2.md#v2-243), [planes](history/V2.md#v2-244), [ports](history/V2.md#v2-245), [replay](history/V2.md#v2-246), [use](history/V2.md#v2-247), [repair](history/V2.md#v2-248), [state](history/V2.md#v2-249), [links](history/V2.md#v2-250).
+[Order](history/V2.md#v2-241), [grid](history/V2.md#v2-242), [hint](history/V2.md#v2-243), [planes](history/V2.md#v2-244), [ports](history/V2.md#v2-245), [replay](history/V2.md#v2-246), [use](history/V2.md#v2-247), [repair](history/V2.md#v2-248), [state](history/V2.md#v2-249), [links](history/V2.md#v2-250), [loss](history/V2.md#v2-251).
 
 **Basis.** [Loss](../results.md#distortion-under-limited-early-memory), [scale](../results.md#scale-choice-across-a-stream-boundary),
 [rank](../results.md#arithmetic-recovery) and
 [error](../results.md#collective-error). [Bounds](../results.md#storage-and-traffic-in-one-program) depend on [order](../results.md#precision-and-issue-order) and [time](../results.md#one-output-deadline).
 [History](history/V2.md) · [Design](derivations/graph-to-precision-design.md).
 
-**Missing.** Shared ports?
+**Missing.** Fixed reader?
 
-**Reviewed through.** [V2-250](history/V2.md#v2-250).
+**Reviewed through.** [V2-251](history/V2.md#v2-251).
 
 ## V3
 
-**Answer.** [Groups](history/V3.md#v3-049) lose to [repair](history/V3.md#v3-048). [Replay](history/V3.md#v3-047) needs reuse. [Packets](history/V3.md#v3-046) need a tolerance. [One shift](history/V3.md#v3-045) suffices at six. [Stereo](history/V3.md#v3-044) loses on drift. [Site scales](history/V3.md#v3-043) help. [Ten banks](history/V3.md#v3-042) exclude a byte.
+**Answer.** [Cyclic](history/V3.md#v3-050) beats [groups](history/V3.md#v3-049) and [repair](history/V3.md#v3-048) at six. [Replay](history/V3.md#v3-047) needs reuse. [Packets](history/V3.md#v3-046) need a tolerance. [One shift](history/V3.md#v3-045) suffices at six. [Stereo](history/V3.md#v3-044) loses on drift. [Site scales](history/V3.md#v3-043) help. [Ten banks](history/V3.md#v3-042) exclude a byte.
 [Centre pairs](history/V3.md#v3-041) beat isolated grids.
 [Banks](history/V3.md#v3-040) pass.
 [Scale tiling](history/V3.md#v3-039) misses quality.
@@ -86,20 +85,17 @@ price [width](history/V2.md#v2-228).
 resists complete pairs. [TinyViT](history/V3.md#v3-032) can tie.
 
 **Basis.** The [SDXL suffix](../applications.md#trained-terminal-test)
-excludes 3 MiB without replay for BF16 on its operator domain.
+excludes 3 MiB for BF16 without replay.
 [Clipped bytes](../results.md#replay-control) exclude only 2 MiB.
 [Video](../applications.md#temporal-projection) preserves the step.
-[Paths](../applications.md#activation-transfer),
-[receiver limits](history/V3.md#v3-007) and
-[activation packets](../applications.md#activation-packets)
-test transfer.
+[Receiver limits](history/V3.md#v3-007) test [packets](../applications.md#activation-packets).
 [SANA](../results.md#gate-dependent-choice) can stay fixed. [LTX](../applications.md#trained-filter-control)
 needs no guard in its control. [Paired service](history/V3.md#v3-030)
 meets a steady interval. [History](history/V3.md).
 
-**Missing.** Pooled issue?
+**Missing.** Route latency?
 
-**Reviewed through.** [V3-049](history/V3.md#v3-049).
+**Reviewed through.** [V3-050](history/V3.md#v3-050).
 
 ## V4
 

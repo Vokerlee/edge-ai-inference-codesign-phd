@@ -8,6 +8,29 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Equal zero skips on two decoders
+
+[Matched schedules](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/316aa069f8190b3352ec3ad2b51ff0585d7f221a/reports/statistics/2026-12-31-cyclic-issue/README.md) · [Access](results.md#when-one-output-determines-the-entire-digit-array) · [Tolerance law](results.md#from-an-activation-error-budget-to-a-lane-graph)
+
+On exact W4/U4 tasks with eight groups, cyclic access to five
+groups per lane needs 8,628,004 and 8,681,534 modeled ticks
+for TAESD and TAESDXL. Grant free zero skipping, perfect merging
+and a free per-tap choice of four fixed layouts. Their lower
+bounds remain 9,795,907 and 9,872,076. All 20 image totals
+favor cyclic issue. The first run failed a terminal digest.
+The diagnostic rerun matched all 20 outputs and 400 layer
+labels. Cross-host reproducibility remains unresolved.
+
+The separate column schedules are much closer. At nine extra
+ticks per tap cyclic issue wins, at ten it loses on both.
+Wider native digits win in this model. No measured latency
+or improvement over all possible layouts follows.
+
+Separately, with at most four hard groups and a receiver
+budget of six code units, the theoretical minimum falls
+from 40 to 24 links. Neither that cap nor that tolerance
+is assumed for these decoder replays.
+
 ## Five resident groups per lane
 
 [Temporal equivalence](results.md#when-one-output-determines-the-entire-digit-array) · [Static antecedent](../literature/papers/2017-zhang-multiset.md)

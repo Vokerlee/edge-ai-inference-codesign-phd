@@ -6,7 +6,7 @@
 
 Start with a change that could reverse a hardware decision.
 A [decoder example](applications.md#a-narrow-matrix-path-with-column-corrections) separates the value of future information from the value of a larger queue. [One write](applications.md#one-final-write-for-the-decoder) and a [local counter](applications.md#a-local-counter-instead-of-a-feedback-wire) can suffice. [Neighbor views](applications.md#which-neighboring-sites-can-replace-controller-memory) can change the required queue.
-[Groups](applications.md#independent-issue-in-two-decoders) lose where [pooling](applications.md#when-a-pooled-array-can-replace-corrections) can win with [five groups per lane](applications.md#five-resident-groups-per-lane).
+[Groups](applications.md#independent-issue-in-two-decoders) lose where [pooling](applications.md#when-a-pooled-array-can-replace-corrections) can win with [five groups per lane](applications.md#five-resident-groups-per-lane) even with [equal skips](applications.md#equal-zero-skips-on-two-decoders).
 
 - **Arithmetic.** Compare [retiling](results.md#a-linear-penalty-for-local-convolution-fields),
   [trained shifts](applications.md#a-single-shift-for-trained-winograd-returns),

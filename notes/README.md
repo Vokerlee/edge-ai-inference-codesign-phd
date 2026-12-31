@@ -243,6 +243,7 @@ Step 265 gives all available digit products to the dense competitor and solves t
 Step 266 bounds reordering at a channel join and prices its queue representation.
 Step 267 derives the exact worst-case live results for pooled digits and the effect of bypass.
 Step 268 reduces all two-slot tile schedules to the single-result access condition.
+Step 269 derives minimum connectivity from a receiver tolerance and a bound on difficult groups.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -599,6 +600,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 266. [Reordering channel groups under a fixed return budget](core/reordering-channel-groups-under-a-fixed-return-budget.pdf) · [TeX](core/reordering-channel-groups-under-a-fixed-return-budget.tex) | Seven destinations defeat every common order with two slots. Offset sums make a third slot fit the old payload. |
 | 267. [The slot cost of ordered and bypass digit issue](core/the-slot-cost-of-ordered-and-bypass-digit-issue.pdf) · [TeX](core/the-slot-cost-of-ordered-and-bypass-digit-issue.tex) | For two digits, opening order may need three slots. With indexed bypass two always suffice, even for more digits. |
 | 268. [When one output determines the entire digit array](core/when-one-output-determines-the-entire-digit-array.pdf) · [TeX](core/when-one-output-determines-the-entire-digit-array.tex) | For hereditary tasks a one-result assignment is necessary and sufficient for all bypass schedules to meet the work and return lower bound. |
+| 269. [From an activation error budget to a lane graph](core/from-an-activation-error-budget-to-a-lane-graph.pdf) · [TeX](core/from-an-activation-error-budget-to-a-lane-graph.tex) | A hard group cap and a specified receiver norm determine the exact minimum links, even against other rounding policies. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
