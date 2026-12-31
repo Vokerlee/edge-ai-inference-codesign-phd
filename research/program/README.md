@@ -26,7 +26,7 @@ to meet all deadlines using one set of resources.
   can matter without requiring a feedback wire. [Neighbor availability](history/V4.md#v4-047)
   can replace it only with enough pending service.
 - [A common digit budget](history/V5.md#v5-065) separates extra arithmetic
-  from the way activations are divided into groups.
+  from the way activations are divided into groups. [Independent lanes](history/V3.md#v3-049) can still lose.
 
 <details>
 <summary>Detailed links by compiler alternative</summary>

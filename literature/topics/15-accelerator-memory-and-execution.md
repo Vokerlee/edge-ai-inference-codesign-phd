@@ -1,5 +1,10 @@
 # 15 — Modern neural accelerator memory hierarchies and matrix/vector execution
 
+[The Steinitz bound](../papers/1980-grinberg-steinitz.md)
+limits the skew of independently advancing channel groups when
+the compiler can choose a shared spatial order. A fixed input
+stream does not have this freedom.
+
 [Salmela et al.](../papers/2007-salmela-parallel-memory.md) show why
 two fixed pairings fit two banks. An update that can change the bank
 of a result needs a separate analysis of successive versions.

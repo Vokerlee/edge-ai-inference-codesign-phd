@@ -30,6 +30,7 @@
 | 1976 | [Some simplified NP-complete graph problems](../papers/1976-garey-simple-max-cut.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 1977 | [Some Bilinear Forms Whose Multiplicative Complexity Depends on the Field of Constants](../papers/1977-winograd-field-constants.md) | [10](../topics/10-fast-matrix-multiplication.md) |
 | 1980 | [Lower Bounds on Information Transfer in Distributed Computations](../papers/1980-abelson-information-transfer.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
+| 1980 | [Value of the Steinitz constant](../papers/1980-grinberg-steinitz.md) | [15](../topics/15-accelerator-memory-and-execution.md) |
 | 1980 | [Arithmetic Complexity of Computations](../papers/1980-winograd-arithmetic-complexity.md) | [10](../topics/10-fast-matrix-multiplication.md) |
 | 1981 | [A Course in Universal Algebra](../papers/1981-burris-universal-algebra.md) | [08](../topics/08-accumulation-and-block-scaling.md) · [12](../topics/12-adaptive-execution-control.md) |
 | 1981 | [Generalizations of Hoffman's Existence Theorem for Circulations](../papers/1981-hassin-circulations.md) | [11](../topics/11-operator-fusion-and-streaming.md) |

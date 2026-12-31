@@ -17,7 +17,7 @@ when it is needed and what is known before each irreversible choice.
 |---|---|---|
 | Can a different transform remove an issue? | [Retiling](research/program/history/V1.md#v1-054) | [Winograd delivery](research/program/history/V5.md#v5-060) |
 | What must stay near the matrix path? | [Intervals](research/program/history/V1.md#v1-090) | [Banks and traffic](research/program/history/V5.md#v5-063) |
-| Does knowing the next digit help? | [Ordered service](research/program/history/V2.md#v2-248) | [Independent groups](research/results.md#a-common-digit-budget-and-independent-matrix-groups) |
+| Does knowing the next digit help? | [Ordered service](research/program/history/V2.md#v2-248) | [Grouped issue](research/applications.md#independent-issue-in-two-decoders) |
 
 <details>
 <summary>Derivations and competing compiler choices</summary>

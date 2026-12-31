@@ -1,0 +1,175 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{Reordering channel groups under a fixed return budget}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+Grouping input channels lets a matrix engine omit part of a
+second digit. Different groups can then advance at different
+rates. Can the compiler always restore the ideal completion time
+by changing the spatial order? We give a dimension bound, a
+counterexample to two entries and an exact way of paying for a
+third entry with narrower partial sums.
+
+\section{How far can reordering go?}
+Assume the reserved-slot join of~\cite{groups}. A tile has $n$
+independent destinations and $g$ channel groups. Each group needs
+one tick or two at each destination. It reserves a queue entry
+at the start and releases it after all groups retire that
+destination together. A single retirement per tick is possible.
+The compiler may give every group the same permutation of the
+destinations. It knows all durations. This is a relaxation if
+an input arrives only in raster order.
+
+For an order let $P_a(i)$ be the sum of durations of group $a$
+through position $i$, and $M(i)=\max_a P_a(i)$. An unlimited
+queue finishes at $M(n)$ for every permutation.
+
+\begin{theorem}\label{space}
+For every such tile, $g$ entries per group suffice to attain
+$M(n)$ in some common order, even with unequal group totals.
+\end{theorem}
+\begin{proof}
+First suppose the totals coincide. Let $v_i$ be the vector of
+durations minus one at destination $i$. It has entries in
+$\{0,1\}$. Subtract its component mean from every component to
+obtain $z_i$. These vectors lie in the $(g-1)$-dimensional
+zero-sum subspace. There the range
+$\max_a z_a-\min_a z_a$ is a norm, each $z_i$ has norm at most
+one, and $\sum_i z_i=0$. For $g=1$ the result holds directly.
+Otherwise the Steinitz bound of Grinberg and
+Sevast'yanov~\cite{steinitz} provides a permutation with
+every partial sum of norm at most $g-1$. Centering did not change
+any difference, so
+\[
+  M(t)-\min_a P_a(t)\le g-1
+\]
+on every prefix in this order.
+
+When group $a$ starts job $i>g$ in the unlimited schedule, job
+$i-g$ must already have retired, since
+\[
+ P_a(i-1)\ge P_a(i-g)+g-1\ge M(i-g).
+\]
+Thus every reservation succeeds at its unlimited time.
+If some group has a smaller total, pad enough of its one-tick
+entries to two to equalize the totals. This is possible since
+no total exceeds $2n$. Construct the order for the padded tile.
+Removing padding cannot delay the earliest schedule, by
+monotonicity of the reservation recurrence. At least one group
+still needs $M(n)$ ticks. The conclusion for unequal totals
+concerns the final completion, not all original prefix deadlines.
+\end{proof}
+
+\section{A tile that defeats every common order}
+Use seven groups numbered modulo seven. One destination per
+$t=0,\ldots,6$ needs two ticks at the three groups
+\[
+   \{t,t+1,t+3\}\pmod7
+\]
+and one tick elsewhere. An eighth group can duplicate any one
+group. These triples are the lines of the Fano plane. Every
+group occurs in three triples and every two triples intersect
+in one group, since the nonzero ordered differences of
+$\{0,1,3\}$ exhaust the six nonzero residues.
+
+\begin{theorem}
+The least depth giving the ideal ten ticks under arbitrary
+common reordering is three.
+\end{theorem}
+\begin{proof}
+All totals equal ten, so no group can afford to pause.
+With two entries the first two triples give $M(2)=4$.
+Every group must then have accumulated at least four ticks
+through the first three jobs to start its fourth on time.
+Thus the first three triples cover all seven groups. They
+must meet at a common group, as three distinct intersections
+would give a union of size six. Hence $M(3)=6$. To start the
+fifth job all groups must have accumulated at least six ticks
+through the first four, requiring two incidences per group.
+The first four triples contain only twelve incidences, fewer
+than fourteen. This excludes every order.
+
+Take the three triples containing group zero first. Through
+the first two jobs the spread is at most two. From the third
+on every group has at least one incidence and at most three,
+so the spread remains at most two. The prefix argument of
+Theorem~\ref{space} now applies with depth three. Duplicating
+a group preserves the obstruction and the witness.
+\end{proof}
+
+\section{Co-design with numerical storage}
+A 64-channel site can realize the eight-group example under
+direct dyadic U4 rounding. Within a group of eight set all entries
+to 12 for a one-tick job. For a two-tick job change two entries
+to 9 and 11. The peak remains 12 in every site and every
+overlapping window, giving step one. The second group type
+cannot be obtained by a common shift of one unsigned two-bit
+digit. At a fixed tap the seven destinations read distinct sites.
+The example depends on this digit menu. Other decompositions
+or an irregular issue within a group are separate competitors.
+
+For one fixed output and group let $w_j\in[-7,7]$ be signed
+integer weights and $x_j\in[0,15]$ integer activation codes.
+A stored group sum $p=\sum_j w_jx_j$ has known lower endpoint
+$l=15\sum_{w_j<0} w_j$. Store $p-l$ in an unsigned field:
+\[
+  0\le p-l\le 15\sum_j |w_j|\le 840.
+\]
+Ten bits suffice. This is a fixed offset per output and group
+computed at weight load. Subtract the endpoint when storing,
+and add back the sum of all endpoints at the join before any
+rounding. The offsets are independent of spatial order and
+may be folded into integer accumulator initialization. A
+runtime zero subgroup must supply the encoded zero $-l$.
+If all groups are bypassed together no encoded record is needed.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Eight groups and 64 outputs & Entries per group & Bits per sum & Bytes\\
+\midrule
+Ordinary signed fields & 2 & 16 & 2048\\
+Signed fields without offset & 3 & 11 & 2112\\
+Offset fields & 3 & 10 & 1920\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This compares queue payload only. If endpoints have to occupy
+the same memory, the 512 ten-bit offsets alone require 640
+additional bytes. They can instead reside with weights or
+be generated on load, but the read and arithmetic still cost
+resources. A short physical word can also incur padding.
+The conclusion is that changing representation can defeat
+a depth obstruction which no reordering removes at the old
+depth. Neither the Fano example nor the general bound proves
+that three entries suffice for every eight-group tile.
+
+\begin{thebibliography}{2}
+\bibitem{steinitz}
+V. S. Grinberg and S. V. Sevast'yanov,
+\href{https://doi.org/10.1007/BF01086559}{Value of the Steinitz constant},
+Functional Analysis and Its Applications 14, 125--126 (1980).
+The bound by dimension is used on the centered range norm.
+\bibitem{groups}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/d8ce806a/notes/core/a-common-digit-budget-and-independent-matrix-groups.tex}{A common digit budget and independent matrix groups}.
+The queue interface is inherited from this comparison. The
+reordering bound, seven-job obstruction and joint application
+of offset coding are derived here.
+\end{thebibliography}
+\end{document}

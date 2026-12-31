@@ -90,7 +90,7 @@ remove the need for that bank. All meet the revised
 weight arithmetic. For [shared returns](history/V5.md#v5-055),
 reordering can leave just two slots.
 [Packed replay](history/V5.md#v5-056) can use inline links.
-[Masks](history/V5.md#v5-057) and [alignment](history/V5.md#v5-058) price replay. [Two dots](history/V5.md#v5-059) can need [one shift](history/V3.md#v3-045). [Width](history/V5.md#v5-060) prices [inversion](history/V1.md#v1-090), [ports](history/V5.md#v5-062), [banks](history/V5.md#v5-063), [release](history/V5.md#v5-064), [repair](history/V2.md#v2-248), [queues](history/V3.md#v3-048), [writes](history/V1.md#v1-095) and [groups](history/V5.md#v5-065).
+[Masks](history/V5.md#v5-057) and [alignment](history/V5.md#v5-058) price replay. [Two dots](history/V5.md#v5-059) can need [one shift](history/V3.md#v3-045). [Width](history/V5.md#v5-060) prices [inversion](history/V1.md#v1-090), [ports](history/V5.md#v5-062), [banks](history/V5.md#v5-063), [release](history/V5.md#v5-064), [repair](history/V2.md#v2-248), [queues](history/V3.md#v3-048), [writes](history/V1.md#v1-095), [groups](history/V5.md#v5-065) and [order](history/V3.md#v3-049).
 
 **Basis.** [Inward arms](history/V5.md#v5-050) support
 [strip](history/V5.md#v5-052) and [image](history/V5.md#v5-053)
