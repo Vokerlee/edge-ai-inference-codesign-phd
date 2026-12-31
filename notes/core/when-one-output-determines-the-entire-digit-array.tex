@@ -1,0 +1,217 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{When one output determines the entire digit array}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+One accelerator can keep a separate path for corrections.
+Another can let ordinary lanes read more than one group of
+weights. The latter can attain the arithmetic and return
+bound with two live results if its lanes are fully
+interchangeable~\cite{slots}. Which connections can be
+removed without losing that guarantee? Two simultaneous
+destinations might appear to double the required multiplicity.
+The issue order makes it sufficient to design for just one.
+
+\section{From a graph cut to a single access test}
+At an execution cut, group all independent contributions
+that must be combined before one result is visible. Call
+each such collection a job. A task is one indivisible unit
+of service. Its type specifies the set of lanes able to
+perform it in a tick. An example type is a channel group
+whose weights are available on some of the lanes.
+
+Let $\mathcal F$ be the family of permissible job multisets.
+Assume it is hereditary, meaning deletion of tasks preserves
+membership. A tile is any finite list of nonempty jobs from
+$\mathcal F$. All tasks are known and ready. Jobs accumulate
+exactly in arbitrary order. A downstream consumer waits for
+the tile and accepts addressed writes in any order. A lane can
+execute one task each tick. Distinct lanes do not contend for
+any further resource. In particular two partial reductions
+and an indexed write must be supported. At most two jobs can
+be live in a tick. A slot is released after the retirement
+tick, and at most one result retires per tick.
+
+\begin{theorem}
+For $L$ lanes, the following properties are equivalent.
+\begin{enumerate}
+\item Every member of $\mathcal F$ of size at most $L$ can
+be assigned injectively to compatible lanes.
+\item Every tile of $n$ jobs containing $S$ tasks attains
+\[
+             T=\max(n,\lceil S/L\rceil)
+\]
+with two slots.
+\end{enumerate}
+In particular the number of lanes accessible to a task
+type need not double when two jobs overlap.
+\end{theorem}
+
+\begin{proof}
+A tile consisting of one nonempty job of size at most $L$
+must take one tick. This proves necessity.
+
+Conversely, append $T-n$ virtual records, and add $TL-S$
+arbitrary idle positions as dummy tasks. Each dummy can
+use any lane. Every selection of at most $L$ tasks from
+a padded job admits an assignment, since its real tasks
+form a member of $\mathcal F$ and the remaining places
+can be filled by dummies.
+
+Use the pairing rule of~\cite{slots}. With $m$ records left
+their remaining work is $mL$. Keep the unfinished record in
+the next tick. If it has size $L$, finish it alone. With
+no carry any record of size $L$ may finish alone. Otherwise
+choose a small record of size $x<L$ and a large one of
+size $y>L$, including the carry whenever it exists. These
+sizes are available by the mean. Assign the small job
+completely. Independently choose any $L$ tasks of the large
+job and assign them to all $L$ lanes. Execute only the
+$L-x$ tasks assigned to lanes left free by the small job.
+The large job now has $x+y-L$ tasks. They are a subset of
+its original padded job. The same guarantee therefore holds
+in the following tick. Only that job can remain open.
+This constructs all $T$ ticks. Dummy tasks and virtual
+retirements consume no physical work.
+\end{proof}
+
+The proof separates compatibility from timing. An algorithm
+for assigning one job can be called twice in parallel.
+There is no matching search on the union of two jobs.
+Selecting the large job's executed subset \emph{after}
+assigning its candidates is essential.
+
+\paragraph{Where the result stops.}
+Without heredity it is insufficient to check the optimal time
+of each permitted whole job. With two lanes let the only job
+contain two tasks confined to the first lane and one confined
+to the second. It fits its own two-tick bound. Two copies
+need four ticks on the first lane while $T=3$. Also the
+theorem fails if the older live result must always retire
+first, even with full connectivity~\cite{slots}. Lossy
+accumulation, dynamic dependencies or a shared read port
+require their own tests.
+
+\section{A minimal pattern with a direct routing rule}
+Suppose there are $L$ types indexed cyclically from 0 to
+$L-1$ and each can occur up to $r$ times in one job, with
+$1\le r\le L$. All such multiplicities are admitted.
+The single-job test is a multiset combinatorial batch code
+with $L$ items, $L$ servers, batch size $L$, one read per
+server and multiplicity $r$~\cite{batch}. The static storage
+bound, in particular the eight-lane value at $r=2$, is
+already covered by prior work. We give a direct routing
+proof to implement the temporal reduction.
+
+\begin{theorem}
+Put $q=\lceil L/r\rceil$ and $w=L-q+1$. Exactly $Lw$
+type-to-lane connections suffice and are necessary. Type
+$j$ may use lanes $j,j+1,\ldots,j+w-1$ modulo $L$.
+\end{theorem}
+
+\begin{proof}
+If a lane misses $q$ types, one job can put all $L$ tasks
+on those types. That lane is then unusable. Every lane must
+therefore see at least $w$ types.
+
+For sufficiency extend any short request to $L$ entries by
+unused multiplicities. Sort their type indices
+$g_0\le\cdots\le g_{L-1}$, and write $d_i=g_i-i$.
+For any two positions, take the cyclic interval of requested
+entries starting at the first and ending just before the
+second. Let its length be $p$ and let $u$ count the forward
+type steps between its endpoints, with the type labels lifted
+by $L$ on wrapping. The difference of the corresponding $d$
+values, first minus second, is $p-u$. Including the endpoint,
+$p+1$ entries occupy at most $u+1$ types. Since no type
+appears more than $r$ times,
+\[
+ p-u\le (p+1)-\lceil(p+1)/r\rceil\le L-q.
+\]
+This covers both orders of the two positions, since a
+cyclic lift adds $L$ to both the type and the position.
+Set $D=\max_i d_i$ and send entry $i$ to lane $(i+D)\bmod L$.
+The offset from its type is $D-d_i\in[0,w-1]$. All lanes
+are distinct. Delete the extra entries. The first theorem
+now extends this pattern to every tile.
+\end{proof}
+
+\section{A decoder implementation boundary}
+At one tap of a 64-input convolution use eight groups of
+eight channels. Each group contributes zero, one or two
+two-bit digits of a four-bit activation~\cite{slots}.
+A task reads 256 bytes of local four-bit weights for 64
+output channels. The same weights can serve both digits.
+Under this menu all choices are possible on the integer
+code domain. A zero group is empty, a group of 12s takes
+one digit, and inserting 9 and 11 requires two. Distinct
+positions with a common unit scale can realize the requests.
+The source tensor and quantizer can restrict that domain
+on a particular model.
+
+\begin{center}
+\begin{tabular}{lrrl}
+\toprule
+Local copies & Connections & Bytes per tap & Guarantee\\
+\midrule
+Fixed group & 8 & 2048 & Group-specific loads\\
+Cyclic, two digits & 40 & 10240 & All tiles with bypass\\
+Cyclic, four digits & 56 & 14336 & Four-digit menu\\
+Full & 64 & 16384 & Arbitrary multiplicity\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table counts independent local copies, not a lower
+bound on physical bytes with broadcast. A 40-connection
+route reduces replicated weights by 37.5 percent relative
+to full access. Eight simultaneous local reads of 256 bytes
+remain possible. A 39-connection route misses at least
+four groups at one lane. Repeating the job with two tasks
+at each of those four groups forces at least
+$\lceil8n/7\rceil$ ticks for $n$ results, even with unlimited
+slots. A single missing connection beyond the bound can
+therefore change the leading rate.
+
+For the pairing controller, store the remaining digit mask
+in the carry. A prefix count of the eight group multiplicities
+gives sorted positions without comparison sorting. Two
+parallel rotations give the alternatives for each lane.
+Ignore idle entries when assigning types. Fill unused lanes
+of each individual assignment with any required idle markers.
+The short record wins its assigned lanes. Clear only the
+selected bits of the longer record. Pipeline this routing
+after the length-only schedule or compute it ahead of issue.
+The latter requires a mask update before the next dependent
+selection. One update per tick is a throughput requirement,
+not a consequence of the connectivity proof. The two
+reductions must accept the resulting lane masks. This
+design reduces local weight replication without proving a
+frequency, energy or area advantage.
+
+\begin{thebibliography}{2}
+\bibitem{slots}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/5d05980c/notes/core/the-slot-cost-of-ordered-and-bypass-digit-issue.tex}{The slot cost of ordered and bypass digit issue}.
+The two-slot work construction and digit interface.
+\bibitem{batch}
+H. Zhang, E. Yaakobi and N. Silberstein,
+\href{https://arxiv.org/abs/1701.02708}{Multiset Combinatorial Batch Codes}
+(2017), Definition 2 and Theorem 3(iv). Their static
+formula gives $8^2-8\lfloor7/2\rfloor=40$.
+\end{thebibliography}
+\end{document}

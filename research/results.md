@@ -7,6 +7,21 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When one output determines the entire digit array
+
+[Proof](../notes/core/when-one-output-determines-the-entire-digit-array.pdf) · [TeX](../notes/core/when-one-output-determines-the-entire-digit-array.tex) ·
+[Slot theorem](#the-slot-cost-of-ordered-and-bypass-digit-issue) · [Design](applications.md#five-resident-groups-per-lane)
+
+Assume one indexed write, independent ready jobs, arbitrary
+exact accumulation, and compatible lanes without further
+contention. When deletion of tasks preserves admissibility,
+a schedule meeting the work and return bounds exists with
+two live results for every tile if and only if every one-job
+request of up to one tick of work fits. Match the short job
+and independently a full tick of the large one. Issue only
+the large tasks assigned to the remaining lanes. A two-lane
+example fails without closure under deletion.
+
 ## The slot cost of ordered and bypass digit issue
 
 [Proof](../notes/core/the-slot-cost-of-ordered-and-bypass-digit-issue.pdf) · [TeX](../notes/core/the-slot-cost-of-ordered-and-bypass-digit-issue.tex) ·

@@ -24,7 +24,10 @@ bounded local state. A wider native matrix changes the comparator.
 margin against full-panel issue. [Grouped issue](history/V3.md#v3-049) changes the count. Free queues alone do not eliminate the gap.
 [Pooling](history/V1.md#v1-096) with zero suppression can reverse
 the decision. Two slots suffice once a short result may retire first.
-The unresolved cost is which groups each lane must be able to read.
+[One-result access](history/V2.md#v2-250) is then necessary and
+sufficient for entire tiles if deleting tasks preserves legality.
+The static placement bound is known. Its sufficiency over time
+uses freedom to choose the next subset of the longer job.
 A [table](history/V2.md#v2-249) using only the current site can lose
 linearly even when allowed to wait automatically. The missing
 observation can sometimes be supplied by a neighboring site.
