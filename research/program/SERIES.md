@@ -56,7 +56,7 @@ The [centred image](history/V2.md#v2-230) prices fusion and
 [replay](history/V2.md#v2-231) trades bits for reads.
 [Scale tags](history/V2.md#v2-232) can shorten a broadcast.
 [Pooling](history/V2.md#v2-233), [scales](history/V3.md#v3-043), [reach](history/V2.md#v2-234) and [joins](history/V2.md#v2-235) interact.
-[Pairs](history/V2.md#v2-238), [regions](history/V2.md#v2-239), [scores](history/V2.md#v2-240), [order](history/V2.md#v2-241) and [trained rows](history/V3.md#v3-046) price reads. [Grid](history/V2.md#v2-242), [control](history/V2.md#v2-243), [planes](history/V2.md#v2-244), [ports](history/V2.md#v2-245), [replay](history/V2.md#v2-246), [use](history/V2.md#v2-247), [repair](history/V2.md#v2-248), [state](history/V2.md#v2-249).
+[Pairs](history/V2.md#v2-238), [regions](history/V2.md#v2-239), [scores](history/V2.md#v2-240), [order](history/V2.md#v2-241) and [trained rows](history/V3.md#v3-046) price reads. [Grid](history/V2.md#v2-242), [control](history/V2.md#v2-243), [planes](history/V2.md#v2-244), [ports](history/V2.md#v2-245), [replay](history/V2.md#v2-246), [use](history/V2.md#v2-247), [repair](history/V2.md#v2-248), [state](history/V2.md#v2-249) and [access](history/V2.md#v2-250).
 
 **Basis.** [Decisions](derivations/mixing-strip-requests.md) link [weight access](history/V3.md#v3-040),
 [overlap](history/V2.md#v2-224),
@@ -73,10 +73,9 @@ and extra products before adding arithmetic. Compare [late scales](history/V2.md
 [attention](history/V3.md#v3-034) and [Haar coefficients](history/V2.md#v2-213)
 at fixed observables and access.
 
-**Limit.** Local fidelity need not preserve quality. Readers matter.
-[History](history/V2.md) includes reversals.
+**Limit.** Local fidelity can [mislead](history/V2.md).
 
-**Reopen when.** New coding freedom, readers or physical placement change a width requirement.
+**Reopen when.** Codes, readers or placement change width.
 
 ## Service
 

@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Which single-result access guarantees survive the overlap of multiple results?
-- **Known.** [Pooled work](history/V1.md#v1-096) can reverse the decision, but giving every lane every group is expensive. [Grouped work](history/V3.md#v3-049) alone does not determine the answer.
-- **Next.** Seek an equivalence between a one-result assignment test and the entire tile under bypass. Derive a realizable connection pattern, or give the additional conflict.
-- **Stop.** Identify the weakest sufficient interface for this family. Separate prior storage bounds from temporal conclusions.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can free zero suppression on regular groups explain the apparent value of flexible access?
+- **Known.** [The access theorem](history/V2.md#v2-250) guarantees service on every tile. [Earlier groups](history/V3.md#v3-049) spent one issue on a zero subgroup.
+- **Next.** Reuse the pinned inputs and compare against a lower bound granting every fixed group zero skips and free merging. Count the exact conditional service and the overhead margin by image. No new models or tuning.
+- **Stop.** Withdraw any unsupported routing claim. Return to the defense questions with a concrete decision and its limits.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Bypass bound. | Lane access. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Ordered service. | Local to global. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Bypass bound. | Port contention. |
+| [V2 · Unity](ASSESSMENT.md#v2) | One-job test. | Coupled resources. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Independent issue. | Free zero skips. |
 | [V4 · Originality](ASSESSMENT.md#v4) | View threshold. | Physical exposure. |
-| [V5 · Application](ASSESSMENT.md#v5) | Equal work. | Flexible access. |
+| [V5 · Application](ASSESSMENT.md#v5) | Cyclic access. | Routing cost. |
 
 ## From a fixed issue count to a device choice
 

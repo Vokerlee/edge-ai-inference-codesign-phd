@@ -62,16 +62,16 @@ price [width](history/V2.md#v2-228).
 [Pooling](history/V2.md#v2-233), [alignment](history/V2.md#v2-234),
 [joins](history/V2.md#v2-235), [reuse](history/V2.md#v2-236) and [feedback](history/V2.md#v2-237) price bits.
 [Pairs](history/V2.md#v2-238), [routing](history/V2.md#v2-239) and [scores](history/V2.md#v2-240) price reads.
-[Order](history/V2.md#v2-241), [grid](history/V2.md#v2-242), [hint](history/V2.md#v2-243), [planes](history/V2.md#v2-244), [ports](history/V2.md#v2-245), [replay](history/V2.md#v2-246), [use](history/V2.md#v2-247), [repair](history/V2.md#v2-248), [state](history/V2.md#v2-249).
+[Order](history/V2.md#v2-241), [grid](history/V2.md#v2-242), [hint](history/V2.md#v2-243), [planes](history/V2.md#v2-244), [ports](history/V2.md#v2-245), [replay](history/V2.md#v2-246), [use](history/V2.md#v2-247), [repair](history/V2.md#v2-248), [state](history/V2.md#v2-249), [links](history/V2.md#v2-250).
 
 **Basis.** [Loss](../results.md#distortion-under-limited-early-memory), [scale](../results.md#scale-choice-across-a-stream-boundary),
 [rank](../results.md#arithmetic-recovery) and
 [error](../results.md#collective-error). [Bounds](../results.md#storage-and-traffic-in-one-program) depend on [order](../results.md#precision-and-issue-order) and [time](../results.md#one-output-deadline).
 [History](history/V2.md) · [Design](derivations/graph-to-precision-design.md).
 
-**Missing.** Other views?
+**Missing.** Shared ports?
 
-**Reviewed through.** [V2-249](history/V2.md#v2-249).
+**Reviewed through.** [V2-250](history/V2.md#v2-250).
 
 ## V3
 

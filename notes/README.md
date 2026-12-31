@@ -242,6 +242,7 @@ Step 264 solves the minimum correction queue from the positions at which neighbo
 Step 265 gives all available digit products to the dense competitor and solves the buffer threshold for independent groups.
 Step 266 bounds reordering at a channel join and prices its queue representation.
 Step 267 derives the exact worst-case live results for pooled digits and the effect of bypass.
+Step 268 reduces all two-slot tile schedules to the single-result access condition.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -597,6 +598,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 265. [A common digit budget and independent matrix groups](core/a-common-digit-budget-and-independent-matrix-groups.pdf) · [TeX](core/a-common-digit-budget-and-independent-matrix-groups.tex) | Bound an ideally packed dense route, then let channel groups shift separately and compute the exact depth for matching every unlimited deadline. |
 | 266. [Reordering channel groups under a fixed return budget](core/reordering-channel-groups-under-a-fixed-return-budget.pdf) · [TeX](core/reordering-channel-groups-under-a-fixed-return-budget.tex) | Seven destinations defeat every common order with two slots. Offset sums make a third slot fit the old payload. |
 | 267. [The slot cost of ordered and bypass digit issue](core/the-slot-cost-of-ordered-and-bypass-digit-issue.pdf) · [TeX](core/the-slot-cost-of-ordered-and-bypass-digit-issue.tex) | For two digits, opening order may need three slots. With indexed bypass two always suffice, even for more digits. |
+| 268. [When one output determines the entire digit array](core/when-one-output-determines-the-entire-digit-array.pdf) · [TeX](core/when-one-output-determines-the-entire-digit-array.tex) | For hereditary tasks a one-result assignment is necessary and sufficient for all bypass schedules to meet the work and return lower bound. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

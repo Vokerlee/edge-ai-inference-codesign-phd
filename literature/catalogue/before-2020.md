@@ -334,6 +334,7 @@
 | 2017 | [Low-Complexity Decoding for Symmetric, Neighboring and Consecutive Side-information Index Coding Problems](../papers/2017-vaddi-decoding.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2017 | [ApproxQA: A Unified Quality Assurance Framework for Approximate Computing](../papers/2017-wang-approxqa.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2017 | [Instruction Driven Cross-Layer CNN Accelerator with Winograd Transformation on FPGA](../papers/2017-yu-instruction-winograd.md) | [12](../topics/12-adaptive-execution-control.md) |
+| 2017 | [Multiset Combinatorial Batch Codes](../papers/2017-zhang-multiset.md) | [15](../topics/15-accelerator-memory-and-execution.md) |
 | 2018 | [SnaPEA: Predictive Early Activation for Reducing Computation in Deep Convolutional Neural Networks](../papers/2018-akhlaghi-snapea.md) | [02](../topics/02-matrix-multiplier-architectures.md) · [04](../topics/04-dynamic-activation-quantization.md) · [12](../topics/12-adaptive-execution-control.md) |
 | 2018 | [Optimal DNN Primitive Selection with Partitioned Boolean Quadratic Programming](../papers/2018-anderson-primitive-selection.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
 | 2018 | [Nested Convex Bodies are Chaseable](../papers/2018-bansal-nested-convex-chasing.md) | [12](../topics/12-adaptive-execution-control.md) |

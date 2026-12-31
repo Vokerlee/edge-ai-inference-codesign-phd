@@ -8,6 +8,24 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Five resident groups per lane
+
+[Temporal equivalence](results.md#when-one-output-determines-the-entire-digit-array) · [Static antecedent](../literature/papers/2017-zhang-multiset.md)
+
+For eight groups each requesting zero, one or two digits,
+the minimum of 40 links for one result is already a multiset
+batch-code bound. The same 40 links guarantee the entire
+two-slot schedule. Give group j access to lanes j through
+j+4 modulo eight. Rank active digits by group and rotate.
+An extra 24 links buy no better worst-case issue rate.
+At 39 links some repeated request needs at least 8n/7 ticks
+for n outputs. This applies to the complete code domain.
+
+The weight-copy design takes 10 KiB per tap instead of 16 KiB
+for full replication. It needs two independently computed
+assignments and a one-tick update of the remaining mask.
+Storage with broadcast and delays of that path are separate.
+
 ## When a pooled array can replace corrections
 
 [Slot theorem](results.md#the-slot-cost-of-ordered-and-bypass-digit-issue) · [Measured task counts](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/f867865ee68019f8675a3acb940c31ac3b05fb9a/reports/statistics/2026-12-31-grouped-digits/README.md)

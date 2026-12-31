@@ -17,7 +17,7 @@ when it is needed and what is known before each irreversible choice.
 |---|---|---|
 | Can a different transform remove an issue? | [Retiling](research/program/history/V1.md#v1-054) | [Winograd delivery](research/program/history/V5.md#v5-060) |
 | What must stay near the matrix path? | [Intervals](research/program/history/V1.md#v1-090) | [Banks and traffic](research/program/history/V5.md#v5-063) |
-| Does knowing the next digit help? | [Ordered service](research/program/history/V2.md#v2-248) | [Pooled issue](research/applications.md#when-a-pooled-array-can-replace-corrections) |
+| Does knowing the next digit help? | [Ordered service](research/program/history/V2.md#v2-248) | [From one job to a tile](research/results.md#when-one-output-determines-the-entire-digit-array) |
 
 <details>
 <summary>Derivations and competing compiler choices</summary>

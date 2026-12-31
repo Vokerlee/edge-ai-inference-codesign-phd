@@ -1,5 +1,10 @@
 # 15 — Modern neural accelerator memory hierarchies and matrix/vector execution
 
+[Multiset batch codes](../papers/2017-zhang-multiset.md)
+price single-request weight placement when several digit products
+can use the same group. The timing question is whether overlapping
+results need a stronger placement.
+
 [Alias tables](../papers/2005-smith-alias.md) give the
 two-contributor packing analogy. Bounding live destinations
 also requires an order for these pairs.
