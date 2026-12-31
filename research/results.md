@@ -7,6 +7,20 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## A common digit budget and independent matrix groups
+
+[Proof](../notes/core/a-common-digit-budget-and-independent-matrix-groups.pdf) · [TeX](../notes/core/a-common-digit-budget-and-independent-matrix-groups.tex) ·
+[One result write](program/history/V1.md#v1-095)
+
+The full-width dense digit count gives a work floor even with
+perfect use of the additional correction multipliers. With
+independent groups the count changes. The earliest start of
+each group then depends on its preceding finish and the common
+retirement that frees a reserved slot. A prefix inverse and a
+suffix minimum give the exact depth to match every unlimited
+prefix. Two equally loaded groups can need two slots or a
+number growing with the length of the tile.
+
 ## The queue cost of intermittent activation visibility
 
 [Proof](../notes/core/the-queue-cost-of-intermittent-activation-visibility.pdf) · [TeX](../notes/core/the-queue-cost-of-intermittent-activation-visibility.tex) ·

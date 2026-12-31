@@ -1,0 +1,207 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{A common digit budget and independent matrix groups}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+A path that replaces the second digit of a matrix product by
+selected columns also adds arithmetic. First grant every one
+of those multipliers to a competing regular path. Then allow
+the compiler to make the digit choice separately for groups of
+channels. We derive a schedule and a buffer test for this second,
+stronger competitor. All times use an issue model.
+
+\section{An arithmetic control with ideal packing}
+A panel has $d$ activation entries and $o$ output rows.
+One digit operation multiplies a signed four-bit weight by
+an unsigned two-bit activation digit. A regular issue processes
+all $do$ pairs. A native four-bit product built from two such
+digits accounts for two digit operations per pair, even if they
+are simultaneous. The resource here is the number of these
+operations per tick. It does not equate physical areas or clocks.
+
+Give the regular path any ordering and perfect packing of
+$(d+p)o$ operations per tick, including the $po$ operations used
+by the competing correction path. Keep the same code menu on
+the entire panel. Omit a zero panel. Use a single digit if all
+entries are multiples of 1, 2 or 4 with a common shift and
+quotients in $\{0,1,2,3\}$. Otherwise use two digits. For $D$
+digit issues after these concessions, even a schedule with free
+input, accumulation and delivery needs
+\[
+  T_{\rm regular}\ \ge\ \left\lceil\frac{dD}{d+p}\right\rceil .
+\]
+This is a work bound for a dense menu, not a bound for unstructured
+sparsity, arbitrary filter transforms or independent digit choices.
+
+\paragraph{A schedule for the correction path.}
+Use the \href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/3a8ef00683d66108be75db6d95aa2d42b97a2301/reports/statistics/2026-12-31-ordered-repair/README.md}{two frozen decoder traces},
+$d=o=64$, $p=4$, one result write and four pending correction
+ticks~\cite{write}. A tap schedule covers 64 spatial panels.
+Its charged arithmetic time $c_i$ includes two setup ticks and
+allows a tick for the final adder. Use the single-write upper
+schedule of that note. Since every nonzero panel still has a
+mandatory issue, $c_i\ge64-z_i$, where $z_i$ counts zero panels.
+
+Prepare the next tap while the current one executes. Reserve
+eight ticks for the 2 KiB kernel at 256 bytes per tick and 64
+for a gather and classification unit producing one 64-channel
+panel per tick. The numerical window steps must already be
+known to that unit. Use two alternating sets of local buffers.
+Each set stores 2 KiB of U4 data, a resident 2 KiB W4 tile and
+a 2 KiB copy in four correction banks, plus tags. The two
+weight destinations receive the same load by broadcast.
+The preparation port is independent of resident arithmetic
+and old-result reads. Start each layer with 72 ticks, charge
+all scale and bias work separately at the end of each output
+tile, and allow every arithmetic interval to expand to at least
+72 ticks. This gives
+\[
+ T_{\rm repair}\le 72L + \sum_i(c_i+8+z_i)+S
+\]
+since $\max(c_i,72)\le c_i+8+z_i$. Here $L$ counts layer
+invocations and $S$ counts output vectors. One 16 KiB tile
+holds the 32-bit partial sums, in addition to the local queues.
+The next tap can belong to another tile of the same layer.
+No preparation overlaps the computation of its own operands.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Ten images per decoder & TAESD & TAESDXL\\
+\midrule
+Dense digit count $D$ &11\,308\,676&11\,337\,903\\
+Single-write arithmetic bound $\sum_i c_i$ &8\,295\,637&8\,368\,389\\
+Bypassed panels $\sum_i z_i$ &110\,623&110\,741\\
+Regular time floor &10\,643\,460&10\,670\,968\\
+Correction time ceiling &9\,802\,420&9\,875\,290\\
+Unallocated margin in ticks &841\,040&795\,678\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Both columns use 91,440 tap schedules, $L=200$ and
+$S=650\,240$. The arithmetic bounds remove the earlier serial
+preparation and output charges before adding the new schedule.
+The regular floor even ignores those charges. Within this menu
+the extra four columns alone cannot explain the difference.
+A further cost above 8.70 ticks per tap on average could erase
+the smaller certified margin. A slow weight switch, activation
+supply, reading scale metadata or array fill can matter. No
+time for other layers or production of the window scales is
+claimed. A wider native unit without the common operation
+budget can still win.
+
+\section{When different groups use different digits}
+Partition the $d$ channels into $g$ fixed groups with independent
+matrix lanes. Reassemble the result by summing their partial
+vectors in order of panel index. Each group consumes the same
+sequence of live panels but may advance at its own rate.
+For group $a$ and panel $i$, let $d_{a,i}$ be its private
+duration, a positive integer. An all-zero group still emits a
+zero token in one tick. Globally empty panels can be stripped.
+Each group reserves one of $h\ge1$ private entries before
+starting a panel. It is returned after the common retirement
+at the end of a tick. The joint adder can start a sum each
+tick, with any fixed additional latency charged separately.
+Assume independent operand banks and no change of the common
+numerical result.
+
+\begin{theorem}\label{join}
+Let $C_{a,i}$ be the earliest local completion and $R_i$ the
+earliest retirement. With all initial times zero, including
+nonpositive indices,
+\[
+ C_{a,i}=\max(C_{a,i-1},R_{i-h})+d_{a,i},\qquad
+ R_i=\max_a C_{a,i}.
+\]
+Write $P_a(i)=\sum_{j=1}^i d_{a,j}$, $M(i)=\max_a P_a(i)$
+and $M^{-1}(z)=\max\{i:0\le i\le n,\ M(i)\le z\}$. Define
+\[
+  F_a(t)=\min_{t<i\le n}\bigl(M(i)-P_a(i)\bigr).
+\]
+The least uniform depth matching unlimited queues at
+\emph{every} prefix is
+\[
+ h_*=\max\left(1,\max_{\substack{a\\0\le t<n}}
+   \left\{t+1-M^{-1}\bigl(P_a(t)+F_a(t)\bigr)\right\}\right).
+\]
+\end{theorem}
+\begin{proof}
+A group needs both its preceding completion and the release of
+the reserved position. Each duration is at least one, so
+$R_i\ge R_{i-1}+1$ without a separate output constraint.
+Starting immediately attains all lower bounds by induction.
+Unrolling a local recurrence gives
+\[
+ C_{a,i}=\max_{0\le t<i}\{R_{t+1-h}+P_a(i)-P_a(t)\}.
+\]
+Unlimited queues attain $M(i)$ and no smaller times can be
+achieved. Substituting these times on the right is necessary
+for equality at every prefix. It is sufficient by induction
+since $t+1-h<i$. Rearrange the inequalities for all $i>t$ to
+get $M(t+1-h)\le P_a(t)+F_a(t)$, precisely the displayed
+threshold. The inverse is well defined since $M$ is strictly
+increasing from zero.
+\end{proof}
+
+A deadline only at the end can permit a smaller buffer. In
+that case use the recurrence, which is monotone in $h$.
+A reservation required only before writing a completed result
+would change the recurrence too.
+
+\paragraph{Equal work with different completion times.}
+For two groups let $n=2r$. On every panel the durations are
+$(2,1)$ or $(1,2)$, each occurring $r$ times. When alternating,
+depth two suffices: after any prefix the local times differ by at
+most one, so the next reservation never blocks the unlimited
+schedule. With $r$ copies of the first pair followed by $r$
+copies of the second, the exact final time is
+\[
+ R_{2r}=\max\{3r,\,4r-2(h-1)\}.
+\]
+Without any use of an earlier retirement, the unrolled path has
+weight at most $3r$. Any use of a positive earlier retirement
+skips $h-1$ panels between two local runs, each costing at most
+two ticks per panel. This gives the other upper bound.
+For $h\le r$ take the first group through $r$, skip $h-1$
+panels and take the second group from $r+h$ onward. This is a
+term of the recurrence and attains that value. For $h>r$ the
+$3r$ term already dominates. Thus even the last deadline
+requires $1+\lceil r/2\rceil$ entries for ideal completion
+on the clustered trace.
+
+\paragraph{A competing design.}
+For four groups of sixteen channels each, four slots per group
+of 64 signed 16-bit partial values occupy 2 KiB. For eight
+groups of eight, two slots per group use the same space. The
+absolute partial sum is at most $16\cdot7\cdot15=1680$ in
+both. They need different operand banks and different adder
+fan-in. These alternatives can change the number of required
+digit products, so they cannot be rejected using the first
+table. A single total count $D$ does not determine the ordered
+group durations. Those must be recovered from actual activation
+vectors before claiming an advantage over either design.
+
+\begin{thebibliography}{1}
+\bibitem{write}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/23aaefae/notes/core/when-one-result-write-can-serve-two-compute-paths.tex}{When one result write can serve two compute paths}.
+The linked report supplies dense counts and numerical checks.
+The resource normalization, double-buffered schedule, prefix
+depth criterion and clustered control are derived here.
+\end{thebibliography}
+\end{document}

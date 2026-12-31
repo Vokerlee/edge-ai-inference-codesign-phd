@@ -8,6 +8,25 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Giving the extra multipliers to the dense route
+
+[Argument](../notes/core/a-common-digit-budget-and-independent-matrix-groups.pdf) ·
+[Recorded input counts](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/3a8ef00683d66108be75db6d95aa2d42b97a2301/reports/statistics/2026-12-31-ordered-repair/README.md)
+
+With 68 columns of digit arithmetic per tick, including the
+four correction columns, the dense full-panel floor is
+10,643,460 and 10,670,968 ticks. Grant it free preparation.
+Alternating local buffers while retaining one write gives
+upper bounds of 9,802,420 and 9,875,290 for the correction
+path on TAESD and TAESDXL. The smaller margin covers 8.70
+additional ticks per tap and tile on average.
+
+This compares a fixed digit menu with the same width for the
+whole operand. Independent channel groups can omit digit issues
+separately. Their order and queue depth must be checked before
+applying the result. Equal digit operations do not fix area,
+frequency or other hardware costs.
+
 ## Which neighboring sites can replace controller memory
 
 [Construction](../notes/core/the-queue-cost-of-intermittent-activation-visibility.pdf)
