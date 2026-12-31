@@ -18,8 +18,8 @@ tick of overlap, which [changes the choice](history/V2.md#v2-248).
 On [two decoders](history/V3.md#v3-048), knowing the future at the
 same queue saves less than two ticks per tap and tile on average.
 Lifting the queue limit as well saves more than four. The design
-case concerns the delivery of simultaneous results. A wider native
-matrix product changes the comparator again.
+case concerns the delivery of simultaneous results. [A single final write](history/V1.md#v1-095) still suffices with
+bounded local state. A wider native matrix changes the comparator.
 
 **A controllable comparison.** Freeze the future answers and the
 time at which their identity is known. A [mask bit](history/V1.md#v1-086)

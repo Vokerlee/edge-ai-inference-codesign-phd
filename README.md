@@ -17,7 +17,7 @@ when it is needed and what is known before each irreversible choice.
 |---|---|---|
 | Can a different transform remove an issue? | [Retiling](research/program/history/V1.md#v1-054) | [Winograd delivery](research/program/history/V5.md#v5-060) |
 | What must stay near the matrix path? | [Intervals](research/program/history/V1.md#v1-090) | [Banks and traffic](research/program/history/V5.md#v5-063) |
-| Does knowing the next digit help? | [Ordered service](research/program/history/V2.md#v2-248) | [Two four-bit decoders](research/applications.md#a-narrow-matrix-path-with-column-corrections) |
+| Does knowing the next digit help? | [Ordered service](research/program/history/V2.md#v2-248) | [One decoder write](research/applications.md#one-final-write-for-the-decoder) |
 
 <details>
 <summary>Derivations and competing compiler choices</summary>

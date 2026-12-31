@@ -23,12 +23,12 @@ can beat [sums](history/V1.md#v1-063). [Sums](history/V3.md#v3-037) and [widths]
 [Score access](history/V3.md#v3-035) changes [repair](history/V1.md#v1-061).
 [History](history/V1.md) · [Routing](../results.md#routing-and-retention).
 
-**Basis.** [Partial reads and joint error](../results.md#collective-error),
-[successive cuts](../../notes/core/decision-memory-across-cuts.tex),
-[matrix bounds](../results.md#matrix-memory),
-[packet bound](history/V2.md#v2-006),
-[late receiver](history/V2.md#v2-099) and
-[intervals](history/V1.md#v1-090), [traffic](history/V1.md#v1-091), [reuse](history/V1.md#v1-092), [carry](history/V1.md#v1-093), [support](history/V1.md#v1-094), [reserve](history/V2.md#v2-158).
+**Basis.** [Joint error](../results.md#collective-error),
+[Cuts](../../notes/core/decision-memory-across-cuts.tex),
+[Matrices](../results.md#matrix-memory),
+[Packets](history/V2.md#v2-006),
+[Receiver](history/V2.md#v2-099),
+[intervals](history/V1.md#v1-090), [traffic](history/V1.md#v1-091), [reuse](history/V1.md#v1-092), [carry](history/V1.md#v1-093), [support](history/V1.md#v1-094), [writes](history/V1.md#v1-095), [reserve](history/V2.md#v2-158).
 
 **Defense impact.** [Bytes](history/V3.md#v3-042) retain peak costs. [Banks](history/V3.md#v3-040), [scales](history/V3.md#v3-039), [inputs](history/V1.md#v1-037) and [parity](history/V3.md#v3-013) constrain control.
 [LTX](history/V3.md#v3-014) needs no guard.
@@ -36,7 +36,7 @@ can beat [sums](history/V1.md#v1-063). [Sums](history/V3.md#v3-037) and [widths]
 [SDXL bound](history/V3.md#v3-017) survives
 [limited replay](history/V1.md#v1-040).
 
-**Limit.** State spaces may be large.
+**Limit.** State can grow.
 [Rates](derivations/cooperative-return-comparison.md) can fail.
 
 **Reopen when.** Observations, input support or reconstruction cost change.
@@ -88,10 +88,9 @@ sizes the second bank exactly. Forwarding or half-word addresses can
 remove the need for that bank. All meet the revised
 [scale-dispatch comparison](history/V2.md#v2-226) without extra
 weight arithmetic. For [shared returns](history/V5.md#v5-055),
-reordering can reduce area-sized storage to two slots.
-Recomputation can still pay.
+reordering can leave just two slots.
 [Packed replay](history/V5.md#v5-056) can use inline links.
-[Masks](history/V5.md#v5-057) and [alignment](history/V5.md#v5-058) price replay. [Two dots](history/V5.md#v5-059) can need [one shift](history/V3.md#v3-045). [Width](history/V5.md#v5-060) prices [inversion](history/V1.md#v1-090), [ports](history/V5.md#v5-062), [banks](history/V5.md#v5-063), [release](history/V5.md#v5-064), [repair](history/V2.md#v2-248) and [queues](history/V3.md#v3-048).
+[Masks](history/V5.md#v5-057) and [alignment](history/V5.md#v5-058) price replay. [Two dots](history/V5.md#v5-059) can need [one shift](history/V3.md#v3-045). [Width](history/V5.md#v5-060) prices [inversion](history/V1.md#v1-090), [ports](history/V5.md#v5-062), [banks](history/V5.md#v5-063), [release](history/V5.md#v5-064), [repair](history/V2.md#v2-248), [queues](history/V3.md#v3-048) and [writes](history/V1.md#v1-095).
 
 **Basis.** [Inward arms](history/V5.md#v5-050) support
 [strip](history/V5.md#v5-052) and [image](history/V5.md#v5-053)

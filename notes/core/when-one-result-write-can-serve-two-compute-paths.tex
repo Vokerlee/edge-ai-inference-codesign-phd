@@ -1,0 +1,217 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{When one result write can serve two compute paths}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+A second arithmetic path can finish at the same instant as a
+matrix issue. Serializing both units is sufficient for a single
+result write, but can destroy a useful overlap. We derive the
+required temporary space from the graph of allowed writes,
+then let the compiler substitute extra arithmetic for storage.
+
+\section{The output graph}
+Each panel $i$ creates one fixed-width record at an integer tick
+$a_i$. At that point its main contribution is available. The final
+value becomes ready at $r_i\ge a_i$, possibly after an independent
+correction. The result store accepts at most one record in each
+available tick. A partial order $\preceq$ specifies which writes
+must precede others. For example, an ordered stream has a chain.
+An addressed tile with independent destinations can have no
+constraints between records. Both examples concern the same
+arithmetic. The order must include every actual downstream
+requirement.
+
+First fix all arrivals and readiness times. They must not depend
+on the write decisions. The graph constrains writes only, not the
+release of computations. Count a record from creation until its
+write. Ready data can bypass storage and a slot freed this tick
+can be reused this tick. Charge any extra pipeline stage separately.
+
+\begin{theorem}\label{ideal}
+Set $R_i=\max_{j\preceq i}r_j$, including $j=i$. Let $A(t)$
+count creations through tick $t$, $F(t)$ count $R_i\le t$,
+and $P(t)$ count available write ticks through $t$. Start all
+counts at zero before tick one. The maximum number of writes
+through every tick is attained simultaneously and equals
+\[
+ D(t)=\min_{0\le s\le t}\{F(s)+P(t)-P(s)\}.
+\]
+The minimum peak number of retained records is
+$\max_t(A(t)-D(t))$. Any available write to a ready record with
+all predecessors already written is an optimal next choice.
+\end{theorem}
+\begin{proof}
+No write by $s$ can concern a record outside the $F(s)$ records.
+After $s$ there are only $P(t)-P(s)$ opportunities. Conversely
+the records counted by $F(t)$ contain all predecessors of each
+member. If any remain unwritten, one minimal remaining member
+is immediately eligible. Thus a controller that never wastes an
+available eligible write reaches
+\[
+ D(t)=\min\{F(t),D(t-1)+P(t)-P(t-1)\}.
+\]
+Unrolling gives the formula. The same choices minimize the
+occupancy after every tick. They need no future times.
+\end{proof}
+
+The count applies to homogeneous records and unrestricted local
+selection. It does not lower-bound bytes of arbitrary encodings.
+If $k$ unwritten records can independently hold any of $L$
+distinguishable values with identical later observations, their
+joint state does require at least $\lceil k\log_2 L\rceil$ bits.
+This follows by fixing those observations and counting distinct
+required answers. A replay source or a fused reduction can remove
+that premise.
+
+\section{A one-port implementation}
+Suppose creation ticks are strictly increasing in panel order,
+$a_i\le r_i\le a_i+B$, all port ticks are available, and the
+panel order respects $\preceq$. Even the stricter in-order
+return suffices. For the earliest ordered writes $s_i$,
+\[
+ s_i=\max(r_i,s_{i-1}+1)=\max_{j\le i}(r_j+i-j)
+ \le a_i+B,\qquad s_0=0 .
+\]
+The inequality follows from $a_i-a_j\ge i-j$. At most the
+last $B$ creations can remain after a tick. If the original
+two-path time was $T=a_n+b$ including a final drain $b\ge0$,
+the added time is at most $B-b$. The guarantee does not require
+profiling the frequency of coincident completions.
+
+In the ordered correction model~\cite{preview}, the main term
+appears after its last matrix issue. A selected repair is released
+after one such issue and has at most $B$ ticks of remaining work
+including itself. A separate serial repair path completes jobs
+in order. Two local queues suffice. One accepts main terms with
+a repair flag and the other accepts completed repairs. Pop the
+oldest main term when its flag permits, adding the oldest repair
+if required. Completed corrections awaiting use are a subset of
+unwritten records. Each queue needs at most one insertion and
+one removal per tick, with bypass. It is the \emph{result memory}
+that receives a single write. Local register access, the addition
+and an independent read of any older partial sum are still needed.
+
+\section{When smaller storage forces more products}
+A label of zero costs one matrix tick. A positive label $B$
+can cost two consecutive matrix ticks, or one tick followed by
+$B$ ticks on a separate serial path. In the latter case the
+record is created at the first matrix tick and cannot be written
+until the correction finishes. There is one output per panel.
+Allow idle time, but no other storage of unwritten records.
+Keep the input order fixed. Let $B,m\ge1$ and repeat the block
+$(B,0^B)$ exactly $m$ times, where $0^B$ means $B$ zeros.
+There are $n=m(B+1)$ panels.
+
+\begin{theorem}\label{cost}
+With one write per tick and $k$ waiting records, the best
+completion time for a chain of writes is
+\[
+  T_{\rm chain}(k)=
+  \begin{cases}
+     n+m & k<B,\\
+     n+\min(B,m) & k\ge B.
+  \end{cases}
+\]
+With independent destinations the optimum is $n+1$ for every
+$k\ge1$. With no waiting record it is $n+m$.
+\end{theorem}
+\begin{proof}
+Using the matrix twice in each block takes $n+m$ ticks.
+An offload at panel $i$ precludes its write before $i+B$.
+Under the chain the remaining $n-i$ writes then give the lower
+bound $n+B$. Offloading in every block without pausing attains
+it with $B$ records by the ordered bound.
+
+Now let $k<B$. In the $B$ ticks starting with a selected
+offload, no record created in this interval can be written.
+The next $B$ panels after the offload are single-tick panels.
+Thus at most $k$ of these $B$ ticks can create records. At least
+one tick is lost. These intervals are disjoint between blocks
+and do not include any extra tick of a double product in a
+different block. Hence every block costs at least one additional
+tick, even with full knowledge of the stream.
+
+For independent writes keep one outstanding record. Write
+each single-tick panel as it arrives. Write the corrected panel
+in the first tick of the next block, simultaneously admitting
+its replacement. After the last block use one final tick.
+A schedule of exactly $n$ ticks could have no double product
+or stall, but the first tick could then deliver no record.
+With zero storage a delayed correction cannot be admitted.
+\end{proof}
+
+For $m>B$ the $B$-record threshold is sharp even after allowing
+extra matrix arithmetic. Replacing the next layer by a consumer
+of independently addressed data changes the threshold. If an
+upstream reorder is legal, records can wait in another memory,
+or a repair may precede the main issue, this example does not
+establish the same separation.
+
+\section{Application without timing another network}
+The \href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/3a8ef00683d66108be75db6d95aa2d42b97a2301/reports/statistics/2026-12-31-ordered-repair/README.md}{decoder comparison}
+uses $B=4$ and 91,440 tap schedules per checkpoint. A panel
+whose contribution is zero is bypassed. The remaining records
+go to distinct destinations within one tap, with a join before
+the next tap. The queue construction can impose the stricter
+panel order. Provide five entries per local queue including an
+interface slot, each holding 64 signed 32-bit values. The two
+payload stores require $2\cdot5\cdot64\cdot4=2560$ bytes, plus
+flags, addresses, control, the repair descriptors and arithmetic
+state. Use one registered final accumulation stage, adding a
+conservative tick to every tap. With one available 64-scalar
+write per tick the total increase is at most
+\[
+ (4+1)\cdot91\,440-\sum_{\rm taps} b .
+\]
+An empty tap has drain zero and is overcharged. The original
+drain is already included in the charged local-rule time.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Modeled ticks across ten images & TAESD & TAESDXL\\
+\midrule
+Better fixed U2 route per tap &18\,227\,808&18\,316\,830\\
+Local rule including decision cost &15\,292\,551&15\,362\,102\\
+Included drain &220\,194&216\,993\\
+Maximum added ticks &237\,006&240\,207\\
+One-write upper bound &15\,529\,557&15\,602\,309\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This preserves at least $14.80\%$ of the fixed-route time as
+savings on the selected convolutions, even leaving the fixed
+comparator its original generous write interface. The serial
+arithmetic control in the same report loses. These statements
+are compatible because a common output write does not serialize
+the two compute paths. The estimate assumes a new wide sum can
+start every tick, an independent old-sum read, resident weights
+and the specified input order. It excludes other layers, physical
+clock changes and device latency. A native four-bit product
+still has the smaller issue count.
+
+\begin{thebibliography}{1}
+\bibitem{preview}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/44d4db72/notes/core/the-value-of-foresight-when-a-matrix-product-can-be-repaired.tex}{The value of foresight when a matrix product can be repaired}.
+The ordered admission rule and its work limit come from that
+model. The output order, simultaneous occupancy formula, storage
+separation and port bound are derived here. The linked report
+supplies the aggregate times and terminal drains.
+\end{thebibliography}
+\end{document}

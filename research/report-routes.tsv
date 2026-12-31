@@ -213,5 +213,6 @@ reports/statistics/2026-12-30-wavediff-storage	memory/application-wavediff.md
 reports/statistics/2026-12-30-weight-arrivals	convolution/application-all.md
 reports/statistics/2026-12-31-banked-inverse	convolution/application-shared-filters.md
 reports/statistics/2026-12-31-interval-return	convolution/application-shared-filters.md
+reports/statistics/2026-12-31-ordered-repair	convolution/application-delivery.md
 reports/statistics/2026-12-31-routed-value	attention/application-all.md
 reports/statistics/2026-12-31-spatial-carry	schedule/application-mobile.md
