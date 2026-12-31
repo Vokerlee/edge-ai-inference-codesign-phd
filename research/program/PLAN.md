@@ -6,19 +6,19 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can a table using position and the current activation alone replace queue-aware control?
-- **Known.** [The single-write construction](history/V1.md#v1-095) avoids a second result write. [The decoder rule](history/V3.md#v3-048) still uses pending work. A deterministic service history might allow a smaller local state instead of feedback.
-- **Next.** Price a controller against a compiled table even with automatic stalls. Check that the input family survives convolution overlap and dynamic quantization. Distinguish memory from an actual feedback wire.
-- **Stop.** A separating family or a simulation preserving the schedule. Do not infer the best decision on images from worst-case inputs.
+- **Focus V4** · [Originality](ASSESSMENT.md#v4). When does an operand that is already visible at some positions replace remembered history?
+- **Known.** [The sharp table penalty](history/V2.md#v2-249) disappears if every decision sees the next site. Overlapping windows can grant that information intermittently.
+- **Next.** Separate a general finite-state average-cost test from a closed design rule for a periodic observation mask. Compare equal densities with different placement and a larger queue.
+- **Stop.** A necessary and sufficient decision or a counterexample to such a rule, with an explicit boundary against existing automaton results.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Return bound. | State for control. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Correction bound. | Table vs state. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Table penalty. | Shared views. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Queue vs preview. | Competitor. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Finite cover price. | Early use. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Cover and control. | Intermittent view. |
 | [V5 · Application](ASSESSMENT.md#v5) | Release priced. | Cost of correction. |
 
 ## From a fixed issue count to a device choice

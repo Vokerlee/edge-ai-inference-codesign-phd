@@ -22,7 +22,8 @@ to meet all deadlines using one set of resources.
   matrix slot is released. [Ordered service](history/V2.md#v2-248)
   predicts when future information matters. [Decoder evidence](history/V3.md#v3-048)
   distinguishes it from queue capacity. [Output order](history/V1.md#v1-095)
-  determines the price of one final write.
+  determines the price of one final write. [History](history/V2.md#v2-249)
+  can matter without requiring a feedback wire.
 
 <details>
 <summary>Detailed links by compiler alternative</summary>

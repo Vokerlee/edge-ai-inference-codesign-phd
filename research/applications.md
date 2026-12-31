@@ -8,6 +8,23 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## A local counter instead of a feedback wire
+
+[Construction](../notes/core/the-cost-of-forgetting-previous-matrix-panels.pdf)
+
+A common peak of 12 allows two site types to persist through
+overlapping dyadic U4 windows. Selecting two low nonzeros in
+one bank generates an exact two-tick repair while the other
+site needs only a shifted product. A table restricted to the
+current site cannot distinguish dense from sparse use. A visible
+neighbor can change this conclusion.
+
+For the [decoder rule](applications.md#a-narrow-matrix-path-with-column-corrections),
+a deterministic service calendar makes a return signal optional.
+Four local states reproduce the decisions for a four-tick limit.
+Descriptors and terminal completion remain separate. This does
+not measure the gain over all tables on natural images.
+
 ## One final write for the decoder
 
 [Port proof](../notes/core/when-one-result-write-can-serve-two-compute-paths.pdf) ·
