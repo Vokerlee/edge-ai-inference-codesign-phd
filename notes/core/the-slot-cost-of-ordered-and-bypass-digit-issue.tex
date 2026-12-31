@@ -1,0 +1,302 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nin}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\usepackage{tikz}
+\newcommand{\RNE}{\operatorname{RNE}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{The slot cost of ordered and bypass digit issue}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+A low-precision matrix engine can save a second digit on some
+channel groups. With a fixed lane for each group, the busiest
+group can set the time of the entire tile~\cite{groups}.
+If the same lanes can accept work for any group, the arithmetic
+bound falls. Can one still deliver the results through a single
+write port without keeping the whole tile of partial sums?
+
+\section{The interface}
+There are $n$ independent destinations at one convolution tap.
+A destination is one vector of output channels. Its $s_i$
+equal-cost tasks can be assigned independently to any of $L$
+lanes. A lane performs one task per tick. Several lanes can
+serve the same destination in the same tick. Their contributions
+are added exactly. No result can leave before all its tasks are
+complete. Empty destinations are bypassed. All task counts and
+inputs are available at the start. Only their order changes.
+
+A slot holds a live result from its first task through the end
+of its retirement tick. It becomes free on the next tick.
+There are $h$ slots. At most one result retires per tick to
+indexed storage. For an ordered implementation, slots open
+and retire in a common chosen order. We count issue ticks,
+with retirement at the end of the last required tick.
+A fully pipelined implementation shifts the retirement stream
+by its fixed latency and carries the corresponding tags.
+If a single slot must be reserved across that entire physical
+pipeline, the latency must also be included in the slot count.
+
+\begin{lemma}
+For a prescribed order of opening and retiring slots the
+earliest retirement ticks $R_i$ are given by
+\[
+ P_i=\max(P_{i-1},LR_{i-h})+s_i,\qquad
+ R_i=\max(R_{i-1}+1,\lceil P_i/L\rceil),
+\]
+where $P_0=0$ and $R_j=0$ for $j\le0$. Here $P_i$ numbers
+lane positions in tick order, starting at one.
+\end{lemma}
+\begin{proof}
+Before the first $i$ destinations can retire, all work
+from each suffix $j,\ldots,i$ must fit after tick $R_{j-h}$.
+The maximum over these suffix bounds is the expansion of
+$P_i$. Induction uses the earlier retirement lower bounds.
+The port also needs a tick after $R_{i-1}$. Both bounds
+are met by issuing consecutive tasks in order, waiting only
+for a free slot, and retiring the oldest ready result.
+\end{proof}
+
+\section{The depth does not grow with tile size}
+\begin{theorem}
+Let $b\ge 1$ be an integer and $1\le s_i\le bL$. With free
+choice of order, $b+1$ slots suffice to attain
+\[
+ T=\max\left(n,\left\lceil \sum_{i=1}^n s_i/L\right\rceil\right).
+\]
+With a common opening and retirement order this is sharp
+for $b\ge2$, $L\ge4$, and also for $b=2$, $L=3$.
+\end{theorem}
+
+\begin{proof}
+The two terms are necessary by the output and issue capacities.
+For the construction, append $T-n$ virtual destinations with
+no work. Add unused lane positions as padding to bring the
+sum to $TL$, never exceeding $bL$ per destination. There is
+room because $b\ge1$. Write $a_i$ for each padded size minus
+$L$. The integers $a_i$ sum to zero and belong to
+$[-L,(b-1)L]$.
+
+Starting at running sum zero, choose a negative term whenever
+the sum is nonnegative, and a positive term otherwise.
+Ignore zeros until the end. The opposite sign exists by the
+remaining sum, except when all remaining terms are zero.
+For $b\ge2$ every prefix lies in $[-L,(b-1)L-1]$.
+For $b=1$ all terms are zero. Rotate after a largest prefix.
+Since the total is zero, every new prefix $D_i$ satisfies
+\[
+             -bL\le D_i\le0.
+\]
+Place the padded tasks consecutively in that order. By
+the end of tick $i$, record $i$ is complete since its
+last position is $iL+D_i\le iL$. Its first possible
+position is at least $(i-1-b)L+1$, so no task starts
+before tick $i-b$. A zero-size record simply reserves
+its retirement opportunity. At tick $t$ only records
+$t,\ldots,t+b$ can need slots. Retire record $t$.
+Padding leaves lanes idle and virtual retirements leave
+the port idle. Neither consumes a real result.
+
+For sharpness set $a=L-1$ and $d=(b-1)L$. If $a$ divides
+$d$, decrease $d$ by one. In either case $g=\gcd(a,d)$
+satisfies $a+d-g>(b-1)L$ in the stated range. Use $d/g$
+jobs of size $L-a$ and $a/g$ of size $L+d$. Their mean is
+$L$. Finishing on time forces full issue and one retirement
+every tick. With $h$ slots, after tick $i$ at most $i+h-1$
+jobs can have started. Thus for every prefix of $k$ jobs
+in opening order,
+\[
+ -(h-1)L\le D_k=\sum_{i=1}^k(s_i-L)\le0.
+\]
+Indeed, all tasks issued through tick $k-h+1$ belong to that
+prefix, and the prefix must finish by tick $k$.
+Each increment is $d$ modulo $a+d$. Including zero and
+omitting the last prefix, all $(a+d)/g$ multiples of $g$
+modulo $a+d$ occur. Their spread is at least $a+d-g$.
+This excludes $h\le b$.
+\end{proof}
+
+\section{Allowing a short result to pass a long one}
+The previous lower bound required the same opening and
+retirement order. Removing just that restriction changes
+the dependence on the maximum task count.
+
+\begin{theorem}
+For arbitrary positive integer sizes, two slots suffice
+to attain $T$ if either slot may retire. One slot suffices
+exactly when $\sum_i\lceil s_i/L\rceil=T$.
+\end{theorem}
+\begin{proof}
+As before, append virtual records and padding to make $T$
+records of total size $TL$. With $m$ ticks left maintain $m$
+remaining records of total size $mL$. At most one record is
+partly consumed. Call it the carry. The following rules
+consume exactly $L$ positions and retire one record.
+
+\begin{itemize}
+\item If a carry of size $L$ exists, finish it. If there is no
+carry, use any record of size $L$ alone if one exists.
+\item Otherwise take one record of remaining size $x<L$ and
+one of remaining size $y>L$, always including the carry if
+present. Both sides exist by the mean. Retire the smaller,
+use $L-x$ positions of the larger, and keep $x+y-L$ as the
+only carry.
+\end{itemize}
+For $x=0$ the small record is virtual and the large one can
+remain untouched as an unopened carry. The invariant holds
+by induction. With one slot no two jobs can share a tick,
+and executing them serially attains the stated sum.
+\end{proof}
+
+The pairing is closely related to building a discrete alias
+table~\cite{alias}. A tick is a bin. The additional condition
+is that each new pair include the unfinished bin contributor.
+A table with at most two labels per bin alone does not bound
+how many labels are live across bins. The change to retirement
+and the sharp ordered comparison are the relevant conclusions
+for this interface.
+
+\paragraph{Example.}
+Take eight lanes, eight results of size one and seven of
+size sixteen. Fifteen ticks are necessary. Under the ordered
+contract two slots fail for every permutation. With bypass,
+the residual after each tick is
+\[
+ 9,\ 2,\ 10,\ 3,\ 11,\ 4,\ 12,\ 5,\ 13,\ 6,\ 14,\ 7,\ 15,\ 8,\ 0.
+\]
+Here a short completed result may retire while an older
+large one is still being accumulated. In the two-digit
+menu of~\cite{groups}, a single nonzero group of eight
+codes all equal to 12 gives size one. Eight groups each
+containing 9, 11 and 12 give size sixteen at unit step.
+All destinations can use the same peak.
+
+\section{A constructive competitor for two decoder profiles}
+Take a 64-input, 64-output tap with signed four-bit weights
+in $[-7,7]$ and unsigned four-bit activations. One task
+computes an eight-channel dot for all 64 outputs, with a
+two-bit activation digit and an exact shift. Use eight
+adjacent groups, bypass an all-zero group and use one
+shifted digit when possible, two otherwise. The largest
+number of tasks is sixteen per spatial destination. Eight
+lanes give 64 input columns per tick. Adding all digits in
+any order gives the same integers since their absolute
+contributions sum to at most $64\cdot7\cdot15=6720$ per
+output. Signed 16-bit intermediate sums suffice. The order
+of nonlinear operations and final rounding stays unchanged.
+
+\paragraph{Required resources.}
+Every lane must be able to select any group. For instance,
+retain a local copy of the 2 KiB weight tap at each lane
+and multicast its load. This is 16 KiB per active tap, with
+eight independent 256-byte local reads per tick. It is not
+a 2 KiB read from shared memory every tick. Two indexed
+activation records can feed the bypass construction. Each
+has 32 bytes and a mask and shift descriptor. Permit two indexed reads
+when a new pair starts, one while retaining the carry. Pack its tasks using digit
+masks and distribute up to eight 16-bit activation slices.
+A segmented accumulator
+must merge the lane results for up to two destinations per
+tick and forward a carry every tick. Two logical partial
+vectors cost 256 bytes plus tags. Pipeline registers,
+routing, weight replication and the storage of prefetched
+tiles are additional. A single physical accumulator without
+a forwarding path does not implement this contract.
+
+\paragraph{Charging the controller.}
+The calendar of~\cite{replay} prepares a tap of at most 64
+positions in 72 ticks, including eight load ticks. Work
+counts must be classified for the eight adjacent groups in
+parallel. After this preparation add three pipeline stages
+of 72 ticks each. In the first, scan the at most 64 records
+once and distribute padding to real records up to capacity
+16, taking the minimum of remaining padding and free space.
+This is sufficient since $8T\le16n$. Virtual zero counts
+are implicit. Form two lists of records of size below and
+above eight and a list of exact eights. Use the other two
+stages for up to 128 successive pairing steps, one per tick.
+A separate register for the carry and independent input
+lists suffice. Pass the lists and their read indices between
+stages by buffer selection. Emit two task ranges and a
+retirement address or idle marker per step. Even an empty
+tap keeps its preparation interval. The service interval is
+at least 72 ticks, so the extra stages cost 216 ticks per
+layer at startup, provided taps can be prefetched independently.
+For example six buffered tiles, each with a replicated tap,
+2 KiB of codes and 128 sixteen-byte commands, need 120 KiB
+before list and tag storage. No bandwidth for an extra pass
+through external memory is assumed.
+
+\paragraph{Derivation from archived counts.}
+There is no need to estimate the per-tap work distribution.
+For each tap let $A$ be the active work in adjacent groups
+and $B$ the least active work over four regular layouts,
+both in input columns. A task represents eight columns.
+The profiled relaxation used 68 columns, so its per-tap
+charge was $z=\max(72,\lceil B/68\rceil)$. The constructed
+64-column calendar, before its fixed extra costs, satisfies
+\[
+ \max(72,T)=\max(72,\lceil A/64\rceil)
+ \le (68z+A-B+56)/64.
+\]
+Indeed $n\le64$, $A\ge B$, $68z\ge B$ and $A$ is a multiple
+of eight. The additive 56 bounds rounding. This inequality
+allows the layout minimum to differ at every tap. The
+implementation always uses the same adjacent layout.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Ten decodes per checkpoint & TAESD & TAESDXL\\
+\midrule
+$\sum A$ & 457425120 & 456812744\\
+$\sum B$ & 450487984 & 442151712\\
+$\sum z$ & 6968148 & 6958857\\
+Upper bound before fixed charges & 7592060 & 7702874\\
+Upper bound with six extra ticks per tap & 8848540 & 8959354\\
+Separate column schedule & 8920390 & 8991912\\
+\bottomrule
+\end{tabular}
+\end{center}
+The upper bound rounds down only after summing because the
+actual tick count is integral. Add the same 664640 ticks
+as in the archive, $216\cdot200$ startup ticks and $H$
+additional ticks per tap for setup and pipeline drain over
+91440 taps. The displayed example takes $H=6$. The exact
+sufficient budgets for a strictly smaller total from this
+bound are $91440H<620490$ and $91440H<581198$ respectively.
+A larger charge may still work. These are sufficient margins,
+not estimates of circuit delay.
+
+The new conclusion is conditional. At this service level the
+separate correction path is dispensable even without changing
+layout per tap. Independent lanes with fixed weights do not
+supply this service. Neither equal clock period nor equal area
+follows. A wider native digit still gives a lower modeled
+total in the archive. The replay verifies the integer tasks,
+not the timing of the proposed routing network.
+
+\begin{thebibliography}{3}
+\bibitem{groups}
+\href{https://github.com/Vokerlee/edge-ai-inference-codesign-phd/blob/5c5688e8/notes/core/reordering-channel-groups-under-a-fixed-return-budget.tex}{Reordering channel groups under a fixed return budget}.
+The independent group interface and code menu.
+\bibitem{alias}
+J. C. Smith and S. H. Jacobson,
+\href{https://doi.org/10.1287/ijoc.1030.0063}{An analysis of the alias method for discrete random-variate generation},
+INFORMS Journal on Computing 17 (2005), 321--327.
+\bibitem{replay}
+\href{https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/f867865ee68019f8675a3acb940c31ac3b05fb9a/reports/statistics/2026-12-31-grouped-digits/README.md}{Grouped decoder replay}.
+Use the totals for \texttt{g8\_adjacent\_work},
+\texttt{oracle\_work}, \texttt{ideal\_lower} and
+\texttt{column\_all} in each checkpoint JSON.
+\end{thebibliography}
+\end{document}

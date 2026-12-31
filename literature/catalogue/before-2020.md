@@ -130,6 +130,7 @@
 | 2005 | [Optimal Dynamic Bit Assignment in Noise-free Quantized Linear Control Systems](../papers/2005-ling-dynamic-bit-assignment.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2005 | [Accurate Sum and Dot Product](../papers/2005-ogita-accurate-sum-dot-product.md) | [13](../topics/13-end-to-end-quality.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2005 | [Sign Bit Reduction Encoding for Low Power Applications](../papers/2005-saneei-sign-bit-reduction.md) | [15](../topics/15-accelerator-memory-and-execution.md) |
+| 2005 | [An Analysis of the Alias Method for Discrete Random-Variate Generation](../papers/2005-smith-alias.md) | [15](../topics/15-accelerator-memory-and-execution.md) |
 | 2006 | [Sigma–Delta Quantization and Finite Frames](../papers/2006-benedetto-sigma-delta-frames.md) | [04](../topics/04-dynamic-activation-quantization.md) |
 | 2006 | [A Block-Floating-Point-Based Realization of the Block LMS Algorithm](../papers/2006-chakraborty-block-lms.md) | [08](../topics/08-accumulation-and-block-scaling.md) |
 | 2006 | [The Wordlength Determination Problem of Linear Time Invariant Systems with Multiple Outputs — A Geometric Programming Approach](../papers/2006-chan-multiple-output-wordlengths.md) | [04](../topics/04-dynamic-activation-quantization.md) |

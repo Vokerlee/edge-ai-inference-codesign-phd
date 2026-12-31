@@ -8,6 +8,24 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## When a pooled array can replace corrections
+
+[Slot theorem](results.md#the-slot-cost-of-ordered-and-bypass-digit-issue) · [Measured task counts](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/f867865ee68019f8675a3acb940c31ac3b05fb9a/reports/statistics/2026-12-31-grouped-digits/README.md)
+
+On the same W4/U4 inputs fix eight adjacent groups and let
+all eight lanes read any resident group. Skip zero subgroups.
+The one-write construction gives at most 8,848,540 and 8,959,354
+modeled ticks versus 8,920,390 and 8,991,912 for separate
+columns. The upper bounds include 216 extra startup ticks per
+layer and six additional ticks per tap. These are allowances,
+not measured latencies. They require a new mapping, two input
+records at once, an indexed return and a segmented reduction.
+No per-tap layout oracle is used to execute the schedule.
+
+The comparison rules out a universal need for the column path.
+It leaves open how much connectivity the construction requires
+and whether zero suppression alone changes the choice.
+
 ## Independent issue in two decoders
 
 [Matched schedules](https://github.com/Vokerlee/inference-tensor-graph-experiments/blob/f867865ee68019f8675a3acb940c31ac3b05fb9a/reports/statistics/2026-12-31-grouped-digits/README.md) · [Proof](results.md#reordering-channel-groups-under-a-fixed-return-budget)

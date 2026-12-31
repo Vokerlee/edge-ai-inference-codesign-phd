@@ -27,6 +27,7 @@ to meet all deadlines using one set of resources.
   can replace it only with enough pending service.
 - [A common digit budget](history/V5.md#v5-065) separates extra arithmetic
   from the way activations are divided into groups. [Independent lanes](history/V3.md#v3-049) can still lose.
+- [Pooling](history/V1.md#v1-096) can reverse that decision with two live sums and one indexed write.
 
 <details>
 <summary>Detailed links by compiler alternative</summary>

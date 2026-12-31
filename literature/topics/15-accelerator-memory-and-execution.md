@@ -1,5 +1,9 @@
 # 15 — Modern neural accelerator memory hierarchies and matrix/vector execution
 
+[Alias tables](../papers/2005-smith-alias.md) give the
+two-contributor packing analogy. Bounding live destinations
+also requires an order for these pairs.
+
 [The Steinitz bound](../papers/1980-grinberg-steinitz.md)
 limits the skew of independently advancing channel groups when
 the compiler can choose a shared spatial order. A fixed input
